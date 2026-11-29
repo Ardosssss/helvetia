@@ -1,0 +1,10 @@
+dist/
+data
+__pycache__/
+*.pyc
+.DS_Store
+/z/
+/r/
+/w/
+/n/
+/f/

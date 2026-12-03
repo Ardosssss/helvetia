@@ -36,12 +36,12 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 
 | Feld | Inhalt |
 |---|---|
-| `wand` | Liste von Wandfarben als `#rrggbb`, häufigste zuerst (4–10 Farben). Bei Holz/Stein-Fassaden die Grundfarbe des Materials |
+| `wand` | Liste von Wandfarben als `#rrggbb`, häufigste zuerst (4–10 Farben): vordere Farben kommen im Spiel öfter vor. Bei Holz/Stein-Fassaden die Grundfarbe des Materials |
 | `laeden` | Farben der Fensterläden (1–4), z. B. `#4f6b4a` grün, `#7a8a96` grau-blau, `#8b2e24` rot |
 | `dach` | Dachfarben aus der Ferne (3–6), z. B. Ziegelrot `#8a4a35`, Eternit-Grau `#7d8286` |
-| `fassaden` | welche Fassadenart je Gebäudeart verwendet wird (siehe unten); fehlende Einträge erben vom umfassenden Profil |
+| `fassaden` | welche Fassadenart je Gebäudeart verwendet wird (siehe unten); fehlende Einträge erben vom umfassenden Profil. Statt eines Werts geht auch eine Liste, z. B. `"holzhaus": ["holz_hell", "holz_hell", "putz"]`: dann wählt das Spiel je Haus eine davon (doppelt genannt = doppelt so häufig) |
 | `merkmale` | kurze Stichworte zum Ortsbild (für Menschen, das Spiel liest sie nicht) |
-| `holz`, `stein` | (freiwillig) eigene Farben für Holz- bzw. Steinfassaden. Ohne diese Listen sortiert `stil.py` die `wand`-Farben selbst: dunkle Brauntöne gelten als Holz, gedeckte mittlere Töne als Stein, alles andere als Verputz |
+| `holz`, `stein` | (freiwillig) eigene Farben für Holz- bzw. Steinfassaden. Ohne diese Listen sortiert `stil.py` die `wand`-Farben selbst: dunkle Brauntöne gelten als Holz, gedeckte mittlere Töne als Stein **und** Verputz, alles andere als Verputz |
 
 `fassaden` hat diese Schlüssel (die Gebäudeart kommt aus dem Gebäuderegister):
 
@@ -84,6 +84,8 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `industrie` | Industrie und Lager (Foto-Textur) |
 | `modern` | modernes Haus: glatter heller Verputz, grosse Fenster ohne Läden |
 | `scheune` | Holzscheune mit Tenntor |
+| `backstein` | Backstein/Klinker mit hellen Fugen und Stürzen aus hochkant gestellten Steinen (Industriebauten, Bauten der 1920er/30er, «Rotes Biel»); Farbe aus `wand` des Wahrzeichens, sonst Ziegelrot |
+| `fabrik` | historische Fabrik-, Kraftwerks- oder Werkhalle: verputzt, grosse Stichbogenfenster mit Eisensprossen, Tor im Erdgeschoss |
 
 ### Wahrzeichen
 

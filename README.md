@@ -82,10 +82,10 @@ Die folgenden Ordner entstehen durch die Pipeline und liegen im R2-Bucket (nicht
 | Pfad | Inhalt |
 |---|---|
 | `w/` | Landesdaten: Höhenmodell 100 m (`dem*.png`), Luftbilder Schweiz (`ortho.jpg`, `n_*.jpg`) und Kanton Luzern (`l_*.jpg`), Ortsliste, Index mit Tunnelportalen |
-| `r/` | 87 Regionen (je 8 × 8 km): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 470 000 Gebäude, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone) im ganzen Kanton Luzern sowie in Biel, Nidau, Port, Lyssach und Interlaken (rund 5 Millionen Bäume in 44 Regionen) |
+| `r/` | 110 Regionen (je 8 × 8 km): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 270 000 Gebäude, Gebäudeart und Stockwerke aus dem eidg. Gebäuderegister, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone) im ganzen Kanton Luzern und in allen übrigen Orten (rund 5,9 Millionen Bäume in 110 Regionen) |
 | `n/` | Hauptstrassen ausserhalb der Detailgebiete |
 | `f/` | echte Fotos mit GPS-Position (Wikimedia Commons) rund um Beromünster für die Fotoansicht, `index.json` mit Autor, Lizenz und Quelle |
-| `z/` | Luftbilder der 145 Orte (rund 1 m pro Pixel, auf das 800-m-Geländeraster ausgerichtet) und besonders scharfe 800-m-Kacheln `h_*.jpg` (0,4 m pro Pixel) für den ganzen Kanton Luzern sowie Biel, Nidau, Port, Lyssach und Interlaken (2620 Kacheln, rund 1,8 GB) |
+| `z/` | Luftbilder der 158 Orte (rund 1 m pro Pixel, auf das 800-m-Geländeraster ausgerichtet) und besonders scharfe 800-m-Kacheln `h_*.jpg` (0,4 m pro Pixel) für den ganzen Kanton Luzern und alle übrigen Orte (3174 Kacheln, rund 2,2 GB) |
 
 Nach Änderungen in `src/`: `./build.sh` ausführen und `index.html` mit einchecken.
 

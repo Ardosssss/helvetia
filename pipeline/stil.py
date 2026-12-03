@@ -1,7 +1,8 @@
 """Ortsbild: stil/kantone/*.json und stil/orte/*.json pruefen und fuer das Spiel zusammenfassen -> ../media/stil.json
 Wahrzeichen werden auf das Spielgebaeude unter ihrer Koordinate gesetzt (Umkreis 25 m); was auf keinem Gebaeude liegt, wird gemeldet.
-Wandfarben werden nach Material sortiert: helle/farbige -> Verputz, dunkle Brauntoene -> Holz, gedeckte mittlere Toene -> Stein
-(ausdruecklich angegebene Listen "holz" und "stein" haben Vorrang).
+Wandfarben werden nach Material sortiert: helle/farbige -> Verputz, dunkle Brauntoene -> Holz, gedeckte mittlere Toene -> Stein und Verputz
+(ausdruecklich angegebene Listen "holz" und "stein" haben Vorrang). Reihenfolge = Haeufigkeit: das Spiel waehlt vordere Farben oefter.
+"fassaden" darf je Gebaeudeart eine Liste sein (Mischung im Ort).
   python3 stil.py            alles pruefen und schreiben
   python3 stil.py --streng   bei Fehlern abbrechen statt die fehlerhaften Eintraege auszulassen"""
 import colorsys, glob, json, math, os, sys
@@ -25,8 +26,11 @@ def profil(p, where):
         f = {}
         for k, v in p['fassaden'].items():
             if k not in TYN: warn.append(f'{where}: unbekannte Gebaeudeart "{k}"'); continue
-            if v not in VARIANTEN: warn.append(f'{where}: unbekannte Fassadenart "{v}" bei {k}'); continue
-            f[k] = v
+            vs = v if isinstance(v, list) else [v]          # Liste = Mischung, das Spiel waehlt je Haus zufaellig (Wiederholung = haeufiger)
+            bad = [x for x in vs if x not in VARIANTEN]
+            if bad: warn.append(f'{where}: unbekannte Fassadenart {bad} bei {k}')
+            vs = [x for x in vs if x in VARIANTEN]
+            if vs: f[k] = vs[0] if len(vs) == 1 else vs
         if f: out['fassaden'] = f
     for k in ('laeden', 'dach'):
         cs = [c for c in (p.get(k) or []) if hexok(c)]
@@ -35,7 +39,9 @@ def profil(p, where):
     wand = [c for c in (p.get('wand') or []) if hexok(c if isinstance(c, str) else c.get('farbe', '') if isinstance(c, dict) else '')]
     wand = [c if isinstance(c, str) else c['farbe'] for c in wand]
     sort = {'putz': [], 'holz': [], 'stein': []}
-    for c in wand: sort[klasse(c)].append(c)
+    for c in wand:
+        k = klasse(c); sort[k].append(c)
+        if k == 'stein': sort['putz'].append(c)                    # gedeckte Toene taugen als Stein UND als grauer/gruenlicher Verputz
     for k in ('holz', 'stein'):
         if p.get(k): sort[k] = [c for c in p[k] if hexok(c)]
     if not sort['putz'] and wand: sort['putz'] = wand[:]          # nur Stein/Holz angegeben: als Verputzfarben trotzdem brauchbar

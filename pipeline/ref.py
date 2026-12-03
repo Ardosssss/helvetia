@@ -95,7 +95,7 @@ def cmd_laden(url, path): os.makedirs(os.path.dirname(os.path.abspath(path)), ex
 
 TYN = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune']
 VARIANTEN = ['putz', 'putz_glatt', 'altstadt', 'bemalt', 'laube', 'sandstein', 'kalkstein', 'riegel', 'chalet', 'holz_hell', 'holz_dunkel', 'schindel', 'engadin',
-             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune']
+             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def _buildings(ix, iz):
     import zlib, struct
@@ -138,7 +138,8 @@ def cmd_pruefe(path):
                 if not HEX.match(str(c)): errs.append(f'{where}.{k}: "{c}" ist keine Farbe #rrggbb')
         for k, v in (p.get('fassaden') or {}).items():
             if k not in TYN: errs.append(f'{where}.fassaden: unbekannte Gebaeudeart "{k}"')
-            if v not in VARIANTEN: errs.append(f'{where}.fassaden.{k}: unbekannte Fassadenart "{v}"')
+            for x in (v if isinstance(v, list) and v else [v]):
+                if x not in VARIANTEN: errs.append(f'{where}.fassaden.{k}: unbekannte Fassadenart "{x}"')
     for k in ('id', 'name', 'kanton'):
         if not d.get(k): errs.append(f'Feld "{k}" fehlt')
     if d.get('profil'): prof(d['profil'], 'profil')

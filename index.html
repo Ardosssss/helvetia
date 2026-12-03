@@ -511,7 +511,8 @@ const VARIANT = {
   stein: { mat: 'stein', gm: 'stein', sh: true, col: '#a29b8f' }, mediterran: { mat: 'putz', gm: 'putz', sh: true }, romand: { mat: 'putz', gm: 'putz', sh: true },
   gruenderzeit: { mat: 'putz', gm: 'stein', col: '#c9c2b2' }, hotel: { mat: 'putz', gm: 'putz' }, kirche: { mat: 'putz', gm: 'putz' },
   wohnblock: { mat: 'putz', gm: 'putz', photo: 1 }, buero: { mat: 'putz', gm: 'putz', photo: 2 }, industrie: { mat: 'putz', gm: 'putz', photo: 3 },
-  modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' }
+  modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
+  backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' }
 };
 const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c'];
 const SHUT3 = SHUT.map(C3);
@@ -540,6 +541,11 @@ function drawFacade(v, shut, ground) {
       g.fillStyle = gap; if (vertical) g.fillRect(p, y0, 1.6, y1 - y0); else g.fillRect(0, y0 + p, W, 1.6); } };
   const shingles = (y0, y1) => { g.fillStyle = '#e9e4da'; g.fillRect(0, y0, W, y1 - y0); for (let y = y0, r = 0; y < y1; y += 7, r++) for (let x = r % 2 ? -4 : 0; x < W; x += 8) { const l = 215 + rnd() * 35 | 0; g.fillStyle = `rgb(${l},${l - 3},${l - 8})`;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y); g.lineTo(x + 8, y + 6); g.arc(x + 4, y + 6, 4, 0, Math.PI); g.closePath(); g.fill(); g.strokeStyle = 'rgba(60,50,40,.35)'; g.lineWidth = .8; g.stroke(); } };
+  // Backstein/Klinker: Steine nehmen die Wandfarbe an, Fugen bleiben hell
+  const bricks = (y0, y1) => { g.fillStyle = '#ece6de'; g.fillRect(0, y0, W, y1 - y0);
+    for (let y = y0, r = 0; y < y1; y += 8, r++) for (let x = r % 2 ? -12 : 0; x < W; x += 24) { const l = 196 + rnd() * 59 | 0; g.fillStyle = `rgb(${l},${l - 5},${l - 9})`; g.fillRect(x + 1, y + 1, 22, 6); }
+    for (let y = y0, r = 0; y < y1; y += 8, r++) { R(0, y, W, 1, '#cbc4b8'); for (let x = r % 2 ? -12 : 0; x < W; x += 24) R(x, y, 1, 8, '#cbc4b8'); } };
+  const soldier = (x, y, w) => { R(x, y, w, 9, 'rgb(186,178,172)', false); for (let q = x; q <= x + w; q += 6) R(q, y, 1, 9, '#cbc4b8'); };
   // Fenster mit Rahmen, Sprossen, Läden, Gewände, Bogen
   const win = (x, y, w, h, o = {}) => { const fr = o.frame || '#f7f6f1', fw = o.fw || 3;
     if (o.surround) R(x - o.sw, y - o.sw, w + 2 * o.sw, h + 2 * o.sw + (o.sillH || 0), o.surround);
@@ -574,6 +580,9 @@ function drawFacade(v, shut, ground) {
     else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 16); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
       else { P(c => c.rect(40, 30, 36, fl - 30), '#5e3f26'); win(154, 38, 40, 46, { frame: '#f3f0e8', shut: SH, shutW: 15, lit: '#ffd9a0' }); } }
     else if (v === 'holz_dunkel' || v === 'stein') { rubble(0, H); P(c => c.rect(36, 34, 40, fl - 34), '#4a3020'); win(160, 46, 30, 34, { frame: '#d8d2c4', fw: 3, mull: 'none', surround: '#b9b2a4', sw: 5, shut: v === 'stein' ? SH : null, shutW: 14, lit: '#ffd9a0' }); }
+    else if (v === 'backstein') { bricks(0, H); soldier(12, 12, 104); win(16, 22, 96, 84, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0' }); soldier(152, 24, 60); P(c => c.rect(158, 34, 48, fl - 34), '#4a3a2c'); R(158, 34, 48, 4, 'rgba(0,0,0,.25)'); }
+    else if (v === 'fabrik') { plaster(0, H, 236); R(0, fl - 14, W, 14, 'rgb(200,195,186)', false); P(c => c.rect(22, 16, 124, fl - 16), '#4d524c'); for (let q = 22; q < 146; q += 15) R(q, 16, 2, fl - 16, '#3a3e3a'); R(22, 16, 124, 5, '#2f332f');
+      win(178, 28, 56, 64, { frame: '#59626a', fw: 3, mull: 'cross', trans: .5, lit: '#ffe2b0' }); }
     else if (v === 'modern') { plaster(0, H, 244); win(16, 20, 112, 92, { frame: '#3d4146', fw: 5, mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(162, 30, 44, fl - 30), '#3d4146'); R(168, 36, 32, 40, 'rgba(255,255,255,.18)'); }
     else { plaster(0, H, 236); win(20, 30, 90, 70, { frame: '#9aa0a6', mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(160, 34, 44, fl - 34), '#4a4f55'); }
     R(0, fl, W, 3, 'rgba(0,0,0,.18)', false);
@@ -616,6 +625,16 @@ function drawFacade(v, shut, ground) {
       for (let y = 0; y < H; y += 16) { R(0, y, 12, 8, '#9a978e'); R(244, y + 8, 12, 8, '#9a978e'); } }
     else if (v === 'stein') {
       rubble(0, H); per((ax, fy, k) => { win(ax + 46, fy + 36, 34, 44, { frame: '#e2ddd2', fw: 3, mull: 'cross', surround: '#c6bfb0', sw: 5, shut: SH, shutW: 16, lit: litK(k) }); }); }
+    else if (v === 'backstein') {
+      bricks(0, H); for (const fy of floors) R(0, fy + 121, W, 5, '#d6cfc2');
+      per((ax, fy, k) => { const x = ax + 40, y = fy + 26, w = 48, h = 72; soldier(x - 5, y - 11, w + 10); win(x, y, w, h, { frame: '#f2efe8', fw: 4, mull: 'cross', trans: .3, sill: '#d6cfc2', lit: litK(k) }); }); }
+    else if (v === 'fabrik') {
+      plaster(0, H, 238); for (const ax of axes) R(ax, 0, 10, H, 'rgb(222,218,208)', false);
+      per((ax, fy, k) => { const x = ax + 22, y = fy + 18, w = 84, h = 90, arc = c => { c.moveTo(x, y + h); c.lineTo(x, y + 12); c.quadraticCurveTo(x + w / 2, y - 6, x + w, y + 12); c.lineTo(x + w, y + h); c.closePath(); };
+        P(arc, '#34414b'); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(170,205,230,.35)'); gr.addColorStop(.7, 'rgba(170,205,230,0)'); g.fillStyle = gr; g.beginPath(); arc(g); g.fill();
+        if (litK(k)) { e.fillStyle = '#ffe2b0'; e.beginPath(); arc(e); e.fill(); }
+        for (let q = x + 12; q < x + w; q += 12) R(q, y + 4, 2, h - 4, '#5d666e'); for (let q = y + 16; q < y + h; q += 12) R(x, q, w, 2, '#5d666e');
+        P(c => { c.moveTo(x - 4, y + 12); c.quadraticCurveTo(x + w / 2, y - 12, x + w + 4, y + 12); }, '#cdc5b4', true, 5); R(x - 4, y + h, w + 8, 5, '#cdc5b4'); }); }
     else if (v === 'kirche') {
       plaster(0, H, 244); for (const ax of axes) { win(ax + 40, 36, 48, 190, { arch: true, frame: '#e9e5da', fw: 4, mull: 'v', surround: '#d8d2c4', sw: 6, lit: ax ? null : '#ffe2b0' }); R(ax, 0, 6, H, 'rgba(0,0,0,.05)', false); } }
     else if (v === 'modern') {
@@ -646,7 +665,7 @@ let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, 
 const STILDEF = { fass: VDEF.slice(), putz: null, holz: [], stein: [], laeden: [], dach: [], id: 'grund' };
 function compileProfile(p, parent) {
   const q = Object.assign({}, parent || STILDEF); q.fass = (parent || STILDEF).fass.slice();
-  if (p.fassaden) TYKEYS.forEach((k, i) => { if (p.fassaden[k] && VARIANT[p.fassaden[k]]) q.fass[i] = p.fassaden[k]; });
+  if (p.fassaden) TYKEYS.forEach((k, i) => { const f = p.fassaden[k]; if (Array.isArray(f)) { const ok = f.filter(v => VARIANT[v]); if (ok.length) q.fass[i] = ok.length > 1 ? ok : ok[0]; } else if (f && VARIANT[f]) q.fass[i] = f; });
   for (const k of ['putz', 'holz', 'stein', 'dach']) if (p[k] && p[k].length) q[k] = p[k].map(C3);
   if (p.laeden && p.laeden.length) q.laeden = p.laeden.slice();
   q.id = p.id || q.id; q.name = p.name || q.name; return q;
@@ -679,10 +698,14 @@ function landmarkNear(x, z, r) { let best = null, bd = r; for (let i = Math.floo
 // Aussehen eines Hauses: Fassadenart, Farbe der Obergeschosse und des Erdgeschosses (linear), Läden, Dachfarbe
 const _stOut = { up: '', gf: '', cu: [1, 1, 1], cg: [1, 1, 1], roof: null, lm: null };
 function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
-  const lm = bw ? landmarkAt(cx, cz, bw, bd) : null, st = styleAt(cx, cz), v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty], V = VARIANT[v] || VARIANT.putz;
-  const pick = (pal, s) => pal && pal.length ? pal[Math.min(pal.length - 1, s * pal.length | 0)] : null;
-  const shut = lm && lm.laeden ? lm.laeden : st.laeden && st.laeden.length ? st.laeden[Math.min(st.laeden.length - 1, seed2 * st.laeden.length | 0)] : null;
-  const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
+  const lm = bw ? landmarkAt(cx, cz, bw, bd) : null, st = styleAt(cx, cz);
+  let v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty];
+  if (typeof v !== 'string') v = v[Math.min(v.length - 1, (seed1 * 7.13 + seed2 * 3.71) % 1 * v.length | 0)];   // Mischung im Ort
+  const V = VARIANT[v] || VARIANT.putz;
+  // Listen sind nach Häufigkeit geordnet: vordere Einträge kommen öfter vor (s^1.5)
+  const pick = (pal, s) => pal && pal.length ? pal[Math.min(pal.length - 1, Math.pow(s, 1.5) * pal.length | 0)] : null;
+  const shut = lm && lm.laeden ? lm.laeden : pick(st.laeden, seed2);
+  const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : mat === 'ziegel' ? C3(V.col) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
   const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
   _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; return _stOut;
 }

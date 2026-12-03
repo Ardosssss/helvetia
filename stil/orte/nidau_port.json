@@ -5,48 +5,1484 @@
   "bereiche": [
     {
       "id": "nidau_stedtli",
-      "name": "Stedtli Nidau (Hauptstrasse)",
-      "mitte": [47.1258, 7.2405],
+      "name": "Stedtli Nidau (Hauptstrasse, Schulgasse)",
+      "mitte": [
+        47.1259,
+        7.2406
+      ],
+      "radius": 205,
+      "wand": [
+        "#ebe7de",
+        "#e0e0dc",
+        "#d6d1c6",
+        "#bec7bb",
+        "#e2d6d2",
+        "#d0a663",
+        "#cc6e5a",
+        "#d39a85",
+        "#e4dccb",
+        "#c8ced4"
+      ],
+      "stein": [
+        "#cdb58c",
+        "#c4ad88"
+      ],
+      "laeden": [
+        "#3e5444",
+        "#858b8c",
+        "#8e2a2a",
+        "#4f6f8a"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#7a6258",
+        "#6a4e44",
+        "#9a6a55",
+        "#4f5052"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "altstadt",
+        "altstadt": "altstadt",
+        "holzhaus": "altstadt",
+        "wohnblock": "altstadt",
+        "modernes_haus": "altstadt",
+        "buero": "altstadt",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "geschlossene Häuserzeilen beidseits der breiten Hauptstrasse zwischen Schloss und Kirche",
+        "farbiger Verputz: weiss, crème, hellgrau, salbeigrün, hellrosa, ocker, tomatenrot, lachs",
+        "Fenstergewände und Ecklisenen aus gelbem Hauterive-Kalkstein",
+        "meist dunkelgrüne Läden, daneben grau, rot, blau und rot-weiss geflammte Berner Läden",
+        "Läden im Erdgeschoss, Giebellukarnen auf braunroten Ziegeldächern; am Nordende Gründerzeitbauten mit Schiefer-Mansarddach",
+        "drei Brunnen in der Gassenmitte"
+      ]
+    },
+    {
+      "id": "nidau_moevenweg",
+      "name": "Eisenbahnersiedlung: gelbe Zeile Möwenweg 2–8",
+      "mitte": [
+        47.12565,
+        7.2424
+      ],
+      "radius": 30,
+      "wand": [
+        "#d39a40",
+        "#cf9238",
+        "#d6a04a",
+        "#d1983f"
+      ],
+      "laeden": [
+        "#3a4f47",
+        "#4a5a50"
+      ],
+      "dach": [
+        "#9a5a45",
+        "#8a5040",
+        "#a35a45"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "putz",
+        "modernes_haus": "putz"
+      },
+      "merkmale": [
+        "Reihenhauszeile der Eisenbahnersiedlung (1929) in kräftigem Safrangelb",
+        "dunkelgrüne Läden, rotbraune Ziegeldächer"
+      ]
+    },
+    {
+      "id": "nidau_eisenbahnersiedlung",
+      "name": "Eisenbahnersiedlung Hofmatten (1911–1929)",
+      "mitte": [
+        47.1266,
+        7.2429
+      ],
+      "radius": 130,
+      "wand": [
+        "#ece9e2",
+        "#e6e2d6",
+        "#efe6cf",
+        "#dc9f55",
+        "#d39a40",
+        "#dde3d8"
+      ],
+      "laeden": [
+        "#3a4f47",
+        "#5f8a8a",
+        "#4f6b4a"
+      ],
+      "dach": [
+        "#b0644c",
+        "#a35a45",
+        "#8a5040",
+        "#c07858"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Gartenstadt der Eisenbahner-Baugenossenschaft: Reihen-, Doppel- und Mehrfamilienhäuser 1911–1929",
+        "weisser Verputz mit ockergelben Ecken und Bändern, einzelne Zeilen ganz in Safrangelb",
+        "dunkelgrüne oder blaugrüne Läden, rote Fensterrahmen, mintgrün gestrichene Giebel",
+        "steile orangerote Ziegeldächer mit Krüppelwalm, Mansarden und Gauben"
+      ]
+    },
+    {
+      "id": "nidau_weyermatt",
+      "name": "Weyermatt (Villenquartier um 1900)",
+      "mitte": [
+        47.1258,
+        7.2369
+      ],
+      "radius": 170,
+      "wand": [
+        "#ece9e2",
+        "#e6dcc8",
+        "#efe3c4",
+        "#b47a5c",
+        "#e8e4dc",
+        "#d9cbb3"
+      ],
+      "laeden": [
+        "#6a8aa2",
+        "#3e5444",
+        "#7a4a3a"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#646b75",
+        "#7a4e40",
+        "#5c5f63"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "gruenderzeit",
+        "holzhaus": "riegel",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Villen und Mehrfamilienhäuser 1890–1910 in Gärten zwischen Stedtli und See",
+        "Heimatstil und Historismus: helle Putzfassaden, Backsteinrot, Riegel, Zierfriese, Holzveranden",
+        "hellblaue, dunkelgrüne oder braunrote Läden",
+        "Ziegel- und Schieferdächer mit Türmchen und Quergiebeln"
+      ]
+    },
+    {
+      "id": "nidau_seeufer",
+      "name": "Schlossmatte, Seeufer und Industrie am See",
+      "mitte": [
+        47.1268,
+        7.235
+      ],
+      "radius": 340,
+      "wand": [
+        "#ece9e3",
+        "#e2e3da",
+        "#d8d2c2",
+        "#cfcabb",
+        "#a9b8c4",
+        "#cfd0d5"
+      ],
+      "laeden": [
+        "#3e5444",
+        "#7d6a58"
+      ],
+      "dach": [
+        "#7a5446",
+        "#5a5c5e",
+        "#8a5a48",
+        "#6d6f70"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz_glatt",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Uhren- und Industriebauten des 20. Jahrhunderts (Alpha 1917/18, Progressia 1947/48, BKW 1952/53)",
+        "helle Putzfassaden mit Fensterbändern, hellblauer Fabrikbau an der Schloss-Strasse",
+        "Strandbäder im Stil des Neuen Bauens, Lago Lodge und Bootshafen an der Zihl"
+      ]
+    },
+    {
+      "id": "nidau_weidteile",
+      "name": "Weidteile (Hochhäuser 1960–1980)",
+      "mitte": [
+        47.1263,
+        7.2465
+      ],
+      "radius": 200,
+      "wand": [
+        "#e4e3de",
+        "#d6d7da",
+        "#e6dcc5",
+        "#cfcabd",
+        "#dcd5c8",
+        "#bfc0bf"
+      ],
+      "laeden": [
+        "#8a8f90",
+        "#6b4a32"
+      ],
+      "dach": [
+        "#6d6f70",
+        "#5a5c5e",
+        "#8a5a48"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Grossüberbauung Weidteile: Wohnhochhäuser (bis 18 Geschosse) und Scheibenblöcke der 1960er/70er-Jahre",
+        "helle Putz- und Betonfassaden mit Balkonbändern",
+        "Schulanlage Weidteile in Sichtbeton (1966–68)"
+      ]
+    },
+    {
+      "id": "nidau_lyss_strasse_ost",
+      "name": "Lyss-Strasse Ost und Guglerstrasse (Hochhäuser)",
+      "mitte": [
+        47.125,
+        7.2505
+      ],
+      "radius": 220,
+      "wand": [
+        "#e4e3de",
+        "#d6d7da",
+        "#e6dcc5",
+        "#cfcabd",
+        "#dcd5c8",
+        "#bfc0bf"
+      ],
+      "laeden": [
+        "#8a8f90",
+        "#6b4a32"
+      ],
+      "dach": [
+        "#6d6f70",
+        "#5a5c5e",
+        "#8a5a48"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Wohnhochhäuser mit 9–14 Geschossen an Lyss-, Biel- und Guglerstrasse (1960–1980)",
+        "helle Fassaden, Flachdächer"
+      ]
+    },
+    {
+      "id": "nidau_beunden",
+      "name": "Beunden (südlich des Kanals)",
+      "mitte": [
+        47.1202,
+        7.239
+      ],
+      "radius": 330,
+      "wand": [
+        "#e8e6e0",
+        "#dedad0",
+        "#e6dcc5",
+        "#d0d2d4",
+        "#eae2cf"
+      ],
+      "laeden": [
+        "#6b4a32",
+        "#8a8f90",
+        "#3e5444"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#6d6f70",
+        "#7a6258"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Wohnquartier südlich des Nidau-Büren-Kanals mit Hochhäusern (8–12 Geschosse) der 1970er-Jahre",
+        "dazwischen Mehrfamilienhäuser der 1950er-Jahre und Einfamilienhäuser"
+      ]
+    },
+    {
+      "id": "nidau",
+      "name": "Nidau (übrige Quartiere)",
+      "mitte": [
+        47.125,
+        7.241
+      ],
+      "radius": 850,
+      "wand": [
+        "#ece9e2",
+        "#e6dfd0",
+        "#e8e2cf",
+        "#dcdad4",
+        "#efe3c4",
+        "#d9cbb3",
+        "#dde3d8",
+        "#e2d3c8"
+      ],
+      "laeden": [
+        "#3e5444",
+        "#6b4a32",
+        "#858b8c"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#9a5e48",
+        "#6d6f70",
+        "#7a6258",
+        "#5a5c5e"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Kleinstadt am Ausfluss des Bielersees, mit Biel zusammengewachsen",
+        "Wohnquartiere mit hellen Putzbauten 1900–1970, grüne oder braune Läden",
+        "Hochhäuser der Hochkonjunktur, Gewerbe an Zihl und Nidau-Büren-Kanal"
+      ]
+    },
+    {
+      "id": "port_dorfkern",
+      "name": "Dorfkern Port (Lohngasse, Hauptstrasse Ost)",
+      "mitte": [
+        47.1165,
+        7.255
+      ],
+      "radius": 190,
+      "wand": [
+        "#ebe7de",
+        "#e6dcc8",
+        "#e2d3c8",
+        "#d9cbb3",
+        "#e8e4d8"
+      ],
+      "holz": [
+        "#7a6c60",
+        "#5e4a3c"
+      ],
+      "laeden": [
+        "#3e5444",
+        "#6b4a32",
+        "#a9b8c2"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#6e4a3c",
+        "#7a6258",
+        "#5a5c5e"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "riegel",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "kleiner alter Dorfkern an Lohngasse, Wehrstrasse und Hauptstrasse mit wenigen Höfen des 19. Jahrhunderts",
+        "weiss verputzte Wohnteile, Scheunen aus verwittertem Holz, grosse Ziegeldächer; Spittelbrunnen (1786)",
+        "Matthäuszentrum und Gemeindeverwaltung der 1960er/70er-Jahre, Hochhaus an der Wehrstrasse"
+      ]
+    },
+    {
+      "id": "port_spaers",
+      "name": "Gewerbezone Spärs",
+      "mitte": [
+        47.117,
+        7.2582
+      ],
+      "radius": 100,
+      "wand": [
+        "#a7a8ab",
+        "#c9cacb",
+        "#e4e3de",
+        "#8f9496"
+      ],
+      "laeden": [
+        "#8a8f90"
+      ],
+      "dach": [
+        "#7d8286",
+        "#6d6f70",
+        "#9a9c9e"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie"
+      },
+      "merkmale": [
+        "Gewerbehallen 1980–2020 mit Blech- und Metallfassaden",
+        "Fensterbänder, flache oder Shed-Dächer"
+      ]
+    },
+    {
+      "id": "port_jaeissberg",
+      "name": "Jäissberg-Hang (Einfamilienhausquartiere)",
+      "mitte": [
+        47.1125,
+        7.253
+      ],
+      "radius": 480,
+      "wand": [
+        "#ece9e2",
+        "#e8e2d2",
+        "#efe6cf",
+        "#dcdad4",
+        "#e6d7c3",
+        "#d0c4a3"
+      ],
+      "laeden": [
+        "#6b4a32",
+        "#8a8f90",
+        "#3e5444"
+      ],
+      "dach": [
+        "#7a6258",
+        "#8a5a48",
+        "#5a5c5e",
+        "#6d6f70"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "chalet",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Einfamilienhäuser 1960–2020 am Nordhang des Jäissbergs",
+        "helle Putzfassaden, braune Holzläden oder Rollläden, Satteldächer mit braunen Ziegeln oder Eternit",
+        "neue Überbauungen (Bellevuepark, Eichen- und Ahornstrasse) mit Flachdach und Attika"
+      ]
+    },
+    {
+      "id": "port_allmend",
+      "name": "Allmend und Neumatt (am Kanal)",
+      "mitte": [
+        47.119,
+        7.249
+      ],
+      "radius": 180,
+      "wand": [
+        "#e6e5e6",
+        "#d0c4a3",
+        "#ece9e2",
+        "#dcd5c8",
+        "#cfd0d5"
+      ],
+      "laeden": [
+        "#8a8f90",
+        "#6b4a32"
+      ],
+      "dach": [
+        "#6d6f70",
+        "#7a6258",
+        "#5a5c5e"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Wohnblöcke und Reihenhäuser 1980–2005 zwischen Hauptstrasse und Nidau-Büren-Kanal",
+        "Hochhaus Allmendstrasse 25 (11 Geschosse)",
+        "neuere Blöcke in Sandbeige und Weiss mit Flachdach und Attika"
+      ]
+    },
+    {
+      "id": "port_hueb",
+      "name": "Hueb (Friedhof und alte Höfe)",
+      "mitte": [
+        47.118,
+        7.244
+      ],
+      "radius": 180,
+      "wand": [
+        "#ebe7de",
+        "#e2dfdb",
+        "#e6dcc8",
+        "#d9cbb3"
+      ],
+      "holz": [
+        "#7a6c60",
+        "#5e4a3c"
+      ],
+      "laeden": [
+        "#a9b8c2",
+        "#3e5444",
+        "#6b4a32"
+      ],
+      "dach": [
+        "#6e4a3c",
+        "#8a5a48",
+        "#7a6258"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "riegel",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Friedhof Hueb mit ehemaliger Friedhofskapelle (1825/26), Abdankungshalle (um 1940) und Grabmal von Bundesrat Ulrich Ochsenbein",
+        "einzelne alte Höfe an Hauptstrasse, Huebstrasse und Allmendstrasse",
+        "Bellevuegut-Brunnen im Park"
+      ]
+    },
+    {
+      "id": "port_laengacker",
+      "name": "Längacker, Portmoos und Aalmatten (Nachkriegsquartier nördlich des Kanals)",
+      "mitte": [
+        47.1222,
+        7.2515
+      ],
       "radius": 230,
-      "wand": ["#ebe7de", "#e2e3df", "#d6d1c4", "#b3bcae", "#cc6e5a", "#d39a85", "#d0a663", "#e3dcdc", "#c9cdd0", "#e2d6c1"],
-      "stein": ["#c9b691", "#b9aa94"],
-      "laeden": ["#3e5444", "#8a8f90", "#6b2a30", "#3f6278"],
-      "dach": ["#8a5a48", "#7a6258", "#6a4e44", "#9a6a55"],
-      "fassaden": { "altes_wohnhaus": "altstadt", "altstadt": "altstadt", "buero": "altstadt", "wohnblock": "putz_glatt", "modernes_haus": "modern" },
-      "merkmale": ["geschlossene Häuserzeilen beidseits der breiten Hauptstrasse", "farbiger Verputz: weiss, crème, salbeigrün, rot, ocker, lachs", "gelbe Kalkstein-Fenstergewände, meist dunkelgrüne Läden", "Geschäfte im Erdgeschoss, Giebellukarnen auf braunroten Ziegeldächern"]
+      "wand": [
+        "#ece9e2",
+        "#efe6cf",
+        "#e8e2d2",
+        "#e6d7c3",
+        "#dcdad4",
+        "#f0e8d2"
+      ],
+      "laeden": [
+        "#6b4a32",
+        "#3e5444",
+        "#8a8f90"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#7a6258",
+        "#9a5e48",
+        "#6d6f70"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Wohnquartier 1946–1980 beidseits der Gemeindegrenze Nidau/Port, nördlich des Nidau-Büren-Kanals",
+        "kleine Ein- und Zweifamilienhäuser mit Satteldach, helle Putzfarben, braune oder grüne Holzläden",
+        "Gewerbehallen der 1960er/70er-Jahre an der Ringstrasse"
+      ]
+    },
+    {
+      "id": "port",
+      "name": "Port (übrige Quartiere)",
+      "mitte": [
+        47.1145,
+        7.2525
+      ],
+      "radius": 800,
+      "wand": [
+        "#ece9e2",
+        "#e8e2d2",
+        "#efe6cf",
+        "#dcdad4",
+        "#d0c4a3",
+        "#e6d7c3",
+        "#e2d3c8"
+      ],
+      "laeden": [
+        "#6b4a32",
+        "#8a8f90",
+        "#3e5444"
+      ],
+      "dach": [
+        "#7a6258",
+        "#8a5a48",
+        "#5a5c5e",
+        "#6d6f70"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": "putz",
+        "altstadt": "putz",
+        "holzhaus": "riegel",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": "industrie",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Vorortsgemeinde von Biel zwischen Nidau-Büren-Kanal und Jäissberg",
+        "überwiegend Ein- und Mehrfamilienhäuser 1945–2020 in hellen Putzfarben",
+        "Regulierwehr mit Schleuse am Kanal"
+      ]
     }
   ],
   "wahrzeichen": [
     {
       "name": "Schloss Nidau",
-      "lat": 47.127779, "lon": 7.240197,
+      "lat": 47.127779,
+      "lon": 7.240197,
       "kgs": 1119,
-      "fassade": "stein", "wand": "#ece9e1", "laeden": null, "dach": "#8a5040",
-      "notiz": "mächtiger weiss verputzter Bergfried mit Walmdach, Wassergraben, Schlossmuseum",
+      "fassade": "stein",
+      "wand": "#e4dacb",
+      "laeden": null,
+      "dach": "#9a5a48",
+      "notiz": "ehemalige Wasserburg: massiger Bergfried und Rundtürme aus hellem Kalk-Bruchstein, rote Zelt- und Kegeldächer; Schlossmuseum",
       "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Nidau_Schlosspark.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Schloss Nidau, Osttrakt",
+      "lat": 47.127617,
+      "lon": 7.24048,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#d3cdc2",
+      "laeden": "#7a2e28",
+      "dach": "#7a5a4a",
+      "notiz": "langer Ostflügel an der Hauptstrasse (Hauptstrasse 2, KGS-Punkt): grau verputztes Bruchsteinmauerwerk, dunkelrote Läden, Rundbogentor mit Holztor, breites Walmdach; am Südende schlanker Rundturm mit hohem Spitzhelm",
+      "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Nidau_total.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Schloss Nidau, Rundturm",
+      "lat": 47.127939,
+      "lon": 7.240362,
+      "kgs": null,
+      "fassade": "stein",
+      "wand": "#ddd5c8",
+      "laeden": null,
+      "dach": "#9a5a48",
+      "notiz": "runder Schlossturm an der Nordostecke (Hauptstrasse 4), heller Kalk-Bruchstein, hohes rotbraunes Kegeldach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Nidau_entrée_du_château.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Schloss Nidau, Westtrakt (Regierungsstatthalteramt)",
+      "lat": 47.127693,
+      "lon": 7.239823,
+      "kgs": null,
+      "fassade": "stein",
+      "wand": "#d8cfc0",
+      "laeden": null,
+      "dach": "#8a5040",
+      "notiz": "Schlossflügel gegen den Schlosspark (Hauptstrasse 8): Ringmauer mit runden Schalentürmen aus hellem Bruchstein, rotbraune Ziegeldächer; Hofseite weiss mit Holzlauben",
+      "foto": "https://commons.wikimedia.org/wiki/File:Nidau_arrière_du_château.jpg",
       "sicherheit": "mittel"
     },
     {
       "name": "Rathaus Nidau",
-      "lat": 47.125656, "lon": 7.240198,
+      "lat": 47.125656,
+      "lon": 7.240198,
       "kgs": 8982,
-      "fassade": "kalkstein", "wand": "#c4b49c", "laeden": null, "dach": "#7a5a4a",
-      "notiz": "klassizistischer Bau aus gelblichem Kalkstein, Mansarddach mit zwei Lukarnen",
+      "fassade": "kalkstein",
+      "wand": "#cdb08a",
+      "laeden": null,
+      "dach": "#7a5a4a",
+      "notiz": "Rathaus aus gelbem Hauterive-Kalkstein, Rundbogenfenster im Erdgeschoss, Maskaron-Schlusssteine, zwei Giebellukarnen im Dach",
       "foto": "https://commons.wikimedia.org/wiki/File:Rathaus-Nidau.jpg",
-      "sicherheit": "mittel"
+      "sicherheit": "hoch"
     },
     {
       "name": "Reformierte Kirche Nidau",
-      "lat": 47.125084, "lon": 7.24033,
+      "lat": 47.125084,
+      "lon": 7.24033,
       "kgs": null,
-      "fassade": "kirche", "wand": "#e6e5df", "laeden": null, "dach": "#7a4a30",
-      "notiz": "weiss verputzt mit gelben Steingewänden, Turm mit Uhr und grauem Spitzhelm",
+      "fassade": "kirche",
+      "wand": "#e6e5df",
+      "laeden": null,
+      "dach": "#7a4a30",
+      "notiz": "Kirche 1678–1682, weiss verputzt mit gelben Kalksteingewänden, Turm mit Uhr und grünlich-grauem Spitzhelm",
       "foto": "https://commons.wikimedia.org/wiki/File:Kirche_Nidau_01_10.jpg",
       "sicherheit": "hoch"
+    },
+    {
+      "name": "Beinhauskapelle St. Nikolaus",
+      "lat": 47.125135,
+      "lon": 7.240005,
+      "kgs": null,
+      "fassade": "kirche",
+      "wand": "#e6e2d6",
+      "laeden": null,
+      "dach": "#7a4a30",
+      "notiz": "spätgotische ehemalige Frühmess- und Beinhauskapelle (Mitte 15. Jh.) neben der Kirche, weiss mit Spitzbogenfenster und Walmdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Kirche_Nidau_01_10.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Gemeindeverwaltung Nidau",
+      "lat": 47.124885,
+      "lon": 7.24045,
+      "kgs": null,
+      "fassade": "putz_glatt",
+      "wand": "#dcb59b",
+      "laeden": null,
+      "dach": "#7a5a4a",
+      "notiz": "ehemaliges Schulhaus (1865–1867), apricotfarbener Verputz, Erdgeschoss mit grauen Sandsteinbögen, flaches Walmdach, Brunnen davor",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-2.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ziegelhüttenturm",
+      "lat": 47.124174,
+      "lon": 7.238718,
+      "kgs": 1121,
+      "fassade": "stein",
+      "wand": "#c2baa9",
+      "laeden": null,
+      "dach": "#5f5d5a",
+      "notiz": "runder Turm der ehemaligen Stadtbefestigung aus Bruchsteinmauerwerk mit spitzem Kegeldach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Turm_der_ehemaligen_Stadtbefestigung_Nidau_Sicht_von_Süden.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Strandbad Biel",
+      "lat": 47.129863,
+      "lon": 7.235491,
+      "kgs": 9034,
+      "fassade": "modern",
+      "wand": "#f2f1ed",
+      "laeden": null,
+      "dach": "#8a8c8e",
+      "notiz": "Strandbad im Stil des Neuen Bauens: weisse, flach gedeckte Garderobentrakte, runder Kiosk mit gelben Stützen, rote Kabinentüren",
+      "foto": "https://commons.wikimedia.org/wiki/File:Strandbad_Biel_Weg.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Strandbad Nidau",
+      "lat": 47.125318,
+      "lon": 7.231588,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#ecedee",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "Badepavillons von 1956, weiss verkleidet mit gelb-blauen Streifen, flache Satteldächer",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Erlenweg-40.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Lago Lodge",
+      "lat": 47.129045,
+      "lon": 7.23774,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#e2e3da",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "weisses Hostel mit Brauerei am Barkenhafen, Gartenwirtschaft unter Bäumen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lago_Lodge.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Restaurant Stadthaus",
+      "lat": 47.126306,
+      "lon": 7.239951,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#cfcdca",
+      "laeden": null,
+      "dach": "#4f5052",
+      "notiz": "Gründerzeitbau 1893/94, hellgrau verputzt mit Steingewänden, Mansarddach in Schiefer",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-18.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 12",
+      "lat": 47.126672,
+      "lon": 7.239965,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#e4dccb",
+      "laeden": null,
+      "dach": "#47484a",
+      "notiz": "crèmegelbes Wohn- und Geschäftshaus vor 1900, Mansarddach mit Lukarnen, Markisen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-12-14.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 14",
+      "lat": 47.126594,
+      "lon": 7.239923,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#e2e2df",
+      "laeden": null,
+      "dach": "#47484a",
+      "notiz": "weisses Wohn- und Geschäftshaus vor 1900, Mansarddach mit Lukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-12-14.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 9",
+      "lat": 47.126715,
+      "lon": 7.240501,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#e6dcc8",
+      "laeden": "#5e3f30",
+      "dach": "#7a4e40",
+      "notiz": "Heimatstil-Wohnhaus (1909), beige verputzt, Ecktürmchen mit Spitzhelm",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-9.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hauptstrasse 13",
+      "lat": 47.126355,
+      "lon": 7.240411,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#e0deda",
+      "laeden": "#8a5a3e",
+      "dach": "#7a6258",
+      "notiz": "weisses Eckhaus mit rostbraunen Läden, gelben Steingewänden und Erker",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-13.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Sässhaus Kloster Gottstatt",
+      "lat": 47.126222,
+      "lon": 7.240359,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#dcdbd6",
+      "laeden": null,
+      "dach": "#7a6258",
+      "notiz": "breiter Altstadtbau, hellgrau verputzt, Fenster mit graugrünen Rahmen ohne Läden, Geschäfte mit roten Markisen im Erdgeschoss",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-15.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hauptstrasse 21",
+      "lat": 47.126014,
+      "lon": 7.24047,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#e4dfe1",
+      "laeden": "#3f6278",
+      "dach": "#7a6258",
+      "notiz": "hellrosa-weiss verputzt, petrolblaue Läden, Erdgeschoss mit Rundbögen aus gelbem Kalkstein",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-21.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 23",
+      "lat": 47.125923,
+      "lon": 7.240485,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#cc6e5a",
+      "laeden": "#3e5444",
+      "dach": "#7a6258",
+      "notiz": "Haus von 1668, tomatenroter Verputz mit dunkelgrünen Läden",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-23.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 27",
+      "lat": 47.125848,
+      "lon": 7.240489,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#a9b4a8",
+      "laeden": "#3e5444",
+      "dach": "#6a5a56",
+      "notiz": "salbeigrün verputzt, dunkelgrüne Läden, gelbe Steingewände, drei Giebellukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-27.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ehemaliges Zunfthaus",
+      "lat": 47.125707,
+      "lon": 7.240009,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#c9c3ba",
+      "laeden": "#858b8c",
+      "dach": "#7a6258",
+      "notiz": "Zunfthaus 1743/44, graubeige verputzt mit gelben Steingewänden, graue Läden, Rundbogenportal (Apotheke)",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-30.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Restaurant Kreuz",
+      "lat": 47.125656,
+      "lon": 7.240867,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#c4684f",
+      "laeden": "#858b8c",
+      "dach": "#7a6258",
+      "notiz": "Gasthaus 17./18. Jh., ziegelroter Verputz mit grauen Läden",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-33.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 35",
+      "lat": 47.125576,
+      "lon": 7.24077,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#cfa663",
+      "laeden": "#6e2a30",
+      "dach": "#7a6258",
+      "notiz": "ockergelb verputzt, bordeauxrote Läden, Durchgang mit Rundbogen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-35.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 40",
+      "lat": 47.125411,
+      "lon": 7.240276,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#e4e7ec",
+      "laeden": "#55667e",
+      "dach": "#7a6258",
+      "notiz": "breites weisses Haus (16./17. Jh.) mit stahlblauen Läden, Drogerie im Erdgeschoss",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-40.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hauptstrasse 45",
+      "lat": 47.125369,
+      "lon": 7.241091,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#d6b47c",
+      "laeden": "#8a5a30",
+      "dach": "#7a5a50",
+      "notiz": "niedriges ockergelbes Haus aus den 1520er-Jahren mit braunen Läden, Kiosk",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-45.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Restaurant zum Sternen",
+      "lat": 47.125186,
+      "lon": 7.241123,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#d39a85",
+      "laeden": "#2e4a44",
+      "dach": "#6a5a56",
+      "notiz": "Gasthaus von 1825, lachsroter Verputz, dunkelgrüne Läden, türkisgrüne Markisen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-51.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Restaurant Löwen",
+      "lat": 47.124668,
+      "lon": 7.240991,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#c3cbc1",
+      "laeden": "#a3282a",
+      "dach": "#7a6258",
+      "notiz": "Gasthaus 17./18. Jh., blassgrün verputzt mit leuchtend roten Läden und Giebellukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-69.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptstrasse 73",
+      "lat": 47.124531,
+      "lon": 7.241208,
+      "kgs": null,
+      "fassade": "laube",
+      "wand": "#ebebea",
+      "laeden": "#3e5444",
+      "dach": "#8a5a48",
+      "notiz": "weisser Mehrzweckbau mit hölzerner Erdgeschosslaube, dunkelgrünen Läden und Eckpavillon mit Walmdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-73.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Schulgasse 3",
+      "lat": 47.124619,
+      "lon": 7.240549,
+      "kgs": null,
+      "fassade": "altstadt",
+      "wand": "#dccdcb",
+      "laeden": "#2f5a80",
+      "dach": "#7a6258",
+      "notiz": "hellrosa verputzt mit kräftig blauen Läden",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-3.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Villa Hauptstrasse 78",
+      "lat": 47.122662,
+      "lon": 7.241803,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#ddd3ba",
+      "laeden": "#3e5444",
+      "dach": "#5f5a58",
+      "notiz": "Villa von 1899/1900, gelblich verputzt mit Treppengiebel und Erker",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Hauptstrasse-78.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Werk 1 der Alpha AG",
+      "lat": 47.126665,
+      "lon": 7.237082,
+      "kgs": null,
+      "fassade": "putz_glatt",
+      "wand": "#a9b8c4",
+      "laeden": null,
+      "dach": "#7a5446",
+      "notiz": "hellblau verputzter Fabrikbau (1917/18) mit fünf Lukarnen auf rotbraunem Walmdach und Rundbogenportal",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schlossstrasse-15-Alpha.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Zählerwerkstätte BKW",
+      "lat": 47.12866,
+      "lon": 7.238025,
+      "kgs": null,
+      "fassade": "buero",
+      "wand": "#cfcabb",
+      "laeden": null,
+      "dach": "#5a4a44",
+      "notiz": "Werkstattbau 1952/53, beige mit durchgehenden Fensterbändern, flaches Walmdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Dr.Schneiderstrasse-14.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ehemalige Zifferblattfabrik Progressia",
+      "lat": 47.124438,
+      "lon": 7.233619,
+      "kgs": null,
+      "fassade": "putz_glatt",
+      "wand": "#ece9e3",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "weisser Fabrikbau 1947/48 mit abgerundetem, verglastem Treppenturm",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Egliweg-10.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Villa Sutter",
+      "lat": 47.126171,
+      "lon": 7.238333,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#b47a5c",
+      "laeden": null,
+      "dach": "#7a4e40",
+      "notiz": "Villa von 1900 mit backsteinroter Fassade, Zierfriesen, Steingewänden und Holzveranda",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Weyermattstrasse-12-VillaSutter.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Villa La Pelouse",
+      "lat": 47.125663,
+      "lon": 7.236304,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#ecebe6",
+      "laeden": null,
+      "dach": "#646b75",
+      "notiz": "weisse Villa 1904/05 mit Backsteingiebel, Zierwerk und Schieferdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Nidau_-_Villa_La_Pelouse.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Weyermattstrasse 41/43",
+      "lat": 47.12563,
+      "lon": 7.235961,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#e6dfca",
+      "laeden": "#6a9ab8",
+      "dach": "#6a5a56",
+      "notiz": "Doppel-Mehrfamilienhaus 1906/07 im Jugendstil, crèmefarben mit hellblauen Läden, rotbraunem Zierwerk und Türmchen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Weyermattstrasse-41-43.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Weyermattstrasse 24",
+      "lat": 47.125975,
+      "lon": 7.237015,
+      "kgs": null,
+      "fassade": "riegel",
+      "wand": "#c98a6c",
+      "laeden": null,
+      "dach": "#6a5a56",
+      "notiz": "Wohnhaus von 1896, Riegelbau mit orangeroter Ausfachung und verziertem Chaletgiebel",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Weyermattstrasse-24.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Villa mit Käsekeller",
+      "lat": 47.124783,
+      "lon": 7.236433,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#e3e3e4",
+      "laeden": "#3e5444",
+      "dach": "#8a5a48",
+      "notiz": "weisse Villa (1909) im Berner Landhausstil mit Krüppelwalmdach und rotbraunen Holztoren des ehemaligen Käsekellers",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-dr.Schneiderstrasse-104.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Villa Oberer Kanalweg 16",
+      "lat": 47.124002,
+      "lon": 7.233404,
+      "kgs": null,
+      "fassade": "gruenderzeit",
+      "wand": "#e8e8e8",
+      "laeden": null,
+      "dach": "#5f646b",
+      "notiz": "weisse Villa von 1901 mit Schiefer-Pyramidendach und Lukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-ObererKanalweg-16.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hochhaus Lyss-Strasse 11",
+      "lat": 47.126221,
+      "lon": 7.245765,
+      "kgs": null,
+      "fassade": "wohnblock",
+      "wand": "#cfd0d5",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "18-geschossiges Wohnhochhaus der 1960er-Jahre, hellgrau mit Fensterbändern",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lyss-Strasse_11-13.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hochhaus Lyss-Strasse 13",
+      "lat": 47.126384,
+      "lon": 7.245799,
+      "kgs": null,
+      "fassade": "wohnblock",
+      "wand": "#cfd0d5",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "18-geschossiges Wohnhochhaus der 1960er-Jahre, Zwilling von Nr. 11",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lyss-Strasse_11-13.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Primarschule Weidteile",
+      "lat": 47.125162,
+      "lon": 7.246062,
+      "kgs": null,
+      "fassade": "buero",
+      "wand": "#a3a4a4",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "Klassentrakt 1966–68 in Sichtbeton mit grossen Fensterflächen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Weidteile-36.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ruferheim",
+      "lat": 47.119679,
+      "lon": 7.244221,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#e6e4df",
+      "laeden": "#77857a",
+      "dach": "#8a5a48",
+      "notiz": "Altersheim im ehemaligen Landsitz von 1794/95: weiss verputzt, gelbe Steingewände, graugrüne Läden, Mansardlukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Nidau-Allmendweg-50.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Regulierwehr Port",
+      "lat": 47.118754,
+      "lon": 7.257118,
+      "kgs": null,
+      "fassade": "industrie",
+      "wand": "#c4c0b6",
+      "laeden": null,
+      "dach": "#7d8286",
+      "notiz": "Regulierwehr 1936–1939 über den Nidau-Büren-Kanal: Betonpfeiler mit grauen Stahlaufbauten, Widerlager aus Kalkstein-Quadern, Schiffsschleuse",
+      "foto": "https://commons.wikimedia.org/wiki/File:Regulierwehr_Port01_08.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Matthäuszentrum Port",
+      "lat": 47.117256,
+      "lon": 7.255528,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#e3ded3",
+      "laeden": null,
+      "dach": "#4a3a33",
+      "notiz": "kirchliches Zentrum der reformierten Kirchgemeinde Nidau: weiss verputzt, steiles asymmetrisches Satteldach, Uhrtürmchen, grosse Fenster mit Holzrahmen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Mathäus-Zentrum.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ehemalige Friedhofskapelle Port",
+      "lat": 47.117172,
+      "lon": 7.242957,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#e2dfdb",
+      "laeden": "#a9b8c2",
+      "dach": "#6e4a3c",
+      "notiz": "kleiner Bau von 1825/26, weiss verputzt, steiles Walmdach, hellgraue Läden, Holzgiebel",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Port-Friedhofskapelle.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Abdankungshalle Port",
+      "lat": 47.118209,
+      "lon": 7.243074,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#e8e8e6",
+      "laeden": null,
+      "dach": "#7d8286",
+      "notiz": "weisse Abdankungshalle (um 1940) mit ovalem Flugdach auf schlanken Stützen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Port-Abdankungshalle.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hochhaus Wehrstrasse 6",
+      "lat": 47.117853,
+      "lon": 7.255794,
+      "kgs": null,
+      "fassade": "wohnblock",
+      "wand": "#e6e5e2",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "10-geschossiges weisses Wohnhochhaus der 1960er-Jahre beim Regulierwehr",
+      "foto": "https://commons.wikimedia.org/wiki/File:Regulierwehr_Port02_08.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hochhaus Allmendstrasse 25",
+      "lat": 47.11883,
+      "lon": 7.249311,
+      "kgs": null,
+      "fassade": "wohnblock",
+      "wand": "#e4e3de",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "11-geschossiges Wohnhochhaus der 1970er-Jahre",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Gemeindeverwaltung Port",
+      "lat": 47.11695,
+      "lon": 7.255213,
+      "kgs": null,
+      "fassade": "buero",
+      "wand": "#e4e2dc",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "Gemeindehaus der 1960er-Jahre an der Lohngasse 12",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Schulhaus Port",
+      "lat": 47.115071,
+      "lon": 7.251339,
+      "kgs": null,
+      "fassade": "putz_glatt",
+      "wand": "#e8e4da",
+      "laeden": null,
+      "dach": "#8a5a48",
+      "notiz": "Schulhaus von 1956 am Schulweg",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Schulanlage Port, Hallentrakt",
+      "lat": 47.1146,
+      "lon": 7.251024,
+      "kgs": null,
+      "fassade": "buero",
+      "wand": "#e2e0da",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "grosser, niedriger Schul- und Hallentrakt am Schulweg",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Villa Waldrain 8",
+      "lat": 47.109629,
+      "lon": 7.251277,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#ecebe6",
+      "laeden": null,
+      "dach": "#6d6f70",
+      "notiz": "Villa von 1965/66 (Bauinventar) am Jäissberg-Hang",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Bauernhaus Hauptstrasse 14",
+      "lat": 47.116678,
+      "lon": 7.253045,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#ebe7de",
+      "laeden": "#3e5444",
+      "dach": "#8a5a48",
+      "notiz": "grösstes altes Haus des Dorfkerns (vor 1919), dreigeschossig",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Hauptstrasse 12 (Port)",
+      "lat": 47.116674,
+      "lon": 7.253657,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#e6dcc8",
+      "laeden": "#6b4a32",
+      "dach": "#8a5a48",
+      "notiz": "altes Wohnhaus vor 1919 im Dorfkern",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Lohngasse 2",
+      "lat": 47.117538,
+      "lon": 7.255986,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#ebe7de",
+      "laeden": "#6b4a32",
+      "dach": "#6e4a3c",
+      "notiz": "altes Bauernhaus vor 1919 beim Spittelbrunnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:2020-Port-Spittelbrunnen.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Lohngasse 7",
+      "lat": 47.117131,
+      "lon": 7.256566,
+      "kgs": null,
+      "fassade": "riegel",
+      "wand": "#e6dcc8",
+      "laeden": "#6b4a32",
+      "dach": "#6e4a3c",
+      "notiz": "altes Bauernhaus vor 1919 an der Lohngasse",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Hüeblistrasse 1",
+      "lat": 47.115888,
+      "lon": 7.255666,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#ebe7de",
+      "laeden": "#3e5444",
+      "dach": "#8a5a48",
+      "notiz": "Wohnhaus von 1899 im Dorfkern",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Hauptstrasse 61 (Port)",
+      "lat": 47.117069,
+      "lon": 7.244997,
+      "kgs": null,
+      "fassade": "putz",
+      "wand": "#ebe7de",
+      "laeden": "#6b4a32",
+      "dach": "#8a5a48",
+      "notiz": "altes Wohnhaus vor 1919 an der Hauptstrasse West",
+      "foto": "",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [
     "https://commons.wikimedia.org/wiki/Category:Nidau",
+    "https://commons.wikimedia.org/wiki/Category:Port_BE",
+    "https://de.wikipedia.org/wiki/Schloss_Nidau",
+    "https://commons.wikimedia.org/wiki/Category:Schloss_Nidau",
+    "https://commons.wikimedia.org/wiki/Category:Cultural_properties_of_local_significance_in_Port",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturgüter_in_Nidau",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturgüter_in_Port",
+    "https://de.wikipedia.org/wiki/Port_BE",
+    "https://www.port.ch/geschichtefs",
+    "https://www.port.ch/matthaeuszentrum",
+    "https://www.nidau.ch",
+    "https://www.babs.admin.ch/de/kulturgueterschutz (KGS 1119, 1121, 8982, 9034)",
+    "https://www.housing-stat.ch (Gebäude- und Wohnungsregister: Adressen, Bauperioden, Geschosse)",
     "https://www.wikidata.org/wiki/Q13209",
     "https://www.wikidata.org/wiki/Q68197"
   ]

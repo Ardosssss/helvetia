@@ -1,0 +1,764 @@
+{
+ "id": "lyssach",
+ "name": "Lyssach",
+ "kanton": "BE",
+ "bereiche": [
+  {
+   "id": "lyssach_gemeinde",
+   "name": "Lyssach (übriges Dorf, Bahnhof, Ränder)",
+   "mitte": [
+    47.0651,
+    7.5819
+   ],
+   "radius": 1150,
+   "wand": [
+    "#f3efe8",
+    "#f6f3ee",
+    "#f0ece4",
+    "#e9e0cf",
+    "#ddd9d1",
+    "#d9cfc6",
+    "#efe3c4",
+    "#e6d2bf"
+   ],
+   "holz": [
+    "#9a7a56",
+    "#aca38e",
+    "#a58460",
+    "#a8744f",
+    "#a0613a",
+    "#86684a",
+    "#c9c4b4"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#2f5a3a",
+    "#6b4a33",
+    "#8a8f87"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#3e3b37",
+    "#6c6566",
+    "#7a4a3a",
+    "#a0574a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "holz_hell",
+    "holzhaus": "holz_hell",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndorf am Südrand der Emmeebene, ISOS-Ortsbild; keine eigene Kirche (Kirchgemeinde Kirchberg)",
+    "zwischen den alten Höfen Einfamilienhäuser seit 1970: weiss, hellgrau, beige",
+    "Dächer halb rotbraune Ziegel, halb anthrazit (Eternit/Betonziegel)",
+    "Bahnhof: langer niedriger Stationsbau direkt am Gleis (Luftbild), das alte hölzerne Stationsgebäude steht nicht mehr"
+   ]
+  },
+  {
+   "id": "lyssach_dorfkern",
+   "name": "Dorfkern an der Dorfstrasse",
+   "mitte": [
+    47.0676,
+    7.577
+   ],
+   "radius": 380,
+   "wand": [
+    "#f2eee6",
+    "#ece6d8",
+    "#e8dfcc",
+    "#dcd8cf"
+   ],
+   "holz": [
+    "#9a7a56",
+    "#aca38e",
+    "#a58460",
+    "#a8744f",
+    "#8c6c4c",
+    "#c9c4b4",
+    "#a0613a",
+    "#7d6046"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#2f5a3a",
+    "#7b8a7c",
+    "#6b4a33"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7a4535",
+    "#5c4538",
+    "#4f413b",
+    "#5c5a5e",
+    "#9a5a42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "holz_hell",
+    "altstadt": "holz_hell",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune",
+    "industrie": "scheune",
+    "modernes_haus": "modern",
+    "wohnblock": "putz_glatt",
+    "buero": "putz_glatt"
+   },
+   "merkmale": [
+    "Strassendorf entlang der Dorfstrasse mit offenem Dorfbach (ISOS)",
+    "grosse Berner Bauernhäuser 18./19. Jh. (ältestes 1702) mit Walm- oder Dreiviertelwalmdach und Ründi",
+    "Holzfronten naturbraun, silbergrau verwittert (Rapsfeld-Foto: #aca38e), hellgrau oder orangebraun gestrichen (Perron-Foto: #a8744f); viele Fenster mit weissen Rahmen und grünen Läden",
+    "Stöckli, Wohnstock (1785), Speicher und Ofenhäuser; einzelne Riegelbauten (Bauernhaus mit Schmiede 1872)",
+    "riesige rotbraune bis dunkelbraune Ziegeldächer, Bauerngärten, Obstbäume"
+   ]
+  },
+  {
+   "id": "lyssach_dorfteil_sued",
+   "name": "Alter Dorfteil Süd (Hubelsgasse, Ramsiweg, Bahnhof)",
+   "mitte": [
+    47.0639,
+    7.579
+   ],
+   "radius": 170,
+   "wand": [
+    "#f2eee6",
+    "#ece6d8",
+    "#e8dfcc",
+    "#dcd8cf"
+   ],
+   "holz": [
+    "#a8744f",
+    "#aca38e",
+    "#9a7a56",
+    "#a58460",
+    "#8c6c4c",
+    "#c9c4b4",
+    "#7d6046"
+   ],
+   "laeden": [
+    "#2f5a3a",
+    "#4f6b4a",
+    "#6b4a33"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#5c5a5e",
+    "#7a4535",
+    "#6c6566",
+    "#5c4538"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "holz_hell",
+    "altstadt": "holz_hell",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune",
+    "industrie": "scheune",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "südlicher Teil des alten Strassendorfs beim Bahnhof: 9 grosse alte Wohnbauten in Bauernhaus-Grösse und rund 17 Scheunen (Gebäudedaten), die ausserhalb des Dorfkern-Kreises lagen",
+    "Bauernhäuser mit Holzfronten, z. B. orangebraun mit dunkelgrünen Läden (Foto vom Perron 2012); Fassaden sonst typisch, nicht einzeln belegt",
+    "Dächer teils Ziegel, teils graues Eternit (Luftbild)"
+   ]
+  },
+  {
+   "id": "lyssach_kirchbergstrasse",
+   "name": "Wohnquartier Kirchbergstrasse/Wiesenweg",
+   "mitte": [
+    47.0672,
+    7.581
+   ],
+   "radius": 130,
+   "wand": [
+    "#f3efe8",
+    "#f6f3ee",
+    "#f0ece4",
+    "#e3ddd3",
+    "#efe3c4",
+    "#d6d2cb",
+    "#e6d2bf"
+   ],
+   "holz": [
+    "#9a7a56",
+    "#8b3a30"
+   ],
+   "laeden": [
+    "#6b4a33",
+    "#8a8f87",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#3e3b37",
+    "#8a4a35",
+    "#6c6566",
+    "#a0574a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "modernes_haus": "modern",
+    "holzhaus": "holz_hell",
+    "altstadt": "holz_hell",
+    "wohnblock": "putz_glatt"
+   },
+   "merkmale": [
+    "Einfamilienhäuser 1970–2000 mit Satteldach",
+    "Wände weiss, beige, hellgrau; Dächer anthrazit oder rotbraun"
+   ]
+  },
+  {
+   "id": "lyssach_hausmatte",
+   "name": "Wohnquartier Hausmatte/Zelgliweg",
+   "mitte": [
+    47.0699,
+    7.5803
+   ],
+   "radius": 140,
+   "wand": [
+    "#f3efe8",
+    "#f6f3ee",
+    "#f0ece4",
+    "#e3ddd3",
+    "#efe3c4",
+    "#d6d2cb",
+    "#e6d2bf"
+   ],
+   "holz": [
+    "#9a7a56",
+    "#8b3a30"
+   ],
+   "laeden": [
+    "#6b4a33",
+    "#8a8f87",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#3e3b37",
+    "#8a4a35",
+    "#6c6566",
+    "#a0574a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "modernes_haus": "modern",
+    "holzhaus": "holz_hell",
+    "altstadt": "holz_hell",
+    "wohnblock": "putz_glatt"
+   },
+   "merkmale": [
+    "neuere Einfamilienhäuser am Nordrand",
+    "Wände weiss, beige, hellgrau"
+   ]
+  },
+  {
+   "id": "lyssach_lindenmatte",
+   "name": "Wohnquartier Lindenmatte/Brunnacker (Burgdorfstrasse)",
+   "mitte": [
+    47.0646,
+    7.5843
+   ],
+   "radius": 220,
+   "wand": [
+    "#f3efe8",
+    "#f6f3ee",
+    "#f0ece4",
+    "#e9e0cf",
+    "#ddd9d1",
+    "#efe3c4",
+    "#d9cfc6",
+    "#d8cfc0"
+   ],
+   "holz": [
+    "#8b3a30",
+    "#9a7a56",
+    "#86684a"
+   ],
+   "laeden": [
+    "#6b4a33",
+    "#8a8f87",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#3e3b37",
+    "#8a4a35",
+    "#6c6566",
+    "#a0574a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "holzhaus": "holz_hell",
+    "altstadt": "holz_hell"
+   },
+   "merkmale": [
+    "kleine Mehrfamilienhäuser und Reihenhäuser der 1970er/80er Jahre, Einfamilienhäuser",
+    "einzelne Reihenhäuser mit ochsenblutroten Holzfassaden"
+   ]
+  },
+  {
+   "id": "lyssach_schachen",
+   "name": "Schachen (Höfe gegen die Emme)",
+   "mitte": [
+    47.0725,
+    7.5895
+   ],
+   "radius": 180,
+   "wand": [
+    "#f2eee6",
+    "#ece6d8",
+    "#e8dfcc",
+    "#dcd8cf"
+   ],
+   "holz": [
+    "#9a7a56",
+    "#aca38e",
+    "#a0613a",
+    "#86684a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b4a33"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7a4535",
+    "#5c5a5e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "holz_hell",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune",
+    "altstadt": "holz_hell"
+   },
+   "merkmale": [
+    "Einzelhöfe in der Emmeebene"
+   ]
+  },
+  {
+   "id": "rueti_bei_lyssach",
+   "name": "Rüti bei Lyssach (Dorf mit Kirche)",
+   "mitte": [
+    47.0569,
+    7.5768
+   ],
+   "radius": 230,
+   "wand": [
+    "#f2eee6",
+    "#ece6d8",
+    "#e8dfcc",
+    "#cec5ac"
+   ],
+   "holz": [
+    "#7d6046",
+    "#6b5038",
+    "#9a7a56",
+    "#a0613a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b4a33",
+    "#8a8f87"
+   ],
+   "dach": [
+    "#7a4535",
+    "#5c4538",
+    "#8a4a35",
+    "#45464a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "holz_hell",
+    "holzhaus": "holz_hell",
+    "altstadt": "holz_hell",
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Nachbardorf am Hang, Bauernhäuser mit dunkelbraunen Holzwänden und grossen Ziegeldächern",
+    "kleine weisse Kirche mit dunklem Dachreiter, daneben Riegel-Stöckli mit Ründi",
+    "Einfamilienhäuser am Binsbergweg/Matteweg"
+   ]
+  },
+  {
+   "id": "lyssach_einkaufsmeile",
+   "name": "Einkaufsmeile Bernstrasse (Gewerbezone)",
+   "mitte": [
+    47.0705,
+    7.5655
+   ],
+   "radius": 550,
+   "wand": [
+    "#d9dadb",
+    "#eeeeea",
+    "#c3c7ca",
+    "#e4e1d8",
+    "#f3f3f0",
+    "#3c3e42"
+   ],
+   "dach": [
+    "#8f9396",
+    "#6e7276",
+    "#b9bcbe"
+   ],
+   "fassaden": {
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Einkaufs- und Gewerbezone an der Bernstrasse bei der A1 (IKEA, Pfister, Lyssach Center, Autohäuser, Hotel Lyssach, OLO Marzipan)",
+    "grosse Hallen weiss und grau, Pfister rund und silbergrau, Lyssach Center anthrazit mit farbigen Schildern, Bürobau weiss mit schwarzen Fensterbändern; Hotel mit gelb-orange-roten Fassadenstreifen",
+    "Radius so, dass der Commons-Standort des IKEA-Fotos (47.0742, 7.5687) drin liegt; genaue Lage nicht geprüft",
+    "liegt ausserhalb des heutigen Spielgebiets (nur vorbereitet)"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Reformierte Kirche Rüti bei Lyssach",
+   "lat": 47.056701,
+   "lon": 7.576905,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#f0ede4",
+   "laeden": null,
+   "dach": "#7e4a38",
+   "notiz": "kleine weiss verputzte Landkirche, steiles rotbraunes Ziegeldach, schlanker dunkler Dachreiter mit Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_Kirche_(2).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stöckli Dorfstrasse 31 (Kirchgemeinderaum Rüti)",
+   "lat": 47.056582,
+   "lon": 7.576666,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#e1d9c7",
+   "laeden": null,
+   "dach": "#45464a",
+   "notiz": "Riegelbau: cremeweisse Putzfelder (#e1d9c7 gemessen), Balken graubraun gestrichen, grosse Ründi, dunkles Eternitdach mit Lukarnen, Sandsteinsockel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_Kirche_(12).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Lyssach",
+   "lat": 47.063895,
+   "lon": 7.581396,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#d6d6d2",
+   "laeden": null,
+   "dach": "#6c6e70",
+   "notiz": "heutiges Stationsgebäude: langer niedriger Bau (41 x 11 m, 5,6 m hoch) direkt am Gleis, graues Dach (Luftbild); das alte zweigeschossige Holz-Stationsgebäude (SBB Historic) steht nicht mehr; Fassade unbekannt; beim Bahnhof gibt es eine Pizzeria mit Gemeindeparkplätzen (Lyssach Info 1/2026), Gebäude nicht bestimmt",
+   "foto": "https://commons.wikimedia.org/wiki/File:5_Lyssach_120818.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schulhaus Lyssach",
+   "lat": 47.066319,
+   "lon": 7.575782,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#ece7dc",
+   "laeden": null,
+   "dach": "#6c6e70",
+   "notiz": "Schulanlage Schulhausstrasse 15; Zuordnung Schulhaus/Halle nach Grösse, kein Foto",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Mehrzweckanlage Mezwan",
+   "lat": 47.065888,
+   "lon": 7.575425,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#e3e1da",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Turn- und Mehrzweckhalle der Schulanlage",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grosses Bauernhaus an der Dorfstrasse",
+   "lat": 47.06495,
+   "lon": 7.578791,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "grösster Hof im Dorfkern, Ständerbau mit Ründi, riesiges Walmdach (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Dorfstrasse (Gässli)",
+   "lat": 47.066367,
+   "lon": 7.578176,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#a0613a",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "Berner Bauernhaus mit rotbraun gestrichener Holzfront, grüne Läden (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Dorfstrasse (Mitte)",
+   "lat": 47.066056,
+   "lon": 7.579065,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#b39a76",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "geschütztes Bauernhaus, Holzfront mit Ründi, Dreiviertelwalmdach (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Dorfstrasse (Neuhüsliweg)",
+   "lat": 47.068536,
+   "lon": 7.577434,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "geschütztes Bauernhaus mit Walmdach (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus am Kanalweg (Ost)",
+   "lat": 47.069467,
+   "lon": 7.577862,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "grosser Hof mit Wohnteil und Tenn unter einem Dach (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus am Kanalweg (West)",
+   "lat": 47.069471,
+   "lon": 7.576837,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#c9c4b4",
+   "laeden": "#7b8a7c",
+   "dach": "#7f4632",
+   "notiz": "grosser Hof, Holzfront hellgrau gestrichen (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Dorfstrasse (Nord)",
+   "lat": 47.070136,
+   "lon": 7.576618,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#aca38e",
+   "laeden": null,
+   "dach": "#6a4c3e",
+   "notiz": "grosser Hof mit riesigem dunkelbraunem Ziegeldach (Walm mit Gerschild, Reihe Dachfenster), Wände aus silbergrau verwittertem Holz (#aca38e gemessen), Betonsockel; vermutlich der Hof auf dem Rapsfeld-Foto vom Chappeli (Standort, Abendsonne und Ansicht passen)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lyssach_Rapsfeld.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus mit Schmiede (Dorfstrasse West)",
+   "lat": 47.06875,
+   "lon": 7.573983,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#efe9dc",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "vermutlich das Riegelhaus von 1872 (ISOS): weisse Felder, rotbraunes Fachwerk",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Wohnstock am Neuhüsliweg",
+   "lat": 47.06896,
+   "lon": 7.580183,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f0ebe0",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "geschütztes dreigeschossiges Haus, verputzt, Holzläden (Art und Alter nicht belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Haus an der Kreuzung Dorf-/Bahnhofstrasse",
+   "lat": 47.065235,
+   "lon": 7.581711,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ece4d2",
+   "laeden": "#4f6b4a",
+   "dach": "#8a4a35",
+   "notiz": "dreigeschossiges Haus mitten im Dorf, verputzt (nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus an der Hubelsgasse",
+   "lat": 47.063568,
+   "lon": 7.577187,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "Bauernhaus mit grossem Walmdach (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hof im Schachen",
+   "lat": 47.072603,
+   "lon": 7.58986,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "Einzelhof Richtung Emme (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Speicher an der Dorfstrasse",
+   "lat": 47.067473,
+   "lon": 7.578006,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#7d6046",
+   "laeden": null,
+   "dach": "#7a4535",
+   "notiz": "kleiner geschützter Nebenbau ohne Wohnung beim Hof, vermutlich Speicher (Holz, grosses Vordach); Art nicht belegt",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Holzhaus beim Bahnhof",
+   "lat": 47.064097,
+   "lon": 7.580974,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#a8744f",
+   "laeden": "#2f5a3a",
+   "dach": "#5c5a5e",
+   "notiz": "Holzfassade orangebraun (gemessen), weisse Fensterrahmen, dunkelgrüne Läden, grosses graues Eternitdach, heute mit Solaranlage (Luftbild); Foto vom Perron 2012, Zuordnung zum Gebäude unsicher",
+   "foto": "https://commons.wikimedia.org/wiki/File:5_Lyssach_120818.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus am Ramsiweg",
+   "lat": 47.063358,
+   "lon": 7.581629,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#7f4632",
+   "notiz": "grosses Bauernhaus südlich vom Bahnhof (typisch, nicht einzeln belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus an der Hubelsgasse (Ost)",
+   "lat": 47.063502,
+   "lon": 7.579582,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#b39a76",
+   "laeden": "#4f6b4a",
+   "dach": "#6e6c6e",
+   "notiz": "Bauernhaus mit hohem Walmdach, graues Eternitdach (Luftbild); Fassade typisch, nicht einzeln belegt",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Dorfstrasse (Süd)",
+   "lat": 47.065585,
+   "lon": 7.581337,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#9a7a56",
+   "laeden": "#4f6b4a",
+   "dach": "#5c5a5e",
+   "notiz": "Bauernhaus am südlichen Ende der Dorfstrasse, graues Dach (Luftbild); Fassade typisch, nicht einzeln belegt",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Historisches Haus an der Kirchbergstrasse",
+   "lat": 47.065696,
+   "lon": 7.582164,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e6ddc8",
+   "laeden": "#4f6b4a",
+   "dach": "#8a4a35",
+   "notiz": "dreigeschossiges geschütztes Haus an der Kreuzung Kirchberg-/Burgdorfstrasse, vermutlich verputzt (nicht belegt)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bauernhaus Rüti (Süd)",
+   "lat": 47.056045,
+   "lon": 7.577452,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#7d6046",
+   "laeden": "#4f6b4a",
+   "dach": "#7a4535",
+   "notiz": "dunkelbraune Holzwände, grosses Ziegeldach (wie auf dem Dorfbild von Rüti)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_(2).jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Lyssach",
+  "https://www.lyssach.ch/geschichte",
+  "https://www.lyssach.ch/ (Bannerbild Dorfansicht)",
+  "https://hls-dhs-dss.ch/de/articles/000252/ (HLS Lyssach, via Suchzusammenfassung)",
+  "ISOS Nr. 0883 Lyssach (via Suchzusammenfassung: Strassendorf mit Dorfbach, Wohnstock 1785, Bauernhaus mit Dreiviertelwalmdach 1784, Bauernhaus und Schmiede Riegbau 1872, Gasthaus Krone 1870)",
+  "https://commons.wikimedia.org/wiki/File:5_Lyssach_120818.jpg",
+  "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_122_00636_003_-_Lyssach_Stationsgebaeude_aus_Richtung_Bern_mit_Reisezug_Re_4_4_II.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_Kirche_(2).jpg",
+  "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_Kirche_(12).jpg",
+  "https://commons.wikimedia.org/wiki/File:Rüti_b.Lyssach_(2).jpg",
+  "https://commons.wikimedia.org/wiki/File:2010-03-28_Lyssach_(Foto_Dietrich_Michael_Weidmann)_046.jpg",
+  "https://commons.wikimedia.org/wiki/File:BdfBernLerchebode.jpg",
+  "https://commons.wikimedia.org/wiki/File:BdfBernMaiemoosScheu.jpg",
+  "https://commons.wikimedia.org/wiki/File:EinkaufmeileLyssach.jpg",
+  "https://commons.wikimedia.org/wiki/File:Lyssach_Rapsfeld.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alchenflüh,_Gasthof_Bären,_diagonal.jpg",
+  "https://www.lyssach.ch/ (Lyssach-Info 1/2026: Schulhausstrasse 15, Mezwan, Gemeindeverwaltung Hubelsgasse 24)",
+  "Gebäudedaten des Spiels (swissBUILDINGS3D, Strassennamen) für Lage und Grösse der Wahrzeichen",
+  "Luftbild swisstopo SWISSIMAGE (Spieldaten z/h_*.jpg): Kontrolle von Lage, Form und Dachfarbe der Wahrzeichen",
+  "https://www.lyssach.ch/ (Lyssach Info 1/2026: Parkplätze beim Bahnhof, Seite Pizzeria)",
+  "https://commons.wikimedia.org/wiki/File:Schweiz_Unterwegs_150DSC_0151_(48430136882).jpg",
+  "https://commons.wikimedia.org/wiki/File:Schweiz_Unterwegs_720DSC_0064_(49990322848)_-_IKEA_Lyssach.jpg"
+ ]
+}

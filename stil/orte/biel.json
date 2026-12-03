@@ -1,0 +1,1242 @@
+{
+ "id": "biel",
+ "name": "Biel/Bienne",
+ "kanton": "BE",
+ "bereiche": [
+  {
+   "id": "biel_stadt",
+   "name": "Stadt Biel (übrige Quartiere)",
+   "mitte": [
+    47.1428,
+    7.2455
+   ],
+   "radius": 1650,
+   "wand": [
+    "#ebe8e0",
+    "#e2d8c4",
+    "#d9d7d0",
+    "#e6d4b2",
+    "#e9cdbd",
+    "#cfd3d2",
+    "#e3d9a8",
+    "#c9bca6"
+   ],
+   "laeden": [
+    "#5d6c5a",
+    "#8a8f90",
+    "#7a3e30",
+    "#6b5546"
+   ],
+   "dach": [
+    "#7b5444",
+    "#8b5a45",
+    "#6d6b6a",
+    "#5c5b5d",
+    "#9a6a52"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "gruenderzeit",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "zweisprachige Uhrenstadt am Jurasüdfuss: helle Verputzbauten, viele Flachdächer",
+    "Wohnhäuser um 1900 mit Holzläden (grün, grau, rotbraun), Wohnblöcke 1950–1990, Uhrenfabriken mit grossen Fensterreihen",
+    "Dächer: braune Ziegel, graues Eternit und Kiesflachdächer"
+   ]
+  },
+  {
+   "id": "biel_altstadt",
+   "name": "Altstadt (Ring, Burgplatz, Obergasse, Untergasse)",
+   "mitte": [
+    47.1417,
+    7.2465
+   ],
+   "radius": 150,
+   "wand": [
+    "#e6d6b8",
+    "#f2efe8",
+    "#efcab6",
+    "#dcc9ae",
+    "#d4b2a6",
+    "#d0ad7e",
+    "#cfd0cc",
+    "#b8c8c4",
+    "#9e604c"
+   ],
+   "stein": [
+    "#c4a27a",
+    "#d9c4ae",
+    "#cfc1a3"
+   ],
+   "laeden": [
+    "#4a5e4c",
+    "#9a9fa2",
+    "#b4c0c8",
+    "#8b3a2c"
+   ],
+   "dach": [
+    "#7a4e3c",
+    "#8a5a45",
+    "#6c4a3c",
+    "#946a55"
+   ],
+   "fassaden": {
+    "altstadt": "altstadt",
+    "altes_wohnhaus": "altstadt",
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "buero": "altstadt",
+    "wohnblock": "putz_glatt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "spätgotische Bürgerhäuser (15.–18. Jh.) in Pastellfarben: Cremegelb, Lachsrosa, Altrosa, Ocker, Weiss; einzelne Rotbraune und Graugrüne",
+    "Fenstergewände, Erker, Lauben und Stadtkirche aus gelbem Neuenburger Kalkstein (Hauterive)",
+    "Treppengiebel (Rathaus, Zeughaus, Alte Krone, Waldleuten), Erkertürmchen mit Spitz- oder Zwiebelhelm, Figurenbrunnen",
+    "Läden grün, grau oder hellgrau-blau, einzelne rot; braune Ziegeldächer",
+    "Rotbraun und Graugrün sonnig (etwas heller) gemessen, damit stil.py sie als Verputz behält und nicht als Holz/Stein aussortiert"
+   ]
+  },
+  {
+   "id": "biel_ring",
+   "name": "Ring mit Laubenhäusern",
+   "mitte": [
+    47.14163,
+    7.2464
+   ],
+   "radius": 45,
+   "wand": [
+    "#e6d6b8",
+    "#d4b2a6",
+    "#efcab6",
+    "#f2efe8",
+    "#b8c8c4",
+    "#dcc9ae"
+   ],
+   "stein": [
+    "#e6d6b8",
+    "#efcab6",
+    "#d4b2a6",
+    "#dcc9ae",
+    "#b8c8c4",
+    "#c4a27a"
+   ],
+   "laeden": [
+    "#b4c0c8",
+    "#9a9fa2"
+   ],
+   "dach": [
+    "#7a4e3c",
+    "#8a5a45",
+    "#6c4a3c"
+   ],
+   "fassaden": {
+    "altstadt": "laube",
+    "altes_wohnhaus": "laube",
+    "buero": "laube"
+   },
+   "merkmale": [
+    "Laubenhäuser mit Rundbogen-Arkaden um den Vennerbrunnen (1557)",
+    "Erkertürme aus gelbem Stein",
+    "Stadtkirche auf der Terrasse am Südrand",
+    "Fassadenart laube nimmt die Stein-Liste: darin die Verputzfarben der Ringhäuser (Cremegelb, Lachsrosa, Altrosa, Hellgrau-blau) und gelber Stein"
+   ]
+  },
+  {
+   "id": "biel_neustadt",
+   "name": "Neustadt (Gründerzeit: Nidaugasse, Zentralplatz, Quai, Dufourstrasse)",
+   "mitte": [
+    47.1385,
+    7.2458
+   ],
+   "radius": 400,
+   "wand": [
+    "#e2ddd3",
+    "#d8cdb8",
+    "#e9d9be",
+    "#d4ac95",
+    "#cdbf9f",
+    "#cfcdc9",
+    "#ece8de",
+    "#d8c08e"
+   ],
+   "stein": [
+    "#cdc3b0",
+    "#c4b79c",
+    "#bdb7ad"
+   ],
+   "laeden": [
+    "#6b6f6a",
+    "#556b55",
+    "#8a3b2f"
+   ],
+   "dach": [
+    "#5f6066",
+    "#7b5444",
+    "#6d6b6a",
+    "#8a5a45"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "gruenderzeit",
+    "altstadt": "gruenderzeit",
+    "wohnblock": "putz_glatt",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "holzhaus": "putz",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "Blockränder 1870–1914 nach dem Alignementsplan 1866, 4–5 Geschosse, Stuck, Mansarddächer aus Schiefer",
+    "helle Haustein- und Verputzfassaden: Grau, Sand, Ocker, Apricot; Zentralplatz mit Bank- und Kontrollgebäude",
+    "Lindenallee an der Dufourstrasse, Promenade am Unteren Quai entlang der Schüss"
+   ]
+  },
+  {
+   "id": "biel_bahnhofquartier",
+   "name": "Bahnhofquartier (Neues Bauen 1925–1940, «rotes Biel»)",
+   "mitte": [
+    47.1345,
+    7.245
+   ],
+   "radius": 225,
+   "wand": [
+    "#ebe9e2",
+    "#e4e0d2",
+    "#e9e5d9",
+    "#d9d9d5",
+    "#dcd2bb",
+    "#e4d99c"
+   ],
+   "laeden": [
+    "#9a9a94",
+    "#c9c2b0"
+   ],
+   "dach": [
+    "#6b6b69",
+    "#5d5d5c",
+    "#7c7b78"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz_glatt",
+    "altstadt": "putz_glatt",
+    "wohnblock": "putz_glatt",
+    "buero": "putz_glatt",
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "holzhaus": "putz_glatt",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "einheitlich geplante Blockränder des Neuen Bauens nach der Verlegung des Bahnhofs (1923)",
+    "Flachdächer, Fensterbänder, gerundete Ecken, auskragende Balkone, keine Fensterläden",
+    "meist weiss bis cremefarben verputzt, einzelne sandfarben oder gelb; Akzente mit eigenem Wahrzeichen: gelber Aarbergerhof, mintgrünes Atlantic House, Klinker-Volkshaus"
+   ]
+  },
+  {
+   "id": "biel_seevorstadt",
+   "name": "Seevorstadt und Pasquart",
+   "mitte": [
+    47.1383,
+    7.2392
+   ],
+   "radius": 330,
+   "wand": [
+    "#ece6da",
+    "#e3d6bf",
+    "#d9c3a1",
+    "#cac6bd",
+    "#e3cdb8",
+    "#d6d0bf"
+   ],
+   "laeden": [
+    "#5d6e5a",
+    "#8a9294",
+    "#6b4f3f"
+   ],
+   "dach": [
+    "#7a5040",
+    "#5f6066",
+    "#8a5a45",
+    "#6d6b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "gruenderzeit",
+    "wohnblock": "putz_glatt",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "holzhaus": "putz",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "Landsitze, Villen und Gärten des 17.–19. Jh. (Rockhall, Neuhaus, Schwab), Bauten der Indienne-Manufaktur",
+    "Pasquart (ehem. Spital) und Gymnasium Alpenstrasse",
+    "Reihen-Mehrfamilienhäuser um 1880 an Seevorstadt und Elfenaustrasse"
+   ]
+  },
+  {
+   "id": "biel_strandboden",
+   "name": "Strandboden und Seeufer",
+   "mitte": [
+    47.133,
+    7.2365
+   ],
+   "radius": 270,
+   "wand": [
+    "#e8e6e0",
+    "#d9d7d0",
+    "#efeee9",
+    "#c9c5bc",
+    "#7a6a5c",
+    "#e2d6c2"
+   ],
+   "laeden": [
+    "#8a9294",
+    "#5d6e5a"
+   ],
+   "dach": [
+    "#6b6b69",
+    "#7c7b78",
+    "#7a5444"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Seepark Strandboden mit den Gymnasien von Max Schlup (aufgeständerte Stahl-Glas-Bauten, 1975–1981)",
+    "Villen an der Ländtestrasse, Schifflände, neuere Wohnbauten"
+   ]
+  },
+  {
+   "id": "biel_jurahang",
+   "name": "Jurahang (Rebberg, Beaumont, Pavillon)",
+   "mitte": [
+    47.1452,
+    7.2405
+   ],
+   "radius": 600,
+   "wand": [
+    "#efece4",
+    "#e6dcc6",
+    "#e8d6b6",
+    "#dcdad3",
+    "#e9cfc0",
+    "#d8ceb5"
+   ],
+   "laeden": [
+    "#5d6e5a",
+    "#8a8f90",
+    "#6b5546",
+    "#7a3e30"
+   ],
+   "dach": [
+    "#7b5444",
+    "#8b5a45",
+    "#6d5a50",
+    "#6d6b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "holzhaus": "chalet",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Villen und Mehrfamilienhäuser 1890–1935 am Hang, Heimatstil mit Walm- und Krüppelwalmdächern",
+    "Gärten, Rebmauern und Treppenwege, Blick auf See und Stadt"
+   ]
+  },
+  {
+   "id": "biel_madretsch",
+   "name": "Madretsch",
+   "mitte": [
+    47.132,
+    7.2545
+   ],
+   "radius": 550,
+   "wand": [
+    "#e6e1d6",
+    "#e2d2b8",
+    "#d9d4c8",
+    "#e5cdb8",
+    "#cfd1cc",
+    "#ddd2a8",
+    "#c9bca5"
+   ],
+   "laeden": [
+    "#5c6e5c",
+    "#8c9396",
+    "#7b4a3a"
+   ],
+   "dach": [
+    "#7b5444",
+    "#8a5a45",
+    "#6c6b6a",
+    "#5d5c5e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "gruenderzeit",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "ehemaliges Dorf (1920 eingemeindet): Wohn- und Geschäftshäuser um 1900 am Kreuzplatz",
+    "Genossenschaftssiedlungen der 1920er–1940er, Schulen und Kirchen der Nachkriegsmoderne (Bruder Klaus, Friedweg)",
+    "Bahnanlagen und Gewerbe"
+   ]
+  },
+  {
+   "id": "biel_champagne",
+   "name": "Champagne und Uhrenindustrie (Omega, Swatch)",
+   "mitte": [
+    47.1446,
+    7.26
+   ],
+   "radius": 300,
+   "wand": [
+    "#dedcd5",
+    "#c9c6bd",
+    "#e8e6e0",
+    "#dfbcb0",
+    "#b0aca4",
+    "#c9a46e"
+   ],
+   "laeden": [
+    "#8a8f90",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#6b6b69",
+    "#7c7b78",
+    "#7b5444",
+    "#ab897f"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz_glatt",
+    "altstadt": "putz_glatt",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Uhrenfabriken von Omega und Swatch: Fabrikbauten mit Fensterreihen, Holzgitterbau von Shigeru Ban (2019)",
+    "Hochhaus La Champagne, Stadion Gurzelen"
+   ]
+  },
+  {
+   "id": "biel_dufourstrasse_ost",
+   "name": "Wohnzeilen Dufourstrasse (1929–1935)",
+   "mitte": [
+    47.14478,
+    7.25875
+   ],
+   "radius": 90,
+   "wand": [
+    "#d9b8ad",
+    "#cfd0cc",
+    "#e6e2d9",
+    "#dcc2b5"
+   ],
+   "laeden": [
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#7b5444",
+    "#6d6b6a",
+    "#8a5a45"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "wohnblock": "putz",
+    "altstadt": "putz"
+   },
+   "merkmale": [
+    "fünfgeschossige Wohnzeilen an der Lindenallee, abwechselnd rosa und hellgrau mit grünen Läden"
+   ]
+  },
+  {
+   "id": "biel_mett",
+   "name": "Mett (Dorfkern)",
+   "mitte": [
+    47.1465,
+    7.2715
+   ],
+   "radius": 450,
+   "wand": [
+    "#efede6",
+    "#e5dccb",
+    "#d9cdb5",
+    "#cfc5b5",
+    "#e6d9bd",
+    "#b9c0c4"
+   ],
+   "holz": [
+    "#6e5442",
+    "#7f6149"
+   ],
+   "laeden": [
+    "#5d6c5a",
+    "#8a8f90",
+    "#6b4a3a"
+   ],
+   "dach": [
+    "#7b5444",
+    "#8a5a45",
+    "#6d5a50",
+    "#6d6b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "alter Dorfkern um die weisse Kirche mit Spitzhelm: Bauernhäuser mit braunem Holzoberbau über weissem Sockel",
+    "Schlössli Mett (Landsitz), Pfarrhaus 1753, Wohnstock 1848",
+    "Kern liegt am Rand des Spielgebiets"
+   ]
+  },
+  {
+   "id": "biel_boezingen",
+   "name": "Bözingen",
+   "mitte": [
+    47.154,
+    7.268
+   ],
+   "radius": 450,
+   "wand": [
+    "#ece9e2",
+    "#e3d7c2",
+    "#d9c9b0",
+    "#d8b4ab",
+    "#cfcac0",
+    "#e0cfa0"
+   ],
+   "holz": [
+    "#5e4535",
+    "#6e5442"
+   ],
+   "laeden": [
+    "#6b4a3a",
+    "#9b3b32",
+    "#5d6e5a"
+   ],
+   "dach": [
+    "#7b5444",
+    "#8a5a45",
+    "#6d6b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "holz_hell",
+    "scheune": "scheune",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Strassendorf an der Solothurnstrasse, nach dem Brand 1874 neu bebaut",
+    "Bauernhäuser mit dunkelbraunen Läden, Gasthöfe (zur Brücke: rosa mit roten Läden), Drahtwerke an der Schüss",
+    "Kern liegt am Rand des Spielgebiets"
+   ]
+  },
+  {
+   "id": "biel_vingelz",
+   "name": "Vingelz (Winzerdorf am See)",
+   "mitte": [
+    47.1312,
+    7.2195
+   ],
+   "radius": 380,
+   "wand": [
+    "#ece6d8",
+    "#e3d5bb",
+    "#d8c9ac",
+    "#cfc6b8",
+    "#e6dcc6"
+   ],
+   "laeden": [
+    "#5d6e5a",
+    "#8a9294",
+    "#7a4a35"
+   ],
+   "dach": [
+    "#7b4f3d",
+    "#8a5a45",
+    "#6d5a50",
+    "#6d6b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "putz",
+    "scheune": "scheune",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "kleiner Dorfkern des ehemaligen Winzerdorfs (1900 eingemeindet) mit Schaffnerhäusern, altes Schulhaus 1830/31",
+    "Wohnhäuser am Rebhang seit 1902, grosszügige Villen der Nachkriegszeit",
+    "Farben geschätzt (kaum freie Fotos), wie die Winzerdörfer am Bielersee"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Reformierte Stadtkirche St. Benedikt",
+   "lat": 47.141354,
+   "lon": 7.246564,
+   "kgs": 753,
+   "fassade": "kirche",
+   "wand": "#d8cab2",
+   "laeden": null,
+   "dach": "#6e4a3c",
+   "notiz": "spätgotische Kirche (1451–1470) aus hellem, gelblich-grauem Kalkstein auf der Terrasse am Ring; Turm mit grünem Spitzhelm, Masswerkportal aus gelbem Stein",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00753_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zunfthaus zu Waldleuten",
+   "lat": 47.141598,
+   "lon": 7.246656,
+   "kgs": 762,
+   "fassade": "laube",
+   "wand": "#d9c6a0",
+   "laeden": null,
+   "dach": "#7a4e3c",
+   "notiz": "Zunfthaus am Ring (1559–1561): cremegelb mit Lauben, Treppengiebel und polygonalem Erkerturm aus gelbem Neuenburger Stein mit schiefergrauem Zwiebelhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00762_0011.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alte Krone",
+   "lat": 47.142038,
+   "lon": 7.246364,
+   "kgs": 754,
+   "fassade": "altstadt",
+   "wand": "#ded3bd",
+   "laeden": null,
+   "dach": "#7a4e3c",
+   "notiz": "Gasthof (1578–1582) nach dem Vorbild des Rathauses: hell crème-beige Fassade mit Treppengiebel und Rundbogen im Erdgeschoss, Treppenturm aus gelbem Stein mit dunklem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Alte_Krone,_Biel_01_10.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Rathaus",
+   "lat": 47.141332,
+   "lon": 7.245352,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#efcab6",
+   "laeden": null,
+   "dach": "#7a4e3c",
+   "notiz": "spätgotisches Rathaus (1530–1534) am Burgplatz: lachsrosa verputzt, breiter Treppengiebel, Uhr, Rundbogenarkaden aus Haustein; nördlicher der beiden rosa Treppengiebelbauten (Lage nach Wikidata und Fotos), Spielgebäude schliesst die ehemalige Kanzlei ein",
+   "foto": "https://www.biel-bienne.ch/public/upload/assets/4450/rendition/img_xlarge_cropped.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadttheater (ehem. Zeughaus) und Burgtürme",
+   "lat": 47.14112,
+   "lon": 7.245075,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#d7ad9b",
+   "laeden": null,
+   "dach": "#7a4e3c",
+   "notiz": "Zeughaus (1589–1591) am Burgplatz, lachs-altrosa verputzt mit hohem, schmalem Treppengiebel und Eckquadern; südlicher der beiden rosa Treppengiebelbauten, dazwischen das weisse erste Amthaus (1858); das Spielgebäude umfasst auch die Burgtürme",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Biel-Stadttheater.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Technikum (BFH, Quellgasse 21)",
+   "lat": 47.142291,
+   "lon": 7.244774,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#d0c6b7",
+   "laeden": null,
+   "dach": null,
+   "notiz": "monumentaler Schulbau am Altstadtrand aus hellem Haustein mit orangeroten Wandfeldern zwischen den Fenstern, rustiziertes Sockelgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:BFH_Biel,_Gebaeude_Quellgasse21_01_09.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemaliges Wildermeth'sches Sommerhaus (Juravorstadt 12)",
+   "lat": 47.143219,
+   "lon": 7.24782,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#d59a68",
+   "laeden": "#7a2e26",
+   "dach": "#7a4a35",
+   "notiz": "orange-ockerfarben verputztes Landhaus mit dunkelroten Läden und geschweiftem Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Juravorstadt-12.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Katholische Kirche St. Maria Immaculata",
+   "lat": 47.144715,
+   "lon": 7.250033,
+   "kgs": 773,
+   "fassade": "kirche",
+   "wand": "#e8e6e0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "grosse Kirche an der Juravorstadt: weiss verputzte Giebelfront mit Rosette und Spitzbogenfenstern, hoher weisser Glockenturm mit grünem Kupferhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:St_Maria_Immaculata_(Biel).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Blöschhaus (Stadtpräsidium)",
+   "lat": 47.140461,
+   "lon": 7.243841,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f3f2ec",
+   "laeden": "#4d574a",
+   "dach": "#705e56",
+   "notiz": "barocker Herrensitz, weiss verputzt mit grünen Läden und Mansardwalmdach mit Gauben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bl%C3%B6schhaus_(Frontalperspektive).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliger Landsitz Rockhall",
+   "lat": 47.140338,
+   "lon": 7.242563,
+   "kgs": 776,
+   "fassade": "putz",
+   "wand": "#ece6d8",
+   "laeden": "#8a9294",
+   "dach": "#6f5446",
+   "notiz": "barocker Landsitz (1692–1694) mit geschweiftem Mittelgiebel, Läden und Mansarddach; heute Fachhochschule",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00776_0009.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gymnasium Alpenstrasse",
+   "lat": 47.139171,
+   "lon": 7.238895,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#d6b383",
+   "laeden": null,
+   "dach": "#8a4e3a",
+   "notiz": "Schulpalast um 1909: ockergelb verputzt, Ziergiebel, braunrotes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:2005-Biel-Gymnasium.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliges Spital (Kunsthaus Pasquart)",
+   "lat": 47.13863,
+   "lon": 7.23966,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e2d9bf",
+   "laeden": null,
+   "dach": "#66666a",
+   "notiz": "langer cremefarbener Bau des ehemaligen Spitals mit regelmässigen Fensterreihen, heute Kunsthaus; daneben dunkelgrauer Erweiterungsbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Biel-Bienne_Centre_PasquART.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemaliges Museum Schwab",
+   "lat": 47.138582,
+   "lon": 7.241261,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#cfa999",
+   "laeden": null,
+   "dach": "#6f716c",
+   "notiz": "klassizistischer Museumsbau an der Schüsspromenade: lachsrosa verputzt mit grauer Kuppel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Museum_Schwab_Biel_01_09.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Uhrenfabrik Rolex (ehem. Gruen Watch)",
+   "lat": 47.143902,
+   "lon": 7.245218,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e7e5df",
+   "laeden": null,
+   "dach": "#6f4a3c",
+   "notiz": "grosser weisser Fabrikbau im Heimatstil am Jurahang mit steilem braunem Ziegeldach und Quergiebeln, Schriftzug ROLEX",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rolex_Bienne_05.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Mühlebrücke 8–12",
+   "lat": 47.140238,
+   "lon": 7.2448,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#cfcbc5",
+   "laeden": null,
+   "dach": "#55575d",
+   "notiz": "prunkvolle Belle-Époque-Häuserzeile aus hellgrauem Haustein mit Erkern und Schiefer-Mansarddächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Muehlebruecke-8-10-12.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bankgebäude (UBS) am Zentralplatz",
+   "lat": 47.137438,
+   "lon": 7.246999,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#b3b5aa",
+   "laeden": null,
+   "dach": "#7b5a4c",
+   "notiz": "Bankbau um 1910 aus graugrünem Haustein mit Rundbogenarkaden und runder Ecke unter grüner Kupferkuppel",
+   "foto": "https://commons.wikimedia.org/wiki/File:L%27UBS_%C3%A0_Bienne.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Jordi-Kocher",
+   "lat": 47.137275,
+   "lon": 7.246473,
+   "kgs": 768,
+   "fassade": "gruenderzeit",
+   "wand": "#c9c1b5",
+   "laeden": null,
+   "dach": "#5c5e64",
+   "notiz": "Belle-Époque-Eckhaus an der Zentralstrasse aus hellem Haustein mit Erkern, Balkonen und Schiefer-Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Jordi-Kocher,_Biel,_Juni_2022.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kontrollgebäude",
+   "lat": 47.136963,
+   "lon": 7.247324,
+   "kgs": 775,
+   "fassade": "gruenderzeit",
+   "wand": "#d2c8b8",
+   "laeden": null,
+   "dach": "#5c5e64",
+   "notiz": "Belle-Époque-Bau am Zentralplatz aus hellem Haustein mit Kuppel-Ecktürmen und Schiefer-Mansarddächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kontrollgebaeude,_Biel_02_10.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Mehrfamilienhaus mit Kino Apollo",
+   "lat": 47.13664,
+   "lon": 7.247418,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#c4b296",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "ockergelbe Fassade (1914) mit Stuckgirlanden und Ziergiebeln, Schriftzug APOLLO",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mehrfamilienhaus_mit_Kino_Apollo_(1914),_Biel_BE_20220808-jag9889.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohnhauszeile Unterer Quai 37–41 (1902)",
+   "lat": 47.136606,
+   "lon": 7.244856,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#d4ac95",
+   "laeden": null,
+   "dach": "#5f6066",
+   "notiz": "apricotfarbener Eckbau mit Mansarddach an der Schüss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterer-Quai-37-41.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohnhauszeile Plänkestrasse 19–27 (1877)",
+   "lat": 47.137308,
+   "lon": 7.244543,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#cfcdc9",
+   "laeden": null,
+   "dach": "#6d6b6a",
+   "notiz": "hellgraue Reihen-Mehrfamilienhäuser mit Steingewänden, weiter hinten gelb und rosa",
+   "foto": "https://commons.wikimedia.org/wiki/File:Plaenkestrasse-19-27.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Amthaus (Regionalgericht)",
+   "lat": 47.136562,
+   "lon": 7.241949,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#b8b5ac",
+   "laeden": null,
+   "dach": "#5f6168",
+   "notiz": "Neurenaissance-Amtshaus mit grauen Hausteinfassaden, Mittelrisalit und Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Amthaus_Biel.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Neumarktschulhaus",
+   "lat": 47.13925,
+   "lon": 7.24986,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e0c9a2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "grosser Schulbau am Neumarkt: hell ockergelb mit grauen Lisenen und Gesimsen, regelmässige Fensterachsen",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Biel-Bienne-Neumarktschulhaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kongresshaus",
+   "lat": 47.134891,
+   "lon": 7.247921,
+   "kgs": 774,
+   "fassade": "buero",
+   "wand": "#d3cec6",
+   "laeden": null,
+   "dach": "#8e8c86",
+   "notiz": "Max Schlup 1956–1966: Hochhaus mit Glasvorhangfassade im Sichtbetonrahmen, Saal und Hallenbad unter geschwungenem Beton-Hängedach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kongresshaus_Biel_2022.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Volkshaus",
+   "lat": 47.134379,
+   "lon": 7.24348,
+   "kgs": 789,
+   "fassade": "putz_glatt",
+   "wand": "#7d5646",
+   "laeden": null,
+   "dach": "#5d5d5c",
+   "notiz": "Eduard Lanz 1929–1932, Symbol des «roten Biel»: dunkelroter Klinkerbau mit gerundeter Ecke (Rotonde) und Turm, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Volkshaus,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hauptbahnhof",
+   "lat": 47.1332,
+   "lon": 7.2427,
+   "kgs": 766,
+   "fassade": "sandstein",
+   "wand": "#b9b3a5",
+   "laeden": null,
+   "dach": "#5e5f63",
+   "notiz": "neuklassizistisches Aufnahmegebäude (1923) aus grauem Haustein mit Säulenportikus, Giebel und Uhr",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00766_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Elite",
+   "lat": 47.134353,
+   "lon": 7.244403,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#bfae92",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Art-déco-Hotel (1930) am Bahnhofplatz, sandfarbene Rasterfassade, Flachdach, Leuchtschrift",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Elite_Biel.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Aarbergerhof",
+   "lat": 47.13446,
+   "lon": 7.24254,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e4d99c",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Neues Bauen: gelb verputzt mit blauen Balkonbändern und gerundeter Ecke",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarbergerhof,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hallerhaus",
+   "lat": 47.135235,
+   "lon": 7.243337,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#ebebe6",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "weisser Kopfbau mit gerundeten Balkonen, Flachdach, Schriftzug HALLER-HAUS",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hallerhaus,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Murtenhaus",
+   "lat": 47.133804,
+   "lon": 7.246769,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e4e6e6",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "weiss-hellgrauer Wohn- und Geschäftsbau mit durchlaufenden Balkonen, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Murtenhaus,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Olympiahaus",
+   "lat": 47.134278,
+   "lon": 7.246794,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e3e1da",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "cremeweiss, gerundete Balkone mit orangen Markisen, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olympiahaus,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Aeropalace",
+   "lat": 47.134186,
+   "lon": 7.246191,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e5e4d8",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "cremefarbener Eckbau mit Fensterbändern und gerundeter Ecke, Schriftzug AERO PALACE",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aeropalace,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Atlantic House",
+   "lat": 47.132889,
+   "lon": 7.244294,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#9fc3bc",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "mintgrün verputzter Eckbau mit gerundeten Ecken und senkrechtem Schriftzug ATLANTIC",
+   "foto": "https://commons.wikimedia.org/wiki/File:Atlantic_House_Fassade.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Bahnhofplatz 5",
+   "lat": 47.133905,
+   "lon": 7.24236,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e6e8e8",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "weisser Bau mit gestaffelten Balkonen, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofplatz_5_Biel.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Mehrfamilienhäuser Silbergasse 3–9",
+   "lat": 47.134349,
+   "lon": 7.24537,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#d6d6d2",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "hellgraue Zeile mit gerundeter Ecke und Fensterbändern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Biel_Bahnhofquartier_08a.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Mehrfamilienhäuser Güterstrasse",
+   "lat": 47.134586,
+   "lon": 7.245075,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#d2d3d0",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "hellgraue Zeile des Neuen Bauens mit vorspringenden Treppenhaustürmen und Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:G%C3%BCterstrasse,_Biel_-_Bienne.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Mehrfamilienhäuser Johann-Verresius-Strasse 4–14",
+   "lat": 47.132695,
+   "lon": 7.244969,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#d9dad6",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "hellgraue Wohnzeile des Neuen Bauens mit Erkerbändern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Johann-Verresius-Strasse_4-14,_Biel_-_Bienne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "General Motors (Verwaltung und Montagehallen)",
+   "lat": 47.1294,
+   "lon": 7.2438,
+   "kgs": 764,
+   "fassade": "industrie",
+   "wand": "#e2e3e2",
+   "laeden": null,
+   "dach": "#7c7b78",
+   "notiz": "ehemaliges Montagewerk (ab 1935): weisser Verwaltungsbau mit Glasbaustein-Treppenturm, Hallen mit Fensterbändern",
+   "foto": "https://commons.wikimedia.org/wiki/File:General_Motors,_Biel_-_Bienne.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gymnasium Strandboden",
+   "lat": 47.13338,
+   "lon": 7.235199,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#7a6a5c",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Max Schlup 1975–1981: aufgeständerte Stahl-Glas-Bauten in Braun im Seepark",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gymnasien_Biel,_Laendtestrasse_01_09.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Swatch-Hauptsitz und Cité du Temps",
+   "lat": 47.144465,
+   "lon": 7.262118,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#c9a46e",
+   "laeden": null,
+   "dach": "#b8955f",
+   "notiz": "Shigeru Ban 2019: rund 240 m langes, geschwungenes Holzgitter-Tragwerk mit Glas- und Kissenfeldern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Swatch-Bienne-10.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Verwaltungsgebäude Omega",
+   "lat": 47.143617,
+   "lon": 7.259982,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#aeaca3",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Nachkriegsbau mit Betonraster und Loggien, Schriftzug OMEGA",
+   "foto": "https://commons.wikimedia.org/wiki/File:Omega_-_Fabrique_-_Bienne_(CH).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schulhaus Champagne",
+   "lat": 47.145926,
+   "lon": 7.260175,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#d6d3ca",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "flache Schulbauten der Nachkriegsmoderne mit Sichtbeton und Fensterbändern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Champagne-1.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hochhaus La Champagne",
+   "lat": 47.14633,
+   "lon": 7.25924,
+   "kgs": null,
+   "fassade": "wohnblock",
+   "wand": "#dcdbd6",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Wohnhochhaus von rund 60 m (etwa 20 Geschosse): weiss mit dunklen Fensterbändern, weithin sichtbar in der Champagne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hochhaus_Le_Champagne.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Sekundarschule Madretsch (Friedweg, 1949–1953)",
+   "lat": 47.131845,
+   "lon": 7.254156,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#e9e8e3",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "weisse Schulanlage der Nachkriegsmoderne mit grossem Vordach",
+   "foto": "https://commons.wikimedia.org/wiki/File:2021-Schulhaus-Friedweg.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Katholische Kirche Bruder Klaus",
+   "lat": 47.131588,
+   "lon": 7.250952,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#e6e4df",
+   "laeden": null,
+   "dach": "#6b6b69",
+   "notiz": "Nachkriegskirche in Madretsch: weisse kubische Baukörper, offener Glockenträger",
+   "foto": "https://commons.wikimedia.org/wiki/File:Biel_Bruder_Klaus_aussen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pauluskirche",
+   "lat": 47.13223,
+   "lon": 7.25611,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#e2e0d9",
+   "laeden": null,
+   "dach": null,
+   "notiz": "reformierte Kirche in Madretsch: weisse Giebelfront mit goldenem Relief und drei Rundbogenportalen, weisser Glockenturm mit Uhr",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pauluskirche_(89934)_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Atelier Robert",
+   "lat": 47.151638,
+   "lon": 7.256523,
+   "kgs": 756,
+   "fassade": "chalet",
+   "wand": "#ece8df",
+   "laeden": null,
+   "dach": "#6f5446",
+   "notiz": "Künstleratelier im Wald am Jurahang, Heimatstil mit grossem Walmdach und Holzlauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00756_0007.jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/Category:Biel/Bienne",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 753, 754, 756, 762, 764, 766, 768, 774, 775, 776, 789)",
+  "https://www.wikidata.org (Bauinventar Biel: Objekte mit Koordinaten und Commons-Fotos)",
+  "https://www.biel-bienne.ch/de/altstadt.html/608",
+  "https://www.biel-bienne.ch/de/entwicklung-biel.html/3014",
+  "https://www.biel-bienne.ch/de/industrielles-erbe.html/3255",
+  "https://de.wikipedia.org/wiki/Biel/Bienne",
+  "https://de.wikipedia.org/wiki/Stadtkirche_Biel",
+  "https://hls-dhs-dss.ch/de/articles/003295/2013-02-28/",
+  "https://www.wikidata.org/wiki/Q29651824",
+  "https://www.wikidata.org/wiki/Q29651784",
+  "https://www.wikidata.org/wiki/Q123263589"
+ ]
+}

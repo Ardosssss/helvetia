@@ -1,0 +1,353 @@
+{
+  "id": "gunzwil_neudorf",
+  "name": "Gunzwil, Neudorf und Schwarzenbach",
+  "kanton": "LU",
+  "bereiche": [
+    {
+      "id": "gunzwil_dorfkern",
+      "name": "Gunzwil Dorfkern",
+      "mitte": [47.2113, 8.1796],
+      "radius": 250,
+      "wand": ["#f2efe7", "#ece4cf", "#efe7c4", "#e6c89c", "#e2b9a0", "#dcd8cf", "#664632", "#5a3e2e"],
+      "laeden": ["#4b7a5c", "#8f2f1f", "#5b3921", "#2f5f63"],
+      "dach": ["#6a4638", "#744836", "#a85f48", "#7e6f6a", "#4d4c4e"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#634b3f"],
+      "merkmale": ["alter Dorfkern zwischen Haupt- und Dorfstrasse am Moosbach", "verputzte Wohn- und Bauernhäuser weiss bis crème, einzelne dunkelbraune Holzhäuser", "Biberschwanz-Ziegeldächer, Bauernhöfe mitten im Dorf", "keine Strassenfotos gefunden: Farben nach Neudorf und Schwarzenbach (Michelsamt)"]
+    },
+    {
+      "id": "gunzwil_dorf",
+      "name": "Gunzwil (übriges Dorf)",
+      "mitte": [47.2112, 8.1785],
+      "radius": 600,
+      "wand": ["#f2efe7", "#e9e4d8", "#e2c2aa", "#ece4cf", "#d9d6cf", "#efe7c4", "#664632"],
+      "laeden": ["#4b7a5c", "#6f747a", "#5b3921"],
+      "dach": ["#4d4c4e", "#6a4638", "#a85f48", "#6b6b6b", "#7e6f6a"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#6a615c"],
+      "merkmale": ["Wohnquartiere Spielmatte und Geissacher", "Schul- und Sportanlagen sowie Gewerbezone Grasweg Richtung Beromünster", "Bauernhöfe mit Holzscheunen am Dorfrand"]
+    },
+    {
+      "id": "gunzwil_baech",
+      "name": "Bäch und Büel (Gunzwil)",
+      "mitte": [47.174, 8.1685],
+      "radius": 450,
+      "wand": ["#f0eee8", "#e9e4d8", "#e2c2aa", "#ece4cf", "#d9d6cf", "#efe7c4", "#664632"],
+      "laeden": ["#6f747a", "#4b7a5c", "#5b3921"],
+      "dach": ["#4d4c4e", "#6b6b6b", "#7d5446", "#a85f48"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#6a615c"],
+      "merkmale": ["Neubausiedlung entlang der Kantonsstrasse", "Ein- und Mehrfamilienhäuser ab etwa 1970", "Schulhaus Büel am nördlichen Siedlungseingang"]
+    },
+    {
+      "id": "gunzwil_kagiswil",
+      "name": "Weiler Kagiswil",
+      "mitte": [47.2129, 8.1627],
+      "radius": 170,
+      "wand": ["#f2efe7", "#ece4cf", "#664632", "#5a3e2e", "#6a615c"],
+      "laeden": ["#4b7a5c", "#8f2f1f", "#5b3921"],
+      "dach": ["#7d5446", "#73574f", "#7e6f6a"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "industrie": "scheune", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#6a615c", "#897c72"],
+      "merkmale": ["landwirtschaftlicher Weiler mit Ortsbildschutzzone", "Bauernhäuser und grosse, silbergrau verwitterte Holzscheunen"]
+    },
+    {
+      "id": "neudorf_luzernerstrasse_nord",
+      "name": "Neudorf Luzernerstrasse Nord",
+      "mitte": [47.1813, 8.2092],
+      "radius": 140,
+      "wand": ["#664632", "#5a3e2e", "#634b3f", "#7e4636", "#ebe8e0", "#e6c89c", "#e2b9a0"],
+      "laeden": ["#5b3921", "#8f2f1f", "#4b7a5c"],
+      "dach": ["#4d3e33", "#6a4638", "#744836", "#7e6f6a"],
+      "fassaden": {"altes_wohnhaus": "holz_hell", "altstadt": "holz_hell", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#634b3f", "#7e4636"],
+      "merkmale": ["dunkelbraune Täfer- und Blockbauten mit weissen Fenstern und Klebdächern", "Bauernhäuser und Speicher am nördlichen Dorfausgang", "ehemalige Käserei ockergelb verputzt"]
+    },
+    {
+      "id": "neudorf_dorfkern",
+      "name": "Neudorf Dorfkern",
+      "mitte": [47.1782, 8.2096],
+      "radius": 330,
+      "wand": ["#ebe8e0", "#efeee8", "#ece4cf", "#e6c89c", "#e2b9a0", "#efe7c4", "#dcd8cf", "#664632", "#7e4636", "#5a3e2e"],
+      "laeden": ["#4b7a5c", "#8f2f1f", "#5b3921", "#2f5f63"],
+      "dach": ["#6a4638", "#744836", "#4d3e33", "#a85f48", "#4d4c4e"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#7e4636", "#5a3e2e", "#634b3f"],
+      "merkmale": ["Strassendorf beidseits der Luzernerstrasse und der Wyna", "Kirche St. Agatha mit roter Zwiebelhaube als Mitte", "weisse Häuser mit grau gemalten Eckquadern, grüne und rote Läden", "dazwischen dunkelbraune Holzhäuser und ein rotbraunes Heimatstilhaus"]
+    },
+    {
+      "id": "neudorf_dorf",
+      "name": "Neudorf (übriges Dorf)",
+      "mitte": [47.1771, 8.2098],
+      "radius": 750,
+      "wand": ["#f0eee8", "#e9e4d8", "#e2c2aa", "#ece4cf", "#d9d6cf", "#e6c89c", "#e2b9a0", "#664632"],
+      "laeden": ["#4b7a5c", "#6f747a", "#5b3921"],
+      "dach": ["#4d4c4e", "#6a4638", "#a85f48", "#6b6b6b", "#7e6f6a"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "industrie", "scheune": "scheune"},
+      "holz": ["#664632", "#5a3e2e", "#6a615c"],
+      "merkmale": ["Neubauquartiere beidseits des Dorfes", "Schulanlage am südlichen Dorfeingang", "Gewerbe am nordwestlichen Rand, grosse Bauernhöfe mit Silos am Hang"]
+    },
+    {
+      "id": "neudorf_gormund",
+      "name": "Weiler Gormund",
+      "mitte": [47.16, 8.2198],
+      "radius": 160,
+      "wand": ["#eef0f0", "#ece4cf", "#54443a", "#664632", "#6a615c"],
+      "laeden": ["#5b3921", "#4b7a5c"],
+      "dach": ["#704a33", "#7d5446", "#7e6f6a"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "industrie": "scheune", "scheune": "scheune"},
+      "holz": ["#54443a", "#664632", "#6a615c"],
+      "merkmale": ["Wallfahrtskirche auf dem Moränenhügel an der Strasse Luzern–Beromünster", "Kaplanei als dunkles Holzhaus", "Heimatstil-Gasthof Gormund mit rotbraunen Läden", "Bauernhöfe"]
+    },
+    {
+      "id": "schwarzenbach_dorf",
+      "name": "Schwarzenbach",
+      "mitte": [47.2321, 8.211],
+      "radius": 380,
+      "wand": ["#f2efe7", "#f1eac4", "#ece4cf", "#e9e4d8", "#d9d6cf", "#664632", "#6a615c"],
+      "laeden": ["#2f5f63", "#4b7a5c", "#5b3921"],
+      "dach": ["#73574f", "#7d5446", "#7e6f6a", "#4d4c4e"],
+      "fassaden": {"altes_wohnhaus": "putz", "altstadt": "putz", "holzhaus": "holz_hell", "modernes_haus": "modern", "wohnblock": "wohnblock", "buero": "buero", "industrie": "scheune", "scheune": "scheune"},
+      "holz": ["#664632", "#6a615c", "#897c72"],
+      "merkmale": ["landwirtschaftlich geprägter Dorfkern auf dem Ausläufer des Erlosen", "Kapelle St. Peter und Paul und Gasthaus Löwen an der Durchgangsstrasse", "Walmdächer mit Ründi, blassgelbe und weisse Fassaden", "silbergrau verwitterte Holzscheunen"]
+    }
+  ],
+  "wahrzeichen": [
+    {
+      "name": "Katholische Kirche St. Agatha",
+      "lat": 47.176562, "lon": 8.20999,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#eeeeea", "laeden": null, "dach": "#70564f",
+      "notiz": "2. Hälfte 17. Jh.; weiss, grau gemalte Eckquader, Turm mit roter Zwiebelhaube (#9a3f3a) und Uhr, gemalte Sonnenuhr",
+      "foto": "https://commons.wikimedia.org/wiki/File:Katholische_Kirche_St._Agatha,_Neudorf_LU_20250402-jag9889.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Pfarrhaus St. Agatha",
+      "lat": 47.176297, "lon": 8.210074,
+      "kgs": null,
+      "fassade": "putz", "wand": "#efeee8", "laeden": "#4b7a5c", "dach": "#6a4638",
+      "notiz": "Schulhausstrasse 21; weiss, grau gemalte Eckquader, grüne Läden",
+      "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus_der_katholischen_Kirche_St._Agatha,_Neudorf_LU_20250402-jag9889.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Beinhaus St. Agatha",
+      "lat": 47.176662, "lon": 8.209758,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#efeee8", "laeden": null, "dach": "#6a4638",
+      "notiz": "kleiner weisser Bau am Chilerain, graue Diamantquader an den Ecken, rotbraunes Traufgesims",
+      "foto": "https://commons.wikimedia.org/wiki/File:Beinhaus_der_katholischen_Kirche_St._Agatha,_Neudorf_LU_20250402-jag9889.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ehemalige Käserei Neudorf",
+      "lat": 47.180844, "lon": 8.209052,
+      "kgs": null,
+      "fassade": "putz_glatt", "wand": "#e6c89c", "laeden": null, "dach": "#a85f48",
+      "notiz": "ockergelb verputzt, weisse Fenster ohne Läden, Vorbau mit Balkon; Betrieb 2024 eingestellt",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_K%C3%A4serei_Neudorf_(Berom%C3%BCnster).jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Bauernhaus an der Luzernerstrasse",
+      "lat": 47.181923, "lon": 8.208906,
+      "kgs": null,
+      "fassade": "holz_hell", "wand": "#664632", "laeden": "#5b3921", "dach": "#7e6f6a",
+      "notiz": "grosses dunkelbraunes Holz-Bauernhaus mit Klebdächern und steilem Giebel, weiss verputzter Sockel",
+      "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus,_Luzernerstrasse,_Neudorf_(Berom%C3%BCnster,_Kanton_Luzern).jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Holzhaus an der Luzernerstrasse (Rossweid)",
+      "lat": 47.178747, "lon": 8.208903,
+      "kgs": null,
+      "fassade": "holz_hell", "wand": "#7d5e4a", "laeden": null, "dach": "#5f5854",
+      "notiz": "dreigeschossiges rotbraunes Täferhaus mit weissen Fenstern und Anbau, westlich der Luzernerstrasse gegenüber dem Rossweid-Übergang (Lage aus Strassenverlauf und Blickrichtung des Fotos)",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rossweid-%C3%9Cbergang_%C3%BCber_die_Wyna,_Neudorf_LU_20250402-jag9889.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Wyna Motel",
+      "lat": 47.182891, "lon": 8.209146,
+      "kgs": null,
+      "fassade": "modern", "wand": "#e2c2aa", "laeden": null, "dach": "#4d4c4e",
+      "notiz": "kubischer Neubau an der Luzernerstrasse, lachsbeige verputzt, Flachdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Wyna_Motel,_Luzernerstrasse,_Neudorf_(Berom%C3%BCnster,_Kanton_Luzern).jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Schulanlage Neudorf",
+      "lat": 47.175716, "lon": 8.211023,
+      "kgs": null,
+      "fassade": "buero", "wand": "#ebe4d6", "laeden": null, "dach": "#5a5a5c",
+      "notiz": "heller Schulbau mit grauen Fensterbändern und Flachdach am südlichen Dorfeingang",
+      "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Schule-Neudorf-mit-Pausenhof-Querformat-77e273cabb99235gd440468333170db1.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Wallfahrtskirche Gormund",
+      "lat": 47.159655, "lon": 8.21994,
+      "kgs": 3847,
+      "fassade": "kirche", "wand": "#f1ebdd", "laeden": null, "dach": "#8a5a40",
+      "notiz": "1509 geweiht, spätgotisch, weiss verputzt, steiles rotbraunes Ziegeldach, Dachreiter mit rotem Spitzhelm, auf kegelförmigem Moränenhügel",
+      "foto": "https://commons.wikimedia.org/wiki/File:Gormund_%E2%80%93_Kirche_%E2%80%93_Luzernerstrasse.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Kaplanei Gormund",
+      "lat": 47.159452, "lon": 8.219833,
+      "kgs": 3847,
+      "fassade": "holz_dunkel", "wand": "#5e4636", "laeden": null, "dach": "#704a33",
+      "notiz": "Gormund 7 (KGS 3847): dunkles Holzhaus mit Fensterreihen und Klebdächern über weiss gemauertem Erdgeschoss mit Bogendurchgang",
+      "foto": "https://commons.wikimedia.org/wiki/File:Gormund_%E2%80%93_Wallfahrtskirche_auf_dem_Mor%C3%A4nenh%C3%BCgel_%E2%80%93_Kaplanei.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Gasthof Gormund (Gasthaus zum Gormund)",
+      "lat": 47.160849, "lon": 8.220066,
+      "kgs": null,
+      "fassade": "putz", "wand": "#e6dcc6", "laeden": "#8a3a2c", "dach": "#6e4a3a",
+      "notiz": "Heimatstil-Gasthof an der Luzernerstrasse unterhalb der Wallfahrtskirche: crèmeweiss verputzt, rotbraune Läden, braune Giebelbretter, mehrere Quergiebel, Gaststube mit Fensterband im Erdgeschoss",
+      "foto": "https://commons.wikimedia.org/wiki/File:Gormund_Berg%C3%BCbergang_Luzernerstrasse.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Flugplatz Luzern-Beromünster (Hangar)",
+      "lat": 47.190451, "lon": 8.205811,
+      "kgs": null,
+      "fassade": "industrie", "wand": "#40464f", "laeden": null, "dach": "#5a5f66",
+      "notiz": "dunkelgraue Hangars an der Graspiste, daneben Restaurant Flüger",
+      "foto": "https://commons.wikimedia.org/wiki/File:Flugplatz_Luzern-Berom%C3%BCnster_(2026).jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "KKLB – Kunst und Kultur im Landessender",
+      "lat": 47.201091, "lon": 8.169309,
+      "kgs": 10093,
+      "fassade": "putz_glatt", "wand": "#6e5444", "laeden": null, "dach": "#7d8286",
+      "notiz": "ehemaliges Sendegebäude des Landessenders (1931), heute Kunstzentrum; dunkel braunroter Bau mit gelb gestrichenem Eingangsbereich und Schriftzug",
+      "foto": "https://www.beromuenster.ch/wAssets/img/Bilder-Tourismus/weblication/wThumbnails/KKLB-adb89b63669d24bg200eb7b990758e61.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Schulhaus Linden Gunzwil",
+      "lat": 47.207824, "lon": 8.183202,
+      "kgs": null,
+      "fassade": "putz_glatt", "wand": "#e4ebec", "laeden": null, "dach": "#515355",
+      "notiz": "langer dreigeschossiger Schulbau, hellgrau-weiss, Satteldach mit Eternit",
+      "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Schulhaus-Linden-Sicht-von-Parkplatz-Querformat-a7ddf41af207e04g4e11a959935bdf44.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Schulhaus Büel",
+      "lat": 47.176698, "lon": 8.166569,
+      "kgs": null,
+      "fassade": "buero", "wand": "#8f8781", "laeden": null, "dach": "#4d4c4e",
+      "notiz": "moderner Schulbau in Bäch, warmgraue Verkleidung, dunkelblaues Fensterband, Flachdach",
+      "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Schulhaus-Bueel-6c5a46d72fc750bg1714517f8a9e75fd.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Kapelle im Büel",
+      "lat": 47.178337, "lon": 8.165655,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#efeee8", "laeden": null, "dach": "#7d5446",
+      "notiz": "kleine Kapelle (laut HLS mit Heiliggrab-Christus aus dem 14. Jh.); Lage nur aus Gebäudedaten geschlossen",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Gemauerter Speicher Saffental",
+      "lat": 47.203081, "lon": 8.158364,
+      "kgs": null,
+      "fassade": "putz_glatt", "wand": "#efefea", "laeden": null, "dach": "#7f645b",
+      "notiz": "zweigeschossiger gemauerter Speicher, weiss verputzt, kleine Öffnungen ohne Läden, Ziegeldach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Gemauerter_Speicher,_Gunzwil_LU_20250402-jag9889.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Historisches Haus im Dorfkern Gunzwil",
+      "lat": 47.212221, "lon": 8.180674,
+      "kgs": null,
+      "fassade": "putz", "wand": "#f2efe7", "laeden": "#4b7a5c", "dach": "#6a4638",
+      "notiz": "dreigeschossiger Altbau, im Gebäudebestand als historisch geführt; Farben angenommen",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Bauernhaus Kagiswil",
+      "lat": 47.21304, "lon": 8.16236,
+      "kgs": null,
+      "fassade": "holz_hell", "wand": "#664632", "laeden": "#5b3921", "dach": "#7d5446",
+      "notiz": "Holz-Bauernhaus im Weiler mit Ortsbildschutzzone; Farben angenommen",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Haslimann Aufzüge (Gewerbe Grasweg)",
+      "lat": 47.207193, "lon": 8.18087,
+      "kgs": null,
+      "fassade": "industrie", "wand": "#c9ccce", "laeden": null, "dach": "#5a5f66",
+      "notiz": "grösster Gewerbebau im Gebiet Grasweg; Firma seit 1992 dort (Planungsbericht Teilrevision 2019), Zuordnung zum Gebäude und Farben unsicher",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Kapelle St. Wendelin",
+      "lat": 47.212639, "lon": 8.211121,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#efeee8", "laeden": null, "dach": "#7d5446",
+      "notiz": "kleine Wegkapelle beim Flurnamen St. Wendel (Wanderwegweiser «St. Wendel 715 m» 80 m daneben), Gebäudeart im Register Kultbau; Patrozinium nicht belegt",
+      "foto": "",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Kapelle St. Peter und Paul Schwarzenbach",
+      "lat": 47.232311, "lon": 8.211767,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#ecebe7", "laeden": null, "dach": "#8a5a48",
+      "notiz": "weiss, schlanker Turm mit rotem Spitzhelm (#a13f3c), Vorzeichen auf Säulen mit Ziegeldach",
+      "foto": "https://commons.wikimedia.org/wiki/File:SchwarznbchPPKircheAussen.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Gasthaus Löwen Schwarzenbach",
+      "lat": 47.232178, "lon": 8.211303,
+      "kgs": null,
+      "fassade": "putz", "wand": "#f1eac4", "laeden": "#2f5f63", "dach": "#73574f",
+      "notiz": "blassgelb verputzt, türkisgrüne Läden, grosses Walmdach mit weiss gefasster Ründi-Lukarne, gegenüber der Kapelle",
+      "foto": "https://commons.wikimedia.org/wiki/File:SchwarznbchLoewen.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Schulhaus Schwarzenbach",
+      "lat": 47.232136, "lon": 8.21279,
+      "kgs": null,
+      "fassade": "putz_glatt", "wand": "#f1efe6", "laeden": null, "dach": "#6b6b6b",
+      "notiz": "weiss verputzter Schulbau mit hellem Giebel",
+      "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Schulhaus-Schwarzenbach-01-93f5289101bda4egcf9f4250e3c3ca0d.jpg",
+      "sicherheit": "mittel"
+    }
+  ],
+  "quellen": [
+    "https://de.wikipedia.org/wiki/Gunzwil",
+    "https://de.wikipedia.org/wiki/Neudorf_LU",
+    "https://de.wikipedia.org/wiki/Schwarzenbach_LU",
+    "https://de.wikipedia.org/wiki/Landessender_Beromünster",
+    "https://hls-dhs-dss.ch/de/articles/000639/2016-11-03/",
+    "https://www.beromuenster.ch/de/tourismus-kultur/tradition/sehenswuerdigkeiten.php",
+    "https://www.beromuenster.ch/de/gemeinde-wirtschaft/gemeinde/portrait-neuzuzueger-geschichtliches.php",
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Tourismus-und-Kultur/Mini_Guide.pdf",
+    "Gemeinde Beromünster: Räumliches Entwicklungskonzept (REK), Planungsbericht Ortsplanungsrevision 2022, Verordnung zu den Ortskernzonen 2020",
+    "Schule Beromünster: Seiten PS Gunzwil, PS Neudorf, PS Schwarzenbach (Schulhausfotos)",
+    "https://commons.wikimedia.org/wiki/Category:Neudorf_LU",
+    "https://commons.wikimedia.org/wiki/Category:Schwarzenbach_LU",
+    "https://commons.wikimedia.org/wiki/Category:Wallfahrtskapelle_Gormund",
+    "Kulturgüterinventar BABS: KGS 3847 (Gormund), KGS 10093 (Landessender)",
+    "Nutzerfotos data/neu/fotos (Neudorf_LU, Gunzwil, Schwarzenbach_LU, Adiswil; Commons, u. a. Jag9889, Arkelin)",
+    "https://commons.wikimedia.org/wiki/File:Neudorf_%E2%80%93_Wirtshausschild_Gasthaus_zum_Gormund.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gormund_%E2%80%93_Wallfahrtskirche_auf_dem_Mor%C3%A4nenh%C3%BCgel_%E2%80%93_Kaplanei.jpg",
+    "Gemeinde Beromünster: Planungsbericht Teilrevision «Haslimann Aufzüge AG, Gunzwil» (2019)"
+  ]
+}

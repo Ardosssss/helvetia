@@ -5,7 +5,7 @@
  "bereiche": [
   {
    "id": "interlaken_boedeli",
-   "name": "Bödeli (Interlaken, Unterseen, Matten – übrige Quartiere)",
+   "name": "Bödeli (übrige Quartiere von Interlaken, Unterseen und Matten)",
    "mitte": [
     46.6858,
     7.859
@@ -79,7 +79,8 @@
    "laeden": [
     "#5d7a4e",
     "#3f5a3a",
-    "#6b4a32"
+    "#6b4a32",
+    "#a15b47"
    ],
    "dach": [
     "#53443a",
@@ -99,7 +100,7 @@
    },
    "merkmale": [
     "geschlossene Häuserzeilen um den rechteckigen Stadthausplatz, 3-4 Geschosse",
-    "weiss, hellgrau, blassgelb und lachsrot verputzt, meist grüne Läden",
+    "weiss, hellgrau, blassgelb und lachsrot verputzt, meist grüne, vereinzelt rote Läden",
     "Kirchturm aus Bruchstein und Schloss mit Spitzhelm überragen die Zeilen",
     "einzelne Fachwerk- und Holzhäuser mit weit vorkragenden Dächern"
    ]
@@ -189,7 +190,7 @@
     "#55524f"
    ],
    "fassaden": {
-    "altes_wohnhaus": "gruenderzeit",
+    "altes_wohnhaus": "putz",
     "altstadt": "hotel",
     "holzhaus": "chalet",
     "wohnblock": "wohnblock",
@@ -219,7 +220,8 @@
     "#efece5",
     "#e3c9b5",
     "#d5d8d2",
-    "#e8dcc0"
+    "#e8dcc0",
+    "#c3c8b0"
    ],
    "stein": [
     "#b5ae9c",
@@ -227,7 +229,8 @@
    ],
    "holz": [
     "#6b4a30",
-    "#8a5a3c"
+    "#8a5a3c",
+    "#6b5040"
    ],
    "laeden": [
     "#5d7a4e",
@@ -254,6 +257,258 @@
     "Geschäftshäuser und Hotels um 1900-1915, 4-5 Geschosse, Mansarddächer mit Lukarnen",
     "hell verputzt (creme, hellgrau, blassgelb, lachs), oft grüne Läden, Läden im Erdgeschoss",
     "flache Ladenpavillons und einzelne Nachkriegsbauten (Post 1950er)"
+   ]
+  },
+  {
+   "id": "unterseen_quartiere",
+   "name": "Unterseen ausserhalb des Stedtli (Unter den Häusern, Hauptstrasse, Wohnquartiere)",
+   "mitte": [
+    46.6895,
+    7.8445
+   ],
+   "radius": 650,
+   "wand": [
+    "#efeeea",
+    "#e8e0c9",
+    "#e6dcc4",
+    "#dcdcd5",
+    "#ecdcc8",
+    "#d2d8cc",
+    "#d9aea4"
+   ],
+   "holz": [
+    "#745644",
+    "#5a4535",
+    "#4a3a32",
+    "#6b3a2e"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6a4a3c",
+    "#84523d",
+    "#5a5450",
+    "#7d8286",
+    "#4e4240"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "chalet",
+    "altstadt": "chalet",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "alte Holzhäuser (17.-19. Jh.) mit Lauben und weissem Mauersockel an der Aare und der Hauptstrasse",
+    "Chalets mit rotbraunem oder dunkelbraunem Holz in den Wohnquartieren gegen Harder und Thunersee",
+    "Wohnblöcke der 1960er-1990er-Jahre im Westen"
+   ]
+  },
+  {
+   "id": "matten_dorf",
+   "name": "Matten bei Interlaken (Dorf an der Hauptstrasse)",
+   "mitte": [
+    46.678,
+    7.866
+   ],
+   "radius": 550,
+   "wand": [
+    "#efeeea",
+    "#e8e1d0",
+    "#e6dcc4",
+    "#dcdcd5",
+    "#ecdcc8",
+    "#d8ddd0"
+   ],
+   "holz": [
+    "#5a4535",
+    "#4f362d",
+    "#745644",
+    "#6b3a2e"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#2f4a32",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6a4a3c",
+    "#84523d",
+    "#5a5450",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "chalet",
+    "altstadt": "chalet",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Berner Oberländer Holzhäuser: weisser Mauersockel, dunkelbraune Blockbau-Obergeschosse, weite flache Dächer",
+    "Geranien an Lauben und Fenstern, grüne oder rote Läden",
+    "grosse Hotels um 1900 am Dorfrand (Mattenhof, Regina)"
+   ]
+  },
+  {
+   "id": "interlaken_villen_alpenstrasse",
+   "name": "Villenquartier Alpenstrasse (südöstlich der Höhematte)",
+   "mitte": [
+    46.6846,
+    7.8655
+   ],
+   "radius": 330,
+   "wand": [
+    "#efeeea",
+    "#f0e8c4",
+    "#cdd5c4",
+    "#e8e1d5",
+    "#e6d3a3",
+    "#ece3cc",
+    "#dcbfae"
+   ],
+   "holz": [
+    "#7a5236",
+    "#5e3f2a",
+    "#8c5d46"
+   ],
+   "laeden": [
+    "#2f4a35",
+    "#4a7a50",
+    "#8f9c8e",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6a4a3c",
+    "#5f6267",
+    "#7a4a3e",
+    "#55524f"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Villen und Pensionen 1860-1910 in Gärten: Schweizer Holzstil, Neugotik, Heimatstil",
+    "weiss, blassgelb und blassgrün verputzt, dunkelgrüne Läden",
+    "Chalet-Villen mit Zierfriesen; braune Ziegel- und graue Schieferdächer, Türmchen"
+   ]
+  },
+  {
+   "id": "interlaken_ostquartier",
+   "name": "Ostquartier (Lindenallee, Klosterstrasse, Bahnhof Ost)",
+   "mitte": [
+    46.688,
+    7.868
+   ],
+   "radius": 300,
+   "wand": [
+    "#efeeea",
+    "#f0e8c4",
+    "#e9e1cd",
+    "#e4d6b6",
+    "#ecdcc8",
+    "#dcdcd5"
+   ],
+   "holz": [
+    "#7a5236",
+    "#5e3f2a",
+    "#946646"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8f9c8e",
+    "#6b4a32",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a4a3e",
+    "#6a4a3c",
+    "#84523d",
+    "#5a5450"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Wohnquartier um 1905-1930: Heimatstil-Häuser mit geschweiften Giebeln und Erkern, dazwischen Chalets",
+    "blassgelb, creme und weiss, braune Ziegeldächer",
+    "Bahnhof Ost mit Schiffländte, Hotels an der Aare"
+   ]
+  },
+  {
+   "id": "interlaken_bahnhof_west",
+   "name": "Bahnhof West, untere Bahnhofstrasse und Kanalquartier",
+   "mitte": [
+    46.6826,
+    7.8508
+   ],
+   "radius": 230,
+   "wand": [
+    "#e9e3d6",
+    "#e4e3dd",
+    "#ddd3c4",
+    "#efece5",
+    "#d9a48c",
+    "#e6dcc0",
+    "#cfd3cf"
+   ],
+   "stein": [
+    "#b5ae9c"
+   ],
+   "holz": [
+    "#6b4a30",
+    "#8a5a3c"
+   ],
+   "laeden": [
+    "#4a7a50",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#5c6461",
+    "#6a4a3c",
+    "#7d8286",
+    "#55524f"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "hotel",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Etagenwohnhäuser und Hotels um 1900-1910 mit Mansarddächern am Schifffahrtskanal und an der Aare",
+    "Bahnhof West mit Perrondächern, Geschäftshäuser der Nachkriegszeit (Migros)",
+    "weiss, creme, lachsrot; grüne Läden"
    ]
   }
  ],
@@ -289,11 +544,11 @@
    "lat": 46.688488,
    "lon": 7.858766,
    "kgs": 954,
-   "fassade": "chalet",
-   "wand": "#4f3f30",
+   "fassade": "hotel",
+   "wand": "#e8dfc8",
    "laeden": null,
-   "dach": "#8a6a5e",
-   "notiz": "Kursaal im Schweizer Holzstil (1859, erweitert 1898), dunkelbraunes Holz, grosse Fenster, Mittelpavillon mit grünem Kupferdach; dahinter neuere Kongressbauten",
+   "dach": "#7a4a3a",
+   "notiz": "Kursaal (1859, erweitert 1898) im Schweizer Holzstil: helle Fassaden mit braunem Holzwerk und grossen Fenstern, Mittelpavillon mit goldgelbem Bogen und grünem Kuppeldach; dahinter Kongressbauten",
    "foto": "https://commons.wikimedia.org/wiki/File:Interlaken_Kursaal_09.jpg",
    "sicherheit": "mittel"
   },
@@ -366,7 +621,7 @@
    "name": "Hotel St. Georges (Westteil Royal-St. Georges)",
    "lat": 46.688645,
    "lon": 7.862301,
-   "kgs": null,
+   "kgs": 957,
    "fassade": "hotel",
    "wand": "#dcbfae",
    "laeden": null,
@@ -435,10 +690,10 @@
    "fassade": "stein",
    "wand": "#c2b69b",
    "laeden": null,
-   "dach": "#4d4337",
-   "notiz": "spätgotischer Kirchturm aus hellem Bruchstein mit steilem Satteldach und roten Zifferblättern",
+   "dach": "#76655a",
+   "notiz": "spätgotischer Turm (um 1491) aus hellem Bruchstein mit steilem Satteldach und roten Zifferblättern; das verputzte klassizistische Schiff von 1853 (Rundbogenfenster) ist im Spiel mit dem Turm ein Gebäude, Fassade nach dem weithin sichtbaren Turm",
    "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Kirchturm.JPG",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "Tourismuseum Unterseen",
@@ -452,7 +707,500 @@
    "notiz": "Fachwerkhaus in der Oberen Gasse: dunkelbraune Balken, hellgrauer Putz, weit vorkragendes Dach",
    "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Tourismuseum.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Chalet Diana (Höheweg 197)",
+   "lat": 46.688902,
+   "lon": 7.863193,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#8c5d46",
+   "laeden": "#3f6a45",
+   "dach": "#6b4a3c",
+   "notiz": "Chalet im Schweizer Holzstil (um 1880) mit Souvenirläden im Erdgeschoss, orangebraunes Holz, Zierfriese, grüne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Chalet_Diana_-_Höheweg_197_-_Interlaken_(2b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliges Zollhaus (Höheweg 221)",
+   "lat": 46.690956,
+   "lon": 7.868185,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#efeeea",
+   "laeden": "#2f4a35",
+   "dach": "#7d4e3e",
+   "notiz": "barockes Wohnhaus um 1740, weiss verputzt, dunkelgrüne Läden, Walmdach mit Lukarnen und braunen Ziegeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Ehemaliges_Zollhaus_-_Höheweg_221_-_Interlaken_(7b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel du Lac",
+   "lat": 46.691255,
+   "lon": 7.868558,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#d4b2a2",
+   "laeden": null,
+   "dach": "#4f4d4f",
+   "notiz": "Hotel an der Aare beim Bahnhof Ost, altrosa Verputz, weisse Fenstergewände, dunkles Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:2025-08-22_-_A_bridge_and_Hotel_Du_Lac.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Harder-Minerva",
+   "lat": 46.686563,
+   "lon": 7.855159,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e8e1d5",
+   "laeden": "#4a7a50",
+   "dach": "#5a5450",
+   "notiz": "fünfgeschossiges Hotel um 1900 an der Harderstrasse, cremeweiss, grüne Läden, Balkone, Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Hotel_Harder-Minerva-_Harderstrasse_15_-_Interlaken_(4b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemalige Post (1886-1888, heute Bank)",
+   "lat": 46.685236,
+   "lon": 7.854526,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#bab6ad",
+   "laeden": null,
+   "dach": "#5d5b5c",
+   "notiz": "Neurenaissance-Palazzo, grau, Rundbogenarkaden im Erdgeschoss, flaches Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Credit_Suisse_-_panoramio_(1).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemalige Kantonalbank (Höheweg 2)",
+   "lat": 46.684931,
+   "lon": 7.854737,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#dcd8c6",
+   "laeden": null,
+   "dach": "#4e3f3a",
+   "notiz": "Heimatstil-Eckbau von 1912, beige-grauer Verputz, Rundbogenfenster, steiles dunkles Walmdach mit Lukarnen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_Kantonalbank,_Höheweg_2,_3800_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Carlton",
+   "lat": 46.689322,
+   "lon": 7.865641,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#ecebe8",
+   "laeden": null,
+   "dach": "#5a5c60",
+   "notiz": "weisses Hotel von 1900 mit hohen Ziergiebeln und Türmchen, blau gefasste Fenster, dunkle Schieferdächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Carlton_in_Interlaken,_Switzerland.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Splendid",
+   "lat": 46.685679,
+   "lon": 7.855883,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#e6dfd0",
+   "laeden": null,
+   "dach": "#7a4e3c",
+   "notiz": "Eckhotel von 1908 mit Eckturm und Kuppel, cremeweiss, Balkone; Erdgeschoss mit gläsernem Ladenvorbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(63).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Oberland",
+   "lat": 46.685516,
+   "lon": 7.854798,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#e2d8c6",
+   "laeden": null,
+   "dach": "#5a4a44",
+   "notiz": "Hotel um 1910 an der Postgasse, beige mit ockerfarbenen Gliederungen, Erker und Balkone, Restaurant im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(69).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Postgebäude (1950-1953)",
+   "lat": 46.684915,
+   "lon": 7.853574,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#d6d0c2",
+   "laeden": null,
+   "dach": "#6e6c68",
+   "notiz": "Nachkriegs-Post am Postplatz, Rasterfassade aus hellem Kunststein, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(75).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kunsthaus Interlaken",
+   "lat": 46.6847,
+   "lon": 7.85706,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#bcb3ad",
+   "laeden": null,
+   "dach": "#6e6c68",
+   "notiz": "kubischer Neubau mit grauer Sichtbetonfassade",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kunsthaus_Interlaken_1386.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Beau Rivage",
+   "lat": 46.68972,
+   "lon": 7.8647,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#efe6c4",
+   "laeden": null,
+   "dach": "#3e4447",
+   "notiz": "Grandhotel an der Aare, hellgelb, dunkle Mansarddächer, Mittelbau mit Kuppeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:20140817_081816413_iOS.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Tenne (Alpenstrasse 58)",
+   "lat": 46.684245,
+   "lon": 7.868794,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#efeeea",
+   "laeden": null,
+   "dach": "#5f6267",
+   "notiz": "Hotel-Villa von 1898, weiss, Balkone mit Säulen, graues Mansarddach, Restaurantanbau im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Hotel_Tenne_-_Alpenstrasse_58_-_Interlaken_(3c).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa May (Alpenstrasse 28)",
+   "lat": 46.684732,
+   "lon": 7.863598,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#cdd5c4",
+   "laeden": "#2f4a35",
+   "dach": "#4f4b4c",
+   "notiz": "neugotische Villa von 1867, blassgrüner Verputz, dunkelgrüne Läden, Mittelturm mit spitzem dunklem Helm",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Villa_May_-_Alpenstrasse_28_-_Interlaken_(3c).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohnhaus Lindenallee 30",
+   "lat": 46.686719,
+   "lon": 7.866779,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f0e8c4",
+   "laeden": "#8f9c8e",
+   "dach": "#7a4a3e",
+   "notiz": "Heimatstil-Dreifamilienhaus von 1911, blassgelb, geschweifter Giebel, Erker, braunes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohnhaus_-_Lindenallee_30_-_Interlaken_(1d).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Etagenwohnhaus Kanalpromenade 20",
+   "lat": 46.68162,
+   "lon": 7.84909,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e4e3dd",
+   "laeden": null,
+   "dach": "#5c6461",
+   "notiz": "Etagenwohnhaus von 1904, weiss-grau, Balkone, Mansarddach mit Türmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kanalpromenade_20,_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa Cranz (Gemeindehaus Interlaken)",
+   "lat": 46.680716,
+   "lon": 7.85272,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#c9c6b6",
+   "laeden": "#3a4a35",
+   "dach": "#6a5a50",
+   "notiz": "neubarocke Villa, 1939/40 Hauptquartier General Guisans, heute Gemeindehaus; hellgrau-beige, dunkelgrüne Läden, Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Cranz,_HQ_General_Guisan,_Gemeindehaus_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Mattenhof",
+   "lat": 46.679347,
+   "lon": 7.864073,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#efefed",
+   "laeden": "#2f4a32",
+   "dach": "#5a4a42",
+   "notiz": "Hotel um 1900 in Matten, weiss mit dunkelgrünen Läden, Turm mit Spitzhelm und Schriftzug, Chalet-Giebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mattenhof.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Mattenwirtshaus Hirschen",
+   "lat": 46.681681,
+   "lon": 7.862283,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#4f362d",
+   "laeden": null,
+   "dach": "#5a4a42",
+   "notiz": "grosser Gasthof in Holzbauweise, dunkelbraunes Holz, weit vorkragendes Dach, weisser Mauersockel, Geranien",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mattenwirtshaus_Hirschen.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schulhotel Regina",
+   "lat": 46.680832,
+   "lon": 7.860246,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#e8e4da",
+   "laeden": null,
+   "dach": "#6e6c68",
+   "notiz": "grosses Hotel der Belle Époque in Matten, cremeweiss, viele Balkone",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schulhotel_Regina_1,_Matten_bei_Interlaken.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Central (1899)",
+   "lat": 46.684486,
+   "lon": 7.850682,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#ddd3c4",
+   "laeden": null,
+   "dach": "#5a5450",
+   "notiz": "Hotel an der Aare beim Bahnhof West, beige, Ecktürmchen, Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_hotelo_Central_296.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bahnhof Interlaken West",
+   "lat": 46.6824,
+   "lon": 7.85175,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e9e3d6",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "hell verputztes Aufnahmegebäude mit braunem Walmdach und Lukarnen, davor lange weisse Perrondächer auf Y-Stützen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken_West_railway_station.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Unter den Häusern 16 (Unterseen)",
+   "lat": 46.687917,
+   "lon": 7.847402,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#745644",
+   "laeden": null,
+   "dach": "#4a3a32",
+   "notiz": "Holzhaus aus dem 17. Jh., braune Blockwand mit Lauben, weiss verputztes Erdgeschoss; Lage unsicher (Foto-GPS ist der Kamerastandort, Spielgebäude als Wohnblock erfasst)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Unter_den_Häusern_16.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Villa Rosa (Postgasse 20)",
+   "lat": 46.686808,
+   "lon": 7.854611,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#e6eee8",
+   "laeden": null,
+   "dach": "#4f5a55",
+   "notiz": "Villa von 1902 mit Fachwerk und grün gefasstem Holzwerk, Turm mit spitzem Helm, im Garten",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Villa_Rosa_-_Postgasse_20_-_Interlaken_(2b).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohnhaus Neugasse 3",
+   "lat": 46.68632,
+   "lon": 7.8535,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ebe8dc",
+   "laeden": null,
+   "dach": "#6a4a3c",
+   "notiz": "Wohnhaus im Schweizer Holzstil (um 1895), weiss verputzt, Laube und Ziergiebel aus rotbraunem Holz",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohnhaus_-_Neugasse_3_-_Interlaken_(1b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Maison Zwahlen (Neugasse 5)",
+   "lat": 46.686406,
+   "lon": 7.853642,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#5a5041",
+   "laeden": null,
+   "dach": "#6a4a3c",
+   "notiz": "Holzstil-Wohnhaus um 1890 mit reich verzierten Lauben und Giebeln, graubraunes Holz, weisse Putzflächen",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohnhaus_-_Neugasse_5_-_Interlaken_(2c).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Neugasse 17",
+   "lat": 46.686769,
+   "lon": 7.855051,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#f0efeb",
+   "laeden": null,
+   "dach": "#5d6064",
+   "notiz": "weisses Eckhaus von 1903 mit geschwungenen Balkonen und Schmiedeeisengittern, Mansarddach mit Lukarnen, Läden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohn-_und_Geschäftshaus_-_Neugasse_17_-_Interlaken_(2b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Höheweg 12",
+   "lat": 46.68511,
+   "lon": 7.85511,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e6dcc6",
+   "laeden": "#4a7a50",
+   "dach": "#7a4e3c",
+   "notiz": "Eckhaus von 1912 mit rundem Eckerker und Turmhaube, creme, grüne Läden, Geschäfte im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohn-_und_Geschäftshaus_-_Höheweg_12_-_Interlaken_(2b).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Höheweg 13",
+   "lat": 46.685454,
+   "lon": 7.855457,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#ebe8de",
+   "laeden": null,
+   "dach": "#6a4a3c",
+   "notiz": "Heimatstil-Geschäftshaus von 1910 mit Erkern und geschweiftem Giebel, hell verputzt, Schaufenster im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:CH-BE-Wohn-_und_Geschäftshaus_-_Höheweg_13_-_Interlaken_(1b).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohn- und Geschäftshaus Marktgasse 14",
+   "lat": 46.68556,
+   "lon": 7.85366,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e6e4de",
+   "laeden": "#3f6a45",
+   "dach": "#5a5450",
+   "notiz": "Eckhaus von 1904 mit Eckturm und Zwiebelhaube, weiss mit grünen Läden; daneben ockergelbes Haus mit Ziergiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Marktgasse_14,_Interlaken.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemalige Pension Sterchi",
+   "lat": 46.685237,
+   "lon": 7.853685,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#6b5040",
+   "laeden": "#3f6a45",
+   "dach": "#6a4a3c",
+   "notiz": "grosses Holzhaus von 1827 mit Ründi (gerundete Giebelverschalung), braunes Holz, grüne Läden, Geranien, Läden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:2011-07-21-Interlaken_(Foto_Dietrich_Michael_Weidmann)_008.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kraftwerk am Kanal",
+   "lat": 46.682621,
+   "lon": 7.85013,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#d8c9a8",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Maschinenhalle des Kanalkraftwerks, cremegelb mit Backsteinbändern, hohe Rundbogenfenster, Rundfenster im Giebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kraftwerk_Interlaken.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Aarzelghaus",
+   "lat": 46.686695,
+   "lon": 7.855431,
+   "kgs": null,
+   "fassade": "chalet",
+   "wand": "#544234",
+   "laeden": null,
+   "dach": "#5a4a42",
+   "notiz": "altes Berner Oberländer Holzhaus, braune Blockwand mit Fensterreihen, weiss gestrichenes Erdgeschoss, flaches Satteldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarzelghaus,_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliges Hotel Simplon",
+   "lat": 46.680442,
+   "lon": 7.851738,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#ddd6bf",
+   "laeden": null,
+   "dach": "#5e6266",
+   "notiz": "ehemaliges Hotel von 1899, hell beige, Mittelturm mit Zeltdach, graues Mansarddach mit Lukarnen, Balkone",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken-Switzerland.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Krebs",
+   "lat": 46.684499,
+   "lon": 7.8531,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#d8d0c2",
+   "laeden": null,
+   "dach": "#5a4640",
+   "notiz": "traditionsreiches Hotel an der Bahnhofstrasse, hell graubeige, Balkone, dunkles Walmdach mit Lukarnen und Schriftzug",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken,_Switzerland_-_panoramio_(79).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Bellevue",
+   "lat": 46.686113,
+   "lon": 7.852436,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#cfd0c2",
+   "laeden": null,
+   "dach": "#5a5450",
+   "notiz": "Hotel an der Marktgasse bei der Aarebrücke, blass graugrüner Verputz mit grünen Fenstereinfassungen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken_Railway_Crossing_Marktgasse.jpeg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hapimag Resort Interlaken",
+   "lat": 46.687898,
+   "lon": 7.860059,
+   "kgs": null,
+   "fassade": "wohnblock",
+   "wand": "#e2e4e0",
+   "laeden": null,
+   "dach": "#6e6c68",
+   "notiz": "weisser Hotelblock der 1960er/70er-Jahre hinter den Ladenpavillons am Höheweg, Fensterraster mit Balkonen, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hapimag_Interlaken_1385.jpg",
+   "sicherheit": "mittel"
   }
  ],
- "quellen": []
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/Category:Hotels_in_Interlaken",
+  "https://commons.wikimedia.org/wiki/Category:Interlaken",
+  "https://commons.wikimedia.org/wiki/Category:Unterseen",
+  "https://de.wikipedia.org/wiki/Interlaken",
+  "https://de.wikipedia.org/wiki/Unterseen",
+  "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
+  "https://www.interlaken.swiss",
+  "https://www.wikidata.org",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/",
+  "https://commons.wikimedia.org/wiki/Category:Churches_in_Unterseen",
+  "https://www.kultur.bkd.be.ch/content/dam/kultur_bkd/dokumente-bilder/de/themen/denkmalpflege/publikationen-denkmalpflege/unterseen-kirchgasse-1-flyer-einzelseiten.pdf"
+ ]
 }

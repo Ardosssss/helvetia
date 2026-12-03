@@ -49,14 +49,17 @@ def gebaeude_bei(lat, lon, r=25):
     x, z = wx(lon), wz(lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     if not os.path.exists(os.path.join(ROOT, 'r', f'{ix}_{iz}.json')): return None, 'kein Detailgebiet'
     if (ix, iz) not in _bcache: _bcache[(ix, iz)] = _buildings(ix, iz)
-    best = None
+    best = None; naechst = 1e9
     for b in _bcache[(ix, iz)]:
         d = math.hypot(max(b['xa'] - x, 0, x - b['xb']), max(b['za'] - z, 0, z - b['zb']))
+        naechst = min(naechst, d)
         if d > r: continue
         key = (d > 0, d, (b['xb'] - b['xa']) * (b['zb'] - b['za']))
         if best is None or key < best[0]: best = (key, b)
-    return (best[1], None) if best else (None, 'kein Gebaeude im Umkreis von 25 m')
-kantone, bereiche, wahr = {}, [], []
+    if best: return best[1], None
+    # weit und breit kein Gebaeude: der Punkt liegt ausserhalb der geladenen Ortschaften (kein Fehler der Datei)
+    return None, ('kein Detailgebiet' if naechst > 150 else 'kein Gebaeude im Umkreis von 25 m')
+kantone, bereiche, wahr, aussen = {}, [], [], []
 files = sorted(glob.glob(os.path.join(ROOT, 'stil', 'kantone', '*.json'))) + sorted(glob.glob(os.path.join(ROOT, 'stil', 'orte', '*.json')))
 for f in files:
     rel = os.path.relpath(f, ROOT)
@@ -79,6 +82,7 @@ for f in files:
         b, why = gebaeude_bei(l['lat'], l['lon'])
         if not b:
             if why != 'kein Detailgebiet': warn.append(f'{w}: {why}')
+            else: aussen.append(l.get('name', ''))
             continue
         e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': l['fassade']}
         for k in ('wand', 'laeden', 'dach'):
@@ -90,6 +94,7 @@ bereiche.sort(key=lambda b: b['r'])
 out = dict(codes=CODES, raster=dict(x0=-180000, z0=-118000, step=500), kantone=kantone, bereiche=bereiche, wahrzeichen=wahr)
 json.dump(out, open(os.path.join(ROOT, 'media', 'stil.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(os.path.join(ROOT, "media", "stil.json")) // 1024} KB)')
+if aussen: print(f'{len(aussen)} Wahrzeichen liegen ausserhalb der Ortschaften mit Gebaeudedaten (werden aktiv, sobald dort Gebaeude geladen sind)')
 if warn:
     print(len(warn), 'Hinweise:'); [print('  -', w) for w in warn]
     if streng: sys.exit(1)

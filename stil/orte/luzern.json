@@ -63,6 +63,7 @@
     "#e3caba",
     "#e3cfa4",
     "#cad6cd",
+    "#dcd8dc",
     "#d8d7d1",
     "#dcc08a"
    ],
@@ -85,7 +86,8 @@
     "buero": "putz_glatt",
     "wohnblock": "putz_glatt",
     "modernes_haus": "modern",
-    "holzhaus": "riegel"
+    "holzhaus": "riegel",
+    "industrie": "putz_glatt"
    },
    "merkmale": [
     "schmale, 4-5-geschossige Gassenhäuser mit Läden im Erdgeschoss",
@@ -166,7 +168,8 @@
     "buero": "putz_glatt",
     "wohnblock": "putz_glatt",
     "modernes_haus": "modern",
-    "holzhaus": "riegel"
+    "holzhaus": "riegel",
+    "industrie": "putz_glatt"
    },
    "merkmale": [
     "Pfistergasse, Franziskanerplatz, Bahnhofstrasse an der Reuss",
@@ -321,11 +324,12 @@
     "altstadt": "hotel",
     "buero": "hotel",
     "wohnblock": "gruenderzeit",
-    "altes_wohnhaus": "gruenderzeit"
+    "altes_wohnhaus": "putz"
    },
    "merkmale": [
     "Grand Hotel National, Kursaal/Casino, anglikanische Kirche",
-    "Quaipromenade mit Kastanienbäumen"
+    "Quaipromenade mit Kastanienbäumen",
+    "am Hang dahinter kleine alte Wohnhäuser (3-4 Geschosse) mit Fensterläden, Stil wie die Chorherrenhäuser beim Hof"
    ]
   },
   {
@@ -358,10 +362,11 @@
     "buero": "hotel",
     "wohnblock": "wohnblock",
     "altes_wohnhaus": "gruenderzeit",
-    "modernes_haus": "modern"
+    "modernes_haus": "modern",
+    "holzhaus": "putz"
    },
    "merkmale": [
-    "Hotel Palace (lachsfarben, grüne Kuppeln), Hotel Montana (ocker) am Hang",
+    "Hotel Palace (sandbeige, grüne Kupferkuppel am Eckturm), Hotel Montana (ocker) am Hang",
     "Villen und Hotels der Belle Époque"
    ]
   },
@@ -383,7 +388,8 @@
    ],
    "laeden": [
     "#55665a",
-    "#8e979b"
+    "#8e979b",
+    "#8fa3b0"
    ],
    "dach": [
     "#7b4f42",
@@ -396,16 +402,59 @@
     "altes_wohnhaus": "putz",
     "buero": "buero",
     "wohnblock": "wohnblock",
-    "modernes_haus": "modern"
+    "modernes_haus": "modern",
+    "holzhaus": "riegel"
    },
    "merkmale": [
     "Stiftsbezirk mit Chorherrenhäusern um die Hofkirche",
     "Löwenplatz, Zürichstrasse, Alpenstrasse: Geschäftshäuser um 1900",
-    "Bourbaki-Panorama, Löwendenkmal, Gletschergarten"
+    "Bourbaki-Panorama, Löwendenkmal, Gletschergarten",
+    "am Hof Riegelhäuser mit rotbraunem Fachwerk und Chorherrenhäuser mit graublauen Läden"
    ],
    "stein": [
     "#bdb197",
     "#a99f8a"
+   ]
+  },
+  {
+   "id": "luzern_stiftsbezirk",
+   "name": "Stiftsbezirk im Hof (St. Leodegarstrasse westlich der Hofkirche)",
+   "mitte": [
+    47.05575,
+    8.3133
+   ],
+   "radius": 70,
+   "wand": [
+    "#ece7da",
+    "#e6dfcc",
+    "#f0ede4",
+    "#e2d8c2",
+    "#dcd6c8"
+   ],
+   "laeden": [
+    "#8fa3b0",
+    "#7d8f99",
+    "#55665a"
+   ],
+   "dach": [
+    "#7b4f42",
+    "#6e4a3e",
+    "#8a5a47",
+    "#6e6b6a"
+   ],
+   "fassaden": {
+    "altstadt": "putz",
+    "altes_wohnhaus": "putz",
+    "holzhaus": "riegel",
+    "wohnblock": "wohnblock",
+    "buero": "putz_glatt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Stifts- und Chorherrenhäuser (17./18. Jh.) an der St. Leodegarstrasse, 3-4 Geschosse (KGS 3767)",
+    "hell crème verputzt mit graublauen Fensterläden wie die Chorherrenhäuser an der Adligenswilerstrasse, braune Walmdächer",
+    "dazwischen das hölzerne Rothenburgerhaus und Riegelhäuser am Fuss der Hofkirchentreppe (Hotel Rebstock), beide als Wahrzeichen"
    ]
   },
   {
@@ -423,7 +472,8 @@
     "#e2cfa0",
     "#d9d6ce",
     "#cdd5cf",
-    "#e6bfb6"
+    "#e6bfb6",
+    "#d39a72"
    ],
    "laeden": [
     "#3d6149",
@@ -443,7 +493,8 @@
    },
    "merkmale": [
     "alte Vorstadt vor dem Baseltor: schmale 3-5-geschossige Häuser, Läden und Beizen",
-    "bunter Verputz, Sentikirche, Château Gütsch am Hang"
+    "bunter Verputz, Sentikirche, Château Gütsch am Hang",
+    "dazwischen Wohnblöcke der 1960er mit orange-lachsfarbenen Fassaden und Balkonen"
    ]
   },
   {
@@ -461,7 +512,9 @@
     "#d8d4cb",
     "#e4d9b9",
     "#cfd3d3",
-    "#e9ddd3"
+    "#e9ddd3",
+    "#6b7270",
+    "#9a9cb2"
    ],
    "laeden": [
     "#7f8b91",
@@ -479,11 +532,13 @@
     "buero": "buero",
     "wohnblock": "wohnblock",
     "modernes_haus": "modern",
-    "industrie": "industrie"
+    "industrie": "industrie",
+    "holzhaus": "putz"
    },
    "merkmale": [
     "Wohnblöcke 1930-1970 und neue Überbauungen (Tribschenstadt)",
-    "Gewerbe an der Tribschenstrasse, Villen am See (Tribschen)"
+    "Gewerbe an der Tribschenstrasse, Villen am See (Tribschen)",
+    "neuere Bauten mit dunkelgrauer Eternit- oder farbiger Paneelverkleidung, viel Grün an der Langensandstrasse"
    ]
   },
   {
@@ -541,7 +596,9 @@
     "#dedbd3",
     "#e4d4b4",
     "#d8d4cb",
-    "#e7d2c4"
+    "#e7d2c4",
+    "#e3c58c",
+    "#e2bfa2"
    ],
    "laeden": [
     "#4f6b55",
@@ -557,11 +614,13 @@
     "altes_wohnhaus": "putz",
     "buero": "buero",
     "wohnblock": "wohnblock",
-    "modernes_haus": "modern"
+    "modernes_haus": "modern",
+    "holzhaus": "putz"
    },
    "merkmale": [
     "Wohnquartier 1900-1960: Mehrfamilienhäuser, Genossenschaftssiedlungen",
-    "Friedhof Friedental mit Krematorium"
+    "Friedhof Friedental mit Krematorium",
+    "runde Eckbauten der 1950er in Hellocker und Lachs an der Maihofstrasse"
    ]
   }
  ],
@@ -632,17 +691,134 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Hotel Metzgern (Weinmarkt 3)",
+   "lat": 47.05186,
+   "lon": 8.304983,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#d2b866",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "reich bemaltes Gasthaus am Weinmarkt: goldgelbe Obergeschosse mit Ornamentmalerei, rotbraun bemaltes Erdgeschoss mit Bogen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kulturgut_Hotel_Metzgern,_Weinmarkt_3,_Luzern.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfyffer-Bell-Haus (Weinmarkt 5)",
+   "lat": 47.051871,
+   "lon": 8.304872,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#cdb2ae",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "bemaltes Gassenhaus am Weinmarkt, altrosa Grund mit Figuren- und Ornamentmalerei",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Weinmarkt_5.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Marghitola-Haus (Weinmarktgasse 10)",
+   "lat": 47.051726,
+   "lon": 8.30409,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#bfc8c3",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "grau-grüne Fassade mit weissen Stuck- und Sgraffito-Bändern, Wappenfahnen, Bogenarkaden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Weinmarktgasse_10.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel des Balances",
+   "lat": 47.05154,
+   "lon": 8.304609,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#c9a456",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "Hotel an der Reuss beim Weinmarkt mit vollflächiger goldocker-roter Renaissance-Fassadenmalerei, Turmdach mit bunt glasierten Ziegeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Switzerland_Hotel_des_Balances_-_panoramio.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Corragioni-Haus (Metzgerrainli 9)",
+   "lat": 47.051536,
+   "lon": 8.304268,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e6e6e3",
+   "laeden": "#3d6149",
+   "dach": "#7a4a3b",
+   "notiz": "weisses Patrizier-Eckhaus mit dunkelgrünen Fensterläden und Bogenfenstern im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Metzgerrainli_9.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Roncahaus im Zöpfli (Kramgasse 3)",
+   "lat": 47.051496,
+   "lon": 8.303706,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e2b9a0",
+   "laeden": "#a8322a",
+   "dach": "#7a4a3b",
+   "notiz": "pfirsichfarbenes Altstadthaus mit leuchtend roten Fensterläden und roten Toren, bemalte Dachuntersicht",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Kramgasse_3.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Sonnenberghaus im Zöpfli (Kramgasse 1)",
+   "lat": 47.051403,
+   "lon": 8.30374,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e6eceb",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "weisses Haus direkt an der Reuss mit grauen Gewänden und Malerei unter dem Giebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Kramgasse_1_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Göldinhaus (Hirschenplatz 12)",
+   "lat": 47.052481,
+   "lon": 8.304922,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#dcd8dc",
+   "laeden": "#8f9894",
+   "dach": "#8a5644",
+   "notiz": "Renaissancehaus am Hirschenplatz, blass lila-grauer Verputz, Erker mit Spitzhelm, Läden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Hirschenplatz_12.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gasthaus Schiff (Unter der Egg)",
+   "lat": 47.051743,
+   "lon": 8.30528,
+   "kgs": null,
+   "fassade": "laube",
+   "wand": "#e4ca9b",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "hellockerfarbenes Gasthaus in der Häuserzeile an der Reuss, Arkaden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Luzern-Hotel-Schiff.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Zunfthaus zu Pfistern",
    "lat": 47.051819,
    "lon": 8.305742,
    "kgs": null,
    "fassade": "bemalt",
-   "wand": "#ecebe6",
+   "wand": "#eeeeea",
    "laeden": null,
    "dach": "#7d5a4c",
-   "notiz": "weisses Zunfthaus am Kornmarkt/Rathausquai mit Fassadenmalerei und Wappen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03736_0017.jpg",
-   "sicherheit": "mittel"
+   "notiz": "weisses Zunfthaus an der Reuss (Kornmarkt 4) mit Fassadenmalerei, Wappen und grosser Inschrift, Arkaden-Terrasse",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zunftaus_zur_Pfistern,_Luzern_IMG_4917.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Haus zur Gilgen",
@@ -655,6 +831,97 @@
    "dach": "#6f6a6a",
    "notiz": "hell beige verputztes Renaissance-Haus mit rundem weissem Eckturm und spitzem grauem Turmhelm am Kapellplatz",
    "foto": "https://commons.wikimedia.org/wiki/File:Stadtbefestigung_Luzern,_Haus-Zurgilgen-Turm_IMG_4899.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Schwytzer von Buonas (Kapellplatz 3)",
+   "lat": 47.052277,
+   "lon": 8.307645,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#d3d9d5",
+   "laeden": "#8f9894",
+   "dach": "#8a5644",
+   "notiz": "fünfgeschossiges Patrizierhaus am Kapellplatz, blass grau-grüner Verputz, hellgraue Fensterläden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Kapellplatz_3.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Engelbergerhaus (Kapellplatz)",
+   "lat": 47.052316,
+   "lon": 8.307786,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#d8cec6",
+   "laeden": "#909392",
+   "dach": "#7a4a3b",
+   "notiz": "Patrizierhaus am Kapellplatz östlich neben dem Haus Schwytzer von Buonas: blass graurosa Verputz, graue Fensterläden, Steingewände, Barockportal, rote Gauben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Engelbergerhaus_P9180028_02.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Balthasarhaus (Kapellplatz)",
+   "lat": 47.05284,
+   "lon": 8.307669,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e2e3e0",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "hohes weisses Wohn- und Geschäftshaus am Kapellplatz beim Fritschibrunnen, ohne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Balthasarhaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Restaurant Fritschi (Sternenplatz)",
+   "lat": 47.053159,
+   "lon": 8.307122,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#e2dcd6",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "Giebelhaus mit vollflächiger farbiger Fasnachtsmalerei (Robert Ottiger, 1985) am Sternenplatz",
+   "foto": "https://commons.wikimedia.org/wiki/File:Restaurant_Fritschi_in_Luzern.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Peterskapelle (Kapelle St. Peter)",
+   "lat": 47.052522,
+   "lon": 8.307926,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#ece8de",
+   "laeden": null,
+   "dach": "#7a5044",
+   "notiz": "älteste Kirche der Stadt am Kapellplatz: weiss verputzt, steiles rotbraunes Ziegeldach, Turm mit spitzem Helm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kapelle_St._Peter_P9180032_(retouched).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Mariahilfkirche",
+   "lat": 47.054418,
+   "lon": 8.306461,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#e8e4da",
+   "laeden": null,
+   "dach": "#7a5044",
+   "notiz": "barocke Kirche des ehem. Ursulinenklosters an der Museggstrasse, weiss, runder Turm mit dunkler Schieferhaube",
+   "foto": "https://commons.wikimedia.org/wiki/File:6335-6336_-_Luzern_-_Mariahilfkirche.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Christuskirche (christkatholisch)",
+   "lat": 47.054876,
+   "lon": 8.308026,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": "#6a6a66",
+   "notiz": "weisse klassizistische Kirche mit Säulenportal und Apsis an der Museggstrasse",
+   "foto": "https://commons.wikimedia.org/wiki/File:6327-6328_-_Luzern_-_Christuskirche.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -728,11 +995,11 @@
    "lon": 8.3056,
    "kgs": 10103,
    "fassade": "stein",
-   "wand": "#8f8775",
+   "wand": "#dcd9d1",
    "laeden": null,
    "dach": "#7a4a38",
-   "notiz": "Torturm der Museggmauer, Bruchstein, Zeltdach",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10103_0014.jpg",
+   "notiz": "Torturm der Museggmauer mit dem Schirmertor, weiss-grau verputzter Bruchsteinbau mit Eckquadern und Rundbogenfries, niederes Zeltdach mit braunen Ziegeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stadtbefestigung_Luzern,_Schirmerturm_IMG_4834.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -775,6 +1042,19 @@
    "sicherheit": "tief"
   },
   {
+   "name": "Dächliturm",
+   "lat": 47.055042,
+   "lon": 8.308933,
+   "kgs": 10103,
+   "fassade": "stein",
+   "wand": "#8c8472",
+   "laeden": null,
+   "dach": "#7a4a38",
+   "notiz": "östlichster Turm der Museggmauer (heute zwischen Häusern), Bruchstein, Zeltdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_asv2022-10_Museggmauer.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Jesuitenkirche St. Franz Xaver",
    "lat": 47.050443,
    "lon": 8.305102,
@@ -811,6 +1091,71 @@
    "dach": "#8a5642",
    "notiz": "weiss verputzte gotische Kirche, Steingewände, roter Dachreiter-Spitzhelm",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03726_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Finanzdepartement (ehem. Kantonsbibliothek)",
+   "lat": 47.050126,
+   "lon": 8.303279,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e0e1dc",
+   "laeden": null,
+   "dach": "#6e6b6a",
+   "notiz": "klassizistischer Bau am Franziskanerplatz, hellgrau verputzt mit Gesimsen, flaches Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige-Kantonsbibliothek-Luzern.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Liebenauhaus",
+   "lat": 47.050059,
+   "lon": 8.302912,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e6e7e2",
+   "laeden": null,
+   "dach": "#7a3e33",
+   "notiz": "weisses Patrizierhaus in der Kleinstadt mit Blumenkästen und rotbraunem Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Liebenauhaus_P9230005.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Segesser-Haus (Rütligasse 1)",
+   "lat": 47.05016,
+   "lon": 8.302496,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e4e8e5",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "weisser barocker Stadtpalast mit grauen Fenstergewänden und Mittelgiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Rütligasse_1.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfyffersches Stipendihaus (Münzgasse 1)",
+   "lat": 47.050801,
+   "lon": 8.30347,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e6e9e6",
+   "laeden": "#9a3328",
+   "dach": "#7a4a3b",
+   "notiz": "weisses Haus mit roten Fensterläden und Treppenturm mit Spitzhelm an der Münzgasse",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Münzgasse_1.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Luzerner Theater",
+   "lat": 47.050614,
+   "lon": 8.306171,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#ebe9e4",
+   "laeden": null,
+   "dach": "#5f6266",
+   "notiz": "klassizistisches Theater (1839) an der Reuss, weiss verputzt, Säulenportikus mit Giebel, graues Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_asv2022-10_Luzerner_Theater_Gebäude.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -853,6 +1198,19 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Bahnhof Luzern, Aufnahmegebäude",
+   "lat": 47.050078,
+   "lon": 8.310395,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#9fadb3",
+   "laeden": null,
+   "dach": "#8a8f93",
+   "notiz": "Bahnhofshalle (1991) hinter dem alten Torbogen: grosse Glasfront mit heller Stahlkonstruktion, weit vorkragendes Vordach",
+   "foto": "https://commons.wikimedia.org/wiki/Category:Luzern_railway_station",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Hauptpost",
    "lat": 47.050714,
    "lon": 8.308662,
@@ -866,17 +1224,43 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Hotel Monopol & Metropol",
+   "lat": 47.049621,
+   "lon": 8.308952,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#c8c6c2",
+   "laeden": null,
+   "dach": "#55575b",
+   "notiz": "neubarockes Hotel (1899) am Bahnhofplatz, hellgraue Sandsteinfassade, Kuppel und Ecktürme mit grauen Dächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Monopol_in_Luzern.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Waldstätterhof",
+   "lat": 47.049207,
+   "lon": 8.309159,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#c8907e",
+   "laeden": null,
+   "dach": "#5f5c5e",
+   "notiz": "Hotel (um 1900) an der Zentralstrasse, lachsrote Fassade mit weissen Fenstereinfassungen, zwei Spitztürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Waldstätterhof.jpg",
+   "sicherheit": "hoch"
+  },
+  {
    "name": "KKL Luzern",
    "lat": 47.050433,
    "lon": 8.312229,
    "kgs": null,
    "fassade": "buero",
-   "wand": "#7b8287",
+   "wand": "#3b4552",
    "laeden": null,
    "dach": "#3f4448",
-   "notiz": "Kultur- und Kongresszentrum (Jean Nouvel, 2000), riesiges auskragendes dunkles Flachdach, Glas und blaugraue Verkleidung",
-   "foto": "",
-   "sicherheit": "mittel"
+   "notiz": "Kultur- und Kongresszentrum (Jean Nouvel, 2000), riesiges auskragendes Flachdach mit heller Untersicht, Fassaden aus Glas und dunkel blaugrauen Paneelen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_asv2022-10_Kultur-_und_Kongresszentrum.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Ehemaliges Nationalbankgebäude (Sammlung Rosengart)",
@@ -905,6 +1289,45 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Gutenberg-Hof (Frankenstrasse)",
+   "lat": 47.048977,
+   "lon": 8.308424,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#d9ccb3",
+   "laeden": null,
+   "dach": "#6e6b6a",
+   "notiz": "Gründerzeit-Wohn- und Geschäftshaus mit Bogenarkaden, beige Fassade, Erker und grünem Kuppeltürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:ZHB_Frankenstrasse.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Lukaskirche (reformiert)",
+   "lat": 47.048043,
+   "lon": 8.308754,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#dcdad4",
+   "laeden": null,
+   "dach": "#6e6b6a",
+   "notiz": "reformierte Kirche (1935) an der Morgartenstrasse, schlanker hoher Glockenturm",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Arbeitsgericht (Zentralstrasse 28)",
+   "lat": 47.047576,
+   "lon": 8.309427,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e0dcc8",
+   "laeden": null,
+   "dach": "#5f6266",
+   "notiz": "reich verzierter Historismus-/Jugendstilbau mit Erkern, Balkonen und grünen Zwiebeltürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Zentralstr_28.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Dula-Schulhaus",
    "lat": 47.045981,
    "lon": 8.30305,
@@ -916,6 +1339,32 @@
    "notiz": "Schulhaus des Neuen Bauens (1933), rosa Verputz, verglaster Treppenturm, Flachdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Dula-Schulhaus_ludothek.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemalige Spitalmühle (Mühlebachweg 10)",
+   "lat": 47.04699,
+   "lon": 8.303457,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#f2f2ee",
+   "laeden": "#9a2f2a",
+   "dach": "#7a4a3b",
+   "notiz": "Riegelhaus mit leuchtend rot gestrichenem Fachwerk über weissem Erdgeschoss (heute Musikschule)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Mühlebachweg_10.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Synagoge",
+   "lat": 47.048627,
+   "lon": 8.301701,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#d6bd92",
+   "laeden": null,
+   "dach": "#9a5a40",
+   "notiz": "Synagoge (1912) an der Bruchstrasse, beiger Verputz mit Steinsockel, rote Ziegeldächer, grosses Rundbogenfenster",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_32.jpg",
+   "sicherheit": "mittel"
   },
   {
    "name": "Gewerbeschulhaus Heimbach",
@@ -957,6 +1406,19 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Schloss Himmelrich",
+   "lat": 47.044875,
+   "lon": 8.30471,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e6eadb",
+   "laeden": "#7f9a76",
+   "dach": "#5e5652",
+   "notiz": "barocker Landsitz im Park: hell verputzt, hellgrüne Fensterläden, Mansarddach mit Uhrtürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Himmelrich_a.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Hotel Schweizerhof",
    "lat": 47.054392,
    "lon": 8.310282,
@@ -967,6 +1429,19 @@
    "dach": "#5f5c5e",
    "notiz": "Grandhotel (1845), crèmeweisse Fassade, graues Mansarddach",
    "foto": "https://commons.wikimedia.org/wiki/File:00_0051_Hotel_Schweizerhof,_Luzern_(Schweiz).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Matthäuskirche (reformiert)",
+   "lat": 47.054398,
+   "lon": 8.309303,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#c2b08e",
+   "laeden": null,
+   "dach": "#6e6b6a",
+   "notiz": "neugotische Kirche (1861) aus gelblich-beigem Sandstein beim Schweizerhof, hoher Spitzturm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Matthaeuskirche_nordwest.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -984,14 +1459,14 @@
   },
   {
    "name": "SUVA-Haus",
-   "lat": 47.056319,
-   "lon": 8.30903,
+   "lat": 47.056412,
+   "lon": 8.309615,
    "kgs": 3823,
    "fassade": "gruenderzeit",
-   "wand": "#d8b276",
+   "wand": "#d4b884",
    "laeden": null,
    "dach": "#7d4f42",
-   "notiz": "ockergelber Verwaltungspalast (1915) mit Eckturm und roter Kuppel",
+   "notiz": "ockerbeiger Verwaltungspalast (1915) mit braunem Ziegel-Walmdach und Eckturm mit rotbrauner Kuppel und Laterne",
    "foto": "https://commons.wikimedia.org/wiki/File:SUVA,_Schw._Unfallversicherungsgesellschaft_IMG_4964.jpg",
    "sicherheit": "hoch"
   },
@@ -1009,17 +1484,30 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Kursaal / Grand Casino",
+   "lat": 47.054943,
+   "lon": 8.316374,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#e0d2bf",
+   "laeden": null,
+   "dach": "#5a5b5f",
+   "notiz": "Kursaal (1910) am Nationalquai, crème-beige Neubarockfassade mit Mittelpavillon, graue Mansarddächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_asv2022-10_Kursaal.jpg",
+   "sicherheit": "hoch"
+  },
+  {
    "name": "Hotel Palace",
    "lat": 47.055236,
    "lon": 8.319592,
    "kgs": null,
    "fassade": "hotel",
-   "wand": "#dcb69c",
+   "wand": "#d8bc9e",
    "laeden": null,
-   "dach": "#7c4b3f",
-   "notiz": "Belle-Époque-Hotel (1906) am See, lachsfarbene Fassade, grüne Kuppeltürmchen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03782_0006.jpg",
-   "sicherheit": "mittel"
+   "dach": "#6a5f5a",
+   "notiz": "Belle-Époque-Grandhotel (1906) am Nationalquai, lange sandbeige Fassade mit Balkonen, grüne Kupferkuppel am Eckturm, rotbrauner Mittelgiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_asv2022-10_Hotel_Palace_img1.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Hotel Montana",
@@ -1048,6 +1536,32 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Rothenburgerhaus",
+   "lat": 47.055685,
+   "lon": 8.313083,
+   "kgs": null,
+   "fassade": "holz_dunkel",
+   "wand": "#56402f",
+   "laeden": null,
+   "dach": "#6e4a3e",
+   "notiz": "ältestes erhaltenes Holzhaus der Stadt (um 1500) beim Hof: dunkelbrauner Blockbau mit Fensterreihen und steilem Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rothenburgerhaus_Luzern.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Rebstock (St. Leodegarstrasse)",
+   "lat": 47.055372,
+   "lon": 8.312658,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#efebe3",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "Riegelhaus am Fuss der Hofkirchentreppe: weisse Gefache, dunkel rotbraunes Fachwerk, steiles Ziegeldach, Restaurantterrasse",
+   "foto": "https://commons.wikimedia.org/wiki/File:6286_-_Luzern_-_View_from_Haupttreppe.JPG",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Bourbaki-Panorama",
    "lat": 47.05692,
    "lon": 8.311261,
@@ -1058,6 +1572,32 @@
    "dach": "#7c7f80",
    "notiz": "Rundbau (1889) im Glaskubus (2000) am Löwenplatz",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03720_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gletschergarten, Museumsgebäude",
+   "lat": 47.058876,
+   "lon": 8.31026,
+   "kgs": 3771,
+   "fassade": "riegel",
+   "wand": "#ece8de",
+   "laeden": null,
+   "dach": "#6e4a3e",
+   "notiz": "Museumshaus im Schweizer Holzstil (19. Jh.): helle Wände mit dunklem Riegelwerk, geschnitzte Giebel, Lauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03771_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Felsbergschulhaus",
+   "lat": 47.058221,
+   "lon": 8.314594,
+   "kgs": 3763,
+   "fassade": "modern",
+   "wand": "#dfe2e0",
+   "laeden": null,
+   "dach": "#8a8a88",
+   "notiz": "Pavillonschule der Nachkriegsmoderne: niedrige, hell verputzte Bauten mit Fensterbändern und Flachdach, offene Pausenhalle",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Felsberg_Schulhaus_part1.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -1152,16 +1692,68 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Landsitz Tribschen (Richard-Wagner-Museum)",
+   "lat": 47.042398,
+   "lon": 8.329064,
+   "kgs": 3799,
+   "fassade": "putz",
+   "wand": "#eeeeec",
+   "laeden": "#5f7a5a",
+   "dach": "#7f5a4a",
+   "notiz": "weisses klassizistisches Landhaus auf der Halbinsel Tribschen, grüne Fensterläden, rotbraunes Walmdach mit Gaube",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Landgut_Tribschen_aus_SO_P6190068.JPG",
+   "sicherheit": "hoch"
+  },
+  {
    "name": "Kaserne Allmend",
    "lat": 47.035026,
    "lon": 8.299516,
    "kgs": 3792,
    "fassade": "modern",
-   "wand": "#cfc9bd",
+   "wand": "#e0dfda",
    "laeden": null,
    "dach": "#77736f",
-   "notiz": "Kasernenbau der Moderne (1935), heller Verputz, flach geneigtes Dach",
+   "notiz": "Kasernenbau der Moderne (1935), weiss-hellgrau verputzt, regelmässige Fensterreihen, flach geneigtes Dach mit Vorsprung",
    "foto": "https://commons.wikimedia.org/wiki/File:Luzern_Kaserne_Allmend3.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hochhaus Hochzwei Nord (Allmend)",
+   "lat": 47.031951,
+   "lon": 8.305706,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#9a8a60",
+   "laeden": null,
+   "dach": "#6c6f73",
+   "notiz": "höchstes Wohnhochhaus der Stadt (88 m, 2012), runder Turm mit Glas und goldbronzenen Lamellen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_HOCHZWEI_1.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hochhaus Hochzwei Süd (Allmend)",
+   "lat": 47.031719,
+   "lon": 8.306167,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#9a8a60",
+   "laeden": null,
+   "dach": "#6c6f73",
+   "notiz": "zweiter Wohnturm (77 m) neben dem Stadion, Glas und goldbronzene Lamellen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_HOCHZWEI_2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadion Allmend (Swissporarena)",
+   "lat": 47.032918,
+   "lon": 8.305129,
+   "kgs": null,
+   "fassade": "industrie",
+   "wand": "#b39a5a",
+   "laeden": null,
+   "dach": "#8a8c8c",
+   "notiz": "Fussballstadion (2011) mit goldgelber Hülle aus senkrechten Metallstäben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Swissporarena.luzern.outside.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -1173,9 +1765,9 @@
    "wand": "#a8403a",
    "laeden": null,
    "dach": "#8a8c8c",
-   "notiz": "Museumshallen des Verkehrshauses, rote Hallenfassaden",
+   "notiz": "Museumshallen mit leuchtend roten Fassaden, daneben dunkler Büroturm",
    "foto": "https://commons.wikimedia.org/wiki/File:00_9020_Luzern_(CH)_-_Verkehrshaus.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Friedhof Friedental, Krematorium",
@@ -1189,6 +1781,32 @@
    "notiz": "weisser neoklassizistischer Kuppelbau mit Säulenhallen (1926)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10100_0001.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Luzerner Kantonsspital, Spitalzentrum",
+   "lat": 47.059379,
+   "lon": 8.296961,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#d4aa9c",
+   "laeden": null,
+   "dach": "#6c6f73",
+   "notiz": "Spitalhochhaus (20 Geschosse) mit lachsrosa Fassade und Fensterbändern, flacher Sockelbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Spitalzentrum_Luzern.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kapuzinerkloster Wesemlin, Kirche",
+   "lat": 47.061714,
+   "lon": 8.31338,
+   "kgs": 3791,
+   "fassade": "kirche",
+   "wand": "#ece6d8",
+   "laeden": null,
+   "dach": "#7a5044",
+   "notiz": "Kapuzinerkloster (17. Jh.) am Wesemlin: schlichte hell verputzte Kirche mit Dachreiter, Klostergebäude um Kreuzgang",
+   "foto": "https://commons.wikimedia.org/wiki/File:Eingangsbereich_Kapuzinerkloster_auf_dem_Wesemlin_20260929.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [
@@ -1199,6 +1817,20 @@
   "https://www.luzern.com/de/stadt/sehenswuerdigkeiten/plaetze-parks/malerische-altstadtplaetze",
   "https://www.luzern.com/de/poi/weinmarkt",
   "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
-  "https://www.wikidata.org/wiki/Q4191"
+  "https://www.wikidata.org/wiki/Q4191",
+  "https://de.wikipedia.org/wiki/Museggmauer",
+  "https://www.luzern.com/de/stadt/sehenswuerdigkeiten/top-sehenswuerdigkeiten/museggmauer",
+  "https://www.luzern.com/de/gastro/restaurant-fritschi",
+  "https://commons.wikimedia.org/wiki/Category:Streets_in_Lucerne",
+  "https://commons.wikimedia.org/wiki/Category:Haldenstrasse_(Luzern)",
+  "https://commons.wikimedia.org/wiki/Category:Luzern_railway_station",
+  "https://commons.wikimedia.org/wiki/Category:Richard-Wagner-Haus,_Tribschen",
+  "https://commons.wikimedia.org/wiki/Category:Felsbergschulhaus",
+  "https://commons.wikimedia.org/wiki/Category:Hotel_Monopol_%26_Metropol",
+  "https://query.wikidata.org/ (Objekte mit Koordinaten in Altstadt, Kleinstadt, Neustadt und Hof)",
+  "https://commons.wikimedia.org/wiki/Category:Rothenburgerhaus_(Luzern)",
+  "https://de.wikipedia.org/wiki/Schirmerturm",
+  "https://de.wikipedia.org/wiki/Zytturm_(Luzern)",
+  "https://commons.wikimedia.org/wiki/File:Luzern_Chorherrenhäuser.jpg"
  ]
 }

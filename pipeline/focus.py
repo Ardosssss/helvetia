@@ -1,5 +1,5 @@
 """Schwerpunktgebiet fuer besonders genaue Daten (scharfe Luftbilder, echte Baeume): der ganze Kanton Luzern,
-dazu ausgewaehlte Orte ausserhalb und die Strasse dazwischen."""
+dazu alle Detailorte ausserhalb und die Strasse Biel-Nidau-Port."""
 import json, math, os, glob, pickle
 import numpy as np
 from shapely.geometry import Point, LineString
@@ -8,7 +8,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from geo import *
 KANTON = True                                  # ganzer Kanton Luzern (Grenze aus coverage.py)
-PLACES = ['BI', 'NI', 'PO', 'IN', 'LY']        # ausserhalb des Kantons: ganzer Ort
+PLACES = [p['id'] for p in json.load(open('places.json')) if not p['lu']]   # ausserhalb des Kantons: alle Detailorte (ganzer Ort)
 ROUTES = [['BI', 'NI', 'PO']]                  # und die Strasse dazwischen
 P = {p['id']: p for p in json.load(open('places.json'))}
 def route(ids):

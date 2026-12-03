@@ -1,0 +1,188 @@
+/* ============================================================ Ortsbild: Fassadenarten, Profile je Kanton und Ort, Wahrzeichen
+   Die Angaben stehen in stil/*.json (von Menschen und Recherche-Agenten gepflegt) und werden mit pipeline/stil.py zu media/stil.json.
+   Jede Fassadenart ist eine gezeichnete Kachel: zwei Fensterachsen breit, oben zwei Geschosse (256 x 256), unten das Erdgeschoss (256 x 128).
+   Im Alphakanal steht, welche Stellen die Wandfarbe des Hauses annehmen (Verputz, Holz, Stein) und welche ihre eigene Farbe behalten (Fenster, Läden, Balken). */
+const TYKEYS = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune'];
+const VDEF = ['putz', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holz_hell', 'modern', 'scheune'];
+// mat: Material der Obergeschosse, gm: des Erdgeschosses (putz | holz | stein), sh: Fensterläden, col: Grundfarbe für Holz/Stein ohne Ortsangabe
+const VARIANT = {
+  putz: { mat: 'putz', gm: 'putz', sh: true }, putz_glatt: { mat: 'putz', gm: 'putz' }, altstadt: { mat: 'putz', gm: 'putz' }, bemalt: { mat: 'putz', gm: 'putz' },
+  laube: { mat: 'stein', gm: 'stein', col: '#b9b291' }, sandstein: { mat: 'stein', gm: 'stein', col: '#b5ae8c' }, kalkstein: { mat: 'stein', gm: 'stein', sh: true, col: '#d9c793' },
+  riegel: { mat: 'putz', gm: 'putz', sh: true }, chalet: { mat: 'holz', gm: 'putz', sh: true, col: '#a8784c' }, holz_hell: { mat: 'holz', gm: 'holz', sh: true, col: '#c29a6b' },
+  holz_dunkel: { mat: 'holz', gm: 'stein', col: '#5e402b' }, schindel: { mat: 'putz', gm: 'putz' }, engadin: { mat: 'putz', gm: 'putz' },
+  stein: { mat: 'stein', gm: 'stein', sh: true, col: '#a29b8f' }, mediterran: { mat: 'putz', gm: 'putz', sh: true }, romand: { mat: 'putz', gm: 'putz', sh: true },
+  gruenderzeit: { mat: 'putz', gm: 'stein', col: '#c9c2b2' }, hotel: { mat: 'putz', gm: 'putz' }, kirche: { mat: 'putz', gm: 'putz' },
+  wohnblock: { mat: 'putz', gm: 'putz', photo: 1 }, buero: { mat: 'putz', gm: 'putz', photo: 2 }, industrie: { mat: 'putz', gm: 'putz', photo: 3 },
+  modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' }
+};
+const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c'];
+const SHUT3 = SHUT.map(C3);
+function shutQ(hex) { if (!hex) return SHUT[0]; const c = C3(hex); let best = 0, bd = 1e9; SHUT3.forEach((s, i) => { const d = (s[0] - c[0]) ** 2 + (s[1] - c[1]) ** 2 + (s[2] - c[2]) ** 2; if (d < bd) { bd = d; best = i; } }); return SHUT[best]; }
+
+/* ---------- Zeichnen: Farbbild g, Maske m (weiss = Wandfarbe des Hauses, schwarz = eigene Farbe), Nachtfenster e */
+function drawFacade(v, shut, ground) {
+  const W = 256, H = ground ? 128 : 256, mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const cg = mk(), cm = mk(), ce = mk(), g = cg.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d');
+  m.fillStyle = '#fff'; m.fillRect(0, 0, W, H); e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
+  const rnd = rng32([...v].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, ground ? 7 : 3));
+  // Formen in Farbe (eigene Farbe: fix=true) oder als Wandfläche (fix=false: nimmt die Hausfarbe an)
+  const R = (x, y, w, h, col, fix = true) => { g.fillStyle = col; g.fillRect(x, y, w, h); if (fix) { m.fillStyle = '#000'; m.fillRect(x, y, w, h); } };
+  const P = (path, col, fix = true, stroke = 0) => { for (const [c, k, f] of [[g, col, 1], [m, '#000', fix]]) { if (!f) continue; c.beginPath(); path(c); if (stroke) { c.lineWidth = stroke; c.strokeStyle = k; c.stroke(); } else { c.fillStyle = k; c.fill(); } } };
+  const lit = (x, y, w, h, k = '#ffd9a0') => { e.fillStyle = k; e.fillRect(x, y, w, h); };
+  // Grundflächen (nehmen die Hausfarbe an): hell zeichnen, die Hausfarbe multipliziert sich darauf
+  const plaster = (y0 = 0, y1 = H, base = 242) => { g.fillStyle = `rgb(${base},${base - 2},${base - 6})`; g.fillRect(0, y0, W, y1 - y0); };
+  const ashlar = (y0, y1, rowH, bw, joint = 'rgba(70,65,55,.45)') => { g.fillStyle = '#efece4'; g.fillRect(0, y0, W, y1 - y0); let row = 0;
+    for (let y = y0; y < y1; y += rowH, row++) { let x = row % 2 ? -bw / 2 : 0; while (x < W) { const w = bw * (.75 + rnd() * .5), l = 222 + rnd() * 30 | 0; g.fillStyle = `rgb(${l},${l - 3},${l - 10})`; g.fillRect(x + 1, y + 1, w - 2, rowH - 2); x += w; } }
+    g.strokeStyle = joint; g.lineWidth = 1.2; for (let y = y0; y <= y1; y += rowH) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); } };
+  const rubble = (y0, y1) => { g.fillStyle = '#8f8a80'; g.fillRect(0, y0, W, y1 - y0); for (let i = 0; i < (y1 - y0) * 1.1; i++) { const x = rnd() * W, y = y0 + rnd() * (y1 - y0), rx = 6 + rnd() * 12, ry = 4 + rnd() * 7, l = 190 + rnd() * 60 | 0;
+      g.fillStyle = `rgb(${l},${l - 4},${l - 12})`; g.beginPath(); g.ellipse(x, y, rx, ry, rnd() * .6 - .3, 0, TAU); g.fill(); g.strokeStyle = 'rgba(40,36,30,.35)'; g.lineWidth = 1; g.stroke(); } };
+  const boards = (y0, y1, vertical, pw, gap = 'rgba(40,25,15,.55)') => { for (let p = 0; p < (vertical ? W : y1 - y0); p += pw) { const l = 205 + rnd() * 45 | 0; g.fillStyle = `rgb(${l},${l - 8},${l - 22})`;
+      if (vertical) g.fillRect(p, y0, pw, y1 - y0); else g.fillRect(0, y0 + p, W, pw);
+      g.fillStyle = 'rgba(90,60,35,.12)'; for (let k = 0; k < 4; k++) { const q = p + 2 + rnd() * (pw - 4); if (vertical) g.fillRect(q, y0, 1, y1 - y0); else g.fillRect(0, y0 + q, W, 1); }
+      g.fillStyle = gap; if (vertical) g.fillRect(p, y0, 1.6, y1 - y0); else g.fillRect(0, y0 + p, W, 1.6); } };
+  const shingles = (y0, y1) => { g.fillStyle = '#e9e4da'; g.fillRect(0, y0, W, y1 - y0); for (let y = y0, r = 0; y < y1; y += 7, r++) for (let x = r % 2 ? -4 : 0; x < W; x += 8) { const l = 215 + rnd() * 35 | 0; g.fillStyle = `rgb(${l},${l - 3},${l - 8})`;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y); g.lineTo(x + 8, y + 6); g.arc(x + 4, y + 6, 4, 0, Math.PI); g.closePath(); g.fill(); g.strokeStyle = 'rgba(60,50,40,.35)'; g.lineWidth = .8; g.stroke(); } };
+  // Fenster mit Rahmen, Sprossen, Läden, Gewände, Bogen
+  const win = (x, y, w, h, o = {}) => { const fr = o.frame || '#f7f6f1', fw = o.fw || 3;
+    if (o.surround) R(x - o.sw, y - o.sw, w + 2 * o.sw, h + 2 * o.sw + (o.sillH || 0), o.surround);
+    if (o.shut && o.shutW !== 0) { const sw = o.shutW ?? w / 2 - 1; R(x - sw - 3, y - 1, sw, h + 2, o.shut); R(x + w + 3, y - 1, sw, h + 2, o.shut); if (o.louver) for (let q = y + 3; q < y + h; q += 4) { R(x - sw - 3, q, sw, 1, 'rgba(0,0,0,.22)'); R(x + w + 3, q, sw, 1, 'rgba(0,0,0,.22)'); } }
+    const glass = c => { c.beginPath(); if (o.arch) { c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); } else c.rect(x, y, w, h); };
+    P(glass, '#2f3d47'); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(170,205,230,.42)'); gr.addColorStop(.6, 'rgba(170,205,230,0)'); g.fillStyle = gr; glass(g); g.fill();
+    P(glass, fr, true, fw);
+    if (o.mull !== 'none') P(c => { c.moveTo(x + w / 2, y + (o.arch ? w / 2 : 0)); c.lineTo(x + w / 2, y + h); if (o.mull !== 'v') { const yy = y + h * (o.trans || .42); c.moveTo(x, yy); c.lineTo(x + w, yy); } }, fr, true, Math.max(1.5, fw - 1));
+    if (o.sill) R(x - 4, y + h + 1, w + 8, 4, o.sill);
+    if (o.lit) { e.fillStyle = o.lit; glass(e); e.fill(); } };
+  const SH = shut || '#4f6b4a', STONE = '#c3bcaa', axes = [0, 128];
+  const floors = ground ? [0] : [0, 128];
+  if (ground) {
+    // ---------------------------------------------- Erdgeschoss (Sockelzone 0..128, Boden bei etwa y = 112)
+    const fl = 112;
+    if (v === 'laube') { ashlar(0, H, 21, 44); for (const ax of axes) { P(c => { c.moveTo(ax + 16, H); c.lineTo(ax + 16, 54); c.arc(ax + 64, 54, 48, Math.PI, 0); c.lineTo(ax + 112, H); c.closePath(); }, '#2a2723');
+        R(ax + 34, 62, 60, 50, '#3a4a55'); lit(ax + 34, 62, 60, 50, '#ffe2b0'); R(ax + 34, 62, 60, 4, '#7d6b52'); } }
+    else if (v === 'sandstein' || v === 'kalkstein' || v === 'gruenderzeit') { if (v === 'gruenderzeit') { plaster(0, H, 236); for (let y = 6; y < H; y += 14) R(0, y, W, 2, 'rgba(60,55,45,.35)', false); } else ashlar(0, H, v === 'kalkstein' ? 18 : 21, v === 'kalkstein' ? 58 : 44);
+      win(18, 30, 92, 72, { frame: '#5b5148', mull: 'v', surround: v === 'kalkstein' ? '#e2d6b0' : STONE, sw: 5, lit: '#ffe9c4' }); P(c => { c.rect(160, 34, 48, fl - 34); }, '#4a3a2c'); R(160, 34, 48, 5, '#6b5a48'); }
+    else if (v === 'chalet' || v === 'engadin' || v === 'romand' || v === 'putz' || v === 'riegel' || v === 'mediterran' || v === 'kirche' || v === 'putz_glatt' || v === 'hotel' || v === 'altstadt' || v === 'bemalt' || v === 'schindel') {
+      if (v === 'schindel') shingles(0, H); else plaster(0, H, v === 'engadin' ? 246 : 240);
+      R(0, fl, W, H - fl, 'rgba(80,74,64,.55)', false);
+      if (v === 'altstadt' || v === 'bemalt') { win(14, 22, 100, 82, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0' }); R(10, 14, 108, 6, v === 'bemalt' ? '#8b3a2e' : '#6d6a62'); P(c => { c.moveTo(150, fl); c.lineTo(150, 46); c.arc(176, 46, 26, Math.PI, 0); c.lineTo(202, fl); c.closePath(); }, '#5a3c26'); if (v === 'bemalt') { R(0, 0, W, 8, '#b5853a'); for (let x = 4; x < W; x += 16) R(x, 2, 8, 4, '#7c2d22'); } }
+      else if (v === 'kirche') { P(c => { c.moveTo(150, fl); c.lineTo(150, 50); c.arc(176, 50, 26, Math.PI, 0); c.lineTo(202, fl); c.closePath(); }, '#5b3b24'); R(30, 40, 50, 6, 'rgba(0,0,0,.08)', false); }
+      else if (v === 'engadin') { P(c => { c.moveTo(18, fl); c.lineTo(18, 46); c.arc(64, 46, 46, Math.PI, 0); c.lineTo(110, fl); c.closePath(); }, '#5b3d27'); P(c => { c.moveTo(18, 46); c.arc(64, 46, 46, Math.PI, 0); }, '#d9d4c8', true, 6);
+        win(170, 48, 26, 28, { frame: '#e8e3d6', fw: 2, mull: 'none', surround: '#dcd6c8', sw: 7, lit: '#ffd9a0' }); for (let x = 8; x < W; x += 24) R(x, 6, 12, 3, '#8d8a82'); }
+      else if (v === 'hotel') { for (const ax of axes) { win(ax + 24, 26, 80, 76, { frame: '#f5f3ee', fw: 4, mull: 'cross', arch: true, lit: '#ffe2b0' }); R(ax, 18, 6, 94, '#e6e1d4'); } }
+      else { const door = v === 'chalet' ? '#6a4429' : v === 'mediterran' ? '#5e4a2c' : v === 'romand' ? '#5b5f63' : v === 'putz_glatt' ? '#4c5157' : '#6b4a32';
+        P(c => c.rect(40, 30, 38, fl - 30), door); R(40, 30, 38, 4, 'rgba(0,0,0,.25)'); win(154, 34, 40, 54, { shut: VARIANT[v] && VARIANT[v].sh ? SH : null, shutW: 16, louver: v === 'mediterran', sill: '#cfc9bb', lit: '#ffd9a0', mull: v === 'putz_glatt' ? 'v' : 'cross' });
+        if (v === 'riegel') { R(0, 0, W, 8, '#6a3528'); R(0, fl - 8, W, 8, '#6a3528'); R(0, 0, 8, fl, '#6a3528'); R(124, 0, 8, fl, '#6a3528'); R(248, 0, 8, fl, '#6a3528'); }
+        if (v === 'romand') { R(0, fl - 20, W, 20, '#cfc6b4'); } } }
+    else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 16); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
+      else { P(c => c.rect(40, 30, 36, fl - 30), '#5e3f26'); win(154, 38, 40, 46, { frame: '#f3f0e8', shut: SH, shutW: 15, lit: '#ffd9a0' }); } }
+    else if (v === 'holz_dunkel' || v === 'stein') { rubble(0, H); P(c => c.rect(36, 34, 40, fl - 34), '#4a3020'); win(160, 46, 30, 34, { frame: '#d8d2c4', fw: 3, mull: 'none', surround: '#b9b2a4', sw: 5, shut: v === 'stein' ? SH : null, shutW: 14, lit: '#ffd9a0' }); }
+    else if (v === 'modern') { plaster(0, H, 244); win(16, 20, 112, 92, { frame: '#3d4146', fw: 5, mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(162, 30, 44, fl - 30), '#3d4146'); R(168, 36, 32, 40, 'rgba(255,255,255,.18)'); }
+    else { plaster(0, H, 236); win(20, 30, 90, 70, { frame: '#9aa0a6', mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(160, 34, 44, fl - 34), '#4a4f55'); }
+    R(0, fl, W, 3, 'rgba(0,0,0,.18)', false);
+  } else {
+    // ---------------------------------------------- Obergeschosse: zwei Achsen (x 0..128, 128..256), zwei Geschosse (y 0..128, 128..256)
+    const per = (fn) => { for (const fy of floors) for (const ax of axes) fn(ax, fy, (ax / 128) + (fy / 128) * 2); };
+    const litK = k => (k === 0 || k === 3) ? (k ? '#ffe9c4' : '#ffd9a0') : null;
+    if (v === 'putz' || v === 'romand' || v === 'mediterran' || v === 'riegel' || v === 'putz_glatt') {
+      plaster(0, H, v === 'mediterran' ? 238 : 242);
+      if (v === 'riegel') { const B = '#6a3528'; per((ax, fy) => { R(ax, fy, 8, 128, B); R(ax, fy + 120, 128, 8, B); R(ax, fy, 128, 6, B); P(c => { c.moveTo(ax + 8, fy + 120); c.lineTo(ax + 30, fy + 6); }, B, true, 6); }); R(248, 0, 8, H, B); }
+      per((ax, fy, k) => { const w = v === 'putz_glatt' ? 50 : v === 'romand' ? 40 : v === 'mediterran' ? 38 : 40, h = v === 'romand' || v === 'mediterran' ? 70 : v === 'putz_glatt' ? 62 : 58;
+        win(ax + (128 - w) / 2, fy + (124 - h) / 2 - 2, w, h, { shut: VARIANT[v].sh ? SH : null, shutW: v === 'mediterran' ? 18 : 13, louver: v === 'mediterran' || v === 'romand', sill: v === 'romand' ? '#d3ccbd' : '#e4e0d6',
+          surround: v === 'romand' ? '#d9d2c2' : null, sw: 4, mull: v === 'putz_glatt' ? 'v' : 'cross', lit: litK(k) }); });
+      if (v !== 'riegel') R(0, 124, W, 3, 'rgba(0,0,0,.07)', false); }
+    else if (v === 'altstadt' || v === 'bemalt' || v === 'gruenderzeit' || v === 'hotel') {
+      plaster(0, H, v === 'hotel' ? 246 : 240);
+      for (const fy of floors) { R(0, fy + 120, W, v === 'gruenderzeit' || v === 'hotel' ? 8 : 5, v === 'bemalt' ? '#b9853b' : 'rgba(90,84,72,.35)', v === 'bemalt'); }
+      if (v === 'bemalt') { for (const fy of floors) for (let x = 3; x < W; x += 14) { R(x, fy + 121, 7, 3, '#7c2d22'); } R(0, 0, 10, H, '#c9a24a'); R(5, 0, 2, H, '#7c2d22'); }
+      per((ax, fy, k) => { const w = v === 'hotel' ? 46 : 36, h = v === 'hotel' ? 74 : 70, x = ax + (128 - w) / 2, y = fy + 22;
+        win(x, y, w, h, { surround: v === 'bemalt' ? ['#a8413a', '#3f6a5a', '#c48a2f', '#4b5f8a'][k] : v === 'gruenderzeit' ? '#d9d2c2' : '#cbc4b2', sw: v === 'bemalt' ? 7 : 5, sill: '#bdb5a3', frame: '#f7f6f1', mull: 'cross', trans: .35, lit: litK(k), arch: v === 'hotel' && fy === 0 });
+        if (v === 'gruenderzeit') P(c => { c.moveTo(x - 10, y - 8); c.lineTo(x + w / 2, y - 22); c.lineTo(x + w + 10, y - 8); c.closePath(); }, '#d2cab8');
+        if (v === 'hotel' || (v === 'gruenderzeit' && fy === 128)) { R(x - 14, y + h + 2, w + 28, 4, '#55595c'); for (let q = x - 14; q <= x + w + 14; q += 6) R(q, y + h - 14, 1.6, 16, '#55595c'); R(x - 14, y + h - 16, w + 28, 2, '#55595c'); }
+        if (v === 'bemalt' && (k === 1 || k === 2)) { R(ax + 6, fy + 98, 22, 20, '#6d8a5c'); R(ax + 100, fy + 98, 22, 20, '#c06a3a'); } }); }
+    else if (v === 'laube' || v === 'sandstein' || v === 'kalkstein') {
+      ashlar(0, H, v === 'kalkstein' ? 18 : 21, v === 'kalkstein' ? 58 : 44); for (const fy of floors) R(0, fy + 118, W, 7, 'rgba(70,64,52,.4)', false);
+      per((ax, fy, k) => { win(ax + 44, fy + 22, 40, 72, { surround: v === 'kalkstein' ? '#e8dcb6' : '#cfc7ad', sw: 6, sill: '#b6ae92', sillH: 4, frame: '#f2efe6', mull: 'cross', trans: .32, shut: v === 'kalkstein' ? SH : null, shutW: 14, louver: true, lit: litK(k) }); }); }
+    else if (v === 'chalet') {
+      boards(0, H, false, 12); for (const fy of floors) { R(0, fy + 112, W, 10, '#e9dcc0'); for (let x = 2; x < W; x += 10) P(c => { c.arc(x + 4, fy + 117, 3.2, 0, TAU); }, '#8a5a34'); }
+      per((ax, fy, k) => { for (const dx of [22, 72]) { win(ax + dx, fy + 34, 34, 50, { frame: '#f4f0e6', fw: 3, mull: 'cross', shut: SH, shutW: 8, lit: k === 0 && dx === 22 ? '#ffd9a0' : null }); R(ax + dx - 4, fy + 86, 42, 8, '#7a4b2a'); for (let q = 0; q < 6; q++) P(c => c.arc(ax + dx + 4 + q * 7, fy + 84, 3, 0, TAU), q % 2 ? '#c8322a' : '#e04a3a'); } }); }
+    else if (v === 'holz_hell' || v === 'scheune' || v === 'holz_dunkel') {
+      boards(0, H, v !== 'holz_dunkel', v === 'holz_dunkel' ? 14 : 16);
+      if (v === 'holz_dunkel') per((ax, fy, k) => { win(ax + 48, fy + 40, 32, 38, { frame: '#e6e0d2', fw: 3, mull: 'cross', lit: k === 0 ? '#ffd9a0' : null }); });
+      else if (v === 'holz_hell') per((ax, fy, k) => { win(ax + 44, fy + 34, 40, 50, { frame: '#f3f0e8', fw: 3, mull: 'cross', shut: SH, shutW: 14, lit: litK(k) }); });
+      else per((ax, fy, k) => { if (k === 1) win(ax + 50, fy + 52, 26, 22, { frame: '#4a3524', mull: 'none' }); }); }
+    else if (v === 'schindel') {
+      shingles(0, H); per((ax, fy, k) => { for (const dx of [10, 46, 82]) win(ax + dx, fy + 36, 32, 46, { frame: '#f6f3ec', fw: 3, mull: 'cross', trans: .3, lit: k === 0 && dx === 46 ? '#ffd9a0' : null }); R(ax + 6, fy + 86, 116, 4, '#e8e2d6'); }); }
+    else if (v === 'engadin') {
+      plaster(0, H, 247); per((ax, fy, k) => { win(ax + 51, fy + 46, 26, 30, { frame: '#e8e3d6', fw: 2, mull: 'cross', surround: '#dcd6c8', sw: 9, lit: litK(k) });
+        P(c => { c.rect(ax + 34, fy + 28, 60, 66); }, '#8d8a82', true, 2); for (let q = 0; q < 5; q++) P(c => c.arc(ax + 40 + q * 12, fy + 24, 3, 0, TAU), '#8d8a82'); });
+      for (let y = 0; y < H; y += 16) { R(0, y, 12, 8, '#9a978e'); R(244, y + 8, 12, 8, '#9a978e'); } }
+    else if (v === 'stein') {
+      rubble(0, H); per((ax, fy, k) => { win(ax + 46, fy + 36, 34, 44, { frame: '#e2ddd2', fw: 3, mull: 'cross', surround: '#c6bfb0', sw: 5, shut: SH, shutW: 16, lit: litK(k) }); }); }
+    else if (v === 'kirche') {
+      plaster(0, H, 244); for (const ax of axes) { win(ax + 40, 36, 48, 190, { arch: true, frame: '#e9e5da', fw: 4, mull: 'v', surround: '#d8d2c4', sw: 6, lit: ax ? null : '#ffe2b0' }); R(ax, 0, 6, H, 'rgba(0,0,0,.05)', false); } }
+    else if (v === 'modern') {
+      plaster(0, H, 245); per((ax, fy, k) => { win(ax + 27, fy + 20, 74, 84, { frame: '#3d4146', fw: 5, mull: 'v', lit: litK(k) }); R(ax + 23, fy + 106, 82, 5, '#8d9196'); }); }
+    else { plaster(0, H, 236); per((ax, fy, k) => win(ax + 30, fy + 26, 68, 66, { frame: '#9aa0a6', mull: 'v', lit: litK(k) })); }
+  }
+  // feines Rauschen, dann Maske in den Alphakanal: Wandfläche 255, eigene Farbe 128
+  const im = g.getImageData(0, 0, W, H), mm = m.getImageData(0, 0, W, H).data, D = im.data;
+  for (let i = 0, p = 0; i < D.length; i += 4, p++) { const n = (h2(p % W + v.length * 37, (p / W | 0) + (ground ? 911 : 0)) - .5) * 9; D[i] = clamp(D[i] + n, 0, 255); D[i + 1] = clamp(D[i + 1] + n, 0, 255); D[i + 2] = clamp(D[i + 2] + n, 0, 255); D[i + 3] = mm[i] > 127 ? 255 : 128; }
+  g.putImageData(im, 0, 0);
+  const map = new THREE.CanvasTexture(cg); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.premultiplyAlpha = false;
+  const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping; return { map, em };
+}
+// Material, das die Hausfarbe nur auf Wandflächen anwendet (Maske im Alphakanal der Kachel)
+function stilMaterial(map, em) {
+  const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true });
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat tMask = 1.0;\n#ifdef USE_MAP\ntMask = smoothstep(.6, .9, sampledDiffuseColor.a); diffuseColor.a = opacity;\n#endif')
+    .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif'); };
+  m.customProgramCacheKey = () => 'stilmask'; nightMats.push(m); return m;
+}
+const _facCache = new Map(), _gfCache = new Map();
+function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
+function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em); } _facCache.set(key, m); } return m; }
+function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em); _gfCache.set(key, m); } return m; }
+
+/* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
+let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();
+const STILDEF = { fass: VDEF.slice(), putz: null, holz: [], stein: [], laeden: [], dach: [], id: 'grund' };
+function compileProfile(p, parent) {
+  const q = Object.assign({}, parent || STILDEF); q.fass = (parent || STILDEF).fass.slice();
+  if (p.fassaden) TYKEYS.forEach((k, i) => { if (p.fassaden[k] && VARIANT[p.fassaden[k]]) q.fass[i] = p.fassaden[k]; });
+  for (const k of ['putz', 'holz', 'stein', 'dach']) if (p[k] && p[k].length) q[k] = p[k].map(C3);
+  if (p.laeden && p.laeden.length) q.laeden = p.laeden.slice();
+  q.id = p.id || q.id; q.name = p.name || q.name; return q;
+}
+async function loadStil() {
+  try {
+    const [s, im] = await Promise.all([getJSON('media/stil.json'), loadImage('media/kantone.png')]);
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, im.width, im.height).data; KTRAS = new Uint8Array(im.width * im.height); for (let i = 0; i < KTRAS.length; i++) KTRAS[i] = d[i * 4];
+    KTW = im.width; KTH = im.height; KTX0 = s.raster.x0; KTZ0 = s.raster.z0; KTS = s.raster.step;
+    const kt = {}; for (const [code, p] of Object.entries(s.kantone)) kt[code] = compileProfile(p, STILDEF);
+    const be = s.bereiche.map(b => Object.assign(compileProfile(b, kt[b.kanton] || STILDEF), { x: b.x, z: b.z, r: b.r }));
+    for (const b of be) for (let i = Math.floor((b.x - b.r) / 2000); i <= Math.floor((b.x + b.r) / 2000); i++) for (let j = Math.floor((b.z - b.r) / 2000); j <= Math.floor((b.z + b.r) / 2000); j++) { const k = i + ',' + j; let a = BEGRID.get(k); if (!a) BEGRID.set(k, a = []); a.push(b); }
+    for (const a of BEGRID.values()) a.sort((p, q) => p.r - q.r);
+    for (const l of s.wahrzeichen) { l.wc = l.wand ? C3(l.wand) : null; l.dc = l.dach ? C3(l.dach) : null; for (let i = Math.floor(l.x0 / 100); i <= Math.floor(l.x1 / 100); i++) for (let j = Math.floor(l.z0 / 100); j <= Math.floor(l.z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } }
+    STIL = { kt, codes: s.codes, n: s.wahrzeichen.length };
+  } catch (e) { STIL = null; }
+}
+function styleAt(x, z) {
+  if (!STIL) return STILDEF;
+  const a = BEGRID.get(Math.floor(x / 2000) + ',' + Math.floor(z / 2000)); if (a) for (const b of a) if ((x - b.x) ** 2 + (z - b.z) ** 2 < b.r * b.r) return b;
+  const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0;
+  return (id && STIL.kt[STIL.codes[id]]) || STILDEF;
+}
+function landmarkAt(x, z) { const a = LMGRID.get(Math.floor(x / 100) + ',' + Math.floor(z / 100)); if (!a) return null; let best = null, ba = 1e18; for (const l of a) if (x >= l.x0 - 1.5 && x <= l.x1 + 1.5 && z >= l.z0 - 1.5 && z <= l.z1 + 1.5) { const A = (l.x1 - l.x0) * (l.z1 - l.z0); if (A < ba) { ba = A; best = l; } } return best; }
+function landmarkNear(x, z, r) { let best = null, bd = r; for (let i = Math.floor((x - r) / 100); i <= Math.floor((x + r) / 100); i++) for (let j = Math.floor((z - r) / 100); j <= Math.floor((z + r) / 100); j++) { const a = LMGRID.get(i + ',' + j); if (!a) continue;
+    for (const l of a) { if (!l.name) continue; const d = Math.hypot(Math.max(l.x0 - x, 0, x - l.x1), Math.max(l.z0 - z, 0, z - l.z1)); if (d < bd) { bd = d; best = l; } } } return best; }
+// Aussehen eines Hauses: Fassadenart, Farbe der Obergeschosse und des Erdgeschosses (linear), Läden, Dachfarbe
+const _stOut = { up: '', gf: '', cu: [1, 1, 1], cg: [1, 1, 1], roof: null, lm: null };
+function houseStyle(ty, cx, cz, seed1, seed2, wallFallback) {
+  const lm = landmarkAt(cx, cz), st = styleAt(cx, cz), v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty], V = VARIANT[v] || VARIANT.putz;
+  const pick = (pal, s) => pal && pal.length ? pal[Math.min(pal.length - 1, s * pal.length | 0)] : null;
+  const shut = lm && lm.laeden ? lm.laeden : st.laeden && st.laeden.length ? st.laeden[Math.min(st.laeden.length - 1, seed2 * st.laeden.length | 0)] : null;
+  const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
+  const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
+  _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; return _stOut;
+}

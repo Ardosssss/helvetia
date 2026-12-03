@@ -34,7 +34,7 @@ for part in getattr(A, 'geoms', [A]):
 print(len(cells), 'Zellen,', len(need), 'Kacheln swissSURFACE3D', flush=True)
 # Gebaeude je Kilometerkachel (Dachdreiecke in LV95)
 BLD = defaultdict(list)
-for f in glob.glob('../data/b3d/t/*.pkl'):
+for f in glob.glob('../data/b3d/t2/*.pkl'):
     for b in pickle.load(open(f, 'rb')):
         V = b['V']; e0, e1 = int(V[:, 0].min() // 1000), int(V[:, 0].max() // 1000); n0, n1 = int(V[:, 1].min() // 1000), int(V[:, 1].max() // 1000)
         for e in range(e0, e1 + 1):

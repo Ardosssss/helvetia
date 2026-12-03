@@ -1,0 +1,119 @@
+# Ortsbild: wie die Häuser in jedem Ort aussehen
+
+Die Gebäudeformen (Grundriss, Höhe, Dach) kommen aus den Messdaten von swisstopo, die Gebäudeart und die Stockwerke
+aus dem Gebäuderegister. **Wie die Wände aussehen** – Farbe, Fensterläden, Material, Fassadenart – steht in diesem Ordner.
+Jede Datei beschreibt einen Kanton (`kantone/`) oder einen Ort (`orte/`). Das Spiel sucht für jedes Haus das genauste
+passende Profil:
+
+1. **Wahrzeichen**: ein bestimmtes Gebäude (Koordinate liegt auf dem Gebäude) – zum Beispiel die Stiftskirche Beromünster
+2. **Bereich** in einer Ortsdatei (Kreis um eine Koordinate) – zum Beispiel die Altstadt von Biel
+3. **Bereich** in einer Kantonsdatei – zum Beispiel das Berner Oberland
+4. **Kanton** – alle übrigen Häuser im Kanton
+5. sonst die Grundeinstellung des Spiels
+
+Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/stil.py` (prüft alles und schreibt
+`media/stil.json`), `./build.sh`, einchecken. Unbekannte Werte meldet `stil.py` mit Zeilenangabe.
+
+## Aufbau einer Datei
+
+```json
+{
+  "id": "beromuenster",                 // eindeutig, klein, ohne Umlaute
+  "name": "Beromünster",
+  "kanton": "LU",                       // Kantonskürzel
+  "profil": { ... },                    // nur in Kantonsdateien: gilt für den ganzen Kanton
+  "bereiche": [                         // Kreise mit eigenem Aussehen (kleinster Kreis gewinnt)
+    { "id": "beromuenster_flecken", "name": "Flecken Beromünster",
+      "mitte": [47.2061, 8.1921], "radius": 350,     // Breite, Länge (WGS84), Radius in Metern
+      ... Profilfelder ... }
+  ],
+  "wahrzeichen": [ ... ],               // einzelne Gebäude
+  "quellen": ["https://..."]            // woher die Angaben stammen
+}
+```
+
+### Profilfelder (für `profil` und jeden Bereich)
+
+| Feld | Inhalt |
+|---|---|
+| `wand` | Liste von Wandfarben als `#rrggbb`, häufigste zuerst (4–10 Farben). Bei Holz/Stein-Fassaden die Grundfarbe des Materials |
+| `laeden` | Farben der Fensterläden (1–4), z. B. `#4f6b4a` grün, `#7a8a96` grau-blau, `#8b2e24` rot |
+| `dach` | Dachfarben aus der Ferne (3–6), z. B. Ziegelrot `#8a4a35`, Eternit-Grau `#7d8286` |
+| `fassaden` | welche Fassadenart je Gebäudeart verwendet wird (siehe unten); fehlende Einträge erben vom umfassenden Profil |
+| `merkmale` | kurze Stichworte zum Ortsbild (für Menschen, das Spiel liest sie nicht) |
+| `holz`, `stein` | (freiwillig) eigene Farben für Holz- bzw. Steinfassaden. Ohne diese Listen sortiert `stil.py` die `wand`-Farben selbst: dunkle Brauntöne gelten als Holz, gedeckte mittlere Töne als Stein, alles andere als Verputz |
+
+`fassaden` hat diese Schlüssel (die Gebäudeart kommt aus dem Gebäuderegister):
+
+| Schlüssel | Gebäude |
+|---|---|
+| `altes_wohnhaus` | Wohnhaus vor 1960 |
+| `altstadt` | Altstadthaus, historisches Gebäude, Kirche (ohne eigenes Wahrzeichen) |
+| `holzhaus` | Holzhaus, Bauernhaus, Chalet |
+| `modernes_haus` | Wohnhaus ab etwa 1996 |
+| `wohnblock` | Mehrfamilienhaus 1960–1995 |
+| `buero` | Büro, Geschäft, Schule, Spital |
+| `industrie` | Industrie, Lager, Garage |
+| `scheune` | Scheune, Stall, Landwirtschaft |
+
+### Fassadenarten (Werte für `fassaden` und `wahrzeichen[].fassade`)
+
+| Wert | Aussehen |
+|---|---|
+| `putz` | verputztes Wohnhaus mit hölzernen Fensterläden |
+| `putz_glatt` | verputzt, ohne Läden, einfache Fenster (städtisch, 1920–1970) |
+| `altstadt` | schmales Altstadthaus, viele Fenster mit Steingewänden, farbiger Verputz, Laden im Erdgeschoss |
+| `bemalt` | Altstadthaus mit Fassadenmalerei, Ornamentbändern und Erkern (Luzern, Schaffhausen, Stein am Rhein) |
+| `laube` | Laubengänge (Arkaden) im Erdgeschoss, darüber Sandstein oder Verputz (Bern, Thun, Burgdorf, Freiburg, Murten) |
+| `sandstein` | Sandstein-Quader, grau-grün bis gelblich (Bern, Freiburg) |
+| `kalkstein` | heller oder gelber Kalkstein in Quadern (Neuenburg «pierre jaune», Solothurn weiss, Jura) |
+| `riegel` | Riegelbau/Fachwerk: weisser Verputz, rote oder braune Balken (Zürich, Thurgau, Schaffhausen, Aargau) |
+| `chalet` | Chalet: gemauerter Sockel, Obergeschosse aus Holz mit Zierfriesen und Laube (Berner Oberland, Waadtländer Alpen) |
+| `holz_hell` | helles Holz, Bauernhaus des Mittellands (Emmental, Luzerner Landschaft) |
+| `holz_dunkel` | dunkles, sonnenverbranntes Lärchenholz (Wallis, Bergdörfer) |
+| `schindel` | Holzschindeln, oft farbig gestrichen, Fensterreihen (Appenzell, Toggenburg, Entlebuch) |
+| `engadin` | dicke weisse Mauern, kleine trichterförmige Fenster, Sgraffito-Verzierungen (Engadin, Graubünden) |
+| `stein` | Bruchstein/Natursteinmauer (Tessiner Rustico, Walliser Steinhaus, Burgen) |
+| `mediterran` | farbiger Verputz (Ocker, Rosa, Gelb) mit grünen Läden und Loggien (Tessin) |
+| `romand` | heller beiger Verputz, graue oder weisse Läden, Steingewände (Westschweiz) |
+| `gruenderzeit` | Stadthaus um 1900, 4–6 Geschosse, Stuck, Gesimse, Balkone (Zürich, Basel, Genf, Bern) |
+| `hotel` | Grandhotel der Belle Époque: hell, viele Fenster, Balkone, Mittelrisalit (Interlaken, Luzern, Montreux) |
+| `kirche` | Kirche: glatter Verputz, hohe Rundbogenfenster |
+| `wohnblock` | Wohnblock 1960–1990 (Foto-Textur) |
+| `buero` | Büro- und Geschäftshaus (Foto-Textur) |
+| `industrie` | Industrie und Lager (Foto-Textur) |
+| `modern` | modernes Haus: glatter heller Verputz, grosse Fenster ohne Läden |
+| `scheune` | Holzscheune mit Tenntor |
+
+### Wahrzeichen
+
+```json
+{ "name": "Stiftskirche St. Michael", "lat": 47.20592, "lon": 8.19018,   // Punkt AUF dem Gebäude
+  "kgs": 3637,                          // Nummer im Kulturgüterinventar, falls vorhanden
+  "fassade": "kirche", "wand": "#f1eee7", "laeden": null, "dach": "#7a4a3a",
+  "notiz": "weiss verputzt, Turm mit rotem Spitzhelm",
+  "foto": "https://commons.wikimedia.org/wiki/File:...",   // Referenzbild
+  "sicherheit": "hoch" }               // hoch | mittel | tief: wie sicher die Angaben sind
+```
+
+Die Koordinate muss auf dem Dach des gemeinten Gebäudes liegen. `stil.py` sucht im Umkreis von 25 m das passende
+Gebäude und meldet Wahrzeichen, die auf keinem Gebäude liegen.
+
+## Werkzeuge
+
+| Befehl | Zweck |
+|---|---|
+| `python3 pipeline/stil.py` | alle Dateien prüfen, Wahrzeichen auf Spielgebäude setzen, `media/stil.json` schreiben |
+| `python3 pipeline/ref.py gebaeude <lat> <lon>` | welches Spielgebäude liegt an einer Koordinate (Grösse, Höhe, Art) |
+| `python3 pipeline/ref.py pruefe <datei>` | eine einzelne Datei prüfen |
+| `python3 pipeline/ref.py kgs <Gemeinde>` | Kulturgüter des Bundes mit Koordinaten (Kandidaten für Wahrzeichen) |
+| `python3 pipeline/ref.py bild "File:…"` / `geo` / `nahe` / `wiki` / `seite` | freie Referenzfotos und Texte laden (gedrosselt, nach den Regeln von Wikimedia) |
+| `python3 pipeline/kantone.py` | Kantonsraster `media/kantone.png` aus swissBOUNDARIES3D |
+
+Im Spiel zeigt die Ortsanzeige oben links den Namen eines erkannten Wahrzeichens, wenn man davor steht.
+
+## Quellen und Rechte
+
+Nur Angaben (Farben, Materialien, Fassadenart) werden übernommen, keine fremden Bilder als Textur. Referenzfotos stammen
+aus Wikimedia Commons (freie Lizenzen), dem Kulturgüterinventar des Bundes (BABS) sowie den Webseiten von Gemeinden und
+Tourismus; die Fundstellen stehen in `quellen` und `foto`. Fotos aus Google Maps/Street View werden nicht verwendet.

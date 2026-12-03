@@ -47,21 +47,6 @@ for (const [type, file] of [[1, 'wohnblock'], [2, 'buero'], [3, 'industrie']]) {
     if (!facadeChanges[type]) applyFacadePhoto(type, image);
   }).catch(() => {}); // Die gezeichnete Fassade bleibt bei einem Ladefehler sichtbar.
 }
-// Erdgeschosse: eine Zeile je Bauart, zwei Achsen breit
-const zGround = (() => { const W = 256, RH = 128, cvs = document.createElement('canvas'); cvs.width = W; cvs.height = RH * 8; const g = cvs.getContext('2d');
-  for (let t = 0; t < 8; t++) { const y0 = (7 - t) * RH; g.fillStyle = ['#ece8de', '#dedad0', '#cfd5da', '#d9d9d5', '#dcd5c5', '#9a958c', '#e9e8e4', '#9a7550'][t]; g.fillRect(0, y0, W, RH);
-    const im = g.getImageData(0, y0, W, RH); for (let i = 0; i < W * RH; i++) { const n = (h2(i % W + t * 17, i / W | 0) - .5) * 12; im.data[i * 4] += n; im.data[i * 4 + 1] += n; im.data[i * 4 + 2] += n; } g.putImageData(im, 0, y0);
-    g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(0, y0 + RH - 9, W, 9); g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(0, y0, W, 4);
-    const door = (x, w, h, c) => { g.fillStyle = c; g.fillRect(x, y0 + RH - 9 - h, w, h); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; g.strokeRect(x, y0 + RH - 9 - h, w, h); }, win = (x, y, w, h) => { g.fillStyle = '#33424d'; g.fillRect(x, y0 + y, w, h); const gr = g.createLinearGradient(x, y0 + y, x + w, y0 + y + h); gr.addColorStop(0, 'rgba(160,200,230,.4)'); gr.addColorStop(.6, 'rgba(160,200,230,0)'); g.fillStyle = gr; g.fillRect(x, y0 + y, w, h); g.strokeStyle = '#f6f4ee'; g.lineWidth = 3; g.strokeRect(x, y0 + y, w, h); };
-    if (t === 0) { door(46, 34, 78, '#6b4a32'); win(152, 34, 44, 56); }
-    else if (t === 1) { door(40, 40, 86, '#4a4f55'); win(142, 26, 84, 80); }
-    else if (t === 2) { win(10, 22, 108, 92); win(138, 22, 108, 92); }
-    else if (t === 3) { g.fillStyle = '#8f969b'; g.fillRect(24, y0 + 26, 96, RH - 35); g.strokeStyle = 'rgba(0,0,0,.25)'; for (let y = y0 + 32; y < y0 + RH - 10; y += 9) { g.beginPath(); g.moveTo(24, y); g.lineTo(120, y); g.stroke(); } win(160, 40, 60, 24); }
-    else if (t === 4) { g.fillStyle = '#4b3526'; g.beginPath(); g.moveTo(44, y0 + RH - 9); g.lineTo(44, y0 + 52); g.arc(64, y0 + 52, 20, Math.PI, 0); g.lineTo(84, y0 + RH - 9); g.fill(); win(156, 34, 36, 62); }
-    else if (t === 6) { win(18, 22, 110, 90); g.fillStyle = '#3d4146'; g.fillRect(160, y0 + 30, 44, RH - 39); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(166, y0 + 36, 32, 40); }
-    else if (t === 7) { for (let x = 0; x < W; x += 16) { g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x, y0, 2, RH); } g.fillStyle = '#5a3f28'; g.fillRect(30, y0 + 14, 120, RH - 23); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 3; g.strokeRect(30, y0 + 14, 120, RH - 23); g.beginPath(); g.moveTo(90, y0 + 14); g.lineTo(90, y0 + RH - 9); g.moveTo(30, y0 + 14); g.lineTo(90, y0 + RH - 9); g.moveTo(150, y0 + 14); g.lineTo(90, y0 + RH - 9); g.stroke(); }
-    else { g.fillStyle = '#5d4027'; g.fillRect(26, y0 + 30, 84, RH - 39); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 2; g.strokeRect(26, y0 + 30, 84, RH - 39); g.beginPath(); g.moveTo(68, y0 + 30); g.lineTo(68, y0 + RH - 9); g.stroke(); win(160, 44, 40, 40); } }
-  const map = new THREE.CanvasTexture(cvs); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = THREE.RepeatWrapping; return new THREE.MeshLambertMaterial({ map, vertexColors: true }); })();
 const zRoofMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const zTileMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map: canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#f2f0ec'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, y, w, 2.5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, y + 3, w, 2); g.fillStyle = 'rgba(0,0,0,.09)'; for (let x = (y / 16 % 2) * 6; x < w; x += 12) g.fillRect(x, y + 3, 1.5, 13); } const im = g.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const n = (h2(i % w, i / w | 0) - .5) * 16; im.data[i * 4] += n; im.data[i * 4 + 1] += n; im.data[i * 4 + 2] += n; } g.putImageData(im, 0, 0); }, true) });
 const zNoise = canvasTex(128, 128, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const v = 200 + (h2(i % w, (i / w | 0) + 9) * 55 | 0); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }, true);
@@ -182,6 +167,7 @@ function collide(x, z, r, y) { hit.on = false; const cx = Math.floor(x / 24), cz
 function obb(xs, zs, n) { let best = null; for (let i = 0; i < n; i++) { const j = (i + 1) % n; let dx = xs[j] - xs[i], dz = zs[j] - zs[i]; const l = Math.hypot(dx, dz); if (l < .5) continue; dx /= l; dz /= l; let u0 = 1e18, u1 = -1e18, v0 = 1e18, v1 = -1e18; for (let k = 0; k < n; k++) { const u = xs[k] * dx + zs[k] * dz, v = -xs[k] * dz + zs[k] * dx; if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v; } const A = (u1 - u0) * (v1 - v0); if (!best || A < best.A) best = { A, dx, dz, u0, u1, v0, v1 }; }
   if (!best) return null; let { dx, dz, u0, u1, v0, v1 } = best, a = (u1 - u0) / 2, b = (v1 - v0) / 2; const uc = (u0 + u1) / 2, vc = (v0 + v1) / 2, cx = uc * dx - vc * dz, cz = uc * dz + vc * dx; if (b > a) { const t = a; a = b; b = t; const ndx = -dz, ndz = dx; dx = ndx; dz = ndz; } return { A: best.A, ux: dx, uz: dz, cx, cz, a, b }; }
 const tick = () => new Promise(r => setTimeout(r, 0));
+const obucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = { pos: [], nor: [], uv: [], col: [], idx: [] }); return o; };
 async function buildRegion(R, d, b3, tr) {
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
   R.dem = decodeDem(d.dem); if (tr) trInit(R, tr);
@@ -198,7 +184,7 @@ async function buildRegion(R, d, b3, tr) {
   R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null); R.far.push(...R.set.far); await tick();
   /* Gebaeude */
   const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); if (b3) b3Init(R, b3);
-  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: [0, 1, 2, 3, 4, 5, 6, 7].map(() => ({ pos: [], nor: [], uv: [], col: [], idx: [] })), gf: { pos: [], nor: [], uv: [], col: [], idx: [] }, r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
+  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
   let Rf, Rt, Rp, Pim, rc, tux = 1, tuz = 0;
   const tri = (ax, ay, az, bx, by, bz, cx, cy, cz, c, tile) => { const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-6) return; nx /= l; ny /= l; nz /= l;
     if (tile) { const q = c || rc, U = (x, z) => (x * tux + z * tuz) / 1.1, V = y => y / .42; if (ny < 0) { Rt.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; Rt.uv.push(U(ax, az), V(ay), U(cx, cz), V(cy), U(bx, bz), V(by)); } else { Rt.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); Rt.uv.push(U(ax, az), V(ay), U(bx, bz), V(by), U(cx, cz), V(cy)); } Rt.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); Rt.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); return; }
@@ -216,16 +202,17 @@ async function buildRegion(R, d, b3, tr) {
     if (S > 0) { xs.reverse(); zs.reverse(); }
     const area = Math.abs(S) / 2; cx /= n; cz /= n; if (coarse && area < 22) continue;
     for (let i = 0; i < n; i += n > 8 ? 2 : 1) { const g = H(xs[i] + x0, zs[i] + z0); if (g < gmin) gmin = g; }
-    const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), Wl = c.w[ty], G = c.gf, hs = h2(b[5], b[6]), wc = WALLC[ty][hs * WALLC[ty].length | 0], sh = .9 + h2(b[6], b[5]) * .16, cr = wc[0] * sh, cg = wc[1] * sh, cb = wc[2] * sh;
-    const gfTop = base > 0 || top - gav < 4.3 || coarse ? (base > 0 ? bot : top) : gav + 3.1, nf = Math.max(1, Math.round((top - gfTop) / 3.1)), v0 = (ty + .03) / 8, v1 = (ty + .97) / 8;
+    const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = houseStyle(church ? 4 : ty, cx + x0, cz + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0]),
+      Wl = obucket(c.w, st.up), G = obucket(c.gf, st.gf), wc = st.cu, sh = .9 + h2(b[6], b[5]) * .16, cr = wc[0] * sh, cg = wc[1] * sh, cb = wc[2] * sh, gcr = st.cg[0] * sh, gcg = st.cg[1] * sh, gcb = st.cg[2] * sh, sroof = st.roof;
+    const gfTop = base > 0 || top - gav < 4.3 || coarse ? (base > 0 ? bot : top) : gav + 3.1, nf = Math.max(1, Math.round((top - gfTop) / 3.1)), v0 = .01, v1 = .99;
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, dx = xs[j] - xs[i], dz = zs[j] - zs[i], len = Math.hypot(dx, dz); if (len < .05) continue; const nx = -dz / len, nz = dx / len, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02;
-      if (gfTop > bot && base === 0) { const k = G.pos.length / 3; G.pos.push(xs[i], bot, zs[i], xs[j], bot, zs[j], xs[j], gfTop, zs[j], xs[i], gfTop, zs[i]); G.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const ua = h2(b[5] + i, b[6]) < .5 ? 0 : .5; G.uv.push(ua, v0, ua + u1, v0, ua + u1, v1, ua, v1); for (let q = 0; q < 4; q++) G.col.push(cr, cg, cb); G.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+      if (gfTop > bot && base === 0) { const k = G.pos.length / 3; G.pos.push(xs[i], bot, zs[i], xs[j], bot, zs[j], xs[j], gfTop, zs[j], xs[i], gfTop, zs[i]); G.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const ua = h2(b[5] + i, b[6]) < .5 ? 0 : .5; G.uv.push(ua, v0, ua + u1, v0, ua + u1, v1, ua, v1); for (let q = 0; q < 4; q++) G.col.push(gcr, gcg, gcb); G.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
       if (top > gfTop + .3) { const k = Wl.pos.length / 3, lo = base > 0 ? bot : gfTop; Wl.pos.push(xs[i], lo, zs[i], xs[j], lo, zs[j], xs[j], top, zs[j], xs[i], top, zs[i]); Wl.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const vv = nb && top - lo >= 2.4 ? nf / 2 : .02; Wl.uv.push(0, 0, u1, 0, u1, vv, 0, vv); for (let q = 0; q < 4; q++) Wl.col.push(cr, cg, cb); Wl.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
       if (base < 2.5) regSeg(R, xs[i] + x0, zs[i] + z0, xs[j] + x0, zs[j] + z0, top); }
     /* Dach: echtes Luftbild auf der Dachflaeche, wo ein scharfes Bild vorliegt; sonst gemessene Dachfarbe */
     Pim = null; for (const im of patches) if (im.x0 <= x0b + x0 - 1 && im.x1 >= x1b + x0 + 1 && im.z0 <= z0b + z0 - 1 && im.z1 >= z1b + z0 + 1) { Pim = im; break; }
     if (Pim) { Rp = c.rp.get(Pim); if (!Rp) c.rp.set(Pim, Rp = { pos: [], nor: [], uv: [] }); }
-    Rf = c.r; Rt = c.rt; if (bc >= 4096) { _col.setRGB(Math.min(1, ((bc >> 8 & 15) / 15) * 1.12 + .03), Math.min(1, ((bc >> 4 & 15) / 15) * 1.12 + .03), Math.min(1, ((bc & 15) / 15) * 1.12 + .03), THREE.SRGBColorSpace); rc = [_col.r, _col.g, _col.b]; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat; rc = pal[h2(b[5] + 7, b[6]) * pal.length | 0]; }
+    Rf = c.r; Rt = c.rt; if (bc >= 4096) { _col.setRGB(Math.min(1, ((bc >> 8 & 15) / 15) * 1.12 + .03), Math.min(1, ((bc >> 4 & 15) / 15) * 1.12 + .03), Math.min(1, ((bc & 15) / 15) * 1.12 + .03), THREE.SRGBColorSpace); rc = [_col.r, _col.g, _col.b]; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat; rc = sroof || pal[h2(b[5] + 7, b[6]) * pal.length | 0]; }
     let mode = 'flat', rise = 0, O = null;
     if (rf > 0.05) { mode = 'tent'; rise = rf; }
     else if (rf !== 0.01 && (rf < 0 || ((ty === 0 || ty === 5 || (ty === 1 && area < 430) || (ty === 4 && area < 800)) && h - base <= 15 && area > 16 && area < 1150 && base === 0))) { O = obb(xs, zs, n); if (O && area / O.A > .68 && O.b > 1.2) { mode = 'gable'; rise = rf < 0 ? -rf : Math.min(6.2, O.b * (ty === 5 ? .74 : .62)); } }
@@ -235,14 +222,14 @@ async function buildRegion(R, d, b3, tr) {
       for (const sv of [1, -1]) { const p1 = P(-1, sv), p2 = P(1, sv), r1 = Rg(-1), r2 = Rg(1); tri(p1[0], ye, p1[1], p2[0], ye, p2[1], r2[0], yr, r2[1], null, true); tri(p1[0], ye, p1[1], r2[0], yr, r2[1], r1[0], yr, r1[1], null, true); }
       for (const su of [1, -1]) { const q1 = [O.cx + ux * O.a * su + vx * O.b, O.cz + uz * O.a * su + vz * O.b], q2 = [O.cx + ux * O.a * su - vx * O.b, O.cz + uz * O.a * su - vz * O.b], rr = [O.cx + ux * O.a * su, O.cz + uz * O.a * su]; tri(q1[0], top, q1[1], q2[0], top, q2[1], rr[0], yr, rr[1], wcol); } }
     else { const con = []; for (let i = 0; i < n; i++) con.push(new THREE.Vector2(xs[i], zs[i])); let tris; try { tris = THREE.ShapeUtils.triangulateShape(con, []); } catch (e) { tris = []; } for (const t of tris) tri(xs[t[0]], top, zs[t[0]], xs[t[1]], top, zs[t[1]], xs[t[2]], top, zs[t[2]]); }
-    if (church) { O = O || obb(xs, zs, n); if (O) { const s = clamp(O.b * 1.3, 4.5, 8.5) / 2, tx = O.cx - O.ux * (O.a - s), tz = O.cz - O.uz * (O.a - s), th = Math.max(top - gav + 9, (top - gav) * 1.9), ty0 = gmin - .5, ty1 = gav + th, W4 = c.w[4], cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(q => [tx + O.ux * s * q[0] - O.uz * s * q[1], tz + O.uz * s * q[0] + O.ux * s * q[1]]);
+    if (church) { O = O || obb(xs, zs, n); if (O) { const s = clamp(O.b * 1.3, 4.5, 8.5) / 2, tx = O.cx - O.ux * (O.a - s), tz = O.cz - O.uz * (O.a - s), th = Math.max(top - gav + 9, (top - gav) * 1.9), ty0 = gmin - .5, ty1 = gav + th, W4 = obucket(c.w, facKey('kirche')), cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(q => [tx + O.ux * s * q[0] - O.uz * s * q[1], tz + O.uz * s * q[0] + O.ux * s * q[1]]);
         for (let i = 0; i < 4; i++) { const p = cs[i], q = cs[(i + 1) % 4], dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz), k = W4.pos.length / 3; W4.pos.push(q[0], ty0, q[1], p[0], ty0, p[1], p[0], ty1, p[1], q[0], ty1, q[1]); const nx = dz / l, nz = -dx / l; W4.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); W4.uv.push(0, 0, 1, 0, 1, Math.round(th / 3.1) / 2, 0, Math.round(th / 3.1) / 2); for (let w = 0; w < 4; w++) W4.col.push(cr, cg, cb); W4.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); regSeg(R, q[0] + x0, q[1] + z0, p[0] + x0, p[1] + z0, ty1); }
         const sp = h2(b[5], b[6] + 3) < .5 ? [.2, .36, .28] : [.33, .1, .08]; tux = 1; tuz = 0; for (let i = 0; i < 4; i++) { const p = cs[i], q = cs[(i + 1) % 4]; tri(p[0], ty1, p[1], q[0], ty1, q[1], tx, ty1 + s * 3.4, tz, sp, true); } } }
   }
   await tick(); if (R.dead) return;
   for (const c of chunks.values()) {
     const add = (o, mat, uvs) => { if (!o.pos.length) return; const at = { position: o.pos, normal: o.nor }; if (o.col) at.color = o.col; if (uvs) at.uv = o.uv; const m = new THREE.Mesh(geo(at, o.idx || null), mat); m.castShadow = m.receiveShadow = true; m.userData.c = c; R.g.add(m); R.far.push(m); };
-    c.w.forEach((o, ty) => add(o, zFac[ty], true)); add(c.gf, zGround, true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, true); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
+    for (const [k, o] of c.w) add(o, facMatOf(k), true); for (const [k, o] of c.gf) add(o, gfMatOf(k), true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, true); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
   }
   /* Baeume, Masten */
   const ta = [], tb = [], T = d.trees, maxT = coarse ? 1500 : 6000, step = Math.max(1, Math.ceil(T.length / 3 / maxT));
@@ -271,7 +258,7 @@ function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m)
 function b3Build(R, C, lod) {
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const W = [0, 1, 2, 3, 4, 5, 6, 7].map(() => mk(1, 1, 1)), G = mk(1, 1, 1), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map();
+  const WM = new Map(), GM = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -287,8 +274,9 @@ function b3Build(R, C, lod) {
     if (gmin > 1e8) gmin = gc; const gav = Math.max(gmin, gc);
     let sh = gr ? clamp(gmin - gr, -5, 5) : 0; if (ymin + sh < gmin + 2.1) sh = gmin + 2.1 - ymin;
     if (sh) { for (let i = 0; i < nV; i++) B3Y[i] += sh; ymin += sh; }
-    const hs = h2(U[p0 + 6], U[p0 + 8]), wc = WALLC[ty][hs * WALLC[ty].length | 0], sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0;
-    let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
+    const hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0]), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
+      gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up);
+    let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
     if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = mk(1, 0, 0)); }
@@ -308,15 +296,15 @@ function b3Build(R, C, lod) {
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = (ty + .03) / 8, vg1 = (ty + .97) / 8, Wl = W[ty];
+    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99;
     for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, ya = B3Y[a], yb = B3Y[b], hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) continue;
       const up = (lo, A, Bq) => { if (!nb || hi - lo < 2.4) return [.02, .02]; if (lev) { const real = nfl ? (lo > bot + 1 ? nfl - 1 : nfl) : 0, est = Math.round((hi - lo) / 3.1), f = Math.max(1, real && Math.abs(real - est) <= Math.max(1, est * .4) ? real : est) / 2; return [f, f]; } return [Math.max(0, A - lo) / 6.2, Math.max(0, Bq - lo) / 6.2]; };
       if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / (gfTop - bot);
-        quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, cr, cg, cb, .68);
+        quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, gr_, gg_, gb_, .68);
         if (ya > gfTop + .05 || yb > gfTop + .05) { const v = up(gfTop, ya, yb); quad(Wl, ax, az, qx, qz, ga, gb, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); } }
-      else if (full) { const ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, cr, cg, cb, .7); }
+      else if (full) { const ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, gr_, gg_, gb_, .7); }
       else { const v = up(bot, ya, yb); quad(Wl, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); }
       if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); }
     /* Waende an Dachstufen (hoeherer Gebaeudeteil ueber tieferem Dach) */
@@ -328,7 +316,7 @@ function b3Build(R, C, lod) {
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  W.forEach((o, ty) => add(o, zFac[ty])); add(G, zGround); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
 function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }

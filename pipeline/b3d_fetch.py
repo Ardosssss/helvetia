@@ -6,8 +6,8 @@ from multiprocessing import Pool
 from geo import fetch
 from b3d_tri import Mesh
 B = '{http://www.opengis.net/citygml/building/2.0}'; G = '{http://www.opengis.net/gml}'; GEN = '{http://www.opengis.net/citygml/generics/2.0}'
-OUT = '../data/b3d/t/'; ZIP = '../data/b3d/zip/'; os.makedirs(OUT, exist_ok=True); os.makedirs(ZIP, exist_ok=True)
-SKIP = re.compile(r'Mauer|Bruecke|Staumauer|Historische Baute')
+OUT = '../data/b3d/t2/'; ZIP = '../data/b3d/zip/'; os.makedirs(OUT, exist_ok=True); os.makedirs(ZIP, exist_ok=True)
+SKIP = re.compile(r'^(Mauer|Staumauer)')   # Mauern weglassen; gedeckte Bruecken und historische Bauten (Stadttuerme, Burgen) bleiben
 def parse(fobj):
     out = []
     for ev, el in ET.iterparse(fobj, events=('end',)):

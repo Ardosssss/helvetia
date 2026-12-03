@@ -1,0 +1,95 @@
+"""Ortsbild: stil/kantone/*.json und stil/orte/*.json pruefen und fuer das Spiel zusammenfassen -> ../media/stil.json
+Wahrzeichen werden auf das Spielgebaeude unter ihrer Koordinate gesetzt (Umkreis 25 m); was auf keinem Gebaeude liegt, wird gemeldet.
+Wandfarben werden nach Material sortiert: helle/farbige -> Verputz, dunkle Brauntoene -> Holz, gedeckte mittlere Toene -> Stein
+(ausdruecklich angegebene Listen "holz" und "stein" haben Vorrang).
+  python3 stil.py            alles pruefen und schreiben
+  python3 stil.py --streng   bei Fehlern abbrechen statt die fehlerhaften Eintraege auszulassen"""
+import colorsys, glob, json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ref import TYN, VARIANTEN, _buildings
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+K = json.load(open(os.path.join(ROOT, 'data', 'stil', 'kantone_codes.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'stil', 'kantone_codes.json')) else None
+CODES = ['', 'ZH', 'BE', 'LU', 'UR', 'SZ', 'OW', 'NW', 'GL', 'ZG', 'FR', 'SO', 'BS', 'BL', 'SH', 'AR', 'AI', 'SG', 'GR', 'AG', 'TG', 'TI', 'VD', 'VS', 'NE', 'GE', 'JU']
+wx = lambda lon: (lon - 8.225) * 76300
+wz = lambda lat: -(lat - 46.81) * 111200
+warn = []; streng = '--streng' in sys.argv
+def hexok(c): return isinstance(c, str) and len(c) == 7 and c[0] == '#' and all(ch in '0123456789abcdefABCDEF' for ch in c[1:])
+def klasse(c):
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)); h, l, s = colorsys.rgb_to_hls(r, g, b); deg = h * 360
+    if l < .45 and 5 <= deg <= 60 and s > .1: return 'holz'
+    if .35 <= l < .74 and s < .3: return 'stein'
+    return 'putz'
+def profil(p, where):
+    out = {}
+    if p.get('fassaden'):
+        f = {}
+        for k, v in p['fassaden'].items():
+            if k not in TYN: warn.append(f'{where}: unbekannte Gebaeudeart "{k}"'); continue
+            if v not in VARIANTEN: warn.append(f'{where}: unbekannte Fassadenart "{v}" bei {k}'); continue
+            f[k] = v
+        if f: out['fassaden'] = f
+    for k in ('laeden', 'dach'):
+        cs = [c for c in (p.get(k) or []) if hexok(c)]
+        if len(cs) != len(p.get(k) or []): warn.append(f'{where}: ungueltige Farbe in "{k}"')
+        if cs: out[k] = cs
+    wand = [c for c in (p.get('wand') or []) if hexok(c if isinstance(c, str) else c.get('farbe', '') if isinstance(c, dict) else '')]
+    wand = [c if isinstance(c, str) else c['farbe'] for c in wand]
+    sort = {'putz': [], 'holz': [], 'stein': []}
+    for c in wand: sort[klasse(c)].append(c)
+    for k in ('holz', 'stein'):
+        if p.get(k): sort[k] = [c for c in p[k] if hexok(c)]
+    if not sort['putz'] and wand: sort['putz'] = wand[:]          # nur Stein/Holz angegeben: als Verputzfarben trotzdem brauchbar
+    for k, v in sort.items():
+        if v: out[k] = v
+    if p.get('id'): out['id'] = p['id']
+    if p.get('name'): out['name'] = p['name']
+    return out
+_bcache = {}
+def gebaeude_bei(lat, lon, r=25):
+    x, z = wx(lon), wz(lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    if not os.path.exists(os.path.join(ROOT, 'r', f'{ix}_{iz}.json')): return None, 'kein Detailgebiet'
+    if (ix, iz) not in _bcache: _bcache[(ix, iz)] = _buildings(ix, iz)
+    best = None
+    for b in _bcache[(ix, iz)]:
+        d = math.hypot(max(b['xa'] - x, 0, x - b['xb']), max(b['za'] - z, 0, z - b['zb']))
+        if d > r: continue
+        key = (d > 0, d, (b['xb'] - b['xa']) * (b['zb'] - b['za']))
+        if best is None or key < best[0]: best = (key, b)
+    return (best[1], None) if best else (None, 'kein Gebaeude im Umkreis von 25 m')
+kantone, bereiche, wahr = {}, [], []
+files = sorted(glob.glob(os.path.join(ROOT, 'stil', 'kantone', '*.json'))) + sorted(glob.glob(os.path.join(ROOT, 'stil', 'orte', '*.json')))
+for f in files:
+    rel = os.path.relpath(f, ROOT)
+    try: d = json.load(open(f, encoding='utf-8'))
+    except Exception as e: warn.append(f'{rel}: kein gueltiges JSON ({e})'); continue
+    kt = (d.get('kanton') or '').upper()
+    if kt not in CODES[1:]: warn.append(f'{rel}: unbekanntes Kantonskuerzel "{kt}"'); continue
+    if '/kantone/' in f.replace('\\', '/'):
+        if not d.get('profil'): warn.append(f'{rel}: Kantonsdatei ohne "profil"')
+        else: kantone[kt] = profil(d['profil'], f'{rel} profil') | {'id': d.get('id', kt.lower()), 'name': d.get('name', kt)}
+    for i, b in enumerate(d.get('bereiche') or []):
+        w = f'{rel} bereiche[{i}] {b.get("id", "")}'
+        m = b.get('mitte'); r = b.get('radius')
+        if not (isinstance(m, list) and len(m) == 2 and 45.7 < m[0] < 47.9 and 5.9 < m[1] < 10.6 and isinstance(r, (int, float)) and 30 <= r <= 30000): warn.append(f'{w}: mitte/radius ungueltig'); continue
+        bereiche.append(profil(b, w) | {'kanton': kt, 'x': round(wx(m[1]), 1), 'z': round(wz(m[0]), 1), 'r': round(float(r), 1), 'quelle': rel})
+    for i, l in enumerate(d.get('wahrzeichen') or []):
+        w = f'{rel} wahrzeichen[{i}] {l.get("name", "")}'
+        if not (isinstance(l.get('lat'), (int, float)) and isinstance(l.get('lon'), (int, float))): warn.append(f'{w}: Koordinate fehlt'); continue
+        if l.get('fassade') not in VARIANTEN: warn.append(f'{w}: unbekannte Fassadenart "{l.get("fassade")}"'); continue
+        b, why = gebaeude_bei(l['lat'], l['lon'])
+        if not b:
+            if why != 'kein Detailgebiet': warn.append(f'{w}: {why}')
+            continue
+        e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': l['fassade']}
+        for k in ('wand', 'laeden', 'dach'):
+            if l.get(k) is not None:
+                if hexok(l[k]): e[k] = l[k]
+                else: warn.append(f'{w}: ungueltige Farbe "{k}"')
+        wahr.append(e)
+bereiche.sort(key=lambda b: b['r'])
+out = dict(codes=CODES, raster=dict(x0=-180000, z0=-118000, step=500), kantone=kantone, bereiche=bereiche, wahrzeichen=wahr)
+json.dump(out, open(os.path.join(ROOT, 'media', 'stil.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(os.path.join(ROOT, "media", "stil.json")) // 1024} KB)')
+if warn:
+    print(len(warn), 'Hinweise:'); [print('  -', w) for w in warn]
+    if streng: sys.exit(1)

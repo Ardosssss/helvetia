@@ -1,0 +1,30 @@
+{
+  "id": "mein_ort",
+  "name": "Mein Ort",
+  "kanton": "LU",
+  "bereiche": [
+    {
+      "id": "mein_ort_dorfkern",
+      "name": "Dorfkern",
+      "mitte": [47.2061, 8.1921],
+      "radius": 300,
+      "wand": ["#f3efe6", "#e8d7bd", "#eac3b2"],
+      "laeden": ["#4f6b4a", "#7a8a96"],
+      "dach": ["#8a4a35", "#6f4a3d"],
+      "fassaden": { "altes_wohnhaus": "putz", "altstadt": "altstadt", "holzhaus": "holz_hell" },
+      "merkmale": ["Häuserzeile an der Hauptstrasse", "grüne Fensterläden"]
+    }
+  ],
+  "wahrzeichen": [
+    {
+      "name": "Dorfkirche",
+      "lat": 47.2059, "lon": 8.1902,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#f1eee7", "laeden": null, "dach": "#7a4a3a",
+      "notiz": "weiss verputzt, Spitzhelm",
+      "foto": "",
+      "sicherheit": "mittel"
+    }
+  ],
+  "quellen": []
+}

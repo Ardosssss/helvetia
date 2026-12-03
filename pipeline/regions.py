@@ -320,7 +320,7 @@ def wall_edges(P, T, fp, inset, ft=None, me=-1):
     eo = np.column_stack([oa, ob]).ravel().tolist(); ei = np.column_stack([ea[keep], eb[keep]]).ravel().tolist()
     return eo, ei, extra
 B3 = defaultdict(list); seenb = set()
-for f in sorted(glob.glob('../data/b3d/t/*.pkl')):
+for f in sorted(glob.glob('../data/b3d/t2/*.pkl')):
     for b in pickle.load(open(f, 'rb')):
         if b['id'] in seenb: continue
         V = b['V']; lon, lat = TR.transform(V[:, 0], V[:, 1]); x = (lon - LON_C) * KXM; z = -(lat - LAT_C) * KZM
@@ -532,7 +532,8 @@ def finish(k):
         elif kind == 'Treibhaus': ty = 2
         elif kind in ('Lagertank', 'Im Bau', 'Kuehlturm', 'Hochkamin', 'Offenes Gebaeude', 'Flugdach'): ty = 3
         else: ty = (2 if a > 1500 else 1) if (a > 330 or core) else (5 if alp and (j % 5) < 3 else 0)
-        if kind in ('Offenes Gebaeude', 'Flugdach'): flags |= 1
+        if kind in ('Offenes Gebaeude', 'Flugdach') or ('Bruecke' in kind and kind != 'Verbindungsbruecke'): flags |= 1   # gedeckte Bruecken: Dach auf Stuetzen
+        if kind == 'Historische Baute': ty = 4
         nfl = 0
         if egid in GWR: ty, nfl = gwr_type(GWR[egid], ty, core, alp, egid)
         Vd = np.round(np.column_stack([(V[:, 0] - ox) * 10, V[:, 1] * 10, (V[:, 2] - oz) * 10])).astype(np.int64)

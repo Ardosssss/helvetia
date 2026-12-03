@@ -4,8 +4,8 @@ import numpy as np, pyogrio, shapely
 from multiprocessing import Pool
 from geo import fetch
 from b3d_tri import Mesh
-OUT = '../data/b3d/t/'; ZIP = '../data/b3d/zip/'
-SKIP = re.compile(r'Mauer|Bruecke|Staumauer|Historische Baute')
+OUT = '../data/b3d/t2/'; ZIP = '../data/b3d/zip/'
+SKIP = re.compile(r'^(Mauer|Staumauer)')   # Mauern weglassen; gedeckte Bruecken und historische Bauten (Stadttuerme, Burgen) bleiben
 import struct
 def rings(buf):
     """Aeussere Ringe aus WKB (Polygon, MultiPolygon, Triangle, TIN, PolyhedralSurface; mit Z)."""

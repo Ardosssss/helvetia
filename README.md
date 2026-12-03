@@ -1,7 +1,7 @@
 # Helvetia Open World
 
 Open-World-Spiel im Browser: die ganze Schweiz im Massstab 1:1 mit echtem Gelände.
-28 Städte und Orte sowie der ganze Kanton Luzern enthalten jedes Gebäude und jede Strasse.
+43 Städte und Orte – darunter alle 26 Kantonshauptorte – sowie der ganze Kanton Luzern enthalten jedes Gebäude und jede Strasse.
 
 ## Spielen
 
@@ -57,6 +57,13 @@ python3 pipeline/fassaden.py buero 'https://drive.google.com/file/d/DATEI_ID/vie
 
 Die fertige WebP-Datei (512 × 512 Pixel) liegt in `media/fassaden/`. Mögliche Gebäudetypen sind `wohnblock`, `buero` und `industrie`. Mit dem Einchecken der Datei wird das Foto Teil der Spielwelt. Für die Ortsansicht gelten die [Google-Maps-Richtlinien](https://about.google/brand-resource-center/products-and-services/geo-guidelines/).
 
+### Ortsbild: Häuser, die nach ihrem Ort aussehen
+
+Wie die Hauswände aussehen – Farben, Fensterläden, Material und Fassadenart (Riegelbau, Sandstein mit Lauben, Chalet,
+Engadinerhaus, Tessiner Stein, bemalte Altstadtfassaden usw.) – steht in `stil/`: je eine Datei pro Kanton und für wichtige
+Orte, dazu einzelne Wahrzeichen. Das Spiel wählt für jedes Haus das genauste Profil (Wahrzeichen → Ortsbereich → Kanton).
+Ergänzen und prüfen: siehe [`stil/README.md`](stil/README.md), danach `python3 pipeline/stil.py` und `./build.sh`.
+
 ### Navigation auf der Minikarte
 
 Eine rosa Linie führt auf befahrbaren Strassen zum nächsten lokalen Kurierpunkt, bei aktivem Auftrag zum Ziel. Sie erscheint, sobald das Ziel höchstens 3,5 km entfernt und über das geladene Strassennetz erreichbar ist. Die Wegsuche berücksichtigt die im Spiel gespeicherten Einbahnstrassen und verbindet Strassenstücke an ihren Knoten. Als Vorbild diente die A*-Suche von [Baritone](https://github.com/cabaletta/baritone). Der Browsercode ist eine eigenständige Implementierung für Helvetia.
@@ -93,21 +100,24 @@ mkdir -p data && cd data
 curl -LO https://planet.osm.ch/switzerland-exact.osm.pbf && mv switzerland-exact.osm.pbf ch.osm.pbf
 curl -Lo lu.osm.pbf https://download.openstreetmap.fr/extracts/europe/switzerland/lucerne-latest.osm.pbf
 cd ../pipeline
-python3 places.py          # Ortsliste (30 Städte und Orte + alle Orte im Kanton Luzern)
+python3 places.py          # Ortsliste (43 Städte und Orte inkl. aller Kantonshauptorte + alle Orte im Kanton Luzern)
 python3 coverage.py        # Detailgebiet und Regionenraster
 python3 alti.py            # swissALTI3D-Höhenkacheln laden
 python3 nat.py dem         # Höhenmodell Schweiz 100 m + Seen
 python3 nat.py nat12       # Luftbild Schweiz 25 m/px
 python3 nat.py lu14        # Luftbild Kanton Luzern 6,25 m/px
 python3 aerial.py          # Luftbilder der Orte
-python3 hires.py           # besonders scharfe Kacheln für das Schwerpunktgebiet (Kanton Luzern, Orte und Strecken in focus.py)
+python3 hires.py           # besonders scharfe Kacheln für das Schwerpunktgebiet (Kanton Luzern und alle Detailorte, focus.py)
 python3 b3d_list.py        # Kachelliste swissBUILDINGS3D 3.0 für das Detailgebiet
 python3 b3d_fetch.py       # Dachflächen aus den CityGML-Kacheln (rund 4,5 GB Download; mit `baeume` nur das Schwerpunktgebiet, genügt für trees.py)
 python3 b3d_gdb.py         # Kacheln, die es nur als FileGDB gibt (Genf, Lausanne, Wallis, Graubünden)
-python3 gwr.py             # Gebäuderegister (BFS) für Luzern und Bern: Gebäudeart, Baujahr, Stockwerke je Gebäude
+python3 gwr.py             # Gebäuderegister (BFS) der ganzen Schweiz: Gebäudeart, Baujahr, Stockwerke je Gebäude (rund 950 MB)
 python3 regions.py         # Regionen, Landesstrassen, Tunnel, Index (nur einzelne Regionen nachführen: python3 regions.py -7_-4 --landesstrassen)
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/
+python3 kantone.py         # Kantonsraster für das Ortsbild (swissBOUNDARIES3D) -> media/kantone.png
+python3 kgs.py             # Kulturgüterinventar des Bundes (Kandidaten für Wahrzeichen) -> data/stil/kgs.json
+python3 stil.py            # Ortsbild aus stil/*.json prüfen und zusammenfassen -> media/stil.json
 python3 upload.py          # geänderte Dateien aus w/, r/, n/, z/ in den R2-Bucket laden
 ```
 

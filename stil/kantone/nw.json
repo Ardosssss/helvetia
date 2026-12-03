@@ -1,0 +1,32 @@
+{
+  "id": "nw",
+  "name": "Nidwalden",
+  "kanton": "NW",
+  "profil": {
+    "wand": ["#f1efe9", "#ece8df", "#f3ead3", "#e7e4dd", "#efe4c7", "#ddd6c9", "#f0ece3", "#e9dfcb"],
+    "holz": ["#5f4634", "#6b5441", "#776a55", "#8a7556"],
+    "stein": ["#e4e0d7", "#d9d4ca"],
+    "laeden": ["#3f5a3a", "#5d7a4e", "#8a8f92", "#8b2e24"],
+    "dach": ["#7a4f3e", "#6b4f42", "#8c5a46", "#5d4c45", "#6e6c6a"],
+    "fassaden": {
+      "altes_wohnhaus": "putz",
+      "altstadt": "putz",
+      "holzhaus": "holz_dunkel",
+      "modernes_haus": "modern",
+      "wohnblock": "wohnblock",
+      "buero": "buero",
+      "industrie": "industrie",
+      "scheune": "scheune"
+    },
+    "merkmale": [
+      "Dörfer: weiss oder hell cremefarben verputzte Häuser mit grünen oder grauen Fensterläden",
+      "rot-weiss geflammte Fensterläden (Nidwaldner Farben) an vielen Häusern",
+      "Innerschweizer Bauernhaus: Blockbau aus dunklem, verwittertem Holz auf weiss verputztem Mauersockel, steiles Dach, Klebdächer über Fensterreihen",
+      "braune und rotbraune Ziegeldächer, neuere Dächer grau",
+      "Kirchen weiss mit braunem Ziegeldach, Turm mit Spitz- oder Zwiebelhelm"
+    ]
+  },
+  "bereiche": [],
+  "wahrzeichen": [],
+  "quellen": []
+}

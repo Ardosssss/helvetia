@@ -1,0 +1,111 @@
+{
+ "id": "sh",
+ "name": "Schaffhausen",
+ "kanton": "SH",
+ "profil": {
+  "wand": [
+   "#f2efe7",
+   "#ebe3d0",
+   "#e4d9c1",
+   "#ecdfb5",
+   "#dedad0",
+   "#e9d5c5",
+   "#d9c49c"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#5d7a4e",
+   "#8b2e24",
+   "#8a8f92"
+  ],
+  "dach": [
+   "#8a4f3a",
+   "#7a5444",
+   "#6e4c40",
+   "#946450",
+   "#7d8286"
+  ],
+  "holz": [
+   "#7a5a3e",
+   "#8b6b4c",
+   "#655040"
+  ],
+  "stein": [
+   "#d3cbb7",
+   "#c4bba6",
+   "#bdb7ab"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": "putz",
+   "altstadt": "putz",
+   "holzhaus": "riegel",
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Bauern- und Weinbauernhäuser mit steilen Satteldächern (Biberschwanzziegel)",
+   "viele Riegelbauten: weisser Putz, braunrote bis dunkelbraune Balken",
+   "weiss oder hell verputzte Häuser mit grünen, roten oder grauen Läden",
+   "Trotten, Pfarrhäuser und Amtshäuser mit Treppengiebel",
+   "Kirchen weiss, teils mit roten Eckquadern (Hallau)"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "sh_altstadt",
+   "name": "Altstadt Schaffhausen",
+   "mitte": [
+    47.6963,
+    8.6355
+   ],
+   "radius": 390,
+   "wand": [
+    "#f0ece3",
+    "#ead9b0",
+    "#dfa08e",
+    "#e4c6bd",
+    "#d9b07e",
+    "#dcdcd6",
+    "#e8dcc8",
+    "#afc5d4",
+    "#d3dccb"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92",
+    "#b08a3e"
+   ],
+   "dach": [
+    "#7e6a62",
+    "#8a6656",
+    "#6f6260",
+    "#94705e",
+    "#6e6b67"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "riegel",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Erkerstadt: rund 170 Erker, meist grau gefasst",
+    "schmale 4- bis 5-geschossige Bürgerhäuser, Ladengeschosse",
+    "Pastellputz: weiss, blassgelb, lachs, rosa, apricot, hellgrau, hellblau",
+    "graue Sandstein-Fenstergewände, Fenster oft mit roten oder braunen Rahmen",
+    "einzelne bemalte Fassaden (Haus zum Ritter, Goldener Ochsen, Grosser Käfig)",
+    "braunrote, gealterte Biberschwanzdächer mit Lukarnen, Munot über der Stadt"
+   ]
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": []
+}

@@ -13,16 +13,16 @@
    "#d9c49c"
   ],
   "laeden": [
-   "#3f5a3a",
    "#5d7a4e",
-   "#8b2e24",
-   "#8a8f92"
+   "#3f5a3a",
+   "#7f9478",
+   "#8b2e24"
   ],
   "dach": [
+   "#9a6650",
    "#8a4f3a",
    "#7a5444",
    "#6e4c40",
-   "#946450",
    "#7d8286"
   ],
   "holz": [
@@ -91,10 +91,10 @@
     "altstadt": "altstadt",
     "wohnblock": "altstadt",
     "buero": "altstadt",
-    "holzhaus": "riegel",
+    "holzhaus": "altstadt",
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
-    "scheune": "putz_glatt"
+    "scheune": "altstadt"
    },
    "merkmale": [
     "Erkerstadt: rund 170 Erker, meist grau gefasst",
@@ -103,6 +103,267 @@
     "graue Sandstein-Fenstergewände, Fenster oft mit roten oder braunen Rahmen",
     "einzelne bemalte Fassaden (Haus zum Ritter, Goldener Ochsen, Grosser Käfig)",
     "braunrote, gealterte Biberschwanzdächer mit Lukarnen, Munot über der Stadt"
+   ]
+  },
+  {
+   "id": "sh_stadt",
+   "name": "Schaffhausen Stadtquartiere (Steig, Emmersberg, Breite, Bahnhof, Mühlental)",
+   "mitte": [
+    47.7005,
+    8.633
+   ],
+   "radius": 800,
+   "wand": [
+    "#eeebe3",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d2c4",
+    "#dcdcd6",
+    "#d8e0d6"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#7f9478",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a6258",
+    "#6f5f5a",
+    "#7d8286",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "gruenderzeit",
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Villen und Stadthäuser um 1900 an Steig und Emmersberg, hell verputzt",
+    "Arbeiter- und Reihenhäuser mit Läden",
+    "Wohnblöcke der Nachkriegszeit auf der Breite",
+    "Industrie im Mühlental (Georg Fischer)",
+    "Reben am Munot- und Herrenberg"
+   ]
+  },
+  {
+   "id": "sh_stein_altstadt",
+   "name": "Altstadt Stein am Rhein",
+   "mitte": [
+    47.6597,
+    8.8592
+   ],
+   "radius": 220,
+   "wand": [
+    "#f1eee7",
+    "#e7e2d8",
+    "#efe3d6",
+    "#ece2cb",
+    "#ead9b6",
+    "#e3d9cf"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#e9e7e0",
+    "#6b4a32",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#8f7f72",
+    "#7a6152",
+    "#6a5246",
+    "#9c8a7c"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "riegel",
+    "altstadt": "altstadt",
+    "holzhaus": "riegel",
+    "buero": "altstadt",
+    "wohnblock": "altstadt",
+    "scheune": "riegel",
+    "industrie": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "mittelalterliches Städtchen am Rhein, fast autofrei",
+    "viele Fachwerkhäuser mit dunkelbraunen oder roten Balken",
+    "weiss und hell verputzte Häuser mit Erkern, Läden weiss, rot oder braun",
+    "Untertor und Obertor mit Fachwerk und Zifferblatt",
+    "flache braun-graue Ziegeldächer"
+   ]
+  },
+  {
+   "id": "sh_stein_rathausplatz",
+   "name": "Rathausplatz und Understadt Stein am Rhein (bemalte Fassaden)",
+   "mitte": [
+    47.6594,
+    8.8593
+   ],
+   "radius": 75,
+   "wand": [
+    "#e6dccf",
+    "#ddd2c2",
+    "#efe3d6",
+    "#e8d8bf"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#7a6152",
+    "#6a5246",
+    "#8f7f72"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "bemalt",
+    "altstadt": "bemalt",
+    "buero": "bemalt",
+    "wohnblock": "bemalt",
+    "holzhaus": "riegel",
+    "scheune": "riegel"
+   },
+   "merkmale": [
+    "dicht bemalte Fassaden (Renaissance-Malereien)",
+    "rote Fachwerkgiebel und Erker",
+    "Rathaus mit rotem Fachwerk"
+   ]
+  },
+  {
+   "id": "sh_neunkirch",
+   "name": "Städtchen Neunkirch",
+   "mitte": [
+    47.6904,
+    8.4995
+   ],
+   "radius": 230,
+   "wand": [
+    "#f0ede6",
+    "#e9e2d9",
+    "#e3d6c5",
+    "#dcc9a2",
+    "#ece1c7",
+    "#d49a7e",
+    "#e6d3c8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#6b4a32",
+    "#4d6a86",
+    "#7f9478"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "riegel",
+    "buero": "putz",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "planmässig angelegtes Städtchen mit parallelen Gassen",
+    "geschlossene Zeilen weiss verputzter Bürger- und Bauernhäuser, Läden grün, braun oder blau",
+    "verblasstes Terrakotta-Rot im Schlosshof",
+    "einzelne Riegelbauten",
+    "Obertor, Schloss Oberhof und Treppengiebel-Gemeindehaus"
+   ]
+  },
+  {
+   "id": "sh_klettgau",
+   "name": "Klettgau (Weinbaudörfer Hallau, Wilchingen, Oberhallau, Trasadingen, Gächlingen, Siblingen, Löhningen, Beringen)",
+   "mitte": [
+    47.688,
+    8.503
+   ],
+   "radius": 6200,
+   "wand": [
+    "#f1eee6",
+    "#ebe2cf",
+    "#e4d6bc",
+    "#ead9ad",
+    "#e6d1c3",
+    "#dedad0"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e",
+    "#6b4a32",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6a4a3e",
+    "#5c4a3e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "riegel",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Weinbauerndörfer am Fuss der Rebhänge",
+    "Zeilen von Wohnhaus, Trotte und Scheune unter einem Dach",
+    "viele Riegelbauten, sonst weiss oder ockerbeige verputzt",
+    "grosse Rundbogen-Kellertore",
+    "Bergkirchen in den Reben (Hallau, Neunkirch)"
+   ]
+  },
+  {
+   "id": "sh_neuhausen",
+   "name": "Neuhausen am Rheinfall",
+   "mitte": [
+    47.685,
+    8.613
+   ],
+   "radius": 750,
+   "wand": [
+    "#eeebe3",
+    "#e6e0d2",
+    "#dfdcd3",
+    "#ebdfbe",
+    "#e5d3c6",
+    "#d7dcd8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#7f9478",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a6258",
+    "#7d8286",
+    "#6f5f5a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "gruenderzeit",
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Industrieort (SIG, Aluminium) über dem Rheinfall",
+    "Wohnblöcke und Hochhäuser des 20. Jahrhunderts, Jugendstil-Stadthäuser",
+    "Villen am Hang (Charlottenfels, Rosenberg)",
+    "Schlössli Wörth am Rheinfallbecken"
    ]
   }
  ],
@@ -730,7 +991,117 @@
    "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisses Wohn- und Kinohochhaus der 1950er Jahre mit Balkonen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10892_0001.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Schaffhausen",
+   "lat": 47.698089,
+   "lon": 8.632678,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#d2c09c",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Aufnahmegebäude in gelblich-beigem Sandstein mit Rundbogenfenstern und Arkaden, Mittelbau mit Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Schaffhausen,_Vorderseite.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus zur Taube (Fronwagplatz 5)",
+   "lat": 47.696623,
+   "lon": 8.633227,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#dea29b",
+   "laeden": null,
+   "dach": "#6f5a50",
+   "notiz": "lachsrosa Eckhaus am Fronwagplatz mit grauem Eckerker und spitzem Erkerhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Oberstadt_from_Fronwagplatz.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus zum Grossen Käfig",
+   "lat": 47.698842,
+   "lon": 8.634497,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#cdb592",
+   "laeden": null,
+   "dach": "#6f5a50",
+   "notiz": "beige-ockerfarbene Fassade mit grossen Wandmalereien, Arkaden im Erdgeschoss (Vorstadt 43)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vorstadt_37-43.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Münster zu Allerheiligen",
+   "lat": 47.695271,
+   "lon": 8.636356,
+   "kgs": 4373,
+   "fassade": "kirche",
+   "wand": "#e3ddd2",
+   "laeden": null,
+   "dach": "#6e5a52",
+   "notiz": "romanische Klosterkirche, hell verputzt; Turm mit rot-weiss gestreiften Eckquadern, Biforien und hohem dunklem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Münsterturm_Schaffhausen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Obertorturm",
+   "lat": 47.696747,
+   "lon": 8.631794,
+   "kgs": 10160,
+   "fassade": "stein",
+   "wand": "#b3ab9b",
+   "laeden": null,
+   "dach": "#7e5a4e",
+   "notiz": "Torturm aus grau-beigem Bruchstein am Ende der Oberstadt, gemustertes rotbraunes Ziegeldach mit Glockentürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Oberstadt_from_Fronwagplatz.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schwabentor",
+   "lat": 47.699698,
+   "lon": 8.635414,
+   "kgs": 10160,
+   "fassade": "stein",
+   "wand": "#c8c6be",
+   "laeden": null,
+   "dach": "#7e6a60",
+   "notiz": "heller Torturm am Nordende der Vorstadt mit grossem Wandbild, Zeltdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vorstadt_from_the_south.jpg",
+   "sicherheit": "mittel"
   }
  ],
- "quellen": []
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/Category:Old_city_of_Schaffhausen",
+  "https://commons.wikimedia.org/wiki/Category:Buildings_in_Schaffhausen",
+  "https://commons.wikimedia.org/wiki/Category:Stein_am_Rhein",
+  "https://commons.wikimedia.org/wiki/Category:Neunkirch",
+  "https://commons.wikimedia.org/wiki/Category:Hallau",
+  "https://commons.wikimedia.org/wiki/Category:Thayngen",
+  "https://commons.wikimedia.org/wiki/Category:Neuhausen_am_Rheinfall",
+  "https://commons.wikimedia.org/wiki/File:Vordergasse_in_Schaffhausen_(2021).jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Oberstadt_from_Fronwagplatz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Strasse_%22Oberstadt%22_in_Schaffhausen.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Fronwagplatz_and_Vordergasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_-_Fronwaldplatz_2010-06-24_16-38-40_ShiftN.jpg",
+  "https://commons.wikimedia.org/wiki/File:Herrenacker_Panorama.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vorstadt_from_the_south.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_panorama.jpg",
+  "https://commons.wikimedia.org/wiki/File:M%C3%BCnstergasse_in_Schaffhausen_(2021).jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Platz_4-5.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vorstadt_37-43.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_-_Altstadt_-_roofs.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schaffhausen_views_from_Rosengarten_1.jpg",
+  "https://commons.wikimedia.org/wiki/File:M%C3%BCnster_Schaffhausen_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:M%C3%BCnsterturm_Schaffhausen.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bahnhof_Schaffhausen,_Vorderseite.jpg",
+  "https://commons.wikimedia.org/wiki/File:Festung_Munot_in_Schaffhausen.jpg",
+  "https://commons.wikimedia.org/wiki/File:Kirchplatz_mit_Dorfbrunnen_und_Haus_zum_Sternen_n_Thayngen_(2026).jpg",
+  "https://commons.wikimedia.org/wiki/File:Wanngasse_(20_ff.)_in_Thayngen_SH_(2026).jpg",
+  "https://commons.wikimedia.org/wiki/File:Unterstadt_und_Untertor_in_Stein_am_Rhein.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte, nur als Referenz angesehen)",
+  "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bak.bundesinventar-schuetzenswerte-ortsbilder (ISOS-Ortsbilder im Kanton)",
+  "https://query.wikidata.org/ (Koordinaten der Bauten in Schaffhausen, Neuhausen, Stein am Rhein, Neunkirch, Hallau, Thayngen)",
+  "https://www.schwarzwaldportal.com/schaffhausen-munot-altstadt.html (Erkerstadt, 171 Erker)"
+ ]
 }

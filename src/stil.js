@@ -173,13 +173,15 @@ function styleAt(x, z) {
   const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0;
   return (id && STIL.kt[STIL.codes[id]]) || STILDEF;
 }
-function landmarkAt(x, z) { const a = LMGRID.get(Math.floor(x / 100) + ',' + Math.floor(z / 100)); if (!a) return null; let best = null, ba = 1e18; for (const l of a) if (x >= l.x0 - 1.5 && x <= l.x1 + 1.5 && z >= l.z0 - 1.5 && z <= l.z1 + 1.5) { const A = (l.x1 - l.x0) * (l.z1 - l.z0); if (A < ba) { ba = A; best = l; } } return best; }
+// Wahrzeichen gehören genau zu einem Gebäude: gleiche Mitte und gleiche Ausdehnung wie in media/stil.json (aus denselben Daten berechnet)
+function landmarkAt(x, z, w, d) { const a = LMGRID.get(Math.floor(x / 100) + ',' + Math.floor(z / 100)); if (!a) return null;
+  for (const l of a) if (Math.abs((l.x0 + l.x1) / 2 - x) < 1.5 && Math.abs((l.z0 + l.z1) / 2 - z) < 1.5 && Math.abs(l.x1 - l.x0 - w) < 2.5 && Math.abs(l.z1 - l.z0 - d) < 2.5) return l; return null; }
 function landmarkNear(x, z, r) { let best = null, bd = r; for (let i = Math.floor((x - r) / 100); i <= Math.floor((x + r) / 100); i++) for (let j = Math.floor((z - r) / 100); j <= Math.floor((z + r) / 100); j++) { const a = LMGRID.get(i + ',' + j); if (!a) continue;
-    for (const l of a) { if (!l.name) continue; const d = Math.hypot(Math.max(l.x0 - x, 0, x - l.x1), Math.max(l.z0 - z, 0, z - l.z1)); if (d < bd) { bd = d; best = l; } } } return best; }
+    for (const l of a) { if (!l.name) continue; const d = Math.max(0, Math.hypot((l.x0 + l.x1) / 2 - x, (l.z0 + l.z1) / 2 - z) - Math.min(l.x1 - l.x0, l.z1 - l.z0) / 2); if (d < bd) { bd = d; best = l; } } } return best; }
 // Aussehen eines Hauses: Fassadenart, Farbe der Obergeschosse und des Erdgeschosses (linear), Läden, Dachfarbe
 const _stOut = { up: '', gf: '', cu: [1, 1, 1], cg: [1, 1, 1], roof: null, lm: null };
-function houseStyle(ty, cx, cz, seed1, seed2, wallFallback) {
-  const lm = landmarkAt(cx, cz), st = styleAt(cx, cz), v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty], V = VARIANT[v] || VARIANT.putz;
+function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
+  const lm = bw ? landmarkAt(cx, cz, bw, bd) : null, st = styleAt(cx, cz), v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty], V = VARIANT[v] || VARIANT.putz;
   const pick = (pal, s) => pal && pal.length ? pal[Math.min(pal.length - 1, s * pal.length | 0)] : null;
   const shut = lm && lm.laeden ? lm.laeden : st.laeden && st.laeden.length ? st.laeden[Math.min(st.laeden.length - 1, seed2 * st.laeden.length | 0)] : null;
   const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));

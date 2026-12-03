@@ -92,22 +92,24 @@ def enc_dem(d):
 
 # ------------------------------------------------------------------ Gebaeuderegister (gwr.py): Fassadenart und Geschosszahl je EGID
 GWR = pickle.load(open('../data/gwr.pkl', 'rb')) if os.path.exists('../data/gwr.pkl') else {}
-def gwr_type(g, ty, core, alp, egid):
+def gwr_type(g, ty, core, alp, egid, area, hh):
     """Fassadenart im Spiel: 0 Wohnhaus mit Fensterlaeden, 1 Wohnblock, 2 Buero/Geschaeft, 3 Industrie/Lager, 4 Altstadt/historisch,
-    5 Holzhaus/Chalet, 6 modernes Haus, 7 Scheune. Bauperiode: 8011 vor 1919, 8012-8013 bis 1960, 8014-8018 bis 1995, ab 8019 neuer."""
+    5 Holzhaus/Chalet, 6 modernes Haus, 7 Scheune. Bauperiode: 8011 vor 1919, 8012-8013 bis 1960, 8014-8018 bis 1995, ab 8019 neuer.
+    core: Altstadt/Zentrum einer Stadt (siehe ortskern); area: Grundflaeche m2; hh: Hoehe m."""
     kl, bp, fl, bj = g; h = (egid * 2654435761 % 4294967296) / 4294967296
     old = bp == 8011 or 0 < bj < 1919; mid = bp in (8012, 8013) or 1919 <= bj <= 1960; new = bp >= 8019 or bj > 1995
     if kl in (1110, 1121):
-        t = (5 if h < .35 or alp else 0) if old and not core else 4 if old else 0 if mid else 6 if new else (0 if h < .5 else 6)
+        t = 4 if old and core else (5 if h < .35 or alp else 0) if old else 0 if mid else 6 if new else (0 if h < .5 else 6)
     elif kl in (1122, 1130):
         t = (4 if core or h < .3 else 0) if old else (0 if fl <= 3 else 1) if mid else 6 if new and fl <= 4 else 1
     elif kl in (1211, 1212): t = 4 if old else 1
-    elif kl in (1220, 1230, 1231): t = 4 if old and core else 2
+    elif kl in (1220, 1230, 1231): t = 4 if old else (0 if fl and fl <= 4 and area < 500 else 2) if mid else 2
     elif kl in (1261, 1262, 1263, 1264): t = 4 if old else 2
-    elif kl in (1241, 1242, 1251, 1252, 1265): t = 3
-    elif kl in (1271, 1276, 1277, 1278): t = 7
+    elif kl == 1241: t = 4 if old else 3
+    elif kl in (1242, 1251, 1252, 1265): t = 3
+    elif kl in (1271, 1276, 1277, 1278): t = 7 if hh < 18 else 3
     elif kl in (1272, 1273): t = 4
-    elif kl == 1274: t = 7 if not core else 3
+    elif kl == 1274: t = (7 if not core else 3) if area < 120 and hh < 8 else ty     # Kleinbauten: Schopf/Schuppen; groessere: Art aus den Kartendaten
     else: t = ty
     return t, (fl if 0 < fl <= 31 else 0)
 
@@ -473,6 +475,8 @@ if not ONLY:
 # ------------------------------------------------------------------ Regionen schreiben
 ALP = {p['id'] for p in places if p['kind'] == 'alp'}
 alpc = [(wx(p['lon']), wz(p['lat'])) for p in places if p['kind'] == 'alp']
+kernc = [(wx(p['lon']), wz(p['lat']), 900 if p['kind'] == 'big' else max(350, .45 * p['r'])) for p in places if p['kind'] in ('big', 'town')]
+def ortskern(x, z): return any(math.hypot(x - kx, z - kz) < kr for kx, kz, kr in kernc)
 bigc = [(wx(p['lon']), wz(p['lat'])) for p in places if p['kind'] == 'big']
 regout = []; hubinfo = {}
 def finish(k):
@@ -535,7 +539,7 @@ def finish(k):
         if kind in ('Offenes Gebaeude', 'Flugdach') or ('Bruecke' in kind and kind != 'Verbindungsbruecke'): flags |= 1   # gedeckte Bruecken: Dach auf Stuetzen
         if kind == 'Historische Baute': ty = 4
         nfl = 0
-        if egid in GWR: ty, nfl = gwr_type(GWR[egid], ty, core, alp, egid)
+        if egid in GWR: ty, nfl = gwr_type(GWR[egid], ty, core or ortskern(cx, cz), alp, egid, a, float(V[:, 1].max() - (gnd if gnd is not None and gnd == gnd and 100 < gnd < 6000 else V[:, 1].min())))
         Vd = np.round(np.column_stack([(V[:, 0] - ox) * 10, V[:, 1] * 10, (V[:, 2] - oz) * 10])).astype(np.int64)
         uq, inv = np.unique(Vd, axis=0, return_inverse=True); T2 = inv.reshape(-1)[T]; good = (T2[:, 0] != T2[:, 1]) & (T2[:, 1] != T2[:, 2]) & (T2[:, 0] != T2[:, 2]); T2 = T2[good]
         if not len(T2): continue

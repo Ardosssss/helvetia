@@ -1,0 +1,458 @@
+{
+ "id": "interlaken",
+ "name": "Interlaken, Unterseen und Matten (Bödeli)",
+ "kanton": "BE",
+ "bereiche": [
+  {
+   "id": "interlaken_boedeli",
+   "name": "Bödeli (Interlaken, Unterseen, Matten – übrige Quartiere)",
+   "mitte": [
+    46.6858,
+    7.859
+   ],
+   "radius": 1900,
+   "wand": [
+    "#efece4",
+    "#e9e1cd",
+    "#e4d6b6",
+    "#dcdcd5",
+    "#ecdcc8",
+    "#e2cf9e",
+    "#d8ddd0"
+   ],
+   "holz": [
+    "#7a5236",
+    "#5e3f2a",
+    "#946646",
+    "#a57a52"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e",
+    "#6b4a32",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6a4a3c",
+    "#84523d",
+    "#5a5450",
+    "#7d8286",
+    "#4e4240"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "chalet",
+    "altstadt": "putz",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Berner Oberländer Chalets: verputzter Sockel, Obergeschosse aus braunem Holz mit Lauben",
+    "dazwischen helle Putzbauten mit grünen oder braunen Läden",
+    "breite, flach geneigte Satteldächer mit braunen Ziegeln"
+   ]
+  },
+  {
+   "id": "unterseen_stedtli",
+   "name": "Altstadt Unterseen (Stedtli, Stadthausplatz)",
+   "mitte": [
+    46.6869,
+    7.8493
+   ],
+   "radius": 140,
+   "wand": [
+    "#eeede7",
+    "#dfe0dc",
+    "#e8e0c9",
+    "#e2cf9e",
+    "#d9a88f",
+    "#d2d8cc",
+    "#e6dcc4"
+   ],
+   "holz": [
+    "#4a3222",
+    "#5e4330"
+   ],
+   "laeden": [
+    "#5d7a4e",
+    "#3f5a3a",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#53443a",
+    "#7a4e3c",
+    "#4b4e4c",
+    "#65513f"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "altstadt",
+    "holzhaus": "riegel",
+    "wohnblock": "putz",
+    "modernes_haus": "putz_glatt",
+    "buero": "altstadt",
+    "industrie": "putz_glatt",
+    "scheune": "riegel"
+   },
+   "merkmale": [
+    "geschlossene Häuserzeilen um den rechteckigen Stadthausplatz, 3-4 Geschosse",
+    "weiss, hellgrau, blassgelb und lachsrot verputzt, meist grüne Läden",
+    "Kirchturm aus Bruchstein und Schloss mit Spitzhelm überragen die Zeilen",
+    "einzelne Fachwerk- und Holzhäuser mit weit vorkragenden Dächern"
+   ]
+  },
+  {
+   "id": "interlaken_hoeheweg_west",
+   "name": "Höheweg West (Victoria-Jungfrau, Metropole, Kursaal)",
+   "mitte": [
+    46.6866,
+    7.8578
+   ],
+   "radius": 240,
+   "wand": [
+    "#ece3cc",
+    "#eeebe3",
+    "#e6d3a3",
+    "#e2d9c9",
+    "#e8d9b0",
+    "#dcbfae"
+   ],
+   "stein": [
+    "#b0ab98",
+    "#8f8b78"
+   ],
+   "holz": [
+    "#4f3f30",
+    "#6b4a30"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#55524f",
+    "#5a463e",
+    "#6e5a50",
+    "#7a4e3c"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "gruenderzeit",
+    "altstadt": "hotel",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Grandhotels der Belle Époque an der Höhematte: cremeweiss, ocker und lachsrosa",
+    "Mansarddächer mit Lukarnen, Kuppeln und Ecktürme",
+    "flache Ladenpavillons am Höheweg; keine Scheunen (als Scheune erfasste Grossbauten verputzt)"
+   ]
+  },
+  {
+   "id": "interlaken_hoeheweg_ost",
+   "name": "Höheweg Ost (Royal-St. Georges, Hotel Interlaken, Schloss)",
+   "mitte": [
+    46.6887,
+    7.8632
+   ],
+   "radius": 260,
+   "wand": [
+    "#eeebe3",
+    "#e6d3a3",
+    "#dcbfae",
+    "#ece3cc",
+    "#e9e1cd",
+    "#e8d9b0"
+   ],
+   "stein": [
+    "#b0ab98",
+    "#8a866f"
+   ],
+   "holz": [
+    "#5e3f2a",
+    "#7a5236"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#544a47",
+    "#5a463e",
+    "#8f5e48",
+    "#55524f"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "gruenderzeit",
+    "altstadt": "hotel",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Hotels um 1900 am östlichen Höheweg: weiss mit grünen Läden, ockergelb, lachsrosa",
+    "Ecktürme mit Spitzhelmen, dunkle Mansarddächer",
+    "Schloss und Klosterkirche weiss verputzt; katholische Kirche aus grauem Bruchstein"
+   ]
+  },
+  {
+   "id": "interlaken_zentrum",
+   "name": "Zentrum Interlaken (Bahnhofstrasse, Postgasse, Marktgasse, Centralplatz)",
+   "mitte": [
+    46.6847,
+    7.8535
+   ],
+   "radius": 210,
+   "wand": [
+    "#e9e2d4",
+    "#dcd6c8",
+    "#e6d8b4",
+    "#efece5",
+    "#e3c9b5",
+    "#d5d8d2",
+    "#e8dcc0"
+   ],
+   "stein": [
+    "#b5ae9c",
+    "#a19b8a"
+   ],
+   "holz": [
+    "#6b4a30",
+    "#8a5a3c"
+   ],
+   "laeden": [
+    "#5d7a4e",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#55524f",
+    "#6a4a3c",
+    "#7d8286",
+    "#5a463e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "gruenderzeit",
+    "altstadt": "gruenderzeit",
+    "holzhaus": "chalet",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Geschäftshäuser und Hotels um 1900-1915, 4-5 Geschosse, Mansarddächer mit Lukarnen",
+    "hell verputzt (creme, hellgrau, blassgelb, lachs), oft grüne Läden, Läden im Erdgeschoss",
+    "flache Ladenpavillons und einzelne Nachkriegsbauten (Post 1950er)"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Grand Hotel Victoria-Jungfrau",
+   "lat": 46.68647,
+   "lon": 7.857077,
+   "kgs": 955,
+   "fassade": "hotel",
+   "wand": "#ece3cc",
+   "laeden": null,
+   "dach": "#5f5d5a",
+   "notiz": "cremefarbener Grandhotel-Komplex an der Höhematte, Mittelturm mit dunkelgrauer Kuppel, gelb-weisse Markisen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Höheweg_73_-_37_Interlaken_2023_NE.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Metropole (Hochhaus)",
+   "lat": 46.686181,
+   "lon": 7.85632,
+   "kgs": null,
+   "fassade": "wohnblock",
+   "wand": "#e3dccd",
+   "laeden": null,
+   "dach": "#6e6c68",
+   "notiz": "Hotelhochhaus der 1970er-Jahre, 18 Geschosse, helle Betonfassade mit durchgehenden Balkonbändern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Höheweg_73_-_37_Interlaken_2023_NE.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Casino Kursaal",
+   "lat": 46.688488,
+   "lon": 7.858766,
+   "kgs": 954,
+   "fassade": "chalet",
+   "wand": "#4f3f30",
+   "laeden": null,
+   "dach": "#8a6a5e",
+   "notiz": "Kursaal im Schweizer Holzstil (1859, erweitert 1898), dunkelbraunes Holz, grosse Fenster, Mittelpavillon mit grünem Kupferdach; dahinter neuere Kongressbauten",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken_Kursaal_09.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Interlaken (ehem. Augustinerkloster)",
+   "lat": 46.686984,
+   "lon": 7.863779,
+   "kgs": 960,
+   "fassade": "putz",
+   "wand": "#eeece4",
+   "laeden": "#34443c",
+   "dach": "#8f5e48",
+   "notiz": "barocker Schlossbau im ehemaligen Kloster, weiss verputzt, dunkelgrüne Läden, Walmdach mit rotbraunen Ziegeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Interlaken_1379.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliges Kloster Interlaken, Ostflügel",
+   "lat": 46.687177,
+   "lon": 7.86426,
+   "kgs": 960,
+   "fassade": "putz",
+   "wand": "#eeece4",
+   "laeden": "#34443c",
+   "dach": "#8f5e48",
+   "notiz": "Flügel der ehemaligen Klosteranlage um den Schlosshof, weiss verputzt, dunkle Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00960_0012.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schlosskirche (ehem. Klosterkirche)",
+   "lat": 46.687496,
+   "lon": 7.864303,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#7a4b3e",
+   "notiz": "weiss verputzte Kirche, gotischer Chor, Masswerk und Arkaden aus grauem Sandstein, schlanker rotbrauner Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schlosskirche_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Katholische Heiliggeistkirche",
+   "lat": 46.687977,
+   "lon": 7.864182,
+   "kgs": null,
+   "fassade": "stein",
+   "wand": "#77736a",
+   "laeden": null,
+   "dach": "#6e5048",
+   "notiz": "neugotische Kirche aus grauem Bruchstein mit hohem dunklem Spitzturm und Rundturm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Heiliggeist_Interlaken_03.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Royal-St. Georges",
+   "lat": 46.688653,
+   "lon": 7.862781,
+   "kgs": 957,
+   "fassade": "hotel",
+   "wand": "#e6d3a3",
+   "laeden": null,
+   "dach": "#544a47",
+   "notiz": "Belle-Époque-Hotel, weiss und ockergelb gegliedert, Eckturm mit roten Spitzhelmen, dunkle Mansarddächer mit Lukarnen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Royal-St._Georges,_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel St. Georges (Westteil Royal-St. Georges)",
+   "lat": 46.688645,
+   "lon": 7.862301,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#dcbfae",
+   "laeden": null,
+   "dach": "#5a463e",
+   "notiz": "lachsrosa Verputz mit oliv-grauer Gliederung, runder Eckturm mit Ziegelhaube und grüner Kupferlaterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_St._Georges,_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Interlaken",
+   "lat": 46.688475,
+   "lon": 7.863377,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#eeebe3",
+   "laeden": "#3f5a3a",
+   "dach": "#5f5a57",
+   "notiz": "ältestes Hotel am Platz, fünfgeschossig, weiss mit dunkelgrünen Läden und geschweiftem Mittelgiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Interlaken.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Interlaken Ost",
+   "lat": 46.69048,
+   "lon": 7.869102,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e4dac5",
+   "laeden": "#8b2e24",
+   "dach": "#8a553d",
+   "notiz": "Aufnahmegebäude mit Arkaden, hellbeige, rote Läden, braunes Ziegeldach mit Lukarnen und holzverkleidetem Mittelgiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Interlaken_Ost.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemaliges Hotel Stadthaus Unterseen",
+   "lat": 46.686907,
+   "lon": 7.84964,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#4f4b48",
+   "notiz": "klassizistischer Bau am Stadthausplatz, weiss verputzt, graue Steingewände und Eckquader, Arkaden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Hotel_Stadthaus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Unterseen",
+   "lat": 46.686216,
+   "lon": 7.849748,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f0eee8",
+   "laeden": "#b08a3e",
+   "dach": "#5b4c44",
+   "notiz": "Schloss von 1656, weiss verputzt, schwarz-gelbe Flammenläden, Treppenturm mit rotbraunem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Schloss.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Reformierte Kirche Unterseen",
+   "lat": 46.687608,
+   "lon": 7.849454,
+   "kgs": null,
+   "fassade": "stein",
+   "wand": "#c2b69b",
+   "laeden": null,
+   "dach": "#4d4337",
+   "notiz": "spätgotischer Kirchturm aus hellem Bruchstein mit steilem Satteldach und roten Zifferblättern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Kirchturm.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Tourismuseum Unterseen",
+   "lat": 46.686908,
+   "lon": 7.849145,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#d6d4cc",
+   "laeden": null,
+   "dach": "#3e322c",
+   "notiz": "Fachwerkhaus in der Oberen Gasse: dunkelbraune Balken, hellgrauer Putz, weit vorkragendes Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unterseen_Tourismuseum.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": []
+}

@@ -10,7 +10,7 @@
     47.0505,
     8.307
    ],
-   "radius": 2300,
+   "radius": 2200,
    "wand": [
     "#ebe8e1",
     "#e2dccf",
@@ -57,19 +57,20 @@
    ],
    "radius": 270,
    "wand": [
-    "#eeebe3",
-    "#e8dcc2",
+    "#f1ede5",
+    "#efe0cf",
+    "#e8d8bd",
+    "#e3caba",
     "#e3cfa4",
-    "#e4c6b0",
     "#cad6cd",
     "#d8d7d1",
-    "#ead7c8",
-    "#d9c8ab"
+    "#dcc08a"
    ],
    "laeden": [
     "#3d6149",
     "#2f5444",
-    "#8b969c"
+    "#8b969c",
+    "#4a6f99"
    ],
    "dach": [
     "#8a5644",
@@ -519,7 +520,7 @@
     "buero": "buero",
     "wohnblock": "wohnblock",
     "modernes_haus": "modern",
-    "holzhaus": "chalet"
+    "holzhaus": "putz"
    },
    "merkmale": [
     "Villenquartier am Hang um 1900-1930 mit Gärten, Fensterläden",
@@ -649,10 +650,10 @@
    "lon": 8.308324,
    "kgs": 3745,
    "fassade": "altstadt",
-   "wand": "#eeebe4",
+   "wand": "#e3dccb",
    "laeden": null,
    "dach": "#6f6a6a",
-   "notiz": "weisses Renaissance-Haus mit rundem Eckturm und spitzem Turmhelm am Kapellplatz",
+   "notiz": "hell beige verputztes Renaissance-Haus mit rundem weissem Eckturm und spitzem grauem Turmhelm am Kapellplatz",
    "foto": "https://commons.wikimedia.org/wiki/File:Stadtbefestigung_Luzern,_Haus-Zurgilgen-Turm_IMG_4899.jpg",
    "sicherheit": "hoch"
   },
@@ -723,8 +724,8 @@
   },
   {
    "name": "Schirmerturm",
-   "lat": 47.054382,
-   "lon": 8.304493,
+   "lat": 47.054721,
+   "lon": 8.3056,
    "kgs": 10103,
    "fassade": "stein",
    "wand": "#8f8775",
@@ -736,8 +737,8 @@
   },
   {
    "name": "Zytturm",
-   "lat": 47.054721,
-   "lon": 8.3056,
+   "lat": 47.054382,
+   "lon": 8.304493,
    "kgs": 10103,
    "fassade": "stein",
    "wand": "#9a9282",
@@ -1038,7 +1039,7 @@
    "lat": 47.055565,
    "lon": 8.313992,
    "kgs": 3740,
-   "fassade": "sandstein",
+   "fassade": "kirche",
    "wand": "#a39d8c",
    "laeden": null,
    "dach": "#6e5145",

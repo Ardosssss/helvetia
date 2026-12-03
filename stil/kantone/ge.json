@@ -1,0 +1,336 @@
+{
+ "id": "ge",
+ "name": "Genf",
+ "kanton": "GE",
+ "profil": {
+  "wand": [
+   "#ebe4d4",
+   "#e4d8c0",
+   "#f0ece3",
+   "#dccdb0",
+   "#e8d6b8",
+   "#d8d4ca",
+   "#e6d0bd",
+   "#cfc4ad",
+   "#d9c49c"
+  ],
+  "laeden": [
+   "#a4a7a1",
+   "#c6c4bb",
+   "#7f8781",
+   "#6f7f68"
+  ],
+  "dach": [
+   "#8c5d48",
+   "#7d5a4a",
+   "#946a55",
+   "#6f6f70",
+   "#7d8286"
+  ],
+  "holz": [
+   "#8a6b4e",
+   "#75593f",
+   "#9a7d5f"
+  ],
+  "stein": [
+   "#c4baa5",
+   "#b3aa95",
+   "#aaa58f"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": ["romand", "romand", "romand", "putz"],
+   "altstadt": ["romand", "romand", "stein"],
+   "holzhaus": ["romand", "romand", "stein"],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": ["romand", "stein", "scheune"]
+  },
+  "merkmale": [
+   "Stadtkanton: Genf mit Vorstädten, Satellitenstädten (Le Lignon, Meyrin, Onex) und Villenquartieren",
+   "kaum Holzbauten: Häuser gemauert und hell verputzt (beige, crème, gebrochenes Weiss, Sand)",
+   "typisch graue Fensterläden mit Lamellen (gris genevois), seltener graugrün",
+   "Genfer Bauernhäuser: Wohnteil und Scheune unter einem Dach, grosse Rundbogentore",
+   "braunrote Flachziegel, in der Stadt auch Zink- und Schieferdächer"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ge_vieille_ville",
+   "name": "Vieille-Ville (Altstadt Genf)",
+   "mitte": [46.2012, 6.1466],
+   "radius": 280,
+   "wand": [
+    "#e6dcc8",
+    "#ddd3bf",
+    "#efe8da",
+    "#e9d9b8",
+    "#d5cfc2",
+    "#e4cdb7",
+    "#cfc6b0",
+    "#ead2a8"
+   ],
+   "laeden": [
+    "#a6a9a3",
+    "#c9c7bf",
+    "#8b8f8a",
+    "#6f7c6c"
+   ],
+   "dach": [
+    "#86604e",
+    "#7b6558",
+    "#6f625b",
+    "#946e5a",
+    "#6c6f71"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Haute-Ville auf dem Hügel um die Kathedrale Saint-Pierre",
+    "hohe, 4- bis 6-geschossige Häuser des 16.-18. Jh.",
+    "Verputz beige, crème, hellgrau, blassgelb, vereinzelt rosa; Gewände aus grauer Molasse",
+    "Stadtpalais im französischen Klassizismus an der Rue des Granges",
+    "graue Fensterläden oder gar keine",
+    "braune Ziegeldächer, teils weit vorspringende Vordächer"
+   ]
+  },
+  {
+   "id": "ge_rade",
+   "name": "Rade: Quai du Mont-Blanc und Quai des Bergues",
+   "mitte": [46.2093, 6.1488],
+   "radius": 230,
+   "wand": [
+    "#ece6d9",
+    "#e4dccb",
+    "#efe9df",
+    "#d9cfbd",
+    "#e6dccb"
+   ],
+   "laeden": [
+    "#c8c6be",
+    "#a4a7a2"
+   ],
+   "dach": [
+    "#6c6f72",
+    "#5f6366",
+    "#7b6a62"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["gruenderzeit", "hotel"],
+    "altstadt": "hotel",
+    "holzhaus": "gruenderzeit",
+    "buero": ["hotel", "buero"],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Grandhotels am Seeufer (Beau-Rivage, de la Paix, d'Angleterre, des Bergues)",
+    "helle Natursteinfassaden, Balkone, Mansarddächer aus Schiefer oder Zink",
+    "Blick über die Rade zum Jet d'eau"
+   ]
+  },
+  {
+   "id": "ge_ville",
+   "name": "Stadt Genf (Ceinture fazyste, Pâquis, Eaux-Vives, Plainpalais, Saint-Gervais)",
+   "mitte": [46.204, 6.145],
+   "radius": 2200,
+   "wand": [
+    "#e5dccb",
+    "#ded3bf",
+    "#ece6d9",
+    "#d3cab7",
+    "#e8d9bd",
+    "#cfcabf",
+    "#e6d4c3",
+    "#d8c8a8"
+   ],
+   "laeden": [
+    "#a4a7a2",
+    "#c8c6be",
+    "#7c827e",
+    "#dedcd4"
+   ],
+   "dach": [
+    "#6c6f72",
+    "#86604e",
+    "#7b6a62",
+    "#8b8f92",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "romand", "putz_glatt"],
+    "altstadt": "gruenderzeit",
+    "holzhaus": "romand",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Ceinture fazyste: Boulevards und Mietshäuser nach Pariser Vorbild (1850-1900)",
+    "5- bis 6-geschossige Blockrandbebauung mit Mansarddächern",
+    "Fassaden aus Molasse und hellem Kalkstein oder beige verputzt",
+    "graue Lamellenläden an fast allen Fenstern, schmiedeeiserne Balkone",
+    "Zink- und Schieferdächer neben braunen Ziegeln"
+   ]
+  },
+  {
+   "id": "ge_carouge",
+   "name": "Carouge (Ville sarde)",
+   "mitte": [46.1835, 6.1395],
+   "radius": 380,
+   "wand": [
+    "#e9cf9e",
+    "#e6c3a5",
+    "#efe3c8",
+    "#dca98a",
+    "#e8d9a8",
+    "#d9cfb9",
+    "#c9b98f",
+    "#e3c9c0"
+   ],
+   "laeden": [
+    "#6a7f62",
+    "#a4a7a2",
+    "#4f6b4a",
+    "#c8c6be"
+   ],
+   "dach": [
+    "#94604a",
+    "#8a5a48",
+    "#a06a52",
+    "#7d6155"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["mediterran", "altstadt"],
+    "altstadt": ["altstadt", "mediterran"],
+    "holzhaus": "mediterran",
+    "wohnblock": "wohnblock",
+    "buero": ["altstadt", "buero"],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Ville sarde: im 18. Jh. vom König von Sardinien nach Turiner Vorbild angelegt",
+    "2- bis 3-geschossige Häuser mit Läden und Ateliers, Innenhöfe und Gärten",
+    "farbiger Verputz: Ocker, Gelb, Lachs, Rosa",
+    "grüne und graue Fensterläden, flache braunrote Ziegeldächer"
+   ]
+  },
+  {
+   "id": "ge_campagne_ouest",
+   "name": "Mandement und Champagne (Weinbaudörfer Satigny, Dardagny, Russin, Avully, Chancy)",
+   "mitte": [46.18, 6.01],
+   "radius": 6500,
+   "wand": [
+    "#e4d6bb",
+    "#d8c6a3",
+    "#ebe2cf",
+    "#cbbd9f",
+    "#e2cfb3",
+    "#b8ab92",
+    "#d6d0c3"
+   ],
+   "stein": [
+    "#b9ae98",
+    "#a99f8a",
+    "#c7bda8"
+   ],
+   "laeden": [
+    "#a4a7a2",
+    "#7b8a74",
+    "#c6c4bb",
+    "#6a5444"
+   ],
+   "dach": [
+    "#8f5c45",
+    "#9a6a52",
+    "#7d5546",
+    "#a5735a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["romand", "romand", "stein"],
+    "altstadt": ["romand", "stein"],
+    "holzhaus": ["stein", "romand"],
+    "scheune": ["stein", "scheune", "romand"],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Rebbaudörfer: Genfer Bauernhäuser mit Wohnteil und Scheune unter einem Dach",
+    "grosse Rundbogen- oder Korbbogentore (portes de grange)",
+    "Mauerwerk aus Flusskieseln und Molasse, beige oder ocker verputzt",
+    "graue und graugrüne Läden, braunrote Flachziegel, Dächer mit Aufschiebling"
+   ]
+  },
+  {
+   "id": "ge_campagne_est",
+   "name": "Campagne rive gauche (Jussy, Gy, Presinge, Meinier, Choulex, Hermance)",
+   "mitte": [46.252, 6.252],
+   "radius": 5600,
+   "wand": [
+    "#e6d9c0",
+    "#ebe3d1",
+    "#dacaa9",
+    "#cfc3a8",
+    "#e3d2b8",
+    "#b8ab92",
+    "#f0ebe1"
+   ],
+   "stein": [
+    "#b9ae98",
+    "#a99f8a",
+    "#c7bda8"
+   ],
+   "laeden": [
+    "#a4a7a2",
+    "#c6c4bb",
+    "#7b8a74",
+    "#6f6a62"
+   ],
+   "dach": [
+    "#8f5c45",
+    "#9a6a52",
+    "#7d5546",
+    "#7b6a62"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["romand", "romand", "stein"],
+    "altstadt": ["romand", "stein"],
+    "holzhaus": ["romand", "stein"],
+    "scheune": ["stein", "romand", "scheune"],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Bauerndörfer und Landsitze (maisons de maître) zwischen See und Voirons",
+    "Hermance: mittelalterliches Seedorf mit Steinhäusern",
+    "beige verputzte Bruchsteinmauern, grosse Scheunentore",
+    "graue Läden, braunrote Flachziegeldächer"
+   ]
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Genf",
+  "https://fr.wikipedia.org/wiki/Vieille-ville_de_Gen%C3%A8ve",
+  "https://fr.wikipedia.org/wiki/Carouge"
+ ]
+}

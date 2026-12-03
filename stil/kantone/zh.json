@@ -1,0 +1,185 @@
+{
+  "id": "zh",
+  "name": "Zürich",
+  "kanton": "ZH",
+  "profil": {
+    "wand": ["#f2efe7", "#ebe4d4", "#e6dac0", "#eee2bd", "#dcd9d1", "#e8d6c8", "#d7cbb0", "#e1e4d8"],
+    "laeden": ["#4f6b4a", "#3f5a3a", "#8b2e24", "#7a8a96"],
+    "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#6e4c40", "#7d8286"],
+    "fassaden": {
+      "altes_wohnhaus": ["putz", "putz", "putz", "riegel", "riegel", "putz_glatt"],
+      "altstadt": ["riegel", "riegel", "putz", "putz", "altstadt"],
+      "holzhaus": ["riegel", "riegel", "riegel", "putz", "holz_hell"],
+      "modernes_haus": "modern",
+      "wohnblock": "wohnblock",
+      "buero": "buero",
+      "industrie": ["industrie", "industrie", "industrie", "fabrik"],
+      "scheune": "scheune"
+    },
+    "merkmale": [
+      "Bauerndörfer mit Riegelhäusern: weisser Putz, ochsenblutrote bis dunkelbraune Balken",
+      "weiss oder hell verputzte Wohnhäuser mit grünen, seltener roten oder grauen Läden",
+      "steile Satteldächer mit braunroten Biberschwanzziegeln, Klebdächer am Giebel",
+      "weisse Dorfkirchen mit Spitzhelm oder Käsbissen",
+      "dichte Agglomeration (Glattal, Limmattal) mit Wohnblöcken und Bürobauten",
+      "Textilfabriken des 19. Jahrhunderts an Töss, Aa, Glatt und Sihl"
+    ]
+  },
+  "bereiche": [
+    {
+      "id": "zh_altstadt",
+      "name": "Altstadt Zürich (Niederdorf, Lindenhof, Rennweg)",
+      "mitte": [47.3718, 8.5430],
+      "radius": 520,
+      "wand": ["#efebe2", "#ebdfc6", "#ecd9a8", "#e4c2b0", "#d9d6cf", "#dcb680", "#d2d9c8", "#c9d3d8", "#e9d2b8"],
+      "laeden": ["#4f6b4a", "#3f5a3a", "#8a8f92", "#8b2e24"],
+      "dach": ["#7e5e50", "#8a6252", "#6f5a52", "#957060", "#6e6b67"],
+      "fassaden": {
+        "altes_wohnhaus": "altstadt",
+        "altstadt": "altstadt",
+        "holzhaus": "altstadt",
+        "wohnblock": "altstadt",
+        "buero": ["altstadt", "altstadt", "gruenderzeit"],
+        "modernes_haus": "modern",
+        "industrie": "putz_glatt",
+        "scheune": "altstadt"
+      },
+      "merkmale": [
+        "schmale 4- bis 6-geschossige Bürgerhäuser in geschlossenen Zeilen, Läden im Erdgeschoss",
+        "Pastellputz: weiss, crème, hellgelb, ocker, lachs, hellgrau, blassgrün",
+        "graue Sandsteingewände, grüne oder graue Läden, bunte Holzerker (Augustinergasse)",
+        "dunkle braunrote Ziegeldächer mit Lukarnen, Kirchtürme mit grünen Kupferhelmen"
+      ]
+    },
+    {
+      "id": "zh_stadt",
+      "name": "Stadt Zürich (Quartiere um die Altstadt)",
+      "mitte": [47.3780, 8.5300],
+      "radius": 3500,
+      "wand": ["#e7e0d0", "#d9d1bf", "#ece6d8", "#e2d3ae", "#d6d4cd", "#e3c9b6", "#cfcab9", "#d3d8c8"],
+      "laeden": ["#4f6b4a", "#7a8a96", "#3f5a3a"],
+      "dach": ["#7d5a4a", "#8a5a45", "#6f6762", "#7d8286", "#94705e"],
+      "fassaden": {
+        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "putz_glatt", "putz_glatt", "putz"],
+        "altstadt": ["altstadt", "putz", "riegel"],
+        "holzhaus": ["putz", "putz", "riegel"],
+        "modernes_haus": "modern",
+        "wohnblock": "wohnblock",
+        "buero": ["buero", "buero", "gruenderzeit"],
+        "industrie": ["industrie", "industrie", "backstein", "fabrik"],
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Blockrandbebauung um 1900 (Kreis 3-6, Enge, Seefeld): 5 Geschosse, Stuck, Sandsteinsockel",
+        "Genossenschaftssiedlungen der 1920er-1950er: glatter Putz in Hellgelb, Ocker, Hellgrau",
+        "Villen an Zürichberg und Enge mit grünen oder grauen Läden",
+        "Zürich West: Backsteinhallen (Löwenbräu, Schiffbau), Hochhäuser"
+      ]
+    },
+    {
+      "id": "wi_altstadt",
+      "name": "Altstadt Winterthur",
+      "mitte": [47.4997, 8.7298],
+      "radius": 330,
+      "wand": ["#efebe2", "#ebdcbc", "#e8cdb8", "#e2d6b2", "#d8d6cf", "#dcbf8f", "#d6dccb", "#e6c9a8"],
+      "laeden": ["#4f6b4a", "#8b2e24", "#3f5a3a", "#8a8f92"],
+      "dach": ["#8a5a45", "#7e5e50", "#957060", "#6f5a52"],
+      "fassaden": {
+        "altes_wohnhaus": "altstadt",
+        "altstadt": "altstadt",
+        "holzhaus": "altstadt",
+        "wohnblock": "altstadt",
+        "buero": ["altstadt", "altstadt", "gruenderzeit"],
+        "modernes_haus": "modern",
+        "industrie": "putz_glatt",
+        "scheune": "altstadt"
+      },
+      "merkmale": [
+        "Marktgasse und Steinberggasse: geschlossene Zeilen schmaler Bürgerhäuser",
+        "hell verputzt in Weiss, Crème, Hellgelb und Rosé, einzelne Erker",
+        "Läden in Grün oder Rot, Geschäfte im Erdgeschoss"
+      ]
+    },
+    {
+      "id": "wi_stadt",
+      "name": "Stadt Winterthur (Gartenstadt und Industrie)",
+      "mitte": [47.5000, 8.7300],
+      "radius": 3000,
+      "wand": ["#efebe2", "#e9e0cc", "#e4d6b4", "#dcd9d1", "#e6d1c2", "#d6cbb2"],
+      "laeden": ["#4f6b4a", "#8b2e24", "#7a8a96"],
+      "dach": ["#8a4f3a", "#7a5444", "#9a6650", "#7d8286"],
+      "fassaden": {
+        "altes_wohnhaus": ["putz", "putz", "putz_glatt", "gruenderzeit", "riegel"],
+        "altstadt": ["riegel", "putz", "altstadt"],
+        "holzhaus": ["putz", "riegel"],
+        "industrie": ["backstein", "backstein", "fabrik", "industrie"]
+      },
+      "merkmale": [
+        "Gartenstadt: Arbeiter- und Einfamilienhäuser mit Satteldach und Garten",
+        "Industriegeschichte (Sulzer, SLM, Rieter): Backsteinhallen und Fabrikbauten",
+        "alte Dorfkerne (Veltheim, Wülflingen, Oberwinterthur) mit Riegelhäusern"
+      ]
+    },
+    {
+      "id": "zh_weinland",
+      "name": "Zürcher Weinland",
+      "mitte": [47.6050, 8.7000],
+      "radius": 9000,
+      "wand": ["#f3f0e8", "#ece5d6", "#e6dac0", "#ede0bb", "#dedbd3", "#e8d6c8"],
+      "laeden": ["#4f6b4a", "#8b2e24", "#3f5a3a", "#7a8a96"],
+      "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#6e4c40"],
+      "fassaden": {
+        "altes_wohnhaus": ["riegel", "riegel", "putz", "putz"],
+        "altstadt": ["riegel", "riegel", "riegel", "putz"],
+        "holzhaus": "riegel",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "geschlossene Riegeldörfer (Marthalen, Stammheim, Ossingen, Trüllikon)",
+        "weisser Putz, ochsenblutrote Balken, grüne oder rote Läden",
+        "Weinbauernhäuser mit Trotte, steile Ziegeldächer"
+      ]
+    },
+    {
+      "id": "zh_see",
+      "name": "Zürichsee (Goldküste und linkes Ufer)",
+      "mitte": [47.2680, 8.6450],
+      "radius": 8000,
+      "wand": ["#f3f0e8", "#ede6d6", "#eee2bd", "#e8d6c8", "#dedbd3", "#e3dcc8"],
+      "laeden": ["#4f6b4a", "#3f5a3a", "#7a8a96", "#8b2e24"],
+      "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#7d8286"],
+      "fassaden": {
+        "altes_wohnhaus": ["putz", "putz", "putz", "riegel"],
+        "altstadt": ["putz", "putz", "riegel", "altstadt"],
+        "holzhaus": ["riegel", "putz", "riegel"]
+      },
+      "merkmale": [
+        "Zürichseehäuser: hohe weisse Weinbauern- und Landhäuser mit grünen Läden und Klebdächern",
+        "Riegelgiebel, Rebhänge, Villen und Landsitze am Ufer"
+      ]
+    },
+    {
+      "id": "zh_oberland",
+      "name": "Zürcher Oberland (Tösstal, Bachtel)",
+      "mitte": [47.3300, 8.8800],
+      "radius": 8000,
+      "wand": ["#f0ede6", "#e6e1d6", "#d9d5cb", "#e8dcc2", "#bfb7a8", "#a39a8c"],
+      "laeden": ["#4f6b4a", "#7a8a96", "#3f5a3a", "#8b2e24"],
+      "dach": ["#7a5444", "#8a4f3a", "#6e6b67", "#7d8286", "#5f4a40"],
+      "fassaden": {
+        "altes_wohnhaus": ["putz", "putz", "riegel", "schindel"],
+        "altstadt": ["riegel", "putz", "schindel"],
+        "holzhaus": ["schindel", "schindel", "holz_hell", "riegel"],
+        "industrie": ["fabrik", "industrie", "industrie"],
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Flarzhäuser: niedrige Reihenbauernhäuser mit Fensterreihen, Schindel- oder Bretterschirm",
+        "Riegelhäuser und Kosthäuser der Textilindustrie",
+        "Spinnereien und Fabrikweiher an Töss und Aa"
+      ]
+    }
+  ],
+  "wahrzeichen": [],
+  "quellen": []
+}

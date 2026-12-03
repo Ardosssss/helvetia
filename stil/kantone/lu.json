@@ -1,0 +1,235 @@
+{
+ "id": "lu",
+ "name": "Luzern",
+ "kanton": "LU",
+ "profil": {
+  "wand": [
+   "#f1eee8",
+   "#ebe5d7",
+   "#efe6cc",
+   "#e3e0d9",
+   "#ead9b8",
+   "#e7d3c3",
+   "#d8d4ca",
+   "#dfe0d6"
+  ],
+  "holz": [
+   "#8f6a48",
+   "#a37a52",
+   "#7a5a40",
+   "#b08a62",
+   "#8a7560"
+  ],
+  "stein": [
+   "#bdb7a6",
+   "#c9c3b2",
+   "#aaa595"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#3f5a3a",
+   "#8a8f92",
+   "#6b4a32"
+  ],
+  "dach": [
+   "#8a4f3c",
+   "#7a5444",
+   "#94604a",
+   "#6e4c40",
+   "#6f6d6b"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+   "altstadt": "putz",
+   "holzhaus": ["holz_hell", "holz_hell", "holz_hell", "putz"],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Luzerner Bauernhaus: Ständer- oder Blockbau aus Holz auf gemauertem Sockel, Klebdächer über den Fensterreihen, steiles Satteldach mit Gerschild (Teilwalm)",
+   "viele weiss gerahmte Fenster in Reihen, Geranien, Holz honig- bis dunkelbraun verwittert",
+   "Dörfer: weiss oder hell verputzte Häuser mit grünen oder grauen Läden, grosse Gasthöfe und Pfarrhöfe",
+   "barocke Landkirchen weiss mit braunem Ziegeldach, Turm mit Spitzhelm oder Zwiebelhaube",
+   "Speicher und Scheunen aus Holz neben den Höfen, Dächer meist rotbraune Ziegel, neuere grau"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "lu_sursee_altstadt",
+   "name": "Altstadt Sursee",
+   "mitte": [47.1726, 8.1096],
+   "radius": 220,
+   "wand": ["#f0ece4", "#ead9b6", "#e6cdbb", "#e9e1cf", "#dcd9d0", "#d9c08e", "#e3b9a5", "#d2ddd3"],
+   "laeden": ["#3f5a3a", "#8a8f92", "#8b2e24", "#4f6b4a"],
+   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e4a3e"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "ovale Altstadt mit zwei Hauptgassen, Untertor im Westen",
+    "barocke Bürgerhäuser, Giebel gegen die Gasse, farbiger Verputz",
+    "spätgotisches Rathaus mit Treppenturm, Stadtkirche St. Georg im Norden"
+   ]
+  },
+  {
+   "id": "lu_willisau_altstadt",
+   "name": "Altstadt Willisau",
+   "mitte": [47.1206, 7.9908],
+   "radius": 200,
+   "wand": ["#f0ece4", "#ebdcbc", "#e8d0c0", "#e6e2d8", "#d9d6ce", "#dcc58f", "#d5ddd2"],
+   "laeden": ["#3f5a3a", "#8a8f92", "#8b2e24"],
+   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e6b6a"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "Hauptgasse zwischen Obertor und Untertor mit drei Brunnen",
+    "Häuser traufseitig an der Gasse, hell und pastellfarbig verputzt",
+    "Landvogteischloss und Pfarrkirche am Westende"
+   ]
+  },
+  {
+   "id": "lu_sempach_altstadt",
+   "name": "Altstadt Sempach",
+   "mitte": [47.1358, 8.1917],
+   "radius": 170,
+   "wand": ["#f0ece4", "#ead8b4", "#e7cfc0", "#e4e0d6", "#d8d5cc", "#dcc28c"],
+   "laeden": ["#3f5a3a", "#8b2e24", "#8a8f92"],
+   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e4a3e"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "kleines Landstädtchen am Sempachersee, eine Hauptgasse (Stadtstrasse)",
+    "Rathaus als Riegelbau, Hexenturm, Stadtkirche St. Stephan"
+   ]
+  },
+  {
+   "id": "lu_entlebuch",
+   "name": "Entlebuch (Schüpfheim, Escholzmatt, Flühli, Hasle)",
+   "mitte": [46.925, 7.985],
+   "radius": 10000,
+   "wand": ["#f1eee8", "#ebe5d7", "#e3e0d9", "#9a8f80", "#efe6cc", "#d8d4ca", "#857a6c"],
+   "holz": ["#7a5a40", "#6b4f3a", "#8f6a48", "#8a7a68"],
+   "laeden": ["#4f6b4a", "#3f5a3a", "#8b2e24", "#6b4a32"],
+   "dach": ["#6e4c40", "#7a5444", "#5d5552", "#6f6d6b", "#8a4f3c"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "schindel"],
+    "altstadt": "putz",
+    "holzhaus": ["schindel", "holz_hell", "holz_dunkel"]
+   },
+   "merkmale": [
+    "Entlebucher Haus: Blockbau mit Schindelschirm (Holzschindeln, silbergrau verwittert oder hell gestrichen)",
+    "breite Klebdächer, Fensterreihen, flach geneigte bis steile Dächer",
+    "Streusiedlung mit Einzelhöfen, Dörfer hell verputzt"
+   ]
+  },
+  {
+   "id": "lu_soerenberg",
+   "name": "Sörenberg",
+   "mitte": [46.826, 8.035],
+   "radius": 4000,
+   "wand": ["#f1eee8", "#ebe5d7", "#e3e0d9", "#9a8f80", "#d8d4ca"],
+   "holz": ["#6b4f3a", "#7a5a40", "#5e4634", "#8f6a48"],
+   "laeden": ["#4f6b4a", "#8b2e24", "#6b4a32"],
+   "dach": ["#5d5552", "#6f6d6b", "#6e4c40", "#7a5444"],
+   "fassaden": {
+    "altes_wohnhaus": ["chalet", "putz"],
+    "altstadt": "putz",
+    "holzhaus": ["chalet", "chalet", "holz_dunkel", "schindel"],
+    "modernes_haus": ["modern", "chalet"],
+    "wohnblock": ["wohnblock", "chalet"]
+   },
+   "merkmale": [
+    "Ferienort am Brienzer Rothorn: Chalets und Ferienhäuser aus Holz",
+    "Alpgebäude und Hütten mit dunklem Holz"
+   ]
+  },
+  {
+   "id": "lu_seetal",
+   "name": "Luzerner Seetal (Hochdorf, Baldegg, Hitzkirch)",
+   "mitte": [47.19, 8.285],
+   "radius": 7000,
+   "wand": ["#f1eee8", "#ebe5d7", "#efe6cc", "#e3e0d9", "#e7d3c3", "#ead9b8", "#d8d4ca"],
+   "laeden": ["#4f6b4a", "#3f5a3a", "#8a8f92", "#8b2e24"],
+   "dach": ["#8a4f3c", "#94604a", "#7a5444", "#6f6d6b"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "riegel"],
+    "holzhaus": ["holz_hell", "holz_hell", "putz", "riegel"]
+   },
+   "merkmale": [
+    "Bauerndörfer am Baldegger- und Hallwilersee, hell verputzt",
+    "gegen den Aargau hin einzelne Riegelbauten",
+    "Schloss Heidegg über Gelfingen"
+   ]
+  },
+  {
+   "id": "lu_rigi_seite",
+   "name": "Rigi-Seite (Weggis, Vitznau, Greppen)",
+   "mitte": [47.025, 8.45],
+   "radius": 4500,
+   "wand": ["#f1eee8", "#ece6d8", "#efe3c4", "#e8d6b8", "#e9d2c6", "#e3e0d9", "#dcc79a", "#d8d4ca"],
+   "holz": ["#7a5a40", "#8f6a48", "#6b4f3a", "#a37a52"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#8b2e24"],
+   "dach": ["#7a5444", "#8a4f3c", "#5d5c5e", "#6f6d6b", "#94604a"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "chalet"],
+    "altstadt": ["hotel", "putz", "putz"],
+    "holzhaus": ["chalet", "chalet", "holz_hell"],
+    "buero": ["hotel", "buero"]
+   },
+   "merkmale": [
+    "Ferienorte am Vierwaldstättersee: Seehotels der Belle Époque, Villen, Chalets",
+    "Hänge der Rigi mit Ferienhäusern und Holzchalets"
+   ]
+  },
+  {
+   "id": "lu_agglomeration",
+   "name": "Agglomeration Luzern (Emmen, Kriens, Horw, Ebikon, Littau)",
+   "mitte": [47.055, 8.30],
+   "radius": 4500,
+   "wand": ["#ebe8e1", "#e2dccf", "#e6d9bf", "#d9d6ce", "#ead6c6", "#efe9dc", "#d6dad5", "#e3cfa6"],
+   "laeden": ["#4f6b55", "#8a9499", "#6b5a4a"],
+   "dach": ["#7b5446", "#6c6a6a", "#8a5a47", "#5d5c5e"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz_glatt"],
+    "altstadt": "putz",
+    "holzhaus": ["putz", "putz", "holz_hell"]
+   },
+   "merkmale": [
+    "Vororte mit Wohnblöcken, Arbeiterhäusern und Industrie (Emmenbrücke)",
+    "ältere Häuser verputzt, wenig Holzbauten"
+   ]
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Sursee",
+  "https://de.wikipedia.org/wiki/Willisau",
+  "https://de.wikipedia.org/wiki/Sempach"
+ ]
+}

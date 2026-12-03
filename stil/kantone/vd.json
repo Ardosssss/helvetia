@@ -1,0 +1,181 @@
+{
+  "id": "vd",
+  "name": "Waadt",
+  "kanton": "VD",
+  "profil": {
+    "wand": ["#ece6d8", "#e6dcc6", "#e9d9b4", "#dedbd2", "#e8d2c0", "#d9c7a0", "#f2efe8", "#e2d3b8"],
+    "laeden": ["#6b7f5e", "#8c9190", "#a8aca4", "#7a3d30"],
+    "dach": ["#8c5a45", "#7a5040", "#9a6a52", "#6d6a66", "#7d8286"],
+    "holz": ["#7a5a3e", "#6b4a32", "#8b6b4c"],
+    "stein": ["#c2bca4", "#b3b09a", "#d6caa6", "#cfc9bb"],
+    "fassaden": {
+      "altes_wohnhaus": ["romand", "romand", "putz"],
+      "altstadt": ["romand", "romand", "altstadt"],
+      "holzhaus": ["romand", "romand", "holz_hell", "chalet"],
+      "modernes_haus": "modern",
+      "wohnblock": "wohnblock",
+      "buero": "buero",
+      "industrie": "industrie",
+      "scheune": "scheune"
+    },
+    "merkmale": [
+      "Westschweizer Bauweise: hell beige bis ocker verputzte Häuser mit Steingewänden aus Molasse oder Jurakalk",
+      "Läden meist grau oder grün, an Schlössern und Amtshäusern grün-weiss geflammt (Kantonsfarben)",
+      "Waadtländer Bauernhaus: Wohnteil und Scheune unter grossem Walm- oder Krüppelwalmdach, Bogentor zur Tenne",
+      "Weinbauernhäuser (maisons vigneronnes) in Lavaux, La Côte und Chablais, oft aus Bruchstein",
+      "braune Flachziegeldächer, im Jura und in den Alpen grau (Blech, Eternit, Schindeln)"
+    ]
+  },
+  "bereiche": [
+    {
+      "id": "vd_lausanne_altstadt", "name": "Altstadt Lausanne (Cité, Palud, Saint-François)",
+      "mitte": [46.5218, 6.6338], "radius": 520,
+      "wand": ["#e9e0cc", "#e5d6b4", "#ddd6c8", "#e8cfbe", "#d9c08e", "#efe9de", "#d8d3c2", "#c8c3ad"],
+      "laeden": ["#7d8a7c", "#8c9190", "#5d7350", "#7a3d30"],
+      "dach": ["#7e5646", "#6f5248", "#8c624e", "#6a6763"],
+      "stein": ["#b8b49c", "#a9a68f", "#c4bea6"],
+      "fassaden": {
+        "altes_wohnhaus": ["altstadt", "altstadt", "gruenderzeit"],
+        "altstadt": ["altstadt", "altstadt", "sandstein"],
+        "holzhaus": "altstadt",
+        "wohnblock": ["wohnblock", "buero"],
+        "buero": "buero",
+        "modernes_haus": "modern",
+        "industrie": "putz_glatt",
+        "scheune": "altstadt"
+      },
+      "merkmale": [
+        "Cité auf dem Hügel mit Kathedrale und Château Saint-Maire",
+        "steile Gassen und Treppen (Escaliers du Marché), 4- bis 5-geschossige Bürgerhäuser mit Läden",
+        "Fassaden in Beige, Ocker, Rosa und grauer Molasse",
+        "Brücken (Grand-Pont, Pont Bessières) über die überbauten Täler von Flon und Louve"
+      ]
+    },
+    {
+      "id": "vd_lausanne", "name": "Stadt Lausanne",
+      "mitte": [46.522, 6.630], "radius": 3000,
+      "wand": ["#e8dfcc", "#e3d5b8", "#dcd8ce", "#e7cfbf", "#d6c69e", "#efeae0", "#c9c3ae"],
+      "laeden": ["#8c9190", "#6b7f5e", "#a8aca4", "#7a3d30"],
+      "dach": ["#7e5646", "#8c5a45", "#6d6a66", "#7d8286"],
+      "stein": ["#c2bca4", "#b3b09a", "#d6cdb4"],
+      "fassaden": {
+        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "putz_glatt", "romand"],
+        "altstadt": ["gruenderzeit", "altstadt"],
+        "holzhaus": ["romand", "chalet"],
+        "wohnblock": "wohnblock",
+        "buero": "buero",
+        "modernes_haus": "modern",
+        "industrie": "industrie"
+      },
+      "merkmale": [
+        "Stadt am steilen Hang über dem Genfersee",
+        "Mietshäuser um 1900-1930 aus Molasse und Kalkstein mit Gesimsen und Balkonen",
+        "Ouchy am Seeufer mit Grandhotels, darüber Wohnblöcke und Hochhäuser der Nachkriegszeit"
+      ]
+    },
+    {
+      "id": "vd_montreux", "name": "Montreux Zentrum",
+      "mitte": [46.4335, 6.910], "radius": 1500,
+      "wand": ["#efe7d4", "#ead9ad", "#f1ede4", "#e6cdb8", "#dfd3bc", "#d9c08e"],
+      "laeden": ["#6f8064", "#8c9190", "#a8aca4"],
+      "dach": ["#7a5a4c", "#6a6460", "#8a6050", "#7d8286"],
+      "fassaden": {
+        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "romand"],
+        "altstadt": ["hotel", "gruenderzeit", "gruenderzeit", "romand"],
+        "holzhaus": ["romand", "chalet"],
+        "buero": ["hotel", "buero", "gruenderzeit"],
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern"
+      },
+      "merkmale": [
+        "Belle-Époque-Kurort: Grandhotels, Villen und Stadthäuser am Hang",
+        "helle Fassaden in Creme, Gelb und Rosa mit Balkonen, Türmchen und Kuppeln",
+        "Quai mit Markthalle und Palmen, oben die alten Weinbauerndörfer"
+      ]
+    },
+    {
+      "id": "vd_riviera", "name": "Riviera (Vevey bis Chillon)",
+      "mitte": [46.447, 6.878], "radius": 5500,
+      "wand": ["#ece4d2", "#e8d6ad", "#f0ebe2", "#e6ccb9", "#ddd4c0", "#d9c08e"],
+      "laeden": ["#6b7f5e", "#8c9190", "#a8aca4", "#7a3d30"],
+      "dach": ["#8a5a48", "#7a5444", "#6a6460", "#7d8286"],
+      "fassaden": {
+        "altes_wohnhaus": ["romand", "gruenderzeit", "putz"],
+        "altstadt": ["altstadt", "gruenderzeit", "romand"],
+        "holzhaus": ["romand", "chalet"],
+        "buero": ["buero", "buero", "hotel"]
+      },
+      "merkmale": [
+        "Riviera vaudoise: Vevey und Montreux am See, Grandhotels und Villen der Belle Époque",
+        "Vevey: Altstadt mit Grande Place und farbigen Stadthäusern",
+        "Weinberge und Weinbaudörfer an den Hängen (Chardonne, Corseaux)"
+      ]
+    },
+    {
+      "id": "vd_lavaux", "name": "Lavaux",
+      "mitte": [46.488, 6.745], "radius": 5000,
+      "wand": ["#e8dcc0", "#e3cfa6", "#ddd3be", "#e6cbb6", "#d4c4a2", "#efe8da"],
+      "laeden": ["#5d7350", "#8c9190", "#7a3d30", "#a8aca4"],
+      "dach": ["#8a5a45", "#7a5444", "#9a6650", "#6e5a50"],
+      "stein": ["#b9ab90", "#a89a80", "#c8bca2"],
+      "fassaden": {
+        "altes_wohnhaus": ["romand", "romand", "stein"],
+        "altstadt": ["romand", "stein", "altstadt"],
+        "holzhaus": ["romand", "stein"],
+        "scheune": ["stein", "scheune"]
+      },
+      "merkmale": [
+        "UNESCO-Welterbe: Terrassenweinberge mit Trockenmauern über dem Genfersee",
+        "dicht gebaute Weinbaudörfer (Lutry, Cully, Epesses, Rivaz, Saint-Saphorin)",
+        "Weinbauernhäuser aus Bruchstein und Verputz in Ocker, Beige und Rosa, Kellertore, braune Ziegeldächer"
+      ]
+    },
+    {
+      "id": "vd_alpes", "name": "Pays-d'Enhaut und Waadtländer Alpen",
+      "mitte": [46.38, 7.12], "radius": 13000,
+      "wand": ["#ebe5d8", "#e2dacb", "#d9d4c8", "#e6d9bd"],
+      "laeden": ["#4f6b4a", "#7a3d30", "#8c9190"],
+      "dach": ["#6a625a", "#5e5a55", "#7d8286", "#7a5444"],
+      "holz": ["#6b4a32", "#5c4130", "#7a5a3e"],
+      "fassaden": {
+        "altes_wohnhaus": ["chalet", "chalet", "romand"],
+        "holzhaus": ["chalet", "chalet", "holz_dunkel"],
+        "altstadt": ["chalet", "romand"],
+        "modernes_haus": ["chalet", "modern"],
+        "wohnblock": ["wohnblock", "chalet"],
+        "buero": ["buero", "chalet"],
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Holzchalets mit gemauertem Sockel, geschnitzten und bemalten Friesen (Grand Chalet Rossinière)",
+        "flache, weit vorkragende Dächer, früher Schindeln (tavillons), heute oft Blech",
+        "Ferienorte Leysin, Villars und Les Diablerets mit grossen Chalet-Bauten und Hotels"
+      ]
+    },
+    {
+      "id": "vd_jura", "name": "Vallée de Joux und Vallorbe",
+      "mitte": [46.64, 6.29], "radius": 11000,
+      "wand": ["#e9e6de", "#dedbd3", "#d3d0c6", "#e6dfcf", "#c9c6bd"],
+      "laeden": ["#8c9190", "#5d7350", "#a8aca4", "#7a3d30"],
+      "dach": ["#7d8286", "#6e6e6c", "#8a8d8e", "#6a5a50"],
+      "holz": ["#8a7b68", "#6f6455", "#9b8a72"],
+      "fassaden": {
+        "altes_wohnhaus": ["putz", "putz", "romand"],
+        "holzhaus": ["putz", "schindel", "holz_hell"],
+        "altstadt": ["putz", "romand"],
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Jurahöfe: breite, niedrige Bauernhäuser unter riesigen flachen Satteldächern",
+        "weiss bis grau verputzt, Wetterseite oft mit grauen Holzschindeln (tavillons) verkleidet",
+        "graue Blech- und Eternitdächer, Uhrmacherdörfer Le Sentier und Le Brassus"
+      ]
+    }
+  ],
+  "wahrzeichen": [],
+  "quellen": [
+    "https://de.wikipedia.org/wiki/Kanton_Waadt",
+    "https://fr.wikipedia.org/wiki/Ferme_vaudoise",
+    "https://whc.unesco.org/en/list/1243"
+  ]
+}

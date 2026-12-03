@@ -1,0 +1,53 @@
+{
+  "id": "nidau_port",
+  "name": "Nidau und Port",
+  "kanton": "BE",
+  "bereiche": [
+    {
+      "id": "nidau_stedtli",
+      "name": "Stedtli Nidau (Hauptstrasse)",
+      "mitte": [47.1258, 7.2405],
+      "radius": 230,
+      "wand": ["#ebe7de", "#e2e3df", "#d6d1c4", "#b3bcae", "#cc6e5a", "#d39a85", "#d0a663", "#e3dcdc", "#c9cdd0", "#e2d6c1"],
+      "stein": ["#c9b691", "#b9aa94"],
+      "laeden": ["#3e5444", "#8a8f90", "#6b2a30", "#3f6278"],
+      "dach": ["#8a5a48", "#7a6258", "#6a4e44", "#9a6a55"],
+      "fassaden": { "altes_wohnhaus": "altstadt", "altstadt": "altstadt", "buero": "altstadt", "wohnblock": "putz_glatt", "modernes_haus": "modern" },
+      "merkmale": ["geschlossene Häuserzeilen beidseits der breiten Hauptstrasse", "farbiger Verputz: weiss, crème, salbeigrün, rot, ocker, lachs", "gelbe Kalkstein-Fenstergewände, meist dunkelgrüne Läden", "Geschäfte im Erdgeschoss, Giebellukarnen auf braunroten Ziegeldächern"]
+    }
+  ],
+  "wahrzeichen": [
+    {
+      "name": "Schloss Nidau",
+      "lat": 47.127779, "lon": 7.240197,
+      "kgs": 1119,
+      "fassade": "stein", "wand": "#ece9e1", "laeden": null, "dach": "#8a5040",
+      "notiz": "mächtiger weiss verputzter Bergfried mit Walmdach, Wassergraben, Schlossmuseum",
+      "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Nidau_Schlosspark.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Rathaus Nidau",
+      "lat": 47.125656, "lon": 7.240198,
+      "kgs": 8982,
+      "fassade": "kalkstein", "wand": "#c4b49c", "laeden": null, "dach": "#7a5a4a",
+      "notiz": "klassizistischer Bau aus gelblichem Kalkstein, Mansarddach mit zwei Lukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rathaus-Nidau.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Reformierte Kirche Nidau",
+      "lat": 47.125084, "lon": 7.24033,
+      "kgs": null,
+      "fassade": "kirche", "wand": "#e6e5df", "laeden": null, "dach": "#7a4a30",
+      "notiz": "weiss verputzt mit gelben Steingewänden, Turm mit Uhr und grauem Spitzhelm",
+      "foto": "https://commons.wikimedia.org/wiki/File:Kirche_Nidau_01_10.jpg",
+      "sicherheit": "hoch"
+    }
+  ],
+  "quellen": [
+    "https://commons.wikimedia.org/wiki/Category:Nidau",
+    "https://www.wikidata.org/wiki/Q13209",
+    "https://www.wikidata.org/wiki/Q68197"
+  ]
+}

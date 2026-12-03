@@ -10,6 +10,7 @@
   python3 ref.py laden <URL> <Datei>               beliebige Datei von einer freigegebenen Adresse laden
   python3 ref.py gebaeude <lat> <lon> [Radius_m]   welche Spielgebaeude liegen an dieser Stelle? (prueft Wahrzeichen-Koordinaten)
   python3 ref.py pruefe <stil-datei.json>          Stil-Datei auf Format, Farben und Fassadenarten pruefen
+  python3 ref.py bogen <bild1> [bild2 ...] <ziel.jpg>   bis zu 12 Bilder als nummerierter Kontaktbogen (spart Aufwand beim Ansehen)
 Ergebnisse werden in ../data/stil/cache zwischengespeichert. Zwischen Anfragen an Wikimedia liegt mindestens 1 s."""
 import hashlib, html, json, math, os, re, sys, time, urllib.parse, urllib.request, ssl, fcntl, signal
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)   # Ausgabe in head o. ae. ohne Fehlermeldung abbrechen
@@ -154,6 +155,16 @@ def cmd_pruefe(path):
             if l.get(k) is not None and not HEX.match(str(l[k])): errs.append(f'{w}.{k}: "{l[k]}" ist keine Farbe #rrggbb')
         if l.get('sicherheit') not in ('hoch', 'mittel', 'tief'): errs.append(f'{w}: "sicherheit" muss hoch, mittel oder tief sein')
     print('OK' if not errs else '\n'.join(errs)); sys.exit(1 if errs else 0)
+
+def cmd_bogen(*args):
+    from PIL import Image, ImageDraw
+    files, out = list(args[:-1])[:12], args[-1]; W, H = 400, 300; cols = 4 if len(files) > 6 else 3 if len(files) > 4 else 2; rows = (len(files) + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * W, rows * H), (40, 40, 40)); d = ImageDraw.Draw(sheet)
+    for i, f in enumerate(files):
+        try: im = Image.open(f).convert('RGB'); im.thumbnail((W - 6, H - 6))
+        except Exception: continue
+        x, y = (i % cols) * W + 3, (i // cols) * H + 3; sheet.paste(im, (x, y)); d.rectangle((x, y, x + 26, y + 20), fill=(0, 0, 0)); d.text((x + 6, y + 4), str(i + 1), fill=(255, 255, 0))
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); sheet.save(out, quality=82); print(out); [print(i + 1, f) for i, f in enumerate(files)]
 
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in [n[4:] for n in globals() if n.startswith('cmd_')]: print(__doc__); sys.exit(1)

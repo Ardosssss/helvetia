@@ -1063,6 +1063,58 @@
    "notiz": "ehemaliges Bezirksspital, in dem Henry Dunant lebte: weiss verputzter klassizistischer Bau mit Mittelgiebel und blaugrünen Läden. Koordinate: OSM-Gebäude (noch kein Detailgebiet).",
    "foto": "https://commons.wikimedia.org/wiki/File:Henry-Dunant-Museum_Heiden.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Hauptpost Herisau",
+   "lat": 47.384746,
+   "lon": 9.277434,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#eceae6",
+   "laeden": null,
+   "dach": "#5f6466",
+   "notiz": "Poststrasse 10: neubarocker Postpalast um 1900, weiss verputzt mit reichem Stuck, Erdgeschoss aus grauem Rustika-Sandstein, Eckkuppel mit grünem Kupferdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Postgebäude_in_Herisau.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Speiserestaurant Adler Herisau",
+   "lat": 47.388227,
+   "lon": 9.281909,
+   "kgs": null,
+   "fassade": "schindel",
+   "wand": "#7d5c40",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Buchenstrasse 34: naturbraun getäfertes Appenzellerhaus mit Fensterreihen und Klebdächern, steiles Giebeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Buchenstrasse_34_in_Herisau_-_Speiserestaurant_Adler.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemalige Villa Buff",
+   "lat": 47.372733,
+   "lon": 9.276182,
+   "kgs": 448,
+   "fassade": "backstein",
+   "wand": "#d8b878",
+   "laeden": null,
+   "dach": "#5a5350",
+   "notiz": "Nieschbergstrasse 2346 (OSM: Villa Sorgenfrei): Fabrikantenvilla um 1900 aus gelbem Backstein mit roten Ziegelbändern, zwei Rundtürme. Koordinate: Adresse aus GWR auf OSM-Gebäude (noch kein Detailgebiet).",
+   "foto": "https://commons.wikimedia.org/wiki/File:AR_Herisau_Ehemalige_Villa_Buff_am_Nieschberg_front_view.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Sonnenhof Trogen",
+   "lat": 47.407273,
+   "lon": 9.464713,
+   "kgs": 545,
+   "fassade": "altstadt",
+   "wand": "#ddd0b8",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 11 (Grubenmann zugeschrieben): beige verputzt, graue Stein-Fenstergewände, Mansarddach mit Gauben. Koordinate: KGS-Punkt auf OSM-Gebäudemitte (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00545_0002.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -1113,6 +1165,12 @@
   "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00532_0008.jpg",
   "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00536_0009.jpg",
   "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10418_0004.jpg",
-  "Gebäude- und Wohnungsregister (BFS) und OpenStreetMap-Gebäudeumrisse: Prüfung der Wahrzeichen-Koordinaten"
+  "Gebäude- und Wohnungsregister (BFS) und OpenStreetMap-Gebäudeumrisse: Prüfung der Wahrzeichen-Koordinaten",
+  "https://commons.wikimedia.org/wiki/File:Postgebäude_in_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Buchenstrasse_34_in_Herisau_-_Speiserestaurant_Adler.jpg",
+  "https://commons.wikimedia.org/wiki/File:AR_Herisau_Ehemalige_Villa_Buff_am_Nieschberg_front_view.jpg",
+  "https://commons.wikimedia.org/wiki/File:Römisch-katholische_Kirche,_Herisau_001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00545_0002.jpg",
+  "https://www.babs.admin.ch/dam/fr/sd-web/edyvc1gjGqBM/AR.pdf"
  ]
 }

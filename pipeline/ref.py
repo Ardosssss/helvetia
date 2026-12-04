@@ -95,7 +95,7 @@ def cmd_laden(url, path): os.makedirs(os.path.dirname(os.path.abspath(path)), ex
 
 TYN = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune']
 VARIANTEN = ['putz', 'putz_glatt', 'altstadt', 'bemalt', 'laube', 'sandstein', 'kalkstein', 'riegel', 'chalet', 'holz_hell', 'holz_dunkel', 'schindel', 'engadin',
-             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik']
+             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def _buildings(ix, iz):
     import zlib, struct

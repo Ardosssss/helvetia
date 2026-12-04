@@ -86,6 +86,8 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `modern` | modernes Haus: glatter heller Verputz, grosse Fenster ohne Läden |
 | `scheune` | Holzscheune mit Tenntor |
 | `backstein` | Backstein/Klinker mit hellen Fugen und Stürzen aus hochkant gestellten Steinen (Industriebauten, Bauten der 1920er/30er, «Rotes Biel»); Farbe aus `wand` des Wahrzeichens, sonst Ziegelrot |
+| `riegel_dunkel` | wie `riegel`, aber mit schwarzbraunen Balken (Thurgau, Teile von Zürich und St. Gallen) |
+| `schindel_holz` | wie `schindel`, aber naturbraune, verwitterte Holzschindeln (Farbe aus `holz`; Glarus, Toggenburg, Entlebuch) |
 | `fabrik` | historische Fabrik-, Kraftwerks- oder Werkhalle: verputzt, grosse Stichbogenfenster mit Eisensprossen, Tor im Erdgeschoss |
 
 ### Wahrzeichen

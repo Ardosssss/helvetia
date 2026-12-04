@@ -14,14 +14,17 @@ const VARIANT = {
   gruenderzeit: { mat: 'putz', gm: 'stein', col: '#c9c2b2' }, hotel: { mat: 'putz', gm: 'putz' }, kirche: { mat: 'putz', gm: 'putz' },
   wohnblock: { mat: 'putz', gm: 'putz', photo: 1 }, buero: { mat: 'putz', gm: 'putz', photo: 2 }, industrie: { mat: 'putz', gm: 'putz', photo: 3 },
   modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
-  backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' }
+  backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' },
+  riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' }
 };
 const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c', '#43666b'];
 const SHUT3 = SHUT.map(C3);
 function shutQ(hex) { if (!hex) return SHUT[0]; const c = C3(hex); let best = 0, bd = 1e9; SHUT3.forEach((s, i) => { const d = (s[0] - c[0]) ** 2 + (s[1] - c[1]) ** 2 + (s[2] - c[2]) ** 2; if (d < bd) { bd = d; best = i; } }); return SHUT[best]; }
 
 /* ---------- Zeichnen: Farbbild g, Maske m (weiss = Wandfarbe des Hauses, schwarz = eigene Farbe), Nachtfenster e */
-function drawFacade(v, shut, ground) {
+function drawFacade(v0, shut, ground) {
+  // Spielarten: gleiche Zeichnung wie die Grundart, andere Balken- bzw. Materialfarbe
+  const v = v0 === 'riegel_dunkel' ? 'riegel' : v0 === 'schindel_holz' ? 'schindel' : v0, BEAM = v0 === 'riegel_dunkel' ? '#2e2620' : '#6a3528';
   const W = 256, H = ground ? 128 : 256, mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const cg = mk(), cm = mk(), ce = mk(), g = cg.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d');
   m.fillStyle = '#fff'; m.fillRect(0, 0, W, H); e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
@@ -77,7 +80,7 @@ function drawFacade(v, shut, ground) {
       else if (v === 'hotel') { for (const ax of axes) { win(ax + 24, 26, 80, 76, { frame: '#f5f3ee', fw: 4, mull: 'cross', arch: true, lit: '#ffe2b0' }); R(ax, 18, 6, 94, '#e6e1d4'); } }
       else { const door = v === 'chalet' ? '#6a4429' : v === 'mediterran' ? '#5e4a2c' : v === 'romand' ? '#5b5f63' : v === 'putz_glatt' ? '#4c5157' : '#6b4a32';
         P(c => c.rect(40, 30, 38, fl - 30), door); R(40, 30, 38, 4, 'rgba(0,0,0,.25)'); win(154, 34, 40, 54, { shut: VARIANT[v] && VARIANT[v].sh ? SH : null, shutW: 16, louver: v === 'mediterran', sill: '#cfc9bb', lit: '#ffd9a0', mull: v === 'putz_glatt' ? 'v' : 'cross' });
-        if (v === 'riegel') { R(0, 0, W, 8, '#6a3528'); R(0, fl - 8, W, 8, '#6a3528'); R(0, 0, 8, fl, '#6a3528'); R(124, 0, 8, fl, '#6a3528'); R(248, 0, 8, fl, '#6a3528'); }
+        if (v === 'riegel') { R(0, 0, W, 8, BEAM); R(0, fl - 8, W, 8, BEAM); R(0, 0, 8, fl, BEAM); R(124, 0, 8, fl, BEAM); R(248, 0, 8, fl, BEAM); }
         if (v === 'romand') { R(0, fl - 20, W, 20, '#cfc6b4'); } } }
     else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 16); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
       else { P(c => c.rect(40, 30, 36, fl - 30), '#5e3f26'); win(154, 38, 40, 46, { frame: '#f3f0e8', shut: SH, shutW: 15, lit: '#ffd9a0' }); } }
@@ -94,7 +97,7 @@ function drawFacade(v, shut, ground) {
     const litK = k => (k === 0 || k === 3) ? (k ? '#ffe9c4' : '#ffd9a0') : null;
     if (v === 'putz' || v === 'romand' || v === 'mediterran' || v === 'riegel' || v === 'putz_glatt') {
       plaster(0, H, v === 'mediterran' ? 238 : 242);
-      if (v === 'riegel') { const B = '#6a3528'; per((ax, fy) => { R(ax, fy, 8, 128, B); R(ax, fy + 120, 128, 8, B); R(ax, fy, 128, 6, B); P(c => { c.moveTo(ax + 8, fy + 120); c.lineTo(ax + 30, fy + 6); }, B, true, 6); }); R(248, 0, 8, H, B); }
+      if (v === 'riegel') { const B = BEAM; per((ax, fy) => { R(ax, fy, 8, 128, B); R(ax, fy + 120, 128, 8, B); R(ax, fy, 128, 6, B); P(c => { c.moveTo(ax + 8, fy + 120); c.lineTo(ax + 30, fy + 6); }, B, true, 6); }); R(248, 0, 8, H, B); }
       per((ax, fy, k) => { const w = v === 'putz_glatt' ? 50 : v === 'romand' ? 40 : v === 'mediterran' ? 38 : 40, h = v === 'romand' || v === 'mediterran' ? 70 : v === 'putz_glatt' ? 62 : 58;
         win(ax + (128 - w) / 2, fy + (124 - h) / 2 - 2, w, h, { shut: VARIANT[v].sh ? SH : null, shutW: v === 'mediterran' ? 18 : 13, louver: v === 'mediterran' || v === 'romand', sill: v === 'romand' ? '#d3ccbd' : '#e4e0d6',
           surround: v === 'romand' ? '#d9d2c2' : null, sw: 4, mull: v === 'putz_glatt' ? 'v' : 'cross', lit: litK(k) }); });

@@ -54,7 +54,7 @@
     "holz_dunkel",
     "putz",
     "putz",
-    "schindel"
+    "schindel_holz"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -178,7 +178,7 @@
      "putz",
      "putz",
      "holz_dunkel",
-     "schindel"
+     "schindel_holz"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -296,7 +296,7 @@
      "putz",
      "putz",
      "holz_dunkel",
-     "schindel"
+     "schindel_holz"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -455,13 +455,13 @@
      "putz",
      "putz",
      "holz_dunkel",
-     "schindel"
+     "schindel_holz"
     ],
     "altstadt": "putz",
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel",
+     "schindel_holz",
      "chalet"
     ],
     "wohnblock": "wohnblock",
@@ -513,7 +513,7 @@
      "putz",
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "schindel_holz"
     ],
     "altstadt": [
      "putz",
@@ -523,7 +523,7 @@
      "holz_dunkel",
      "holz_dunkel",
      "holz_dunkel",
-     "schindel",
+     "schindel_holz",
      "putz"
     ],
     "wohnblock": "wohnblock",

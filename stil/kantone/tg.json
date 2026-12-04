@@ -40,13 +40,15 @@
    "altes_wohnhaus": [
     "putz",
     "putz",
-    "riegel"
+    "riegel",
+    "riegel_dunkel"
    ],
    "altstadt": [
     "riegel",
     "riegel",
     "putz",
-    "altstadt"
+    "altstadt",
+    "riegel_dunkel"
    ],
    "holzhaus": [
     "riegel",
@@ -54,7 +56,8 @@
     "riegel",
     "riegel",
     "putz",
-    "holz_hell"
+    "holz_hell",
+    "riegel_dunkel"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -170,18 +173,21 @@
      "putz",
      "putz",
      "putz_glatt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "putz",
      "gruenderzeit",
      "altstadt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "holzhaus": [
      "riegel",
      "riegel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -229,15 +235,20 @@
     "altes_wohnhaus": [
      "riegel",
      "riegel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "riegel",
      "riegel",
      "riegel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
-    "holzhaus": "riegel"
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ]
    },
    "merkmale": [
     "Fischer- und Weinbauerndörfer am Untersee mit dichten Riegelzeilen am Ufer",
@@ -275,18 +286,26 @@
    "fassaden": {
     "altes_wohnhaus": [
      "riegel",
-     "altstadt"
+     "altstadt",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "riegel",
      "altstadt",
-     "altstadt"
+     "altstadt",
+     "riegel_dunkel"
     ],
-    "holzhaus": "riegel",
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "modernes_haus": "modern",
-    "scheune": "riegel"
+    "scheune": [
+     "riegel",
+     "riegel_dunkel"
+    ]
    },
    "merkmale": [
     "Kleinstadt am Untersee, Häuserzeilen an See- und Kirchgasse, viele Riegelfassaden",
@@ -325,14 +344,19 @@
     "altes_wohnhaus": [
      "riegel",
      "putz",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "riegel",
      "riegel",
-     "altstadt"
+     "altstadt",
+     "riegel_dunkel"
     ],
-    "holzhaus": "riegel",
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ],
     "modernes_haus": "modern",
     "wohnblock": "wohnblock",
     "buero": "buero"
@@ -376,17 +400,20 @@
      "putz",
      "putz",
      "putz_glatt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "putz",
      "gruenderzeit",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "holzhaus": [
      "riegel",
      "riegel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -437,7 +464,8 @@
     "altes_wohnhaus": [
      "putz",
      "putz",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "holzhaus": [
      "riegel",
@@ -445,12 +473,14 @@
      "riegel",
      "riegel",
      "holz_hell",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "riegel",
      "riegel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ]
    },
    "merkmale": [
@@ -496,18 +526,21 @@
      "putz",
      "putz",
      "riegel",
-     "schindel"
+     "schindel",
+     "riegel_dunkel"
     ],
     "holzhaus": [
      "riegel",
      "holz_hell",
      "holz_hell",
      "schindel",
-     "putz"
+     "putz",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "putz",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ]
    },
    "merkmale": [
@@ -554,7 +587,10 @@
      "altstadt",
      "putz"
     ],
-    "holzhaus": "riegel",
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "modernes_haus": "modern",
@@ -594,14 +630,19 @@
    "fassaden": {
     "altes_wohnhaus": [
      "altstadt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "altstadt",
      "altstadt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
-    "holzhaus": "riegel",
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "modernes_haus": "modern"
@@ -639,14 +680,19 @@
    "fassaden": {
     "altes_wohnhaus": [
      "altstadt",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
     "altstadt": [
      "altstadt",
      "riegel",
-     "riegel"
+     "riegel",
+     "riegel_dunkel"
     ],
-    "holzhaus": "riegel",
+    "holzhaus": [
+     "riegel",
+     "riegel_dunkel"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "modernes_haus": "modern",

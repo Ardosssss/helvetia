@@ -66,11 +66,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Bergkanton mit drei Hausformen: Strickbau aus dunklem Holz (Walser, Prättigau, Surselva), weiss verputztes Steinhaus (Romanisch, Engadin, Schams) und Steinhaus der Südtäler",
+   "Bergkanton mit drei Hausformen: Strickbau aus dunklem Holz (Walser, Prättigau, Surselva), weiss verputztes Steinhaus (Romanisch, Engadin, Schams, Surses) und Steinhaus der Südtäler",
    "Holzhäuser auf gemauertem, weiss verputztem Sockel, Holz sonnenverbrannt fast schwarzbraun",
    "verputzte Häuser meist weiss oder gebrochen weiss, kleine Fenster, grüne oder holzbraune Läden",
-   "Dächer grau (Eternit, Blech, Steinplatten) oder dunkelbraune Schindeln, Ziegel nur im Rheintal",
-   "Kirchen weiss mit spitzen Türmen"
+   "Dächer grau (Eternit, Blech, Steinplatten) oder dunkelbraune Schindeln, Ziegel nur im Rheintal und unteren Prättigau",
+   "Kantonsprofil gilt nur noch in den Lücken zwischen den Regionen (z. B. Rheinwald-Hinterrhein, Safien, Churwalden, Rhäzüns, Filisur, Wiesen, Monstein, Samnaun)",
+   "Kirchen werden automatisch weiss gezeichnet"
   ]
  },
  "bereiche": [
@@ -81,7 +82,7 @@
     46.8483,
     9.5318
    ],
-   "radius": 320,
+   "radius": 340,
    "wand": [
     "#eeeae0",
     "#e4dccb",
@@ -136,7 +137,7 @@
     46.854,
     9.527
    ],
-   "radius": 3500,
+   "radius": 3000,
    "wand": [
     "#eeebe3",
     "#e9e1cc",
@@ -192,10 +193,10 @@
    "id": "gr_davos",
    "name": "Davos Platz und Davos Dorf",
    "mitte": [
-    46.8035,
-    9.8315
+    46.803,
+    9.8285
    ],
-   "radius": 1800,
+   "radius": 2600,
    "wand": [
     "#efece5",
     "#e6dcc6",
@@ -231,6 +232,7 @@
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
+     "putz",
      "chalet"
     ],
     "wohnblock": "wohnblock",
@@ -256,7 +258,7 @@
     46.4935,
     9.837
    ],
-   "radius": 1300,
+   "radius": 1400,
    "wand": [
     "#efede7",
     "#e6dfd0",
@@ -292,6 +294,7 @@
     "holzhaus": [
      "engadin",
      "engadin",
+     "putz",
      "chalet"
     ],
     "wohnblock": "wohnblock",
@@ -499,17 +502,17 @@
     "italienischsprachige Südtäler: Bruchsteinhäuser aus Gneis und Granit, Dächer aus Steinplatten (piode)",
     "Palazzi der Salis (Soglio, Bondo) und Spaniolenhäuser in Poschiavo, farbig verputzt",
     "Ställe und Crot aus Stein, Kastanienselven",
-    "der Engadiner Teil des Kreises wird vom kleineren Oberengadin-Kreis überdeckt"
+    "der Engadiner Teil des Kreises wird vom kleineren Oberengadin-Kreis überdeckt; am Rand fällt auch Juf (Avers) unter den Südtäler-Stil"
    ]
   },
   {
    "id": "gr_misox",
    "name": "Misox und Calanca",
    "mitte": [
-    46.315,
-    9.17
+    46.34,
+    9.165
    ],
-   "radius": 10500,
+   "radius": 14000,
    "wand": [
     "#e8e4da",
     "#e6d3a8",
@@ -564,23 +567,300 @@
    },
    "merkmale": [
     "Tessiner Art: Rustici aus Bruchstein, Steinplattendächer",
-    "Dorfkerne mit verputzten Häusern in Ocker, Rosa und Weiss, grüne Läden",
-    "Burgruine und Kirche von Mesocco über dem Tal"
+    "Dorfkerne mit verputzten Häusern in Ocker, Rosa und Weiss, grüne Läden, Palazzi in Roveredo und Mesocco",
+    "Burgruine und Kirche von Mesocco über dem Tal; Kreis reicht von San Bernardino bis San Vittore und ins Calancatal"
+   ]
+  },
+  {
+   "id": "gr_rheintal",
+   "name": "Bündner Rheintal und Herrschaft (Maienfeld, Malans, Jenins, Fläsch, Fünf Dörfer, Domat/Ems)",
+   "mitte": [
+    46.91,
+    9.51
+   ],
+   "radius": 14000,
+   "wand": [
+    "#eeece6",
+    "#e4e2dc",
+    "#e9e1cc",
+    "#dccaa0",
+    "#d9d6cd",
+    "#e3cfc4",
+    "#e8d29a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#5f7fa8",
+    "#7a3e30"
+   ],
+   "dach": [
+    "#7e5444",
+    "#8a5a45",
+    "#6f4a3d",
+    "#94705e",
+    "#6e7073"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Weinbaudörfer der Herrschaft (Fläsch, Maienfeld, Jenins, Malans): gemauerte Häuser, weiss, hellgrau oder beige verputzt, Ecklisenen",
+    "Läden grün, grau, blau oder rotbraun; steile braunrote Ziegeldächer mit Lukarnen",
+    "Städtli Maienfeld mit Bürgerhäusern in Grau, Ocker und Rosa, Schloss Brandis; weisse Kirchen mit Zwiebel- oder Spitzhelm",
+    "Holzbau selten (nur Bergweiler wie Says, Valzeina); grosse Dörfer im Tal mit vielen Neubauten",
+    "Schlösser Marschlins, Bothmar, Salenegg und Zizers"
+   ]
+  },
+  {
+   "id": "gr_praettigau",
+   "name": "Prättigau, Schanfigg und Landschaft Davos",
+   "mitte": [
+    46.88,
+    9.75
+   ],
+   "radius": 16000,
+   "wand": [
+    "#efebe2",
+    "#e6dfcf",
+    "#dcd7cc",
+    "#e8dcc2",
+    "#e2d2c4",
+    "#d9d3c6"
+   ],
+   "holz": [
+    "#4a3a2e",
+    "#5a4636",
+    "#3d342c",
+    "#6b5442"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b4a33",
+    "#8a8f92",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#6e7073",
+    "#5c4a3e",
+    "#8a5a45",
+    "#5f6164",
+    "#77736c"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "hotel",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Strickbau: Wohnhäuser und Stallscheunen aus dunkel verwittertem Holz auf gemauertem, weiss verputztem Sockel",
+    "in den Talorten (Schiers, Küblis) gemischt: verputzte Häuser weiss oder grau neben Holzhäusern, auch rote Ziegeldächer",
+    "einzelne verputzte Herrenhäuser (Sprecherhaus Luzein, Fideris mit Sgraffito)",
+    "Kurorte Klosters und Arosa mit Hotels und Chalets aus dunklem Holz, Walsersiedlungen im Schanfigg und um Davos",
+    "Dächer grau (Eternit, Blech), dunkle Schindeln oder Ziegel"
+   ]
+  },
+  {
+   "id": "gr_surselva",
+   "name": "Surselva (Ilanz, Flims, Lumnezia, Vals, Disentis)",
+   "mitte": [
+    46.73,
+    9.02
+   ],
+   "radius": 24000,
+   "wand": [
+    "#efece4",
+    "#e7e1d3",
+    "#dcd8ce",
+    "#ebe0c6",
+    "#e2d6c4",
+    "#d6d8cf"
+   ],
+   "holz": [
+    "#4a3a2e",
+    "#5a4636",
+    "#3d342c",
+    "#6e5a48"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b4a33",
+    "#8a8f92",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#6e7073",
+    "#77736c",
+    "#5f6164",
+    "#857f76",
+    "#5c4a3e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Dörfer mit Strickbauten aus dunkelbraunem Holz auf weiss verputztem Mauersockel (Disentis, Lumnezia, Vals), Ställe aus Holz",
+    "weiss verputzte Steinhäuser im Dorfkern, barocke Kirchen und Kapellen weiss, Kloster Disentis über dem Tal",
+    "Ilanz mit Städtli und Herrenhäusern, Vals mit grauen Steinplattendächern (Valser Gneis)",
+    "Dächer grau (Steinplatten, Blech, Eternit), Kurorte Flims und Laax mit Hotels und Chalets"
+   ]
+  },
+  {
+   "id": "gr_mittelbuenden",
+   "name": "Domleschg, Schams, Rheinwald, Albula und Surses",
+   "mitte": [
+    46.62,
+    9.47
+   ],
+   "radius": 16000,
+   "wand": [
+    "#f0ede5",
+    "#e8e3d6",
+    "#dedad0",
+    "#ebe1c8",
+    "#e4d3c4",
+    "#d4d6cf"
+   ],
+   "holz": [
+    "#4a3a2e",
+    "#5a4636",
+    "#3d342c"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b4a33",
+    "#8a8f92",
+    "#7a3e30"
+   ],
+   "dach": [
+    "#77736c",
+    "#6e7073",
+    "#5c4a3e",
+    "#5f6164",
+    "#8a5a45"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "engadin",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "engadin",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "engadin",
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Surses und Schams: weiss verputzte Steinhäuser mit grauen Eckbändern, trichterförmigen Fenstern und Sgraffito (Savognin, Andeer, Zillis)",
+    "Rheinwald: Walserhäuser aus dunklem Holz unter weissen Patrizier- und Säumerhäusern (Splügen), Steinplattendächer",
+    "Domleschg mit Burgen und Schlössern (Ortenstein, Rietberg), Thusis als Marktort mit Neubauten",
+    "Albulatal (Filisur, Tiefencastel) gemischt: weisse Steinhäuser, Holzhäuser, Ställe aus Holz",
+    "Dächer grau (Steinplatten, Eternit, Blech), vereinzelt braune Ziegel"
    ]
   }
  ],
  "wahrzeichen": [
   {
-   "name": "Kathedrale und Bischöflicher Hof",
+   "name": "Kathedrale Mariä Himmelfahrt",
    "lat": 46.847692,
    "lon": 9.535091,
    "kgs": 2925,
    "fassade": "kirche",
-   "wand": "#ddd9cf",
+   "wand": "#d0c0a4",
    "laeden": null,
-   "dach": "#6f6c68",
-   "notiz": "romanisch-gotische Kathedrale mit Kuppelhelm auf dem Hofhügel; im Spiel ein Gebäude mit dem weiss-grauen Bischöflichen Hof (KGS 2917) und Marsölturm",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02917_0001.jpg",
+   "dach": "#6a6466",
+   "notiz": "romanisch-gotische Kathedrale auf dem Hofhügel, Mauern aus hellem beige-grauem Stein, Turm mit dunklem Kuppelhelm und Laterne; im Spiel ein eigenes Gebäude (Bischöflicher Hof separat)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02925_0016.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bischöflicher Hof (Bischöfliches Schloss)",
+   "lat": 46.848285,
+   "lon": 9.535279,
+   "kgs": 2917,
+   "fassade": "putz",
+   "wand": "#dcc6a2",
+   "laeden": "#5f7f62",
+   "dach": "#7a5446",
+   "notiz": "Bischofsresidenz neben der Kathedrale: Hauptfassade (1732) mit Stuck, hell ocker bis lachsfarben, Flügel grau-weiss mit grünen Läden, Marsölturm aus Stein; im Spiel ein Gebäude (91x63 m) mit den Hofflügeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02917_0009.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -605,22 +885,35 @@
    "wand": "#ddcdb3",
    "laeden": "#a8322a",
    "dach": "#8a5a45",
-   "notiz": "spätgotisches Rathaus (1465) zwischen Reichsgasse und Poststrasse, beige verputzt, offene Halle im Erdgeschoss, rot-weiss geflammte Läden",
+   "notiz": "spätgotisches Rathaus (1465) zwischen Reichsgasse und Poststrasse, beige verputzt, offene Halle im Erdgeschoss, rot-weiss geflammte Läden; im Spiel mit dem nördlichen Nachbarhaus zu einem Gebäude verbunden (Rathaus etwa 55 % der Fläche)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02929_0001.jpg",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "Rätisches Museum (Haus Buol)",
    "lat": 46.848158,
    "lon": 9.533573,
    "kgs": 2930,
-   "fassade": "altstadt",
+   "fassade": "putz",
    "wand": "#e9e6df",
    "laeden": "#6f7f76",
    "dach": "#8a5a45",
-   "notiz": "barockes Herrenhaus (1675) am Weg zum Hof, weiss verputzt",
+   "notiz": "barockes Herrenhaus der Buol (1675) am Weg zum Hof, weiss verputzt, graugrüne Läden; heute Rätisches Museum",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02930_0001.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Oberer Spaniöl",
+   "lat": 46.84782,
+   "lon": 9.53335,
+   "kgs": 9103,
+   "fassade": "putz",
+   "wand": "#eeebe4",
+   "laeden": "#a8322a",
+   "dach": "#8a5a45",
+   "notiz": "Herrenhaus (1640) an der Kirchgasse, weiss verputzt, rote Fensterläden, geschweifter Giebel mit Erker; Punkt so gesetzt, dass das richtige Spielgebäude (40x33 m) getroffen wird",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09103_0002.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Graues Haus (Regierungsgebäude)",
@@ -631,9 +924,22 @@
    "wand": "#c4bcaf",
    "laeden": null,
    "dach": "#8a5a45",
-   "notiz": "Salis-Palais 1751-52 am Regierungsplatz, grau verputzt (daher der Name), Mansarddach mit Lukarnen; Sitz der Bündner Regierung",
+   "notiz": "Salis-Palais 1751-52 am Regierungsplatz (Reichsgasse 35), grau verputzt (daher der Name), Mansarddach mit Lukarnen; Sitz der Bündner Regierung; Umriss stimmt mit OSM überein",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02926_0001.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Altes Gebäude (Regionalgericht)",
+   "lat": 46.849906,
+   "lon": 9.531963,
+   "kgs": 2915,
+   "fassade": "putz",
+   "wand": "#ebe8e0",
+   "laeden": "#6f8a7a",
+   "dach": "#8a5a45",
+   "notiz": "Salis-Palais (1727-29) an der Poststrasse mit Garten, weiss verputzt, graugrüne Läden, Walmdach mit Ziegeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02915_0001.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Villa Planta (Bündner Kunstmuseum)",
@@ -650,39 +956,26 @@
   },
   {
    "name": "Verwaltungsgebäude der Rhätischen Bahn",
-   "lat": 46.851891,
-   "lon": 9.532163,
+   "lat": 46.851775,
+   "lon": 9.532574,
    "kgs": 2932,
    "fassade": "gruenderzeit",
    "wand": "#d2cdbf",
    "laeden": null,
    "dach": "#7a5d50",
-   "notiz": "Heimatstil 1907-1910 (Nicolaus Hartmann), hellgrauer Verputz, Granitsockel, steiles braunes Walmdach mit Lukarnen",
+   "notiz": "Heimatstil 1907-1910 (Nicolaus Hartmann), Bahnhofstrasse 25: hellgrauer Verputz, Granitsockel, steiles braunes Walmdach mit Lukarnen, Steinböcke am Tor; Punkt korrigiert (lag auf dem Nachbarhaus Quaderstrasse 8)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02932_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Hauptpost Chur",
-   "lat": 46.850574,
-   "lon": 9.530713,
-   "kgs": 2941,
-   "fassade": "gruenderzeit",
-   "wand": "#bdb4a3",
-   "laeden": null,
-   "dach": "#5f6164",
-   "notiz": "neubarocker Postpalast (1902-04) mit Eckkuppel, graue Hausteinfassade",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02941_0001.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Kirche St. Johann und Rathaus Davos",
    "lat": 46.79325,
    "lon": 9.82227,
    "fassade": "kirche",
-   "wand": "#d3c09c",
+   "wand": "#cdb68e",
    "laeden": null,
    "dach": "#40484a",
-   "notiz": "spätgotische Kirche mit sehr hohem dunklem Spitzhelm, daneben das ockerbeige Rathaus mit Wappen; im Spiel ein Gebäude",
+   "notiz": "spätgotische Kirche mit sehr hohem dunklem Spitzhelm und das angebaute ockerbeige Rathaus mit Wappen; im Spiel ein gemeinsames Gebäude (Kirche 35x28 m, Rathaus 31x27 m), darum Mischfarbe",
    "foto": "https://commons.wikimedia.org/wiki/File:St_Johann_Davos.jpg",
    "sicherheit": "mittel"
   },
@@ -713,6 +1006,19 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Kirchner Museum Davos",
+   "lat": 46.800121,
+   "lon": 9.826689,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#b9c8c6",
+   "laeden": null,
+   "dach": "#8c8f8c",
+   "notiz": "Museumsbau 1992 (Gigon/Guyer): flache Kuben mit Fassaden aus mattem, grünlichem Glas und Beton, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirchnermuseum2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
    "name": "Schiefer Turm St. Moritz",
    "lat": 46.499847,
    "lon": 9.841432,
@@ -726,15 +1032,41 @@
   },
   {
    "name": "Badrutt's Palace",
-   "lat": 46.49713,
-   "lon": 9.840602,
+   "lat": 46.4973,
+   "lon": 9.84,
    "fassade": "hotel",
    "wand": "#d8d0c2",
    "laeden": null,
    "dach": "#4f6d62",
-   "notiz": "Grandhotel (1896) mit Turm über dem See, Sockel aus Granit, grüne Turmhelme und Dächer",
+   "notiz": "Grandhotel (1896) mit Turm über dem See, Sockel aus Granit, grüne Turmhelme und Dächer; Punkt auf den Hauptbau mit Turm gesetzt (vorher auf dem Nebenbau)",
    "foto": "https://commons.wikimedia.org/wiki/File:Badrutt%27s_Palace.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Kulm Hotel St. Moritz",
+   "lat": 46.499095,
+   "lon": 9.841748,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#ebe3cf",
+   "laeden": null,
+   "dach": "#5f6164",
+   "notiz": "erstes Hotel im Engadin (1856), heller cremefarbener Hauptbau mit Säulenportal, Nebenflügel ocker; im Spiel ein Gebäude mit dem Anbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kulm_Hotel_Sankt_Moritz_2022-09-25_01.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Carlton Hotel St. Moritz",
+   "lat": 46.499903,
+   "lon": 9.846435,
+   "kgs": null,
+   "fassade": "hotel",
+   "wand": "#ece9e1",
+   "laeden": null,
+   "dach": "#5f6164",
+   "notiz": "Grandhotel (1913) am Hang über dem See, weiss verputzt, viele Balkone, graue Mansarddächer mit Giebeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:St._Moritz_Carlton.JPG",
+   "sicherheit": "hoch"
   },
   {
    "name": "Reformierte Dorfkirche St. Moritz",
@@ -760,11 +1092,147 @@
    "notiz": "Rundbau aus grauem Bruchstein mit Kuppel (1908, Nicolaus Hartmann)",
    "foto": "https://commons.wikimedia.org/wiki/File:Segantini_Museum.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Haldenstein",
+   "lat": 46.878333,
+   "lon": 9.526944,
+   "kgs": 3030,
+   "fassade": "putz_glatt",
+   "wand": "#eceae4",
+   "laeden": null,
+   "dach": "#7e5444",
+   "notiz": "Renaissanceschloss (1544-48) über dem Dorf gegenüber von Chur: weiss verputzter Hauptbau ohne Läden, rotbraunes Ziegeldach mit Lukarnen, runder Eckturm; Koordinate aus Wikidata (liegt im OSM-Umriss)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haldenstein_Hauptgeb%C3%A4ude.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Zürcher Höhenklinik Clavadel",
+   "lat": 46.768932,
+   "lon": 9.815459,
+   "kgs": 2967,
+   "fassade": "hotel",
+   "wand": "#e3c45e",
+   "laeden": null,
+   "dach": "#6e7073",
+   "notiz": "Sanatorium (1931-33) im Stil des Neuen Bauens, gelb verputzt, Flachdach, verglaste Liegehallen und durchgehende Balkone; KGS-Punkt liegt im OSM-Umriss, ausserhalb des Detailgebiets",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02967_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kraftwerk Küblis",
+   "lat": 46.913662,
+   "lon": 9.781847,
+   "kgs": 9046,
+   "fassade": "fabrik",
+   "wand": "#d6cdb8",
+   "laeden": null,
+   "dach": "#6e6a64",
+   "notiz": "grösster historischer Kraftwerksbau Graubündens (1919-22, Nicolaus Hartmann): lange beigegraue Maschinenhalle mit hohen Rundbogenfenstern, höherer Mittelbau, graues Dach; Koordinate aus Wikidata",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kueblis_Kraftwerk.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kloster Disentis",
+   "lat": 46.706365,
+   "lon": 8.855254,
+   "kgs": 2987,
+   "fassade": "putz_glatt",
+   "wand": "#efede7",
+   "laeden": null,
+   "dach": "#6e7073",
+   "notiz": "barocke Benediktinerabtei (1683-1712) über dem Dorf: lange weisse Konventflügel mit regelmässigen Fensterreihen, Klosterkirche mit zwei Zwiebeltürmen, graue Dächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02987_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palazzo Salis Soglio (Casa Battista)",
+   "lat": 46.342111,
+   "lon": 9.539648,
+   "kgs": 9270,
+   "fassade": "putz",
+   "wand": "#ecebe5",
+   "laeden": "#5d7590",
+   "dach": "#77736c",
+   "notiz": "Salis-Palast (1630, umgebaut 1701), heute Hotel: weiss verputzt mit Eckquadern, blaugraue Läden, Steinplattendach, inmitten der Steinhäuser von Soglio",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09270_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Palazzo Salis Bondo",
+   "lat": 46.335475,
+   "lon": 9.553917,
+   "kgs": 2878,
+   "fassade": "putz",
+   "wand": "#e9e0c8",
+   "laeden": "#6b6f66",
+   "dach": "#77736c",
+   "notiz": "barocker Palazzo (1765-74) mit französischem Garten, hell crème verputzt, regelmässige Fensterreihen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02878_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Casa Tomé Poschiavo",
+   "lat": 46.325807,
+   "lon": 10.057228,
+   "kgs": 10049,
+   "fassade": "stein",
+   "wand": "#8e877c",
+   "laeden": null,
+   "dach": "#77736c",
+   "notiz": "mittelalterliches Bauernhaus aus unverputztem Bruchstein mit Holzteilen und Steinplattendach, heute Museum",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10049_0004.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Tarasp",
+   "lat": 46.778936,
+   "lon": 10.261742,
+   "kgs": 3338,
+   "fassade": "engadin",
+   "wand": "#e6dccb",
+   "laeden": null,
+   "dach": "#5c5450",
+   "notiz": "Burg auf einem Felskopf über dem Unterengadin, weiss bis crème verputzte Mauern mit kleinen Fenstern, dunkle Dächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03338_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Scuol Palace (Kurhaus Bad Tarasp)",
+   "lat": 46.78968,
+   "lon": 10.275699,
+   "kgs": 3249,
+   "fassade": "hotel",
+   "wand": "#e0bf5c",
+   "laeden": null,
+   "dach": "#6e7073",
+   "notiz": "Kurhaus (1864) am Inn bei Nairs, langer klassizistischer Bau, kräftig gelb verputzt mit hellen Gesimsen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03249_0016.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kloster St. Johann Müstair",
+   "lat": 46.629739,
+   "lon": 10.448243,
+   "kgs": 3118,
+   "fassade": "putz_glatt",
+   "wand": "#ebe9e3",
+   "laeden": null,
+   "dach": "#6b6b68",
+   "notiz": "karolingisches Kloster (UNESCO-Welterbe): weiss verputzte Kirche und Konventbauten, Glockenturm und Plantaturm, graue Dächer; Klosterkirche selbst wird als Kirche erkannt",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03118_0016.jpg",
+   "sicherheit": "hoch"
   }
  ],
  "quellen": [
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte in Chur, Engadin, Bergell, Puschlav, Misox, Surselva, Prättigau, nur als Referenz angesehen)",
-  "https://query.wikidata.org/ (Koordinaten der Bauten in Chur, Davos und St. Moritz)",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos und Koordinaten der Objekte in Chur, Davos, Engadin, Bergell, Puschlav, Misox, Surselva, Prättigau, Herrschaft; nur als Referenz angesehen)",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/PDF/kgs_09046_gsk-d.pdf (Zentrale Küblis, Nicolaus Hartmann 1922)",
+  "https://query.wikidata.org/ (Koordinaten und Commons-Bilder der Bauten)",
+  "OpenStreetMap (ODbL, data/ch.osm.pbf): Gebäudeumrisse zur Prüfung, ob ein Wahrzeichen auf dem richtigen Spielgebäude liegt",
+  "https://hls-dhs-dss.ch/de/articles/015287/ (Herrschaft Maienfeld)",
+  "https://hls-dhs-dss.ch/de/articles/001534/ (Soglio)",
+  "https://www.graubuenden.ch/de/ausflugsziele/weinerlebnis-buendner-herrschaft",
+  "https://www.myswitzerland.com/de/reiseziele/buendner-herrschaft/",
   "https://commons.wikimedia.org/wiki/File:Chur_-_GR_-_Altstadt.jpg",
   "https://commons.wikimedia.org/wiki/File:Chur_Reichsgasse.jpg",
   "https://commons.wikimedia.org/wiki/File:Untere_Gasse_Chur.jpg",
@@ -776,6 +1244,19 @@
   "https://commons.wikimedia.org/wiki/File:Davos-bahnhof-davos-platz.JPG",
   "https://commons.wikimedia.org/wiki/File:Via_Maistra_Sankt_Moritz_2022-09-25_04.jpg",
   "https://commons.wikimedia.org/wiki/File:St._Moritz_Carlton.JPG",
-  "https://commons.wikimedia.org/wiki/File:Kulm_Hotel_Sankt_Moritz_2022-09-25_01.jpg"
+  "https://commons.wikimedia.org/wiki/File:Kulm_Hotel_Sankt_Moritz_2022-09-25_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Maienfeld_Stedtli.jpg",
+  "https://commons.wikimedia.org/wiki/File:Maienfeld_Haus_628.jpg",
+  "https://commons.wikimedia.org/wiki/File:Jenins-Unterdorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Fl%C3%A4sch_Autumn_2020_03.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Schiers-Hauptstrasse-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Klosters_Platz_seen_from_train_2022-09-25_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Savognin_Old_Town.jpg",
+  "https://commons.wikimedia.org/wiki/File:Savognin_Stradung.JPG",
+  "https://commons.wikimedia.org/wiki/File:Spl%C3%BCgen_Dorf1.JPG",
+  "https://commons.wikimedia.org/wiki/File:Caprau_Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Vals_Oktober_2012.JPG",
+  "https://commons.wikimedia.org/wiki/File:Haldenstein_Hauptgeb%C3%A4ude.jpg",
+  "https://commons.wikimedia.org/wiki/File:Kueblis_Kraftwerk.jpg"
  ]
 }

@@ -337,9 +337,9 @@
    ],
    "laeden": [
     "#4f6b4a",
+    "#335e7e",
     "#7a5a44",
-    "#8a8f92",
-    "#8b2e24"
+    "#8a8f92"
    ],
    "dach": [
     "#8a5040",
@@ -348,10 +348,10 @@
     "#6e5248"
    ],
    "holz": [
-    "#6b4a36",
-    "#7a5a3e",
-    "#5c4030",
-    "#8a5a40"
+    "#4a2c26",
+    "#5c3a2e",
+    "#6a7f95",
+    "#6b4a36"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -380,7 +380,7 @@
    },
    "merkmale": [
     "geschlossenes Ensemble von Sundgauer Fachwerkhäusern (17.-19. Jh.), Ortsbild von nationaler Bedeutung",
-    "weisser oder hellbeiger Putz, dunkelbraunes bis rotbraunes Riegelwerk, giebelständige Häuser"
+    "weisser oder hellbeiger Putz, Riegelwerk dunkel rotbraun, vereinzelt blaugrau gestrichen, giebelständige Häuser, Läden grün oder blau"
    ]
   },
   {
@@ -412,9 +412,10 @@
     "#7d8286"
    ],
    "holz": [
+    "#5c3a2e",
     "#6b4a36",
-    "#7a5a3e",
-    "#5c4030"
+    "#6a7f95",
+    "#7a5a3e"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -455,35 +456,46 @@
    ],
    "radius": 140,
    "wand": [
-    "#efe8d4",
-    "#ecdcae",
+    "#eeefec",
     "#f2ede2",
-    "#e8d6b8",
-    "#e6cfc0"
+    "#e8e9e6",
+    "#efe8d4",
+    "#ecdcae"
    ],
    "laeden": [
+    "#6c7a8e",
     "#8a8f92",
-    "#4f6b4a",
-    "#b8b2a6"
+    "#4f6b4a"
    ],
    "dach": [
-    "#8a5a48",
-    "#7a5444",
-    "#94705e"
+    "#4e3530",
+    "#6e4a3c",
+    "#7a5444"
    ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
     "holzhaus": "putz",
     "wohnblock": "putz_glatt",
-    "buero": "altstadt",
+    "buero": [
+     "putz",
+     "altstadt"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "putz"
    },
    "merkmale": [
     "barockes Ensemble des Domkapitels (1680-1690): Dom und Domherrenhäuser um den Domplatz",
-    "Domherrenhäuser hell verputzt, Mansard- und Walmdächer"
+    "Domherrenhäuser weiss verputzt mit blaugrauen Läden, geschweifte Quergiebel, dunkelbraune Ziegeldächer"
    ]
   },
   {
@@ -801,11 +813,11 @@
    "lon": 7.620832,
    "kgs": 1383,
    "fassade": "kirche",
-   "wand": "#e4d4be",
+   "wand": "#e6d4b8",
    "laeden": null,
    "dach": "#8a5040",
    "notiz": "barocke Domkirche 1679-1681: Doppelturmfassade, heller rosa-ockerfarbener Verputz mit weissen Pilastern, grüne Kupferhauben",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01383_0007.jpg",
+   "foto": "https://commons.wikimedia.org/wiki/File:Arlesheim-Dom-HF.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -979,8 +991,8 @@
   },
   {
    "name": "Stadthaus Laufen",
-   "lat": 47.42081,
-   "lon": 7.50025,
+   "lat": 47.420773,
+   "lon": 7.500287,
    "kgs": null,
    "fassade": "putz",
    "wand": "#eeeeea",
@@ -989,6 +1001,84 @@
    "notiz": "barocker Adelssitz 1672, später Spital, heute Gemeindeverwaltung: weiss verputzt, rot-weiss geflammte Läden, Walmdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Stadthaus_mit_Brunnen_-_B-Laufen-Obertor_(cropped).jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Wildenstein",
+   "lat": 47.430171,
+   "lon": 7.736036,
+   "kgs": 1408,
+   "fassade": "stein",
+   "wand": "#cdc6b8",
+   "laeden": null,
+   "dach": "#6e5040",
+   "notiz": "einzige intakte Höhenburg im Baselbiet: Wohnturm 1293 mit steilem Walmdach und Laube, daneben Plantabau; hellgraues Mauerwerk",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Wildenstein_BL.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Pratteln",
+   "lat": 47.518641,
+   "lon": 7.695326,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ecebe8",
+   "laeden": null,
+   "dach": "#5a4a42",
+   "notiz": "Weiherschloss im Dorfkern (Oberemattstrasse 11): weiss verputzt, Ecktürmchen mit Spitzhelmen, Anbau mit Fachwerk",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Pratteln-Schloss.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Reichenstein",
+   "lat": 47.49677,
+   "lon": 7.629013,
+   "kgs": 9927,
+   "fassade": "stein",
+   "wand": "#d6c0a8",
+   "laeden": null,
+   "dach": "#7a5a48",
+   "notiz": "Burg über Arlesheim, 1932-1933 wieder aufgebaut: Wohnturm und Rundturm aus warm-beigem Kalkbruchstein",
+   "foto": "https://commons.wikimedia.org/wiki/File:Burg_Reichenstein_bei_Arlesheim_-_0112.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Binningen",
+   "lat": 47.536767,
+   "lon": 7.574552,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f0e8d2",
+   "laeden": null,
+   "dach": "#4e3e2b",
+   "notiz": "ehemaliges Weiherschloss mit Rundturm, creme-weiss verputzt, dunkelbraune Dächer; heute Restaurant",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Binningen_S%C3%BCdansicht_WP_20171119_10_10_42_Pro.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kraftwerk Birsfelden",
+   "lat": 47.559851,
+   "lon": 7.626203,
+   "kgs": 1401,
+   "fassade": "industrie",
+   "wand": "#c4c7c8",
+   "laeden": null,
+   "dach": "#a9acad",
+   "notiz": "Rheinkraftwerk 1950-1954 (Hans Hofmann): verglaste Maschinenhalle mit gefaltetem Betondach, graugrüne Einlauftürme",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01401_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Villa Gauss",
+   "lat": 47.487392,
+   "lon": 7.73128,
+   "kgs": null,
+   "fassade": "romand",
+   "wand": "#ede9de",
+   "laeden": "#e6e3da",
+   "dach": "#6f6a66",
+   "notiz": "klassizistische Villa 1866 von Johann Jakob Stehlin d. J. (Rheinstrasse 24): hell verputzt, graue Steingewände, flaches Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa-Gauss-1866-Johann-Jakob-Stehlin-der-J%C3%BCngere-Liestal-01.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [

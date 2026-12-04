@@ -10,7 +10,8 @@
    "#eee6d2",
    "#dcd8cf",
    "#e8ddca",
-   "#d6d1c6"
+   "#d6d1c6",
+   "#9e3b34"
   ],
   "holz": [
    "#4a3a2e",
@@ -26,7 +27,7 @@
   "laeden": [
    "#3f5a3a",
    "#8a8f92",
-   "#5d7a4e",
+   "#4f8f7a",
    "#7a3036"
   ],
   "dach": [
@@ -41,7 +42,7 @@
     "putz",
     "putz",
     "putz",
-    "schindel"
+    "holz_dunkel"
    ],
    "altstadt": [
     "putz",
@@ -51,6 +52,7 @@
    "holzhaus": [
     "holz_dunkel",
     "holz_dunkel",
+    "putz",
     "putz",
     "schindel"
    ],
@@ -65,11 +67,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Glarner Dörfer: weiss oder hellgrau verputzte Steinhäuser und Reihenhäuser des 18./19. Jh. mit grünen, grauen oder roten Läden",
+   "Glarner Dörfer: weiss, crème oder hellgrau verputzte Steinhäuser und Reihenhäuser des 18./19. Jh., Läden meist grün (auch türkisgrün), grau oder ochsenblutrot",
    "dazwischen alte Blockbauten (Strick) aus dunkelbraunem, sonnenverbranntem Holz auf gemauertem, weissem Sockel",
    "Wetterseiten oft mit Holz- oder Eternitschindeln verkleidet (Eternit aus Niederurnen)",
+   "vereinzelt ochsenblutrot gestrichene Häuser («Rothus»)",
    "steile Satteldächer mit Klebdächern, grau (Eternit, Schiefer aus Engi) oder braunrot (Ziegel)",
-   "Textilfabriken, Kosthäuser und hölzerne Hänggitürme im Talboden der Linth",
+   "Textilfabriken, Kosthäuser und Hänggitürme (gemauerter Bau mit hohem Trockenboden aus Holzlamellen) im Talboden der Linth",
    "Herrenhäuser und Fabrikantenvillen weiss mit Walmdach, Kirchen weiss"
   ]
  },
@@ -143,17 +146,18 @@
    "radius": 2700,
    "wand": [
     "#f1eee7",
+    "#efe6d2",
     "#e8e5de",
-    "#ece4d0",
     "#dedbd3",
-    "#e6dac6",
-    "#efe5c8"
+    "#e4c08a",
+    "#e6d2c6",
+    "#dadcd6"
    ],
    "laeden": [
     "#3f5a3a",
     "#8a8f92",
-    "#5d7a4e",
-    "#7a3036"
+    "#8a5a44",
+    "#4f8f7a"
    ],
    "dach": [
     "#6e6c6a",
@@ -179,17 +183,75 @@
     "buero": "buero",
     "industrie": [
      "industrie",
-     "fabrik",
+     "industrie",
      "fabrik"
     ],
     "scheune": "scheune",
     "modernes_haus": "modern"
    },
    "merkmale": [
-    "Reihenhäuser aus Stein (19. Jh.), weiss oder hellgrau verputzt, grüne oder graue Läden",
+    "Reihenhäuser aus Stein (19. Jh.), weiss, crème oder hellgrau verputzt, grüne, graue oder rostbraune Läden",
+    "farbige Häuserzeilen in Ennenda (Kirchweg, Alte und Neue Wiese): ocker, crème, rosa, hellgrau",
     "Fabrikantenvillen in Gärten (Ennenda Villastrasse), Kosthäuser für Fabrikarbeiter",
     "Textilfabriken und hölzerne Hänggitürme (Trockentürme) entlang der Linth und am Löntsch",
     "Wohnblöcke und Einfamilienhausquartiere ab 1960"
+   ]
+  },
+  {
+   "id": "gl_ennenda",
+   "name": "Ennenda (Häuserzeilen am Kirchweg, Alte und Neue Wiese, Villastrasse)",
+   "mitte": [
+    47.0348,
+    9.0782
+   ],
+   "radius": 480,
+   "wand": [
+    "#efe6d2",
+    "#e4c08a",
+    "#f1eee7",
+    "#e6cfc4",
+    "#dcdcd6",
+    "#ead9a8",
+    "#e8e2d6"
+   ],
+   "laeden": [
+    "#8a5a44",
+    "#3f5a3a",
+    "#4f8f7a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a6258",
+    "#6b4f42",
+    "#5f5d5b"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "putz_glatt",
+    "industrie": [
+     "fabrik",
+     "industrie"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Fabrikantendorf der Stoffdrucker (Jenny, Trümpy), Ortsbild von nationaler Bedeutung",
+    "lange Häuserzeilen des 19. Jh. in Pastellfarben: ocker, crème, rosa, hellgrau, Läden rostbraun, grün oder türkis",
+    "klassizistische Fabrikantenvillen an der Villastrasse, Hänggiturm Trümpyger",
+    "Sturmigenhaus: Stein- und Holzteil mit türkisgrünen Läden"
    ]
   },
   {
@@ -267,10 +329,10 @@
     "#e2ddd2"
    ],
    "laeden": [
+    "#7a3036",
     "#3f5a3a",
     "#8a8f92",
-    "#b5532f",
-    "#7a3036"
+    "#9a6a48"
    ],
    "dach": [
     "#6a5a50",
@@ -302,7 +364,7 @@
    "merkmale": [
     "katholisches Dorf mit barocker Hilariuskirche und Kapuzinerkloster auf dem Burghügel",
     "stattliche weisse Herrenhäuser des 17./18. Jh. mit hohen Satteldächern und Lukarnen",
-    "graue Eckquader und Fenstergewände, rot-weiss oder grün gestrichene Läden"
+    "graue Eckquader und Fenstergewände, weinrote, graugrüne oder geflammte Läden"
    ]
   },
   {
@@ -381,9 +443,9 @@
     "#8b2e24"
    ],
    "dach": [
-    "#6e6c6a",
     "#7a4f3e",
-    "#5f5d5b",
+    "#8a5a48",
+    "#6e6c6a",
     "#6b4f42"
    ],
    "fassaden": {
@@ -407,8 +469,8 @@
     "modernes_haus": "modern"
    },
    "merkmale": [
-    "Sonnenterrasse über dem Walensee, Ferien- und Bauerndörfer",
-    "dunkle Holzhäuser und weisse Steinhäuser, viele Ferienchalets",
+    "Sonnenterrasse über dem Walensee, locker verstreute Ferien- und Bauerndörfer",
+    "weiss verputzte Häuser und dunkle Holzhäuser, viele Ferienchalets, meist braunrote Ziegeldächer",
     "Mühlehorn am See mit Häuserzeile an der Hauptstrasse"
    ]
   },
@@ -605,8 +667,9 @@
    },
    "merkmale": [
     "autofreie Sonnenterrasse über Linthal, erreichbar mit der Standseilbahn",
-    "Ferienchalets aus dunklem Holz mit Lauben, verstreut an den Hängen",
-    "Kurhotels um 1900 (Grand Hotel, heute Märchenhotel)"
+    "Ferienchalets und Ställe aus dunklem Holz auf weissem Sockel, verstreut an den Hängen",
+    "Grand Hotel von 1907 (heute Märchenhotel Bellevue): crèmefarben, Balkone, Glasaufbau",
+    "Kirche aus weissem Beton mit Holzlamellen"
    ]
   }
  ],
@@ -620,7 +683,7 @@
    "wand": "#ecebe5",
    "laeden": null,
    "dach": "#5f5f5e",
-   "notiz": "neuromanische Simultankirche 1864-66 (Ferdinand Stadler): weiss verputzt, graue Sandsteingliederung, Rosette, Doppeltürme mit grünen Kupferhelmen",
+   "notiz": "neuromanische Simultankirche nach dem Brand 1861 (Ferdinand Stadler): weiss verputzt, graue Sandsteingliederung, Rosette, Doppeltürme mit grünen Kupferhelmen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02698_0006.jpg",
    "sicherheit": "hoch"
   },
@@ -640,13 +703,13 @@
   {
    "name": "Gerichtshaus mit Seitenpavillons",
    "lat": 47.042083,
-   "lon": 9.066965,
+   "lon": 9.06675,
    "kgs": 2691,
    "fassade": "putz",
    "wand": "#e3e3dd",
    "laeden": "#6f7a7c",
    "dach": "#6e6c6a",
-   "notiz": "spätklassizistisches Gerichtshaus 1864: hellgrau, graues Steinsockelgeschoss mit Rundbogenportalen, graugrüne Läden",
+   "notiz": "spätklassizistisches Gerichtshaus nach dem Brand 1861: hellgrau, graues Steinsockelgeschoss mit Rundbogenportalen, graugrüne Läden",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02691_0001.jpg",
    "sicherheit": "hoch"
   },
@@ -656,10 +719,10 @@
    "lon": 9.071535,
    "kgs": 2701,
    "fassade": "sandstein",
-   "wand": "#bcae8e",
+   "wand": "#b6aa90",
    "laeden": null,
-   "dach": "#6a4f44",
-   "notiz": "Bahnhof 1903 im Heimatstil: gelblich-beiges Bruchsteinmauerwerk, Treppengiebel, Uhrturm mit Spitzhelm",
+   "dach": "#7a4f3e",
+   "notiz": "historistischer Bahnhof um 1900: graubeiges Bossenmauerwerk, Treppengiebel, braunrote Ziegeldächer, Uhrturm mit Spitzhelm",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02701_0002.jpg",
    "sicherheit": "mittel"
   },
@@ -729,6 +792,32 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Hänggiturm Trümpyger (Jenny & Co.)",
+   "lat": 47.037265,
+   "lon": 9.07513,
+   "kgs": null,
+   "fassade": "scheune",
+   "wand": "#6e5644",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "Trockenturm der Stoffdruckerei: gemauerte, hell verputzte Untergeschosse, darüber hohe Holzlamellenwand, weit vorkragendes Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:H%C3%A4nggiturm,_Tr%C3%BCmpyger_-_Jenny_%26_Co,_Ennenda.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rothus Netstal",
+   "lat": 47.062074,
+   "lon": 9.054659,
+   "kgs": null,
+   "fassade": "schindel",
+   "wand": "#8f5a40",
+   "laeden": "#b0603f",
+   "dach": "#6b4f42",
+   "notiz": "Bürgerhaus, Obergeschosse mit rotbraunem Holzschindelschirm, orangerote Läden, angebauter crèmefarben verputzter Teil",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Netstal-Rothus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Haus Erlen",
    "lat": 47.038504,
    "lon": 9.066989,
@@ -761,9 +850,9 @@
    "kgs": 2693,
    "fassade": "putz",
    "wand": "#ececea",
-   "laeden": "#405260",
+   "laeden": "#5d7a5e",
    "dach": "#6b5446",
-   "notiz": "Herrenhaus mit geschweiftem Glarner Giebel und Klebdächern: weiss, dunkle blaugraue Läden",
+   "notiz": "Herrenhaus mit geschweiftem Glarner Giebel und Klebdächern: weiss, graugrüne Läden, gemalte Fensterumrahmungen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02693_0001.jpg",
    "sicherheit": "mittel"
   },
@@ -781,16 +870,42 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Haus an der Letz (General-Bachmann-Haus)",
+   "lat": 47.101521,
+   "lon": 9.065152,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#efefee",
+   "laeden": "#7a3036",
+   "dach": "#6a5a50",
+   "notiz": "stattliches Herrenhaus: weiss, graue Eckquader, ochsenblutrote Läden, steiles Satteldach mit Klebdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Näfels_Letz_13.JPG",
+   "sicherheit": "hoch"
+  },
+  {
    "name": "Freulerpalast",
    "lat": 47.099231,
    "lon": 9.063544,
    "kgs": 2767,
    "fassade": "putz",
-   "wand": "#f0eee8",
-   "laeden": "#b5532f",
+   "wand": "#efe6de",
+   "laeden": "#9a6a48",
    "dach": "#6a5a50",
-   "notiz": "Palast 1642-48 (Museum des Landes Glarus): weiss, graue Gesimse und Fenstergewände, rot-weiss geflammte Läden, hohes Dach mit Lukarnen",
+   "notiz": "Palast 1642-48 (Museum des Landes Glarus): warmweiss, graue Gesimse und Fenstergewände, ockerbraun-weiss geflammte Läden, rotes Rundbogenportal, hohes Dach mit Lukarnen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02767_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Katholische Kirche St. Hilarius Näfels",
+   "lat": 47.100398,
+   "lon": 9.063724,
+   "kgs": 2768,
+   "fassade": "kirche",
+   "wand": "#ece4da",
+   "laeden": null,
+   "dach": "#6e5a4c",
+   "notiz": "barocke Pfarrkirche des 18. Jh.: weiss, braune Ziegeldächer, Turm mit grüner Zwiebelhaube und Uhr",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02768_0009.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -815,7 +930,7 @@
    "wand": "#eceef0",
    "laeden": "#8a8a8e",
    "dach": "#6b4f42",
-   "notiz": "Herrenhaus 1621 in Mollis: weiss, graue Läden mit weissen gemalten Ornamenten, Wappenmalereien",
+   "notiz": "Herrenhaus des 17. Jh. in Mollis: weiss, graue Läden mit weissen gemalten Ornamenten, Wappenmalereien",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02752_0001.jpg",
    "sicherheit": "mittel"
   },
@@ -911,6 +1026,19 @@
    "sicherheit": "tief"
   },
   {
+   "name": "Turm der alten katholischen Kirche Linthal",
+   "lat": 46.918768,
+   "lon": 9.00109,
+   "kgs": null,
+   "fassade": "stein",
+   "wand": "#bdb3a1",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "mittelalterlicher Turm der abgegangenen Kirche: graubeiges Bruchsteinmauerwerk mit Putzresten, gekuppelte Schallfenster, steiles Satteldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Turm_der_ehemaligen_Katholischen_Kirche,_Linthal_GL_20230911-jag9889.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Haus Sunnezyt",
    "lat": 46.949162,
    "lon": 9.028773,
@@ -932,7 +1060,7 @@
    "wand": "#efefec",
    "laeden": "#8a8f92",
    "dach": "#5f5d5b",
-   "notiz": "Herrenhaus in Bilten: weiss verputzt, Treppengiebel, graue Dächer",
+   "notiz": "Herrenhaus in Bilten: weiss verputzt, steile Giebel, graue Fenstergewände",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02650_0004.jpg",
    "sicherheit": "mittel"
   }
@@ -943,7 +1071,25 @@
   "https://de.wikipedia.org/wiki/Mollis",
   "https://hls-dhs-dss.ch/de/articles/007374/",
   "https://hls-dhs-dss.ch/de/articles/000766/",
+  "https://hls-dhs-dss.ch/de/articles/000762/",
   "https://www.kunsthausglarus.ch/en/institution/architektur",
-  "https://map.geo.admin.ch (KGS-Inventar, Kulturgüter Kanton Glarus)"
+  "https://www.myswitzerland.com/en/experiences/freuler-palace-naefels/",
+  "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
+  "https://commons.wikimedia.org/wiki/File:Downtown_flanked_by_high_mountain_crags_beside_a_river_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Glarus_92-105_P6A0548.jpg",
+  "https://commons.wikimedia.org/wiki/File:Glarus_Panorama.jpg",
+  "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Kirchweg.jpg",
+  "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Alte-Wiese.jpg",
+  "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Sturmigenhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2023-Netstal-Haenggiturm.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schwanden_preghejo_162.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_Tschudi,_Schwanden_GL_20230911-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:Blockhaus,_1826,_Elm,_Glarus_S%C3%BCd.jpg",
+  "https://commons.wikimedia.org/wiki/File:Doppelhaus,_1689,_Elm,_Glarus_S%C3%BCd.jpg",
+  "https://commons.wikimedia.org/wiki/File:Filzbach_1.jpg",
+  "https://commons.wikimedia.org/wiki/File:2005-Braunwald-Huettenberg.jpg",
+  "https://commons.wikimedia.org/wiki/File:2005-Braunwald-Maerchenhotel.jpg",
+  "https://commons.wikimedia.org/wiki/File:Niederurnen_Bandfabrik.JPG",
+  "https://commons.wikimedia.org/wiki/File:Kerenzerberg_N%C3%A4fels.JPG"
  ]
 }

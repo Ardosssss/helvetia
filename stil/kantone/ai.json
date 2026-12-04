@@ -4,35 +4,34 @@
  "kanton": "AI",
  "profil": {
   "wand": [
-   "#ece6d6",
    "#f1eee6",
-   "#e6dcc4",
-   "#d9d5ca",
-   "#e8d8b0",
-   "#d4d8cc",
-   "#7b5b4a",
-   "#73503d",
-   "#e8d4c8"
+   "#ece4cf",
+   "#dcdad3",
+   "#e9dfb8",
+   "#d5dacd",
+   "#e6d3c6",
+   "#c9cfd3",
+   "#8c7a68"
   ],
   "laeden": [
-   "#f0ede6",
    "#5a7350",
-   "#8a8f92",
-   "#7a3a2e"
+   "#7a3a2e",
+   "#efece4",
+   "#8a8f92"
   ],
   "dach": [
    "#8a4f3a",
-   "#7d8286",
-   "#6c6e70",
    "#7a5444",
-   "#9a6650"
+   "#7d8286",
+   "#9a6650",
+   "#6c6e70"
   ],
   "holz": [
+   "#7d5641",
+   "#6e4f3c",
    "#7b5b4a",
-   "#73503d",
-   "#796654",
-   "#633f2b",
-   "#8c6c4e"
+   "#5f4433",
+   "#8a6a50"
   ],
   "stein": [
    "#cfc8b8",
@@ -42,11 +41,12 @@
    "altes_wohnhaus": [
     "schindel",
     "schindel",
-    "holz_dunkel",
+    "schindel",
     "holz_dunkel",
     "putz"
    ],
    "altstadt": [
+    "schindel",
     "schindel",
     "schindel",
     "bemalt",
@@ -60,11 +60,15 @@
    "modernes_haus": [
     "modern",
     "modern",
-    "holz_hell"
+    "schindel"
    ],
    "wohnblock": "wohnblock",
    "buero": "buero",
-   "industrie": "industrie",
+   "industrie": [
+    "industrie",
+    "industrie",
+    "scheune"
+   ],
    "scheune": "scheune"
   },
   "merkmale": [
@@ -418,28 +422,41 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Kapuzinerinnenkloster Maria der Engel",
-   "lat": 47.329618,
-   "lon": 9.40982,
+   "name": "Klosterkirche Maria der Engel",
+   "lat": 47.329761,
+   "lon": 9.409853,
    "kgs": 342,
    "fassade": "kirche",
    "wand": "#f1efe9",
    "laeden": null,
    "dach": "#8a4f3a",
-   "notiz": "Klosterkirche und Konvent weiss verputzt, schlanker Dachreiter mit rotem Spitzhelm",
+   "notiz": "Klosterkirche der Kapuzinerinnen (1682), weiss verputzt, schlanker Dachreiter mit Spitzhelm; liegt nördlich am Konvent",
    "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Kapuzinerinnenkloster w.JPG",
    "sicherheit": "hoch"
   },
   {
-   "name": "Bürgerhaus Dr. Sutter",
+   "name": "Kapuzinerinnenkloster Maria der Engel (Konvent)",
+   "lat": 47.329486,
+   "lon": 9.409803,
+   "kgs": 342,
+   "fassade": "putz_glatt",
+   "wand": "#f1efe9",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Konventbau um den Kreuzgang, weiss verputzt, einfache Fenster ohne Läden (EGID 1712406)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Kapuzinerinnenkloster w.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bürgerhaus Dr. Sutters",
    "lat": 47.330849,
    "lon": 9.407859,
    "kgs": 16463,
-   "fassade": "holz_hell",
-   "wand": "#866650",
+   "fassade": "schindel",
+   "wand": "#7d604e",
    "laeden": "#4f7a5a",
-   "dach": "#7a5444",
-   "notiz": "naturbraune Holzschindeln, Fensterreihen mit grünen Läden, verputztes Sockelgeschoss, Klebdächer",
+   "dach": "#6e5a50",
+   "notiz": "naturbraune Holzschindeln, Fensterreihen mit weissen Rahmen und grünen Läden, grau verputztes Sockelgeschoss",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16463_0001.jpg",
    "sicherheit": "hoch"
   },
@@ -513,6 +530,107 @@
    "notiz": "Aufnahmegebäude der Appenzeller Bahnen, Aussehen nicht geprüft",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof Appenzell (Juli 2017).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Romantik Hotel Säntis",
+   "lat": 47.331873,
+   "lon": 9.407856,
+   "fassade": "bemalt",
+   "wand": "#a8453b",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 3: ochsenblutrot bemalte Holzfassade mit weissen Ornamentbändern und Inschriften, Fensterreihen, geschweifter Giebel; Gebäude aus OSM-Umriss und Fotos zugeordnet",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell_Landsgemeindeplatz_20210528.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Salesis",
+   "lat": 47.329874,
+   "lon": 9.408904,
+   "fassade": "putz",
+   "wand": "#d5c290",
+   "laeden": "#3a3a3a",
+   "dach": "#6f5f58",
+   "notiz": "Postplatz 12: ockergelb verputzt, schwarz-weiss geflammte Fensterläden (typisch Appenzell)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell_Postplatz12.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bürgerhaus Roothuus",
+   "lat": 47.328834,
+   "lon": 9.347157,
+   "kgs": 363,
+   "fassade": "schindel",
+   "wand": "#8c3f3c",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "Gonten, vierstöckiges Bürgerhaus 18. Jh.: ochsenblutrot gestrichenes Täfer, weisse Fensterreihen, geschnitzte und bemalte Giebelzier, weiss verputztes Erdgeschoss; Zentrum für Appenzeller Volksmusik (Koordinate GWR, EGID 1713742)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00363_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wildkirchli",
+   "lat": 47.284566,
+   "lon": 9.415033,
+   "kgs": 386,
+   "fassade": "holz_hell",
+   "wand": "#9a2f24",
+   "laeden": null,
+   "dach": "#6c6e70",
+   "notiz": "Höhlenkapelle St. Michael und Klause unter dem Felsdach, rot gestrichenes Holz (Koordinate GWR, EGID 191537751)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00386_0004.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Berggasthaus Aescher-Wildkirchli",
+   "lat": 47.283379,
+   "lon": 9.414257,
+   "fassade": "schindel",
+   "wand": "#6a4c38",
+   "laeden": null,
+   "dach": "#7a6a5c",
+   "notiz": "an die Felswand gebautes Holzhaus, braune Schindelfassade mit weissen Fensterreihen (Koordinate GWR, EGID 3122402; Wikidata Q56239682)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00386_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alpgebäude Augstberg",
+   "lat": 47.287937,
+   "lon": 9.343421,
+   "kgs": 16460,
+   "fassade": "holz_hell",
+   "wand": "#c9a65a",
+   "laeden": null,
+   "dach": "#a9a9a4",
+   "notiz": "Alphütte aus Holz, ockergelb gestrichen, helles Blechdach (Koordinate GWR, EGID 191254482)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16460_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Alpgebäude Häderen",
+   "lat": 47.241974,
+   "lon": 9.392422,
+   "kgs": 16461,
+   "fassade": "scheune",
+   "wand": "#c98a4a",
+   "laeden": null,
+   "dach": "#8a8f92",
+   "notiz": "Alpstall-Ensemble, Holz ocker-orange gestrichen (Koordinate GWR, EGID 191536500)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16461_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kloster Wonnenstein",
+   "lat": 47.386408,
+   "lon": 9.362398,
+   "kgs": 16458,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Kapuzinerinnenkloster (Innerrhoder Enklave in Teufen AR): Kirche und Konvent weiss verputzt, Dachreiter mit Zwiebelhaube (Koordinate GWR, EGID 3122320)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16458_0001.jpg",
+   "sicherheit": "hoch"
   }
  ],
  "quellen": [

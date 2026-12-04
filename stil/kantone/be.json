@@ -71,6 +71,7 @@
    "Stöckli, Pfarrhäuser, Landsitze und Dorfhäuser weiss oder hell verputzt, Gewände aus grau-grünem Berner Sandstein; Gasthöfe oft mit weiss gefülltem Riegelwerk",
    "Fensterläden dunkelgrün, ochsenblutrot oder grau",
    "Vororte von Bern (Köniz, Muri, Ostermundigen, Zollikofen): Villen und Chalets um 1900, verputzte Häuser 1920-1960",
+   "Oberaargau (Langenthal, Herzogenbuchsee, Wangen a.A., Huttwil) gleicher Baustil: Bauernhäuser mit Ründi, Städtchen mit verputzten Häuserzeilen (Langenthal: Marktgasse mit Hochtrottoirs, grüne Läden; Huttwil nach dem Brand 1834 im Biedermeier wieder aufgebaut)",
    "rotbraune bis dunkel verwitterte Ziegeldächer, an Neubauten graues Eternit"
   ]
  },
@@ -153,13 +154,13 @@
    ]
   },
   {
-   "id": "bern_altstadt_ost",
-   "name": "Untere Altstadt Bern (Zytglogge bis Nydegg, Matte)",
+   "id": "bern_altstadt_mitte",
+   "name": "Untere Altstadt Bern (Kram-, Gerechtigkeits-, Rathausgasse, Münster)",
    "mitte": [
-    46.94774,
-    7.45426
+    46.94771,
+    7.45156
    ],
-   "radius": 430,
+   "radius": 255,
    "wand": [
     "#e6dfcf",
     "#d9d1bd",
@@ -195,7 +196,7 @@
      "laube",
      "laube",
      "sandstein",
-     "altstadt",
+     "sandstein",
      "altstadt"
     ],
     "altes_wohnhaus": [
@@ -225,7 +226,82 @@
     "rund 6 km Lauben (Arkaden) entlang Kram-, Gerechtigkeits-, Rathaus- und Postgasse",
     "4- bis 5-geschossige Zeilenhäuser aus grau-grünem Berner Sandstein, einzelne Fassaden weiss, crème oder blassocker verputzt",
     "braunrote Ziegeldächer mit Lukarnen und weiten Vordächern, Kellerhälse vor den Lauben, Figurenbrunnen",
-    "Junkern- und Herrengasse ohne Lauben; Matte und Altenberg am Aareufer: schlichtere verputzte Häuser"
+    "Junkern-, Herren- und Münstergasse ohne Lauben, Patrizierhäuser aus Sandstein"
+   ]
+  },
+  {
+   "id": "bern_altstadt_ost",
+   "name": "Nydegg, untere Gerechtigkeitsgasse und Matte (Bern)",
+   "mitte": [
+    46.94771,
+    7.45657
+   ],
+   "radius": 255,
+   "wand": [
+    "#e6dfcf",
+    "#e8d9b9",
+    "#efeae0",
+    "#d9d1bd",
+    "#e2d0bd",
+    "#cfc8b4",
+    "#e6dcc4"
+   ],
+   "stein": [
+    "#b4b1a4",
+    "#aaa89b",
+    "#bfbdb1",
+    "#b3ac98",
+    "#b5b8ae"
+   ],
+   "laeden": [
+    "#5f6f5c",
+    "#3f5a3f",
+    "#8b2e24",
+    "#7d878a"
+   ],
+   "dach": [
+    "#8a5a44",
+    "#7b4c3a",
+    "#93644c",
+    "#6d4a3d",
+    "#5e4a42"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "laube",
+     "laube",
+     "altstadt",
+     "altstadt",
+     "sandstein",
+     "putz"
+    ],
+    "altes_wohnhaus": [
+     "altstadt",
+     "putz",
+     "sandstein"
+    ],
+    "wohnblock": [
+     "altstadt",
+     "laube",
+     "putz_glatt"
+    ],
+    "buero": [
+     "laube",
+     "altstadt",
+     "sandstein"
+    ],
+    "modernes_haus": [
+     "altstadt",
+     "modern"
+    ],
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Gerechtigkeitsgasse und Postgasse mit Lauben bis zur Nydeggkirche",
+    "Nydeggstalden und Matte am Aareufer: schmalere, schlichter verputzte Häuser (weiss, crème, blassgelb), Sandsteinsockel",
+    "braunrote Ziegeldächer, Dachreiter und Lukarnen"
    ]
   },
   {
@@ -378,7 +454,8 @@
     "#ddd8cc",
     "#e8d3c3",
     "#d9dccd",
-    "#cfc8b4"
+    "#c8705e",
+    "#b9b6a6"
    ],
    "stein": [
     "#b4b1a4",
@@ -429,8 +506,8 @@
    },
    "merkmale": [
     "Zähringerstadt auf dem Sandsteinhügel zwischen Schloss und Stadtkirche",
-    "Hohengasse und Schmiedengasse mit Lauben, Kronenplatz",
-    "verputzte Bürgerhäuser weiss, crème, blassgelb, hellgrau, einzelne Sandsteinfassaden",
+    "Hohengasse, Schmiedengasse und Kronenplatz mit Laubenhäusern (Rundbogen-Arkaden)",
+    "verputzte Bürgerhäuser weiss, crème, blassgelb, hellgrau, einzelne kräftig korallenrot oder grau-grün, einzelne Sandsteinfassaden",
     "braunrote Ziegeldächer mit Lukarnen"
    ],
    "sicherheit": "mittel"
@@ -635,6 +712,7 @@
     "altes_wohnhaus": [
      "chalet",
      "chalet",
+     "putz",
      "holz_dunkel"
     ],
     "holzhaus": [
@@ -668,7 +746,7 @@
    "merkmale": [
     "Chalets aus dunkelbraunem, sonnenverbranntem Holz mit Lauben und Schnitzereien (Brienzer Holzschnitzerei)",
     "Grindelwald, Wengen, Mürren: Hotels der Belle Époque, hell oder lachsrosa verputzt, zwischen Chalets",
-    "Haslital: dunkle Holzhäuser; Meiringen nach den Dorfbränden 1879 und 1891 mit verputzten Steinhäusern",
+    "Haslital: dunkle Holzhäuser; Meiringen nach den Dorfbränden 1879 und 1891 mit 3-geschossigen verputzten Häusern (crème, beige) mit Heimatstil-Giebeln",
     "graue Schiefer-, Eternit- und Blechdächer"
    ]
   },
@@ -685,7 +763,8 @@
     "#ece5d4",
     "#e6dcc6",
     "#ddd6c6",
-    "#efe3c8"
+    "#efe3c8",
+    "#e3c595"
    ],
    "holz": [
     "#9a8470",
@@ -734,87 +813,9 @@
    "merkmale": [
     "mächtige Einzelhöfe mit tief heruntergezogenem Walm- oder Halbwalmdach und Ründi",
     "Holzfronten honig- bis graubraun verwittert, lange Fensterreihen mit weissen Rahmen und Geranien",
-    "Gasthöfe (Bären, Hirschen) mit weiss gefülltem Fachwerk und dunkelgrünen Läden",
+    "Gasthöfe (Bären, Hirschen) mit weiss gefülltem Fachwerk oder ockergelbem Verputz, dunkelgrüne Läden, Ründi",
     "Stöckli und Speicher neben dem Hof, Streusiedlung in Hügeln und Gräben, dunkel verwitterte Ziegeldächer"
    ]
-  },
-  {
-   "id": "oberaargau",
-   "name": "Oberaargau (Langenthal, Herzogenbuchsee, Wangen a.A., Huttwil)",
-   "mitte": [
-    47.19,
-    7.76
-   ],
-   "radius": 12000,
-   "wand": [
-    "#f1ece2",
-    "#ebe2cf",
-    "#e8dcbf",
-    "#efe5c9",
-    "#ddd7ca",
-    "#e6d3bd",
-    "#d2cbb8"
-   ],
-   "holz": [
-    "#9a8470",
-    "#a07a52",
-    "#8c6a48",
-    "#b08a60"
-   ],
-   "stein": [
-    "#b8b39d",
-    "#aca891",
-    "#c3bca4"
-   ],
-   "laeden": [
-    "#3f5a3f",
-    "#4f6b4a",
-    "#8b2e24",
-    "#7d878a"
-   ],
-   "dach": [
-    "#8a5440",
-    "#7a4a38",
-    "#946048",
-    "#5f4a42",
-    "#7d8286"
-   ],
-   "fassaden": {
-    "altes_wohnhaus": [
-     "putz",
-     "putz",
-     "holz_hell",
-     "riegel"
-    ],
-    "holzhaus": [
-     "holz_hell",
-     "holz_hell",
-     "holz_hell",
-     "riegel"
-    ],
-    "altstadt": [
-     "putz",
-     "putz",
-     "altstadt",
-     "holz_hell"
-    ],
-    "modernes_haus": "modern",
-    "wohnblock": "wohnblock",
-    "buero": "buero",
-    "industrie": [
-     "industrie",
-     "industrie",
-     "fabrik"
-    ],
-    "scheune": "scheune"
-   },
-   "merkmale": [
-    "Oberaargauer Bauernhaus wie im Emmental: Walm- oder Halbwalmdach, Ründi, Holzfront mit Fensterreihen, oft mit verputztem Wohnteil",
-    "Langenthal: breite Marktgasse mit Hochtrottoirs, verputzte Geschäftshäuser des 19. Jahrhunderts, Textilfabriken",
-    "Wangen a.A. und Huttwil: Städtchen mit verputzten Häuserzeilen (Huttwil nach dem Brand 1834 im Biedermeier wieder aufgebaut)",
-    "grüne und rote Läden, braunrote Ziegeldächer"
-   ],
-   "sicherheit": "mittel"
   },
   {
    "id": "seeland",
@@ -898,6 +899,8 @@
     "#e9dfc6",
     "#d8d1c2",
     "#e4d6bd",
+    "#e6d3a8",
+    "#e4c9b6",
     "#cfc6b2"
    ],
    "stein": [
@@ -948,7 +951,8 @@
     "französischsprachig: Jurahaus mit flachem, breitem Satteldach, dicken weiss verputzten Kalksteinmauern und Tenntor im Giebel",
     "Uhrmacherorte Saint-Imier, Tramelan, Tavannes, Reconvilier: 3- bis 4-geschossige verputzte Häuser in Crème, Beige, Hellgrau; Fabriken mit Fensterbändern (Longines)",
     "graue, grüne oder braune Läden, Gewände aus hellem Kalkstein",
-    "orange-braune Ziegel- und graue Eternitdächer"
+    "orange-braune Ziegel- und graue Eternitdächer",
+    "Saint-Imier und Tramelan: Strassenzüge mit Kalksteinquadern, gelb, crème oder lachsrosa verputzten Mietshäusern und flachen orange-braunen Ziegeldächern"
    ]
   }
  ],
@@ -1007,14 +1011,14 @@
   },
   {
    "name": "Bahnhof Bern",
-   "lat": 46.94943,
-   "lon": 7.439719,
+   "lat": 46.94886,
+   "lon": 7.44001,
    "kgs": null,
    "fassade": "buero",
    "wand": "#7f8c92",
    "laeden": null,
    "dach": "#7d8286",
-   "notiz": "Hauptbahnhof (1957-1974): lange Glas-Metall-Fassade am Bahnhofplatz, davor gläserner Baldachin (2008)",
+   "notiz": "Aufnahmegebäude des Hauptbahnhofs (1957-1974) am Bahnhofplatz mit Halle unter Glasdach, lange Glas-Metall-Fassade, davor gläserner Baldachin (2008)",
    "foto": "https://commons.wikimedia.org/wiki/File:HBBern_7756.jpg",
    "sicherheit": "mittel"
   },
@@ -1123,19 +1127,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Stadtkirche Thun",
-   "lat": 46.758795,
-   "lon": 7.631467,
-   "kgs": null,
-   "fassade": "kirche",
-   "wand": "#efebe2",
-   "laeden": null,
-   "dach": "#8a5034",
-   "notiz": "reformierte Stadtkirche auf dem Schlossberg, Schiff von 1738 weiss verputzt, mittelalterlicher Turm mit achteckigem Aufsatz",
-   "foto": "https://commons.wikimedia.org/wiki/File:Thun_2003_04.JPG",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Thunerhof",
    "lat": 46.755933,
    "lon": 7.633999,
@@ -1232,12 +1223,12 @@
    "lon": 7.443051,
    "kgs": 634,
    "fassade": "sandstein",
-   "wand": "#bfb8a5",
+   "wand": "#a8a593",
    "laeden": null,
    "dach": "#6e6a66",
-   "notiz": "Altbau des Kunstmuseums (1876-1879) an der Hodlerstrasse, klassizistischer Sandsteinbau; Erweiterungen daneben",
-   "foto": "",
-   "sicherheit": "tief"
+   "notiz": "Altbau des Kunstmuseums (1876-1879) an der Hodlerstrasse, klassizistischer Bau aus grau-grünem Sandstein mit Rundbogenfenstern und Statuennischen; Erweiterungen daneben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00634_0001.jpg",
+   "sicherheit": "mittel"
   },
   {
    "name": "Nydeggkirche",
@@ -1331,6 +1322,19 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Schloss Büren",
+   "lat": 47.140074,
+   "lon": 7.371394,
+   "kgs": 822,
+   "fassade": "bemalt",
+   "wand": "#ebe7dd",
+   "laeden": "#a8322a",
+   "dach": "#7a4a38",
+   "notiz": "Landvogteischloss (1620-1625) an der Aare, Hauptfassade mit Fassadenmalerei (Ornamente, Wappen), rot-weiss geflammte Fensterläden, Treppenturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00822_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Abbatiale de Bellelay",
    "lat": 47.263564,
    "lon": 7.168935,
@@ -1371,6 +1375,27 @@
   "https://de.wikipedia.org/wiki/K%C3%A4figturm",
   "https://query.wikidata.org/ (Koordinaten und Bilder der Bauten in Bern, Thun, Emmental, Saanenland, Jura bernois, Seeland)",
   "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos Käfigturm, Heiliggeistkirche, Kornhaus, Erlacherhof, Stadttheater, Thunerhof; nur als Referenz angesehen)",
-  "https://commons.wikimedia.org/wiki/File:Bern_St_Peter_and_Paul.jpg"
+  "https://commons.wikimedia.org/wiki/File:Bern_St_Peter_and_Paul.jpg",
+  "https://de.wikipedia.org/wiki/Bundeshaus_(Bern) (Berner Sandstein, grünlichgrau; Bundeshaus West 1852-1857, Ost 1884-1892)",
+  "https://de.wikipedia.org/wiki/Casino_Bern",
+  "https://commons.wikimedia.org/wiki/File:Nydeggkirche_in_Bern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dreifaltigkeitskirche_Bern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Berna._Quartiere_L%C3%A4nggasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Berna._Chalet_nel_quartiere_L%C3%A4nggasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bern,_Quartierstrasse_(Lorraine_quarter).JPG",
+  "https://commons.wikimedia.org/wiki/File:Thunstrasse_Kirchenfeld_Bern_2012.JPG",
+  "https://commons.wikimedia.org/wiki/File:Thun_Hofstettenstrasse_14.jpg",
+  "https://commons.wikimedia.org/wiki/File:Thun_G%C3%B6ttibachweg_2b.jpg",
+  "https://commons.wikimedia.org/wiki/File:Spiez_BE_2006.jpg",
+  "https://commons.wikimedia.org/wiki/File:Burgdorf,_Switzerland_-_panoramio_(2).jpg",
+  "https://commons.wikimedia.org/wiki/File:Burgdorf_BE,_ehem_Zunfthaus_Kirchb%C3%BChl_22.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_in_Langenthal_(2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Die_westseite_der_altstadt_wangen_an_der_aare_schweiz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rue_du_Midi,_Saint-Imier.JPG",
+  "https://commons.wikimedia.org/wiki/File:Rue_Sans-Souci,_Saint-Imier.JPG",
+  "https://commons.wikimedia.org/wiki/File:6004_-_Meiringen_-_Bahnhofstrasse.JPG",
+  "https://commons.wikimedia.org/wiki/File:Grand-Rue_%C3%A0_La_Neuveville_(2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Blick_vom_Schlossberg_auf_Laupen.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos Historisches Museum, Universität, Burgerspital, Casino, Kunstmuseum, Pauluskirche, Französische Kirche, Bundeshaus, Schloss Burgdorf, Schloss Spiez, Giessbach, Bellelay, Longines, Schloss Laupen, Schloss Büren, Rathaus Erlach, Kaufhaus Langenthal, Gasthof Bären Sumiswald, Bauernhäuser Trub und Gsteig; nur als Referenz angesehen)"
  ]
 }

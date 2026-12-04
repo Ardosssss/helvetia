@@ -27,23 +27,23 @@
    "#8c857a"
   ],
   "holz": [
-   "#4f3a2e",
+   "#4a3629",
    "#5d4535",
    "#3f2f28",
    "#6a4e3a"
   ],
   "stein": [
-   "#a8a398",
-   "#9a958b",
+   "#c9c4b8",
    "#b8b2a6",
-   "#8c877e"
+   "#a8a398",
+   "#9a958b"
   ],
   "fassaden": {
    "altes_wohnhaus": [
-    "putz",
+    "holz_dunkel",
     "putz",
     "holz_dunkel",
-    "romand",
+    "putz",
     "stein"
    ],
    "altstadt": [
@@ -51,7 +51,6 @@
     "putz",
     "stein",
     "holz_dunkel",
-    "putz",
     "altstadt"
    ],
    "holzhaus": [
@@ -61,30 +60,29 @@
     "chalet"
    ],
    "modernes_haus": [
-    "modern",
-    "modern",
-    "chalet"
+    "chalet",
+    "chalet",
+    "modern"
    ],
    "wohnblock": [
-    "wohnblock",
     "wohnblock",
     "chalet"
    ],
    "buero": "buero",
    "industrie": "industrie",
    "scheune": [
-    "scheune",
-    "scheune",
-    "holz_dunkel"
+    "holz_dunkel",
+    "holz_dunkel",
+    "scheune"
    ]
   },
   "merkmale": [
-   "Walliser Haus: Blockbau aus sonnenverbranntem, fast schwarzbraunem Lärchenholz auf weiss gekalktem Mauersockel",
+   "Walliser Haus: Blockbau aus sonnenverbranntem, fast schwarzbraunem Lärchenholz auf weiss gekalktem Mauersockel, Küchenteil oft gemauert",
    "Stadel, Speicher und Raccards auf Stelzen mit runden Mäuseplatten",
-   "Dächer aus grauen Steinplatten (Gneis), im Tal auch Ziegel und Eternit",
-   "im Rhonetal hell verputzte Steinhäuser, viele Wohnblöcke, Reben mit Trockenmauern",
-   "Oberwallis: geflammte Fensterläden (rot-weiss, grün-weiss)",
-   "Ferienorte mit grossen Chalets und Appartementhäusern (Verbier, Crans-Montana, Saas-Fee)"
+   "Dächer aus grauen Steinplatten (Gneis), heute oft Eternit oder Blech; im Tal Ziegel",
+   "Oberwallis: Läden oft rot-weiss oder grün-weiss geflammt; Unterwallis: braune, grüne oder graue Läden",
+   "Bergdörfer und Ferienorte (Verbier, Nendaz, Saas-Fee, Leukerbad, Champéry) voller Chalets mit braunen Holzbalkonen auf Betonsockel",
+   "Rhonetal-Städte haben eigene Bereiche; Profil gilt v. a. für Seitentäler und Dörfer"
   ]
  },
  "bereiche": [
@@ -92,25 +90,26 @@
    "id": "vs_sion_vieille_ville",
    "name": "Vieille ville de Sion",
    "mitte": [
-    46.234,
-    7.3598
+    46.2335,
+    7.36
    ],
-   "radius": 330,
+   "radius": 340,
    "wand": [
-    "#ebe4d4",
+    "#efe6d3",
+    "#ebe8e2",
     "#e8d9b9",
-    "#efe9dc",
     "#e5cdb2",
     "#dcd5c7",
     "#e9d39f",
-    "#e3c7b8",
-    "#d7d1c3"
+    "#e6cdc6",
+    "#d7d1c3",
+    "#dbb36e"
    ],
    "laeden": [
+    "#8b2e24",
     "#8a8f92",
-    "#4d6a48",
-    "#e6e2d8",
-    "#6b4a32"
+    "#6b4a32",
+    "#4d6a48"
    ],
    "dach": [
     "#7a7672",
@@ -369,7 +368,7 @@
     "altstadt": [
      "holz_dunkel",
      "holz_dunkel",
-     "stein"
+     "hotel"
     ],
     "holzhaus": [
      "holz_dunkel",
@@ -627,6 +626,286 @@
     "Saillon: mittelalterliches Städtchen mit Mauerring und Bayart-Turm",
     "Rebterrassen mit Trockenmauern, im Talboden Obstplantagen"
    ]
+  },
+  {
+   "id": "vs_chablais",
+   "name": "Chablais valaisan: Monthey, Collombey, Saint-Maurice",
+   "mitte": [
+    46.238,
+    6.972
+   ],
+   "radius": 4500,
+   "wand": [
+    "#ece6d8",
+    "#e6dccb",
+    "#efe9dc",
+    "#e2d3b6",
+    "#ddd7cc",
+    "#e8d2a6",
+    "#e3cfc4"
+   ],
+   "laeden": [
+    "#4d6a48",
+    "#8a8f92",
+    "#6b4a32",
+    "#e6e2d8"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6e6a66",
+    "#8a5a48",
+    "#77736c",
+    "#5f6266"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "romand",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "chalet",
+     "putz",
+     "holz_dunkel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "scheune": [
+     "scheune",
+     "scheune",
+     "stein"
+    ]
+   },
+   "merkmale": [
+    "Talstädtchen am Rhoneknie, französischsprachig",
+    "Monthey: Schloss, Place Centrale mit Bürgerhäusern des 18./19. Jh., Chemie-Industrie",
+    "Saint-Maurice: Abtei mit romanischem Turm, Grand-Rue mit Steingewänden",
+    "hell verputzte Häuser, grüne oder graue Läden, Ziegel- und Eternitdächer"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "vs_sierre_leuk",
+   "name": "Sierre/Siders, Salgesch und Leuk",
+   "mitte": [
+    46.302,
+    7.585
+   ],
+   "radius": 5500,
+   "wand": [
+    "#ece7dc",
+    "#e6dcc8",
+    "#efe8d8",
+    "#e3d5bb",
+    "#ddd7cb",
+    "#e8d4a8",
+    "#e4cfc2"
+   ],
+   "laeden": [
+    "#4d6a48",
+    "#8a8f92",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6e6a66",
+    "#77736c",
+    "#7d8286",
+    "#8a5a48",
+    "#5f6266"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "romand",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "stein",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "stein"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "industrie": "industrie",
+    "scheune": [
+     "holz_dunkel",
+     "scheune",
+     "stein"
+    ]
+   },
+   "merkmale": [
+    "Sonnenstube an der Sprachgrenze, Weinbau (Salgesch, Varen)",
+    "Sierre: Schlösser (Villa, Vidomnes, Mercier), Wohnblöcke, Alu-Werk Chippis",
+    "Leuk: Städtchen auf der Terrasse mit Bischofsschloss und Viztumsturm",
+    "hell verputzte Steinhäuser, alte Häuser mit dunklem Holzoberbau"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "vs_visp",
+   "name": "Visp und Raron (Oberwalliser Rhonetal)",
+   "mitte": [
+    46.3,
+    7.858
+   ],
+   "radius": 4800,
+   "wand": [
+    "#eeebe3",
+    "#e8dfcc",
+    "#e4d8bf",
+    "#ddd8ce",
+    "#ead6a8",
+    "#e6d1c6"
+   ],
+   "laeden": [
+    "#4d6a48",
+    "#8b2e24",
+    "#8a8f92",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6f6c67",
+    "#77736c",
+    "#7d8286",
+    "#5f6266",
+    "#8a5a48"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "industrie": "industrie",
+    "scheune": [
+     "holz_dunkel",
+     "scheune"
+    ]
+   },
+   "merkmale": [
+    "Visp: Altstadt am Kaufplatz mit zwei Kirchen, Chemiewerk Lonza",
+    "Raron: Burgkirche und Viztumsturm auf dem Felshügel",
+    "weiss und hell verputzte Häuser, Steinplatten- und Eternitdächer",
+    "Wohnblöcke der 1960er bis 1980er"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "vs_crans_montana",
+   "name": "Crans-Montana",
+   "mitte": [
+    46.311,
+    7.478
+   ],
+   "radius": 2500,
+   "wand": [
+    "#efebe3",
+    "#e6ddcc",
+    "#ddd7cc",
+    "#ece2cc"
+   ],
+   "laeden": [
+    "#6b4a32",
+    "#4d6a48",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6a6864",
+    "#5d5f63",
+    "#77736c",
+    "#7d8286"
+   ],
+   "holz": [
+    "#6a4a34",
+    "#5d4232",
+    "#7a5438",
+    "#4f3a2e"
+   ],
+   "stein": [
+    "#a8a398",
+    "#9a958b",
+    "#b8b2a6"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "hotel",
+     "chalet",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "holz_dunkel"
+    ],
+    "wohnblock": [
+     "wohnblock",
+     "chalet",
+     "wohnblock"
+    ],
+    "buero": [
+     "buero",
+     "chalet"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "chalet",
+     "modern"
+    ],
+    "industrie": "industrie",
+    "scheune": [
+     "holz_dunkel",
+     "scheune"
+    ]
+   },
+   "merkmale": [
+    "Ferienort auf dem Sonnenplateau über Sierre",
+    "grosse Appartementhäuser der 1960er/70er und Chalets mit braunen Holzbalkonen",
+    "Sanatorien und Hotels der 1900-1930er (Bella Lui)",
+    "Golfplatz, Seen"
+   ],
+   "sicherheit": "mittel"
   }
  ],
  "wahrzeichen": [
@@ -636,11 +915,11 @@
    "lon": 7.35925,
    "kgs": 7035,
    "fassade": "kirche",
-   "wand": "#aaa290",
+   "wand": "#b6aa8d",
    "laeden": null,
    "dach": "#66656a",
-   "notiz": "romanischer Glockenturm (12. Jh.) aus grau-beigem Stein mit steinernem Spitzhelm, spätgotisches Schiff aus Quadern",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07035_0007.jpg",
+   "notiz": "romanischer Glockenturm (12. Jh.) aus grau-beigem Kalkstein mit steinernem Spitzhelm, spätgotisches Schiff aus Quadern, Schieferdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kathedrale_Unserer_Lieben_Frau_Sitten_-_Notre-Dame_de_Sion.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -671,27 +950,27 @@
   },
   {
    "name": "Maison Supersaxo",
-   "lat": 46.23322,
-   "lon": 7.36012,
+   "lat": 46.23326,
+   "lon": 7.35993,
    "kgs": 7042,
    "fassade": "altstadt",
-   "wand": "#e6dccb",
+   "wand": "#ebe6dc",
    "laeden": "#8a8f92",
    "dach": "#6e6a66",
-   "notiz": "spätgotisches Patrizierhaus 1505 mit Treppenturm, hell verputzt; im Spiel Teil eines zusammengefassten Altstadtblocks",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07042_0002.jpg",
+   "notiz": "spätgotisches Patrizierhaus 1503-1505 (Rue de Conthey/Rue Supersaxo), weiss verputzt, Hof mit Arkaden und Gewänden aus grauem Tuff, Treppenturm; Punkt auf KGS-/OSM-Koordinate",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maison_Supersaxo_ext%C3%A9rieur.JPG",
    "sicherheit": "mittel"
   },
   {
-   "name": "La Majorie und Le Vidomnat (Kunstmuseum Wallis)",
+   "name": "La Majorie (Kunstmuseum Wallis)",
    "lat": 46.23435,
    "lon": 7.36129,
    "kgs": 7041,
    "fassade": "stein",
-   "wand": "#968f7f",
+   "wand": "#9e9788",
    "laeden": null,
    "dach": "#66625c",
-   "notiz": "mittelalterliche Wohntürme der bischöflichen Beamten aus grauem Bruchstein, verputzte Anbauten, Steinplattendächer",
+   "notiz": "mittelalterlicher Wohnturm der bischöflichen Meier aus grauem Bruchstein mit Anbauten, Steinplattendach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07041_0006.jpg",
    "sicherheit": "mittel"
   },
@@ -714,10 +993,10 @@
    "lon": 7.36718,
    "kgs": 7044,
    "fassade": "stein",
-   "wand": "#b3a487",
+   "wand": "#c0b292",
    "laeden": null,
    "dach": "#8c8474",
-   "notiz": "Burgruine (13. Jh.) auf dem höchsten Hügel, beigegrauer Bruchstein mit Zinnen, ohne Dach",
+   "notiz": "Burgruine (13. Jh.) auf dem höchsten Hügel, hell grau-beiger Bruchstein mit Zinnen, ohne Dach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07044_0004.jpg",
    "sicherheit": "hoch"
   },
@@ -735,41 +1014,28 @@
   },
   {
    "name": "Stockalperpalast",
-   "lat": 46.31528,
-   "lon": 7.99033,
+   "lat": 46.31515,
+   "lon": 7.99095,
    "kgs": 6661,
    "fassade": "putz",
    "wand": "#e3dfd3",
    "laeden": "#9a3328",
    "dach": "#6f6c67",
-   "notiz": "Barockpalast 1658-1678: weiss verputzt mit rot-weiss geflammten Läden, drei Türme aus grauem Bruchstein mit Zwiebelhauben, Arkadenhof, Steinplattendächer",
+   "notiz": "Barockpalast 1658-1678 von Kaspar Stockalper: weiss verputzter Hauptbau mit rot-weiss geflammten Läden, drei Türme aus grauem Bruchstein mit vergoldeten Zwiebelhauben, Arkadenhof; im Spiel ein Block (Palast, Hof und Türme), Punkt auf den OSM-Umriss «Stockalperschloss» verschoben",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06661_0012.jpg",
    "sicherheit": "hoch"
-  },
-  {
-   "name": "Wallfahrtskirche Mariä Himmelfahrt Glis",
-   "lat": 46.31062,
-   "lon": 7.97787,
-   "kgs": 6660,
-   "fassade": "kirche",
-   "wand": "#e8e4da",
-   "laeden": null,
-   "dach": "#6f6c67",
-   "notiz": "grosse Wallfahrtskirche mit Beinhaus, hell verputzt, Steinplattendach",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06660_0002.jpg",
-   "sicherheit": "tief"
   },
   {
    "name": "Pfarrkirche St. Mauritius Zermatt",
    "lat": 46.01948,
    "lon": 7.74654,
    "fassade": "kirche",
-   "wand": "#d8d3c8",
+   "wand": "#d9d5cb",
    "laeden": null,
    "dach": "#5f5e5c",
-   "notiz": "Dorfkirche 1913-1917 am Kirchplatz mit hohem Turm",
+   "notiz": "neuromanische Dorfkirche 1913-1917 am Kirchplatz: hell verputztes Schiff, hoher Turm aus grauem Naturstein mit Spitzhelm, graues Steinplatten-/Blechdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Hotel Monte Rosa",
@@ -785,13 +1051,13 @@
   },
   {
    "name": "Grand Hotel Mont Cervin Palace",
-   "lat": 46.02129,
-   "lon": 7.74735,
+   "lat": 46.02103,
+   "lon": 7.74706,
    "fassade": "hotel",
    "wand": "#e9e4d8",
    "laeden": "#4d6a48",
    "dach": "#5f5e5c",
-   "notiz": "grösstes Grandhotel Zermatts (1852) an der Bahnhofstrasse, heller Bau mit vielen Balkonen",
+   "notiz": "grösstes Grandhotel Zermatts (1852) an der Bahnhofstrasse, heller Bau mit vielen Balkonen; im Spiel ein Hotelkomplex (81x79 m), Punkt auf OSM-Hotelknoten verschoben",
    "sicherheit": "tief"
   },
   {
@@ -818,6 +1084,191 @@
    "notiz": "Herrenhaus (18. Jh.) an der Place du Manoir, heute Kunstgalerie: weiss verputzt, grüne Läden, Walmdach aus Schiefer mit Lukarnen",
    "foto": "https://commons.wikimedia.org/wiki/File:Manoir_de_la_Ville_de_Martigny_(1).jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Le Vidomnat",
+   "lat": 46.23418,
+   "lon": 7.36106,
+   "kgs": 10367,
+   "fassade": "stein",
+   "wand": "#9a968a",
+   "laeden": null,
+   "dach": "#66625c",
+   "notiz": "spätmittelalterlicher Wohnturm des Viztums neben der Majorie, grauer Bruchstein, Steinplattendach, heute Kunstmuseum",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10367_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Grand Hotel Zermatterhof",
+   "lat": 46.02003,
+   "lon": 7.74684,
+   "fassade": "hotel",
+   "wand": "#ebe5d6",
+   "laeden": null,
+   "dach": "#5f5e5c",
+   "notiz": "Grandhotel der Burgergemeinde (1879) an der Bahnhofstrasse, heller Belle-Époque-Bau mit Balkonen; Lage nach OSM-Umriss",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hôtel de Ville de Martigny",
+   "lat": 46.10084,
+   "lon": 7.07298,
+   "fassade": "laube",
+   "wand": "#cdc7b9",
+   "laeden": null,
+   "dach": "#5f6469",
+   "notiz": "Rathaus (1866) mit Arkaden im Erdgeschoss, grau-beiger Verputz mit Steingewänden, Balkon mit Fahnen; Glasfenster von Edmond Bille",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_de_ville_Martigny.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kollegium Spiritus Sanctus",
+   "lat": 46.31546,
+   "lon": 7.99234,
+   "fassade": "putz_glatt",
+   "wand": "#eceae3",
+   "laeden": null,
+   "dach": "#6f6c67",
+   "notiz": "Jesuitenkollegium (ab 1662) mit Kollegiumskirche: weiss verputzter Barockbau mit weissem Turm, graue Dächer; im Spiel ein Komplex mit den Schulbauten",
+   "foto": "https://commons.wikimedia.org/wiki/File:Brig_Kollegiumskirche.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Abbaye de Saint-Maurice",
+   "lat": 46.21954,
+   "lon": 7.00369,
+   "kgs": 7114,
+   "fassade": "kirche",
+   "wand": "#bdb096",
+   "laeden": null,
+   "dach": "#5f5e5c",
+   "notiz": "Abteikirche (Basilika) des ältesten Klosters des Abendlands: romanischer Glockenturm (11. Jh.) und Schiff aus beige-grauem Haustein; Punkt auf OSM-Umriss der Basilika",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07114_0018.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Château de Saint-Maurice",
+   "lat": 46.22335,
+   "lon": 7.00293,
+   "kgs": 7117,
+   "fassade": "stein",
+   "wand": "#b0a898",
+   "laeden": null,
+   "dach": "#5d5b58",
+   "notiz": "Schloss an der Rhonebrücke mit rundem Tour Dufour, grau-beiger Bruchstein, Kegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07117_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hospice du Grand-Saint-Bernard",
+   "lat": 45.86881,
+   "lon": 7.17071,
+   "kgs": 6649,
+   "fassade": "putz_glatt",
+   "wand": "#d3d0c8",
+   "laeden": null,
+   "dach": "#6a6864",
+   "notiz": "Hospiz der Augustiner-Chorherren auf 2469 m: grosser, schlichter Bau mit vielen kleinen Fenstern, hellgrau verputzter Stein; Punkt auf OSM-Umriss (KGS-Punkt liegt daneben)",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Altes Hospiz Simplon",
+   "lat": 46.23514,
+   "lon": 8.01545,
+   "kgs": 7030,
+   "fassade": "putz",
+   "wand": "#ebe9e2",
+   "laeden": "#8a8f92",
+   "dach": "#6a6864",
+   "notiz": "Stockalpers Hospiz (1666) beim Simplon-Pass: hoher weiss verputzter Turmbau mit Dachreiter, graues Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07030_0010.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Château Mercier",
+   "lat": 46.29413,
+   "lon": 7.52757,
+   "kgs": 7006,
+   "fassade": "stein",
+   "wand": "#b2a684",
+   "laeden": null,
+   "dach": "#6e4a3c",
+   "notiz": "historistisches Schloss (1906-1908) im Park über Sierre: Mauern aus beige-grauem Haustein, Türme mit spitzen braunroten Ziegeldächern",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07006_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Leuk (Viztumsturm)",
+   "lat": 46.31615,
+   "lon": 7.63485,
+   "kgs": 6802,
+   "fassade": "stein",
+   "wand": "#a8a297",
+   "laeden": null,
+   "dach": "#5d5b58",
+   "notiz": "mittelalterlicher Wohnturm aus grauem Bruchstein mit vier Ecktürmchen (1541), heute Rathaus",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06802_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Église de Saint-Pierre-de-Clages",
+   "lat": 46.19223,
+   "lon": 7.23738,
+   "kgs": 6682,
+   "fassade": "kirche",
+   "wand": "#a99f8c",
+   "laeden": null,
+   "dach": "#6a6864",
+   "notiz": "romanische Prioratskirche (11./12. Jh.) aus grau-braunem Bruch- und Haustein mit achteckigem Vierungsturm, Steinplattendach; Punkt auf OSM-Umriss",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Église Saint-Nicolas Hérémence",
+   "lat": 46.18041,
+   "lon": 7.40449,
+   "kgs": 10521,
+   "fassade": "kirche",
+   "wand": "#a9a8a3",
+   "laeden": null,
+   "dach": "#8f8e8a",
+   "notiz": "Betonkirche von Walter Förderer (1971), skulpturale Sichtbetonmassen in Grau",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10521_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kulmhotel Gornergrat",
+   "lat": 45.98335,
+   "lon": 7.78364,
+   "fassade": "stein",
+   "wand": "#8f8a82",
+   "laeden": null,
+   "dach": "#5f5e5c",
+   "notiz": "Berghotel (1896-1907) auf 3100 m aus grauem Naturstein mit zwei Sternwarten-Kuppeln; Punkt auf OSM-Umriss (Wikidata Q15221895)",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Les Arsenaux (Médiathèque Valais)",
+   "lat": 46.23108,
+   "lon": 7.35527,
+   "fassade": "fabrik",
+   "wand": "#ebe2cf",
+   "laeden": null,
+   "dach": "#6e6a66",
+   "notiz": "ehemaliges kantonales Zeughaus (um 1900), heute Mediathek und Staatsarchiv: lange crèmefarben verputzte Hallen mit Stichbogenfenstern, Bogen aus rotem Backstein, Sockel aus grauem Stein",
+   "foto": "https://commons.wikimedia.org/wiki/File:Les_Arsenaux_-_M%C3%A9diath%C3%A8que_Valais_-_Sion.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ancien hôpital de Sion",
+   "lat": 46.23078,
+   "lon": 7.36293,
+   "fassade": "putz",
+   "wand": "#d9ae94",
+   "laeden": "#8a8f92",
+   "dach": "#5f6266",
+   "notiz": "ehemaliges Bürgerspital (18. Jh.) an der Rue de l'Hôpital: lachsrosa verputzter Barockbau um einen Hof, graue Läden, Mansarddach aus Schiefer, rötlicher Uhrturm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ancien_h%C3%B4pital.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [

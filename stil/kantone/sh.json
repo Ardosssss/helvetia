@@ -7,16 +7,18 @@
    "#f2efe7",
    "#ebe3d0",
    "#e4d9c1",
-   "#ecdfb5",
    "#dedad0",
+   "#ecdfb5",
    "#e9d5c5",
-   "#d9c49c"
+   "#d9c49c",
+   "#e8e0d6"
   ],
   "laeden": [
-   "#5d7a4e",
    "#3f5a3a",
-   "#7f9478",
-   "#8b2e24"
+   "#8b2e24",
+   "#5d7a4e",
+   "#6b4a32",
+   "#7f9478"
   ],
   "dach": [
    "#9a6650",
@@ -36,9 +38,21 @@
    "#bdb7ab"
   ],
   "fassaden": {
-   "altes_wohnhaus": "putz",
-   "altstadt": "putz",
-   "holzhaus": "riegel",
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "riegel"
+   ],
+   "altstadt": [
+    "putz",
+    "riegel",
+    "putz"
+   ],
+   "holzhaus": [
+    "riegel",
+    "riegel",
+    "putz"
+   ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
@@ -47,8 +61,8 @@
   },
   "merkmale": [
    "Bauern- und Weinbauernhäuser mit steilen Satteldächern (Biberschwanzziegel)",
-   "viele Riegelbauten: weisser Putz, braunrote bis dunkelbraune Balken",
-   "weiss oder hell verputzte Häuser mit grünen, roten oder grauen Läden",
+   "viele Riegelbauten: weisser Putz, braunrote, rote oder graue Balken",
+   "weiss oder hell verputzte Häuser, Läden meist grün oder ochsenblutrot",
    "Trotten, Pfarrhäuser und Amtshäuser mit Treppengiebel",
    "Kirchen weiss, teils mit roten Eckquadern (Hallau)"
   ]
@@ -64,12 +78,12 @@
    "radius": 390,
    "wand": [
     "#f0ece3",
+    "#e8dcc8",
     "#ead9b0",
     "#dfa08e",
+    "#dcdcd6",
     "#e4c6bd",
     "#d9b07e",
-    "#dcdcd6",
-    "#e8dcc8",
     "#afc5d4",
     "#d3dccb"
    ],
@@ -77,18 +91,26 @@
     "#3f5a3a",
     "#8b2e24",
     "#8a8f92",
-    "#b08a3e"
+    "#6b4a32"
    ],
    "dach": [
+    "#8a5a48",
     "#7e6a62",
-    "#8a6656",
-    "#6f6260",
     "#94705e",
+    "#74574a",
     "#6e6b67"
    ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "bemalt"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "holzhaus": "altstadt",
@@ -107,12 +129,12 @@
   },
   {
    "id": "sh_stadt",
-   "name": "Schaffhausen Stadtquartiere (Steig, Emmersberg, Breite, Bahnhof, Mühlental)",
+   "name": "Stadt Schaffhausen (Steig, Breite, Emmersberg, Hochstrasse, Niklausen, Mühlental, Bahnhof)",
    "mitte": [
-    47.7005,
-    8.633
+    47.703,
+    8.6385
    ],
-   "radius": 800,
+   "radius": 2000,
    "wand": [
     "#eeebe3",
     "#e8e0cc",
@@ -136,20 +158,33 @@
     "#94705e"
    ],
    "fassaden": {
-    "altes_wohnhaus": "putz",
-    "altstadt": "gruenderzeit",
-    "holzhaus": "putz",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "riegel"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
     "industrie": "industrie",
     "modernes_haus": "modern",
-    "scheune": "putz_glatt"
+    "scheune": [
+     "scheune",
+     "putz_glatt"
+    ]
    },
    "merkmale": [
     "Villen und Stadthäuser um 1900 an Steig und Emmersberg, hell verputzt",
     "Arbeiter- und Reihenhäuser mit Läden",
-    "Wohnblöcke der Nachkriegszeit auf der Breite",
-    "Industrie im Mühlental (Georg Fischer)",
+    "Wohnblöcke der Nachkriegszeit auf Breite und Hochstrasse",
+    "Industrie im Mühlental (Georg Fischer, Backstein)",
     "Reben am Munot- und Herrenberg"
    ]
   },
@@ -176,16 +211,29 @@
     "#3f5a3a"
    ],
    "dach": [
-    "#8f7f72",
+    "#8a5e4c",
     "#7a6152",
     "#6a5246",
-    "#9c8a7c"
+    "#8f7f72"
    ],
    "fassaden": {
-    "altes_wohnhaus": "riegel",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "riegel",
+     "altstadt",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "riegel",
+     "altstadt",
+     "riegel",
+     "bemalt"
+    ],
     "holzhaus": "riegel",
-    "buero": "altstadt",
+    "buero": [
+     "altstadt",
+     "riegel"
+    ],
     "wohnblock": "altstadt",
     "scheune": "riegel",
     "industrie": "putz_glatt",
@@ -193,20 +241,20 @@
    },
    "merkmale": [
     "mittelalterliches Städtchen am Rhein, fast autofrei",
-    "viele Fachwerkhäuser mit dunkelbraunen oder roten Balken",
-    "weiss und hell verputzte Häuser mit Erkern, Läden weiss, rot oder braun",
+    "etwa die Hälfte der Häuser mit Fachwerk (dunkelbraune oder rote Balken)",
+    "weiss und hell verputzte Häuser mit grauen Erkern, Läden rot, weiss oder braun",
     "Untertor und Obertor mit Fachwerk und Zifferblatt",
-    "flache braun-graue Ziegeldächer"
+    "braunrote Ziegeldächer"
    ]
   },
   {
    "id": "sh_stein_rathausplatz",
    "name": "Rathausplatz und Understadt Stein am Rhein (bemalte Fassaden)",
    "mitte": [
-    47.6594,
-    8.8593
+    47.6593,
+    8.85945
    ],
-   "radius": 75,
+   "radius": 80,
    "wand": [
     "#e6dccf",
     "#ddd2c2",
@@ -223,8 +271,15 @@
     "#8f7f72"
    ],
    "fassaden": {
-    "altes_wohnhaus": "bemalt",
-    "altstadt": "bemalt",
+    "altes_wohnhaus": [
+     "bemalt",
+     "riegel"
+    ],
+    "altstadt": [
+     "bemalt",
+     "bemalt",
+     "riegel"
+    ],
     "buero": "bemalt",
     "wohnblock": "bemalt",
     "holzhaus": "riegel",
@@ -247,17 +302,18 @@
    "wand": [
     "#f0ede6",
     "#e9e2d9",
-    "#e3d6c5",
-    "#dcc9a2",
     "#ece1c7",
-    "#d49a7e",
-    "#e6d3c8"
+    "#e3d6c5",
+    "#e8cbc6",
+    "#e6dc9e",
+    "#cdd5de",
+    "#dcc9a2"
    ],
    "laeden": [
-    "#3f5a3a",
     "#6b4a32",
-    "#4d6a86",
-    "#7f9478"
+    "#3f5a3a",
+    "#8b2e24",
+    "#4d6a86"
    ],
    "dach": [
     "#8a4f3a",
@@ -265,28 +321,39 @@
     "#6e4c40"
    ],
    "fassaden": {
-    "altes_wohnhaus": "putz",
-    "altstadt": "putz",
-    "holzhaus": "riegel",
-    "buero": "putz",
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "altstadt",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "putz"
+    ],
+    "buero": "altstadt",
+    "wohnblock": "putz_glatt",
     "scheune": "scheune"
    },
    "merkmale": [
-    "planmässig angelegtes Städtchen mit parallelen Gassen",
-    "geschlossene Zeilen weiss verputzter Bürger- und Bauernhäuser, Läden grün, braun oder blau",
-    "verblasstes Terrakotta-Rot im Schlosshof",
-    "einzelne Riegelbauten",
-    "Obertor, Schloss Oberhof und Treppengiebel-Gemeindehaus"
+    "planmässig angelegtes Städtchen mit vier parallelen Gassen",
+    "geschlossene Zeilen weisser, hellgrauer, gelber, rosa und hellblauer Häuser",
+    "Läden braun, grün oder rot, einzelne Riegelgiebel",
+    "Obertor, Schloss Oberhof und Gemeindehaus mit Treppengiebel"
    ]
   },
   {
    "id": "sh_klettgau",
    "name": "Klettgau (Weinbaudörfer Hallau, Wilchingen, Oberhallau, Trasadingen, Gächlingen, Siblingen, Löhningen, Beringen)",
    "mitte": [
-    47.688,
-    8.503
+    47.69,
+    8.505
    ],
-   "radius": 6200,
+   "radius": 6400,
    "wand": [
     "#f1eee6",
     "#ebe2cf",
@@ -297,9 +364,9 @@
    ],
    "laeden": [
     "#3f5a3a",
+    "#8b2e24",
     "#5d7a4e",
-    "#6b4a32",
-    "#8b2e24"
+    "#6b4a32"
    ],
    "dach": [
     "#8a4f3a",
@@ -308,27 +375,39 @@
     "#5c4a3e"
    ],
    "fassaden": {
-    "altes_wohnhaus": "putz",
-    "altstadt": "putz",
-    "holzhaus": "riegel",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "riegel",
+     "putz"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
     "scheune": "scheune"
    },
    "merkmale": [
-    "Weinbauerndörfer am Fuss der Rebhänge",
+    "Weinbauerndörfer am Fuss der Rebhänge (Hallau, Wilchingen, Trasadingen, Gächlingen, Siblingen, Löhningen, Beringen)",
     "Zeilen von Wohnhaus, Trotte und Scheune unter einem Dach",
-    "viele Riegelbauten, sonst weiss oder ockerbeige verputzt",
-    "grosse Rundbogen-Kellertore",
-    "Bergkirchen in den Reben (Hallau, Neunkirch)"
+    "Riegelbauten mit braunen, grauen oder rot gestrichenen Balken, sonst weiss verputzt",
+    "Läden grün oder ochsenblutrot, grosse Rundbogen-Kellertore",
+    "Bergkirchen in den Reben (Hallau)"
    ]
   },
   {
    "id": "sh_neuhausen",
    "name": "Neuhausen am Rheinfall",
    "mitte": [
-    47.685,
-    8.613
+    47.6845,
+    8.614
    ],
-   "radius": 750,
+   "radius": 1000,
    "wand": [
     "#eeebe3",
     "#e6e0d2",
@@ -350,21 +429,278 @@
     "#6f5f5a"
    ],
    "fassaden": {
-    "altes_wohnhaus": "putz",
-    "altstadt": "gruenderzeit",
-    "holzhaus": "putz",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "riegel"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
     "industrie": "industrie",
     "modernes_haus": "modern",
-    "scheune": "putz_glatt"
+    "scheune": [
+     "scheune",
+     "putz_glatt"
+    ]
    },
    "merkmale": [
     "Industrieort (SIG, Aluminium) über dem Rheinfall",
-    "Wohnblöcke und Hochhäuser des 20. Jahrhunderts, Jugendstil-Stadthäuser",
+    "Wohnblöcke und Hochhäuser des 20. Jahrhunderts, Stadthäuser um 1900",
     "Villen am Hang (Charlottenfels, Rosenberg)",
-    "Schlössli Wörth am Rheinfallbecken"
+    "Schlössli Wörth aus Bruchstein im Rheinfallbecken"
    ]
+  },
+  {
+   "id": "sh_reiat",
+   "name": "Reiat (Thayngen, Dörflingen, Lohn, Stetten, Büttenhardt, Opfertshofen, Bibern, Hofen, Altdorf, Barzheim, Herblingen)",
+   "mitte": [
+    47.745,
+    8.7
+   ],
+   "radius": 5000,
+   "wand": [
+    "#f3f1eb",
+    "#ebe4d4",
+    "#e6dccb",
+    "#e9dcc0",
+    "#e2d2c8",
+    "#dcdad2"
+   ],
+   "laeden": [
+    "#5d7a4e",
+    "#3f5a3a",
+    "#8b2e24",
+    "#7f9478"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer auf dem Kalkplateau des Reiat",
+    "weiss verputzte Häuser mit grünen Läden (Thayngen Kirchplatz)",
+    "Riegelhäuser mit dunkelbraunem Fachwerk (Haus zum Hirzen)"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sh_randen",
+   "name": "Randen Ost (Merishausen, Bargen, Hemmental)",
+   "mitte": [
+    47.763,
+    8.598
+   ],
+   "radius": 3600,
+   "wand": [
+    "#f1eee6",
+    "#e9e2d2",
+    "#e2d8c6",
+    "#dcd8ce",
+    "#e8dcc0"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer in den Randentälern",
+    "verputzte Bauernhäuser und Riegelbauten, Läden rot oder grün"
+   ],
+   "sicherheit": "tief"
+  },
+  {
+   "id": "sh_randental",
+   "name": "Oberklettgau und Randental (Schleitheim, Beggingen)",
+   "mitte": [
+    47.755,
+    8.44
+   ],
+   "radius": 4500,
+   "wand": [
+    "#f1eee6",
+    "#ebe3d2",
+    "#e4d8c2",
+    "#dedad0",
+    "#e9dcbb"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6a4a3e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "riegel",
+     "putz"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "grosse Bauerndörfer im Randental",
+    "Riegelhäuser mit rot gestrichenem Fachwerk",
+    "weiss verputzte Häuser mit roten Läden"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sh_stein_land",
+   "name": "Oberer Kantonsteil (Ramsen, Buch, Hemishofen, Stein am Rhein ausserhalb der Altstadt)",
+   "mitte": [
+    47.69,
+    8.815
+   ],
+   "radius": 5600,
+   "wand": [
+    "#f2efe8",
+    "#ebe4d6",
+    "#e5dccb",
+    "#ede2c6",
+    "#e4d2c6",
+    "#dcdad2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#5d7a4e",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8a5440",
+    "#7a5a48",
+    "#6e5044"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "riegel",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Riegelhäuser wie am Untersee",
+    "weiss verputzte Bauernhäuser mit grünen oder roten Läden"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sh_ruedlingen",
+   "name": "Rüdlingen und Buchberg (südlicher Kantonsteil)",
+   "mitte": [
+    47.578,
+    8.566
+   ],
+   "radius": 2000,
+   "wand": [
+    "#f2efe8",
+    "#ebe3d2",
+    "#e6dac6",
+    "#ecdfbd",
+    "#e4d3c8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "riegel",
+     "putz"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Weinbauerndorf am Rheinhang über der Thurmündung",
+    "Riegelhäuser und weiss verputzte Rebbauernhäuser"
+   ],
+   "sicherheit": "tief"
   }
  ],
  "wahrzeichen": [
@@ -460,19 +796,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Haus zum Luchs",
-   "lat": 47.695127,
-   "lon": 8.632949,
-   "kgs": 4379,
-   "fassade": "putz",
-   "wand": "#eeece4",
-   "laeden": "#3f5a3a",
-   "dach": "#5e4a40",
-   "notiz": "weiss mit dunkelgrünen Läden und kleinem Erker, hohe Brandmauer (Herrenacker 9)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04379_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Haus zum Steinbock",
    "lat": 47.696759,
    "lon": 8.632526,
@@ -499,19 +822,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Kirche St. Johann",
-   "lat": 47.696443,
-   "lon": 8.636062,
-   "kgs": 4385,
-   "fassade": "kirche",
-   "wand": "#e9e6df",
-   "laeden": null,
-   "dach": "#6e5a52",
-   "notiz": "weiss verputztes Schiff mit Masswerkfenstern und grauen Eckquadern, hoher Turm aus hellem Kalkstein mit roten Zifferblättern",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04385_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Stadthaus (Haus zur Freudenquelle)",
    "lat": 47.697105,
    "lon": 8.634481,
@@ -522,19 +832,6 @@
    "dach": "#6f5a50",
    "notiz": "kräftig lachsrot mit grauen Stuck-Fensterverdachungen und dunkelgrünen Läden",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04392_0006.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Zunfthaus zur Gerberstube",
-   "lat": 47.696128,
-   "lon": 8.63856,
-   "kgs": 4393,
-   "fassade": "altstadt",
-   "wand": "#ecebe6",
-   "laeden": null,
-   "dach": "#6f5a50",
-   "notiz": "weiss mit grauen Barock-Fensterbekrönungen, Portal mit Löwen (Bachstrasse 8)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04393_0003.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -564,32 +861,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Haus zum Freudenfels",
-   "lat": 47.697378,
-   "lon": 8.635412,
-   "kgs": 4407,
-   "fassade": "altstadt",
-   "wand": "#dcd09e",
-   "laeden": null,
-   "dach": "#6f5a50",
-   "notiz": "strohgelb mit grauen Fenstergewänden, Erker und Barockportal (Safrangasse 8)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04407_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Katholische Kirche St. Maria",
-   "lat": 47.695456,
-   "lon": 8.628174,
-   "kgs": 4425,
-   "fassade": "kirche",
-   "wand": "#e4e3de",
-   "laeden": null,
-   "dach": "#5f6064",
-   "notiz": "neugotische Kirche über der Promenade, hell verputzt, Turm mit spitzem Helm",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04425_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Zunfthaus zum Rüden",
    "lat": 47.69676,
    "lon": 8.632221,
@@ -616,28 +887,15 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Doppelhaus Wasserquelle und Zieglerburg",
-   "lat": 47.696276,
-   "lon": 8.636977,
-   "kgs": 4372,
-   "fassade": "altstadt",
-   "wand": "#e0e0da",
-   "laeden": null,
-   "dach": "#6f5a50",
-   "notiz": "hellgrau-weiss, alle Fenster mit grauem Rokoko-Stuck, kleine rote Fensterdächer (Vordergasse 26/28)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04372_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Giesserei +GF+, Werk I",
    "lat": 47.703911,
    "lon": 8.629792,
    "kgs": 9040,
    "fassade": "backstein",
-   "wand": "#b0705a",
+   "wand": "#a0624a",
    "laeden": null,
    "dach": "#6b6b6b",
-   "notiz": "Backstein-Industriebau im Mühlental mit hohen Fensterbändern",
+   "notiz": "Werkhalle aus rotem Backstein im Mühlental, hohe senkrechte Fensterbänder",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09040_0001.jpg",
    "sicherheit": "hoch"
   },
@@ -655,19 +913,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Kindergarten Munothalde",
-   "lat": 47.697285,
-   "lon": 8.63848,
-   "kgs": 10872,
-   "fassade": "modern",
-   "wand": "#e6e2d6",
-   "laeden": null,
-   "dach": "#8a8a86",
-   "notiz": "flacher heller Pavillon am Munothang",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10872_0003.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Munot",
    "lat": 47.69689,
    "lon": 8.639859,
@@ -676,7 +921,7 @@
    "wand": "#c9c2ae",
    "laeden": null,
    "dach": "#6a5446",
-   "notiz": "Rundfestung (16. Jh.) aus hellem Kalk-Bruchstein, runder Turm mit Riegel-Wächterstube und Ziegeldach",
+   "notiz": "Rundfestung (16. Jh.) aus hellem Kalk-Bruchstein, runder Turm mit Riegel-Wächterstube und Ziegeldach; Punkt auf dem Rundbau (vorher auf der Mauer zum Rhein)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10160_0004.jpg",
    "sicherheit": "hoch"
   },
@@ -694,110 +939,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Ehemaliges Gasthaus Roter Ochsen",
-   "lat": 47.659303,
-   "lon": 8.859291,
-   "kgs": 4451,
-   "fassade": "bemalt",
-   "wand": "#dccfc0",
-   "laeden": null,
-   "dach": "#5a4638",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. vollständig bemalte Fassade (Szenen, Ornamente), roter Fachwerkgiebel, Erker (Rathausplatz)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04451_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Haus zum Weissen Adler",
-   "lat": 47.659405,
-   "lon": 8.859747,
-   "kgs": 4454,
-   "fassade": "bemalt",
-   "wand": "#ddd6cc",
-   "laeden": null,
-   "dach": "#5a4638",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. älteste Fassadenmalerei der Stadt (um 1520) auf hellem Grund",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04454_0002.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Haus zur Vorderen Krone",
-   "lat": 47.659248,
-   "lon": 8.859343,
-   "kgs": 4455,
-   "fassade": "riegel",
-   "wand": "#eadccd",
-   "laeden": null,
-   "dach": "#5a4638",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. hoher roter Fachwerkgiebel über bemalten Geschossen mit Erker (Rathausplatz 7)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04455_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Haus zum Lindwurm",
-   "lat": 47.660548,
-   "lon": 8.858286,
-   "kgs": 4450,
-   "fassade": "putz",
-   "wand": "#f1ebe2",
-   "laeden": "#e9e7e0",
-   "dach": "#5a4638",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weiss mit graugrünen Lisenen und Erker, helle Läden; Museum (Understadt 18)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04450_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Haus Neubu",
-   "lat": 47.659113,
-   "lon": 8.858634,
-   "kgs": 4449,
-   "fassade": "putz",
-   "wand": "#e3dfd6",
-   "laeden": "#8b2e24",
-   "dach": "#5a4638",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. hellgrau verputzt mit ochsenblutroten Fensterläden",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04449_0003.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Ehemalige Klosterkirche St. Georg",
-   "lat": 47.658915,
-   "lon": 8.860133,
-   "kgs": 4456,
-   "fassade": "kirche",
-   "wand": "#ecebe6",
-   "laeden": null,
-   "dach": "#5e4a3e",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisse Kirche mit grauen Eckquadern, schlanker Turm mit Spitzhelm",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04456_0007.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Kloster St. Georgen",
-   "lat": 47.658746,
-   "lon": 8.859995,
-   "kgs": 4448,
-   "fassade": "riegel",
-   "wand": "#efebe2",
-   "laeden": null,
-   "dach": "#6e5446",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Klosterbauten am Rhein: weisser Putz, Fachwerk, Abtei mit Treppengiebel",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04448_0013.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Kirche auf Burg",
-   "lat": 47.656623,
-   "lon": 8.858514,
-   "kgs": 4458,
-   "fassade": "kirche",
-   "wand": "#efede6",
-   "laeden": null,
-   "dach": "#5b5551",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisse Kirche im ehemaligen Römerkastell, Turm mit dunkler Zwiebelhaube",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04458_0005.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Burg Hohenklingen",
    "lat": 47.666945,
    "lon": 8.858124,
@@ -811,69 +952,17 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Gemeindehaus Neunkirch",
-   "lat": 47.690302,
-   "lon": 8.499201,
-   "kgs": 4351,
-   "fassade": "putz",
-   "wand": "#ddd2c2",
-   "laeden": "#6b4a32",
-   "dach": "#6e4c40",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. hoher Treppengiebel, grau-beiger Verputz, braune Läden",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04351_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Schloss Oberhof Neunkirch",
-   "lat": 47.690917,
-   "lon": 8.500785,
-   "kgs": 4354,
-   "fassade": "putz",
-   "wand": "#efede6",
-   "laeden": "#3f5a3a",
-   "dach": "#6e4c40",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisser Turm und Hof mit Torbogen, Ortsmuseum",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04354_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Rietmannsches Doppelhaus",
-   "lat": 47.69078,
-   "lon": 8.498065,
-   "kgs": 4357,
-   "fassade": "putz",
-   "wand": "#cbb894",
-   "laeden": "#3f5a3a",
-   "dach": "#6e4c40",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. ockerbeige mit dunkelgrünen Läden und gemaltem Wappen, rotes Scheunentor",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04357_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Obertor Neunkirch",
    "lat": 47.690339,
    "lon": 8.500974,
    "kgs": 10157,
-   "fassade": "putz",
+   "fassade": "putz_glatt",
    "wand": "#efede6",
    "laeden": null,
    "dach": "#6e4c40",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisser Torturm mit grauem Steinbogen und Zifferblatt (Stadtbefestigung)",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisser Torturm mit Spitzhelm und Dachreiter, mit grauem Steinbogen und Zifferblatt (Stadtbefestigung)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10157_0001.jpg",
    "sicherheit": "mittel"
-  },
-  {
-   "name": "Bergkirche St. Moritz Hallau",
-   "lat": 47.702426,
-   "lon": 8.461045,
-   "kgs": 4328,
-   "fassade": "kirche",
-   "wand": "#ece6e1",
-   "laeden": null,
-   "dach": "#5c442d",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisse Kirche mit roten Eckquadern und Fensterrahmen inmitten der Reben, Turm mit Zifferblättern",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04328_0007.jpg",
-   "sicherheit": "hoch"
   },
   {
    "name": "Trottenhaus Wilchingen",
@@ -889,19 +978,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Wohnhaus Bad Wilchingen",
-   "lat": 47.656737,
-   "lon": 8.484113,
-   "kgs": 4361,
-   "fassade": "putz",
-   "wand": "#eeebe3",
-   "laeden": null,
-   "dach": "#6e4c40",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weiss verputzte Baugruppe (nur Schwarzweissfoto)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04361_0001.jpg",
-   "sicherheit": "tief"
-  },
-  {
    "name": "Haus zum Hirzen Thayngen",
    "lat": 47.748124,
    "lon": 8.710178,
@@ -915,82 +991,17 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Bibermühle Ramsen",
-   "lat": 47.679815,
-   "lon": 8.804954,
-   "kgs": 4363,
-   "fassade": "putz",
-   "wand": "#efebe8",
-   "laeden": null,
-   "dach": "#7a5444",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisse Mühlen- und Wohnbauten am Rhein, Treppengiebel, Riegelhaus",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04363_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Pfarrscheune Merishausen",
-   "lat": 47.760173,
-   "lon": 8.607533,
-   "kgs": 9736,
-   "fassade": "riegel",
-   "wand": "#e6dfd0",
-   "laeden": null,
-   "dach": "#7a5444",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Fachwerkscheune neben der Kirche",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09736_0001.jpg",
-   "sicherheit": "tief"
-  },
-  {
-   "name": "Zehnten- oder Spitaltrotte Löhningen",
-   "lat": 47.700449,
-   "lon": 8.552803,
-   "kgs": 4336,
-   "fassade": "putz_glatt",
-   "wand": "#dcd8cf",
-   "laeden": null,
-   "dach": "#6f6461",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. grosse grauweiss verputzte Trotte mit mächtigem Satteldach, Rundbogentor",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04336_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Schloss Herblingen",
-   "lat": 47.733664,
-   "lon": 8.661182,
-   "kgs": 4467,
-   "fassade": "putz",
-   "wand": "#ebe8e1",
-   "laeden": null,
-   "dach": "#7a5444",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisses Schloss mit Steinturm über Herblingen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04467_0005.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Cinévox Neuhausen",
-   "lat": 47.6823,
-   "lon": 8.619242,
-   "kgs": 10892,
-   "fassade": "putz_glatt",
-   "wand": "#eeeeea",
-   "laeden": null,
-   "dach": "#8a8a86",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. weisses Wohn- und Kinohochhaus der 1950er Jahre mit Balkonen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10892_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Bahnhof Schaffhausen",
    "lat": 47.698089,
    "lon": 8.632678,
    "kgs": null,
    "fassade": "sandstein",
-   "wand": "#d2c09c",
+   "wand": "#cfc7b2",
    "laeden": null,
    "dach": "#8a5a48",
-   "notiz": "Aufnahmegebäude in gelblich-beigem Sandstein mit Rundbogenfenstern und Arkaden, Mittelbau mit Walmdach",
+   "notiz": "langes Aufnahmegebäude an den Gleisen, grau-beiger Sandstein mit Rundbogen-Arkaden, Vorbau mit Uhr",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Schaffhausen,_Vorderseite.jpg",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "Haus zur Taube (Fronwagplatz 5)",
@@ -1056,6 +1067,32 @@
    "notiz": "heller Torturm am Nordende der Vorstadt mit grossem Wandbild, Zeltdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vorstadt_from_the_south.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Villa Charlottenfels",
+   "lat": 47.690526,
+   "lon": 8.621403,
+   "kgs": 4345,
+   "fassade": "gruenderzeit",
+   "wand": "#e4dcc6",
+   "laeden": null,
+   "dach": "#7fb0a4",
+   "notiz": "Villa von Heinrich Moser (1850er): cremefarbener Neurenaissancebau mit Arkaden-Loggia, grüne Kupferdächer, gebogene Seitenflügel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Charlottenfels.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schlössli Wörth",
+   "lat": 47.677978,
+   "lon": 8.611909,
+   "kgs": null,
+   "fassade": "stein",
+   "wand": "#b39c85",
+   "laeden": "#8b2e24",
+   "dach": "#7a5e50",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus Wikidata (Q2245256), beim Ausbau prüfen. Turmhaus aus hellem Bruchstein auf der Insel im Rheinfallbecken, Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rheinfall_-_Schloss_W%C3%B6rth_IMG_3770.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -1089,6 +1126,20 @@
   "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte, nur als Referenz angesehen)",
   "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bak.bundesinventar-schuetzenswerte-ortsbilder (ISOS-Ortsbilder im Kanton)",
   "https://query.wikidata.org/ (Koordinaten der Bauten in Schaffhausen, Neuhausen, Stein am Rhein, Neunkirch, Hallau, Thayngen)",
-  "https://www.schwarzwaldportal.com/schaffhausen-munot-altstadt.html (Erkerstadt, 171 Erker)"
+  "https://www.schwarzwaldportal.com/schaffhausen-munot-altstadt.html (Erkerstadt, 171 Erker)",
+  "https://commons.wikimedia.org/wiki/File:Hauptstrasse_in_Hallau_SH_(2018).jpg",
+  "https://commons.wikimedia.org/wiki/File:RIGEL_HAUS_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Vordergasse_mit_Gemeindehaus_in_Neunkirch_SH.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hintergasse_in_Neunkirch_SH.jpg",
+  "https://commons.wikimedia.org/wiki/File:H%C3%A4user_%22Im_Egg%22_und_%22Haumesser%22_in_Beringen_SH.jpg",
+  "https://commons.wikimedia.org/wiki/File:8226_Schleitheim,_Switzerland_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Picswiss_SH-04-01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz-Buch.JPG",
+  "https://commons.wikimedia.org/wiki/File:R%C3%BCdlingen_2022-05.JPG",
+  "https://commons.wikimedia.org/wiki/File:Villa_Charlottenfels.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rheinfall_-_Schloss_W%C3%B6rth_IMG_3770.jpg",
+  "https://de.wikipedia.org/wiki/Schl%C3%B6sschen_W%C3%B6rth",
+  "ISOS: Hallau, Merishausen, Ramsen, Rüdlingen als Ortsbilder von nationaler Bedeutung (Wikipedia-Weblinks)",
+  "GWR-Gebäudekoordinaten (data/gwr_xy.npz) zur Kontrolle der KGS-Punkte, Luftbild z/SH.jpg mit Spielgrundrissen"
  ]
 }

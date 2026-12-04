@@ -1013,11 +1013,11 @@
       "lat": 46.521797,
       "lon": 6.632909,
       "kgs": 6127,
-      "fassade": "laube",
+      "fassade": "kalkstein",
       "wand": "#a9a79c",
-      "laeden": null,
+      "laeden": "#8b2e24",
       "dach": "#6f5a4e",
-      "notiz": "Rathaus 1672-75 an der Place de la Palud, Fassade aus grauer Molasse, Erdgeschoss mit Arkaden, Dachreiter mit Uhr; im Spiel jetzt ein eigenes Gebäude (50 x 51 m mit Hofflügeln)",
+      "notiz": "Rathaus 1672-75 an der Place de la Palud, Quaderfassade aus grauer Molasse, rot-weiss geflammte Läden, Erdgeschoss mit Arkaden, Dachreiter mit Uhr; im Spiel jetzt ein eigenes Gebäude (50 x 51 m mit Hofflügeln)",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06127_0002.jpg",
       "sicherheit": "mittel"
     },
@@ -1048,6 +1048,19 @@
       "sicherheit": "hoch"
     },
     {
+      "name": "Grand Hôtel Suisse-Majestic",
+      "lat": 46.435821,
+      "lon": 6.909836,
+      "kgs": null,
+      "fassade": "hotel",
+      "wand": "#e4e0d6",
+      "laeden": null,
+      "dach": "#5f6062",
+      "notiz": "Belle-Époque-Grandhotel gegenüber dem Bahnhof Montreux, hellgraue Fassade mit Balkonen, gelbe Markisen, graues Mansarddach mit Lukarnen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Hôtel_Suisse_et_Majestic_-_Montreux_01.jpg",
+      "sicherheit": "hoch"
+    },
+    {
       "name": "Château de Chillon",
       "lat": 46.413936,
       "lon": 6.927859,
@@ -1066,11 +1079,11 @@
       "lon": 6.476174,
       "kgs": 6561,
       "fassade": "backstein",
-      "wand": "#9a5a44",
+      "wand": "#a06c55",
       "laeden": null,
       "dach": "#7a5444",
-      "notiz": "spätgotische Burg um 1415-30 aus rotem Backstein (piemontesische Bauweise) mit hohem Bergfried und vier Ecktürmen",
-      "foto": "https://en.wikipedia.org/wiki/Vufflens_Castle",
+      "notiz": "spätgotische Burg um 1415-30 aus rötlichem Backstein (piemontesische Bauweise) mit hohem Bergfried und vier Ecktürmen über den Reben",
+      "foto": "https://commons.wikimedia.org/wiki/File:Château_de_Vufflens.jpg",
       "sicherheit": "mittel"
     },
     {
@@ -1200,6 +1213,18 @@
     "https://commons.wikimedia.org/wiki/File:Grand_Rue_Nyon_Schweiz.JPG",
     "https://commons.wikimedia.org/wiki/File:Rue_Cite-Derriere_in_Lausanne.jpg",
     "https://commons.wikimedia.org/wiki/File:Cully,_Switzerland_01.jpg",
-    "https://commons.wikimedia.org/wiki/File:Lausanne,_église_anglaise.JPG"
+    "https://commons.wikimedia.org/wiki/File:Lausanne,_église_anglaise.JPG",
+    "https://commons.wikimedia.org/wiki/File:Haus_Bezançon,_Echallens_VD_20221017-jag9889.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rue_du_Four_1_ff_in_Yverdon-les-Bains_(2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rue_Neuve_16_à_Ste-Croix_VD_(2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:Grand_Rue,_Château-d'Oex.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grand-Rue_7,_Moudon.JPG",
+    "https://commons.wikimedia.org/wiki/File:Route_cantonale_Lausanne_-_Genève_km_26_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Yvorne_panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:MCBA-extérieur-03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Picswiss_VD-45-20.jpg",
+    "https://commons.wikimedia.org/wiki/File:Montreux_Hôtel_Eden.JPG",
+    "https://commons.wikimedia.org/wiki/File:Château_de_Vufflens.jpg",
+    "https://montreux.ch/fileadmin/documents/commune-de-montreux.ch/pdf/Archives/Sous_la_loupe/AM_Rapp_LoupeStVincent_20250114.pdf"
   ]
 }

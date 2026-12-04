@@ -88,10 +88,10 @@
     "#ddd5c4",
     "#d5cfc2",
     "#cfc6b0",
+    "#d8c4ba",
     "#e6dcc8",
     "#c9ccbc",
     "#c1b194",
-    "#d8c4ba",
     "#e9d9b8",
     "#efe8da",
     "#d6a66c"
@@ -141,8 +141,8 @@
    },
    "merkmale": [
     "Haute-Ville auf dem Hügel um die Kathedrale Saint-Pierre: Grand-Rue, Rue de l'Hôtel-de-Ville, Bourg-de-Four",
-    "hohe, 4- bis 6-geschossige Häuser des 16.-18. Jh., im Spiel zu grossen Blöcken zusammengefasst",
-    "Verputz grau-beige, hellgrau, grünlich grau, crème, graurosa; Fassaden und Gewände aus grauer bis gelblicher Molasse",
+    "hohe, 4- bis 6-geschossige Häuser des 16.-18. Jh. in geschlossenen Zeilen, an der Rue de l'Hôtel-de-Ville und Grand-Rue Molassequader",
+    "Verputz grau-beige, hellgrau, graurosa (Rue Beauregard), grünlich grau, crème; Fassaden und Gewände aus grauer bis gelblicher Molasse",
     "Stadtpalais im französischen Klassizismus an der Rue des Granges (Quadermauerwerk, ohne Läden)",
     "am Bourg-de-Four hellgraue Fensterläden, einzelne ockerfarbene Häuser; sonst oft gar keine Läden",
     "braune Ziegeldächer, teils weit vorspringende Vordächer"
@@ -199,9 +199,9 @@
    "name": "Rues Basses, Rive, Corraterie und Rue du Rhône (Geschäftszentrum)",
    "mitte": [
     46.2036,
-    6.147
+    6.1478
    ],
-   "radius": 330,
+   "radius": 360,
    "wand": [
     "#e2d9c6",
     "#ebe5d8",
@@ -259,14 +259,15 @@
    "radius": 2200,
    "wand": [
     "#e6e3dc",
+    "#ded3bc",
     "#e5dccb",
-    "#ded3bf",
     "#ece6d9",
-    "#d3cab7",
-    "#e8d9bd",
+    "#d8c8a8",
     "#cfcabf",
+    "#e8d9bd",
+    "#d9bd80",
     "#e6d4c3",
-    "#d8c8a8"
+    "#d3cab7"
    ],
    "laeden": [
     "#a4a7a2",
@@ -285,8 +286,9 @@
     "altes_wohnhaus": [
      "gruenderzeit",
      "gruenderzeit",
-     "romand",
-     "putz_glatt"
+     "putz_glatt",
+     "putz_glatt",
+     "romand"
     ],
     "altstadt": [
      "gruenderzeit",
@@ -315,6 +317,8 @@
     "Ceinture fazyste: Boulevards und Mietshäuser nach Pariser Vorbild (1850-1900)",
     "5- bis 6-geschossige Blockrandbebauung mit Mansarddächern, Arkaden an der Rue Sismondi",
     "Fassaden weiss, hellgrau oder beige verputzt, auch Molasse und heller Kalkstein",
+    "Belle-Époque-Häuser (Saint-Jean, Champel, Eaux-Vives) crème bis ockergelb mit Erkern, Balkonen und rustiziertem Steinsockel",
+    "viele schlichte Mietshäuser 1930-1960 mit Rollläden, sandfarben bis hellgrau verputzt (Servette, Charmilles, Jonction)",
     "graue Lamellenläden, schmiedeeiserne Balkone, Stoffstoren",
     "Zink- und Schieferdächer neben braunen Ziegeln",
     "alte Fabrikhallen in Jonction und Acacias"
@@ -339,9 +343,9 @@
     "#c9b98f"
    ],
    "laeden": [
+    "#3f6e4a",
     "#4a7570",
     "#a4a7a2",
-    "#5d7a5a",
     "#c8c6be"
    ],
    "dach": [
@@ -373,7 +377,7 @@
     "Cité sarde: ab 1772 vom Königreich Sardinien nach Turiner Vorbild planmässig angelegt",
     "2- bis 3-geschossige Häuser mit Läden und Ateliers, Innenhöfe und Gärten",
     "Verputz crème, ocker, gelb, lachs und rosa, Gewände aus grauem Stein",
-    "blaugrüne und graue Fensterläden, flache braunrote Ziegeldächer",
+    "grüne, blaugrüne und graue Fensterläden, Ladenbögen im Erdgeschoss, flache braunrote Ziegeldächer",
     "Place du Marché mit Platanen, klassizistischer Temple an der Place du Temple"
    ]
   },
@@ -390,16 +394,16 @@
     "#e6dcc8",
     "#dcd9d1",
     "#ede4cf",
+    "#e0c78a",
     "#d3cbb9",
     "#e8dbb2",
-    "#e6d0c2",
-    "#dfc596"
+    "#e6d0c2"
    ],
    "laeden": [
     "#a4a7a2",
     "#d4d2ca",
-    "#6f7472",
-    "#4e6a66"
+    "#7f93a3",
+    "#4f6b4a"
    ],
    "dach": [
     "#7d8286",
@@ -437,7 +441,7 @@
    },
    "merkmale": [
     "Vorortsgemeinden: Villenquartiere der 1900-1960er, Wohnblöcke und Satellitenstädte (Le Lignon, Meyrin-Cité, Onex, Les Avanchets, Tours de Carouge)",
-    "Villen hell verputzt (weiss, crème, beige, hellgelb), graue Läden oder Rollläden",
+    "Villen und Landsitze hell verputzt (weiss, crème, beige, ockergelb), graue oder graublaue Läden, Rollläden",
     "alte Dorfkerne (Lancy, Chêne-Bourg, Vernier, Meyrin-Village) mit Genfer Bauernhäusern",
     "Industrie- und Gewerbezonen (Plan-les-Ouates, Meyrin-Satigny, La Praille)"
    ]
@@ -726,28 +730,15 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Église russe (Cathédrale de l'Exaltation-de-la-Sainte-Croix)",
-   "lat": 46.198884,
-   "lon": 6.153796,
-   "kgs": 2449,
-   "fassade": "kirche",
-   "wand": "#f1eee8",
-   "laeden": null,
-   "dach": "#c9a14a",
-   "notiz": "weisse russisch-orthodoxe Kirche (1866) mit vergoldeten Zwiebeltürmen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02449_0001.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Musée d'art et d'histoire",
-   "lat": 46.199159,
-   "lon": 6.151354,
+   "lat": 46.199222,
+   "lon": 6.151445,
    "kgs": 2473,
    "fassade": "sandstein",
    "wand": "#cfc8b8",
    "laeden": null,
    "dach": "#7d8286",
-   "notiz": "Beaux-Arts-Bau (1903-1910) aus hellem Kalkstein, Säulenfront, Skulpturengruppe über dem Portal, keine Läden",
+   "notiz": "Beaux-Arts-Bau (1903-1910) aus hellem Kalkstein um einen Innenhof, Säulenfront, Skulpturengruppe über dem Portal, keine Läden; Punkt auf dem Gebäudering",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02473_0002.jpg",
    "sicherheit": "hoch"
   },
@@ -778,8 +769,8 @@
   },
   {
    "name": "Bâtiment des Forces Motrices",
-   "lat": 46.20452,
-   "lon": 6.137273,
+   "lat": 46.204556,
+   "lon": 6.13723,
    "kgs": 2500,
    "fassade": "fabrik",
    "wand": "#dcd6c8",
@@ -791,27 +782,27 @@
   },
   {
    "name": "Poste du Mont-Blanc",
-   "lat": 46.20868,
-   "lon": 6.145297,
+   "lat": 46.208364,
+   "lon": 6.145395,
    "kgs": 2567,
    "fassade": "sandstein",
    "wand": "#e3d9c6",
    "laeden": null,
    "dach": "#6c6f72",
-   "notiz": "Hauptpost (1892) in Neorenaissance aus hellem Kalkstein, Rundbogen-Erdgeschoss, ganzer Block mit Innenhof",
+   "notiz": "Hauptpost (1892) in Neorenaissance aus hellem Kalkstein, Rundbogen-Erdgeschoss, ganzer Block mit Innenhof; Punkt auf dem Gebäudering, nicht im Hof",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02567_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Hôtel des Bergues",
-   "lat": 46.207199,
-   "lon": 6.146579,
+   "lat": 46.206982,
+   "lon": 6.146765,
    "kgs": 2489,
    "fassade": "hotel",
    "wand": "#ebe3d0",
    "laeden": null,
    "dach": "#6c6f72",
-   "notiz": "erstes Grandhotel Genfs (1834) am Quai des Bergues, cremefarbene klassizistische Fassade; im Spiel ein eigener Block mit Innenhof",
+   "notiz": "erstes Grandhotel Genfs (1834) am Quai des Bergues, cremefarbene klassizistische Fassade; Punkt auf dem Hotelbau am Quai (76x54 m)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02489_0008.jpg",
    "sicherheit": "mittel"
   },
@@ -847,12 +838,12 @@
    "lon": 6.14356,
    "kgs": 2564,
    "fassade": "sandstein",
-   "wand": "#dcd3c0",
+   "wand": "#b9b096",
    "laeden": null,
    "dach": "#7d8286",
-   "notiz": "erstes Kunstmuseum der Schweiz (1826) an der Place Neuve: klassizistischer Tempel mit korinthischer Säulenvorhalle und Giebel, heller Stein, fensterlose Wände",
-   "foto": "",
-   "sicherheit": "mittel"
+   "notiz": "erstes Kunstmuseum der Schweiz (1826) an der Place Neuve: klassizistischer Tempel mit korinthischer Säulenvorhalle und Giebel, Quader aus grau-grünlicher Molasse, fast fensterlose Wände",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_principale_du_Mus%C3%A9e_Rath.JPG",
+   "sicherheit": "hoch"
   },
   {
    "name": "Conservatoire de musique",
@@ -860,7 +851,7 @@
    "lon": 6.14272,
    "kgs": 2510,
    "fassade": "sandstein",
-   "wand": "#d8cdc3",
+   "wand": "#c9c2b4",
    "laeden": null,
    "dach": "#6f7478",
    "notiz": "Neorenaissance-Bau (1856-1858) an der Place Neuve: grau-grüne Molasse-Gliederung, blassrosa Wandfelder, Statuen, flaches Dach mit Balustrade",
@@ -882,14 +873,14 @@
   },
   {
    "name": "Collège Calvin",
-   "lat": 46.200668,
-   "lon": 6.150794,
+   "lat": 46.201035,
+   "lon": 6.150571,
    "kgs": 2446,
    "fassade": "altstadt",
    "wand": "#d6d0c4",
    "laeden": null,
    "dach": "#8a5d4a",
-   "notiz": "Schulbau der Reformation (1559-1562): hellgrau verputzt, Treppenturm, Arkaden und Aussentreppe aus Molasse, grosses Ziegeldach mit Lukarnen; Punkt auf dem L-förmigen Hauptbau",
+   "notiz": "Schulbau der Reformation (1559-1562): hellgrau verputzt, Treppenturm, Arkaden und Aussentreppe aus Molasse, grosses Ziegeldach mit Lukarnen; Punkt auf dem Flügel am KGS-Punkt (60x47 m), der zweite Flügel erhält den Altstadtstil",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02446_0001.jpg",
    "sicherheit": "mittel"
   },
@@ -905,19 +896,6 @@
    "notiz": "ehemaliges Pumpwerk (1840-1843) auf der Rhonebrücke, weiss-grau, Reihe grosser Rundbogenfenster, flaches Zinkdach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02486_0001.jpg",
    "sicherheit": "hoch"
-  },
-  {
-   "name": "Les Délices (Institut et Musée Voltaire)",
-   "lat": 46.207643,
-   "lon": 6.133516,
-   "kgs": 2460,
-   "fassade": "romand",
-   "wand": "#eeebe3",
-   "laeden": "#a4a7a1",
-   "dach": "#8c5d48",
-   "notiz": "Landhaus Voltaires (18. Jh.): weiss verputzt, hellgraue Läden, Walmdach mit braunen Ziegeln",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02460_0003.jpg",
-   "sicherheit": "mittel"
   },
   {
    "name": "Palais des Nations",
@@ -946,42 +924,113 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Château de Dardagny",
-   "lat": 46.194283,
-   "lon": 5.995251,
-   "kgs": 2431,
-   "fassade": "romand",
-   "wand": "#d2c9b6",
-   "laeden": "#c9c7be",
-   "dach": "#8f5c4a",
-   "notiz": "langgestrecktes Schloss (17./18. Jh.) mit zwei Ecktürmen und spitzen Ziegelhelmen, grau-beige verputzt, hellgraue Läden",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02431_0009.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Château du Crest (Jussy)",
-   "lat": 46.23604,
-   "lon": 6.256575,
-   "kgs": 2595,
-   "fassade": "romand",
-   "wand": "#ebe8d8",
-   "laeden": "#4e6a66",
-   "dach": "#8a6a50",
-   "notiz": "Schloss (17. Jh.) mit mehreren Türmen und spitzen Helmen, weiss verputzt, teils mit Efeu bewachsen, braune Ziegel",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02595_0006.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Temple de Chêne-Bougeries",
-   "lat": 46.197653,
-   "lon": 6.188961,
-   "kgs": 2407,
+   "name": "Synagogue Beth Yaacov",
+   "lat": 46.20278,
+   "lon": 6.14083,
    "fassade": "kirche",
-   "wand": "#d8cfb8",
+   "wand": "#d6c6b4",
    "laeden": null,
-   "dach": "#8c5d48",
-   "notiz": "reformierte Kirche (1758) mit Säulenvorhalle aus beigem Stein, Uhr im Giebel, Dachreiter",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02407_0001.jpg",
+   "dach": "#5d666e",
+   "notiz": "Synagoge (1857-1859) im maurisch-byzantinischen Stil an der Place de la Synagogue: Bänder aus beigem und blassrosa Stein, Hufeisenbogenfenster, dunkle Kuppel mit Laterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Beth_Yaacov_Place_Sud.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Temple des Pâquis",
+   "lat": 46.2116,
+   "lon": 6.14659,
+   "fassade": "kirche",
+   "wand": "#a7a59e",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "reformierte Kirche (1868) im neuromanischen Stil aus grauem Bruchstein, Rosettenfenster, hoher Mittelturm mit Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Temple_des_P%C3%A2quis_2019-05-30_(1).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Holy Trinity Church (Église anglicane)",
+   "lat": 46.20808,
+   "lon": 6.14642,
+   "fassade": "kirche",
+   "wand": "#bdbab2",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "anglikanische Kirche (1853) an der Rue du Mont-Blanc, neugotisch, hellgraue Natursteinquader, Turm mit Uhr",
+   "foto": "https://commons.wikimedia.org/wiki/File:Eglise_anglicane_07.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Église Saint-Joseph (Eaux-Vives)",
+   "lat": 46.20229,
+   "lon": 6.15558,
+   "fassade": "kirche",
+   "wand": "#b3ab9c",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "neugotische Pfarrkirche (19. Jh.) an der Place des Eaux-Vives mit hohem Turm; Steinfarbe nicht durch Foto belegt",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Église Sainte-Croix (Carouge)",
+   "lat": 46.18401,
+   "lon": 6.13983,
+   "fassade": "kirche",
+   "wand": "#e6c9a0",
+   "laeden": null,
+   "dach": "#94604a",
+   "notiz": "katholische Hauptkirche der Cité sarde (18./19. Jh.): hell ockergelb verputzt, weisse Gliederungen, Glockenturm über der Fassade",
+   "foto": "https://commons.wikimedia.org/wiki/File:Carouge-Eglise-2009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Tour d'Hermance",
+   "lat": 46.30079,
+   "lon": 6.24557,
+   "fassade": "stein",
+   "wand": "#b3a080",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "runder Bergfried (13. Jh.) auf einer Anhöhe über dem Bourg-Dessous, beige-grauer Bruchstein, oben flach mit Fahnenmast, Rest der Befestigung",
+   "foto": "https://commons.wikimedia.org/wiki/File:2007-Hermance-Tour.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Globe de la science et de l'innovation (CERN)",
+   "lat": 46.2339,
+   "lon": 6.05583,
+   "fassade": "holz_dunkel",
+   "wand": "#6a4e34",
+   "laeden": null,
+   "dach": "#6a4e34",
+   "notiz": "Holzkugel (27 m hoch, 40 m Durchmesser) aus braunem Brettschichtholz vor dem CERN in Meyrin",
+   "foto": "https://commons.wikimedia.org/wiki/File:Globe_of_Science_and_Innovation,_Cern.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hôtel de Ville et Tour Baudet",
+   "lat": 46.20103,
+   "lon": 6.146852,
+   "kgs": 2451,
+   "fassade": "sandstein",
+   "wand": "#cdbf9f",
+   "laeden": null,
+   "dach": "#7d6155",
+   "notiz": "Rathaus (15.-17. Jh.) an der Rue de l'Hôtel-de-Ville: Quader aus gelblich-grauer Molasse, Innenhof mit Arkaden und Rampe, Tour Baudet aus Bruchstein; nach der Aufteilung ein eigenes Haus (57x64 m)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02451_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ancien Arsenal",
+   "lat": 46.200997,
+   "lon": 6.14706,
+   "kgs": 2436,
+   "fassade": "laube",
+   "wand": "#b8ad98",
+   "laeden": null,
+   "dach": "#7d6155",
+   "notiz": "ehemalige Kornhalle und Arsenal gegenüber dem Rathaus: offene Rundbogenarkaden mit Mosaiken und Kanonen im Erdgeschoss, darüber graue Molassequader, Ziegeldach mit Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02436_0001.jpg",
    "sicherheit": "mittel"
   }
  ],
@@ -1006,6 +1055,44 @@
   "https://commons.wikimedia.org/wiki/File:Place_du_Bourg_de_Four_Geneve.JPG",
   "https://commons.wikimedia.org/wiki/File:G7-GE-13juin26-075-GrandRue.jpg",
   "https://commons.wikimedia.org/wiki/File:Vieille-ville_Geneve.jpg",
-  "https://commons.wikimedia.org/wiki/File:Rue_de_la_Fontaine_and_Place_de_Longemalle_in_Geneva,_D.jpg"
+  "https://commons.wikimedia.org/wiki/File:Rue_de_la_Fontaine_and_Place_de_Longemalle_in_Geneva,_D.jpg",
+  "https://commons.wikimedia.org/wiki/File:Genf_54_Grand-Rue.JPG",
+  "https://commons.wikimedia.org/wiki/File:Rue_de_l%27H%C3%B4tel-de-Ville,_Stra%C3%9Fe_in_Genf_2010-06-30.jpg",
+  "https://commons.wikimedia.org/wiki/File:Maison,_chemin_de_la_C%C3%B4te,_Dardagny_(11).jpg",
+  "https://commons.wikimedia.org/wiki/File:Maison,_route_du_Mandement,_Dardagny_(3).jpg",
+  "https://commons.wikimedia.org/wiki/File:Chemin_de_la_C%C3%B4te,_Dardagny.jpg",
+  "https://commons.wikimedia.org/wiki/File:Village_@_Russin_(50896756708).jpg",
+  "https://commons.wikimedia.org/wiki/File:Suisse,_Hermance,_Rue_Centrale_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Suisse,_Hermance,_rue_du_Nord_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Suisse,_Hermance,_Le_mestral_soit_l_actuelle_Mairie_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Mairie-Jussy-1.jpg",
+  "https://hls-dhs-dss.ch/fr/articles/002907/ (Hermance)",
+  "https://www.wikidata.org (Koordinaten Palais des Nations, Musée Ariana, Kirchen der Stadt)",
+  "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_principale_du_Mus%C3%A9e_Rath.JPG",
+  "https://commons.wikimedia.org/wiki/File:Beth_Yaacov_Place_Sud.JPG",
+  "https://commons.wikimedia.org/wiki/File:Temple_des_P%C3%A2quis_2019-05-30_(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:Eglise_anglicane_07.jpg",
+  "https://commons.wikimedia.org/wiki/File:Church_geneva.jpg",
+  "https://commons.wikimedia.org/wiki/File:Carouge-Eglise-2009.jpg",
+  "https://commons.wikimedia.org/wiki/File:Temple_unique,_%C3%89glise_du_Sacr%C3%A9_C%C5%93ur_%C3%A0_Gen%C3%A8ve_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Fran%C3%A7ois_de_Sales,_septembre_2020_03.jpg",
+  "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_temple_Eaux-Vives_03.jpg",
+  "https://commons.wikimedia.org/wiki/File:Temple-de-Jussy-1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Temple_de_Dardagny,_fa%C3%A7ade_nord.jpg",
+  "https://commons.wikimedia.org/wiki/File:Suisse,_Hermance,Eglise_et_la_Tour_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rue_de_Saint-Jean_(Gen%C3%A8ve).JPG",
+  "https://commons.wikimedia.org/wiki/File:Rue_Lamartine-L1002502.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rue_Madame-de-Stael-L1002514.jpg",
+  "https://commons.wikimedia.org/wiki/File:Les_P%C3%A2quis_-_Gen%C3%A8ve_(avril_2018)_-_1.JPG",
+  "https://commons.wikimedia.org/wiki/File:Image_de_Carouge_(Suisse)_en_ao%C3%BBt_2018_-_9.JPG",
+  "https://commons.wikimedia.org/wiki/File:Image_de_Carouge_(Suisse)_en_ao%C3%BBt_2018_-_1.JPG",
+  "https://commons.wikimedia.org/wiki/File:Carouge_(51320527339).jpg",
+  "https://commons.wikimedia.org/wiki/File:Barre_et_grande_tour,_cit%C3%A9_du_Lignon,_7_septembre_2013.JPG",
+  "https://commons.wikimedia.org/wiki/File:Villa_Sarasin_Le_Grand-Saconnex_2019_1Y7A5010.jpg",
+  "https://commons.wikimedia.org/wiki/File:%C3%89cole_du_vieux_village_d%27Onex_-_JeP_2022_-_Fa%C3%A7ade_04.jpg",
+  "https://commons.wikimedia.org/wiki/File:Mairie-de-Troinex-1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Avully-Mairie-2009.jpg",
+  "https://commons.wikimedia.org/wiki/File:Versoix_-_Route_de_Suisse_103a.jpg",
+  "https://commons.wikimedia.org/wiki/File:2007-Hermance-Tour.jpg"
  ]
 }

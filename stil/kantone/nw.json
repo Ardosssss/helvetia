@@ -3,11 +3,39 @@
   "name": "Nidwalden",
   "kanton": "NW",
   "profil": {
-    "wand": ["#f1efe9", "#ece8df", "#f3ead3", "#e7e4dd", "#efe4c7", "#ddd6c9", "#f0ece3", "#e9dfcb"],
-    "holz": ["#5f4634", "#6b5441", "#776a55", "#8a7556"],
-    "stein": ["#e4e0d7", "#d9d4ca"],
-    "laeden": ["#3f5a3a", "#5d7a4e", "#8a8f92", "#8b2e24"],
-    "dach": ["#7a4f3e", "#6b4f42", "#8c5a46", "#5d4c45", "#6e6c6a"],
+    "wand": [
+      "#f1efe9",
+      "#ece8df",
+      "#f3ead3",
+      "#e7e4dd",
+      "#efe4c7",
+      "#ddd6c9",
+      "#f0ece3",
+      "#e9dfcb"
+    ],
+    "holz": [
+      "#5f4634",
+      "#6b5441",
+      "#776a55",
+      "#8a7556"
+    ],
+    "stein": [
+      "#e4e0d7",
+      "#d9d4ca"
+    ],
+    "laeden": [
+      "#3f5a3a",
+      "#5d7a4e",
+      "#8a8f92",
+      "#8b2e24"
+    ],
+    "dach": [
+      "#7a4f3e",
+      "#6b4f42",
+      "#8c5a46",
+      "#5d4c45",
+      "#6e6c6a"
+    ],
     "fassaden": {
       "altes_wohnhaus": "putz",
       "altstadt": "putz",
@@ -30,11 +58,31 @@
     {
       "id": "nw_stans_dorfkern",
       "name": "Stans Dorfplatz und Dorfkern",
-      "mitte": [46.9565, 8.366],
+      "mitte": [
+        46.9565,
+        8.366
+      ],
       "radius": 200,
-      "wand": ["#f2f0eb", "#eeebe4", "#f4ecd6", "#e8e5e0", "#efe4c4", "#f1ede4"],
-      "laeden": ["#3f5a3a", "#6b6461", "#5d7a4e", "#8b2e24"],
-      "dach": ["#8f5a46", "#6c4c41", "#7a5244", "#5e4a42"],
+      "wand": [
+        "#f2f0eb",
+        "#eeebe4",
+        "#f4ecd6",
+        "#e8e5e0",
+        "#efe4c4",
+        "#f1ede4"
+      ],
+      "laeden": [
+        "#3f5a3a",
+        "#6b6461",
+        "#5d7a4e",
+        "#8b2e24"
+      ],
+      "dach": [
+        "#8f5a46",
+        "#6c4c41",
+        "#7a5244",
+        "#5e4a42"
+      ],
       "fassaden": {
         "altes_wohnhaus": "putz",
         "altstadt": "altstadt",
@@ -51,11 +99,34 @@
     {
       "id": "nw_stans",
       "name": "Stans",
-      "mitte": [46.9579, 8.3659],
+      "mitte": [
+        46.9579,
+        8.3659
+      ],
       "radius": 1100,
-      "wand": ["#f1efe9", "#eae6dd", "#f2e8d0", "#e5e2db", "#dcd5c7", "#efe2c3", "#f0ebe1", "#e8e0cf"],
-      "laeden": ["#3f5a3a", "#8a8f92", "#8b2e24", "#e9e7e0"],
-      "dach": ["#7f5545", "#6c4c41", "#5f5552", "#8c5a45", "#6e6c6a"],
+      "wand": [
+        "#f1efe9",
+        "#eae6dd",
+        "#f2e8d0",
+        "#e5e2db",
+        "#dcd5c7",
+        "#efe2c3",
+        "#f0ebe1",
+        "#e8e0cf"
+      ],
+      "laeden": [
+        "#3f5a3a",
+        "#8a8f92",
+        "#8b2e24",
+        "#e9e7e0"
+      ],
+      "dach": [
+        "#7f5545",
+        "#6c4c41",
+        "#5f5552",
+        "#8c5a45",
+        "#6e6c6a"
+      ],
       "fassaden": {
         "altes_wohnhaus": "putz",
         "altstadt": "putz",
@@ -75,11 +146,26 @@
     {
       "id": "nw_buergenstock",
       "name": "Bürgenstock Resort",
-      "mitte": [46.9966, 8.38],
+      "mitte": [
+        46.9966,
+        8.38
+      ],
       "radius": 450,
-      "wand": ["#e6e0d1", "#ede9df", "#f0eee8", "#d8d2c4", "#cfc8b9"],
-      "laeden": ["#8a8f92"],
-      "dach": ["#474d55", "#5a5e63", "#6b5a50"],
+      "wand": [
+        "#e6e0d1",
+        "#ede9df",
+        "#f0eee8",
+        "#d8d2c4",
+        "#cfc8b9"
+      ],
+      "laeden": [
+        "#8a8f92"
+      ],
+      "dach": [
+        "#474d55",
+        "#5a5e63",
+        "#6b5a50"
+      ],
       "fassaden": {
         "altstadt": "hotel",
         "altes_wohnhaus": "putz",
@@ -97,11 +183,30 @@
     {
       "id": "nw_hergiswil",
       "name": "Hergiswil",
-      "mitte": [46.9838, 8.31],
+      "mitte": [
+        46.9838,
+        8.31
+      ],
       "radius": 800,
-      "wand": ["#efebe2", "#e8dfcb", "#f1efe9", "#e2dccf", "#ece6d8", "#f2ece0"],
-      "laeden": ["#8b2e24", "#3f5a3a", "#8a8f92"],
-      "dach": ["#6e5a50", "#7a4f3e", "#5e5450", "#6e6c6a"],
+      "wand": [
+        "#efebe2",
+        "#e8dfcb",
+        "#f1efe9",
+        "#e2dccf",
+        "#ece6d8",
+        "#f2ece0"
+      ],
+      "laeden": [
+        "#8b2e24",
+        "#3f5a3a",
+        "#8a8f92"
+      ],
+      "dach": [
+        "#6e5a50",
+        "#7a4f3e",
+        "#5e5450",
+        "#6e6c6a"
+      ],
       "fassaden": {
         "altes_wohnhaus": "putz",
         "altstadt": "putz",
@@ -118,11 +223,30 @@
     {
       "id": "nw_emmetten",
       "name": "Emmetten",
-      "mitte": [46.9566, 8.5165],
+      "mitte": [
+        46.9566,
+        8.5165
+      ],
       "radius": 700,
-      "wand": ["#d8d3ca", "#ebe8e1", "#cfc6ba", "#e6dfd0", "#f0eee8", "#e2ddd3"],
-      "laeden": ["#6e2a30", "#8b2e24", "#3f5a3a"],
-      "dach": ["#4f4642", "#6a5a50", "#6e6c6a", "#7a4f3e"],
+      "wand": [
+        "#d8d3ca",
+        "#ebe8e1",
+        "#cfc6ba",
+        "#e6dfd0",
+        "#f0eee8",
+        "#e2ddd3"
+      ],
+      "laeden": [
+        "#6e2a30",
+        "#8b2e24",
+        "#3f5a3a"
+      ],
+      "dach": [
+        "#4f4642",
+        "#6a5a50",
+        "#6e6c6a",
+        "#7a4f3e"
+      ],
       "fassaden": {
         "altes_wohnhaus": "putz",
         "altstadt": "putz",
@@ -229,17 +353,17 @@
       "sicherheit": "hoch"
     },
     {
-      "name": "Gasthaus Linde, Dorfplatz Stans",
-      "lat": 46.95672,
-      "lon": 8.366425,
-      "kgs": null,
+      "name": "Gasthaus Linde (Hugsches Haus), Dorfplatz Stans",
+      "lat": 46.956763,
+      "lon": 8.366321,
+      "kgs": 4210,
       "fassade": "putz",
       "wand": "#efeeea",
       "laeden": "#3f5a3a",
       "dach": "#985e4b",
-      "notiz": "Grosses weisses Giebelhaus am Dorfplatz (Dorfplatz 7) mit Schriftzug Gasthaus Linde, dunkelgrüne Läden, geschweifte Fensterverdachungen, rotbraunes Ziegeldach. Lage aus den Fotos erschlossen (Ostseite des Platzes, südlich von Haus Krone). Koordinate: Mitte des vermuteten Spielgebäudes. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
+      "notiz": "Grosses weisses Giebelhaus am Dorfplatz (Dorfplatz 7, KGS B «Hugsches Haus») mit Schriftzug Gasthaus Linde, dunkelgrüne Läden, geschweifte Quergiebel, rotbraunes Ziegeldach. Koordinate: Kulturgüterliste Stans; liegt auf dem Spielgebäude 31x28 m (geprüft).",
       "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_02.jpg",
-      "sicherheit": "tief"
+      "sicherheit": "hoch"
     },
     {
       "name": "Kapuzinerinnenkloster St. Klara, Stans",

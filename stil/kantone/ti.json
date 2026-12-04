@@ -68,10 +68,11 @@
    ]
   },
   "merkmale": [
+   "Kantonsprofil gilt v. a. für Luganese, Malcantone, Capriasca, Riviera, Piano di Magadino, Gambarogno und Seeorte (Ascona, Brissago, Gandria): farbiger Verputz, dazu Steinhäuser",
    "Tiefland und Seeufer: farbig verputzte Häuser in Ocker, Gelb, Rosa und Lachs, grüne oder graue Persiane, Loggien, Balkone mit Eisengeländern",
    "Taldörfer (Sopraceneri): Rustici und Häuser aus grauem Gneis-Bruchstein, Dächer aus Steinplatten (piode)",
    "im Tiefland Mönch-Nonnen-Ziegel (coppi), gealtertes Terrakotta",
-   "Kirchen und Oratorien hell verputzt, romanische oder barocke Campanili",
+   "Kirchen und Oratorien meist hell verputzt; romanische Kirchen aus grauem Stein (San Biagio, San Vittore, San Nicolao)",
    "Tessiner Schule: Sichtbeton, Backstein, Flachdächer (Botta, Snozzi, Galfetti)",
    "viele Wohnblöcke 1960-1990 in Lugano, Locarno und Bellinzona"
   ]
@@ -87,13 +88,14 @@
    "radius": 380,
    "wand": [
     "#e8d3a8",
-    "#efe6d6",
-    "#eddac8",
     "#e2bf8c",
+    "#efe6d6",
+    "#d9ab68",
+    "#eddac8",
     "#e6c2ae",
     "#d9d3c7",
     "#dba987",
-    "#e9dcb5"
+    "#c9c2b4"
    ],
    "laeden": [
     "#3f5b3c",
@@ -115,8 +117,10 @@
      "mediterran"
     ],
     "wohnblock": [
-     "altstadt",
-     "putz_glatt"
+     "putz_glatt",
+     "putz_glatt",
+     "wohnblock",
+     "altstadt"
     ],
     "buero": [
      "altstadt",
@@ -128,11 +132,11 @@
     "scheune": "stein"
    },
    "merkmale": [
-    "Altstadt zwischen Castel Grande und Montebello, von der Murata umschlossen",
-    "drei- bis viergeschossige Bürgerhäuser in Ocker, Gelb, Rosa und Hellgrau",
+    "Altstadt zwischen Castelgrande und Montebello, von der Murata umschlossen",
+    "drei- bis viergeschossige Bürgerhäuser in Ockergelb, Sand, Pfirsich, Rosa und Hellgrau, einzelne kräftig ockergelb",
     "Balkone mit schmiedeeisernen Geländern, grüne und graue Läden",
-    "Piazza Collegiata, Piazza Nosetto mit Palazzo Civico",
-    "Dächer aus Mönch-Nonnen-Ziegeln"
+    "Piazza Collegiata, Piazza Nosetto mit Palazzo Civico aus grauem Granit, Piazza Indipendenza",
+    "Dächer aus Mönch-Nonnen-Ziegeln, vereinzelt Steinplatten"
    ]
   },
   {
@@ -144,15 +148,15 @@
    ],
    "radius": 420,
    "wand": [
-    "#eadbb9",
-    "#f0e9dc",
-    "#e4bf8a",
-    "#e0d2c8",
-    "#e7c3b0",
+    "#e8d3a3",
+    "#e6c08c",
+    "#efe7d8",
+    "#e2b8a2",
+    "#d9a49a",
     "#d8d1c3",
+    "#ead9b0",
     "#d9a684",
-    "#ead6a0",
-    "#c6876a"
+    "#c98d78"
    ],
    "laeden": [
     "#3f5b3c",
@@ -178,8 +182,9 @@
      "mediterran"
     ],
     "wohnblock": [
-     "altstadt",
-     "putz_glatt"
+     "putz_glatt",
+     "wohnblock",
+     "altstadt"
     ],
     "buero": [
      "altstadt",
@@ -191,11 +196,17 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "Via Nassa und Via Pessina mit Arkaden (portici) und Läden",
-    "vier- bis sechsgeschossige Palazzi in Ocker, Gelb, Rosa und Weiss",
-    "Piazza della Riforma mit klassizistischem Palazzo Civico",
-    "Kathedrale San Lorenzo mit heller Renaissancefassade über der Altstadt",
+    "Via Nassa, Via Pessina, Via Luvini mit Arkaden (portici) auf Granitsäulen, darüber farbiger Verputz",
+    "vier- bis sechsgeschossige Palazzi in Sandgelb, Ocker, Rosa, Lachs und Weiss",
+    "Piazza della Riforma mit klassizistischem, ockergelbem Palazzo Civico",
+    "Kathedrale San Lorenzo mit heller Marmorfassade über der Altstadt",
     "Belle-Epoque-Häuser an der Riva"
+   ],
+   "stein": [
+    "#e0c79a",
+    "#dcb9a6",
+    "#d9d2c4",
+    "#b9b4aa"
    ]
   },
   {
@@ -268,12 +279,13 @@
    "wand": [
     "#e9d4a6",
     "#efe6d6",
+    "#ddd2b8",
     "#e8c9c0",
     "#e3b98a",
     "#d8d1c4",
     "#cfd3bb",
     "#efe0b8",
-    "#c98a6c"
+    "#cba28f"
    ],
    "laeden": [
     "#3f5b3c",
@@ -298,8 +310,10 @@
      "mediterran"
     ],
     "wohnblock": [
-     "altstadt",
-     "putz_glatt"
+     "putz_glatt",
+     "putz_glatt",
+     "wohnblock",
+     "altstadt"
     ],
     "buero": [
      "altstadt",
@@ -328,10 +342,10 @@
    "wand": [
     "#e9c9c0",
     "#e8d29e",
-    "#ecebe6",
+    "#e6e1d6",
+    "#ddd2b1",
     "#cfd3bb",
-    "#e3d6b8",
-    "#b0503e"
+    "#d99a84"
    ],
    "laeden": [
     "#3f5b3c",
@@ -365,19 +379,26 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "lange Platzwand mit Arkaden (portici) im Erdgeschoss",
-    "drei- bis viergeschossige Häuser in warmen Putzfarben",
+    "lange Platzwand mit Arkaden (portici) im Erdgeschoss, lombardische Häuser",
+    "drei- bis viergeschossige Häuser in Rosa, Gelb, Creme und Grauweiss",
     "Pflaster aus Flusskieseln, Schauplatz des Filmfestivals"
+   ],
+   "stein": [
+    "#e8d29e",
+    "#e9c9c0",
+    "#e6e1d6",
+    "#ddd2b1",
+    "#cfd3bb"
    ]
   },
   {
    "id": "ti_valli_locarnesi",
-   "name": "Valle Maggia, Lavizzara, Bavona, Onsernone, Verzasca (Steindörfer)",
+   "name": "Valle Maggia, Lavizzara, Bavona, Rovana, Onsernone, Centovalli, Verzasca (Steindörfer)",
    "mitte": [
-    46.33,
-    8.66
+    46.325,
+    8.61
    ],
-   "radius": 16500,
+   "radius": 20300,
    "wand": [
     "#d9d4ca",
     "#e8e2d6",
@@ -444,6 +465,8 @@
     "Kirchen und Kapellen weiss verputzt, Campanili aus Stein",
     "Val Bavona: Steindörfer zwischen Felsblöcken (Foroglio, Sonlerto)",
     "Verzasca: Lavertezzo, Corippo, Sonogno - Steinhäuser mit Holzlauben",
+    "Centovalli und Onsernone: Steindörfer am Hang (Intragna, Rasa, Comologno)",
+    "Cevio: Pretorio mit gemalten Landvogtwappen",
     "Bosco Gurin: Walserhäuser aus dunklem Holz auf Steinsockel"
    ]
   },
@@ -451,10 +474,10 @@
    "id": "ti_alto_ticino",
    "name": "Leventina, Blenio, Bedretto (Stein- und Holzhäuser)",
    "mitte": [
-    46.51,
-    8.74
+    46.5,
+    8.76
    ],
-   "radius": 19000,
+   "radius": 21000,
    "wand": [
     "#e8e2d6",
     "#d9d4ca",
@@ -500,9 +523,9 @@
     ],
     "holzhaus": [
      "holz_dunkel",
+     "chalet",
      "stein",
      "holz_dunkel",
-     "stein",
      "putz"
     ],
     "scheune": [
@@ -516,11 +539,11 @@
     "industrie": "industrie"
    },
    "merkmale": [
-    "Blockbauten aus dunklem Lärchenholz auf gemauertem Sockel (Bedretto, Quinto, oberes Blenio)",
+    "Blockbauten aus dunklem Lärchenholz auf weiss verputztem oder gemauertem Sockel (Casa Selvini Faido, Bedretto, Quinto, oberes Blenio)",
     "Steinhäuser, weiss oder grau verputzte Häuser mit Holzläden",
     "Ställe und Heustadel aus Holz auf Steinsockel",
     "Dächer aus Gneisplatten oder grauem Blech/Eternit",
-    "romanische Kirchen (Giornico San Nicolao, Negrentino)"
+    "romanische Steinkirchen (Giornico San Nicolao, Negrentino), Pretorio Lottigna mit gemalten Wappen"
    ]
   },
   {
@@ -532,11 +555,11 @@
    ],
    "radius": 9000,
    "wand": [
-    "#e6c48e",
     "#ecdcb8",
+    "#e6c48e",
+    "#efe9de",
     "#e3b49a",
     "#d9a07a",
-    "#efe6d6",
     "#e8d29a",
     "#c98f6e",
     "#d8d2c6"
@@ -581,10 +604,225 @@
    },
    "merkmale": [
     "lombardische Bauernhäuser mit Innenhöfen (corti) und Loggien",
-    "kräftige Putzfarben: Ocker, Gelb, Rosa, Ziegelrot, grüne Läden",
+    "Ocker, Gelb, Rosa, Ziegelrot, grüne Läden; Palazzi in Mendrisio weiss oder hell mit grauen Steineinfassungen",
     "rote Mönch-Nonnen-Ziegeldächer",
     "Mendrisio (Magnifico Borgo) mit Palazzi, Weinbaudörfer",
-    "Valle di Muggio: Steinhäuser"
+    "Valle di Muggio und Meride: Steinhäuser und verputzte Häuser",
+    "Riva San Vitale: Baptisterium aus Bruchstein"
+   ]
+  },
+  {
+   "id": "ti_castelgrande",
+   "name": "Castelgrande Bellinzona (Burghügel)",
+   "mitte": [
+    46.1928,
+    9.0222
+   ],
+   "radius": 60,
+   "wand": [
+    "#dcdad3",
+    "#cfccc4",
+    "#b5b1a8"
+   ],
+   "laeden": [
+    "#6a4a33"
+   ],
+   "dach": [
+    "#6f6d69",
+    "#77746e",
+    "#5f5d59"
+   ],
+   "stein": [
+    "#cfccc4",
+    "#a3a19a",
+    "#b5b1a8",
+    "#8f8378"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "stein",
+    "altstadt": "stein",
+    "holzhaus": "stein",
+    "modernes_haus": "stein",
+    "wohnblock": "stein",
+    "buero": "stein",
+    "industrie": "stein",
+    "scheune": "stein"
+   },
+   "merkmale": [
+    "Burgbauten weiss bis hellgrau verputzt, Türme und Mauern aus grauem Bruchstein",
+    "Torre Bianca und Torre Nera",
+    "Umbau durch Aurelio Galfetti (1980-1991)"
+   ]
+  },
+  {
+   "id": "ti_montebello",
+   "name": "Castello di Montebello",
+   "mitte": [
+    46.19128,
+    9.0266
+   ],
+   "radius": 45,
+   "wand": [
+    "#b5ad9f",
+    "#a39a8c"
+   ],
+   "laeden": [
+    "#6a4a33"
+   ],
+   "dach": [
+    "#6f6d69",
+    "#77746e",
+    "#5f5d59"
+   ],
+   "stein": [
+    "#978c7e",
+    "#a39a8c",
+    "#8a8174"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "stein",
+    "altstadt": "stein",
+    "holzhaus": "stein",
+    "modernes_haus": "stein",
+    "wohnblock": "stein",
+    "buero": "stein",
+    "industrie": "stein",
+    "scheune": "stein"
+   },
+   "merkmale": [
+    "Burg mit Schwalbenschwanzzinnen, graues Bruchsteinmauerwerk",
+    "Bergfried und Palas in der Mitte des Mauerrings"
+   ]
+  },
+  {
+   "id": "ti_bellinzona_stadt",
+   "name": "Bellinzona Stadt (Viale Stazione, Ravecchia, Daro, San Giovanni)",
+   "mitte": [
+    46.1925,
+    9.0215
+   ],
+   "radius": 1500,
+   "wand": [
+    "#ecdcb8",
+    "#efe7da",
+    "#e6c48e",
+    "#e8c6b2",
+    "#d9d4c8",
+    "#dcae86",
+    "#e9d9a6",
+    "#c9c2b4"
+   ],
+   "laeden": [
+    "#3f5b3c",
+    "#7f8789",
+    "#5f7a55",
+    "#6a4a33"
+   ],
+   "dach": [
+    "#8e5e4a",
+    "#9b6a52",
+    "#74787b",
+    "#6f6d69"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "mediterran",
+     "mediterran",
+     "putz",
+     "putz_glatt",
+     "stein"
+    ],
+    "altstadt": [
+     "mediterran",
+     "gruenderzeit",
+     "altstadt",
+     "stein"
+    ],
+    "holzhaus": [
+     "stein",
+     "mediterran",
+     "putz"
+    ],
+    "scheune": [
+     "stein",
+     "stein",
+     "scheune"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Viale Stazione mit Liberty-Palazzi um 1900, Villen in Pastellfarben",
+    "alte Dorfkerne Ravecchia, Daro, Artore: Stein- und verputzte Häuser",
+    "Wohnblöcke 1960-1990, Bauten der Tessiner Schule (Galfetti, Snozzi)",
+    "Officine FFS im Norden"
+   ]
+  },
+  {
+   "id": "ti_locarno_stadt",
+   "name": "Locarno Stadt (Quartiere Nuovo, Muralto, Minusio, Solduno)",
+   "mitte": [
+    46.169,
+    8.7965
+   ],
+   "radius": 1600,
+   "wand": [
+    "#efe6d6",
+    "#e9d4a6",
+    "#e8c9c0",
+    "#ecdcb8",
+    "#e3b98a",
+    "#d8d1c4",
+    "#e6e1d6",
+    "#d9a07a"
+   ],
+   "laeden": [
+    "#3f5b3c",
+    "#7f8789",
+    "#5f7a55",
+    "#6a4a33"
+   ],
+   "dach": [
+    "#8e5e4a",
+    "#9b6a52",
+    "#74787b",
+    "#6f6d69"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "mediterran",
+     "mediterran",
+     "putz",
+     "gruenderzeit",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "mediterran",
+     "hotel",
+     "mediterran"
+    ],
+    "holzhaus": [
+     "mediterran",
+     "putz",
+     "stein"
+    ],
+    "scheune": [
+     "stein",
+     "scheune"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Quartiere Nuovo südlich der Piazza Grande: Rasterstadt um 1900 mit Liberty-Palazzi",
+    "Muralto und Minusio: Grandhotels und Villen der Belle Époque am See",
+    "Pastellfarben Creme, Gelb, Rosa, Ocker, grüne Läden",
+    "viele Wohnblöcke 1960-1990"
    ]
   }
  ],
@@ -646,10 +884,10 @@
    "lon": 9.023928,
    "kgs": 5276,
    "fassade": "kirche",
-   "wand": "#c9c1ae",
+   "wand": "#c3bcac",
    "laeden": null,
    "dach": "#8e5e4a",
-   "notiz": "Renaissancefassade aus hellem grau-beigem Stein mit Rosette, Campanile",
+   "notiz": "Renaissancefassade aus grau-beigem Stein mit Rosette und Portal, Seitenwände verputzt, Campanile",
    "foto": "https://commons.wikimedia.org/wiki/File:Collegata_dei_SS_Pietro_e_Stefano_bellinzona.jpg",
    "sicherheit": "hoch"
   },
@@ -658,12 +896,12 @@
    "lat": 46.190855,
    "lon": 9.022317,
    "fassade": "sandstein",
-   "wand": "#8f8c86",
+   "wand": "#929189",
    "laeden": null,
    "dach": "#7d6a60",
-   "notiz": "neulombardischer Palazzo (1920er) aus grauem Granit, Rundbogenfenster, hoher Uhrturm, Innenhof mit Loggien",
+   "notiz": "neulombardischer Palazzo (1920er) aus grauem Granitquaderwerk, Rundbogenfenster, hoher Uhrturm, Arkaden im Innenhof",
    "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_comunale_Bellinzona.JPG",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Cattedrale di San Lorenzo",
@@ -692,16 +930,16 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Chiesa di Santa Maria degli Angeli",
+   "name": "Chiesa di Santa Maria degli Angioli",
    "lat": 45.999993,
    "lon": 8.949009,
    "kgs": 5533,
-   "fassade": "kirche",
-   "wand": "#d8d0c0",
+   "fassade": "sandstein",
+   "wand": "#a9a499",
    "laeden": null,
    "dach": "#8e5e4a",
-   "notiz": "schlichte Franziskanerkirche (um 1500) am Ende der Via Nassa, hell verputzt; innen Luini-Fresko",
-   "foto": "https://commons.wikimedia.org/wiki/File:Kirche_Santa_Maria_degli_Angioli.jpg",
+   "notiz": "Franziskanerkirche (um 1500) am Ende der Via Nassa: Giebelfassade aus grauen Steinquadern mit Rosette und Portal, Seitenwände verputzt; innen Luini-Fresko",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05533_0008.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -760,10 +998,10 @@
    "lon": 8.793638,
    "kgs": 5661,
    "fassade": "kirche",
-   "wand": "#e2c088",
+   "wand": "#e7cf9f",
    "laeden": null,
    "dach": "#b0694f",
-   "notiz": "Wallfahrtskirche und Kloster auf dem Felsen über Locarno: ockergelbe Kirchenfassade mit Arkaden, Klosterbauten hell, rote Ziegeldächer",
+   "notiz": "Wallfahrtskirche und Kloster auf dem Felsen über Locarno (im Spiel ein Gebäude 92x53 m): Kirchenfassade ockergelb mit Arkaden, Klosterbauten hell/weiss; Mischton blass-ocker, rote Ziegeldächer",
    "foto": "https://commons.wikimedia.org/wiki/File:Madonna_del_Sasso,_Orselina,_Ticino.jpg",
    "sicherheit": "mittel"
   },
@@ -779,6 +1017,198 @@
    "notiz": "Grandhotel (1876) in Muralto, blassrosa Fassade mit weissen Gesimsen, Mittelrisalit",
    "foto": "https://commons.wikimedia.org/wiki/File:Muralto_Grand_hotel_2011-07-12_15_06_02_PICT3392.JPG",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Torre Nera (Castelgrande)",
+   "lat": 46.193039,
+   "lon": 9.021999,
+   "fassade": "stein",
+   "wand": "#8f8378",
+   "laeden": null,
+   "dach": "#6f6d69",
+   "notiz": "westlicher Hauptturm des Castelgrande (ca. 28 m), dunkleres graubraunes Bruchsteinmauerwerk; Lage nach Wikidata Q104216778",
+   "foto": "https://commons.wikimedia.org/wiki/File:Castelgrande,_Torre_Nera_and_Torre_Bianca,_Bellinzona,_Ticino.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Chiesa di San Biagio (Ravecchia)",
+   "lat": 46.185499,
+   "lon": 9.02118,
+   "kgs": 5274,
+   "fassade": "stein",
+   "wand": "#b2ab9b",
+   "laeden": null,
+   "dach": "#6b6964",
+   "notiz": "romanisch-gotische Kirche aus grauem Bruchstein, Campanile aus Stein, Christophorus-Fresko an der Fassade",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05274_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Chiesa di San Rocco (Bellinzona)",
+   "lat": 46.189914,
+   "lon": 9.023077,
+   "fassade": "kirche",
+   "wand": "#e6c995",
+   "laeden": null,
+   "dach": "#8e5e4a",
+   "notiz": "Kirche an der Piazza Indipendenza: ockergelbe Fassade mit grossem Christophorus-Fresko, Campanile",
+   "foto": "https://commons.wikimedia.org/wiki/File:Piazza_Indipidenza,_Chiesa_di_San_Rocco_Bellinzona_20230529_0627_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Teatro Sociale Bellinzona",
+   "lat": 46.190932,
+   "lon": 9.021193,
+   "kgs": 5278,
+   "fassade": "hotel",
+   "wand": "#e3d9ae",
+   "laeden": null,
+   "dach": "#7d6a60",
+   "notiz": "klassizistisches Theater (1847): hellgelbe Obergeschosse mit weissen Pilastern und Gesimsen, grau gequadertes Erdgeschoss mit Rundbogenfenstern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bellinzona_Teatro_Sociale.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Collegiata di San Vittore (Muralto)",
+   "lat": 46.172805,
+   "lon": 8.805153,
+   "kgs": 5639,
+   "fassade": "stein",
+   "wand": "#b4b1a3",
+   "laeden": null,
+   "dach": "#6b6964",
+   "notiz": "romanische Stiftskirche (12. Jh.) aus grauem Granit-Quaderwerk, hoher Campanile aus Stein, Steinplattendach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05639_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Chiesa di San Francesco (Locarno)",
+   "lat": 46.167848,
+   "lon": 8.791801,
+   "kgs": 5508,
+   "fassade": "sandstein",
+   "wand": "#b9ab96",
+   "laeden": null,
+   "dach": "#7a675e",
+   "notiz": "Franziskanerkirche (16. Jh.): Fassade und Seitenwände aus grau-beigem Granitquaderwerk, Rosette, kleiner Glockenturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05508_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa Ciani",
+   "lat": 46.004682,
+   "lon": 8.956539,
+   "kgs": 5534,
+   "fassade": "hotel",
+   "wand": "#dcaa9b",
+   "laeden": null,
+   "dach": "#7d6a60",
+   "notiz": "klassizistische Villa (1840) im Parco Ciani: lachsrosa Verputz, weisse Gesimse und Fensterrahmen, Aussichtsturm mit grüner Kuppel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05534_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Biblioteca cantonale Lugano",
+   "lat": 46.004269,
+   "lon": 8.959476,
+   "kgs": 5535,
+   "fassade": "modern",
+   "wand": "#e2c9a0",
+   "laeden": null,
+   "dach": "#8b8d8f",
+   "notiz": "Bibliothek von Rino und Carlo Tami (1941): kubischer Bau mit Verkleidung aus hellem, warm beigem Stein, verglaste Pfeilerhalle",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05535_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Chiesa di San Rocco (Lugano)",
+   "lat": 46.004586,
+   "lon": 8.953936,
+   "kgs": 5545,
+   "fassade": "kirche",
+   "wand": "#ddcdb2",
+   "laeden": null,
+   "dach": "#8e5e4a",
+   "notiz": "Barockkirche mit reich stuckierter, hell beiger Fassade und Glockentürmchen, an der Piazza Maghetti",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05545_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palazzo Riva (KGS 5537)",
+   "lat": 46.004391,
+   "lon": 8.950317,
+   "kgs": 5537,
+   "fassade": "altstadt",
+   "wand": "#e5bc9f",
+   "laeden": "#7f8a83",
+   "dach": "#8e5e4a",
+   "notiz": "barocker Stadtpalast der Familie Riva in der Altstadt: lachs- bis pfirsichfarbener Verputz, graue Fensterläden, Steingewände",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05537_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palazzo Riva (KGS 5539)",
+   "lat": 46.004025,
+   "lon": 8.952574,
+   "kgs": 5539,
+   "fassade": "laube",
+   "wand": "#b9ad98",
+   "laeden": null,
+   "dach": "#7a675e",
+   "notiz": "barocker Palazzo mit Arkaden im Erdgeschoss, reich gegliederte grau-beige Fassade mit Fensterverdachungen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05539_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Officine FFS Bellinzona (Werkhalle)",
+   "lat": 46.197643,
+   "lon": 9.02996,
+   "kgs": 9394,
+   "fassade": "fabrik",
+   "wand": "#c2bcb0",
+   "laeden": null,
+   "dach": "#8c8f91",
+   "notiz": "SBB-Hauptwerkstätte (ab 1890): lange Werkhallen mit hell grau-beigen Mauern, grossen Fenstern und Oberlichtdächern",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09394_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palazzo delle Orsoline (Regierungssitz)",
+   "lat": 46.191426,
+   "lon": 9.020201,
+   "fassade": "gruenderzeit",
+   "wand": "#cfc6b6",
+   "laeden": null,
+   "dach": "#8e5e4a",
+   "notiz": "ehemaliges Ursulinenkloster, Sitz von Staatsrat und Grossem Rat: langer klassizistischer Bau, hell grau-beiger Verputz, gequadertes Erdgeschoss, Mittelrisalit mit Giebel, rote Ziegel; Lage nach Wikidata Q29884010",
+   "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_delle_Orsoline_Bellinzona_20230529_0633.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Chiesa di San Nicolao (Giornico)",
+   "lat": 46.400515,
+   "lon": 8.874243,
+   "kgs": 5471,
+   "fassade": "stein",
+   "wand": "#9d9a90",
+   "laeden": null,
+   "dach": "#6b6964",
+   "notiz": "romanische Kirche (12. Jh.) aus grauem Granitquaderwerk mit Steinplattendach und Campanile; ausserhalb der Spielgebäude (KGS-Koordinate)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05471_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pretorio di Cevio",
+   "lat": 46.316382,
+   "lon": 8.601399,
+   "kgs": 5401,
+   "fassade": "bemalt",
+   "wand": "#ebe6da",
+   "laeden": null,
+   "dach": "#6b6964",
+   "notiz": "Landvogteihaus (17. Jh.): weiss verputzte Fassade über und über mit gemalten Wappen der Landvögte, Steinplattendach; ausserhalb der Spielgebäude (KGS-Koordinate)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05401_0008.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -794,6 +1224,26 @@
   "https://commons.wikimedia.org/wiki/File:Locarno_1.jpg",
   "https://commons.wikimedia.org/wiki/File:Foroglio1_Mai_2015.JPG",
   "https://commons.wikimedia.org/wiki/File:Sonogno._Chiesa_di_Santa_Maria_Lauretana._2006-04-23_14-18-17.jpg",
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05554_0001.jpg"
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05554_0001.jpg",
+  "https://www.wikidata.org/wiki/Q104216778",
+  "https://www.wikidata.org/wiki/Q30036866",
+  "https://www.wikidata.org/wiki/Q29884010",
+  "https://commons.wikimedia.org/wiki/File:In_der_Altstadt_von_Bellinzona_(2015).jpg",
+  "https://commons.wikimedia.org/wiki/File:Bellinzona_-_La_Casa_Rossa,_via_Nosetto_1_(2015).jpg",
+  "https://commons.wikimedia.org/wiki/File:Palazzo_Civico_Bellinzona.jpg",
+  "https://commons.wikimedia.org/wiki/File:Piazza_Riforma_a_Lugano,_canton_Ticino,_Svizzera.jpg",
+  "https://commons.wikimedia.org/wiki/File:Via_Nassa_5_ff._in_Lugano_TI_(2026).jpg",
+  "https://commons.wikimedia.org/wiki/File:Palazzo_Civico_Lugano_(2026).jpg",
+  "https://commons.wikimedia.org/wiki/File:Piazza_grande,_Locarno_(Switzerland).jpg",
+  "https://commons.wikimedia.org/wiki/File:Locarno_Piazza_Grande.JPG",
+  "https://commons.wikimedia.org/wiki/File:Altstadtgasse_Via_Panigari_in_Locarno_TI.jpg",
+  "https://commons.wikimedia.org/wiki/File:Portici_di_Morcote_3.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ascona_-_Piazza_Giuseppe_Motta_20160628-02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Meride_Mendrisio_2022-09-29_05.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05452_0004.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05527_0003.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05585_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05700_0004.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05690_0007.jpg"
  ]
 }

@@ -13,20 +13,23 @@
    "#d6d1c6"
   ],
   "holz": [
-   "#4f3a2c",
-   "#5d4433",
-   "#6a5040",
-   "#7a6450"
+   "#4d3f34",
+   "#5a4a3e",
+   "#43372e",
+   "#665649",
+   "#71655a"
   ],
   "stein": [
-   "#c9c5bc",
-   "#b5b1a8",
-   "#a29e95"
+   "#dcd8cf",
+   "#cfcac0",
+   "#bfbab0",
+   "#a8a399"
   ],
   "laeden": [
    "#3f5a3a",
    "#8a8f92",
    "#5d7a4e",
+   "#6b4a32",
    "#8b2e24"
   ],
   "dach": [
@@ -47,7 +50,6 @@
     "holz_dunkel",
     "holz_dunkel",
     "holz_dunkel",
-    "schindel",
     "putz"
    ],
    "modernes_haus": "modern",
@@ -149,14 +151,20 @@
     "#7d8286"
    ],
    "fassaden": {
-    "altes_wohnhaus": "putz",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
     "altstadt": "putz",
     "holzhaus": [
-     "putz",
-     "putz",
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_dunkel",
+     "putz",
+     "putz"
     ],
     "modernes_haus": "modern",
     "wohnblock": "wohnblock",
@@ -168,6 +176,17 @@
     "breiter Talboden mit Einfamilienhäusern, Wohnblöcken und Industrie (Dätwyler, RUAG, Eyschachen)",
     "ältere Häuser weiss verputzt, an den Talrändern dunkle Holzhäuser",
     "Flüelen mit Seepromenade und Hotels um 1900"
+   ],
+   "holz": [
+    "#4d3f34",
+    "#5a4a3e",
+    "#43372e",
+    "#665649"
+   ],
+   "stein": [
+    "#dcd8cf",
+    "#cfcac0",
+    "#bfbab0"
    ]
   },
   {
@@ -213,22 +232,26 @@
    "fassaden": {
     "altes_wohnhaus": [
      "putz",
-     "holz_dunkel",
-     "schindel"
+     "putz",
+     "holz_dunkel"
     ],
     "altstadt": [
      "putz",
      "putz",
-     "holz_dunkel",
-     "schindel"
+     "holz_dunkel"
     ],
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_dunkel",
+     "putz"
     ],
     "modernes_haus": "modern",
-    "wohnblock": "putz_glatt",
+    "wohnblock": [
+     "putz_glatt",
+     "putz",
+     "wohnblock"
+    ],
     "buero": "putz_glatt",
     "industrie": "industrie",
     "scheune": "scheune"
@@ -299,12 +322,12 @@
   },
   {
    "id": "ur_urseren",
-   "name": "Urserental (Andermatt, Hospental, Realp)",
+   "name": "Urserental (Andermatt, Hospental, Realp, Zumdorf)",
    "mitte": [
-    46.625,
-    8.555
+    46.615,
+    8.545
    ],
-   "radius": 8000,
+   "radius": 5500,
    "wand": [
     "#eeebe4",
     "#e6e0d3",
@@ -319,9 +342,10 @@
     "#736e66"
    ],
    "stein": [
-    "#bfbbb2",
-    "#a9a59d",
-    "#959189"
+    "#d8d4cb",
+    "#c9c5bc",
+    "#b5b1a8",
+    "#9e9a92"
    ],
    "laeden": [
     "#3f5a3a",
@@ -348,7 +372,6 @@
      "holz_dunkel",
      "holz_dunkel",
      "holz_dunkel",
-     "schindel",
      "stein"
     ],
     "scheune": "scheune"
@@ -368,9 +391,10 @@
    ],
    "radius": 7000,
    "holz": [
-    "#4f3a2c",
-    "#5d4433",
-    "#6a5040"
+    "#4d3f34",
+    "#43372e",
+    "#5a4a3e",
+    "#665649"
    ],
    "dach": [
     "#6e6c6a",
@@ -392,7 +416,7 @@
      "holz_dunkel",
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "putz"
     ],
     "scheune": "scheune"
    },
@@ -400,7 +424,167 @@
     "Streusiedlung an steilen Hängen, Bauernhäuser in dunklem Blockbau",
     "weiss verputzter Mauersockel, Klebdächer, Schindelschirm auf der Wetterseite",
     "viele Gaden und Ställe aus dunklem Holz"
+   ],
+   "stein": [
+    "#dcd8cf",
+    "#cfcac0",
+    "#bfbab0"
    ]
+  },
+  {
+   "id": "ur_oberes_reusstal",
+   "name": "Oberes Reusstal und Gotthard-Nordrampe (Silenen, Amsteg, Bristen, Gurtnellen, Wassen, Meien, Göschenen)",
+   "mitte": [
+    46.735,
+    8.625
+   ],
+   "radius": 8500,
+   "wand": [
+    "#efece5",
+    "#e8e3d8",
+    "#e2dccf",
+    "#ddd8cd",
+    "#d0cbc1",
+    "#ebe2cd"
+   ],
+   "holz": [
+    "#4d3f34",
+    "#43372e",
+    "#5a4a3e",
+    "#665649"
+   ],
+   "stein": [
+    "#d6d2c9",
+    "#bdb8ae",
+    "#a8a399",
+    "#928d84"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#5d7a4e",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#5d5a57",
+    "#7d8286",
+    "#7a4f3e",
+    "#57524d"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "stein"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel",
+     "stein"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "stein"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": [
+     "wohnblock",
+     "putz_glatt"
+    ],
+    "buero": [
+     "putz_glatt",
+     "buero"
+    ],
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "enges Bergtal an der Gotthardroute, Dörfer zwischen Fels, Bahn und Autobahn",
+    "Urner Blockbauten aus dunklem Holz auf weissem Mauersockel, daneben Häuser und Ställe aus grauem Granit",
+    "Bauten der Gotthardbahn (Stationen, Kraftwerk Amsteg) aus Granitquadern",
+    "weisse Kirchen auf Felsköpfen (Wassen), graue Blech- und Eternitdächer"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ur_urnersee",
+   "name": "Urnersee (Flüelen, Sisikon, Bauen, Isleten, Isenthal, Seelisberg, Treib, Rütli)",
+   "mitte": [
+    46.945,
+    8.598
+   ],
+   "radius": 5200,
+   "wand": [
+    "#f1eee7",
+    "#ece6d8",
+    "#efe5cc",
+    "#e6dfd2",
+    "#ead9c4",
+    "#dcd7cc"
+   ],
+   "holz": [
+    "#4d3f34",
+    "#5a4a3e",
+    "#43372e",
+    "#665649"
+   ],
+   "stein": [
+    "#dcd8cf",
+    "#cfcac0",
+    "#bfbab0"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e",
+    "#8a8f92",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#6e6c6a",
+    "#6b4f42",
+    "#7d8286",
+    "#5d5650"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "hotel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": [
+     "putz_glatt",
+     "hotel",
+     "buero"
+    ],
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Steilufer mit wenigen Dörfern, Flüelen als Hafen- und Bahnort mit Hotels um 1900",
+    "Kurhotels der Belle Époque in Seelisberg, Bauen mit mildem Klima (Palmen)",
+    "Bauernhäuser in dunklem Blockbau an den Hängen (Isenthal, Seelisberg)",
+    "Wirtshaus Treib und Rütlihaus als Holzbauten mit Lauben, Tellskapelle am Ufer"
+   ],
+   "sicherheit": "mittel"
   }
  ],
  "wahrzeichen": [
@@ -589,6 +773,201 @@
    "notiz": "grosse Kaserne des Waffenplatzes Andermatt, weiss verputzt mit leuchtend roten Fensterläden",
    "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_-_Kaserne_Altkirch_(9523452965).jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Tellspielhaus (Theater Uri)",
+   "lat": 46.88136,
+   "lon": 8.64536,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#a7564a",
+   "laeden": null,
+   "dach": "#6e4c40",
+   "notiz": "ehemaliges Gemeindehaus 1865-67, seit 1925 Theater der Tellspiele: rot-gelb gefasste Fassade mit hohen Fenstern und gemalten Pilastern; Spielgebäude umfasst den ganzen Theaterbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Altdorf-Tellspielhaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus von Roll",
+   "lat": 46.881776,
+   "lon": 8.643285,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ebe6da",
+   "laeden": "#8a8f92",
+   "dach": "#6e4c40",
+   "notiz": "Herrenhaus am Rathausplatz: hell verputzt, graue Läden, geschweifter Giebel, Balkon über dem Portal",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf_Von_Roll.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Crivellihaus",
+   "lat": 46.883279,
+   "lon": 8.638923,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e6d8b8",
+   "laeden": "#8a8f92",
+   "dach": "#7a4f3e",
+   "notiz": "Herrenhaus an der Herrengasse: blassgelb verputzt, graue Läden, hohe Gartenmauer mit Portal",
+   "foto": "https://commons.wikimedia.org/wiki/File:Crivelli_Epp_West.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Oberes Besslerhaus",
+   "lat": 46.883421,
+   "lon": 8.638231,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#d4bc8e",
+   "laeden": "#4f5f52",
+   "dach": "#7a4a3a",
+   "notiz": "Bürgerhaus an der Herrengasse: ockergelb verputzt, weisse Eckquader, dunkelgrüne Läden, geschweifter Giebel, rotbraunes Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Buergerhaus-Altdorf.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Fabrikgebäude Dätwyler (Roland Rohn)",
+   "lat": 46.87768,
+   "lon": 8.64615,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#eeeeeb",
+   "laeden": null,
+   "dach": "#8a8b8c",
+   "notiz": "Fabrik- und Bürobau der Dätwyler AG (Roland Rohn, um 1960): weiss, Fensterbänder, Flachdach, Schriftzug DÄTWYLER",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fabrikgebäude_DAG_Roland_Rohn.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kapuzinerinnenkloster St. Karl",
+   "lat": 46.878985,
+   "lon": 8.643485,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#efede7",
+   "laeden": null,
+   "dach": "#6e4a3c",
+   "notiz": "Frauenkloster um einen Innenhof: schlicht weiss verputzt, kleine Fenster ohne Läden, braunes Ziegeldach, Klosterpforte mit Rundbogenhalle",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kloster_St._Karl_Nord.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kantonales Zeughaus Altdorf",
+   "lat": 46.880593,
+   "lon": 8.644571,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#efede6",
+   "laeden": "#c9a03a",
+   "dach": "#6e4c40",
+   "notiz": "Zeughaus am Lehnplatz (1593): weiss verputzt, gelb-schwarz geflammte Läden in den Urner Farben, Wandbilder der Urner Wilden Männer, Walmdach, Lehnbrunnen davor",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf_Zeughaus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schlösschen A Pro, Seedorf",
+   "lat": 46.886594,
+   "lon": 8.60635,
+   "kgs": 5858,
+   "fassade": "putz",
+   "wand": "#eeebe3",
+   "laeden": "#c9a03a",
+   "dach": "#6f5a4c",
+   "notiz": "Wasserschlösschen 1556-58: weiss verputzt, Zinnenmauer, Treppengiebelturm, gelb-schwarz geflammte Läden (Urner Farben), steiles braunes Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05858_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wirtshaus zur Treib",
+   "lat": 46.987196,
+   "lon": 8.58611,
+   "kgs": 5859,
+   "fassade": "chalet",
+   "wand": "#5a4232",
+   "laeden": "#c9a03a",
+   "dach": "#6b5a4e",
+   "notiz": "Holzbau am Seeufer (1903 nach altem Vorbild): dunkelbraunes Holz, gelb-schwarz geflammte Läden und Malereien, Lauben, Treppengiebel-Schindeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05859_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Tellskapelle an der Tellsplatte",
+   "lat": 46.932625,
+   "lon": 8.611842,
+   "kgs": 5873,
+   "fassade": "kirche",
+   "wand": "#ece9e0",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "offene Kapelle mit Rundbogenhalle direkt am See, weiss mit Wandbildern (Stückelberg), graues Dach mit Dachreiter",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05873_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rütlihaus",
+   "lat": 46.968447,
+   "lon": 8.592425,
+   "kgs": 5860,
+   "fassade": "chalet",
+   "wand": "#5d4535",
+   "laeden": null,
+   "dach": "#6e5a4c",
+   "notiz": "Holzhaus auf der Rütliwiese (1868/69): dunkelbrauner Blockbau mit Lauben und Geranien, gemauerter Sockel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05860_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kraftwerk Amsteg (SBB)",
+   "lat": 46.767976,
+   "lon": 8.671485,
+   "kgs": 5868,
+   "fassade": "stein",
+   "wand": "#9c978d",
+   "laeden": "#c9a03a",
+   "dach": "#55575a",
+   "notiz": "Kraftwerk der Gotthardbahn 1922: Mauerwerk aus grauem Granit, hohe Fenster, dunkle Dächer mit Lukarnen und geflammten Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05868_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Eidgenössisches Getreidesilo Altdorf",
+   "lat": 46.87003,
+   "lon": 8.632659,
+   "kgs": 5786,
+   "fassade": "putz_glatt",
+   "wand": "#cfdccb",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "hoher Silobau beim Bahnhof (Eyschachen), hell mintgrün verputzt, Treppenturm, kleine Fensterreihen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05786_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Burgturm Hospental",
+   "lat": 46.618691,
+   "lon": 8.566786,
+   "kgs": 5844,
+   "fassade": "stein",
+   "wand": "#8d877c",
+   "laeden": null,
+   "dach": "#8d877c",
+   "notiz": "mittelalterlicher Wohnturm (sog. Langobardenturm) aus grauem Bruchstein mit Zinnenkranz auf Felsen über dem Dorf",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05844_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Gallus Wassen",
+   "lat": 46.707096,
+   "lon": 8.601198,
+   "kgs": 5883,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a4f3e",
+   "notiz": "berühmtes 'Chileli vo Wasse' auf dem Hügel über dem Dorf (1734): weiss, rotbraunes Dach, Turm mit Zwiebelhaube",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05883_0001.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [

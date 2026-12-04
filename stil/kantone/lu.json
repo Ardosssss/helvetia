@@ -29,7 +29,7 @@
    "#4f6b4a",
    "#3f5a3a",
    "#8a8f92",
-   "#6b4a32"
+   "#8b2e24"
   ],
   "dach": [
    "#8a4f3c",
@@ -45,7 +45,11 @@
     "putz",
     "putz_glatt"
    ],
-   "altstadt": "putz",
+   "altstadt": [
+    "putz",
+    "putz",
+    "altstadt"
+   ],
    "holzhaus": [
     "holz_hell",
     "holz_hell",
@@ -59,11 +63,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Luzerner Bauernhaus: Ständer- oder Blockbau aus Holz auf gemauertem Sockel, Klebdächer über den Fensterreihen, steiles Satteldach mit Gerschild (Teilwalm)",
-   "viele weiss gerahmte Fenster in Reihen, Geranien, Holz honig- bis dunkelbraun verwittert",
-   "Dörfer: weiss oder hell verputzte Häuser mit grünen oder grauen Läden, grosse Gasthöfe und Pfarrhöfe",
-   "barocke Landkirchen weiss mit braunem Ziegeldach, Turm mit Spitzhelm oder Zwiebelhaube",
-   "Speicher und Scheunen aus Holz neben den Höfen, Dächer meist rotbraune Ziegel, neuere grau"
+   "Luzerner Bauernhaus: Ständer- oder Blockbau aus Holz (honig- bis dunkelbraun) auf weiss verputztem Sockel, Klebdächer über den Fensterreihen, steiles Satteldach mit Gerschild (Teilwalm)",
+   "viele weiss gerahmte Fenster in Reihen, Läden grün, grau oder rot-weiss geflammt, Geranien",
+   "Dörfer: weiss oder hell verputzte Häuser mit grünen oder grauen Läden, grosse Gasthöfe und Pfarrhöfe; in Dorfkernen auch Geschäftshäuser",
+   "barocke Landkirchen weiss mit braunem Ziegeldach, Turm mit Spitzhelm oder Zwiebelhaube (oft rot)",
+   "Speicher und Scheunen aus Holz neben den Höfen, Dächer meist rotbraune Ziegel, neuere grau",
+   "Herrensitze und Landvogteischlösser weiss mit Walmdach, Eckquadern und farbig geflammten Läden"
   ]
  },
  "bereiche": [
@@ -84,7 +89,8 @@
     "#d9d3c3",
     "#ead7a6",
     "#d5dde0",
-    "#d6dccd"
+    "#d6dccd",
+    "#a8493b"
    ],
    "laeden": [
     "#3f5a3a",
@@ -119,7 +125,8 @@
    "merkmale": [
     "ovale Altstadt mit zwei Hauptgassen, Untertor im Westen, Hexenturm im Süden",
     "traufständige 3- bis 4-geschossige Bürgerhäuser, weiss, crème, blassrosa und hellgelb verputzt, viele mit Fensterläden, Lukarnen",
-    "spätgotisches Rathaus mit Treppengiebeln, Stadtkirche St. Georg im Norden"
+    "spätgotisches Rathaus mit Treppengiebeln, Stadtkirche St. Georg im Norden",
+    "am Rathausplatz weisse und hellgraue Häuser mit grauen Steingewänden, einzelne ochsenblutrote Fassade; Untertor mit Schützenhaus (Riegel, rot-weiss geflammte Läden)"
    ]
   },
   {
@@ -133,13 +140,15 @@
    "wand": [
     "#f0ece4",
     "#ebdcbc",
-    "#e8d0c0",
+    "#e8cdb8",
+    "#e3b49a",
     "#e6e2d8",
-    "#d9d6ce",
     "#dcc58f",
+    "#d9d6ce",
     "#d5ddd2"
    ],
    "laeden": [
+    "#2f5548",
     "#3f5a3a",
     "#8a8f92",
     "#8b2e24"
@@ -168,9 +177,9 @@
     "scheune": "putz"
    },
    "merkmale": [
-    "Hauptgasse zwischen Obertor und Untertor mit drei Brunnen",
-    "Häuser traufseitig an der Gasse, hell und pastellfarbig verputzt",
-    "Landvogteischloss und Pfarrkirche am Westende"
+    "Hauptgasse zwischen Obertor und Untertor (weisser Torturm mit grosser Uhr und rotbraunem Spitzhelm), drei Brunnen",
+    "drei- bis viergeschossige Häuser traufseitig an der Gasse: weiss, crème, hellgelb, lachs- und orangefarben verputzt, meist blaugrüne Läden, Lukarnen",
+    "Rathaus hellgrau mit gemalten Fensterumrahmungen und Wappen; Landvogteischloss, Pfarrkirche und Heiligblutkapelle am Westende"
    ]
   },
   {
@@ -228,12 +237,12 @@
   },
   {
    "id": "lu_entlebuch",
-   "name": "Entlebuch (Escholzmatt, Schüpfheim, Flühli, Hasle, Entlebuch)",
+   "name": "Entlebuch (Marbach, Escholzmatt, Schüpfheim, Flühli, Hasle, Entlebuch, Romoos, Doppleschwand)",
    "mitte": [
     46.925,
-    8.03
+    7.985
    ],
-   "radius": 9000,
+   "radius": 12000,
    "wand": [
     "#f1eee8",
     "#ebe5d7",
@@ -268,18 +277,23 @@
      "putz",
      "holz_hell"
     ],
-    "altstadt": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
     "holzhaus": [
      "holz_hell",
-     "holz_hell",
+     "holz_dunkel",
      "holz_dunkel",
      "schindel"
     ]
    },
    "merkmale": [
     "Entlebucher Bauernhaus: langgestreckter dunkelbrauner Holzbau mit weissen Fensterreihen, angebauter Stall, grosses rotbraunes Ziegeldach",
-    "teils Schindelschirm (silbergrau verwittert oder hell gestrichen), Klebdächer, Gerschild",
-    "Streusiedlung mit Einzelhöfen an grünen Hängen, Dorfkerne weiss verputzt, Kirchen mit hohem dunklem Spitzhelm"
+    "teils Schindelschirm (silbergrau verwittert oder hell gestrichen), Klebdächer, Gerschild; Alphütten dunkel mit Eternitdach",
+    "Dorfkerne (Escholzmatt, Schüpfheim): verputzte und hölzerne Häuser, Giebel teils mit Ründe (Berner Einfluss), Kirchen weiss mit sehr hohem dunklem Spitzhelm",
+    "Streusiedlung mit Einzelhöfen an grünen Hängen"
    ]
   },
   {
@@ -342,12 +356,12 @@
   },
   {
    "id": "lu_seetal",
-   "name": "Luzerner Seetal (Hochdorf, Baldegg, Hitzkirch)",
+   "name": "Luzerner Seetal (Hochdorf, Baldegg, Hitzkirch, Aesch, Hohenrain, Eschenbach, Inwil)",
    "mitte": [
-    47.2,
-    8.27
+    47.19,
+    8.29
    ],
-   "radius": 6000,
+   "radius": 8700,
    "wand": [
     "#f1eee8",
     "#ebe5d7",
@@ -374,6 +388,8 @@
      "putz",
      "putz",
      "putz",
+     "putz",
+     "putz_glatt",
      "riegel"
     ],
     "holzhaus": [
@@ -384,9 +400,9 @@
     ]
    },
    "merkmale": [
-    "Bauerndörfer am Baldegger- und Hallwilersee, hell verputzt",
-    "gegen den Aargau hin einzelne Riegelbauten (sicherheit tief)",
-    "Schloss Heidegg über Gelfingen: hoher hell verputzter Wohnturm mit Walmdach"
+    "Bauerndörfer am Baldegger- und Hallwilersee, hell verputzt, Holzbauernhäuser mit Klebdächern",
+    "gegen den Aargau hin einzelne Riegelbauten (Anteil geschätzt, sicherheit tief)",
+    "Schloss Heidegg (hell ockerfarbener Wohnturm mit geflammten Läden) über dem Baldeggersee, Kommende Hitzkirch lachsrosa"
    ]
   },
   {
@@ -404,6 +420,7 @@
     "#e8d6b8",
     "#e9d2c6",
     "#e3e0d9",
+    "#e6c3b8",
     "#dcc79a",
     "#d8d4ca"
    ],
@@ -448,19 +465,19 @@
     ]
    },
    "merkmale": [
-    "Ferienorte am Vierwaldstättersee: Seehotels der Belle Époque, Villen, weisse und crèmefarbene Häuser, Chalets",
+    "Ferienorte am Vierwaldstättersee: Seehotels der Belle Époque (Park Hotel Vitznau weiss mit Schieferdach, Vitznauerhof mit rot-weissem Holzwerk), Villen in Rosa und Crème mit grünen Läden und Erkertürmchen, Chalets",
     "Pfarrkirche Weggis weiss mit rotbraunem Spitzhelm",
-    "Hänge der Rigi mit Ferienhäusern und Holzchalets"
+    "Hänge der Rigi mit Ferienhäusern, Holzchalets und Innerschweizer Holzbauernhäusern"
    ]
   },
   {
    "id": "lu_agglomeration",
-   "name": "Agglomeration Luzern (Emmen, Kriens, Horw, Ebikon, Littau)",
+   "name": "Agglomeration Luzern (Emmen, Kriens, Horw, Ebikon, Littau, Rothenburg, Meggen, Adligenswil)",
    "mitte": [
-    47.055,
-    8.3
+    47.06,
+    8.31
    ],
-   "radius": 4500,
+   "radius": 6000,
    "wand": [
     "#ebe8e1",
     "#e2dccf",
@@ -495,8 +512,209 @@
     ]
    },
    "merkmale": [
-    "Vororte mit Wohnblöcken, Arbeiterhäusern und Industrie (Emmenbrücke)",
-    "ältere Häuser verputzt, wenig Holzbauten"
+    "Vororte mit Wohnblöcken, Arbeiterhäusern und Industrie (Emmenbrücke, Kriens)",
+    "ältere Häuser verputzt, wenig Holzbauten; am Seeufer (Meggen, Horw, St. Niklausen) Villen und Landsitze"
+   ]
+  },
+  {
+   "id": "lu_hinterland",
+   "name": "Luzerner Hinterland (Willisau, Zell, Luthern, Ufhusen, Hergiswil, Menznau, Ettiswil, Wolhusen)",
+   "mitte": [
+    47.1,
+    7.96
+   ],
+   "radius": 10000,
+   "wand": [
+    "#f1eee8",
+    "#ebe5d7",
+    "#efe6cc",
+    "#e3e0d9",
+    "#e7d3c3",
+    "#d8d4ca"
+   ],
+   "holz": [
+    "#8a6a50",
+    "#7a5a44",
+    "#9b7854",
+    "#6b5444"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#3f5a3a",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#94604a",
+    "#8a4f3c",
+    "#7a5444",
+    "#6e4c40",
+    "#6f6d6b"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "holz_hell",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "grosse Holzbauernhäuser (honig- bis rotbraun) mit steilem Satteldach, Gerschild und Klebdächern über den Fensterreihen, reiche Zierfriese",
+    "gegen das Emmental teils Ründe und Berner Einfluss (sicherheit mittel)",
+    "Läden rot, rot-weiss geflammt oder grün; Weiler mit Speichern, Dörfer mit hell verputzten Gasthöfen",
+    "Wasserschloss Wyher (Ettiswil), Kloster St. Urban am Nordwestrand"
+   ]
+  },
+  {
+   "id": "lu_emmenbruecke_viscose",
+   "name": "Viscosistadt Emmenbrücke (ehem. Viscose-Fabrik)",
+   "mitte": [
+    47.0725,
+    8.2765
+   ],
+   "radius": 450,
+   "wand": [
+    "#e6e1d8",
+    "#d9d3c8",
+    "#ebe5d7",
+    "#cfc8bb",
+    "#e2d6c0"
+   ],
+   "laeden": [
+    "#6b7378",
+    "#4f6b55"
+   ],
+   "dach": [
+    "#6c6a6a",
+    "#7b5446",
+    "#5d5c5e"
+   ],
+   "fassaden": {
+    "industrie": [
+     "fabrik",
+     "backstein",
+     "industrie"
+    ],
+    "buero": [
+     "fabrik",
+     "buero",
+     "backstein"
+    ],
+    "altes_wohnhaus": [
+     "putz_glatt",
+     "putz"
+    ],
+    "altstadt": "putz_glatt",
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "holzhaus": "putz",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Industrieareal der Viscose (seit 1906) mit Fabrikhallen, heute Hochschule (Bau 745) und neues Quartier",
+    "einzelne Backsteinbauten mit Walmdächern (Dialysegebäude), sonst verputzte Fabrikbauten (Anteile geschätzt, sicherheit tief)"
+   ]
+  },
+  {
+   "id": "lu_hochdorf_zentrum",
+   "name": "Zentrum Hochdorf",
+   "mitte": [
+    47.1672,
+    8.2905
+   ],
+   "radius": 350,
+   "wand": [
+    "#efe9dc",
+    "#e9dcc0",
+    "#e2b8a0",
+    "#ece6da",
+    "#e6d3b0",
+    "#e8cfc4",
+    "#d9d6ce"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#2f5548",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a5644",
+    "#7a4a3b",
+    "#94604a",
+    "#6f6d6b"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "putz"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "buero",
+     "altstadt"
+    ],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "holzhaus": "putz",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Hauptstrasse mit drei- bis viergeschossigen Geschäftshäusern, lachsrosa, crème und hell verputzt, grüne Läden",
+    "barocke Pfarrkirche St. Martin auf dem Kirchhügel, weiss mit hohem dunklem Spitzhelm"
+   ]
+  },
+  {
+   "id": "lu_st_urban",
+   "name": "Kloster St. Urban",
+   "mitte": [
+    47.2318,
+    7.8402
+   ],
+   "radius": 110,
+   "wand": [
+    "#f1efe9",
+    "#eeebe3",
+    "#e9e4d8",
+    "#e4e0d6"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#8a5444",
+    "#7a4a3b",
+    "#94604a"
+   ],
+   "fassaden": {
+    "altstadt": "putz_glatt",
+    "altes_wohnhaus": "putz_glatt",
+    "buero": "putz_glatt",
+    "wohnblock": "putz_glatt",
+    "holzhaus": "putz",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "barocke Zisterzienserabtei (Kirche 1711–1715), lange weisse Konventflügel mit regelmässigen Fensterreihen ohne Läden, graue Sandsteingliederungen, rotbraune Ziegeldächer; heute Psychiatrische Klinik"
    ]
   }
  ],
@@ -581,13 +799,13 @@
    "name": "Rathaus Willisau",
    "lat": 47.120536,
    "lon": 7.991159,
-   "fassade": "altstadt",
-   "wand": "#ece4cf",
+   "fassade": "bemalt",
+   "wand": "#dcdad5",
    "laeden": null,
-   "dach": "#7d4b3c",
-   "notiz": "Rathaus an der Hauptgasse (heute auch Theater), hell verputzt",
-   "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_LU-25-37.jpg",
-   "sicherheit": "tief"
+   "dach": "#7a5040",
+   "notiz": "barockes Rathaus an der Hauptgasse (heute auch Theater), hellgrau mit gemalten grauen Fensterumrahmungen, Wappen, Rundbogentore im Erdgeschoss, Lukarnen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_von_Willisau,_Kanton_Luzern.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Rathaus Sempach",
@@ -706,12 +924,12 @@
    "lon": 8.273036,
    "kgs": 3671,
    "fassade": "putz",
-   "wand": "#efece4",
-   "laeden": "#8b2e24",
+   "wand": "#e9d6b2",
+   "laeden": "#7d5a36",
    "dach": "#8a4f3c",
-   "notiz": "hoher weisser Wohnturm (12./16. Jh.) mit Walmdach über dem Baldeggersee, im ummauerten Hof mit Rebberg",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03671_0004.jpg",
-   "sicherheit": "mittel"
+   "notiz": "hoher Wohnturm über dem Baldeggersee, hell ockerfarben verputzt, gelb-schwarz geflammte Läden, rotbraunes Walmdach; im ummauerten Hof mit Rebberg",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03671_0021.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Wallfahrtskirche Hergiswald",
@@ -803,6 +1021,55 @@
    "notiz": "historistische Villa am Seeufer mit Türmchen und grünen Kupferhelmen, hell verputzt, braune Ziegeldächer",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03707_0003.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Untertor Willisau",
+   "lat": 47.120911,
+   "lon": 7.992149,
+   "fassade": "putz_glatt",
+   "wand": "#efede8",
+   "laeden": null,
+   "dach": "#8a4f3c",
+   "notiz": "weisser Torturm am Ostende der Hauptgasse mit grossem Zifferblatt, Durchfahrt und rotbraunem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Untertor_in_Willisau,_Kanton_Luzern.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wasserschloss Wyher (Ettiswil)",
+   "lat": 47.142087,
+   "lon": 8.0237,
+   "fassade": "putz",
+   "wand": "#efede6",
+   "laeden": "#b8913f",
+   "dach": "#8a4a35",
+   "notiz": "Weiherschloss (16. Jh.) im Wassergraben: weisser Hauptbau mit Treppengiebel, gelb-dunkel geflammten Läden, runde Ecktürme mit roten Kegeldächern, Flügel mit rotbraunem Riegelwerk",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Ettiswil-Schloss-Wyher-2.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Park Hotel Vitznau",
+   "lat": 47.0149,
+   "lon": 8.4782,
+   "fassade": "hotel",
+   "wand": "#efefec",
+   "laeden": null,
+   "dach": "#4d5258",
+   "notiz": "Grandhotel der Belle Époque (1903) am Seeufer, schlossartig mit Türmen, weiss mit dunkelgrauen Schieferdächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Vitznau_Parkhotel.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bauernhaus Unter Rot (Ruswil)",
+   "lat": 47.10738,
+   "lon": 8.120657,
+   "kgs": 3874,
+   "fassade": "holz_hell",
+   "wand": "#8a6d52",
+   "laeden": "#a83a2e",
+   "dach": "#7a5444",
+   "notiz": "typisches Luzerner Bauernhaus: Holzbau auf weissem Sockel, Klebdächer über den Fensterreihen, steiles Dach mit Gerschild, rot-weiss geflammte Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03874_0001.jpg",
+   "sicherheit": "hoch"
   }
  ],
  "quellen": [
@@ -819,6 +1086,26 @@
   "https://commons.wikimedia.org/wiki/File:Weggis2002.jpg",
   "https://commons.wikimedia.org/wiki/File:Schuepfheim_entlebuch_02.JPG",
   "https://commons.wikimedia.org/wiki/File:Bauernhaus_Entlebuch_01.JPG",
-  "https://www.babs.admin.ch/de/kgs-inventar (KGS 3649, 3671, 3690, 3691, 3707, 3713, 3844, 3855, 16914)"
+  "https://www.babs.admin.ch/de/kgs-inventar (KGS 3649, 3671, 3690, 3691, 3707, 3713, 3844, 3855, 16914)",
+  "https://commons.wikimedia.org/wiki/File:Willisau_-_Hauptgasse_mit_Jaguar_E-Type_Roadster.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rathaus_von_Willisau,_Kanton_Luzern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Untertor_in_Willisau,_Kanton_Luzern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rathausplatz_und_Pfarrkirche_in_Sursee_LU.jpg",
+  "https://commons.wikimedia.org/wiki/File:Häuser_und_alter_Strommast_in_Susee_LU.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hochdorf_LU_03.jpg",
+  "https://commons.wikimedia.org/wiki/File:Pfarrkirche_Hitzkirch.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Ettiswil-Schloss-Wyher-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Vitznau_Parkhotel.JPG",
+  "https://commons.wikimedia.org/wiki/File:Vitznau_Vitznauerhof.JPG",
+  "https://commons.wikimedia.org/wiki/File:Weggis-House_Luzernerstrasse_No_10-01ASD.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rhodia_Filtec_Dialysegebäude_P8210048.JPG",
+  "https://commons.wikimedia.org/wiki/File:Escholzmatt-Vilaghkerno_151.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Gross-Gunterswil_in_Alberswil_LU_(2019).jpg",
+  "https://commons.wikimedia.org/wiki/File:Lindenhof_Mauensee.jpg",
+  "https://commons.wikimedia.org/wiki/File:Seewagen_(Ettiswil)_von_Süden.jpg",
+  "https://commons.wikimedia.org/wiki/File:Luzern_Farm-20130903-RM-103727.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hasle_LU_30.07.2009_13-04-10.2009_13-04-13.JPG",
+  "https://www.babs.admin.ch/de/kgs-inventar (KGS 3702, 3851, 3874, 3883: Luzerner Bauernhäuser)",
+  "https://www.hslu.ch/en/lucerne-school-of-art-and-design/about-us/745-viscosistadt"
  ]
 }

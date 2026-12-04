@@ -18,7 +18,9 @@
    "#6b4a33",
    "#4e3a2c",
    "#7a5a3e",
-   "#8a6a4a"
+   "#8a6a4a",
+   "#8e5a48",
+   "#b5784a"
   ],
   "stein": [
    "#e3dfd6",
@@ -40,7 +42,10 @@
   "fassaden": {
    "altes_wohnhaus": [
     "putz",
-    "holz_dunkel"
+    "holz_dunkel",
+    "putz",
+    "holz_dunkel",
+    "holz_hell"
    ],
    "altstadt": [
     "putz",
@@ -63,6 +68,7 @@
    "Dörfer am Sarner- und Lungerersee: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder roten Läden",
    "Obwaldner Bauernhaus: Blockbau aus rot- bis dunkelbraunem, verwittertem Holz auf weiss gemauertem Sockel, steiles Satteldach, Klebdächer über den Fensterreihen, weisse Fensterrahmen, viele Geranien",
    "teils Schindelschirm an den Wetterseiten, daneben Stallscheunen und Speicher aus Holz",
+   "gestrichene Holzfassaden mit grünen Läden: ochsenblutrot (Gasthaus Rose Kerns) oder orangebraun (Haus im Feld Giswil)",
    "rot-weiss geflammte Läden (Standesfarben) an öffentlichen Bauten, z. B. Museum und Landenberg in Sarnen",
    "braune und rotbraune Ziegeldächer, neuere und hochgelegene Dächer grau (Eternit, Blech)",
    "barocke Kirchen weiss mit braunem oder grauem Dach, Zwiebelhauben oder schlanke Spitzhelme (Sarnen, Sachseln, Kerns, Alpnach)"
@@ -170,11 +176,15 @@
      "putz",
      "holz_dunkel"
     ],
-    "altstadt": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "putz"
+     "schindel"
     ],
     "modernes_haus": "modern",
     "wohnblock": "wohnblock",
@@ -183,7 +193,8 @@
    "merkmale": [
     "Kantonshauptort am Nordende des Sarnersees, Kirchhofen mit Pfarrkirche auf der Anhöhe",
     "Wohnquartiere mit hellen Putzbauten, Wohnblöcken und neuen Flachdachbauten",
-    "Kollegium (Kantonsschule) und Frauenkloster als grosse helle Baukörper"
+    "Kollegium (Kantonsschule) und Frauenkloster als grosse helle Baukörper",
+    "Patrizierhäuser in Kirchhofen und an der Brünigstrasse cremegelb mit grünen Läden und verschalten Giebelbögen (Grosshaus Hofmatt, Grundacher)"
    ]
   },
   {
@@ -236,6 +247,7 @@
     "#f1efe9",
     "#ece6da",
     "#efe2c4",
+    "#d8c48e",
     "#e5dfd4",
     "#f0e8dc",
     "#ded6c8"
@@ -292,7 +304,8 @@
     "Klosterdorf und Wintersportort am Fuss des Titlis",
     "Belle-Époque-Hotels hell verputzt (Titlis Palace/Europäischer Hof, Hotel Terrace über dem Dorf)",
     "viele Chalets und Ferienhäuser mit Holzobergeschossen, Balkonen und flachen grauen Dächern",
-    "Ferienwohnblöcke der 1970er mit Holzbalkonen"
+    "Ferienwohnblöcke der 1970er mit Holzbalkonen",
+    "Talmuseum im Wappenhaus: dunkler Blockbau mit gemalten Wappen, weisse Fensterrahmen; Titlis Palace ockergelb mit dunklem Dach"
    ]
   },
   {
@@ -565,6 +578,66 @@
     "Pfarrkirche St. Gallus weiss mit sehr hohem, dunklem Spitzhelm"
    ],
    "sicherheit": "mittel"
+  },
+  {
+   "id": "ow_alpnach",
+   "name": "Alpnach Dorf und Alpnachstad",
+   "mitte": [
+    46.9475,
+    8.274
+   ],
+   "radius": 1100,
+   "wand": [
+    "#f0eee8",
+    "#ebe6da",
+    "#e6e1d6",
+    "#efe3c8",
+    "#b4afa0",
+    "#ddd6c9"
+   ],
+   "holz": [
+    "#5c4030",
+    "#6b4a33",
+    "#9a8f89",
+    "#4e3a2c"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8fb08a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a4e3d",
+    "#6a4e42",
+    "#6e6c6a",
+    "#5c4b44",
+    "#8a5a47"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Alpnach Dorf am Fuss des Pilatus: weisse Pfarrkirche mit sehr hohem, dunklem Spitzhelm",
+    "Alpnachstad am See: rote Talstation der Pilatusbahn, Bahnhof, ältere Gasthäuser",
+    "Holzhäuser mit grau verwittertem Schindel- oder Bretterschirm und hellgrünen Läden (Majorenhaus)"
+   ],
+   "sicherheit": "tief"
   }
  ],
  "wahrzeichen": [
@@ -837,7 +910,7 @@
    "wand": "#5a4232",
    "laeden": null,
    "dach": "#4a4440",
-   "notiz": "niedriger Blockbau des 15. Jh.: grau-braun verwittertes Holz auf hohem Bruchsteinsockel, flaches Dach",
+   "notiz": "sehr alter, niedriger Blockbau: grau-braun verwittertes Holz auf hohem Bruchsteinsockel, flaches Dach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04283_0007.jpg",
    "sicherheit": "hoch"
   },
@@ -941,9 +1014,22 @@
    "wand": "#8e5a50",
    "laeden": "#3f6a4a",
    "dach": "#6a4e42",
-   "notiz": "Gasthaus am Dorfplatz: ochsenblutrot gestrichene Holzfassade, grüne Läden, weisse Fensterrahmen, Sockel aus Granitquadern",
+   "notiz": "Gasthaus an der Dorfstrasse beim Postplatz: ochsenblutrot gestrichene Holzfassade, grüne Läden, weisse Fensterrahmen, Sockel aus Granitquadern",
    "foto": "https://commons.wikimedia.org/wiki/File:B-Kerns-Rose.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche Herz Jesu, Lungern",
+   "lat": 46.782308,
+   "lon": 8.158869,
+   "kgs": 4280,
+   "fassade": "sandstein",
+   "wand": "#cdcbc6",
+   "laeden": null,
+   "dach": "#5f6062",
+   "notiz": "neugotische Kirche Ende 19. Jh. auf dem Felssporn «Sattel» über dem Dorf: hellgrau, hoher Spitzturm, mächtige Terrassenmauern aus Bruchstein",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirche_Herz_Jesu,_Lungern_Kt._Obwalden.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -974,6 +1060,15 @@
   "https://commons.wikimedia.org/wiki/File:Hotel_Terrace_Engelberg_Switzerland_-_panoramio.jpg",
   "https://commons.wikimedia.org/wiki/File:Lungern_2011-07_(cropped).jpg",
   "https://www.wikidata.org/wiki/Q120752594",
-  "https://www.wikidata.org/wiki/Q667880"
+  "https://www.wikidata.org/wiki/Q667880",
+  "https://commons.wikimedia.org/wiki/File:B-Giswil-Grossteil-Haus-im-Feld.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Giswil-Pfarrkirche-Beinhaus-Pfarrhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:LungernAlterKirchturm_2011-07.jpg",
+  "https://commons.wikimedia.org/wiki/File:Engelberg_Wappenhaus_Dorfstrasse_6_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Engelberg_Europ%C3%A4ischer_Hof_und_Kursaal.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Alpnach-Schlosshof-1.jpg",
+  "https://www.finews.ch/news/banken/26928-bundesgericht-obwaldner-kantonalbank-hauptsitz-sarnen-thuerig",
+  "https://www.luzern.com/de/poi/alter-kirchturm",
+  "https://commons.wikimedia.org/wiki/File:Grosshaus_Hofmatt.JPG"
  ]
 }

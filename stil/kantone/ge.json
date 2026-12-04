@@ -4,21 +4,21 @@
  "kanton": "GE",
  "profil": {
   "wand": [
-   "#ebe4d4",
-   "#e4d8c0",
-   "#f0ece3",
-   "#dccdb0",
-   "#e8d6b8",
-   "#d8d4ca",
-   "#e6d0bd",
-   "#cfc4ad",
-   "#dcc590"
+   "#e4dfcf",
+   "#e6dcc6",
+   "#ece8de",
+   "#d6cdb8",
+   "#e2cfb0",
+   "#dcc590",
+   "#e5d2c3",
+   "#c9bfa8",
+   "#d2ad78"
   ],
   "laeden": [
    "#a4a7a1",
-   "#c6c4bb",
-   "#4e6a66",
-   "#7f8781"
+   "#43666b",
+   "#c9c7be",
+   "#4f6b4a"
   ],
   "dach": [
    "#9c6b58",
@@ -35,42 +35,72 @@
   "stein": [
    "#c4baa5",
    "#b3aa95",
+   "#bcae92",
    "#aaa58f"
   ],
   "fassaden": {
-   "altes_wohnhaus": ["romand", "romand", "romand", "putz"],
-   "altstadt": ["romand", "romand", "romand", "stein"],
-   "holzhaus": ["romand", "romand", "putz"],
+   "altes_wohnhaus": [
+    "romand",
+    "romand",
+    "romand",
+    "putz"
+   ],
+   "altstadt": [
+    "romand",
+    "romand",
+    "romand",
+    "stein"
+   ],
+   "holzhaus": [
+    "romand",
+    "romand",
+    "putz"
+   ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
    "industrie": "industrie",
-   "scheune": ["romand", "stein", "scheune"]
+   "scheune": [
+    "stein",
+    "romand",
+    "scheune"
+   ]
   },
   "merkmale": [
-   "Stadtkanton: Genf mit Vorstädten, Satellitenstädten (Le Lignon, Meyrin, Onex) und Villenquartieren",
-   "kaum Holzbauten: Häuser gemauert und hell verputzt (beige, crème, gebrochenes Weiss, Sand, Ockergelb)",
-   "Fensterläden meist grau (gris genevois), auf dem Land oft dunkel blaugrün",
-   "Genfer Bauernhäuser: Wohnteil und Scheune unter einem Dach, grosse Rundbogentore",
+   "Stadtkanton: Genf mit Vorstädten, Satellitenstädten (Le Lignon, Meyrin, Onex) und Villenquartieren; ausserhalb der Agglomeration Bauern- und Weinbaudörfer",
+   "kaum Holzbauten: Häuser gemauert (Kalkbruchstein, Flusskiesel, Molasse) und hell verputzt (beige, crème, gebrochenes Weiss, Sand, Ockergelb)",
+   "Fensterläden hellgrau (gris genevois, Stadt und Landsitze) oder blaugrün bis grün (Dörfer), selten bordeauxrot",
+   "Genfer Bauernhaus: Wohnteil und Scheune unter einem Dach, grosse Rundbogen- oder Korbbogentore",
+   "Landsitze (maisons de maître) des 18. Jh.: symmetrisch, beige oder grau verputzt, graue Läden, Walm- oder Mansarddach",
    "Walmdächer mit braunroten Flachziegeln, in der Stadt auch Zink- und Schieferdächer"
   ]
  },
  "bereiche": [
   {
    "id": "ge_vieille_ville",
-   "name": "Vieille-Ville (Altstadt Genf)",
-   "mitte": [46.2012, 6.1466],
-   "radius": 280,
+   "name": "Vieille-Ville (Altstadt Genf, Haute-Ville)",
+   "mitte": [
+    46.2007,
+    6.1472
+   ],
+   "radius": 260,
    "wand": [
-    "#e6dcc8",
-    "#ddd3bf",
-    "#efe8da",
-    "#d8c4ba",
-    "#e9d9b8",
+    "#ddd5c4",
     "#d5cfc2",
     "#cfc6b0",
-    "#d6c08e",
-    "#a59f94"
+    "#e6dcc8",
+    "#c9ccbc",
+    "#c1b194",
+    "#d8c4ba",
+    "#e9d9b8",
+    "#efe8da",
+    "#d6a66c"
+   ],
+   "stein": [
+    "#b8aa8e",
+    "#a59f94",
+    "#c1b194",
+    "#ab9f87"
    ],
    "laeden": [
     "#a6a9a3",
@@ -86,29 +116,46 @@
     "#6c6f71"
    ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "sandstein"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "sandstein"
+    ],
     "holzhaus": "altstadt",
     "wohnblock": "altstadt",
-    "buero": "altstadt",
+    "buero": [
+     "altstadt",
+     "altstadt",
+     "sandstein"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "altstadt"
    },
    "merkmale": [
-    "Haute-Ville auf dem Hügel um die Kathedrale Saint-Pierre",
+    "Haute-Ville auf dem Hügel um die Kathedrale Saint-Pierre: Grand-Rue, Rue de l'Hôtel-de-Ville, Bourg-de-Four",
     "hohe, 4- bis 6-geschossige Häuser des 16.-18. Jh., im Spiel zu grossen Blöcken zusammengefasst",
-    "Verputz beige, crème, hellgrau, blassgelb, graurosa; Gewände und Mauern aus grauer bis gelblicher Molasse",
-    "Stadtpalais im französischen Klassizismus an der Rue des Granges und Rue Beauregard",
-    "graue Fensterläden oder gar keine",
+    "Verputz grau-beige, hellgrau, grünlich grau, crème, graurosa; Fassaden und Gewände aus grauer bis gelblicher Molasse",
+    "Stadtpalais im französischen Klassizismus an der Rue des Granges (Quadermauerwerk, ohne Läden)",
+    "am Bourg-de-Four hellgraue Fensterläden, einzelne ockerfarbene Häuser; sonst oft gar keine Läden",
     "braune Ziegeldächer, teils weit vorspringende Vordächer"
    ]
   },
   {
    "id": "ge_rade",
-   "name": "Rade: Quai du Mont-Blanc und Quai des Bergues",
-   "mitte": [46.2093, 6.1488],
-   "radius": 230,
+   "name": "Rade: Quai du Mont-Blanc (Grandhotels am Seeufer)",
+   "mitte": [
+    46.2096,
+    6.1508
+   ],
+   "radius": 280,
    "wand": [
     "#ece6d9",
     "#e4dccb",
@@ -126,10 +173,16 @@
     "#7b6a62"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["gruenderzeit", "hotel"],
+    "altes_wohnhaus": [
+     "gruenderzeit",
+     "hotel"
+    ],
     "altstadt": "hotel",
     "holzhaus": "gruenderzeit",
-    "buero": ["hotel", "buero"],
+    "buero": [
+     "hotel",
+     "buero"
+    ],
     "wohnblock": "wohnblock",
     "modernes_haus": "modern",
     "industrie": "industrie",
@@ -144,7 +197,10 @@
   {
    "id": "ge_rues_basses",
    "name": "Rues Basses, Rive, Corraterie und Rue du Rhône (Geschäftszentrum)",
-   "mitte": [46.2036, 6.147],
+   "mitte": [
+    46.2036,
+    6.147
+   ],
    "radius": 330,
    "wand": [
     "#e2d9c6",
@@ -168,24 +224,38 @@
    ],
    "fassaden": {
     "altes_wohnhaus": "gruenderzeit",
-    "altstadt": ["gruenderzeit", "gruenderzeit", "altstadt"],
+    "altstadt": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "altstadt"
+    ],
     "holzhaus": "gruenderzeit",
-    "buero": ["gruenderzeit", "gruenderzeit", "buero"],
-    "wohnblock": ["buero", "wohnblock"],
+    "buero": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "buero"
+    ],
+    "wohnblock": [
+     "buero",
+     "wohnblock"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "putz_glatt"
    },
    "merkmale": [
     "Geschäftsstrassen unterhalb der Altstadt, Banken und Uhrenläden",
-    "5- bis 7-geschossige Stein- und Putzbauten des 18.-20. Jh. mit Ladengeschossen",
-    "Fassaden aus hellem Kalkstein und Molasse, Mansarddächer"
+    "5- bis 7-geschossige Stein- und Putzbauten des 18.-20. Jh. mit Ladengeschossen und Markisen",
+    "Fassaden aus hellem Kalkstein und Molasse, Ecktürmchen, Mansarddächer"
    ]
   },
   {
    "id": "ge_ville",
-   "name": "Stadt Genf (Ceinture fazyste, Pâquis, Eaux-Vives, Plainpalais, Saint-Gervais)",
-   "mitte": [46.204, 6.145],
+   "name": "Stadt Genf (Ceinture fazyste, Pâquis, Eaux-Vives, Plainpalais, Saint-Gervais, Servette, Champel)",
+   "mitte": [
+    46.204,
+    6.145
+   ],
    "radius": 2200,
    "wand": [
     "#e6e3dc",
@@ -212,12 +282,32 @@
     "#94705e"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "romand", "putz_glatt"],
-    "altstadt": "gruenderzeit",
-    "holzhaus": ["romand", "putz"],
+    "altes_wohnhaus": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "romand",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "romand",
+     "putz"
+    ],
     "wohnblock": "wohnblock",
-    "buero": ["buero", "buero", "gruenderzeit"],
-    "industrie": "industrie",
+    "buero": [
+     "buero",
+     "buero",
+     "gruenderzeit"
+    ],
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "modernes_haus": "modern",
     "scheune": "putz_glatt"
    },
@@ -225,14 +315,18 @@
     "Ceinture fazyste: Boulevards und Mietshäuser nach Pariser Vorbild (1850-1900)",
     "5- bis 6-geschossige Blockrandbebauung mit Mansarddächern, Arkaden an der Rue Sismondi",
     "Fassaden weiss, hellgrau oder beige verputzt, auch Molasse und heller Kalkstein",
-    "graue Lamellenläden, schmiedeeiserne Balkone",
-    "Zink- und Schieferdächer neben braunen Ziegeln"
+    "graue Lamellenläden, schmiedeeiserne Balkone, Stoffstoren",
+    "Zink- und Schieferdächer neben braunen Ziegeln",
+    "alte Fabrikhallen in Jonction und Acacias"
    ]
   },
   {
    "id": "ge_carouge",
    "name": "Carouge (Cité sarde)",
-   "mitte": [46.1835, 6.1395],
+   "mitte": [
+    46.1835,
+    6.1395
+   ],
    "radius": 380,
    "wand": [
     "#efe6d2",
@@ -257,11 +351,20 @@
     "#7d6155"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["mediterran", "altstadt"],
-    "altstadt": ["altstadt", "mediterran"],
+    "altes_wohnhaus": [
+     "mediterran",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "mediterran"
+    ],
     "holzhaus": "mediterran",
     "wohnblock": "wohnblock",
-    "buero": ["altstadt", "buero"],
+    "buero": [
+     "altstadt",
+     "buero"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "altstadt"
@@ -275,18 +378,86 @@
    ]
   },
   {
+   "id": "ge_agglo",
+   "name": "Agglomeration (Lancy, Onex, Vernier, Meyrin, Grand-Saconnex, Chêne, Thônex, Cologny, Veyrier)",
+   "mitte": [
+    46.2,
+    6.135
+   ],
+   "radius": 6000,
+   "wand": [
+    "#ece9e2",
+    "#e6dcc8",
+    "#dcd9d1",
+    "#ede4cf",
+    "#d3cbb9",
+    "#e8dbb2",
+    "#e6d0c2",
+    "#dfc596"
+   ],
+   "laeden": [
+    "#a4a7a2",
+    "#d4d2ca",
+    "#6f7472",
+    "#4e6a66"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8c5d48",
+    "#9c6b58",
+    "#5f6366",
+    "#a27b6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "holzhaus": [
+     "romand",
+     "putz",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": [
+     "romand",
+     "stein",
+     "scheune"
+    ]
+   },
+   "merkmale": [
+    "Vorortsgemeinden: Villenquartiere der 1900-1960er, Wohnblöcke und Satellitenstädte (Le Lignon, Meyrin-Cité, Onex, Les Avanchets, Tours de Carouge)",
+    "Villen hell verputzt (weiss, crème, beige, hellgelb), graue Läden oder Rollläden",
+    "alte Dorfkerne (Lancy, Chêne-Bourg, Vernier, Meyrin-Village) mit Genfer Bauernhäusern",
+    "Industrie- und Gewerbezonen (Plan-les-Ouates, Meyrin-Satigny, La Praille)"
+   ]
+  },
+  {
    "id": "ge_campagne_ouest",
-   "name": "Mandement und Champagne (Weinbaudörfer Satigny, Dardagny, Russin, Avully, Chancy)",
-   "mitte": [46.18, 6.01],
+   "name": "Mandement und Champagne (Weinbaudörfer Satigny, Dardagny, Russin, Avully, Chancy, Cartigny, Laconnex)",
+   "mitte": [
+    46.18,
+    6.01
+   ],
    "radius": 6500,
    "wand": [
-    "#e4d6bb",
-    "#ebe7dc",
+    "#e4dfcf",
+    "#e6d9bd",
+    "#ebe9df",
+    "#d6cdb8",
     "#dcc590",
-    "#d8c6a3",
     "#cbbd9f",
     "#e2cfb3",
-    "#d9c3b5",
     "#b8ab92"
    ],
    "stein": [
@@ -295,10 +466,10 @@
     "#c7bda8"
    ],
    "laeden": [
-    "#4e6a66",
+    "#43666b",
     "#a4a7a2",
-    "#6e7f68",
-    "#c6c4bb"
+    "#4f6b4a",
+    "#7a3b33"
    ],
    "dach": [
     "#a8735f",
@@ -307,10 +478,25 @@
     "#a2968a"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["romand", "romand", "stein"],
-    "altstadt": ["romand", "romand", "stein"],
-    "holzhaus": ["romand", "stein"],
-    "scheune": ["stein", "scheune", "romand"],
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "stein"
+    ],
+    "altstadt": [
+     "romand",
+     "romand",
+     "stein"
+    ],
+    "holzhaus": [
+     "romand",
+     "stein"
+    ],
+    "scheune": [
+     "stein",
+     "scheune",
+     "romand"
+    ],
     "wohnblock": "wohnblock",
     "modernes_haus": "modern",
     "buero": "buero",
@@ -321,13 +507,16 @@
     "grosse Rundbogen- oder Korbbogentore (portes de grange)",
     "Mauerwerk aus Flusskieseln und Molasse, weiss, beige oder ockergelb verputzt",
     "Landsitze und Schlösser (Dardagny) mit Walmdach und Ecktürmchen",
-    "dunkel blaugrüne oder graue Läden, braunrote Flachziegel, Dächer mit Aufschiebling"
+    "Wände grauweisser Crépi, beige oder ockergelb (Landsitze); Läden blaugrün, grau oder grün, vereinzelt bordeauxrot; braunrote Flachziegel, Dächer mit Aufschiebling"
    ]
   },
   {
    "id": "ge_campagne_est",
-   "name": "Campagne rive gauche (Jussy, Gy, Presinge, Meinier, Choulex, Hermance)",
-   "mitte": [46.252, 6.252],
+   "name": "Campagne rive gauche (Jussy, Gy, Presinge, Meinier, Choulex, Corsier, Anières)",
+   "mitte": [
+    46.252,
+    6.252
+   ],
    "radius": 5600,
    "wand": [
     "#e6d9c0",
@@ -345,9 +534,9 @@
    ],
    "laeden": [
     "#a4a7a2",
-    "#4e6a66",
-    "#c6c4bb",
-    "#7b8a74"
+    "#4f6b4a",
+    "#43666b",
+    "#c6c4bb"
    ],
    "dach": [
     "#a8735f",
@@ -356,10 +545,25 @@
     "#7b6a62"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["romand", "romand", "stein"],
-    "altstadt": ["romand", "romand", "stein"],
-    "holzhaus": ["romand", "stein"],
-    "scheune": ["stein", "romand", "scheune"],
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "stein"
+    ],
+    "altstadt": [
+     "romand",
+     "romand",
+     "stein"
+    ],
+    "holzhaus": [
+     "romand",
+     "stein"
+    ],
+    "scheune": [
+     "stein",
+     "romand",
+     "scheune"
+    ],
     "wohnblock": "wohnblock",
     "modernes_haus": "modern",
     "buero": "buero",
@@ -367,145 +571,417 @@
    },
    "merkmale": [
     "Bauerndörfer und Landsitze (maisons de maître) zwischen See und Voirons",
-    "Hermance: mittelalterliches Seedorf mit Steinhäusern",
     "beige verputzte Bruchsteinmauern, grosse Scheunentore",
-    "graue oder blaugrüne Läden, braunrote Flachziegeldächer"
+    "Läden grau (Jussy, Landsitze), grün oder blaugrün, braunrote Flachziegeldächer"
+   ]
+  },
+  {
+   "id": "ge_hermance",
+   "name": "Hermance (mittelalterlicher Bourg am See)",
+   "mitte": [
+    46.3014,
+    6.2447
+   ],
+   "radius": 220,
+   "wand": [
+    "#e6e2d6",
+    "#dedbcf",
+    "#e8dcc2",
+    "#d8d0bc",
+    "#ece9e1",
+    "#d9c39a",
+    "#c9bfa8"
+   ],
+   "holz": [
+    "#6b5038",
+    "#7a5a3e"
+   ],
+   "stein": [
+    "#b9ae98",
+    "#a99f8a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#43666b",
+    "#a4a7a2",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#8f5c4a",
+    "#9a6a58",
+    "#7d6155"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "romand",
+     "stein"
+    ],
+    "altstadt": [
+     "romand",
+     "romand",
+     "romand",
+     "stein",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "romand",
+     "holz_dunkel"
+    ],
+    "scheune": [
+     "stein",
+     "romand"
+    ],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "romand",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Bourg des 13. Jh. (Bourg-Dessus mit runder Tour d'Hermance, Bourg-Dessous mit engen Gassen zum See)",
+    "2- bis 3-geschossige Häuser aus Bruchstein, weiss bis grau-beige verputzt, einzelne Obergeschosse mit dunklen Holzlauben",
+    "grüne oder blaugrüne Läden, Weinranken, braune Ziegeldächer",
+    "ISOS-Ortsbild von nationaler Bedeutung"
    ]
   }
  ],
  "wahrzeichen": [
   {
    "name": "Cathédrale Saint-Pierre",
-   "lat": 46.20119, "lon": 6.148497,
+   "lat": 46.20119,
+   "lon": 6.148497,
    "kgs": 2443,
-   "fassade": "kirche", "wand": "#a39b8c", "laeden": null, "dach": "#6b6560",
+   "fassade": "kirche",
+   "wand": "#a39b8c",
+   "laeden": null,
+   "dach": "#6b6560",
    "notiz": "romanisch-gotischer Bau aus grauer Molasse, klassizistische Säulenvorhalle (1750-1756) aus hellgrauem Kalkstein, grüner Kupfer-Spitzhelm über der Vierung",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02443_0002.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Temple de la Madeleine",
-   "lat": 46.202061, "lon": 6.149303,
+   "lat": 46.202061,
+   "lon": 6.149303,
    "kgs": 2495,
-   "fassade": "kirche", "wand": "#a39a92", "laeden": null, "dach": "#6e5048",
-   "notiz": "gotische Kirche (15. Jh.) aus braungrauer Molasse, teils hellgrau verputzt, Glockenturm mit Uhr und Laterne, dunkle braunrote Ziegel; unterhalb der Kathedrale",
+   "fassade": "kirche",
+   "wand": "#a39a92",
+   "laeden": null,
+   "dach": "#6e5048",
+   "notiz": "gotische Kirche (15. Jh.) aus braungrauer Molasse, Glockenturm mit Uhr und Laterne, dunkle braunrote Ziegel; unterhalb der Kathedrale",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02495_0005.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Église Saint-Germain",
-   "lat": 46.201389, "lon": 6.145988,
+   "lat": 46.201389,
+   "lon": 6.145988,
    "kgs": 2450,
-   "fassade": "kirche", "wand": "#a29d94", "laeden": null, "dach": "#7d5f52",
-   "notiz": "gotische Kirche aus grauem Bruchstein, quadratischer Turm mit Spitzhelm, Grand-Rue/Rue des Granges",
+   "fassade": "kirche",
+   "wand": "#a29d94",
+   "laeden": null,
+   "dach": "#7d5f52",
+   "notiz": "gotische Kirche aus grauem Bruchstein und Molasse, quadratischer Turm mit Spitzhelm, Grand-Rue/Rue des Granges",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02450_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Temple de la Fusterie",
-   "lat": 46.203841, "lon": 6.145832,
+   "lat": 46.203841,
+   "lon": 6.145832,
    "kgs": 2494,
-   "fassade": "kirche", "wand": "#b09f84", "laeden": null, "dach": "#6f6760",
-   "notiz": "barocker Predigtsaal (1713-1715) aus braungrauer Molasse, hohe Rundbogenfenster, Walmdach mit Dachreiter",
+   "fassade": "kirche",
+   "wand": "#b09f84",
+   "laeden": null,
+   "dach": "#6f6760",
+   "notiz": "barocker Predigtsaal (1713-1715) aus braungrauer Molasse mit hellen Eckquadern, hohe Fenster, Walmdach mit Dachreiter",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02494_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Temple de Saint-Gervais",
-   "lat": 46.206456, "lon": 6.140982,
+   "lat": 46.206456,
+   "lon": 6.140982,
    "kgs": 2497,
-   "fassade": "kirche", "wand": "#b2aa9b", "laeden": null, "dach": "#7d6152",
-   "notiz": "gotische Kirche (15. Jh.) am rechten Ufer, grauer Stein, Glockenturm mit Spitzhelm",
+   "fassade": "kirche",
+   "wand": "#b2aa9b",
+   "laeden": null,
+   "dach": "#7d6152",
+   "notiz": "gotische Kirche (15. Jh.) am rechten Ufer, grauer Stein, teils verputzt, Glockenturm mit Spitzhelm",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02497_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Basilique Notre-Dame",
-   "lat": 46.208748, "lon": 6.14198,
+   "lat": 46.208748,
+   "lon": 6.14198,
    "kgs": 2448,
-   "fassade": "kirche", "wand": "#cdc6b6", "laeden": null, "dach": "#5f6366",
+   "fassade": "kirche",
+   "wand": "#cdc6b6",
+   "laeden": null,
+   "dach": "#5f6366",
    "notiz": "neugotische Basilika (1852-1857) aus hellem Kalkstein mit Rosette und Fialen, beim Bahnhof Cornavin",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02448_0001.jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Église russe (Cathédrale de l'Exaltation-de-la-Sainte-Croix)",
-   "lat": 46.198884, "lon": 6.153796,
+   "lat": 46.198884,
+   "lon": 6.153796,
    "kgs": 2449,
-   "fassade": "kirche", "wand": "#f1eee8", "laeden": null, "dach": "#c9a14a",
+   "fassade": "kirche",
+   "wand": "#f1eee8",
+   "laeden": null,
+   "dach": "#c9a14a",
    "notiz": "weisse russisch-orthodoxe Kirche (1866) mit vergoldeten Zwiebeltürmen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02449_0001.jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Musée d'art et d'histoire",
-   "lat": 46.199159, "lon": 6.151354,
+   "lat": 46.199159,
+   "lon": 6.151354,
    "kgs": 2473,
-   "fassade": "kalkstein", "wand": "#cfc8b8", "laeden": null, "dach": "#7d8286",
-   "notiz": "Beaux-Arts-Bau (1903-1910) aus hellem Kalkstein, Säulenfront, Skulpturengruppe über dem Portal",
+   "fassade": "sandstein",
+   "wand": "#cfc8b8",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Beaux-Arts-Bau (1903-1910) aus hellem Kalkstein, Säulenfront, Skulpturengruppe über dem Portal, keine Läden",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02473_0002.jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Grand Théâtre de Genève",
-   "lat": 46.201779, "lon": 6.142628,
-   "fassade": "kalkstein", "wand": "#e0ddd5", "laeden": null, "dach": "#6f7a80",
+   "lat": 46.201779,
+   "lon": 6.142628,
+   "fassade": "sandstein",
+   "wand": "#e0ddd5",
+   "laeden": null,
+   "dach": "#6f7a80",
    "notiz": "Opernhaus (1879) im Stil des Second Empire an der Place Neuve, heller Stein, Säulenloggia, Statuen, Zinkdach mit Kuppel",
    "foto": "https://commons.wikimedia.org/wiki/File:Grand_Th%C3%A9%C3%A2tre_de_Gen%C3%A8ve_(46658466335).jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Victoria Hall",
-   "lat": 46.201382, "lon": 6.140989,
+   "lat": 46.201382,
+   "lon": 6.140989,
    "kgs": 2501,
-   "fassade": "kalkstein", "wand": "#e3d3b8", "laeden": null, "dach": "#6f6f70",
-   "notiz": "Konzertsaal (1891-1894), heller gelblicher Stein mit rotbraunen Wandfeldern und reichem Bauschmuck",
+   "fassade": "sandstein",
+   "wand": "#e3d3b8",
+   "laeden": null,
+   "dach": "#6f6f70",
+   "notiz": "Konzertsaal (1891-1894), heller gelblicher Stein mit rotbraunen Wandfeldern und reichem Bauschmuck, keine Läden",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02501_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Bâtiment des Forces Motrices",
-   "lat": 46.20452, "lon": 6.137273,
+   "lat": 46.20452,
+   "lon": 6.137273,
    "kgs": 2500,
-   "fassade": "fabrik", "wand": "#dcd6c8", "laeden": null, "dach": "#9a9fa2",
+   "fassade": "fabrik",
+   "wand": "#dcd6c8",
+   "laeden": null,
+   "dach": "#9a9fa2",
    "notiz": "Wasserkraftwerk (1886) mitten in der Rhone, Neorenaissance, lange Reihe Rundbogenfenster, Mittelbau mit grossem Bogenfenster, heute Theater",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02500_0001.jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Poste du Mont-Blanc",
-   "lat": 46.20868, "lon": 6.145297,
+   "lat": 46.20868,
+   "lon": 6.145297,
    "kgs": 2567,
-   "fassade": "kalkstein", "wand": "#e3d9c6", "laeden": null, "dach": "#6c6f72",
-   "notiz": "Hauptpost (1892) in Neorenaissance aus hellem Kalkstein, Rundbogen-Erdgeschoss",
+   "fassade": "sandstein",
+   "wand": "#e3d9c6",
+   "laeden": null,
+   "dach": "#6c6f72",
+   "notiz": "Hauptpost (1892) in Neorenaissance aus hellem Kalkstein, Rundbogen-Erdgeschoss, ganzer Block mit Innenhof",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02567_0001.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Hôtel des Bergues",
-   "lat": 46.207199, "lon": 6.146579,
+   "lat": 46.207199,
+   "lon": 6.146579,
    "kgs": 2489,
-   "fassade": "hotel", "wand": "#ebe3d0", "laeden": null, "dach": "#6c6f72",
-   "notiz": "erstes Grandhotel Genfs (1834) am Quai des Bergues, cremefarbene klassizistische Fassade; im Spiel mit Nachbarbauten zu einem Block verbunden",
+   "fassade": "hotel",
+   "wand": "#ebe3d0",
+   "laeden": null,
+   "dach": "#6c6f72",
+   "notiz": "erstes Grandhotel Genfs (1834) am Quai des Bergues, cremefarbene klassizistische Fassade; im Spiel ein eigener Block mit Innenhof",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02489_0008.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Immeuble Clarté (Le Corbusier)",
-   "lat": 46.200145, "lon": 6.156433,
+   "lat": 46.200145,
+   "lon": 6.156433,
    "kgs": 2453,
-   "fassade": "modern", "wand": "#d9d4c8", "laeden": null, "dach": "#7d8286",
+   "fassade": "modern",
+   "wand": "#d9d4c8",
+   "laeden": null,
+   "dach": "#7d8286",
    "notiz": "Wohnhaus von Le Corbusier (1931-1932): Stahlskelett, durchgehende Glasbänder, dunkle Balkongeländer, helle Stirnwände",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02453_0002.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Palais Eynard",
-   "lat": 46.199283, "lon": 6.147155,
+   "lat": 46.199283,
+   "lon": 6.147155,
    "kgs": 2482,
-   "fassade": "kalkstein", "wand": "#e4dac8", "laeden": null, "dach": "#7a6a60",
-   "notiz": "klassizistisches Stadtpalais (1817-1821) mit halbrunder Säulenfront zum Parc des Bastions, Sitz der Stadtregierung; im Spiel mit Nachbarbauten der Rue de la Croix-Rouge zusammengefasst",
-   "foto": "https://commons.wikimedia.org/wiki/File:Geneve_Palais_Eynard_2011-08-05_13_13_09_PICT0106.JPG",
+   "fassade": "sandstein",
+   "wand": "#e4dac8",
+   "laeden": null,
+   "dach": "#7a6a60",
+   "notiz": "klassizistisches Stadtpalais (1817-1821) mit halbrunder Säulenfront zum Parc des Bastions, Sitz der Stadtregierung; im Spiel mit den Terrassenmauern ein Gebäude",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02482_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Musée Rath",
+   "lat": 46.201613,
+   "lon": 6.14356,
+   "kgs": 2564,
+   "fassade": "sandstein",
+   "wand": "#dcd3c0",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "erstes Kunstmuseum der Schweiz (1826) an der Place Neuve: klassizistischer Tempel mit korinthischer Säulenvorhalle und Giebel, heller Stein, fensterlose Wände",
+   "foto": "",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Conservatoire de musique",
+   "lat": 46.200965,
+   "lon": 6.14272,
+   "kgs": 2510,
+   "fassade": "sandstein",
+   "wand": "#d8cdc3",
+   "laeden": null,
+   "dach": "#6f7478",
+   "notiz": "Neorenaissance-Bau (1856-1858) an der Place Neuve: grau-grüne Molasse-Gliederung, blassrosa Wandfelder, Statuen, flaches Dach mit Balustrade",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02510_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Université de Genève (Uni Bastions)",
+   "lat": 46.198941,
+   "lon": 6.144362,
+   "kgs": 2499,
+   "fassade": "gruenderzeit",
+   "wand": "#d6ad9d",
+   "laeden": null,
+   "dach": "#6f7478",
+   "notiz": "Hochschulbau (1868-1873) im Parc des Bastions: lachsrosa verputzte Obergeschosse, Erdgeschoss und Säulen aus grau-grüner Molasse, Mittelrisalit mit Giebel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02499_0017.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Collège Calvin",
+   "lat": 46.200668,
+   "lon": 6.150794,
+   "kgs": 2446,
+   "fassade": "altstadt",
+   "wand": "#d6d0c4",
+   "laeden": null,
+   "dach": "#8a5d4a",
+   "notiz": "Schulbau der Reformation (1559-1562): hellgrau verputzt, Treppenturm, Arkaden und Aussentreppe aus Molasse, grosses Ziegeldach mit Lukarnen; Punkt auf dem L-förmigen Hauptbau",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02446_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bâtiment de la Machine (Pont de la Machine)",
+   "lat": 46.20555,
+   "lon": 6.14489,
+   "kgs": 2486,
+   "fassade": "fabrik",
+   "wand": "#e4e2dc",
+   "laeden": null,
+   "dach": "#8a8f92",
+   "notiz": "ehemaliges Pumpwerk (1840-1843) auf der Rhonebrücke, weiss-grau, Reihe grosser Rundbogenfenster, flaches Zinkdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02486_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Les Délices (Institut et Musée Voltaire)",
+   "lat": 46.207643,
+   "lon": 6.133516,
+   "kgs": 2460,
+   "fassade": "romand",
+   "wand": "#eeebe3",
+   "laeden": "#a4a7a1",
+   "dach": "#8c5d48",
+   "notiz": "Landhaus Voltaires (18. Jh.): weiss verputzt, hellgraue Läden, Walmdach mit braunen Ziegeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02460_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palais des Nations",
+   "lat": 46.224223,
+   "lon": 6.139678,
+   "kgs": 2481,
+   "fassade": "sandstein",
+   "wand": "#ddd2bb",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Völkerbundpalast (1929-1938), Monumentalbau des Neoklassizismus aus hellem, gelblich-weissem Kalkstein, lange Fensterreihen, Flachdächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02481_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Musée Ariana",
+   "lat": 46.225497,
+   "lon": 6.138597,
+   "kgs": 2471,
+   "fassade": "sandstein",
+   "wand": "#d2cbb6",
+   "laeden": null,
+   "dach": "#4f5a5f",
+   "notiz": "Museumsbau (1877-1884) im Stil der Neorenaissance, hellgrauer bis grünlicher Stein, Säulen, zentrale Kuppel mit dunklem Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02471_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Château de Dardagny",
+   "lat": 46.194283,
+   "lon": 5.995251,
+   "kgs": 2431,
+   "fassade": "romand",
+   "wand": "#d2c9b6",
+   "laeden": "#c9c7be",
+   "dach": "#8f5c4a",
+   "notiz": "langgestrecktes Schloss (17./18. Jh.) mit zwei Ecktürmen und spitzen Ziegelhelmen, grau-beige verputzt, hellgraue Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02431_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Château du Crest (Jussy)",
+   "lat": 46.23604,
+   "lon": 6.256575,
+   "kgs": 2595,
+   "fassade": "romand",
+   "wand": "#ebe8d8",
+   "laeden": "#4e6a66",
+   "dach": "#8a6a50",
+   "notiz": "Schloss (17. Jh.) mit mehreren Türmen und spitzen Helmen, weiss verputzt, teils mit Efeu bewachsen, braune Ziegel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02595_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Temple de Chêne-Bougeries",
+   "lat": 46.197653,
+   "lon": 6.188961,
+   "kgs": 2407,
+   "fassade": "kirche",
+   "wand": "#d8cfb8",
+   "laeden": null,
+   "dach": "#8c5d48",
+   "notiz": "reformierte Kirche (1758) mit Säulenvorhalle aus beigem Stein, Uhr im Giebel, Dachreiter",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02407_0001.jpg",
    "sicherheit": "mittel"
   }
  ],
@@ -524,6 +1000,12 @@
   "https://commons.wikimedia.org/wiki/File:Rue_du_March%C3%A9,_Geneva,_2006.jpg",
   "https://commons.wikimedia.org/wiki/File:Peach_Hotel.JPG",
   "https://commons.wikimedia.org/wiki/File:Geneve_Palais_Eynard_2011-08-05_13_13_09_PICT0106.JPG",
-  "https://commons.wikimedia.org/wiki/File:Grand_Th%C3%A9%C3%A2tre_de_Gen%C3%A8ve_(46658466335).jpg"
+  "https://commons.wikimedia.org/wiki/File:Grand_Th%C3%A9%C3%A2tre_de_Gen%C3%A8ve_(46658466335).jpg",
+  "https://commons.wikimedia.org/wiki/File:Bourg-de-Four.JPG",
+  "https://commons.wikimedia.org/wiki/File:Genf_23_pl-B-d-Four.JPG",
+  "https://commons.wikimedia.org/wiki/File:Place_du_Bourg_de_Four_Geneve.JPG",
+  "https://commons.wikimedia.org/wiki/File:G7-GE-13juin26-075-GrandRue.jpg",
+  "https://commons.wikimedia.org/wiki/File:Vieille-ville_Geneve.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rue_de_la_Fontaine_and_Place_de_Longemalle_in_Geneva,_D.jpg"
  ]
 }

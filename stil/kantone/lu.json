@@ -646,8 +646,8 @@
    "fassade": "kirche",
    "wand": "#ece9e3",
    "laeden": null,
-   "dach": "#5d5f63",
-   "notiz": "grosse neugotische Pfarrkirche, hell verputzt mit Masswerkfenstern und Rosette, Frontturm mit schlankem dunklem Spitzhelm",
+   "dach": "#4b3d37",
+   "notiz": "grosse neugotische Pfarrkirche, hell verputzt mit Masswerkfenstern und Rosette, Frontturm mit sehr hohem, schlankem dunkelbraunem Spitzhelm",
    "foto": "https://commons.wikimedia.org/wiki/File:Escholzmatt-Preghejo_149.jpg",
    "sicherheit": "hoch"
   },
@@ -686,6 +686,123 @@
    "notiz": "Schlössli über Kriens: Turm aus dem 13. Jh., Anlage von 1750, weiss verputzt mit gemalten Eckquadern, schwarz-gelb geflammte Läden, Turm mit rotem Spitzhelm",
    "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Schauensee_in_Kriens.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Klosterkirche St. Urban",
+   "lat": 47.23248,
+   "lon": 7.84015,
+   "kgs": 3855,
+   "fassade": "kirche",
+   "wand": "#eeebe3",
+   "laeden": null,
+   "dach": "#8a5444",
+   "notiz": "barocke Klosterkirche (1711–1715) mit Doppelturmfassade, weiss verputzt mit grauen Sandsteingliederungen, Türme mit roten Zwiebelhauben; daneben lange weisse Konventflügel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03855_0023.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Heidegg",
+   "lat": 47.216683,
+   "lon": 8.273036,
+   "kgs": 3671,
+   "fassade": "putz",
+   "wand": "#efece4",
+   "laeden": "#8b2e24",
+   "dach": "#8a4f3c",
+   "notiz": "hoher weisser Wohnturm (12./16. Jh.) mit Walmdach über dem Baldeggersee, im ummauerten Hof mit Rebberg",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03671_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wallfahrtskirche Hergiswald",
+   "lat": 47.022829,
+   "lon": 8.235911,
+   "kgs": 3713,
+   "fassade": "kirche",
+   "wand": "#f1efe9",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "frühbarocke Wallfahrtskirche am Pilatushang, weiss verputzt, Turm und Dachreiter mit leuchtend roten Zwiebelhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03713_0004.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Deutschordenskommende Hitzkirch",
+   "lat": 47.224918,
+   "lon": 8.265221,
+   "kgs": 3691,
+   "fassade": "putz_glatt",
+   "wand": "#d6a99a",
+   "laeden": null,
+   "dach": "#8a4f3c",
+   "notiz": "barocke Kommende (Vierflügelanlage, heute Schule), lachsrosa verputzt mit weissen Fenstergewänden und Pilastern, rotbraunes Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03691_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Turm Richensee",
+   "lat": 47.220146,
+   "lon": 8.251905,
+   "kgs": 3690,
+   "fassade": "stein",
+   "wand": "#9d978c",
+   "laeden": null,
+   "dach": "#7a7268",
+   "notiz": "mittelalterlicher Wohn- und Wehrturm aus grauen Bollensteinen (Bruchstein), Ruine ohne Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03690_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Buttisholz",
+   "lat": 47.115075,
+   "lon": 8.096918,
+   "kgs": 3649,
+   "fassade": "putz",
+   "wand": "#eeebe4",
+   "laeden": "#9e2a26",
+   "dach": "#7a4a3b",
+   "notiz": "hoher weisser Herrensitz mit grauen Eckquadern, Walmdach, auffällige rote Fensterläden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03649_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Meggenhorn",
+   "lat": 47.035206,
+   "lon": 8.35623,
+   "kgs": 3844,
+   "fassade": "gruenderzeit",
+   "wand": "#ebe6da",
+   "laeden": null,
+   "dach": "#4a4e57",
+   "notiz": "neugotisch-neurenaissance Schloss (1886–1889) am See, hell crèmefarben mit Sandsteingliederungen, Türmchen und dunkle Schieferdächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03844_0020.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa Senar (Hertenstein)",
+   "lat": 47.031161,
+   "lon": 8.397697,
+   "kgs": 16914,
+   "fassade": "modern",
+   "wand": "#f2f1ec",
+   "laeden": null,
+   "dach": "#8f8f8c",
+   "notiz": "Villa von Sergei Rachmaninow (1932–1934), weisser kubischer Bau im Stil des Neuen Bauens mit Flachdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16914_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa Kreuzfluh (St. Niklausen)",
+   "lat": 47.018097,
+   "lon": 8.341416,
+   "kgs": 3707,
+   "fassade": "gruenderzeit",
+   "wand": "#ece4d2",
+   "laeden": null,
+   "dach": "#6e4c40",
+   "notiz": "historistische Villa am Seeufer mit Türmchen und grünen Kupferhelmen, hell verputzt, braune Ziegeldächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03707_0003.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -701,6 +818,7 @@
   "https://commons.wikimedia.org/wiki/File:20100819_Sursee_016.jpg",
   "https://commons.wikimedia.org/wiki/File:Weggis2002.jpg",
   "https://commons.wikimedia.org/wiki/File:Schuepfheim_entlebuch_02.JPG",
-  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Entlebuch_01.JPG"
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Entlebuch_01.JPG",
+  "https://www.babs.admin.ch/de/kgs-inventar (KGS 3649, 3671, 3690, 3691, 3707, 3713, 3844, 3855, 16914)"
  ]
 }

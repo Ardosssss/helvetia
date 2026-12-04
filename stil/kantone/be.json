@@ -15,6 +15,7 @@
   ],
   "holz": [
    "#a07a52",
+   "#9a8470",
    "#8c6a48",
    "#b08a60",
    "#7c6b5a"
@@ -42,20 +43,21 @@
     "putz",
     "putz",
     "putz",
-    "holz_hell"
+    "holz_hell",
+    "riegel"
    ],
    "altstadt": [
     "putz",
     "putz",
     "holz_hell",
-    "altstadt"
+    "riegel"
    ],
    "holzhaus": [
     "holz_hell",
     "holz_hell",
     "holz_hell",
     "chalet",
-    "chalet"
+    "riegel"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -64,23 +66,100 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Mittelland, Oberaargau, Gürbetal, Gantrisch: Berner Bauernhaus mit mächtigem Walm- oder Halbwalmdach und Ründi (gewölbte Giebelverschalung)",
+   "Mittelland, Aaretal, Gürbetal, Gantrisch, Laupen: Berner Bauernhaus mit mächtigem Walm- oder Halbwalmdach und Ründi (gewölbte Giebelverschalung)",
    "Holzfronten honig- bis graubraun, weisse Fensterrahmen, Geranien; daneben Stöckli und Speicher",
-   "Stöckli, Pfarrhäuser, Landsitze und Dorfhäuser weiss oder hell verputzt, Gewände aus grau-grünem Berner Sandstein",
+   "Stöckli, Pfarrhäuser, Landsitze und Dorfhäuser weiss oder hell verputzt, Gewände aus grau-grünem Berner Sandstein; Gasthöfe oft mit weiss gefülltem Riegelwerk",
    "Fensterläden dunkelgrün, ochsenblutrot oder grau",
-   "um Thun und in den Vororten viele Holzchalets (Heimatstil um 1900-1940)",
+   "Vororte von Bern (Köniz, Muri, Ostermundigen, Zollikofen): Villen und Chalets um 1900, verputzte Häuser 1920-1960",
    "rotbraune bis dunkel verwitterte Ziegeldächer, an Neubauten graues Eternit"
   ]
  },
  "bereiche": [
   {
-   "id": "bern_altstadt",
-   "name": "Altstadt Bern (UNESCO-Welterbe)",
+   "id": "bern_altstadt_west",
+   "name": "Obere Altstadt Bern (Bahnhof bis Zytglogge, Bundeshaus)",
    "mitte": [
-    46.9486,
-    7.4497
+    46.94874,
+    7.44443
    ],
-   "radius": 620,
+   "radius": 400,
+   "wand": [
+    "#e6dfcf",
+    "#d9d1bd",
+    "#e8d9b9",
+    "#cfc8b4",
+    "#efeae0",
+    "#e2d0bd",
+    "#c4bfac"
+   ],
+   "stein": [
+    "#b4b1a4",
+    "#aaa89b",
+    "#bfbdb1",
+    "#b3ac98",
+    "#b5b8ae"
+   ],
+   "laeden": [
+    "#5f6f5c",
+    "#3f5a3f",
+    "#7d878a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a44",
+    "#7b4c3a",
+    "#93644c",
+    "#6d4a3d",
+    "#6e6a66"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "laube",
+     "laube",
+     "sandstein",
+     "sandstein",
+     "laube",
+     "gruenderzeit"
+    ],
+    "altes_wohnhaus": [
+     "sandstein",
+     "gruenderzeit",
+     "putz_glatt"
+    ],
+    "wohnblock": [
+     "sandstein",
+     "laube",
+     "putz_glatt"
+    ],
+    "buero": [
+     "sandstein",
+     "laube",
+     "sandstein",
+     "buero"
+    ],
+    "modernes_haus": [
+     "sandstein",
+     "modern"
+    ],
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Spital- und Marktgasse mit Lauben, Bären-, Waisenhaus- und Bundesplatz",
+    "4- bis 6-geschossige Geschäftshäuser aus grau-grünem Berner Sandstein, 18. und 19. Jahrhundert, Banken und Warenhäuser um 1900",
+    "Bundeshaus, Nationalbank, Burgerspital, Heiliggeistkirche: Sandsteinbauten",
+    "braunrote Ziegeldächer, Mansarddächer und Kupferhelme"
+   ]
+  },
+  {
+   "id": "bern_altstadt_ost",
+   "name": "Untere Altstadt Bern (Zytglogge bis Nydegg, Matte)",
+   "mitte": [
+    46.94774,
+    7.45426
+   ],
+   "radius": 430,
    "wand": [
     "#e6dfcf",
     "#d9d1bd",
@@ -116,12 +195,13 @@
      "laube",
      "laube",
      "sandstein",
+     "altstadt",
      "altstadt"
     ],
     "altes_wohnhaus": [
-     "laube",
+     "altstadt",
      "sandstein",
-     "altstadt"
+     "putz"
     ],
     "wohnblock": [
      "laube",
@@ -142,10 +222,10 @@
     "industrie": "putz_glatt"
    },
    "merkmale": [
-    "rund 6 km Lauben (Arkaden) entlang Spital-, Markt-, Kram- und Gerechtigkeitsgasse",
+    "rund 6 km Lauben (Arkaden) entlang Kram-, Gerechtigkeits-, Rathaus- und Postgasse",
     "4- bis 5-geschossige Zeilenhäuser aus grau-grünem Berner Sandstein, einzelne Fassaden weiss, crème oder blassocker verputzt",
     "braunrote Ziegeldächer mit Lukarnen und weiten Vordächern, Kellerhälse vor den Lauben, Figurenbrunnen",
-    "Matte und Altenberg am Aareufer: schlichtere verputzte Häuser"
+    "Junkern- und Herrengasse ohne Lauben; Matte und Altenberg am Aareufer: schlichtere verputzte Häuser"
    ]
   },
   {
@@ -190,9 +270,11 @@
      "gruenderzeit",
      "gruenderzeit",
      "putz",
+     "putz",
      "putz_glatt"
     ],
     "altstadt": [
+     "gruenderzeit",
      "gruenderzeit",
      "sandstein"
     ],
@@ -217,10 +299,10 @@
    "id": "thun_altstadt",
    "name": "Altstadt Thun",
    "mitte": [
-    46.7588,
-    7.6292
+    46.759,
+    7.6286
    ],
-   "radius": 330,
+   "radius": 320,
    "wand": [
     "#ece6d8",
     "#e3dcc8",
@@ -282,13 +364,160 @@
    ]
   },
   {
-   "id": "oberland_west",
-   "name": "Saanenland, Simmental, Frutigland",
+   "id": "burgdorf_altstadt",
+   "name": "Oberstadt Burgdorf",
    "mitte": [
-    46.565,
-    7.48
+    47.056,
+    7.6268
    ],
-   "radius": 18500,
+   "radius": 260,
+   "wand": [
+    "#ece7dc",
+    "#e6dcc6",
+    "#efe3c4",
+    "#ddd8cc",
+    "#e8d3c3",
+    "#d9dccd",
+    "#cfc8b4"
+   ],
+   "stein": [
+    "#b4b1a4",
+    "#aaa89b",
+    "#bdb8a8"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#8b2e24",
+    "#7d878a",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#8a5440",
+    "#7b4c3a",
+    "#946048",
+    "#6d4a3d"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "laube",
+     "laube",
+     "altstadt",
+     "altstadt",
+     "sandstein"
+    ],
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "wohnblock": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "laube",
+     "altstadt",
+     "putz_glatt"
+    ],
+    "modernes_haus": [
+     "altstadt",
+     "modern"
+    ],
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Zähringerstadt auf dem Sandsteinhügel zwischen Schloss und Stadtkirche",
+    "Hohengasse und Schmiedengasse mit Lauben, Kronenplatz",
+    "verputzte Bürgerhäuser weiss, crème, blassgelb, hellgrau, einzelne Sandsteinfassaden",
+    "braunrote Ziegeldächer mit Lukarnen"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "thunersee",
+   "name": "Thun und Thunersee (Spiez, Oberhofen, Sigriswil, Aeschi)",
+   "mitte": [
+    46.715,
+    7.69
+   ],
+   "radius": 11000,
+   "wand": [
+    "#f0ece3",
+    "#ebe3d0",
+    "#e6dcc4",
+    "#efe6cc",
+    "#e3d6c3",
+    "#dcd7cc",
+    "#e9d7c0"
+   ],
+   "holz": [
+    "#7a5640",
+    "#6b4a36",
+    "#8a6448",
+    "#5e4434",
+    "#94704c"
+   ],
+   "stein": [
+    "#cfc9bb",
+    "#bdb8ab",
+    "#c9bfa8"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#4f6b4a",
+    "#8b2e24",
+    "#7d878a"
+   ],
+   "dach": [
+    "#8a5440",
+    "#7a4a38",
+    "#6e6f70",
+    "#946048",
+    "#5d5a57"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "chalet",
+     "chalet",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "chalet",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "gruenderzeit",
+     "chalet",
+     "hotel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Thun ausserhalb der Altstadt: Bälliz und Bahnhofquartier mit Geschäftshäusern um 1900, Villen und Heimatstil-Chalets in Hofstetten und Seefeld",
+    "Seeufer: Schlösser, Villen und Hotels der Belle Époque (Oberhofen, Hilterfingen, Gunten, Spiez)",
+    "Dörfer am Hang (Sigriswil, Aeschi, Krattigen, Beatenberg): Oberländer Holzhäuser mit Lauben, Rebhäuser in Spiez und Oberhofen",
+    "rote Ziegel- und graue Eternitdächer"
+   ]
+  },
+  {
+   "id": "oberland_west",
+   "name": "Saanenland, Simmental, Frutigland, Kandertal",
+   "mitte": [
+    46.53,
+    7.47
+   ],
+   "radius": 23000,
    "wand": [
     "#efebe3",
     "#e6e0d4",
@@ -297,11 +526,11 @@
     "#d6d0c4"
    ],
    "holz": [
+    "#5e4c42",
     "#6b4a36",
     "#5a3d2c",
     "#7a5640",
-    "#4e3628",
-    "#83604a"
+    "#4e3628"
    ],
    "stein": [
     "#d9d5cb",
@@ -365,12 +594,12 @@
   },
   {
    "id": "oberland_ost",
-   "name": "Jungfrauregion, Brienz, Haslital",
+   "name": "Jungfrauregion, Brienzersee, Haslital",
    "mitte": [
-    46.635,
-    8.07
+    46.66,
+    8.1
    ],
-   "radius": 17500,
+   "radius": 22000,
    "wand": [
     "#ece8df",
     "#e2dccf",
@@ -415,8 +644,10 @@
     ],
     "altstadt": [
      "chalet",
-     "holz_dunkel",
-     "putz"
+     "chalet",
+     "hotel",
+     "putz",
+     "holz_dunkel"
     ],
     "modernes_haus": [
      "chalet",
@@ -445,10 +676,10 @@
    "id": "emmental",
    "name": "Emmental",
    "mitte": [
-    46.975,
-    7.765
+    46.95,
+    7.76
    ],
-   "radius": 13500,
+   "radius": 16000,
    "wand": [
     "#f3efe6",
     "#ece5d4",
@@ -457,11 +688,11 @@
     "#efe3c8"
    ],
    "holz": [
+    "#9a8470",
     "#a07a52",
     "#8c6a48",
-    "#b08a60",
-    "#7c6b5a",
-    "#94704c"
+    "#7d6c5a",
+    "#b08a60"
    ],
    "laeden": [
     "#2f4a33",
@@ -508,13 +739,158 @@
    ]
   },
   {
-   "id": "berner_jura",
-   "name": "Jura bernois",
+   "id": "oberaargau",
+   "name": "Oberaargau (Langenthal, Herzogenbuchsee, Wangen a.A., Huttwil)",
    "mitte": [
-    47.175,
-    7.13
+    47.19,
+    7.76
    ],
-   "radius": 13000,
+   "radius": 12000,
+   "wand": [
+    "#f1ece2",
+    "#ebe2cf",
+    "#e8dcbf",
+    "#efe5c9",
+    "#ddd7ca",
+    "#e6d3bd",
+    "#d2cbb8"
+   ],
+   "holz": [
+    "#9a8470",
+    "#a07a52",
+    "#8c6a48",
+    "#b08a60"
+   ],
+   "stein": [
+    "#b8b39d",
+    "#aca891",
+    "#c3bca4"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#4f6b4a",
+    "#8b2e24",
+    "#7d878a"
+   ],
+   "dach": [
+    "#8a5440",
+    "#7a4a38",
+    "#946048",
+    "#5f4a42",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "holz_hell",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt",
+     "holz_hell"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Oberaargauer Bauernhaus wie im Emmental: Walm- oder Halbwalmdach, Ründi, Holzfront mit Fensterreihen, oft mit verputztem Wohnteil",
+    "Langenthal: breite Marktgasse mit Hochtrottoirs, verputzte Geschäftshäuser des 19. Jahrhunderts, Textilfabriken",
+    "Wangen a.A. und Huttwil: Städtchen mit verputzten Häuserzeilen (Huttwil nach dem Brand 1834 im Biedermeier wieder aufgebaut)",
+    "grüne und rote Läden, braunrote Ziegeldächer"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "seeland",
+   "name": "Seeland, Bielersee und Büren",
+   "mitte": [
+    47.07,
+    7.25
+   ],
+   "radius": 16500,
+   "wand": [
+    "#efeae0",
+    "#e8dfcd",
+    "#e3d4b6",
+    "#dcd6c9",
+    "#e6dcc4",
+    "#d9c8a6",
+    "#cdbb97"
+   ],
+   "stein": [
+    "#d6c49c",
+    "#cbb68c",
+    "#ddd0b0"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3f",
+    "#7d878a",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#8a5440",
+    "#6f4a3a",
+    "#946048",
+    "#5e4a40",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "riegel",
+     "kalkstein"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer im Grossen Moos: verputzte Bauernhäuser mit Halbwalmdach und Ründi, Gemüsebau",
+    "Städtchen Aarberg, Büren, Erlach: weisse und blassgelbe Häuserzeilen mit roten oder grünen Läden",
+    "Rebdörfer am Bielersee (Twann, Ligerz, La Neuveville): Winzerhäuser aus gelbem Jurakalk und Verputz, dichte braune Ziegeldächer"
+   ]
+  },
+  {
+   "id": "berner_jura",
+   "name": "Jura bernois (Vallon de Saint-Imier, Tramelan, Vallée de Tavannes, Grand Val, Petit Val)",
+   "mitte": [
+    47.21,
+    7.165
+   ],
+   "radius": 24000,
    "wand": [
     "#ece8de",
     "#e5dfd0",
@@ -573,71 +949,6 @@
     "Uhrmacherorte Saint-Imier, Tramelan, Tavannes, Reconvilier: 3- bis 4-geschossige verputzte Häuser in Crème, Beige, Hellgrau; Fabriken mit Fensterbändern (Longines)",
     "graue, grüne oder braune Läden, Gewände aus hellem Kalkstein",
     "orange-braune Ziegel- und graue Eternitdächer"
-   ]
-  },
-  {
-   "id": "seeland",
-   "name": "Seeland und Bielersee",
-   "mitte": [
-    47.06,
-    7.215
-   ],
-   "radius": 11500,
-   "wand": [
-    "#efeae0",
-    "#e8dfcd",
-    "#e3d4b6",
-    "#dcd6c9",
-    "#e6dcc4",
-    "#d9c8a6",
-    "#cdbb97"
-   ],
-   "stein": [
-    "#d6c49c",
-    "#cbb68c",
-    "#ddd0b0"
-   ],
-   "laeden": [
-    "#8b2e24",
-    "#3f5a3f",
-    "#7d878a",
-    "#4f6b4a"
-   ],
-   "dach": [
-    "#8a5440",
-    "#6f4a3a",
-    "#946048",
-    "#5e4a40",
-    "#7d8286"
-   ],
-   "fassaden": {
-    "altes_wohnhaus": [
-     "putz",
-     "putz",
-     "putz",
-     "holz_hell"
-    ],
-    "holzhaus": [
-     "holz_hell",
-     "putz",
-     "riegel"
-    ],
-    "altstadt": [
-     "altstadt",
-     "altstadt",
-     "putz",
-     "kalkstein"
-    ],
-    "modernes_haus": "modern",
-    "wohnblock": "wohnblock",
-    "buero": "buero",
-    "industrie": "industrie",
-    "scheune": "scheune"
-   },
-   "merkmale": [
-    "Bauerndörfer im Grossen Moos: verputzte Bauernhäuser mit Halbwalmdach und Ründi, Gemüsebau",
-    "Städtchen Aarberg, Büren, Erlach: weisse und blassgelbe Häuserzeilen mit roten oder grünen Läden",
-    "Rebdörfer am Bielersee (Twann, Ligerz, La Neuveville): Winzerhäuser aus gelbem Jurakalk und Verputz, dichte braune Ziegeldächer"
    ]
   }
  ],

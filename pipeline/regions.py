@@ -330,6 +330,40 @@ for f in sorted(glob.glob('../data/b3d/t2/*.pkl')):
         if not wanted(k) or not incov(cx, cz): continue
         seenb.add(b['id']); B3[k].append((np.column_stack([x, V[:, 2], z]), b['T'], b['kind'], b.get('ground'), b.get('egid') or 0))
 print('b3d buildings', sum(len(v) for v in B3.values()), round(time.time() - t0), 's', flush=True)
+# Gebaeuderegister-Punkte (EGID mit Koordinate) je Region: fuer Teilhaeuser zerlegter Bloecke
+GXY = defaultdict(list)
+if os.path.exists('../data/gwr_xy.npz'):
+    _g = np.load('../data/gwr_xy.npz'); _lon, _lat = TR.transform(_g['e'], _g['n']); _gx = (_lon - LON_C) * KXM; _gz = -(_lat - LAT_C) * KZM
+    _rk = np.floor(_gx / REG).astype(np.int64) * 100000 + np.floor(_gz / REG).astype(np.int64)
+    for k in [k for k in regs if wanted(k)]:
+        m = _rk == k[0] * 100000 + k[1]
+        GXY[k] = list(zip(_gx[m].tolist(), _gz[m].tolist(), _g['egid'][m].tolist()))
+    del _g, _lon, _lat, _gx, _gz, _rk
+def split_blocks(b3, outl, gpts):
+    """swissBUILDINGS3D fasst in manchen Altstaedten zusammenhaengende Haeuser zu einem Objekt zusammen (Solothurn: 415 x 443 m).
+    Solche Bloecke werden in Haeuser zerlegt: jedes Dachdreieck gehoert zum OSM-Hausumriss, in dem seine Mitte liegt;
+    jedes Teilhaus bekommt die EGID des Gebaeuderegister-Punkts in seinem Umriss (Gebaeudeart, Geschosse, Baujahr)."""
+    if not outl or not b3: return b3, 0
+    P = [p for p, _ in outl]; ot = STRtree(P)
+    gt = STRtree(shapely.points([(x, z) for x, z, _ in gpts])) if gpts else None
+    out = []; n = 0
+    for V, T, kind, gnd, egid in b3:
+        if max(float(np.ptp(V[:, 0])), float(np.ptp(V[:, 2]))) < 45 or len(T) < 12: out.append((V, T, kind, gnd, egid)); continue
+        C = V[T].mean(axis=1); pts = shapely.points(C[:, 0], C[:, 2])
+        pi, oi = ot.query(pts, predicate='within'); own = np.full(len(T), -1, dtype=np.int64); own[pi] = oi
+        ids = np.unique(own[own >= 0])
+        if len(ids) < 3 or (own >= 0).mean() < .6: out.append((V, T, kind, gnd, egid)); continue   # nur echte Bloecke mit mehreren Haeusern
+        rest = np.where(own < 0)[0]
+        if len(rest):
+            sub = STRtree([P[i] for i in ids]); q = sub.query_nearest(pts[rest]); own[rest[q[0]]] = ids[q[1]]
+        n += 1
+        for o in np.unique(own):
+            sel = T[own == o]; used, inv = np.unique(sel.ravel(), return_inverse=True); e2 = 0
+            if gt is not None:
+                hit = gt.query(P[int(o)], predicate='contains')
+                if len(hit): e2 = int(gpts[int(hit[0])][2])
+            out.append((V[used], inv.reshape(-1, 3), kind + '|teil', gnd, e2))
+    return out, n
 stats = dict(n=0, w=0, a=0)
 for o in osmium.FileProcessor(pbf).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('highway', 'building', 'building:part', 'natural', 'waterway', 'landuse', 'railway', 'man_made')):
     if o.is_node(): stats['n'] += 1; on_node(o)
@@ -502,7 +536,8 @@ def finish(k):
             for q in tree.query(rp):
                 if outl[q][0].contains(rp): drop.add(int(q))
     # echte Daecher zuordnen: OSM liefert die Nutzung, swisstopo die Form
-    b3 = B3.get(k, []); b3out = defaultdict(list); fps = []; votes = defaultdict(list); pdrop = set()
+    b3, nsplit = split_blocks(B3.get(k, []), outl, GXY.get(k, [])); b3out = defaultdict(list); fps = []; votes = defaultdict(list); pdrop = set()
+    if nsplit: print('  Region', k, nsplit, 'Haeuserbloecke zerlegt', flush=True)
     for V, T, kind, _g, _e in b3:
         try: fp = shapely.union_all(shapely.buffer(shapely.polygons(V[T][:, :, [0, 2]]), 0.03))
         except Exception: fp = Point(float(V[:, 0].mean()), float(V[:, 2].mean())).buffer(2)
@@ -521,6 +556,7 @@ def finish(k):
         for q, (pp, _) in enumerate(parts):
             if len(ft.query(pp.representative_point(), predicate='within')): pdrop.add(q)
     for j, (V, T, kind, gnd, egid) in enumerate(b3):
+        teil = kind.endswith('|teil'); kind = kind.split('|')[0]
         fp = fps[j]; a = fp.area; cx, cz = float(V[:, 0].mean()), float(V[:, 2].mean())
         core = any(math.hypot(cx - x, cz - z) < 900 for x, z in bigc); alp = any(math.hypot(cx - x, cz - z) < 1500 for x, z in alpc); flags = 0
         if votes[j]:
@@ -538,6 +574,7 @@ def finish(k):
         else: ty = (2 if a > 1500 else 1) if (a > 330 or core) else (5 if alp and (j % 5) < 3 else 0)
         if kind in ('Offenes Gebaeude', 'Flugdach') or ('Bruecke' in kind and kind != 'Verbindungsbruecke'): flags |= 1   # gedeckte Bruecken: Dach auf Stuetzen
         if kind == 'Historische Baute': ty = 4
+        if teil and ty in (0, 1, 5) and (core or ortskern(cx, cz)): ty = 4          # Teilhaus eines Altstadtblocks
         nfl = 0
         if egid in GWR: ty, nfl = gwr_type(GWR[egid], ty, core or ortskern(cx, cz), alp, egid, a, float(V[:, 1].max() - (gnd if gnd is not None and gnd == gnd and 100 < gnd < 6000 else V[:, 1].min())))
         Vd = np.round(np.column_stack([(V[:, 0] - ox) * 10, V[:, 1] * 10, (V[:, 2] - oz) * 10])).astype(np.int64)

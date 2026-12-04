@@ -14,10 +14,11 @@
    "#e8dcc6"
   ],
   "holz": [
-   "#5c4433",
-   "#6a523f",
-   "#7a6650",
-   "#88725a"
+   "#5c4030",
+   "#6b4a33",
+   "#4e3a2c",
+   "#7a5a3e",
+   "#8a6a4a"
   ],
   "stein": [
    "#e3dfd6",
@@ -39,11 +40,15 @@
   "fassaden": {
    "altes_wohnhaus": [
     "putz",
+    "holz_dunkel"
+   ],
+   "altstadt": [
+    "putz",
     "putz",
     "holz_dunkel"
    ],
-   "altstadt": "putz",
    "holzhaus": [
+    "holz_dunkel",
     "holz_dunkel",
     "holz_dunkel",
     "schindel"
@@ -55,11 +60,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Dörfer am Sarner- und Lungerersee: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder rot-weissen Läden",
-   "Innerschweizer Bauernhaus: Blockbau aus dunkelbraunem, verwittertem Holz auf weissem Mauersockel, steiles Satteldach, Klebdächer über den Fensterreihen",
-   "teils Schindelschirm an den Wetterseiten, Fensterreihen mit weissen Rahmen",
-   "braune und rotbraune Ziegeldächer, neuere Dächer grau",
-   "barocke Kirchen weiss mit braunem Ziegeldach und Spitzhelm (Sarnen, Sachseln, Kerns, Alpnach)"
+   "Dörfer am Sarner- und Lungerersee: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder roten Läden",
+   "Obwaldner Bauernhaus: Blockbau aus rot- bis dunkelbraunem, verwittertem Holz auf weiss gemauertem Sockel, steiles Satteldach, Klebdächer über den Fensterreihen, weisse Fensterrahmen, viele Geranien",
+   "teils Schindelschirm an den Wetterseiten, daneben Stallscheunen und Speicher aus Holz",
+   "rot-weiss geflammte Läden (Standesfarben) an öffentlichen Bauten, z. B. Museum und Landenberg in Sarnen",
+   "braune und rotbraune Ziegeldächer, neuere und hochgelegene Dächer grau (Eternit, Blech)",
+   "barocke Kirchen weiss mit braunem oder grauem Dach, Zwiebelhauben oder schlanke Spitzhelme (Sarnen, Sachseln, Kerns, Alpnach)"
   ]
  },
  "bereiche": [
@@ -78,18 +84,20 @@
     "#e8e2d8",
     "#efe0cf",
     "#e4d7bf",
+    "#e2c48a",
+    "#c8a083",
     "#dcd7cf"
    ],
    "holz": [
     "#4e3a2c",
-    "#5c4433",
-    "#6a523f"
+    "#5c4030",
+    "#6b4a33"
    ],
    "laeden": [
     "#8a8f92",
     "#3f5a3a",
-    "#8b2e24",
-    "#5d7a4e"
+    "#a8342a",
+    "#6e4535"
    ],
    "dach": [
     "#7a4e3d",
@@ -106,7 +114,8 @@
     "altstadt": [
      "putz",
      "putz",
-     "altstadt"
+     "altstadt",
+     "holz_dunkel"
     ],
     "holzhaus": "holz_dunkel",
     "wohnblock": "putz_glatt",
@@ -119,9 +128,10 @@
    },
    "merkmale": [
     "lockerer Flecken um Dorfplatz und Sarner Aa, kein geschlossenes Altstadtgeviert",
-    "barocke Herren- und Patrizierhäuser: weiss oder hell gelblich verputzt, grosse Walm- oder Mansarddächer, graue oder grüne Läden",
-    "dazwischen dunkle Holzhäuser (Blockbau) mit Lauben, z. B. Doppelhaus am Grund",
-    "Rathaus weiss mit rotem Dachreiter, Landenberg mit rot-weiss geflammten Läden"
+    "barocke Herren- und Patrizierhäuser: weiss oder hell cremefarben verputzt, grosse Walm- oder Mansarddächer, graue oder grüne Läden (Rathaus, Grundacher)",
+    "dazwischen dunkle Blockbauten mit Lauben (Doppelhaus am Grund, Grossgasse) und Häuser mit roten Läden",
+    "farbige Akzente: lachs-ockerfarbenes Von Wyl-Haus, gelbes Jugendstil-Eckhaus Dorfplatz 12, Bankgebäude von 1909",
+    "Rathaus weiss mit rotem Uhrtürmchen, Landenberg mit rot-weiss geflammten Läden über dem Dorf"
    ]
   },
   {
@@ -435,8 +445,535 @@
     "weisse Kapelle auf dem Felsen, Pilgerhotels hell verputzt"
    ],
    "sicherheit": "mittel"
+  },
+  {
+   "id": "ow_sachseln",
+   "name": "Sachseln Dorfkern",
+   "mitte": [
+    46.868,
+    8.2398
+   ],
+   "radius": 450,
+   "wand": [
+    "#efede8",
+    "#e8e7e3",
+    "#ece6d6",
+    "#e4dfd4",
+    "#efe2c4",
+    "#f2efe8"
+   ],
+   "holz": [
+    "#4e3a2c",
+    "#5c4030",
+    "#6b4a33"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#3f5a3a",
+    "#6e4535",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#6a5246",
+    "#7a4e3d",
+    "#4a4a48",
+    "#5c4b44"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "riegel"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": "holz_dunkel",
+    "buero": [
+     "putz",
+     "buero"
+    ]
+   },
+   "merkmale": [
+    "Wallfahrtsdorf des Bruder Klaus am Ostufer des Sarnersees",
+    "um Kirche und Dorfplatz stattliche, hellgrau-weiss verputzte Herrenhäuser mit grauen Läden und rotbraunen Steildächern",
+    "Fachwerkhaus Alte Krone mit dunklem Riegelwerk, dazwischen braune Blockbauten",
+    "Pfarrkirche mit dunklem Dach und hohem weissem Turm über dem Friedhof"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ow_kerns",
+   "name": "Kerns Dorfkern",
+   "mitte": [
+    46.9012,
+    8.2752
+   ],
+   "radius": 450,
+   "wand": [
+    "#f0eee8",
+    "#ece6d8",
+    "#e6e1d6",
+    "#efe3c8",
+    "#8e5a50",
+    "#ddd6c9"
+   ],
+   "holz": [
+    "#5c4030",
+    "#6b4a33",
+    "#8e5a50",
+    "#4e3a2c"
+   ],
+   "laeden": [
+    "#3f6a4a",
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a4e3d",
+    "#6a4e42",
+    "#8a5a47",
+    "#5c4b44",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_hell",
+     "holz_dunkel"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_hell"
+    ]
+   },
+   "merkmale": [
+    "Bauerndorf auf der Terrasse östlich von Sarnen, um Kirche und Postplatz",
+    "weisse Putzbauten neben Holzhäusern, einzelne ochsenblutrot gestrichene Holzfassaden mit grünen Läden (Gasthaus Rose)",
+    "Pfarrkirche St. Gallus weiss mit sehr hohem, dunklem Spitzhelm"
+   ],
+   "sicherheit": "mittel"
   }
  ],
- "wahrzeichen": [],
- "quellen": []
+ "wahrzeichen": [
+  {
+   "name": "Rathaus Sarnen",
+   "lat": 46.896061,
+   "lon": 8.245075,
+   "kgs": 4305,
+   "fassade": "putz",
+   "wand": "#edeae4",
+   "laeden": "#8a8a84",
+   "dach": "#6e4a3c",
+   "notiz": "Barockbau 1729–31 am Dorfplatz: weiss verputzt, graue Läden, Mansarddach mit Lukarnen, Uhrtürmchen mit roter Zwiebelhaube, Freitreppe",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04305_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Von Wyl-Haus (Dorfplatz 9), Sarnen",
+   "lat": 46.896252,
+   "lon": 8.245271,
+   "kgs": 12299,
+   "fassade": "putz",
+   "wand": "#bf9a80",
+   "laeden": "#4f6b4a",
+   "dach": "#9a6450",
+   "notiz": "hochgiebliges Haus zwischen Dorfplatz und Aa: lachs-ocker verputzt, rote Eckstreifen, grüne Läden, Ladengeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_9_in_Sarnen_OW.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schützenhaus Landenberg, Sarnen",
+   "lat": 46.896724,
+   "lon": 8.243962,
+   "kgs": 4299,
+   "fassade": "putz",
+   "wand": "#efe0c8",
+   "laeden": "#a8342a",
+   "dach": "#8a4a35",
+   "notiz": "barocker Bau 1752 auf dem Landenberg: hell cremefarben, rot-weiss geflammte Läden, zwei Ecktürmchen mit roten Zwiebelhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04299_0012.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hexenturm, Sarnen",
+   "lat": 46.89579,
+   "lon": 8.243642,
+   "kgs": 4308,
+   "fassade": "stein",
+   "wand": "#a89c8a",
+   "laeden": null,
+   "dach": "#5c4236",
+   "notiz": "Burgturm um 1285 aus grauen Bruchsteinen, weiss verputzter Dachaufbau von 1715 unter braunem Walmdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04308_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Doppelhaus am Grund (Blockbau), Sarnen",
+   "lat": 46.895056,
+   "lon": 8.246136,
+   "kgs": 4300,
+   "fassade": "holz_dunkel",
+   "wand": "#4f3a30",
+   "laeden": "#5a3e2e",
+   "dach": "#a2624e",
+   "notiz": "mächtiger Blockbau 1588/89: dunkelbraunes Holz mit Lauben, weiss gemauertes Erdgeschoss, rotes Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04300_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Doppelhaus am Grund (Steinhaus), Sarnen",
+   "lat": 46.89516,
+   "lon": 8.24633,
+   "kgs": 4300,
+   "fassade": "putz",
+   "wand": "#eceae5",
+   "laeden": "#8a8f92",
+   "dach": "#6a4e42",
+   "notiz": "weiss verputzter Steinbau mit mittelalterlichem Wohnturm, graue Läden, braunes Dach mit Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04300_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Doppelhaus Grundacher, Sarnen",
+   "lat": 46.893916,
+   "lon": 8.248178,
+   "kgs": 4302,
+   "fassade": "putz",
+   "wand": "#ece5cf",
+   "laeden": "#2f3d33",
+   "dach": "#8a5a47",
+   "notiz": "herrschaftliches Doppelhaus 1593/1740: cremeweiss verputzt, dunkelgrüne Läden, weiss verschalte Ründen an den Giebeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04302_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Peter und Paul, Sarnen",
+   "lat": 46.893789,
+   "lon": 8.238174,
+   "kgs": 4304,
+   "fassade": "kirche",
+   "wand": "#ece4cc",
+   "laeden": null,
+   "dach": "#6a5446",
+   "notiz": "barocke Hallenkirche 1739–42 von Franz Singer auf Kirchhofen: weiss mit hellgelben Wandfeldern, zwei Fassadentürme mit dunklen Zwiebelhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04304_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kollegiumskirche St. Martin, Sarnen",
+   "lat": 46.891777,
+   "lon": 8.245605,
+   "kgs": 4303,
+   "fassade": "modern",
+   "wand": "#dcd8ce",
+   "laeden": null,
+   "dach": "#9a9890",
+   "notiz": "Betonkirche 1964–66 von Ernst Studer: geschwungene, fast fensterlose Wände, hellgrau-weiss, Kleeblatt-Grundriss",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04303_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Historisches Museum (ehem. Kaserne), Sarnen",
+   "lat": 46.897992,
+   "lon": 8.246562,
+   "kgs": 4310,
+   "fassade": "putz",
+   "wand": "#eceae5",
+   "laeden": "#a8342a",
+   "dach": "#3f3b38",
+   "notiz": "Zeughaus/Kaserne um 1599, 1855 aufgestockt: weiss verputzt, rot-weiss geflammte Läden, Rundbogenfenster im Erdgeschoss, dunkles Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Historisches_Museum_Obwalden.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Doppelhaus Grundacher (Osthaus), Sarnen",
+   "lat": 46.893902,
+   "lon": 8.24835,
+   "kgs": 4302,
+   "fassade": "putz",
+   "wand": "#ece5cf",
+   "laeden": "#2f3d33",
+   "dach": "#8a5a47",
+   "notiz": "östlicher, grösserer Giebelbau des Doppelhauses: cremeweiss, dunkelgrüne Läden, Ründe, Rosengarten davor",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04302_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Dorfplatz 12, Sarnen",
+   "lat": 46.896023,
+   "lon": 8.245941,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#e4c78f",
+   "laeden": "#9aa8a0",
+   "dach": "#6a5a50",
+   "notiz": "Jugendstil-Eckhaus: kräftig gelb verputzt mit Stuckornamenten, geschweifte Giebel, Erker, grau-grüne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_11_%26_12_in_Sarnen_OW.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Zunfthaus Schlüssel (Dorfplatz 11), Sarnen",
+   "lat": 46.8961,
+   "lon": 8.245923,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ebe7df",
+   "laeden": "#6e4535",
+   "dach": "#6a4e42",
+   "notiz": "weiss verputztes Gasthaus mit braun bemaltem Holzgiebel und Schriftzug, braune Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zunfthaus_-_Gasthaus_Schl%C3%BCssel_in_Sarnen_OW.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Kollegium, Sarnen",
+   "lat": 46.891339,
+   "lon": 8.244666,
+   "kgs": 4307,
+   "fassade": "putz",
+   "wand": "#eceae5",
+   "laeden": "#8a8f92",
+   "dach": "#8a5a4a",
+   "notiz": "barocker Schulbau 1746–49 von Jakob Singer: weiss, graue Läden, rotbraunes Mansarddach mit Lukarnen, rotes Dachreitertürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:KSO_altes_kollegi.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Altes Gymnasium, Sarnen",
+   "lat": 46.89078,
+   "lon": 8.245619,
+   "kgs": 4306,
+   "fassade": "gruenderzeit",
+   "wand": "#e4dccb",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "Neorenaissance-Schulbau 1890/91: cremebeige verputzt mit Gesimsen und Rundbogenfenstern, Ziegeldach, schlanker Dachreiter",
+   "foto": "https://commons.wikimedia.org/wiki/File:KSO_altes_Gymnasium.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Frauenkloster St. Andreas, Sarnen",
+   "lat": 46.893858,
+   "lon": 8.245379,
+   "kgs": 12296,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": "#3f5a3a",
+   "dach": "#6a5a50",
+   "notiz": "Benediktinerinnenkloster 1615–18: weisse Konventsflügel mit grünen Läden um einen Hof, Kirchengiebel mit Rundfenstern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Frauenkloster_Sarnen_Jun_2012.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemalige Kantonalbank (Kantonsbibliothek), Sarnen",
+   "lat": 46.894696,
+   "lon": 8.245765,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e2d9c6",
+   "laeden": null,
+   "dach": "#5a4a40",
+   "notiz": "Bankgebäude von 1909 an der Bahnhofstrasse 2: cremebeige verputzt mit Lisenen, Mansarddach, Eckturm mit Kuppelhaube",
+   "foto": "https://commons.wikimedia.org/wiki/File:Obwaldner_Kantonalbank_an_der_Bahnhofstrasse_in_Sarnen.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarr- und Wallfahrtskirche St. Theodul, Sachseln",
+   "lat": 46.867625,
+   "lon": 8.239889,
+   "kgs": 4289,
+   "fassade": "kirche",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#4a4a48",
+   "notiz": "barocke Wallfahrtskirche mit Grab des Bruder Klaus: weiss, dunkelgraues Dach, romanischer Turm mit dunkler Zwiebelhaube",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04289_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Museum Bruder Klaus (Peter-Ignaz-von-Flüe-Haus), Sachseln",
+   "lat": 46.868231,
+   "lon": 8.239155,
+   "kgs": 4288,
+   "fassade": "putz",
+   "wand": "#e8e7e3",
+   "laeden": "#b8b6b0",
+   "dach": "#8a4f3a",
+   "notiz": "stattliches Herrenhaus: hellgrau-weiss verputzt, hellgraue Läden, rotbraunes Steildach mit Quergiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Sachseln-Museum-Bruder-Klaus.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Alte Krone, Sachseln",
+   "lat": 46.868065,
+   "lon": 8.239906,
+   "kgs": 4294,
+   "fassade": "riegel",
+   "wand": "#eeebe6",
+   "laeden": "#6e4535",
+   "dach": "#6a5246",
+   "notiz": "Fachwerkhaus am Dorfplatz: dunkelbraunes Riegelwerk auf weissem Grund, weiss gemauertes Erdgeschoss, braune Läden, Laube",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Alte_Krone%22_in_Sachseln_OW_(2017).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bruder-Klausen-Geburtshaus, Flüeli",
+   "lat": 46.871637,
+   "lon": 8.267557,
+   "kgs": 4283,
+   "fassade": "holz_dunkel",
+   "wand": "#5a4232",
+   "laeden": null,
+   "dach": "#4a4440",
+   "notiz": "niedriger Blockbau des 15. Jh.: grau-braun verwittertes Holz auf hohem Bruchsteinsockel, flaches Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04283_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bruder-Klausen-Wohnhaus, Flüeli",
+   "lat": 46.872063,
+   "lon": 8.269568,
+   "kgs": 4285,
+   "fassade": "holz_dunkel",
+   "wand": "#4c3522",
+   "laeden": null,
+   "dach": "#3f3a36",
+   "notiz": "Blockbau um 1450: dunkelbraunes Holz, flaches Dach mit Steinplatten beschwert, kleine Fensterreihen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04285_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Paxmontana, Flüeli",
+   "lat": 46.873464,
+   "lon": 8.27059,
+   "kgs": 9745,
+   "fassade": "chalet",
+   "wand": "#8a5a3a",
+   "laeden": "#3f5a3a",
+   "dach": "#4f4440",
+   "notiz": "ehemaliges Kurhaus Nünalphorn im Schweizer Holzstil: dunkles Fachwerk mit hellen Feldern, braune Holzbalkone, Turm mit Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09745_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Talstation Pilatusbahn, Alpnachstad",
+   "lat": 46.955475,
+   "lon": 8.277227,
+   "kgs": 9742,
+   "fassade": "holz_hell",
+   "wand": "#a03a1e",
+   "laeden": null,
+   "dach": "#5a4a42",
+   "notiz": "Talstation der Zahnradbahn (1889): rot gestrichene Holzhalle mit weissen Pfosten und Gittern",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09742_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kloster Engelberg (Konventsbauten)",
+   "lat": 46.820555,
+   "lon": 8.409722,
+   "kgs": 4247,
+   "fassade": "putz_glatt",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#4f4a47",
+   "notiz": "barocke Abtei nach dem Brand 1729: lange weisse Konventsflügel mit regelmässigen Fensterreihen, dunkelgraue Walmdächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04247_0008.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Herrenhaus Grafenort",
+   "lat": 46.869804,
+   "lon": 8.371843,
+   "kgs": 4249,
+   "fassade": "putz",
+   "wand": "#ece9e2",
+   "laeden": "#5a6a4a",
+   "dach": "#514a42",
+   "notiz": "barockes Ferien- und Gasthaus des Klosters Engelberg 1689–92: weiss, regelmässige Fensterachsen, dunkles Walmdach mit Lukarne",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04249_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kapelle Heiligkreuz, Grafenort",
+   "lat": 46.869609,
+   "lon": 8.37309,
+   "kgs": 4250,
+   "fassade": "kirche",
+   "wand": "#ece2b2",
+   "laeden": null,
+   "dach": "#5f6466",
+   "notiz": "barocke Zentralbaukapelle: hellgelb verputzt, graues Schieferdach mit Laterne und Zwiebelhaube, offene Vorhalle",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04250_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bauernhaus Grosshostett, Kerns",
+   "lat": 46.889151,
+   "lon": 8.29653,
+   "kgs": 4263,
+   "fassade": "holz_dunkel",
+   "wand": "#6b4530",
+   "laeden": "#5a3e2e",
+   "dach": "#8a5a40",
+   "notiz": "stattliches Obwaldner Bauernhaus: rotbrauner Blockbau mit Klebdächern über den Fensterreihen, weiss gemauerter Sockel, Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhof_Grosshostett.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Gasthaus Rose, Kerns",
+   "lat": 46.90128,
+   "lon": 8.275427,
+   "kgs": 12287,
+   "fassade": "holz_hell",
+   "wand": "#8e5a50",
+   "laeden": "#3f6a4a",
+   "dach": "#6a4e42",
+   "notiz": "Gasthaus am Dorfplatz: ochsenblutrot gestrichene Holzfassade, grüne Läden, weisse Fensterrahmen, Sockel aus Granitquadern",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Kerns-Rose.jpg",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos der A-Objekte 4247, 4249, 4250, 4263, 4283, 4284, 4285, 4286, 4289, 4299, 4300, 4302, 4303, 4304, 4305, 4308, 9742, 9744, 9745)",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Sarnen",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Kerns",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Sachseln",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Alpnach",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Engelberg",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Giswil",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Lungern",
+  "https://www.luzern.com/de/highlights/hopping/kleinstadt/sarnen",
+  "https://ballenberg.ch/en/guide/theme-zones/central-switzerland/",
+  "https://www.housing-stat.ch/ (Gebäude- und Wohnungsregister: Adressen Dorfplatz 11/12 und Bahnhofstrasse 2 Sarnen, Dorfstrasse 5 Kerns)",
+  "https://commons.wikimedia.org/wiki/Category:Sarnen",
+  "https://commons.wikimedia.org/wiki/Category:Cultural_properties_of_national_significance_in_Sarnen",
+  "https://commons.wikimedia.org/wiki/Category:Cultural_properties_of_regional_significance_in_Sarnen",
+  "https://commons.wikimedia.org/wiki/File:Grossgasse_in_Sarnen_OW_(2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Maisons_Sarnen.jpg",
+  "https://commons.wikimedia.org/wiki/File:Wohnhaus_bei_Sarnen_OW.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_1_in_Sarnen_OW_(2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Sarnen-See.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Alpnach-Pfarrkirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Alpnachstad-Majorenhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Kerns-Pfarrkirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Steinhaus,_Kerns,_Schweiz.jpg",
+  "https://commons.wikimedia.org/wiki/File:00_0595_Kloster_Engelberg_-_Kanton_Obwalden.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hotel_Terrace_Engelberg_Switzerland_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Lungern_2011-07_(cropped).jpg",
+  "https://www.wikidata.org/wiki/Q120752594",
+  "https://www.wikidata.org/wiki/Q667880"
+ ]
 }

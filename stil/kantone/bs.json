@@ -4,16 +4,16 @@
   "kanton": "BS",
   "profil": {
     "wand": [
-      "#e3ded3",
+      "#e4dfd4",
       "#ece8de",
-      "#d9d3c5",
-      "#e6d8b8",
-      "#dcdcd6",
-      "#e8d2c3",
-      "#d5d9cf",
-      "#cbbb9c",
+      "#ddd5c4",
+      "#e7d8b6",
+      "#d9d9d3",
+      "#e6d0c0",
+      "#c9b296",
+      "#d3d8cd",
       "#efe4cc",
-      "#b0614f"
+      "#b98f78"
     ],
     "laeden": [
       "#4f6b4a",
@@ -38,10 +38,15 @@
       "altes_wohnhaus": [
         "gruenderzeit",
         "gruenderzeit",
+        "gruenderzeit",
+        "gruenderzeit",
+        "putz_glatt",
+        "putz_glatt",
         "putz",
-        "putz_glatt"
+        "backstein"
       ],
       "altstadt": [
+        "gruenderzeit",
         "gruenderzeit",
         "altstadt"
       ],
@@ -51,19 +56,24 @@
         "putz_glatt"
       ],
       "modernes_haus": "modern",
-      "wohnblock": "wohnblock",
+      "wohnblock": [
+        "wohnblock",
+        "wohnblock",
+        "putz_glatt"
+      ],
       "buero": "buero",
       "industrie": [
         "industrie",
         "industrie",
-        "fabrik"
+        "fabrik",
+        "backstein"
       ],
       "scheune": "scheune"
     },
     "merkmale": [
-      "Stadtkanton: dichte Blockrandbebauung der Gründerzeit (1870-1914), 4-5 Geschosse, hell verputzt in Grau, Beige, Ocker und Altrosa",
-      "Sockel, Fenstergewände und Gesimse oft aus rotem Buntsandstein, vereinzelt Sichtbackstein (Kleinbasel)",
-      "Zwischenkriegs- und Nachkriegsbauten glatt verputzt, Rollläden, Genossenschaftssiedlungen und Wohnblöcke",
+      "Stadtkanton: dichte Blockrandbebauung der Gründerzeit (1870–1914), 4–5 Geschosse, hell verputzt in Grau, Beige, Ocker, Altrosa und Braun",
+      "Sockel, Fenstergewände und Gesimse oft aus rotem Buntsandstein; in Kleinbasel (Matthäus, Klybeck) und im Gundeli auch Sichtbackstein",
+      "Zwischenkriegs- und Nachkriegsbauten glatt verputzt mit Rollläden, Genossenschaftssiedlungen und Wohnblöcke",
       "Chemie und Pharma (Roche, Novartis) mit Hochhäusern, Messe, Rheinhafen Kleinhüningen mit Silos",
       "Dächer mit dunkelbraunen Biberschwanzziegeln, Neubauten flach"
     ]
@@ -81,8 +91,8 @@
         "#ece9e2",
         "#e2dfd8",
         "#efe6d4",
+        "#e9dcb8",
         "#e4c4b6",
-        "#e6cf98",
         "#c9d2d6",
         "#cfd6cb",
         "#dcb8a0",
@@ -90,10 +100,10 @@
         "#b5604f"
       ],
       "laeden": [
+        "#4a6b45",
         "#3f5a3a",
-        "#5c8a76",
         "#8a8f92",
-        "#6b3a2e"
+        "#5c8a76"
       ],
       "dach": [
         "#6a5246",
@@ -128,19 +138,20 @@
       },
       "merkmale": [
         "schmale, hohe Bürgerhäuser in geschlossenen Zeilen, steile Gassen (Spalenberg, Heuberg, Nadelberg)",
-        "Fassaden weiss, hellgrau, creme, altrosa, ocker, blassblau und graugrün, Fenster- und Türgewände aus rotem Sandstein",
-        "Läden dunkelgrün, türkisgrün oder grau, Erdgeschoss mit Läden und Restaurants",
+        "Fassaden weiss, hellgrau, creme, blassgelb, altrosa, blassblau und graugrün, Fenster- und Türgewände aus rotem Sandstein",
+        "Läden meist grün (hell bis dunkel), sonst grau; im Erdgeschoss Läden und Restaurants",
+        "Freie Strasse und Gerbergasse mit Geschäftshäusern um 1900, oft aus rotem Sandstein",
         "Münster und Rathaus aus rotem Sandstein bzw. rot bemalt, Barockpalais am Rheinsprung"
       ]
     },
     {
       "id": "bs_altstadt_kleinbasel",
-      "name": "Altstadt Kleinbasel (Rheingasse, Utengasse, Greifengasse, Oberer Rheinweg)",
+      "name": "Altstadt Kleinbasel (Rheingasse, Utengasse, Greifengasse, Klingental, Oberer Rheinweg)",
       "mitte": [
-        47.5617,
-        7.592
+        47.5622,
+        7.5912
       ],
-      "radius": 290,
+      "radius": 370,
       "wand": [
         "#ede8dc",
         "#e9dcc0",
@@ -155,7 +166,7 @@
         "#3f5a3a",
         "#8a8f92",
         "#4f6b4a",
-        "#6b3a2e"
+        "#5c8a76"
       ],
       "dach": [
         "#6a5246",
@@ -186,7 +197,7 @@
       },
       "merkmale": [
         "kleinere Handwerker- und Wirtshäuser, Zeile am Oberen Rheinweg in Pastelltönen (gelb, rosa, weiss, hellgrün)",
-        "Clarakirche, Kaserne und Klingental, Café Spitz am Brückenkopf der Mittleren Brücke"
+        "Clarakirche, Kaserne und Klingental, Café Spitz am Brückenkopf der Mittleren Brücke; Läden grün, grau oder türkis"
       ]
     },
     {
@@ -209,6 +220,7 @@
       "laeden": [
         "#3f5a3a",
         "#4f6b4a",
+        "#5d6266",
         "#8a8f92"
       ],
       "dach": [
@@ -235,8 +247,8 @@
         "scheune": "riegel"
       },
       "merkmale": [
-        "vornehme Vorstadt mit Barock- und Biedermeierhäusern, weiss und hellgrau, grüne Läden",
-        "St. Alban-Tal: alte Mühlen am Gewerbekanal (Papiermühle), Stadtmauer mit Letziturm, St. Alban-Tor"
+        "vornehme Vorstadt mit Barock- und Biedermeierhäusern, weiss und hellgrau, grüne oder dunkelgraue Läden, Gewände aus rotem Sandstein",
+        "St. Alban-Tal: alte Mühlen am Gewerbekanal (Papiermühle), einzelne Riegelhäuser, Stadtmauer mit Letziturm, St. Alban-Tor"
       ]
     },
     {
@@ -273,7 +285,11 @@
         "#b47a6a"
       ],
       "fassaden": {
-        "altes_wohnhaus": "altstadt",
+        "altes_wohnhaus": [
+          "altstadt",
+          "altstadt",
+          "gruenderzeit"
+        ],
         "altstadt": "altstadt",
         "holzhaus": "altstadt",
         "buero": [
@@ -283,18 +299,174 @@
         ],
         "wohnblock": "putz_glatt",
         "modernes_haus": "modern",
-        "industrie": "putz_glatt"
+        "industrie": "putz_glatt",
+        "scheune": "altstadt"
       },
       "merkmale": [
         "lange Vorstadtgasse mit Patrizierhäusern des 17./18. Jahrhunderts (Erlacherhof, Formonterhof), Gärten zum Rhein",
-        "Universität, Kollegiengebäude und Spital am Petersplatz"
+        "dazwischen Gründerzeithäuser mit rotem Sandstein; Universität und Spital am Petersplatz"
+      ]
+    },
+    {
+      "id": "bs_gellert",
+      "name": "Gellert und Sevogel (Villenquartier)",
+      "mitte": [
+        47.5505,
+        7.6075
+      ],
+      "radius": 650,
+      "wand": [
+        "#e6dfd0",
+        "#ddd5c4",
+        "#ece6da",
+        "#d6cfbe",
+        "#e8dcc2",
+        "#d9dad3",
+        "#e6d4c4"
+      ],
+      "laeden": [
+        "#8a8f92",
+        "#4f6b4a",
+        "#6d7a80",
+        "#3f5a3a"
+      ],
+      "dach": [
+        "#6a5148",
+        "#7a5446",
+        "#5f5a56",
+        "#7d8286",
+        "#8a5a48"
+      ],
+      "stein": [
+        "#c9b49a",
+        "#bdb4a2",
+        "#a8665a"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "gruenderzeit",
+          "gruenderzeit",
+          "putz",
+          "putz_glatt"
+        ],
+        "altstadt": [
+          "gruenderzeit",
+          "gruenderzeit",
+          "putz"
+        ],
+        "holzhaus": [
+          "putz",
+          "putz_glatt"
+        ],
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero"
+      },
+      "merkmale": [
+        "Villen und herrschaftliche Mehrfamilienhäuser 1860–1914 in Gärten (Sevogelplatz, Wartenbergstrasse): beige bis grauer Haustein oder Verputz, Mansarddächer, graue Läden",
+        "dazwischen Villen der 1920er/30er Jahre und Wohnhochhäuser der 1950er/60er Jahre (Gellertfeld)"
+      ]
+    },
+    {
+      "id": "bs_hirzbrunnen",
+      "name": "Hirzbrunnen, Vogelsang und Bäumlihof (Gartenstadt)",
+      "mitte": [
+        47.5715,
+        7.6125
+      ],
+      "radius": 750,
+      "wand": [
+        "#ece8de",
+        "#e6dfcf",
+        "#efe9dc",
+        "#e8d8b8",
+        "#dcd9d0",
+        "#e6d0c2",
+        "#d6dbd0"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#3f5a3a",
+        "#8a8f92",
+        "#7a5a44"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#7a5446",
+        "#94705e",
+        "#7d8286"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "putz_glatt"
+        ],
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "Genossenschaftssiedlungen und Reihenhäuser der 1920er–1950er Jahre in Gärten (Schorenweg, Im Vogelsang, Landauer)",
+        "hell verputzt mit Klappläden, Sattel- und Walmdächer mit roten bis braunen Ziegeln"
+      ]
+    },
+    {
+      "id": "bs_neubad",
+      "name": "Neubad, Holee und Bachletten (Einfamilien- und Reihenhäuser)",
+      "mitte": [
+        47.5455,
+        7.565
+      ],
+      "radius": 650,
+      "wand": [
+        "#ece8de",
+        "#e5dccb",
+        "#efe8d8",
+        "#dcd8cd",
+        "#e8d6b2",
+        "#e4cfc2",
+        "#d5dace"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#8a8f92",
+        "#3f5a3a",
+        "#7a5a44"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#7a5446",
+        "#6a5148",
+        "#7d8286"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "putz_glatt",
+          "gruenderzeit"
+        ],
+        "altstadt": [
+          "gruenderzeit",
+          "putz"
+        ],
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern"
+      },
+      "merkmale": [
+        "Einfamilien-, Doppel- und Reihenhäuser 1900–1950, hell verputzt mit Klappläden und Ziegeldächern",
+        "gegen die Innenstadt (Bachletten, Zoo) Gründerzeit-Zeilen, dazwischen Wohnblöcke"
       ]
     },
     {
       "id": "bs_bruderholz",
       "name": "Bruderholz (Einfamilienhäuser und Villen)",
       "mitte": [
-        47.5325,
+        47.528,
         7.5905
       ],
       "radius": 1100,
@@ -331,8 +503,63 @@
         "modernes_haus": "modern"
       },
       "merkmale": [
-        "Gartenquartier auf dem Bruderholz: Einfamilien- und Reihenhäuser 1920-1960, hell verputzt mit Klappläden",
+        "Gartenquartier auf dem Bruderholz: Einfamilien- und Reihenhäuser 1920–1960, hell verputzt mit Klappläden",
         "Wasserturm Bruderholz, einzelne Wohnblöcke und Villen"
+      ]
+    },
+    {
+      "id": "bs_kleinhueningen",
+      "name": "Kleinhüningen, Rheinhafen und Klybeck-Nord",
+      "mitte": [
+        47.5815,
+        7.59
+      ],
+      "radius": 800,
+      "wand": [
+        "#ebe7dd",
+        "#e2dccd",
+        "#e9dcbc",
+        "#d8d8d2",
+        "#dcc6a4",
+        "#e3cdbf",
+        "#cfd3cb"
+      ],
+      "laeden": [
+        "#3f5a3a",
+        "#8b3a2e",
+        "#8a8f92",
+        "#4f6b4a"
+      ],
+      "dach": [
+        "#6a5148",
+        "#7a5446",
+        "#7d8286",
+        "#5f5a56"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "putz_glatt",
+          "gruenderzeit"
+        ],
+        "altstadt": "putz",
+        "holzhaus": "putz",
+        "wohnblock": "wohnblock",
+        "modernes_haus": "modern",
+        "buero": "buero",
+        "industrie": [
+          "industrie",
+          "industrie",
+          "industrie",
+          "fabrik",
+          "backstein"
+        ],
+        "scheune": "scheune"
+      },
+      "merkmale": [
+        "altes Fischerdorf: kleine ein- bis zweigeschossige Häuser, weiss oder ocker verputzt, grüne oder rote Läden, dunkle Ziegeldächer (Fischerhaus Bürgin, Clavelgut)",
+        "Rheinhafen mit weissen und grauen Betonsilos, Tanklagern, Lagerhallen und Kranen; Chemieareal Klybeck mit älteren Fabrikbauten"
       ]
     },
     {
@@ -436,7 +663,7 @@
       },
       "merkmale": [
         "durchgrünte Wohngemeinde: Villen, Einfamilien- und Reihenhäuser, hell verputzt mit Klappläden",
-        "Fondation Beyeler (Renzo Piano, roter Porphyr) im Berowerpark"
+        "Fondation Beyeler (Renzo Piano, roter Porphyr) im Berowerpark, Wenkenhof am Hang"
       ]
     },
     {
@@ -510,22 +737,74 @@
       "wand": "#b8534a",
       "laeden": null,
       "dach": "#76654f",
-      "notiz": "spätgotisches Rathaus (1504-1514), leuchtend rot bemalt mit Gold und Fassadenmalereien, drei Arkadenbögen zum Marktplatz, Turm von 1900, glasierte Ziegel",
+      "notiz": "spätgotisches Rathaus (1504–1514), leuchtend rot bemalt mit Gold und Fassadenmalereien, drei Arkadenbögen zum Marktplatz, Turm von 1900, glasierte Ziegel",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01603_0001.jpg",
       "sicherheit": "hoch"
+    },
+    {
+      "name": "Geltenzunft",
+      "lat": 47.557829,
+      "lon": 7.588371,
+      "kgs": 1571,
+      "fassade": "sandstein",
+      "wand": "#a8705f",
+      "laeden": null,
+      "dach": "#6a5246",
+      "notiz": "Zunfthaus am Marktplatz (1578), Renaissance-Fassade ganz aus rotem Sandstein mit Pilastern und Masswerkbrüstung",
+      "foto": "https://commons.wikimedia.org/wiki/File:Marktplatz_13_Basel_20230531_0079.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptpost",
+      "lat": 47.557234,
+      "lon": 7.588847,
+      "kgs": 1695,
+      "fassade": "sandstein",
+      "wand": "#a36d58",
+      "laeden": null,
+      "dach": "#6a5a50",
+      "notiz": "neugotischer Postbau (1853, erweitert 1880) zwischen Freier Strasse und Gerbergasse, ganz aus rotem Sandstein, Spitzbogenfenster",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01695_0001.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Spiesshof",
+      "lat": 47.556393,
+      "lon": 7.585749,
+      "kgs": 1618,
+      "fassade": "altstadt",
+      "wand": "#e3d8c8",
+      "laeden": null,
+      "dach": "#6a5246",
+      "notiz": "Renaissancefassade am Heuberg (um 1580) mit rot gefassten Sandsteinpfeilern und Fensterreihen über die ganze Front",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01618_0001.jpg",
+      "sicherheit": "mittel"
     },
     {
       "name": "Spalentor",
       "lat": 47.557953,
       "lon": 7.58142,
       "kgs": 10144,
-      "fassade": "stein",
+      "fassade": "sandstein",
       "wand": "#b0a38e",
       "laeden": null,
       "dach": "#56604a",
-      "notiz": "Stadttor um 1400: Sandsteinturm zwischen zwei runden Flankentürmen mit Zinnen, steiles Zeltdach mit grün-gelb glasierten Ziegeln, Vorwerk aus rotem Sandstein",
+      "notiz": "Stadttor um 1400: Sandsteinturm zwischen zwei runden Flankentürmen mit Zinnen, steiles Zeltdach mit grün-gelb glasierten Ziegeln",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10144_0002.jpg",
       "sicherheit": "hoch"
+    },
+    {
+      "name": "St. Johanns-Tor",
+      "lat": 47.5665,
+      "lon": 7.58204,
+      "kgs": 10144,
+      "fassade": "putz_glatt",
+      "wand": "#ebe6dc",
+      "laeden": null,
+      "dach": "#6e4c40",
+      "notiz": "Torturm der äusseren Stadtmauer am Rhein (um 1370), weiss verputzt mit Eckquadern und Gewänden aus rotem Sandstein, steiles Walmdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:St_Johanns-Tor_Basel.jpg",
+      "sicherheit": "mittel"
     },
     {
       "name": "St. Alban-Tor",
@@ -546,11 +825,11 @@
       "lon": 7.58862,
       "kgs": 1596,
       "fassade": "kirche",
-      "wand": "#ece8e0",
+      "wand": "#e3dac8",
       "laeden": null,
-      "dach": "#6a5a50",
-      "notiz": "älteste Pfarrkirche Basels, weiss verputztes gotisches Schiff, Turm mit Sandstein-Eckquadern",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01596_0001.jpg",
+      "dach": "#7a5446",
+      "notiz": "älteste Pfarrkirche Basels über dem Rheinsprung, hell verputztes gotisches Schiff, Turm mit Sandstein-Eckquadern",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01596_0013.jpg",
       "sicherheit": "mittel"
     },
     {
@@ -559,24 +838,11 @@
       "lon": 7.590959,
       "kgs": 1592,
       "fassade": "sandstein",
-      "wand": "#9a6e5e",
+      "wand": "#9c8a7a",
       "laeden": null,
       "dach": "#5f5650",
-      "notiz": "neugotische Kirche 1857-1864 aus rotem Sandstein, 72 m hoher Turm mit durchbrochenem Helm",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01592_0007.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Theodorskirche",
-      "lat": 47.558819,
-      "lon": 7.597602,
-      "kgs": 1601,
-      "fassade": "kirche",
-      "wand": "#d6c8b0",
-      "laeden": null,
-      "dach": "#6a5246",
-      "notiz": "gotische Pfarrkirche Kleinbasels, Schiff hell verputzt, Turm und Masswerk aus rotem Sandstein",
-      "foto": "https://commons.wikimedia.org/wiki/File:Basel_Theodorskirche2.jpg",
+      "notiz": "neugotische Kirche 1857–1864 aus graubraunem bis rötlichem Sandstein, 72 m hoher Turm mit durchbrochenem Helm",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01592_0013.jpg",
       "sicherheit": "mittel"
     },
     {
@@ -588,7 +854,7 @@
       "wand": "#b8c6cf",
       "laeden": null,
       "dach": "#6a5246",
-      "notiz": "Barockpalais 1763-1775 am Rheinsprung, hellblau gestrichen mit grauen Sandsteingewänden, Ehrenhof zur Martinsgasse",
+      "notiz": "Barockpalais 1763–1775 am Rheinsprung 16, hellblau gestrichen mit grauen Sandsteingewänden; Weisses Haus östlich daneben",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01557_0002.jpg",
       "sicherheit": "mittel"
     },
@@ -605,29 +871,67 @@
       "sicherheit": "hoch"
     },
     {
-      "name": "Bahnhof Basel SBB",
-      "lat": 47.547507,
-      "lon": 7.58978,
-      "kgs": 1560,
-      "fassade": "gruenderzeit",
-      "wand": "#e2dccf",
-      "laeden": null,
-      "dach": "#8fa89a",
-      "notiz": "Aufnahmegebäude 1907 im Neubarock, heller Kalkstein, grosse Bogenhalle mit Glasfront, zwei grüne Kupferkuppeln mit Uhren",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01560_0001.jpg",
-      "sicherheit": "hoch"
-    },
-    {
       "name": "Kunstmuseum Basel (Hauptbau)",
       "lat": 47.553912,
       "lon": 7.59425,
       "kgs": 1586,
-      "fassade": "kalkstein",
-      "wand": "#c2c0b8",
+      "fassade": "sandstein",
+      "wand": "#bebdb6",
       "laeden": null,
       "dach": "#7d8286",
-      "notiz": "1936 von Christ und Bonatz, grauer Kalkstein, Arkaden im Erdgeschoss, Flachdach",
+      "notiz": "1936 von Christ und Bonatz, Fassade aus grauem Kalkstein, Arkadenhalle im Erdgeschoss, Flachdach",
       "foto": "https://commons.wikimedia.org/wiki/File:Basel_-_2017_-_Kunstmuseum_Basel_-_Altbau.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Synagoge Basel",
+      "lat": 47.554419,
+      "lon": 7.58237,
+      "kgs": 1625,
+      "fassade": "kirche",
+      "wand": "#e4d8c2",
+      "laeden": null,
+      "dach": "#7f888c",
+      "notiz": "Synagoge im maurisch-byzantinischen Stil (1868/1892), cremefarbener Verputz mit rot-ockerfarbenen Streifen, graue Kuppeln",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01625_0004.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Pauluskirche",
+      "lat": 47.55177,
+      "lon": 7.578377,
+      "kgs": 1598,
+      "fassade": "sandstein",
+      "wand": "#cdc4b0",
+      "laeden": null,
+      "dach": "#7a4a3c",
+      "notiz": "neuromanische Kirche 1898–1901 von Curjel & Moser mit Jugendstil-Schmuck, hellgrauer bis beiger Haustein, Fensterrose, massiger Turm, rotbraune Ziegel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01598_0011.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Bahnhof Basel SBB",
+      "lat": 47.547507,
+      "lon": 7.58978,
+      "kgs": 1560,
+      "fassade": "sandstein",
+      "wand": "#ddd6c8",
+      "laeden": null,
+      "dach": "#8fa89a",
+      "notiz": "Aufnahmegebäude 1907 im Neubarock aus hellem Haustein, grosse Bogenhalle mit Glasfront, zwei grüne Kupferkuppeln mit Uhren",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01560_0001.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "BIZ-Turm",
+      "lat": 47.547988,
+      "lon": 7.591735,
+      "fassade": "buero",
+      "wand": "#8f7860",
+      "laeden": null,
+      "dach": "#5f5650",
+      "notiz": "runder Turm der Bank für Internationalen Zahlungsausgleich (1977), bronzefarbene Glas- und Metallfassade",
+      "foto": "https://commons.wikimedia.org/wiki/File:Basel_-_Bank_f%C3%BCr_internationalen_Zahlungsausgleich1.jpg",
       "sicherheit": "hoch"
     },
     {
@@ -667,16 +971,132 @@
       "sicherheit": "hoch"
     },
     {
-      "name": "BIZ-Turm",
-      "lat": 47.547988,
-      "lon": 7.591735,
-      "fassade": "buero",
-      "wand": "#8f7860",
+      "name": "Theodorskirche",
+      "lat": 47.558819,
+      "lon": 7.597602,
+      "kgs": 1601,
+      "fassade": "kirche",
+      "wand": "#e2dccf",
       "laeden": null,
-      "dach": "#5f5650",
-      "notiz": "runder Turm der Bank für Internationalen Zahlungsausgleich (1977), bronzefarbene Glas- und Metallfassade",
-      "foto": "https://commons.wikimedia.org/wiki/File:Basel_-_Bank_f%C3%BCr_internationalen_Zahlungsausgleich1.jpg",
+      "dach": "#6a5246",
+      "notiz": "gotische Pfarrkirche Kleinbasels, Schiff hell verputzt, Turm und Masswerk aus rotbraunem Sandstein",
+      "foto": "https://commons.wikimedia.org/wiki/File:Basel_Theodorskirche2.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Wettsteinhäuschen",
+      "lat": 47.560506,
+      "lon": 7.596908,
+      "fassade": "riegel",
+      "wand": "#e3ddd2",
+      "laeden": null,
+      "dach": "#6f4a3a",
+      "notiz": "kleines Riegelhaus (16. Jh.) beim Claraplatz, rot gestrichenes Fachwerk über verputztem Erdgeschoss",
+      "foto": "https://commons.wikimedia.org/wiki/File:Wettsteinh%C3%A4uschen.jpg",
       "sicherheit": "hoch"
+    },
+    {
+      "name": "Matthäuskirche",
+      "lat": 47.56717,
+      "lon": 7.593043,
+      "kgs": 1789,
+      "fassade": "sandstein",
+      "wand": "#cabfa9",
+      "laeden": null,
+      "dach": "#5f6468",
+      "notiz": "neugotische Kirche 1893–1895 (Felix Henry) aus hellem, gelblich-grauem Sandstein, 70 m hoher Spitzturm, graues Schieferdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Matth%C3%A4uskirche_in_Basel.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Kaserne (Hauptbau)",
+      "lat": 47.562723,
+      "lon": 7.589254,
+      "kgs": 1585,
+      "fassade": "sandstein",
+      "wand": "#9c6250",
+      "laeden": null,
+      "dach": "#6a5246",
+      "notiz": "langer Kasernenbau 1860–1863 (J. J. Stehlin d. J.) am Rhein mit zinnenbekrönten Ecktürmen, rotbraune Fassade; östlich Klingentalkirche",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01585_0001.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Antoniuskirche",
+      "lat": 47.563927,
+      "lon": 7.573107,
+      "kgs": 1582,
+      "fassade": "kirche",
+      "wand": "#c0bfb8",
+      "laeden": null,
+      "dach": "#8a8c88",
+      "notiz": "erste Sichtbetonkirche der Schweiz (Karl Moser, 1927), grauer Beton, hohe Fenstergitter, 64 m hoher Turm",
+      "foto": "https://commons.wikimedia.org/wiki/File:St-anton-basel-aussen.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Dorfkirche St. Martin Riehen",
+      "lat": 47.584571,
+      "lon": 7.6493,
+      "kgs": 1900,
+      "fassade": "kirche",
+      "wand": "#efebe2",
+      "laeden": null,
+      "dach": "#7a5446",
+      "notiz": "weiss verputzte Dorfkirche mit Satteldachturm in der ummauerten Kirchenburg, Gewände aus rotem Sandstein",
+      "foto": "https://commons.wikimedia.org/wiki/File:Riehen_Dorfkirche.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Wettsteinhäuser Riehen",
+      "lat": 47.583861,
+      "lon": 7.649351,
+      "kgs": 1902,
+      "fassade": "putz",
+      "wand": "#efebe3",
+      "laeden": "#3f5a4a",
+      "dach": "#7a5446",
+      "notiz": "Landsitz des Bürgermeisters Wettstein (heute Spielzeugmuseum), weiss verputzt mit Treppengiebel, rote Sandsteingewände, dunkelgrüne Läden",
+      "foto": "https://commons.wikimedia.org/wiki/File:Neues_Wettsteinhaus_in_Riehen.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Fondation Beyeler",
+      "lat": 47.587545,
+      "lon": 7.650867,
+      "kgs": 8532,
+      "fassade": "sandstein",
+      "wand": "#7e4a40",
+      "laeden": null,
+      "dach": "#b9bdbd",
+      "notiz": "Museum von Renzo Piano (1997): lange Mauern aus rotem argentinischem Porphyr, schwebendes Glasdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Switzerland_riehen_fondation_beyeler.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Fernsehturm St. Chrischona",
+      "lat": 47.571667,
+      "lon": 7.686944,
+      "fassade": "putz_glatt",
+      "wand": "#c9c9c3",
+      "laeden": null,
+      "dach": "#8a8c88",
+      "notiz": "250 m hoher Sendeturm aus Sichtbeton (1984) auf dem Dinkelberg, grauer Schaft mit Betriebskanzel, höchstes frei stehendes Bauwerk der Schweiz",
+      "foto": "https://commons.wikimedia.org/wiki/File:Fernsehturm_St._Chrischona.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Wenkenhof",
+      "lat": 47.574887,
+      "lon": 7.65289,
+      "kgs": 1901,
+      "fassade": "putz",
+      "wand": "#e8dfc4",
+      "laeden": "#8a8f92",
+      "dach": "#6f5a50",
+      "notiz": "barockes Landgut (Neuer Wenkenhof, 1736) mit französischem Garten, hell gelblich verputzt, weisse Gliederung, Mansarddach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Riehen_neuer_Wenken_Ansicht_Gartenseite.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [
@@ -686,15 +1106,37 @@
     "https://commons.wikimedia.org/wiki/File:Spalenberg_23._25._27._29_31_Basel_20230531_0150.jpg",
     "https://commons.wikimedia.org/wiki/File:Basel_-_Heuberg_-_panoramio.jpg",
     "https://commons.wikimedia.org/wiki/File:Barf%C3%BCsserplatz_21_22_Basel_20230531_0060.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haus_zum_Silberberg.jpg",
     "https://commons.wikimedia.org/wiki/File:Sankt_Alban-Kirchrain_12_Basel._Switzerland_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:St.Alban-Vorstadt_30-32_(Wildensteinerhof).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lindenberg_12.jpg",
     "https://commons.wikimedia.org/wiki/File:Feldbergstr84_20261101_133029.jpg",
+    "https://commons.wikimedia.org/wiki/File:Feldbergstr39_20260605_124713.jpg",
+    "https://commons.wikimedia.org/wiki/File:FeldbergstrM%C3%B6rsbergerstr_20260617_101225.jpg",
     "https://commons.wikimedia.org/wiki/File:Murbacherstrasse_-_B%C3%A2le_CH-BS_-_2026-10-01_-_1.jpg",
     "https://commons.wikimedia.org/wiki/File:Haltingerstr31_20260618_115402.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schorenweg_30-32.jpg",
+    "https://commons.wikimedia.org/wiki/File:1857_Villa_Barell.JPG",
+    "https://commons.wikimedia.org/wiki/File:H%C3%A4user_Sevogelplatz_1_und_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fischerhaus_B%C3%BCrgin_in_Basel-Kleinh%C3%BCningen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clavelgut_in_Basel-Kleinh%C3%BCningen_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wohnhaus_Wartenbergstrasse_Basel.jpg",
+    "https://commons.wikimedia.org/wiki/File:Villa_am_Sevogelplatz,_Sevogelstrasse_49,_Basel,_Schweiz.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kleinh%C3%BCningen_Schulgasse_16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Maschinenfabrik_Burckhardt.jpg",
+    "https://commons.wikimedia.org/wiki/File:Matth%C3%A4uskirche_in_Basel.jpg",
+    "https://commons.wikimedia.org/wiki/File:St-anton-basel-aussen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wettsteinh%C3%A4uschen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fernsehturm_St._Chrischona.jpg",
+    "https://www.wikidata.org/wiki/Q378221 (Fernsehturm St. Chrischona, Koordinate)",
+    "https://api.geo.admin.ch/rest/services/ech/MapServer/ch.babs.kulturgueter/8532/extendedHtmlPopup?lang=de (Fondation Beyeler, Koordinate LV95)",
     "https://commons.wikimedia.org/wiki/Category:Riehen",
     "https://commons.wikimedia.org/wiki/File:Kl%C3%B6sterli.jpg",
     "https://commons.wikimedia.org/wiki/File:Meierhof,_Riehen.jpg",
     "https://commons.wikimedia.org/wiki/File:Neues_Wettsteinhaus_in_Riehen.jpg",
     "https://commons.wikimedia.org/wiki/Category:Bettingen",
+    "https://en.wikipedia.org/wiki/The_Blue_and_The_White_House",
+    "https://structurae.net/en/structures/saint-matthew-s-church-1895-basel",
     "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte, nur als Referenz angesehen)",
     "https://query.wikidata.org/ (Koordinaten der Bauten in Basel und Riehen)"
   ]

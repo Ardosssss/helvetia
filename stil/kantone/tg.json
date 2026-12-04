@@ -14,10 +14,10 @@
    "#e2e2d4"
   ],
   "laeden": [
-   "#4f6b4a",
    "#3f5a3a",
-   "#8b2e24",
-   "#7a8a96"
+   "#4f6b4a",
+   "#6f7f7a",
+   "#8b2e24"
   ],
   "dach": [
    "#9a5a42",
@@ -37,9 +37,25 @@
    "#c8bfa8"
   ],
   "fassaden": {
-   "altes_wohnhaus": ["putz", "putz", "riegel"],
-   "altstadt": ["riegel", "riegel", "putz", "altstadt"],
-   "holzhaus": ["riegel", "riegel", "riegel", "holz_hell"],
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "riegel"
+   ],
+   "altstadt": [
+    "riegel",
+    "riegel",
+    "putz",
+    "altstadt"
+   ],
+   "holzhaus": [
+    "riegel",
+    "riegel",
+    "riegel",
+    "riegel",
+    "putz",
+    "holz_hell"
+   ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
@@ -47,10 +63,10 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Riegelbau-Kanton: weisser Putz, ochsenblutrote Balken (Bauern-, Wein- und Pfarrhäuser)",
-   "Thurgauer Vielzweckbauernhaus: Wohnteil in Riegel, Scheune mit Bretterwand unter einem First",
-   "jüngere Häuser hell verputzt (weiss, crème, blassgelb) mit grünen oder roten Läden",
-   "steile Satteldächer mit roten Biberschwanzziegeln, Obstbäume (Mostindien)",
+   "Riegelkanton: weisse Gefache, dunkelrote bis schwarzbraune Balken (Bauern-, Wirts- und Pfarrhäuser, Gasthäuser)",
+   "Thurgauer Vielzweckbauernhaus: Wohnteil in Riegel, angebaute Scheune mit Bretterwand unter einem First",
+   "jüngere Häuser hell verputzt (weiss, crème, blassgelb, hellgrau), Läden dunkelgrün, graugrün, selten rot",
+   "steile Satteldächer mit roten bis braunen Biberschwanzziegeln, Obstbäume (Mostindien)",
    "Kleinstädte mit barocken Bürgerhäusern nach Stadtbränden (Frauenfeld, Bischofszell)"
   ]
  },
@@ -58,23 +74,27 @@
   {
    "id": "tg_frauenfeld_altstadt",
    "name": "Altstadt Frauenfeld",
-   "mitte": [47.5562, 8.8977],
+   "mitte": [
+    47.5562,
+    8.8977
+   ],
    "radius": 210,
    "wand": [
     "#efeadf",
+    "#e9e8e4",
     "#ebe0c6",
     "#e6d6bd",
     "#f0e4c4",
     "#e4cfc0",
     "#dcdad2",
-    "#d9dccd",
+    "#c9d1d3",
     "#e8dcc8"
    ],
    "laeden": [
+    "#34473b",
+    "#5a6e64",
     "#4f6b4a",
-    "#3f5a3a",
-    "#8a8f92",
-    "#8b2e24"
+    "#8a8f92"
    ],
    "dach": [
     "#8a5a48",
@@ -84,8 +104,16 @@
     "#7d8286"
    ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": ["altstadt", "altstadt", "altstadt", "putz"],
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "holzhaus": "altstadt",
@@ -95,15 +123,18 @@
    },
    "merkmale": [
     "kleine Altstadt, nach den Bränden 1771 und 1788 barock und klassizistisch neu gebaut",
-    "drei- bis viergeschossige Bürgerhäuser, Putz weiss, crème, blassgelb, rosa, hellgrau",
-    "Fenster mit grauen Sandsteingewänden, Läden grün oder grau",
-    "Schloss mit Findlingsturm über der Murg, Rathaus am Rathausplatz"
+    "drei- bis viergeschossige Bürgerhäuser und Palais (Luzerner-, Berner-, Redinghaus), meist weiss, auch crème, blassgelb, rosa, blaugrau",
+    "Fenster mit grauen Sandsteingewänden, Läden dunkelgrün oder graugrün, Mansarddächer mit Lukarnen",
+    "Schloss mit Findlingsturm über der Murg, Rathaus mit achteckigem Turm, Haus zum Schwert mit Treppengiebel"
    ]
   },
   {
    "id": "tg_frauenfeld_stadt",
-   "name": "Frauenfeld Stadtquartiere (Kurzdorf, Bahnhof, Promenade, Huben, Langdorf)",
-   "mitte": [47.5565, 8.8985],
+   "name": "Frauenfeld Stadtquartiere (Vorstadt, Bahnhof, Kurzdorf, Huben, Langdorf, Ergaten)",
+   "mitte": [
+    47.5565,
+    8.8985
+   ],
    "radius": 1700,
    "wand": [
     "#efebe2",
@@ -115,9 +146,9 @@
     "#d8dfd4"
    ],
    "laeden": [
-    "#4f6b4a",
-    "#8a8f92",
     "#3f5a3a",
+    "#5a6e64",
+    "#8a8f92",
     "#8b2e24"
    ],
    "dach": [
@@ -128,9 +159,22 @@
     "#94705e"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "riegel"],
-    "altstadt": ["gruenderzeit", "putz", "riegel"],
-    "holzhaus": ["riegel", "riegel", "putz"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "riegel"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
     "industrie": "industrie",
@@ -140,15 +184,18 @@
    "merkmale": [
     "Villen und Stadthäuser um 1900 an Promenade und Ringstrasse, hell verputzt",
     "Riegelhäuser in den alten Dorfkernen Kurzdorf, Oberkirch und Huben",
-    "Kaserne und Zeughäuser beim Bahnhof, Allmend als Waffenplatz",
+    "Kaserne, Zeughäuser und Bahnhof nördlich der Altstadt, Allmend als Waffenplatz",
     "Wohnblöcke und Gewerbe in Langdorf und Ergaten"
    ]
   },
   {
    "id": "tg_untersee",
-   "name": "Untersee und Seerücken (Steckborn, Berlingen, Mannenbach, Ermatingen, Gottlieben)",
-   "mitte": [47.662, 9.045],
-   "radius": 8000,
+   "name": "Untersee und Seerücken (Mammern, Steckborn, Berlingen, Mannenbach, Ermatingen, Gottlieben, Tägerwilen)",
+   "mitte": [
+    47.658,
+    9.03
+   ],
+   "radius": 9500,
    "wand": [
     "#f4f1ea",
     "#efe8d6",
@@ -158,10 +205,10 @@
     "#e2ded4"
    ],
    "laeden": [
-    "#4f6b4a",
-    "#8b2e24",
     "#3f5a3a",
-    "#7a8a96"
+    "#6f7f7a",
+    "#7d98ad",
+    "#c08478"
    ],
    "dach": [
     "#9a5a42",
@@ -170,21 +217,246 @@
     "#6e4c40"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["riegel", "riegel", "putz"],
-    "altstadt": ["riegel", "riegel", "riegel", "putz"],
+    "altes_wohnhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "altstadt": [
+     "riegel",
+     "riegel",
+     "riegel",
+     "putz"
+    ],
     "holzhaus": "riegel"
    },
    "merkmale": [
-    "Fischer- und Weinbauerndörfer am Untersee mit dichten Riegelzeilen",
-    "Gottlieben: Riegelhäuser am Rhein (Drachenburg, Waaghaus)",
-    "Schlösser und Landsitze am Seerücken (Arenenberg, Eugensberg, Wolfsberg)",
+    "Fischer- und Weinbauerndörfer am Untersee mit dichten Riegelzeilen am Ufer",
+    "Balken dunkelbraun bis rot, Läden grün oder blaugrau, Gasthäuser mit bemalten Fassadenteilen (Adler Ermatingen)",
+    "Schlösser und Landsitze am Seerücken (Arenenberg, Eugensberg, Wolfsberg, Gottlieben)",
     "Reben am Hang, rote Biberschwanzdächer"
+   ]
+  },
+  {
+   "id": "tg_steckborn",
+   "name": "Städtchen Steckborn",
+   "mitte": [
+    47.6672,
+    8.9843
+   ],
+   "radius": 230,
+   "wand": [
+    "#f2efe8",
+    "#ebe2cf",
+    "#e6d8c4",
+    "#efe3c3",
+    "#d8cfc0",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7e5a4c",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "riegel",
+     "altstadt"
+    ],
+    "altstadt": [
+     "riegel",
+     "altstadt",
+     "altstadt"
+    ],
+    "holzhaus": "riegel",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "scheune": "riegel"
+   },
+   "merkmale": [
+    "Kleinstadt am Untersee, Häuserzeilen an See- und Kirchgasse, viele Riegelfassaden",
+    "Turmhof mit Zwiebelhaube am Ufer, reformierte Kirche mit Spitzhelm, Obertorplatz"
+   ]
+  },
+  {
+   "id": "tg_weinfelden",
+   "name": "Weinfelden Zentrum (Rathausplatz, Frauenfelderstrasse)",
+   "mitte": [
+    47.569,
+    9.1085
+   ],
+   "radius": 400,
+   "wand": [
+    "#f2efe8",
+    "#ece4d0",
+    "#e8dcc4",
+    "#efe3c3",
+    "#e0cca6",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#6f7f7a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5444",
+    "#7e5a4c",
+    "#94705e",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "riegel",
+     "putz",
+     "putz"
+    ],
+    "altstadt": [
+     "riegel",
+     "riegel",
+     "altstadt"
+    ],
+    "holzhaus": "riegel",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "Marktort an der Thur, Rathaus und Gasthaus zum Trauben am Rathausplatz",
+    "viele Fachwerkhäuser an der Frauenfelderstrasse (Eigenhof, Zur Farb, Malerhüsli)",
+    "Ortsbild von nationaler Bedeutung (ISOS) mit Südhang des Ottenbergs"
+   ]
+  },
+  {
+   "id": "tg_kreuzlingen",
+   "name": "Kreuzlingen",
+   "mitte": [
+    47.647,
+    9.176
+   ],
+   "radius": 2200,
+   "wand": [
+    "#efebe2",
+    "#e9e1cd",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d4c6",
+    "#dcdcd6"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#6f7f7a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8e5442",
+    "#7e5a4c",
+    "#6f5f5a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "gruenderzeit",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Grenzstadt an Konstanz, städtisch: Stadthäuser um 1900, Wohnblöcke, Villen am See",
+    "Riegelhäuser in den alten Dorfkernen (Egelshofen, Emmishofen, Kurzrickenbach)",
+    "barocke Klosterkirche St. Ulrich, Schloss Seeburg im Seepark"
+   ]
+  },
+  {
+   "id": "tg_oberthurgau",
+   "name": "Oberthurgau (Amriswil, Egnach, Roggwil, Hefenhofen, Salmsach, Romanshorn)",
+   "mitte": [
+    47.535,
+    9.33
+   ],
+   "radius": 7000,
+   "wand": [
+    "#f3f0e8",
+    "#eee8d8",
+    "#e9e1cc",
+    "#f0e6c6",
+    "#e5ddd0",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#6f7f7a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#9a5a42",
+    "#8a4a35",
+    "#7e5444",
+    "#6e4c40",
+    "#7d8286"
+   ],
+   "holz": [
+    "#6e4e36",
+    "#7a5a3e",
+    "#5e4432"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "riegel",
+     "holz_hell",
+     "putz"
+    ],
+    "altstadt": [
+     "riegel",
+     "riegel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Obstbaugebiet am Bodensee, Streusiedlung mit Weilern",
+    "Riegelhäuser mit roten oder schwarzbraunen Balken und geschweiften Giebeln (Roter Öpfel, Hefenhofen)",
+    "noch einzelne dunkelbraune Bohlenständerbauten (Egnach-Erdhausen, Amriswil-Schrofen)",
+    "Romanshorn als Hafen- und Bahnstadt mit Lagerhäusern"
    ]
   },
   {
    "id": "tg_hinterthurgau",
    "name": "Hinterthurgau / Tannzapfenland (Fischingen, Dussnang, Bichelsee)",
-   "mitte": [47.428, 8.955],
+   "mitte": [
+    47.428,
+    8.955
+   ],
    "radius": 6000,
    "wand": [
     "#efebe2",
@@ -194,8 +466,8 @@
     "#dedbd2"
    ],
    "laeden": [
-    "#4f6b4a",
     "#3f5a3a",
+    "#4f6b4a",
     "#7a8a96"
    ],
    "dach": [
@@ -210,9 +482,21 @@
     "#6e5440"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "riegel", "schindel"],
-    "holzhaus": ["riegel", "schindel", "holz_hell"],
-    "altstadt": ["putz", "riegel"]
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel",
+     "schindel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "schindel",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "riegel"
+    ]
    },
    "merkmale": [
     "hügeliges Voralpenland gegen das Toggenburg, Streusiedlung",
@@ -223,7 +507,10 @@
   {
    "id": "tg_bischofszell",
    "name": "Altstadt Bischofszell",
-   "mitte": [47.4957, 9.2385],
+   "mitte": [
+    47.4957,
+    9.2385
+   ],
    "radius": 230,
    "wand": [
     "#efe9dc",
@@ -231,11 +518,13 @@
     "#e8d6c2",
     "#f0e4c4",
     "#dedbd2",
-    "#e4cfc0"
+    "#e4cfc0",
+    "#d8ab8f"
    ],
    "laeden": [
-    "#4f6b4a",
     "#3f5a3a",
+    "#5a6e64",
+    "#4f6b4a",
     "#8b2e24"
    ],
    "dach": [
@@ -246,7 +535,11 @@
    ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
-    "altstadt": ["altstadt", "altstadt", "putz"],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
     "holzhaus": "riegel",
     "wohnblock": "altstadt",
     "buero": "altstadt",
@@ -255,14 +548,17 @@
    },
    "merkmale": [
     "nach dem Brand von 1743 barock wieder aufgebaut, geschlossene Gassen",
-    "Rathaus von Grubenmann, Stiftskirche St. Pelagius, Bogenturm",
-    "mittelalterliche Thurbrücke"
+    "Bürgerhäuser weiss oder hellgrau mit graugrünen Läden (Dallerhaus, Rebstock/Rosenstock)",
+    "lachsrosa Rathaus von Grubenmann, Stiftskirche St. Pelagius, Bogenturm, mittelalterliche Thurbrücke"
    ]
   },
   {
    "id": "tg_diessenhofen",
    "name": "Altstadt Diessenhofen",
-   "mitte": [47.6893, 8.7497],
+   "mitte": [
+    47.6893,
+    8.7497
+   ],
    "radius": 220,
    "wand": [
     "#f0ece3",
@@ -272,9 +568,9 @@
     "#dcdad2"
    ],
    "laeden": [
+    "#3f5a3a",
     "#4f6b4a",
-    "#8b2e24",
-    "#3f5a3a"
+    "#8b2e24"
    ],
    "dach": [
     "#8a5a48",
@@ -282,8 +578,15 @@
     "#94705e"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["altstadt", "riegel"],
-    "altstadt": ["altstadt", "altstadt", "riegel"],
+    "altes_wohnhaus": [
+     "altstadt",
+     "riegel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "riegel"
+    ],
     "holzhaus": "riegel",
     "wohnblock": "altstadt",
     "buero": "altstadt",
@@ -297,7 +600,10 @@
   {
    "id": "tg_arbon",
    "name": "Altstadt Arbon",
-   "mitte": [47.5163, 9.4360],
+   "mitte": [
+    47.5163,
+    9.436
+   ],
    "radius": 260,
    "wand": [
     "#efeadf",
@@ -307,7 +613,7 @@
     "#dcdad2"
    ],
    "laeden": [
-    "#4f6b4a",
+    "#3f5a3a",
     "#8b2e24",
     "#8a8f92"
    ],
@@ -317,8 +623,15 @@
     "#6f5f5a"
    ],
    "fassaden": {
-    "altes_wohnhaus": ["altstadt", "riegel"],
-    "altstadt": ["altstadt", "riegel", "riegel"],
+    "altes_wohnhaus": [
+     "altstadt",
+     "riegel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "riegel",
+     "riegel"
+    ],
     "holzhaus": "riegel",
     "wohnblock": "altstadt",
     "buero": "altstadt",
@@ -326,14 +639,459 @@
    },
    "merkmale": [
     "Altstadt am Bodensee mit Schloss (römisches Kastell), Riegelhäusern und Martinskirche",
-    "Industrie der Saurer-Werke im Westen"
+    "Bohlenständerhaus und Fachwerk-Gasthäuser (Ochsen, Freiheit) an den Gassen"
+   ]
+  },
+  {
+   "id": "tg_arbon_industrie",
+   "name": "Arbon Industriequartier (Heine/Hamel, Saurer WerkZwei)",
+   "mitte": [
+    47.5098,
+    9.4265
+   ],
+   "radius": 650,
+   "wand": [
+    "#efebe2",
+    "#e6e0d2",
+    "#dcdcd6",
+    "#ebdfbe",
+    "#d8d2c4"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#6f7f7a"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6f6a66",
+    "#8a5a48"
+   ],
+   "fassaden": {
+    "industrie": [
+     "fabrik",
+     "backstein",
+     "industrie",
+     "industrie"
+    ],
+    "buero": [
+     "backstein",
+     "buero",
+     "buero"
+    ],
+    "altstadt": [
+     "fabrik",
+     "backstein",
+     "gruenderzeit"
+    ]
+   },
+   "merkmale": [
+    "Stickerei- und Lastwagenindustrie (Heine, Saurer) zwischen Bahnhof und Steinach",
+    "Hamel: mehrgeschossiger Backsteinbau der Stickerei Heine mit heller Balustrade",
+    "Saurer-Hallen heute umgenutzt (Presswerk), Bauweise nicht einzeln geprüft (sicherheit tief)"
    ]
   }
  ],
- "wahrzeichen": [],
+ "wahrzeichen": [
+  {
+   "name": "Rathaus Frauenfeld",
+   "lat": 47.555394,
+   "lon": 8.897494,
+   "kgs": 5019,
+   "fassade": "putz",
+   "wand": "#e9e8e4",
+   "laeden": "#34473b",
+   "dach": "#8c5442",
+   "notiz": "klassizistisch 1790-94, weiss mit dunkelgrünen Läden und grauen Steingewänden; 1906 nach Süden erweitert, achteckiger Turm mit rotem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_in_Frauenfeld.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Frauenfeld",
+   "lat": 47.555222,
+   "lon": 8.896918,
+   "kgs": 5020,
+   "fassade": "stein",
+   "wand": "#8e8b86",
+   "laeden": null,
+   "dach": "#8f5a48",
+   "notiz": "Turm um 1230 aus grauen Findlingen, Wohntrakt auf Steinsockel mit rotem Riegel-Obergeschoss, Ostflügel weiss verputzt; Historisches Museum Thurgau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Frauenfeld-Schloss.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadtkirche St. Nikolaus",
+   "lat": 47.557125,
+   "lon": 8.897913,
+   "kgs": 5016,
+   "fassade": "kirche",
+   "wand": "#dcdad3",
+   "laeden": null,
+   "dach": "#8a4f3e",
+   "notiz": "neubarock mit Jugendstil (1904-06), hellgrau verputzt mit Sandsteingliederung, 45 m hoher Turm mit grünen Kupferhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05016_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Evangelische Stadtkirche",
+   "lat": 47.55596,
+   "lon": 8.898306,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#e8e3d9",
+   "laeden": null,
+   "dach": "#7e5444",
+   "notiz": "weiss verputzt, hohe Rechteckfenster, quadratischer Turm aus den 1930er-Jahren",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrauenfldEvanglKirche.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Regierungsgebäude",
+   "lat": 47.557268,
+   "lon": 8.899459,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#dad8cc",
+   "laeden": null,
+   "dach": "#6f625c",
+   "notiz": "Sitz der Kantonsregierung (1868), lang gestreckt, hellgrau-beige verputzt, Mittelrisalit mit Fahne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zürcherstrasse_188_8500_Frauenfeld_P1020197.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Luzernerhaus",
+   "lat": 47.556434,
+   "lon": 8.898519,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e2e1dc",
+   "laeden": "#5a6e64",
+   "dach": "#8a5a48",
+   "notiz": "barockes Palais, weiss mit graugrünen Läden, Mansarddach mit Lukarnen; Museum für Archäologie und Naturmuseum",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrnfldLuzernerhaus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bernerhaus",
+   "lat": 47.556854,
+   "lon": 8.898767,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e3e2dd",
+   "laeden": "#4e6a58",
+   "dach": "#8a5a48",
+   "notiz": "barockes Bürgerhaus am Bankplatz, weiss mit grünen Läden und Mittelportal",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrnfldBernerhaus.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Redinghaus",
+   "lat": 47.556892,
+   "lon": 8.898102,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#c9d1d3",
+   "laeden": null,
+   "dach": "#7a5a50",
+   "notiz": "spätbarockes Palais, blaugrau verputzt mit graugrünen Pilastern, Mansarddach mit Ochsenaugen, Brunnen davor",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrnfldRedinghaus1.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus zum Schwert",
+   "lat": 47.555757,
+   "lon": 8.898009,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#b5716a",
+   "laeden": null,
+   "dach": "#7a5a50",
+   "notiz": "rosarot verputzt mit Treppengiebel und Arkaden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrauenfldzumSchwertStr.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Baliere",
+   "lat": 47.55456,
+   "lon": 8.89418,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#f2f0ea",
+   "laeden": null,
+   "dach": "#6f4a3c",
+   "notiz": "Riegelbau mit roten Balken und grüner Holztreppe, Kulturhaus",
+   "foto": "https://commons.wikimedia.org/wiki/File:Frauenfeld_Baliere.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Frauenfeld",
+   "lat": 47.558148,
+   "lon": 8.89663,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#dcc3b5",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Aufnahmegebäude, Obergeschoss rosa-beige, Erdgeschoss grau mit Rundbogen",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrauenfeldBahnhof.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kaserne Frauenfeld",
+   "lat": 47.558096,
+   "lon": 8.897993,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#ecdcb4",
+   "laeden": null,
+   "dach": "#7a6a60",
+   "notiz": "fünfgeschossiger Kasernenbau, hellgelb verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:FraunfldKaserne.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kantonsbibliothek",
+   "lat": 47.556207,
+   "lon": 8.899429,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#e2ddd5",
+   "laeden": null,
+   "dach": "#6f625c",
+   "notiz": "Neurenaissance, weiss mit grauen Sandsteinlisenen und Gesimsen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Frauenfeld_Kantonsbibliothek_Thurgau.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Staatsarchiv (altes Zeughaus)",
+   "lat": 47.559462,
+   "lon": 8.9007,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#a9b0aa",
+   "laeden": "#3a4f45",
+   "dach": "#7a5a4c",
+   "notiz": "grau-grüner Rauputz, dunkelgrüne Läden, Rundbogentor im Giebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:FraunfldEhemZeughaus.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kartause Ittingen, Klosterkirche",
+   "lat": 47.583825,
+   "lon": 8.866734,
+   "kgs": 5199,
+   "fassade": "kirche",
+   "wand": "#efece5",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "ehemalige Kartause über der Thur: weiss verputzte Klosterkirche mit Dachreiter, Mönchshäuschen mit Gärten, dunkle Ziegeldächer; Museum und Hotel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05199_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Hagenwil",
+   "lat": 47.529124,
+   "lon": 9.305238,
+   "kgs": 4910,
+   "fassade": "riegel",
+   "wand": "#f1ece2",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Wasserschloss: Bruchsteinsockel, Obergeschosse in Riegel mit roten Balken, rote Giebelfelder, Wassergraben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04910_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Arbon",
+   "lat": 47.51588,
+   "lon": 9.436907,
+   "kgs": 4918,
+   "fassade": "putz",
+   "wand": "#ebe8e1",
+   "laeden": "#9e2b25",
+   "dach": "#7a5a4c",
+   "notiz": "weiss verputzt mit roten Läden und Treppengiebel, Bergfried aus grauem Bruchstein; Historisches Museum",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04918_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hamel (ehem. Stickerei Heine)",
+   "lat": 47.51105,
+   "lon": 9.432636,
+   "kgs": null,
+   "fassade": "backstein",
+   "wand": "#a8684c",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Fabrik- und Direktionsgebäude aus rotbraunem Backstein, weisse Balustrade am Flachdach, grosse Fensterreihen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Direktionsgebäude_Arnold_B._Heine_&_Co._Arbon_(\"Hamel\").jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Bischofszell",
+   "lat": 47.494003,
+   "lon": 9.239812,
+   "kgs": 4942,
+   "fassade": "altstadt",
+   "wand": "#d8ab8f",
+   "laeden": null,
+   "dach": "#7a5a50",
+   "notiz": "barockes Rathaus (1747-50, Grubenmann): lachsrosa Lisenen und Fenstereinfassungen, hellgraue Felder, reicher Stuck, Giebel mit Uhr",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04942_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Weinfelden",
+   "lat": 47.568608,
+   "lon": 9.109582,
+   "kgs": 10257,
+   "fassade": "altstadt",
+   "wand": "#e0cca6",
+   "laeden": null,
+   "dach": "#8a5444",
+   "notiz": "hellgelb verputzt mit grauen Pilastern, geschweifter Giebel mit grosser Uhr, Dachreiter mit Kupferhaube",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10257_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gasthaus zum Trauben, Weinfelden",
+   "lat": 47.568278,
+   "lon": 9.1099,
+   "kgs": 10255,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": "#6f7a74",
+   "dach": "#6e5448",
+   "notiz": "grosses weisses Gasthaus mit Treppengiebel und graugrünen Läden am Rathausplatz, Freitreppe",
+   "foto": "https://commons.wikimedia.org/wiki/File:Weinfelden_Gasthaus_zum_Trauben-20151105.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kloster Fischingen",
+   "lat": 47.41219,
+   "lon": 8.968634,
+   "kgs": 5003,
+   "fassade": "kirche",
+   "wand": "#efece6",
+   "laeden": null,
+   "dach": "#6f5a50",
+   "notiz": "barocke Klosterkirche weiss, Turm mit Zwiebelhaube; angebaute Iddakapelle mit rosa Gliederung und Kuppel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05003_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Klosterkirche St. Ulrich, Kreuzlingen",
+   "lat": 47.645615,
+   "lon": 9.178415,
+   "kgs": 5082,
+   "fassade": "kirche",
+   "wand": "#eeeae0",
+   "laeden": null,
+   "dach": "#6a4a3c",
+   "notiz": "ehemaliges Augustiner-Chorherrenstift: barocke Kirche und Konvent weiss verputzt, Turm mit Zwiebelhaube",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05082_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Seeburg, Kreuzlingen",
+   "lat": 47.649487,
+   "lon": 9.186608,
+   "kgs": 5083,
+   "fassade": "putz_glatt",
+   "wand": "#d2c7b4",
+   "laeden": null,
+   "dach": "#4a3f36",
+   "notiz": "neugotisches Schlösschen im Seepark: grau-beige verputzt, Treppengiebel und Spitztürmchen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05083_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Arenenberg",
+   "lat": 47.672616,
+   "lon": 9.059188,
+   "kgs": 5149,
+   "fassade": "putz",
+   "wand": "#efdcbc",
+   "laeden": "#6f7f7a",
+   "dach": "#6f6a64",
+   "notiz": "Landsitz von Königin Hortense, Napoleonmuseum: hell gelblich verputzt, Walmdach, Park über dem Untersee",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05149_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Turmhof Steckborn",
+   "lat": 47.668854,
+   "lon": 8.982817,
+   "kgs": 5163,
+   "fassade": "putz",
+   "wand": "#d8cfc0",
+   "laeden": "#4f5a3a",
+   "dach": "#8a5a48",
+   "notiz": "Wasserburg am See: grau-weiss verputzt, Riegel im Obergeschoss, grüne Kupfer-Zwiebelhaube mit vier Ecktürmchen; Museum",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05163_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Gottlieben",
+   "lat": 47.664092,
+   "lon": 9.135863,
+   "kgs": 5048,
+   "fassade": "stein",
+   "wand": "#a39b8c",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "Wasserburg am Seerhein mit zwei Bruchsteintürmen, Wohntrakt verputzt",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05048_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Unterhof Diessenhofen",
+   "lat": 47.690006,
+   "lon": 8.747895,
+   "kgs": 4961,
+   "fassade": "putz",
+   "wand": "#e8e4dc",
+   "laeden": "#3f5a3a",
+   "dach": "#8a5a48",
+   "notiz": "Burg am Rhein: Bergfried aus Bruchstein mit Riegel-Obergeschoss und Zeltdach, weiss verputzte Wohnbauten mit Riegel-Anbau",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04961_0016.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gasthaus Adler, Ermatingen",
+   "lat": 47.669045,
+   "lon": 9.07973,
+   "kgs": 10236,
+   "fassade": "riegel",
+   "wand": "#efe9df",
+   "laeden": "#7d98ad",
+   "dach": "#7a5a4c",
+   "notiz": "Riegelbau mit roten Balken, blaugraue Läden, bemalte Fassadenteile unter breitem Satteldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10236_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kloster St. Katharinental",
+   "lat": 47.691584,
+   "lon": 8.736371,
+   "kgs": 5213,
+   "fassade": "putz",
+   "wand": "#efe8da",
+   "laeden": "#a8782e",
+   "dach": "#6f5a50",
+   "notiz": "barocke Klosteranlage am Rhein: weiss verputzt mit ockergelben Läden, Kirche mit rot-weissem Zwiebelturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05213_0015.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
  "quellen": [
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar: Koordinaten und Fotos, nur als Referenz angesehen)",
+  "https://www.wikidata.org/ (Koordinaten der Bauten in Frauenfeld, Weinfelden, Arbon)",
   "https://commons.wikimedia.org/wiki/Category:Frauenfeld",
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte, nur als Referenz angesehen)",
-  "https://query.wikidata.org/ (Koordinaten der Bauten in Frauenfeld)"
+  "https://commons.wikimedia.org/wiki/Category:Timber_framing_in_the_canton_of_Thurgau",
+  "https://commons.wikimedia.org/wiki/Category:Timber_framed_houses_in_the_canton_of_Thurgau",
+  "https://de.wikipedia.org/wiki/Frauenfeld (Türme von St. Nikolaus und Rathaus 1906)",
+  "https://de.wikipedia.org/wiki/Weinfelden",
+  "https://www.openstreetmap.org/ (Gebäudeumrisse und building:colour zur Lageprüfung, z. B. Hamel, Arenenberg, Seeburg)"
  ]
 }

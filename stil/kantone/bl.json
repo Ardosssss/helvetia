@@ -3,25 +3,78 @@
  "name": "Basel-Landschaft",
  "kanton": "BL",
  "profil": {
-  "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#ece2c4", "#dedbd2", "#e8d8c8", "#f2ead8", "#d8cfbb", "#e3d3b0"],
-  "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#7a5a44"],
-  "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248", "#7d8286"],
-  "holz": ["#7a5a3e", "#6b4e38", "#8b6b4c"],
-  "stein": ["#d2c9b4", "#c4baa2", "#bab3a4"],
+  "wand": [
+   "#efece4",
+   "#e9e2d2",
+   "#e6dcc4",
+   "#ece2c4",
+   "#dedbd2",
+   "#e8d8c8",
+   "#f2ead8",
+   "#d8cfbb",
+   "#e3d3b0"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#8a8f92",
+   "#3f5a3a",
+   "#7a5a44"
+  ],
+  "dach": [
+   "#8a5040",
+   "#7a5444",
+   "#94604a",
+   "#6e5248",
+   "#7d8286"
+  ],
+  "holz": [
+   "#7a5a3e",
+   "#6b4e38",
+   "#8b6b4c"
+  ],
+  "stein": [
+   "#d2c9b4",
+   "#c4baa2",
+   "#bab3a4"
+  ],
   "fassaden": {
-   "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
-   "altstadt": ["putz", "putz", "putz", "riegel"],
-   "holzhaus": ["putz", "putz", "putz", "riegel"],
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "putz_glatt"
+   ],
+   "altstadt": [
+    "putz",
+    "putz",
+    "putz",
+    "putz",
+    "riegel"
+   ],
+   "holzhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "putz",
+    "putz_glatt",
+    "riegel"
+   ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
-   "industrie": "industrie",
+   "industrie": [
+    "industrie",
+    "industrie",
+    "industrie",
+    "fabrik"
+   ],
    "scheune": "scheune"
   },
   "merkmale": [
    "Baselbieter Vielzweckbauernhaus: Wohnteil, Tenn und Stall unter einem First, Bruchstein weiss oder hell verputzt",
    "Fenster- und Torgewände aus grauem Jurakalk oder rotem Sandstein, steile Satteldächer mit braunroten Biberschwanzziegeln",
    "Strassen- und Zeilendörfer im Tafeljura (Oberbaselbiet), Kirchen weiss mit Käsbissen- oder Spitzhelmturm",
+   "Posamenterhäuser des 19. Jh. mit langen Fensterreihen für die Seidenbandweberei; Uhren- und Bandfabriken im Waldenburgertal",
    "Läden grün, grau oder braun; Fachwerk selten, ausser im Leimental (Sundgau)",
    "Unterbaselbiet: Agglomeration Basel mit Wohnblöcken, Einfamilienhäusern, Chemie (Schweizerhalle) und Rangierbahnhof Muttenz"
   ]
@@ -30,42 +83,115 @@
   {
    "id": "bl_liestal_altstadt",
    "name": "Altstadt Liestal (Stedtli, Rathausstrasse)",
-   "mitte": [47.4843, 7.7348],
-   "radius": 170,
-   "wand": ["#ece6d8", "#e8dcc0", "#efe9de", "#e6cfc0", "#dcdcd4", "#ead9a8", "#d9c2a5", "#cfd8d0"],
-   "laeden": ["#4f6b4a", "#8a8f92", "#8b2e24", "#3f5a3a"],
-   "dach": ["#8a5a48", "#7a5444", "#6f5c54", "#94705e"],
+   "mitte": [
+    47.4844,
+    7.7351
+   ],
+   "radius": 150,
+   "wand": [
+    "#ece6d8",
+    "#efe9de",
+    "#e0e4e7",
+    "#e8dcc0",
+    "#dfe1de",
+    "#e6cfc0",
+    "#d0cab8",
+    "#ead9a8",
+    "#cfd8d0"
+   ],
+   "laeden": [
+    "#6f8299",
+    "#4f6b4a",
+    "#8a8f92",
+    "#5f6b5a"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5444",
+    "#6f5c54",
+    "#94705e"
+   ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
     "altstadt": "altstadt",
     "holzhaus": "altstadt",
     "wohnblock": "altstadt",
-    "buero": ["altstadt", "altstadt", "putz_glatt"],
+    "buero": [
+     "altstadt",
+     "altstadt",
+     "putz_glatt"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "altstadt"
    },
    "merkmale": [
-    "rechteckiges Stedtli mit Rathausstrasse als Hauptgasse, Obertor im Süden",
-    "drei- bis viergeschossige Bürgerhäuser, Ladengeschosse, Pastellputz weiss, beige, hellgelb, rosa",
-    "Rathaus mit farbiger Fassadenmalerei, Stadtkirche, Olsbergerhof, Zeughaus"
+    "Stedtli im Rechteck der Stadtmauer, Rathausstrasse als breite Hauptgasse vom Obertor (Süden) bis zum Zeughausplatz, parallel Fischmarkt und Kanonengasse",
+    "drei- bis viergeschossige Bürgerhäuser, Ladengeschosse, Verputz weiss, cremeweiss, hellgrau, beige, blassrosa, hellgelb",
+    "Läden blaugrau, grün oder grau; Fenstergewände teils rot gefasst; Rathaus ziegelrot bemalt",
+    "Stadtkirche mit rot-weiss gefasstem Turm im Kirchhof (ehemals spätrömisches Kastell)"
    ]
   },
   {
    "id": "bl_liestal",
    "name": "Liestal Stadt (Bahnhof, Gestadeck, Burg, Rosen)",
-   "mitte": [47.4855, 7.7345],
+   "mitte": [
+    47.4855,
+    7.7345
+   ],
    "radius": 1300,
-   "wand": ["#eeebe3", "#e8e0cc", "#e2dccf", "#ece0bc", "#e6d2c4", "#dcdcd6", "#d8d0c0"],
-   "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#7a5a44"],
-   "dach": ["#8a5a48", "#7a6258", "#7d8286", "#94705e", "#6e5248"],
+   "wand": [
+    "#eeebe3",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d2c4",
+    "#dcdcd6",
+    "#d8d0c0"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#3f5a3a",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a6258",
+    "#7d8286",
+    "#94705e",
+    "#6e5248"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "gruenderzeit"],
-    "altstadt": ["putz", "gruenderzeit", "putz_glatt"],
-    "holzhaus": ["putz", "putz", "putz_glatt"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz_glatt",
+     "gruenderzeit"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt",
+     "gruenderzeit",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "putz_glatt",
+     "holz_hell"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
-    "industrie": ["industrie", "industrie", "fabrik"],
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "modernes_haus": "modern",
     "scheune": "scheune"
    },
@@ -77,17 +203,44 @@
   {
    "id": "bl_laufen_stedtli",
    "name": "Altstadt Laufen",
-   "mitte": [47.4219, 7.5003],
-   "radius": 180,
-   "wand": ["#ece6d8", "#e6d9bd", "#efe9de", "#e8d2c0", "#dddad0", "#e9dcae", "#d2c9b4"],
-   "laeden": ["#4f6b4a", "#8a8f92", "#7a5a44", "#8b2e24"],
-   "dach": ["#8a5a48", "#7a5444", "#6f5c54", "#7d8286"],
+   "mitte": [
+    47.4221,
+    7.5008
+   ],
+   "radius": 160,
+   "wand": [
+    "#ece6d8",
+    "#e6d9bd",
+    "#efe9de",
+    "#e8d2c0",
+    "#dddad0",
+    "#e9dcae",
+    "#d2c9b4"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#7a5a44",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5444",
+    "#6f5c54",
+    "#7d8286"
+   ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
     "altstadt": "altstadt",
     "holzhaus": "altstadt",
-    "wohnblock": ["altstadt", "putz_glatt"],
-    "buero": ["altstadt", "putz_glatt"],
+    "wohnblock": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "altstadt",
+     "putz_glatt"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "altstadt"
@@ -99,20 +252,63 @@
   },
   {
    "id": "bl_laufental",
-   "name": "Laufental (Laufen, Wahlen, Zwingen, Brislach, Dittingen)",
-   "mitte": [47.418, 7.505],
-   "radius": 2600,
-   "wand": ["#ece8de", "#e4dccb", "#d9d1bf", "#e8dfc5", "#dcdad2", "#e6d6c6", "#cfc5ae"],
-   "laeden": ["#8a8f92", "#4f6b4a", "#7a5a44", "#b8b2a6"],
-   "dach": ["#8a5a48", "#7a5444", "#7d8286", "#6e5248", "#94705e"],
-   "stein": ["#d6cdb6", "#c9bfa6", "#bdb5a2"],
+   "name": "Laufental (Laufen, Zwingen, Wahlen, Brislach, Röschenz, Dittingen, Liesberg, Blauen)",
+   "mitte": [
+    47.425,
+    7.47
+   ],
+   "radius": 7000,
+   "wand": [
+    "#ece8de",
+    "#e4dccb",
+    "#d9d1bf",
+    "#e8dfc5",
+    "#dcdad2",
+    "#e6d6c6",
+    "#cfc5ae"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#4f6b4a",
+    "#7a5a44",
+    "#b8b2a6"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5444",
+    "#7d8286",
+    "#6e5248",
+    "#94705e"
+   ],
+   "stein": [
+    "#d6cdb6",
+    "#c9bfa6",
+    "#bdb5a2"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "putz", "kalkstein"],
-    "altstadt": ["putz", "putz", "kalkstein"],
-    "holzhaus": ["putz", "putz", "kalkstein"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "kalkstein"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "kalkstein"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "kalkstein"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
-    "industrie": ["industrie", "industrie", "fabrik"],
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "modernes_haus": "modern",
     "scheune": "scheune"
    },
@@ -125,21 +321,61 @@
   {
    "id": "bl_allschwil_dorf",
    "name": "Dorfkern Allschwil (Sundgauer Fachwerk)",
-   "mitte": [47.5512, 7.5375],
-   "radius": 380,
-   "wand": ["#efebe2", "#ebe3cf", "#e6dcc6", "#f2ecdc", "#e3d6c2", "#dedbd2"],
-   "laeden": ["#4f6b4a", "#7a5a44", "#8a8f92", "#8b2e24"],
-   "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248"],
-   "holz": ["#6b4a36", "#7a5a3e", "#5c4030", "#8a5a40"],
+   "mitte": [
+    47.5506,
+    7.5367
+   ],
+   "radius": 250,
+   "wand": [
+    "#efebe2",
+    "#ebe3cf",
+    "#e6dcc6",
+    "#f2ecdc",
+    "#e3d6c2",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#7a5a44",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7a5444",
+    "#94604a",
+    "#6e5248"
+   ],
+   "holz": [
+    "#6b4a36",
+    "#7a5a3e",
+    "#5c4030",
+    "#8a5a40"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["riegel", "riegel", "riegel", "putz"],
-    "altstadt": ["riegel", "riegel", "putz"],
+    "altes_wohnhaus": [
+     "riegel",
+     "riegel",
+     "riegel",
+     "putz"
+    ],
+    "altstadt": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
     "holzhaus": "riegel",
     "wohnblock": "wohnblock",
-    "buero": ["putz", "buero"],
+    "buero": [
+     "putz",
+     "buero"
+    ],
     "modernes_haus": "modern",
     "industrie": "industrie",
-    "scheune": ["riegel", "scheune"]
+    "scheune": [
+     "riegel",
+     "scheune"
+    ]
    },
    "merkmale": [
     "geschlossenes Ensemble von Sundgauer Fachwerkhäusern (17.-19. Jh.), Ortsbild von nationaler Bedeutung",
@@ -148,17 +384,55 @@
   },
   {
    "id": "bl_leimental",
-   "name": "Leimental (Oberwil, Therwil, Bottmingen, Biel-Benken)",
-   "mitte": [47.509, 7.555],
-   "radius": 2000,
-   "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#f2ead8", "#dedbd2", "#e8d8c8"],
-   "laeden": ["#4f6b4a", "#8a8f92", "#7a5a44", "#3f5a3a"],
-   "dach": ["#8a5040", "#7a5444", "#94604a", "#7d8286"],
-   "holz": ["#6b4a36", "#7a5a3e", "#5c4030"],
+   "name": "Leimental (Oberwil, Therwil, Ettingen, Biel-Benken, Bottmingen)",
+   "mitte": [
+    47.51,
+    7.545
+   ],
+   "radius": 3500,
+   "wand": [
+    "#efece4",
+    "#e9e2d2",
+    "#e6dcc4",
+    "#f2ead8",
+    "#dedbd2",
+    "#e8d8c8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#7a5a44",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7a5444",
+    "#94604a",
+    "#7d8286"
+   ],
+   "holz": [
+    "#6b4a36",
+    "#7a5a3e",
+    "#5c4030"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "riegel"],
-    "altstadt": ["putz", "putz", "riegel", "riegel"],
-    "holzhaus": ["riegel", "riegel", "putz"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "riegel",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "putz"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
     "modernes_haus": "modern",
@@ -174,11 +448,28 @@
   {
    "id": "bl_arlesheim_domplatz",
    "name": "Arlesheim Domplatz",
-   "mitte": [47.4926, 7.6203],
-   "radius": 170,
-   "wand": ["#efe8d4", "#ecdcae", "#f2ede2", "#e8d6b8", "#e6cfc0"],
-   "laeden": ["#8a8f92", "#4f6b4a", "#b8b2a6"],
-   "dach": ["#8a5a48", "#7a5444", "#94705e"],
+   "mitte": [
+    47.4923,
+    7.6201
+   ],
+   "radius": 140,
+   "wand": [
+    "#efe8d4",
+    "#ecdcae",
+    "#f2ede2",
+    "#e8d6b8",
+    "#e6cfc0"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#4f6b4a",
+    "#b8b2a6"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5444",
+    "#94705e"
+   ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
     "altstadt": "altstadt",
@@ -197,17 +488,40 @@
   {
    "id": "bl_muttenz_dorf",
    "name": "Dorfkern Muttenz (St. Arbogast)",
-   "mitte": [47.5226, 7.6458],
-   "radius": 330,
-   "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#f2ead8", "#e3d3b0", "#dedbd2"],
-   "laeden": ["#4f6b4a", "#7a5a44", "#8a8f92", "#3f5a3a"],
-   "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248"],
+   "mitte": [
+    47.5222,
+    7.6456
+   ],
+   "radius": 300,
+   "wand": [
+    "#efece4",
+    "#e9e2d2",
+    "#e6dcc4",
+    "#f2ead8",
+    "#e3d3b0",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#7a5a44",
+    "#8a8f92",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7a5444",
+    "#94604a",
+    "#6e5248"
+   ],
    "fassaden": {
     "altes_wohnhaus": "putz",
     "altstadt": "putz",
     "holzhaus": "putz",
     "wohnblock": "wohnblock",
-    "buero": ["putz", "buero"],
+    "buero": [
+     "putz",
+     "buero"
+    ],
     "modernes_haus": "modern",
     "industrie": "industrie",
     "scheune": "scheune"
@@ -216,8 +530,394 @@
     "Bauerndorf um die ummauerte Wehrkirche St. Arbogast, giebelständige Bauernhäuser mit Tenntoren",
     "weiss verputzt, Gewände aus Sandstein, Läden grün oder braun"
    ]
+  },
+  {
+   "id": "bl_freidorf",
+   "name": "Siedlung Freidorf Muttenz (Hannes Meyer 1919-1921)",
+   "mitte": [
+    47.5371,
+    7.6278
+   ],
+   "radius": 170,
+   "wand": [
+    "#e2b886",
+    "#dcae7e",
+    "#e8c69a",
+    "#d9a874",
+    "#e4c091"
+   ],
+   "laeden": [
+    "#6a4a30",
+    "#5c3d26"
+   ],
+   "dach": [
+    "#7a4a35",
+    "#6e4636",
+    "#84523c"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "putz",
+    "wohnblock": "putz",
+    "buero": "putz",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "genossenschaftliche Gartenstadt, 150 Reihen-Einfamilienhäuser in strenger Ordnung um das Genossenschaftshaus mit Uhrturm",
+    "einheitlich ockergelb verputzt, dunkelbraune Läden, Walm- und Satteldächer mit rotbraunen Ziegeln"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "bl_unterbaselbiet",
+   "name": "Agglomeration Basel (Binningen, Bottmingen, Birsfelden, Muttenz, Münchenstein, Reinach, Arlesheim)",
+   "mitte": [
+    47.525,
+    7.605
+   ],
+   "radius": 4000,
+   "wand": [
+    "#eeebe3",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#dcdcd6",
+    "#e6d2c4",
+    "#d8d0c0",
+    "#e9dfc8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#7a5a44",
+    "#6f7d8a"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7a5444",
+    "#7d8286",
+    "#94604a",
+    "#6e5248"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "putz_glatt",
+     "gruenderzeit"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "riegel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Vororte von Basel: Einfamilienhäuser und Reihenhäuser 1900-1950, Wohnblöcke der Hochkonjunktur, Gewerbe an Birs und Rhein",
+    "alte Dorfkerne (Muttenz, Münchenstein, Binningen) mit Bauernhäusern, im Westen Fachwerk (Sundgau)"
+   ],
+   "sicherheit": "mittel"
   }
  ],
- "wahrzeichen": [],
- "quellen": []
+ "wahrzeichen": [
+  {
+   "name": "Rathaus Liestal",
+   "lat": 47.48409,
+   "lon": 7.73479,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#a8685c",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Rathaus 1568 (Rathausstrasse 36): ochsenblutrot gestrichene Fassade mit Figuren- und Rankenmalerei (1590, erneuert), Arkaden im Erdgeschoss, Fenstergruppen; rückwärtiger Neubau 1937 mit Malereien von Otto Plattner",
+   "foto": "https://commons.wikimedia.org/wiki/File:Liestal-2018_04.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Obertor (Törli)",
+   "lat": 47.483149,
+   "lon": 7.735552,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#d6c9b4",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Stadttor und Wahrzeichen Liestals: hell beige verputzter Torturm mit Wandmalerei (Stadtwappen, Krieger) und Uhr, Spitzhelm mit Laterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Obertor-Liestal-aussen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Reformierte Stadtkirche Liestal",
+   "lat": 47.484845,
+   "lon": 7.734765,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#f2efea",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "weiss verputzte Stadtkirche (16./17. Jh.), Turm mit ochsenblutroten Eckquadern und Fenstereinfassungen, Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Liestal_Kirchturm.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Regierungsgebäude (Freihof)",
+   "lat": 47.484954,
+   "lon": 7.733908,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#eceae4",
+   "laeden": "#6f7d8a",
+   "dach": "#6e5248",
+   "notiz": "Regierungsgebäude 1770-1779 und 1850 (Rathausstrasse 2): langer weiss verputzter Bau, grau-blaue Läden, Mittelrisalit mit Balkon",
+   "foto": "https://commons.wikimedia.org/wiki/File:Regierungsgeb%C3%A4ude-(Freihof)-Liestal-02.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Zeughaus (Museum.BL)",
+   "lat": 47.485158,
+   "lon": 7.735446,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#eef0ec",
+   "laeden": "#4a5357",
+   "dach": "#7a5444",
+   "notiz": "Korn- und Zeughaus um 1530 (Zeughausplatz 28), heute Museum.BL: weiss verputzt, steiler Giebel zum Platz, schiefergraue Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Liestal_2014_Kantonsmuseum.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Thomasturm",
+   "lat": 47.48339,
+   "lon": 7.735995,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#eff0e8",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "runder Turm der Stadtbefestigung mit Zinnenkranz, weiss verputzt, an Wohnhaus angebaut",
+   "foto": "https://commons.wikimedia.org/wiki/File:Thomasturm-Liestal.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kulturhaus Palazzo (ehemalige Post)",
+   "lat": 47.48404,
+   "lon": 7.732254,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#b5b2aa",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "Neorenaissance 1891/92 von Hans Wilhelm Auer: graubrauner Stein, Rustika im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kulturhaus_Palazzo_Liestal.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Dom Arlesheim",
+   "lat": 47.492059,
+   "lon": 7.620832,
+   "kgs": 1383,
+   "fassade": "kirche",
+   "wand": "#e4d4be",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "barocke Domkirche 1679-1681: Doppelturmfassade, heller rosa-ockerfarbener Verputz mit weissen Pilastern, grüne Kupferhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01383_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Birseck",
+   "lat": 47.491863,
+   "lon": 7.628241,
+   "kgs": 1384,
+   "fassade": "stein",
+   "wand": "#d2c4b4",
+   "laeden": null,
+   "dach": "#4a4440",
+   "notiz": "Burg über der Ermitage: Rundturm und Palas aus hellem Kalkbruchstein, dunkles Kegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01384_0015.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Weiherschloss Bottmingen",
+   "lat": 47.523827,
+   "lon": 7.570377,
+   "kgs": 1403,
+   "fassade": "putz",
+   "wand": "#ebe6d3",
+   "laeden": "#7d8790",
+   "dach": "#6e4a3c",
+   "notiz": "Wasserschloss mit vier Ecktürmen, weiss verputzt, rotbraune Walm- und Kegeldächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01403_0008.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wehrkirche St. Arbogast Muttenz",
+   "lat": 47.522307,
+   "lon": 7.64554,
+   "kgs": 1484,
+   "fassade": "kirche",
+   "wand": "#f3f1ea",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "einzige vollständig erhaltene Kirchenburg der Schweiz: weisse Kirche mit Spitzhelmturm in ummauertem Kirchhof mit Tortürmen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01484_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Angenstein",
+   "lat": 47.463442,
+   "lon": 7.604896,
+   "kgs": 1420,
+   "fassade": "stein",
+   "wand": "#c3b9a5",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "Burg auf Felsen über der Birs: Wohnturm aus Kalkbruchstein mit rot gefassten Fenstern, verputzter Rundturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01420_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Landsitz Ebenrain",
+   "lat": 47.464119,
+   "lon": 7.804975,
+   "kgs": 1523,
+   "fassade": "romand",
+   "wand": "#efede6",
+   "laeden": "#e2e1dc",
+   "dach": "#5a4636",
+   "notiz": "spätbarocker Landsitz 1774-1776: weiss verputzt, graue Steingewände, helle Läden, Walmdach mit Gauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01523_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Römerhaus Augusta Raurica",
+   "lat": 47.53403,
+   "lon": 7.721743,
+   "kgs": 8469,
+   "fassade": "mediterran",
+   "wand": "#efe9d8",
+   "laeden": null,
+   "dach": "#a0563a",
+   "notiz": "rekonstruiertes römisches Wohnhaus beim Römermuseum: weisse Säulenhalle, Wände hell mit pompejanisch rotem Sockel, Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08469_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Obertor Laufen",
+   "lat": 47.420935,
+   "lon": 7.500561,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "weiss verputzter Torturm mit grosser Uhr und Zeltdach mit Laterne, beim Rathaus",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altstadt_(4893999178)_(cropped)_Rathaus_Obertor.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Olsbergerhof",
+   "lat": 47.484298,
+   "lon": 7.734442,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#dfe1de",
+   "laeden": "#6f8299",
+   "dach": "#7a5444",
+   "notiz": "Bürgerhaus 1571 (Rathausstrasse 28), 1674 vom Kloster Olsberg erworben: hellgrau verputzt, blaugraue Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olsbergerhof-1571-Liestal-01.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Dichter- und Stadtmuseum",
+   "lat": 47.484217,
+   "lon": 7.734502,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#eef0ec",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Rathausstrasse 30: weiss verputzt, Fenstergewände dunkelrot gefasst, Bogen im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olsbergerhof-1571-Liestal-02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Römisch-katholische Kirche Bruder Klaus",
+   "lat": 47.48655,
+   "lon": 7.73235,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#e8eae9",
+   "laeden": null,
+   "dach": "#8c8f90",
+   "notiz": "Fritz Metzger 1961: weiss gestrichener Beton, weit auskragendes Vordach, schmale Fensterschlitze",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bruder-Klaus-Kirche-Liestal-1961-Fritz-Metzger-02.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Glockenturm Bruder Klaus",
+   "lat": 47.486356,
+   "lon": 7.73212,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#d9dcdb",
+   "laeden": null,
+   "dach": "#8c8f90",
+   "notiz": "freistehender schlanker Betonturm (Rheinstrasse 18a), etwa 35 m hoch",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bruder-Klaus-Kirche-Liestal-1961-Fritz-Metzger-02.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Methodistenkapelle Liestal",
+   "lat": 47.481622,
+   "lon": 7.739753,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#e0d8b8",
+   "laeden": null,
+   "dach": "#5e5450",
+   "notiz": "neugotische Kapelle 1863, Umbau 1898 (Kasernenstrasse 37): cremefarbener Verputz, Eckquader und Fenstereinfassungen aus rotbraunem Backstein, Dachreiter",
+   "foto": "https://commons.wikimedia.org/wiki/File:Methodisten-Kapelle_Liestal.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kantonsbibliothek Baselland",
+   "lat": 47.485743,
+   "lon": 7.730427,
+   "kgs": null,
+   "fassade": "backstein",
+   "wand": "#9c5a45",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "ehemaliges Lagerhaus (Emma Herwegh-Platz 4), 2005 umgebaut: Wände und Dach ganz mit rotbraunen Biberschwanzziegeln verkleidet, verglastes Erdgeschoss und Glasaufbau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kantonsbibliothek_Baselland_au%C3%9Fen.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Liestal",
+  "https://commons.wikimedia.org/wiki/Category:Buildings_in_Liestal",
+  "Gebäude- und Wohnungsregister (GWR, BFS): Adressen und Baujahre der Altstadt Liestal"
+ ]
 }

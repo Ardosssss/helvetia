@@ -5,18 +5,18 @@
   "profil": {
     "wand": [
       "#ece6d8",
-      "#eae1d1",
+      "#f2efe8",
       "#e6dcc6",
-      "#e9d9b4",
       "#dedbd2",
+      "#eae1d1",
+      "#e9d9b4",
       "#e8d2c0",
-      "#d9c7a0",
-      "#f2efe8"
+      "#d9c7a0"
     ],
     "laeden": [
-      "#5d7350",
+      "#4f6b4a",
       "#8c9190",
-      "#a8aca4",
+      "#7f9478",
       "#7a3d30"
     ],
     "dach": [
@@ -62,9 +62,9 @@
       "scheune": "scheune"
     },
     "merkmale": [
-      "Westschweizer Bauweise: hell beige bis ocker verputzte Häuser mit Steingewänden aus Molasse oder Jurakalk",
-      "Läden meist grau oder grün, an Schlössern und Amtshäusern grün-weiss geflammt (Kantonsfarben)",
-      "Waadtländer Bauernhaus: Wohnteil und Scheune unter grossem Walm- oder Krüppelwalmdach, Bogentor zur Tenne",
+      "Westschweizer Bauweise: hell beige, cremeweiss oder hellgrau verputzte Häuser mit Steingewänden aus grauer Molasse oder gelbem Jurakalk",
+      "Läden auf dem Land meist grün (traditionelles Waadtländer Grün, Échallens, Bournens), in Städten und an der Côte grau, selten rotbraun; an Schlössern und Amtshäusern grün-weiss geflammt",
+      "Waadtländer Bauernhaus (Gros-de-Vaud, Jorat, Broye): Wohnteil und Scheune unter grossem Walm- oder Krüppelwalmdach, Bogentor zur Tenne",
       "Weinbauernhäuser (maisons vigneronnes) in Lavaux, La Côte und Chablais, oft aus Bruchstein",
       "braune Flachziegeldächer, im Jura und in den Alpen grau (Blech, Eternit, Schindeln)"
     ]
@@ -72,27 +72,27 @@
   "bereiche": [
     {
       "id": "vd_lausanne_altstadt",
-      "name": "Altstadt Lausanne (Cité, Palud, Saint-François)",
+      "name": "Altstadt Lausanne (Cité, Palud, Saint-François, Bourg)",
       "mitte": [
         46.5218,
         6.6338
       ],
       "radius": 520,
       "wand": [
+        "#ece5d6",
         "#e9e0cc",
-        "#e5d6b4",
         "#ddd6c8",
+        "#e5d6b4",
         "#e8cfbe",
-        "#d9c08e",
-        "#efe9de",
         "#d8d3c2",
+        "#d9c08e",
         "#c8c3ad"
       ],
       "laeden": [
         "#8c9190",
-        "#8b2e24",
         "#7d8a7c",
-        "#5d7350"
+        "#5d7350",
+        "#8b2e24"
       ],
       "dach": [
         "#7e5646",
@@ -118,10 +118,13 @@
         ],
         "holzhaus": "altstadt",
         "wohnblock": [
-          "wohnblock",
-          "buero"
+          "putz_glatt",
+          "wohnblock"
         ],
-        "buero": "buero",
+        "buero": [
+          "buero",
+          "gruenderzeit"
+        ],
         "modernes_haus": "modern",
         "industrie": "putz_glatt",
         "scheune": "altstadt"
@@ -129,42 +132,98 @@
       "merkmale": [
         "Cité auf dem Hügel mit Kathedrale und Château Saint-Maire",
         "steile Gassen und Treppen (Escaliers du Marché), 4- bis 5-geschossige Bürgerhäuser mit Läden",
-        "Fassaden in Beige, Ocker, Rosa und grauer Molasse",
-        "Brücken (Grand-Pont, Pont Bessières) über die überbauten Täler von Flon und Louve"
+        "Fassaden cremeweiss, beige, hellgrau und rosa, Sockel und Gewände aus grauer Molasse, Läden meist grau",
+        "Rue de Bourg mit reich verzierten Geschäftshäusern um 1900"
+      ]
+    },
+    {
+      "id": "vd_ouchy",
+      "name": "Ouchy (Seeufer Lausanne)",
+      "mitte": [
+        46.5088,
+        6.6295
+      ],
+      "radius": 450,
+      "wand": [
+        "#efe9dc",
+        "#ece4d0",
+        "#f2efe8",
+        "#e6d9bd",
+        "#e8d2c0",
+        "#ddd6c8"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#7d8a7c",
+        "#5d7350"
+      ],
+      "dach": [
+        "#6f7272",
+        "#7e5646",
+        "#5f6062",
+        "#8c5a45"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "gruenderzeit",
+          "romand",
+          "gruenderzeit"
+        ],
+        "altstadt": [
+          "hotel",
+          "gruenderzeit",
+          "romand"
+        ],
+        "buero": [
+          "hotel",
+          "buero"
+        ],
+        "wohnblock": [
+          "wohnblock",
+          "putz_glatt"
+        ],
+        "holzhaus": "romand",
+        "modernes_haus": "modern"
+      },
+      "merkmale": [
+        "Hafen und Quai mit Grandhotels der Belle Époque (Beau-Rivage, Royal Savoy, Château d'Ouchy)",
+        "Villen und Maisons de maître in Parks, cremeweiss mit grauen Läden und grauen Mansarddächern"
       ]
     },
     {
       "id": "vd_lausanne",
-      "name": "Stadt Lausanne",
+      "name": "Stadt Lausanne mit Pully, Prilly und Renens",
       "mitte": [
         46.522,
-        6.63
+        6.627
       ],
-      "radius": 3000,
+      "radius": 3800,
       "wand": [
         "#e8dfcc",
-        "#e3d5b8",
+        "#efeae0",
         "#dcd8ce",
+        "#e3d5b8",
         "#e7cfbf",
         "#d6c69e",
-        "#efeae0",
         "#c9c3ae"
       ],
       "laeden": [
         "#8c9190",
-        "#6b7f5e",
+        "#7d8a7c",
         "#a8aca4",
-        "#7a3d30"
+        "#5d7350"
       ],
       "dach": [
         "#7e5646",
         "#8c5a45",
         "#6d6a66",
-        "#7d8286"
+        "#7d8286",
+        "#5f6062"
       ],
       "stein": [
-        "#c2bca4",
         "#b3b09a",
+        "#c2bca4",
+        "#a39f8a",
         "#d6cdb4"
       ],
       "fassaden": {
@@ -176,42 +235,54 @@
         ],
         "altstadt": [
           "gruenderzeit",
+          "gruenderzeit",
           "altstadt"
         ],
         "holzhaus": [
           "romand",
+          "romand",
           "chalet"
         ],
-        "wohnblock": "wohnblock",
+        "wohnblock": [
+          "wohnblock",
+          "wohnblock",
+          "putz_glatt"
+        ],
         "buero": "buero",
         "modernes_haus": "modern",
-        "industrie": "industrie"
+        "industrie": [
+          "industrie",
+          "industrie",
+          "fabrik"
+        ]
       },
       "merkmale": [
         "Stadt am steilen Hang über dem Genfersee",
-        "Mietshäuser um 1900-1930 aus Molasse und Kalkstein mit Gesimsen und Balkonen",
-        "Ouchy am Seeufer mit Grandhotels, darüber Wohnblöcke und Hochhäuser der Nachkriegszeit"
+        "Mietshäuser um 1890-1930 mit Sockel aus grauer Molasse oder gelbem Kalkstein, Gesimsen und Balkonen, darüber heller Verputz",
+        "viele Wohnblöcke 1930-1970 ohne Läden (Rollläden), Hochhäuser der Nachkriegszeit",
+        "alte Lagerhäuser und Werkstätten im Flon und in Sévelin",
+        "Läden grau oder graugrün"
       ]
     },
     {
       "id": "vd_montreux",
-      "name": "Montreux Zentrum",
+      "name": "Montreux (Clarens bis Territet, Glion)",
       "mitte": [
         46.4335,
-        6.91
+        6.912
       ],
-      "radius": 1500,
+      "radius": 1800,
       "wand": [
         "#efe7d4",
-        "#ead9ad",
         "#f1ede4",
+        "#ead9ad",
         "#e6cdb8",
         "#dfd3bc",
         "#d9c08e"
       ],
       "laeden": [
-        "#6f8064",
         "#8c9190",
+        "#6f8064",
         "#a8aca4"
       ],
       "dach": [
@@ -229,7 +300,7 @@
         "altstadt": [
           "hotel",
           "gruenderzeit",
-          "gruenderzeit",
+          "altstadt",
           "romand"
         ],
         "holzhaus": [
@@ -247,7 +318,61 @@
       "merkmale": [
         "Belle-Époque-Kurort: Grandhotels, Villen und Stadthäuser am Hang",
         "helle Fassaden in Creme, Gelb und Rosa mit Balkonen, Türmchen und Kuppeln",
-        "Quai mit Markthalle und Palmen, oben die alten Weinbauerndörfer"
+        "Quai mit Markthalle und Palmen, oben das alte Dorf Les Planches mit Temple Saint-Vincent"
+      ]
+    },
+    {
+      "id": "vd_montreux_planches",
+      "name": "Vieille Ville de Montreux (Les Planches, Sâles)",
+      "mitte": [
+        46.4328,
+        6.9162
+      ],
+      "radius": 320,
+      "wand": [
+        "#ece4d2",
+        "#e8dcc0",
+        "#efe8da",
+        "#e6cbb6",
+        "#e3cfa6",
+        "#d8d0bf"
+      ],
+      "laeden": [
+        "#5d7350",
+        "#8c9190",
+        "#a8aca4"
+      ],
+      "dach": [
+        "#7a5444",
+        "#8a5a45",
+        "#6e5a50",
+        "#6a6460"
+      ],
+      "stein": [
+        "#a89c88",
+        "#b9ab90",
+        "#968a78"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "romand",
+          "altstadt",
+          "gruenderzeit"
+        ],
+        "altstadt": [
+          "altstadt",
+          "altstadt",
+          "romand"
+        ],
+        "holzhaus": "romand",
+        "scheune": [
+          "stein",
+          "scheune"
+        ]
+      },
+      "merkmale": [
+        "altes Weinbauerndorf am Hang über dem Quai: enge Gassen (Rue du Pont, Rue des Planches), 3- bis 4-geschossige Häuser",
+        "Verputz in Creme, Ocker und Rosa, Kellertore, braune Ziegeldächer, oben der Temple Saint-Vincent"
       ]
     },
     {
@@ -260,15 +385,15 @@
       "radius": 5500,
       "wand": [
         "#ece4d2",
-        "#e8d6ad",
         "#f0ebe2",
+        "#e8d6ad",
         "#e6ccb9",
         "#ddd4c0",
         "#d9c08e"
       ],
       "laeden": [
-        "#6b7f5e",
         "#8c9190",
+        "#6b7f5e",
         "#a8aca4",
         "#7a3d30"
       ],
@@ -300,14 +425,14 @@
         ]
       },
       "merkmale": [
-        "Riviera vaudoise: Vevey und Montreux am See, Grandhotels und Villen der Belle Époque",
-        "Vevey: Altstadt mit Grande Place und farbigen Stadthäusern",
+        "Riviera vaudoise: Vevey, La Tour-de-Peilz und Montreux am See, Grandhotels und Villen der Belle Époque",
+        "Vevey: Altstadt mit Grande Place, Grenette und farbigen Stadthäusern",
         "Weinberge und Weinbaudörfer an den Hängen (Chardonne, Corseaux)"
       ]
     },
     {
       "id": "vd_lavaux",
-      "name": "Lavaux",
+      "name": "Lavaux (Lutry bis Saint-Saphorin)",
       "mitte": [
         46.488,
         6.745
@@ -316,10 +441,10 @@
       "wand": [
         "#e8dcc0",
         "#e3cfa6",
+        "#efe8da",
         "#ddd3be",
         "#e6cbb6",
-        "#d4c4a2",
-        "#efe8da"
+        "#d4c4a2"
       ],
       "laeden": [
         "#5d7350",
@@ -361,17 +486,76 @@
       "merkmale": [
         "UNESCO-Welterbe: Terrassenweinberge mit Trockenmauern über dem Genfersee",
         "dicht gebaute Weinbaudörfer (Lutry, Cully, Epesses, Rivaz, Saint-Saphorin)",
-        "Weinbauernhäuser aus Bruchstein und Verputz in Ocker, Beige und Rosa, Kellertore, braune Ziegeldächer"
+        "Weinbauernhäuser aus Bruchstein und Verputz in Creme, Ocker, Beige und Rosa, Kellertore, braune Ziegeldächer"
+      ]
+    },
+    {
+      "id": "vd_chablais",
+      "name": "Chablais vaudois (Aigle, Yvorne, Ollon)",
+      "mitte": [
+        46.305,
+        6.955
+      ],
+      "radius": 5000,
+      "wand": [
+        "#ebe4d4",
+        "#efebe3",
+        "#e4d6b8",
+        "#dccfb6",
+        "#d9c7a8",
+        "#cfc7b8"
+      ],
+      "laeden": [
+        "#5d7350",
+        "#8c9190",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#8a5a45",
+        "#7a5444",
+        "#6e5a50",
+        "#7d8286"
+      ],
+      "stein": [
+        "#a39a88",
+        "#b5aa94",
+        "#8f877a"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "romand",
+          "romand",
+          "stein"
+        ],
+        "altstadt": [
+          "romand",
+          "altstadt",
+          "stein"
+        ],
+        "holzhaus": [
+          "romand",
+          "stein",
+          "chalet"
+        ],
+        "scheune": [
+          "stein",
+          "scheune"
+        ]
+      },
+      "merkmale": [
+        "Weinbaudörfer am Fuss der Alpen (Yvorne, Aigle, Ollon) mit Weinbauernhäusern aus Bruchstein und Verputz",
+        "Aigle: Schloss in den Reben, Altstadt mit Laubengassen (Rue de Jérusalem)",
+        "braune Ziegeldächer, Läden grün, grau oder rotbraun"
       ]
     },
     {
       "id": "vd_alpes",
-      "name": "Pays-d'Enhaut und Waadtländer Alpen",
+      "name": "Waadtländer Alpen (Pays-d'Enhaut, Ormonts, Leysin, Villars)",
       "mitte": [
-        46.38,
-        7.12
+        46.4,
+        7.25
       ],
-      "radius": 13000,
+      "radius": 20000,
       "wand": [
         "#e8e6e2",
         "#e2dacb",
@@ -387,7 +571,8 @@
         "#4f4743",
         "#5e5a55",
         "#6a625a",
-        "#7d8286"
+        "#7d8286",
+        "#8a5a45"
       ],
       "holz": [
         "#5e4c40",
@@ -427,29 +612,31 @@
       "merkmale": [
         "Holzchalets mit gemauertem Sockel, geschnitzten und bemalten Friesen (Grand Chalet Rossinière)",
         "flache, weit vorkragende Dächer, früher Schindeln (tavillons), heute oft Blech",
-        "Ferienorte Leysin, Villars und Les Diablerets mit grossen Chalet-Bauten und Hotels"
+        "Ferienorte Leysin, Villars und Les Diablerets mit grossen Chalet-Bauten und Hotels",
+        "Kreis reicht weit nach Osten, damit die Rhoneebene (Aigle, Bex) und die Riviera ausserhalb bleiben"
       ]
     },
     {
       "id": "vd_jura",
-      "name": "Vallée de Joux und Vallorbe",
+      "name": "Jura vaudois (Vallée de Joux, Vallorbe, Romainmôtier, Sainte-Croix)",
       "mitte": [
-        46.64,
-        6.29
+        46.78,
+        6.2
       ],
-      "radius": 11000,
+      "radius": 24000,
       "wand": [
         "#e9e6de",
         "#dedbd3",
-        "#d3d0c6",
         "#e6dfcf",
+        "#e9dfc2",
+        "#d3d0c6",
         "#c9c6bd"
       ],
       "laeden": [
         "#8c9190",
+        "#6b4a32",
         "#5d7350",
-        "#a8aca4",
-        "#7a3d30"
+        "#a8aca4"
       ],
       "dach": [
         "#7d8286",
@@ -466,7 +653,8 @@
         "altes_wohnhaus": [
           "putz",
           "putz",
-          "romand"
+          "romand",
+          "schindel"
         ],
         "holzhaus": [
           "putz",
@@ -475,14 +663,139 @@
         ],
         "altstadt": [
           "putz",
-          "romand"
+          "romand",
+          "putz_glatt"
+        ],
+        "industrie": [
+          "industrie",
+          "fabrik"
         ],
         "scheune": "scheune"
       },
       "merkmale": [
         "Jurahöfe: breite, niedrige Bauernhäuser unter riesigen flachen Satteldächern",
-        "weiss bis grau verputzt, Wetterseite oft mit grauen Holzschindeln (tavillons) verkleidet",
-        "graue Blech- und Eternitdächer, Uhrmacherdörfer Le Sentier und Le Brassus"
+        "weiss, grau oder hellgelb verputzt, Wetterseite oft mit grauen Holzschindeln (tavillons) verkleidet, Läden grau oder braun",
+        "graue Blech- und Eternitdächer",
+        "Uhrmacherdörfer Le Sentier und Le Brassus, Spieldosen- und Plattenspielerindustrie in Sainte-Croix (Paillard, Reuge): Werkstatt- und Fabrikbauten um 1900",
+        "Kreismitte liegt in Frankreich, damit Vallée de Joux und Sainte-Croix drin sind, Orbe, Yverdon und die Jurafuss-Dörfer der Côte aber nicht"
+      ]
+    },
+    {
+      "id": "vd_nord",
+      "name": "Nord vaudois (Yverdon, Grandson, Orbe)",
+      "mitte": [
+        46.765,
+        6.6
+      ],
+      "radius": 8500,
+      "wand": [
+        "#ece6d8",
+        "#e9dcbc",
+        "#efe9de",
+        "#e3d2b0",
+        "#e6c3a5",
+        "#dcd8cc",
+        "#d8c49a"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#5d7350",
+        "#7f9478",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#8c5a45",
+        "#7a5040",
+        "#94705e",
+        "#6d6a66"
+      ],
+      "stein": [
+        "#c9ad78",
+        "#d6c08e",
+        "#bba372"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "romand",
+          "romand",
+          "putz"
+        ],
+        "altstadt": [
+          "altstadt",
+          "altstadt",
+          "romand",
+          "kalkstein"
+        ],
+        "holzhaus": [
+          "romand",
+          "romand",
+          "putz"
+        ]
+      },
+      "merkmale": [
+        "Yverdon: Altstadt mit Schloss und Rathaus aus gelbem Neuenburger Kalkstein (pierre jaune)",
+        "Rue du Four und Rue du Milieu: Häuser in Creme, Weiss, Lachs und Hellrosa mit gelben Steingewänden; Grandson und Orbe ähnlich",
+        "Läden grau oder grün, braune Ziegeldächer"
+      ]
+    },
+    {
+      "id": "vd_la_cote",
+      "name": "La Côte (Morges, Rolle, Nyon, Aubonne)",
+      "mitte": [
+        46.445,
+        6.37
+      ],
+      "radius": 15000,
+      "wand": [
+        "#ece6d8",
+        "#f0ece4",
+        "#e6dcc6",
+        "#e6d6ac",
+        "#dcd8cc",
+        "#e8d2c0",
+        "#d9c7a0"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#5d7350",
+        "#a8aca4",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#8c5a45",
+        "#7a5040",
+        "#94705e",
+        "#6d6a66"
+      ],
+      "stein": [
+        "#b9b09a",
+        "#c9bd9c",
+        "#a89f8a"
+      ],
+      "fassaden": {
+        "altes_wohnhaus": [
+          "romand",
+          "romand",
+          "putz"
+        ],
+        "altstadt": [
+          "altstadt",
+          "romand",
+          "romand"
+        ],
+        "holzhaus": [
+          "romand",
+          "putz"
+        ],
+        "scheune": [
+          "scheune",
+          "romand"
+        ]
+      },
+      "merkmale": [
+        "Weinbaudörfer zwischen See und Jura (Féchy, Mont-sur-Rolle, Begnins) mit Weinbauernhäusern und Herrensitzen",
+        "Kleinstädte Morges, Rolle, Nyon: Grand-Rue mit 3- bis 4-geschossigen Häusern in Creme, Hellgrau und Rosa, Läden grau",
+        "Schlösser am See (Morges, Rolle, Nyon, Prangins, Coppet)"
       ]
     }
   ],
@@ -499,19 +812,6 @@
       "notiz": "gotische Kathedrale (13. Jh.) auf der Cité, graugrüne Molasse, Westmassiv, Laternenturm und Glockenturm mit Spitzhelm, braune Ziegeldächer",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06123_0021.jpg",
       "sicherheit": "hoch"
-    },
-    {
-      "name": "Hôtel de Ville Lausanne",
-      "lat": 46.521797,
-      "lon": 6.632909,
-      "kgs": 6127,
-      "fassade": "laube",
-      "wand": "#a9a79c",
-      "laeden": "#a8342b",
-      "dach": "#6f5a4e",
-      "notiz": "Rathaus 1672-75 an der Place de la Palud, grauer Molassestein, Erdgeschoss mit Arkaden, rot-weiss geflammte Läden, Dachreiter mit Uhr; im Spiel Teil eines grossen Häuserblocks",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06127_0002.jpg",
-      "sicherheit": "mittel"
     },
     {
       "name": "Château Saint-Maire",
@@ -583,7 +883,7 @@
       "lat": 46.517092,
       "lon": 6.629206,
       "kgs": 6126,
-      "fassade": "kalkstein",
+      "fassade": "sandstein",
       "wand": "#cbbf9f",
       "laeden": null,
       "dach": "#746050",
@@ -622,7 +922,7 @@
       "lat": 46.519679,
       "lon": 6.64422,
       "kgs": 6137,
-      "fassade": "kalkstein",
+      "fassade": "sandstein",
       "wand": "#dcdad2",
       "laeden": null,
       "dach": "#6b6e6c",
@@ -668,6 +968,201 @@
       "notiz": "ehemaliges Grand-Hôtel und Hôtel des Alpes (ab 1888) am Seeufer von Territet, weisse Belle-Époque-Fassaden mit Balkonen, heute Wohnungen",
       "foto": "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg",
       "sicherheit": "mittel"
+    },
+    {
+      "name": "MCBA Musée cantonal des Beaux-Arts",
+      "lat": 46.51795,
+      "lon": 6.62525,
+      "kgs": null,
+      "fassade": "backstein",
+      "wand": "#9c917f",
+      "laeden": null,
+      "dach": "#6d6e6c",
+      "notiz": "Kunstmuseum 2019 (Barozzi Veiga) auf Plateforme 10 beim Bahnhof, 145 m langer Bau aus graubeigem Backstein mit Rippen über die ganze Höhe, Flachdach",
+      "foto": "https://commons.wikimedia.org/wiki/File:MCBA-extérieur-03.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Christ Church (Église anglaise)",
+      "lat": 46.51433,
+      "lon": 6.63052,
+      "kgs": null,
+      "fassade": "sandstein",
+      "wand": "#c4c2ba",
+      "laeden": null,
+      "dach": "#5f6266",
+      "notiz": "anglikanische Kirche (1878) unter der Gare, neugotisch aus hellgrauem Kalkstein, graues Schieferdach, Dachreiter mit Spitzhelm",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_église_anglaise.JPG",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Musée Olympique",
+      "lat": 46.50866,
+      "lon": 6.63421,
+      "kgs": null,
+      "fassade": "modern",
+      "wand": "#e9e7e1",
+      "laeden": null,
+      "dach": "#8f9290",
+      "notiz": "Olympisches Museum (1993) im Park von Ouchy, weisser Marmor, Säulenfront und grosse Glasflächen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Losanna,_museo_olimpico,_int,_torce_olimpiche.JPG",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Temple Saint-Vincent",
+      "lat": 46.431344,
+      "lon": 6.918859,
+      "kgs": null,
+      "fassade": "sandstein",
+      "wand": "#b0a488",
+      "laeden": null,
+      "dach": "#7a5a44",
+      "notiz": "spätgotische Kirche (15. Jh., 1888-92 neugotisch umgebaut) über der Altstadt Les Planches, unverputzter beigegrauer Kalkstein, Turm mit steinernem Spitzhelm",
+      "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_VD-45-20.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hôtel Eden Palace au Lac",
+      "lat": 46.430447,
+      "lon": 6.909897,
+      "kgs": null,
+      "fassade": "hotel",
+      "wand": "#ebe9e3",
+      "laeden": null,
+      "dach": "#6f7272",
+      "notiz": "Belle-Époque-Grandhotel am Quai, weisse Fassade mit vielen Balkonen, Mittelrisalit mit Kuppel, graues Mansarddach",
+      "foto": "https://commons.wikimedia.org/wiki/File:Montreux_Hôtel_Eden.JPG",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château de Chillon",
+      "lat": 46.413936,
+      "lon": 6.927859,
+      "kgs": 6544,
+      "fassade": "stein",
+      "wand": "#bba27a",
+      "laeden": "#6b4a32",
+      "dach": "#7a5a40",
+      "notiz": "Wasserschloss auf einer Felsinsel im See, Mauern und Türme aus beige-ockerfarbenem Kalkstein, braune Ziegeldächer mit Spitzhelmen",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06544_0015.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château de Vufflens",
+      "lat": 46.524915,
+      "lon": 6.476174,
+      "kgs": 6561,
+      "fassade": "backstein",
+      "wand": "#9a5a44",
+      "laeden": null,
+      "dach": "#7a5444",
+      "notiz": "spätgotische Burg um 1415-30 aus rotem Backstein (piemontesische Bauweise) mit hohem Bergfried und vier Ecktürmen",
+      "foto": "https://en.wikipedia.org/wiki/Vufflens_Castle",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Château de Grandson",
+      "lat": 46.809678,
+      "lon": 6.647052,
+      "kgs": 6094,
+      "fassade": "stein",
+      "wand": "#8f8a7c",
+      "laeden": "#6b4a32",
+      "dach": "#5e5a52",
+      "notiz": "mächtige Burg am Neuenburgersee, grauer Bruchstein, runde Ecktürme mit spitzen dunklen Kegeldächern",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06094_0010.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château d'Yverdon",
+      "lat": 46.778233,
+      "lon": 6.641307,
+      "kgs": 6564,
+      "fassade": "stein",
+      "wand": "#b0a68e",
+      "laeden": "#6b4a32",
+      "dach": "#8a5a45",
+      "notiz": "savoyisches Kastell (13. Jh.) mit vier Rundtürmen, graubeiger Stein, rote Kegeldächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06564_0013.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hôtel de Ville d'Yverdon",
+      "lat": 46.778375,
+      "lon": 6.640938,
+      "kgs": 6566,
+      "fassade": "sandstein",
+      "wand": "#c8a66e",
+      "laeden": null,
+      "dach": "#6e625a",
+      "notiz": "Rathaus 1767-73, klassizistische Fassade ganz aus gelbem Neuenburger Kalkstein (pierre jaune), Mansarddach",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06566_0012.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château de Morges",
+      "lat": 46.506691,
+      "lon": 6.496953,
+      "kgs": 6277,
+      "fassade": "stein",
+      "wand": "#a48d72",
+      "laeden": "#6b4a32",
+      "dach": "#7d6a58",
+      "notiz": "savoyisches Kastell am See (13. Jh.), graubrauner Stein, runde Ecktürme mit braunen Kegeldächern, heute Militärmuseum",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06277_0008.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château d'Aigle",
+      "lat": 46.315019,
+      "lon": 6.976214,
+      "kgs": 5889,
+      "fassade": "putz_glatt",
+      "wand": "#ece6df",
+      "laeden": null,
+      "dach": "#8a6a52",
+      "notiz": "Schloss in den Reben, weiss verputzte Mauern mit Wehrgang und Ecktürmen, braune Ziegeldächer, Weinmuseum",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05889_0019.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Abbatiale de Payerne",
+      "lat": 46.820729,
+      "lon": 6.937461,
+      "kgs": 6400,
+      "fassade": "sandstein",
+      "wand": "#b3a68c",
+      "laeden": null,
+      "dach": "#6d6a66",
+      "notiz": "romanische Abteikirche (11. Jh.), Mauern aus gelblichem Kalk- und grauem Sandstein, Turm mit hohem grauem Spitzhelm",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06400_0009.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Abbatiale de Romainmôtier",
+      "lat": 46.693464,
+      "lon": 6.460866,
+      "kgs": 6444,
+      "fassade": "sandstein",
+      "wand": "#bfa882",
+      "laeden": null,
+      "dach": "#7a5a44",
+      "notiz": "romanische Klosterkirche (um 1000) aus ockerfarbenem Kalkstein, Vierungsturm mit Spitzhelm, braune Ziegeldächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06444_0028.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Château de Nyon",
+      "lat": 46.382059,
+      "lon": 6.240643,
+      "kgs": 6332,
+      "fassade": "putz_glatt",
+      "wand": "#e9e7e1",
+      "laeden": null,
+      "dach": "#5e5a55",
+      "notiz": "weiss verputztes Schloss über dem See mit fünf Türmen, dunkle Spitzdächer, Porzellanmuseum",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06332_0002.jpg",
+      "sicherheit": "hoch"
     }
   ],
   "quellen": [
@@ -684,6 +1179,14 @@
     "https://commons.wikimedia.org/wiki/File:Castle_of_Chillon_N.jpg",
     "https://commons.wikimedia.org/wiki/File:L%27Orient_-_06.jpg",
     "https://commons.wikimedia.org/wiki/File:Hotel_beau_rivage_palace.jpg",
-    "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg"
+    "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg",
+    "https://de.wikipedia.org/wiki/Schloss_Vufflens",
+    "https://en.wikipedia.org/wiki/Vufflens_Castle",
+    "https://de.wikivoyage.org/wiki/Yverdon-les-Bains",
+    "https://www.dezeen.com/2020/08/20/musee-cantonal-beaux-arts-lausanne-barozzi-veiga-museum/",
+    "https://commons.wikimedia.org/wiki/File:Grand_Rue_Nyon_Schweiz.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rue_Cite-Derriere_in_Lausanne.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cully,_Switzerland_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lausanne,_église_anglaise.JPG"
   ]
 }

@@ -1,0 +1,949 @@
+{
+ "id": "gl",
+ "name": "Glarus",
+ "kanton": "GL",
+ "profil": {
+  "wand": [
+   "#f1eee7",
+   "#ebe7de",
+   "#e4e1d9",
+   "#eee6d2",
+   "#dcd8cf",
+   "#e8ddca",
+   "#d6d1c6"
+  ],
+  "holz": [
+   "#4a3a2e",
+   "#56443a",
+   "#5e4b3c",
+   "#6b5848"
+  ],
+  "stein": [
+   "#c9c5bc",
+   "#b8b3a8",
+   "#a6a197"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#8a8f92",
+   "#5d7a4e",
+   "#7a3036"
+  ],
+  "dach": [
+   "#6e6c6a",
+   "#5f5d5b",
+   "#7a6258",
+   "#7d8286",
+   "#6b4f42"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "schindel"
+   ],
+   "altstadt": [
+    "putz",
+    "putz",
+    "putz_glatt"
+   ],
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "putz",
+    "schindel"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": [
+    "industrie",
+    "industrie",
+    "fabrik"
+   ],
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Glarner Dörfer: weiss oder hellgrau verputzte Steinhäuser und Reihenhäuser des 18./19. Jh. mit grünen, grauen oder roten Läden",
+   "dazwischen alte Blockbauten (Strick) aus dunkelbraunem, sonnenverbranntem Holz auf gemauertem, weissem Sockel",
+   "Wetterseiten oft mit Holz- oder Eternitschindeln verkleidet (Eternit aus Niederurnen)",
+   "steile Satteldächer mit Klebdächern, grau (Eternit, Schiefer aus Engi) oder braunrot (Ziegel)",
+   "Textilfabriken, Kosthäuser und hölzerne Hänggitürme im Talboden der Linth",
+   "Herrenhäuser und Fabrikantenvillen weiss mit Walmdach, Kirchen weiss"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "gl_glarus_raster",
+   "name": "Glarus Wiederaufbau-Raster nach dem Brand 1861 (Hauptstrasse, Rathausplatz, Spielhof, Zaunplatz)",
+   "mitte": [
+    47.0402,
+    9.0677
+   ],
+   "radius": 380,
+   "wand": [
+    "#f0ede6",
+    "#e4e2dc",
+    "#ece4d0",
+    "#d9d0b9",
+    "#ebe0bd",
+    "#dcdcd6",
+    "#d8c8ae"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#3f5a3a",
+    "#7a3036",
+    "#4d6a86"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a7776",
+    "#6e6866",
+    "#7f665b",
+    "#5f5d5b"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt",
+     "gruenderzeit"
+    ],
+    "holzhaus": "putz",
+    "wohnblock": [
+     "putz_glatt",
+     "wohnblock"
+    ],
+    "buero": [
+     "buero",
+     "putz_glatt"
+    ],
+    "industrie": "putz_glatt",
+    "scheune": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "nach dem Brand von 1861 im Rechteckraster neu gebaut (Bernhard Simon, Johann Caspar Wolff)",
+    "drei- bis viergeschossige Zeilen und Blöcke im Biedermeier-Klassizismus, Ladengeschosse an der Hauptstrasse",
+    "Verputz weiss, hellgrau, crème und blassgelb, graue Steingewände, Jalousieläden grau, grün, weinrot oder blaugrau",
+    "flach geneigte graue Walm- und Satteldächer (Eternit, Schiefer)",
+    "Rathaus, Gerichtshaus, Stadtschule und Post als grosse klassizistische Bauten"
+   ]
+  },
+  {
+   "id": "gl_glarus",
+   "name": "Glarus mit Ennenda, Netstal und Riedern",
+   "mitte": [
+    47.0465,
+    9.0655
+   ],
+   "radius": 2700,
+   "wand": [
+    "#f1eee7",
+    "#e8e5de",
+    "#ece4d0",
+    "#dedbd3",
+    "#e6dac6",
+    "#efe5c8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#5d7a4e",
+    "#7a3036"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a6258",
+    "#5f5d5b",
+    "#7d8286",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "fabrik",
+     "fabrik"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Reihenhäuser aus Stein (19. Jh.), weiss oder hellgrau verputzt, grüne oder graue Läden",
+    "Fabrikantenvillen in Gärten (Ennenda Villastrasse), Kosthäuser für Fabrikarbeiter",
+    "Textilfabriken und hölzerne Hänggitürme (Trockentürme) entlang der Linth und am Löntsch",
+    "Wohnblöcke und Einfamilienhausquartiere ab 1960"
+   ]
+  },
+  {
+   "id": "gl_unterland",
+   "name": "Glarner Unterland (Näfels, Mollis, Oberurnen, Niederurnen, Bilten, Linthebene)",
+   "mitte": [
+    47.118,
+    9.055
+   ],
+   "radius": 5000,
+   "wand": [
+    "#f1eee7",
+    "#ebe6db",
+    "#e5e0d4",
+    "#eee4cc",
+    "#dcd8cf",
+    "#e8dccc"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#5d7a4e",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#6e6c6a",
+    "#6b4f42",
+    "#8a5a48",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "breite Talebene am Fuss von Wiggis und Kerenzerberg, viele Neubauquartiere",
+    "Dorfkerne mit weiss verputzten Herrenhäusern, Walmdächer mit braunroten Ziegeln",
+    "Fabriken (Eternit Niederurnen, Spinnereien) und Kosthäuser",
+    "Bauernhäuser weiss verputzt oder aus dunklem Holz, grüne Läden"
+   ]
+  },
+  {
+   "id": "gl_naefels",
+   "name": "Dorfkern Näfels (Freulerpalast, Letz, Hilariuskirche)",
+   "mitte": [
+    47.0995,
+    9.0635
+   ],
+   "radius": 380,
+   "wand": [
+    "#f2f0ea",
+    "#ece7dc",
+    "#e6e1d6",
+    "#eee4cc",
+    "#e2ddd2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#b5532f",
+    "#7a3036"
+   ],
+   "dach": [
+    "#6a5a50",
+    "#7a4f3e",
+    "#6e6c6a",
+    "#7a6258"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "wohnblock": "putz_glatt",
+    "buero": [
+     "putz_glatt",
+     "buero"
+    ],
+    "industrie": "putz_glatt",
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "katholisches Dorf mit barocker Hilariuskirche und Kapuzinerkloster auf dem Burghügel",
+    "stattliche weisse Herrenhäuser des 17./18. Jh. mit hohen Satteldächern und Lukarnen",
+    "graue Eckquader und Fenstergewände, rot-weiss oder grün gestrichene Läden"
+   ]
+  },
+  {
+   "id": "gl_mollis",
+   "name": "Dorfkern Mollis (Herrensitze, ISOS national)",
+   "mitte": [
+    47.0915,
+    9.0752
+   ],
+   "radius": 480,
+   "wand": [
+    "#f3f2ee",
+    "#eceae4",
+    "#e6e2d8",
+    "#efe6d2",
+    "#e0ddd5"
+   ],
+   "laeden": [
+    "#8fa596",
+    "#3f5a3a",
+    "#8a8f92",
+    "#6f7a7c"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#8a5a48",
+    "#6b4f42",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "wohnblock": "putz_glatt",
+    "buero": "putz_glatt",
+    "industrie": [
+     "putz_glatt",
+     "fabrik"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Herrensitze des 17./18. Jh. (Haltli, Hof, Zwickyhaus, Dekanenhaus) in Gärten mit Pavillons",
+    "weiss verputzt mit grauen Fenstergewänden, Läden grün, grau oder mit gemalten Ornamenten",
+    "Walm- und Mansarddächer mit braunroten Ziegeln, Rebberg am Haltli",
+    "Grubenmann-Kirche von 1761"
+   ]
+  },
+  {
+   "id": "gl_kerenzerberg",
+   "name": "Kerenzerberg (Filzbach, Obstalden, Mühlehorn)",
+   "mitte": [
+    47.118,
+    9.15
+   ],
+   "radius": 2600,
+   "wand": [
+    "#f1eee7",
+    "#e8e2d6",
+    "#efe6d0",
+    "#dfd9cc"
+   ],
+   "holz": [
+    "#4a3a2e",
+    "#56443a",
+    "#6a5040"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a4f3e",
+    "#5f5d5b",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": "putz",
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "putz_glatt",
+    "industrie": "industrie",
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Sonnenterrasse über dem Walensee, Ferien- und Bauerndörfer",
+    "dunkle Holzhäuser und weisse Steinhäuser, viele Ferienchalets",
+    "Mühlehorn am See mit Häuserzeile an der Hauptstrasse"
+   ]
+  },
+  {
+   "id": "gl_sernftal",
+   "name": "Sernftal / Kleintal (Engi, Matt, Elm)",
+   "mitte": [
+    46.95,
+    9.155
+   ],
+   "radius": 4800,
+   "wand": [
+    "#f1eee7",
+    "#e8e2d6",
+    "#ece4d0",
+    "#dcd6cb"
+   ],
+   "holz": [
+    "#4a3c32",
+    "#55453a",
+    "#3f342c",
+    "#6e4a33"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92",
+    "#a8814a"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#4f4c4a",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "putz"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "putz_glatt",
+    "industrie": [
+     "industrie",
+     "fabrik"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Bergdörfer mit vielen Blockbauten aus dunkelbraunem Holz, weisser Mauersockel",
+    "Fensterreihen mit weissen oder roten Rahmen, Blumenkästen",
+    "graue Dächer aus Schiefer und Eternit (Landesplattenberg Engi)",
+    "Stadel und Gaden an den Hängen"
+   ]
+  },
+  {
+   "id": "gl_elm",
+   "name": "Dorf Elm (Wakkerpreis 1981)",
+   "mitte": [
+    46.919,
+    9.1722
+   ],
+   "radius": 420,
+   "wand": [
+    "#f1eee6",
+    "#ede5d7",
+    "#e6dfd2",
+    "#dcd6cb"
+   ],
+   "holz": [
+    "#4a3c32",
+    "#3f342c",
+    "#55453a",
+    "#5e4c40"
+   ],
+   "laeden": [
+    "#8a5530",
+    "#8b2e24",
+    "#3f5a3a",
+    "#a8814a"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#4f4c4a",
+    "#6b5a50"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "wohnblock": "putz_glatt",
+    "buero": "putz_glatt",
+    "industrie": "fabrik",
+    "scheune": "scheune",
+    "modernes_haus": [
+     "modern",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "geschlossenes Ortsbild aus dunklen Blockbauten des 16.-19. Jh. (Grosshaus, Zentnerhaus)",
+    "Fensterbänder mit weissen oder roten Rahmen, braunrote Läden, rote Geranien, weisser gemauerter Sockel",
+    "einzelne weiss verputzte Steinhäuser (Suworowhaus, Pfarrhaus) mit gemalten Eckquadern",
+    "weisse Kirche mit Käsbissenturm, graue Schiefer- und Eternitdächer"
+   ]
+  },
+  {
+   "id": "gl_braunwald",
+   "name": "Braunwald (autofreier Kurort)",
+   "mitte": [
+    46.94,
+    8.9985
+   ],
+   "radius": 1100,
+   "wand": [
+    "#ece6d8",
+    "#f0ede6",
+    "#e4dccc",
+    "#ddd5c5"
+   ],
+   "holz": [
+    "#5a4434",
+    "#4a3a2e",
+    "#6b5444"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#5f5d5b",
+    "#7a4f3e",
+    "#4f4c4a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "hotel",
+     "chalet"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "wohnblock": [
+     "chalet",
+     "putz_glatt"
+    ],
+    "buero": [
+     "hotel",
+     "putz_glatt"
+    ],
+    "industrie": "industrie",
+    "scheune": "scheune",
+    "modernes_haus": [
+     "chalet",
+     "modern"
+    ]
+   },
+   "merkmale": [
+    "autofreie Sonnenterrasse über Linthal, erreichbar mit der Standseilbahn",
+    "Ferienchalets aus dunklem Holz mit Lauben, verstreut an den Hängen",
+    "Kurhotels um 1900 (Grand Hotel, heute Märchenhotel)"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Stadtkirche Glarus",
+   "lat": 47.040267,
+   "lon": 9.065405,
+   "kgs": 2698,
+   "fassade": "kirche",
+   "wand": "#ecebe5",
+   "laeden": null,
+   "dach": "#5f5f5e",
+   "notiz": "neuromanische Simultankirche 1864-66 (Ferdinand Stadler): weiss verputzt, graue Sandsteingliederung, Rosette, Doppeltürme mit grünen Kupferhelmen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02698_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Glarus",
+   "lat": 47.039861,
+   "lon": 9.067488,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#d3c9a9",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "klassizistisches Rathaus nach dem Brand 1861: beigegrau, Säulenportikus mit Balkon, Rundbogenportal, Blumenkästen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus_rathaus_2005-07-22.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gerichtshaus mit Seitenpavillons",
+   "lat": 47.042083,
+   "lon": 9.066965,
+   "kgs": 2691,
+   "fassade": "putz",
+   "wand": "#e3e3dd",
+   "laeden": "#6f7a7c",
+   "dach": "#6e6c6a",
+   "notiz": "spätklassizistisches Gerichtshaus 1864: hellgrau, graues Steinsockelgeschoss mit Rundbogenportalen, graugrüne Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02691_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Glarus",
+   "lat": 47.039986,
+   "lon": 9.071535,
+   "kgs": 2701,
+   "fassade": "sandstein",
+   "wand": "#bcae8e",
+   "laeden": null,
+   "dach": "#6a4f44",
+   "notiz": "Bahnhof 1903 im Heimatstil: gelblich-beiges Bruchsteinmauerwerk, Treppengiebel, Uhrturm mit Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02701_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alte Post Glarus",
+   "lat": 47.039923,
+   "lon": 9.068816,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#ece9e3",
+   "laeden": null,
+   "dach": "#6a6866",
+   "notiz": "Postgebäude im Neurenaissancestil: weiss, graues Bossenquader-Erdgeschoss mit Rundbögen, Mittelturm mit Uhr",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus_Alte_Post_2014-11-07_um_11-30-55.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kantonales Zeughaus",
+   "lat": 47.044221,
+   "lon": 9.062873,
+   "kgs": 2724,
+   "fassade": "fabrik",
+   "wand": "#e5e1d6",
+   "laeden": null,
+   "dach": "#6f6b62",
+   "notiz": "langgestreckter Zeughausbau: weiss verputzt, Rundbogenfenster mit roten Einfassungen, graue Eckquader, rotes Rundbogentor",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02724_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kunsthaus Glarus",
+   "lat": 47.038682,
+   "lon": 9.071405,
+   "kgs": 2696,
+   "fassade": "backstein",
+   "wand": "#b49c78",
+   "laeden": null,
+   "dach": "#6f6e6a",
+   "notiz": "Museumsbau 1952 von Hans Leuzinger: Klinker in Fischgratmuster, Beton und Glas, Oberlicht-Glasdächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus_Kunsthaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Katholische Kirche St. Fridolin und Hilarius",
+   "lat": 47.039021,
+   "lon": 9.065013,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#cfc9c2",
+   "laeden": null,
+   "dach": "#7d7b78",
+   "notiz": "Stahlbetonkirche 1964 (Ernest Brantschen) mit Fridolinsheim als Einheit: kubische Formen aus hellgrauem Sichtbeton",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus_beide_Kirchen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Glockenturm St. Fridolin",
+   "lat": 47.039188,
+   "lon": 9.065228,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#d8d2cc",
+   "laeden": null,
+   "dach": "#7d7b78",
+   "notiz": "freistehender kubischer Betonturm mit Schallöffnungen oben, hellgrauer Sichtbeton",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus_beide_Kirchen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Erlen",
+   "lat": 47.038504,
+   "lon": 9.066989,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#efedea",
+   "laeden": "#7a3036",
+   "dach": "#6b5a52",
+   "notiz": "Herrenhaus südlich des Zaunplatzes: weiss verputzt, Giebel zur Strasse, weinrote Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Erlen_zu_Glarus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Brunner im Sand",
+   "lat": 47.039277,
+   "lon": 9.067237,
+   "kgs": 2692,
+   "fassade": "putz",
+   "wand": "#eeeeef",
+   "laeden": "#4d6a86",
+   "dach": "#6a5a52",
+   "notiz": "Bürgerhaus, das den Brand 1861 überstand: weiss, blaugraue Läden, Klebdach am Giebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus-Haus-Brunner.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus in der Wiese",
+   "lat": 47.042208,
+   "lon": 9.063123,
+   "kgs": 2693,
+   "fassade": "putz",
+   "wand": "#ececea",
+   "laeden": "#405260",
+   "dach": "#6b5446",
+   "notiz": "Herrenhaus mit geschweiftem Glarner Giebel und Klebdächern: weiss, dunkle blaugraue Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02693_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Schuler-Ganzoni",
+   "lat": 47.04079,
+   "lon": 9.063913,
+   "kgs": 2694,
+   "fassade": "putz_glatt",
+   "wand": "#d8bf74",
+   "laeden": null,
+   "dach": "#7a5446",
+   "notiz": "neubarocke Villa im Park: ockergelb mit weissen Pilastern und Gesimsen, Walmdach mit Ziegeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02694_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Freulerpalast",
+   "lat": 47.099231,
+   "lon": 9.063544,
+   "kgs": 2767,
+   "fassade": "putz",
+   "wand": "#f0eee8",
+   "laeden": "#b5532f",
+   "dach": "#6a5a50",
+   "notiz": "Palast 1642-48 (Museum des Landes Glarus): weiss, graue Gesimse und Fenstergewände, rot-weiss geflammte Läden, hohes Dach mit Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02767_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Herrensitz Haltli",
+   "lat": 47.098634,
+   "lon": 9.075146,
+   "kgs": 2751,
+   "fassade": "putz",
+   "wand": "#f3f3f0",
+   "laeden": "#8fa596",
+   "dach": "#7a4f3e",
+   "notiz": "barocker Herrensitz über dem Rebberg: weiss, Ziergiebel mit Stuck, hellgrüne Läden, Walmdach mit braunroten Ziegeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02751_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zwickyhaus",
+   "lat": 47.089935,
+   "lon": 9.074459,
+   "kgs": 2752,
+   "fassade": "putz",
+   "wand": "#eceef0",
+   "laeden": "#8a8a8e",
+   "dach": "#6b4f42",
+   "notiz": "Herrenhaus 1621 in Mollis: weiss, graue Läden mit weissen gemalten Ornamenten, Wappenmalereien",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02752_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hof und Höfli",
+   "lat": 47.089591,
+   "lon": 9.075212,
+   "kgs": 2758,
+   "fassade": "putz",
+   "wand": "#f4f5f2",
+   "laeden": "#a9aeb0",
+   "dach": "#6b4f42",
+   "notiz": "Herrensitz in Mollis: weiss, hellgraue Läden, Dachaufbau mit Schindeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02758_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Grosshaus Elm",
+   "lat": 46.919411,
+   "lon": 9.172456,
+   "kgs": 2661,
+   "fassade": "holz_dunkel",
+   "wand": "#4f4640",
+   "laeden": "#9c4a44",
+   "dach": "#5f5d5b",
+   "notiz": "Blockbau des 16./17. Jh.: dunkelbraunes Holz auf weissem gemauertem Sockel, Fensterbänder mit roten Rahmen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02661_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zentnerhaus",
+   "lat": 46.919015,
+   "lon": 9.171878,
+   "kgs": 2662,
+   "fassade": "holz_dunkel",
+   "wand": "#4e3f36",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "grosser Blockbau von 1799: dunkelbraunes Holz, weisse Fensterrahmen, rote Geranien",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02662_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Suworowhaus",
+   "lat": 46.919941,
+   "lon": 9.172538,
+   "kgs": 2669,
+   "fassade": "putz",
+   "wand": "#ede5d7",
+   "laeden": "#a8814a",
+   "dach": "#5f5d5b",
+   "notiz": "Steinhaus (Suworows Quartier 1799): crèmeweiss, gemalte graue Eckquader, ockerfarbene Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02669_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schiffmeisterhaus (Schönenbergerhaus)",
+   "lat": 47.010259,
+   "lon": 9.078107,
+   "kgs": 2742,
+   "fassade": "bemalt",
+   "wand": "#ece8e0",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "reich bemaltes Glarnerhaus in Mitlödi: weisse Wandfelder, rot-blaue Ornamentmalerei, Fensterbänder, rote Ziergiebel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02742_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Brummbachhaus",
+   "lat": 46.953751,
+   "lon": 9.169662,
+   "kgs": 2740,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3d2e",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "Blockbau in Matt: dunkelbraun verwittertes Holz, flach geneigtes Dach, Fensterreihen mit weissen Rahmen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02740_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Spinnerei Daniel Jenny & Co.",
+   "lat": 46.984108,
+   "lon": 9.060151,
+   "kgs": 2725,
+   "fassade": "fabrik",
+   "wand": "#e6e0d2",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "Spinnerei des 19. Jh. mit erhaltener Dampfmaschine: langer mehrgeschossiger Fabrikbau, hell verputzt (ohne eigenes Foto)",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Haus Sunnezyt",
+   "lat": 46.949162,
+   "lon": 9.028773,
+   "kgs": 2655,
+   "fassade": "putz",
+   "wand": "#eceeee",
+   "laeden": "#3f5a46",
+   "dach": "#4f4c4a",
+   "notiz": "Heimatstilhaus mit geschweiftem Giebel: weiss verputzt, dunkelgrüne Läden, grau-schwarzes Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02655_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Herrensitz Milt",
+   "lat": 47.145349,
+   "lon": 9.023498,
+   "kgs": 2650,
+   "fassade": "putz",
+   "wand": "#efefec",
+   "laeden": "#8a8f92",
+   "dach": "#5f5d5b",
+   "notiz": "Herrenhaus in Bilten: weiss verputzt, Treppengiebel, graue Dächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02650_0004.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Glarus",
+  "https://de.wikipedia.org/wiki/Elm_GL",
+  "https://de.wikipedia.org/wiki/Mollis",
+  "https://hls-dhs-dss.ch/de/articles/007374/",
+  "https://hls-dhs-dss.ch/de/articles/000766/",
+  "https://www.kunsthausglarus.ch/en/institution/architektur",
+  "https://map.geo.admin.ch (KGS-Inventar, Kulturgüter Kanton Glarus)"
+ ]
+}

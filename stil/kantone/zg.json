@@ -425,8 +425,7 @@
    },
    "merkmale": [
     "Seedorf am steilen Ostufer des Zugersees mit Rebbergen und Kastanienbäumen",
-    "alte Holzhäuser mit Schindeln, dazu viele Neubauten mit Seesicht",
-    "Gasthaus Engel: dunkler Blockbau mit roten Läden auf weissem Sockel"
+    "alte Holzhäuser mit Schindeln, dazu viele Neubauten mit Seesicht"
    ]
   }
  ],
@@ -452,9 +451,10 @@
    "wand": "#ecebe6",
    "laeden": null,
    "dach": "#7a5a4c",
-   "notiz": "spätgotisch 1505-1509, weiss verputzt, graue Eckquader, Treppengiebel, Reihen von Rundbogenfenstern",
+   "notiz": "spätgotisch 1505-1509, weiss verputzt, dunkelgraue Eckquader und Fenstergewände, Treppengiebel, Reihen von Rundbogenfenstern (GWR-Punkt Rathaus liegt auf diesem Gebäude)",
    "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Zug_(erbaut_1505_-_1509).jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch",
+   "kgs": null
   },
   {
    "name": "Burg Zug (Museum)",
@@ -570,18 +570,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Bahnhof Zug",
-   "lat": 47.173989,
-   "lon": 8.515234,
-   "fassade": "buero",
-   "wand": "#a9b4bb",
-   "laeden": null,
-   "dach": "#6e7073",
-   "notiz": "Bahnhof 2003, Glaskubus, nachts mit farbiger Lichtinstallation von James Turrell",
-   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Railway_Station_(Ank_Kumar,_Infosys_Limited)_02.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Park Tower",
    "lat": 47.174973,
    "lon": 8.51405,
@@ -604,6 +592,201 @@
    "notiz": "Kirche 1906 aus grauem Bossenquader-Stein, Rosettenfenster, Turm mit Spitzhelm",
    "foto": "https://commons.wikimedia.org/wiki/File:Reformierte_Kirche_Zug.JPG",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Pulverturm",
+   "lat": 47.1639,
+   "lon": 8.516473,
+   "kgs": 10414,
+   "fassade": "stein",
+   "wand": "#b3a68c",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Rundturm der Stadtbefestigung 1532, grau-beige Bossenquader, rotbrauner Kegelhelm (GWR-Punkt Pulverturm)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10414_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Huwilerturm",
+   "lat": 47.164601,
+   "lon": 8.517625,
+   "kgs": 10414,
+   "fassade": "stein",
+   "wand": "#b3a68c",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Rundturm der Stadtbefestigung, Bruchstein/Bossenquader, Kegelhelm (GWR-Punkt Huwilerturm)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10414_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Knopfliturm",
+   "lat": 47.165747,
+   "lon": 8.518218,
+   "kgs": 10414,
+   "fassade": "stein",
+   "wand": "#b3a68c",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Rundturm der Stadtbefestigung, Bruchstein, Kegelhelm (GWR-Punkt Knopfliturm)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10414_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kapuzinerturm",
+   "lat": 47.166856,
+   "lon": 8.517645,
+   "kgs": 10414,
+   "fassade": "stein",
+   "wand": "#b3a68c",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Turm der Stadtbefestigung beim Kapuzinerkloster, Bruchstein, Spitzhelm (GWR-Punkt Kapuzinerturm)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10414_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Spinnerei an der Lorze, Westbau",
+   "lat": 47.195601,
+   "lon": 8.536662,
+   "kgs": 7243,
+   "fassade": "fabrik",
+   "wand": "#e7dfca",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Spinnerei 1853-1857, langer fünfgeschossiger Fabrikbau, cremeweiss verputzt, Reihen hoher Fenster, rotes Satteldach (GWR Haldenstrasse 1)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07243_0010.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Spinnerei an der Lorze, Mittelbau",
+   "lat": 47.195808,
+   "lon": 8.537462,
+   "kgs": 7243,
+   "fassade": "fabrik",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "weiss verputzter Industriebau mit grossen Fensterbändern und grünen Rahmen (GWR Haldenstrasse 3)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07243_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rathaus Baar",
+   "lat": 47.194566,
+   "lon": 8.526558,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Rathaus 1676, Erdgeschoss weiss verputzt mit Rundbogen-Arkaden, Obergeschoss dunkelbraunes Riegelwerk, steiles Dach (GWR-Punkt Rathaus)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus-Baar.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Gasthaus Rössli Oberägeri",
+   "lat": 47.135226,
+   "lon": 8.612929,
+   "kgs": null,
+   "fassade": "holz_dunkel",
+   "wand": "#5a4231",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Blockbau mit Klebdächern über jeder Fensterreihe, weiss gestrichene Fensterrahmen, Geranien (GWR Gasthaus Rössli)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptfassade_mit_Blumen.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Sakristanenhaus Unterägeri",
+   "lat": 47.137708,
+   "lon": 8.595675,
+   "kgs": null,
+   "fassade": "holz_dunkel",
+   "wand": "#4f3a2c",
+   "laeden": null,
+   "dach": "#6e4c40",
+   "notiz": "schmaler Blockbau aus dunklem Holz auf weissem Sockel, Klebdächer, bei der Dreifaltigkeitskapelle (GWR Sakristanenhaus)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Restaurant Gubel",
+   "lat": 47.162228,
+   "lon": 8.573836,
+   "kgs": null,
+   "fassade": "schindel",
+   "wand": "#8e3b2e",
+   "laeden": null,
+   "dach": "#6e4c40",
+   "notiz": "Gasthaus auf dem Gubel neben der Wallfahrtskapelle, rot gestrichene Holzfassade mit weissen Fensterrahmen und Klebdächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gasthaus_-_Menzingen-Gubel_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rathauskeller",
+   "lat": 47.165967,
+   "lon": 8.514912,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#d6d0b4",
+   "laeden": "#8b2e24",
+   "dach": "#7a5a4c",
+   "notiz": "Zunfthaus mit Treppengiebel, ganz mit Fassadenmalerei bedeckt, rot gefasste Fenster, Erdgeschoss aus grauem Stein mit Rundbogen (GWR Gasthaus Rathauskeller)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Rathauskeller.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Altes Postgebäude",
+   "lat": 47.167902,
+   "lon": 8.516383,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#bdbab0",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "neubarockes Post- und Telegrafengebäude am Postplatz um 1900, grauer Sandstein, Mansarddach mit Kuppel (GWR ehem. Postgebäude)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Post_und_Telegraph_(Postgeb%C3%A4ude)_Zug.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Grosshaus am Kolinplatz",
+   "lat": 47.166537,
+   "lon": 8.515362,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#ddd8c8",
+   "laeden": "#7a8a96",
+   "dach": "#7a5a4c",
+   "notiz": "Bürgerhaus 1490/1590, hell grau-beige verputzt, Treppengiebel mit Klebdächern, spätgotischer Eckerker, graue Läden (GWR Gross Huus, Kolinplatz 2)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Kolinplatz_2.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Altes Zeughaus",
+   "lat": 47.166229,
+   "lon": 8.516563,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#d8dcd6",
+   "laeden": "#3f6b45",
+   "dach": "#7a5a4c",
+   "notiz": "hellgrau verputzt, grün-weiss geflammte Fensterläden (Zuger Art), Rundbogentore im Erdgeschoss, Quergiebel (GWR Ägeristrasse 7)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Aegeristr_7.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kaufhaus (ehem. Kornhaus)",
+   "lat": 47.165782,
+   "lon": 8.514219,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#6b5140",
+   "laeden": "#6f7f8c",
+   "dach": "#7a5a4c",
+   "notiz": "Unter Altstadt 14: Rundbogenhalle im Erdgeschoss mit grünen Toren, darüber dunkelbraune Holzfassade mit bemalten Brüstungsbändern und Laube (GWR Unter Altstadt 14)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_14.JPG",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -619,7 +802,13 @@
   "https://commons.wikimedia.org/wiki/File:Oberaegeri-Zurlaubenhaus.jpg",
   "https://commons.wikimedia.org/wiki/File:Gasthaus_-_Menzingen-Gubel_(cropped).jpg",
   "https://commons.wikimedia.org/wiki/File:Rathaus-Baar.jpg",
-  "https://commons.wikimedia.org/wiki/File:Arth_Engel.JPG",
-  "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG"
+  "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Rathauskeller.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Kolinplatz_2.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Aegeristr_7.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_6.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Oswaldsgasse_10.JPG",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (Fotos KGS 7243, 10369, 10371, 10414)",
+  "https://www.housing-stat.ch/ (Gebäude- und Wohnungsregister: Gebäudepunkte und -namen)"
  ]
 }

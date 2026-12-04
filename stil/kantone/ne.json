@@ -260,7 +260,11 @@
      "gruenderzeit"
     ],
     "buero": "buero",
-    "industrie": "industrie",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "modernes_haus": "modern",
     "scheune": [
      "putz_glatt",
@@ -514,22 +518,24 @@
     47.101,
     6.83
    ],
-   "radius": 2100,
+   "radius": 2400,
    "wand": [
     "#ece9e3",
     "#e6dcc6",
-    "#d6d9da",
     "#e8d6a8",
-    "#c9cfd6",
+    "#d6d9da",
+    "#e4d4d4",
     "#e4c8b0",
-    "#dcd4c2",
-    "#d6ddcf"
+    "#c9cfd6",
+    "#d48f74",
+    "#d6ddcf",
+    "#dcd4c2"
    ],
    "laeden": [
+    "#35574a",
     "#8a9196",
-    "#5f7566",
-    "#2d5b8c",
-    "#8b3a2e"
+    "#7c2f33",
+    "#2d5b8c"
    ],
    "dach": [
     "#8a5040",
@@ -575,8 +581,9 @@
    "merkmale": [
     "schachbrettartiger Stadtplan nach dem Brand von 1794, parallele Häuserzeilen am Südhang, Gärten auf der Sonnenseite",
     "3- bis 5-geschossige Mietshäuser (19. Jh.) weiss, crème, hellgrau, blassgelb, graublau oder lachs verputzt; Gewände aus Kalkstein",
-    "Läden grau, grün, kräftig blau oder weinrot; Uhrenateliers mit breiten Fensterreihen, Jugendstil «Style sapin», Villen von Le Corbusier",
-    "Hochhäuser an der Avenue Léopold-Robert (Espacité), Ziegel- und graue Blechdächer"
+    "Läden dunkelgrün, grau, weinrot oder kräftig blau; Uhrenateliers mit breiten Fensterreihen, Jugendstil «Style sapin», Villen von Le Corbusier",
+    "Hochhäuser an der Avenue Léopold-Robert (Espacité), Ziegel- und graue Blechdächer",
+    "einzelne kräftige Fassaden in Lachs/Korallrot oder Rosa zwischen hellen Häusern (Rue du Progrès, Rue Numa-Droz)"
    ]
   },
   {
@@ -599,7 +606,7 @@
    "laeden": [
     "#8a9196",
     "#8b3a2e",
-    "#5f7566",
+    "#35574a",
     "#2d5b8c"
    ],
    "dach": [
@@ -838,7 +845,7 @@
    "lon": 6.926271,
    "kgs": 4060,
    "fassade": "kirche",
-   "wand": "#cdb685",
+   "wand": "#d6c39a",
    "laeden": null,
    "dach": "#6f6a52",
    "notiz": "romanisch-gotische Stiftskirche aus gelbem Hauterive-Kalkstein, zwei Türme, Dächer mit farbig glasierten Ziegeln",
@@ -850,13 +857,13 @@
    "lat": 46.992248,
    "lon": 6.92686,
    "kgs": 4059,
-   "fassade": "kalkstein",
-   "wand": "#e4ded0",
+   "fassade": "putz_glatt",
+   "wand": "#e9e8e2",
    "laeden": null,
-   "dach": "#7a6458",
-   "notiz": "Schloss auf dem Hügel über der Altstadt, Sitz der Kantonsregierung; helle Kalksteinmauern, Ecktürme mit Spitzhelmen",
+   "dach": "#655a54",
+   "notiz": "Schloss auf dem Hügel über der Altstadt, Sitz der Kantonsregierung; Mauern weiss verputzt (Foto), kleine Fenster ohne Läden, Ecktürme mit Spitzhelmen, dunkle Ziegeldächer",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04059_0001.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Tour des Prisons",
@@ -864,10 +871,10 @@
    "lon": 6.925778,
    "kgs": 4108,
    "fassade": "kalkstein",
-   "wand": "#cdb07a",
+   "wand": "#d8c6a2",
    "laeden": null,
    "dach": "#7a5a48",
-   "notiz": "mittelalterlicher Gefängnisturm (Bruchstein, Holzaufsatz) mit grossem ockergelbem Gefängnisbau auf dem Felsen; im Spiel ein gemeinsamer Block",
+   "notiz": "mittelalterlicher Gefängnisturm (Bruchstein, Holzaufsatz) mit hell ockergelb verputztem Gefängnisbau auf dem Felsen; im Spiel ein gemeinsamer Block (42 x 34 m) = KGS-Objekt Turm und alte Gefängnisse",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04108_0001.jpg",
    "sicherheit": "mittel"
   },
@@ -956,7 +963,7 @@
    "wand": "#d8d0b2",
    "laeden": null,
    "dach": "#6f7568",
-   "notiz": "Museum (1885) am See, heller crèmefarbener Kalkstein, Mittelbau mit Uhrgiebel, graue Schieferdächer; Punkt auf dem 28 m hohen Hauptbau",
+   "notiz": "Museum (1885) am See, heller crèmefarbener Kalkstein, Mittelbau mit Uhrgiebel, graugrüne Dächer; Punkt auf dem 28 m hohen, 90 m langen Hauptbau am Quai (Karte geprüft)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04065_0002.jpg",
    "sicherheit": "hoch"
   },
@@ -979,7 +986,7 @@
    "lon": 6.941434,
    "kgs": 4075,
    "fassade": "kirche",
-   "wand": "#b0553c",
+   "wand": "#bd5a40",
    "laeden": null,
    "dach": "#6e6660",
    "notiz": "neugotische Kirche (1906) aus rotem Kunststein, hoher roter Glockenturm",
@@ -1003,12 +1010,12 @@
    "lat": 46.99658,
    "lon": 6.936,
    "fassade": "kalkstein",
-   "wand": "#d4c29a",
+   "wand": "#d6c294",
    "laeden": null,
    "dach": "#6e6b67",
-   "notiz": "Aufnahmegebäude (1936–38) mit grosser Halle (Fresken von G. Dessoulavy) über der Stadt; Fassadenfarbe nicht per Foto geprüft. Punkt liegt im Umriss des 17 m hohen Baus",
+   "notiz": "Aufnahmegebäude (1934–37, F. Decker): Hufeisenbau aus Beton und Backstein, aussen mit gelbem Neuenburger Kalkstein verkleidet, Halle mit Fresken von G. Dessouslavy (laut fr.wikipedia). Punkt im Umriss des 17 m hohen Baus",
    "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_NE-20-68.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Tour de l'Office fédéral de la statistique",
@@ -1257,6 +1264,13 @@
   "https://www.neuchatelville.ch/fileadmin/sites/ne_ville/fichiers/presse/communiques_presse/imported/2020/Communique_toiles_Temple_du_bas_fev_2020.pdf",
   "https://commons.wikimedia.org/wiki/File:Valangin_-_Maison_-_1.jpg",
   "https://commons.wikimedia.org/wiki/File:Usine_d%E2%80%99horlogerie,_Fleurier,_Rue_%C3%89cole_d%27horlogerie.jpg",
-  "https://en.wikipedia.org/wiki/Neuch%C3%A2tel_railway_station"
+  "https://en.wikipedia.org/wiki/Neuch%C3%A2tel_railway_station",
+  "https://fr.wikipedia.org/wiki/Gare_de_Neuch%C3%A2tel",
+  "https://commons.wikimedia.org/wiki/File:Rue_du_Progr%C3%A8s_in_La_Chaux-de-Fonds.jpg",
+  "https://commons.wikimedia.org/wiki/File:CdF_NumaDroz_20260627_191610.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04002_0004.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_11868_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04054_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04059_0001.jpg"
  ]
 }

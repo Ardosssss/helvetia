@@ -14,8 +14,8 @@
    "#d6c49c"
   ],
   "laeden": [
-   "#8c9190",
    "#5d7350",
+   "#8c9190",
    "#7f8a76",
    "#7a3d30"
   ],
@@ -27,9 +27,10 @@
    "#7d8286"
   ],
   "holz": [
-   "#8b6b4c",
    "#6e5038",
-   "#4f3d2e"
+   "#7d5d42",
+   "#5a4332",
+   "#8b6b4c"
   ],
   "stein": [
    "#b4b09a",
@@ -46,13 +47,15 @@
     "romand",
     "romand",
     "altstadt",
+    "putz",
     "sandstein"
    ],
    "holzhaus": [
     "holz_hell",
     "holz_hell",
-    "romand",
-    "chalet"
+    "chalet",
+    "holz_hell",
+    "romand"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -61,11 +64,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Mittellanddörfer (Saane, Glane, Broye, See) mit grossen Bauernhäusern unter mächtigen Walm- und Krüppelwalmdächern",
-   "graugrüner bis gelblicher Molasse-Sandstein für Sockel, Fenstergewände, Kirchen und Altstädte",
-   "Wohnhäuser weiss, crème oder beige verputzt, Läden grau, grün oder rotbraun",
+   "Mittelland (Saane, Glane, Broye): grosse Bauernhäuser mit Wohnteil und Scheune unter einem mächtigen Walm- oder Krüppelwalmdach, oft mit Ründe (Bogenverschalung am Giebel)",
+   "ältere Bauernhäuser ganz aus dunkelbraunem Holz (Ständerbau) auf gemauertem Sockel, jüngere Wohnteile weiss oder crème verputzt",
+   "graugrüner bis gelblicher Molasse-Sandstein für Sockel, Fenstergewände, Pfarrhäuser, Kirchen und Altstädte",
+   "Läden grau, grün oder rotbraun, an Herrenhäusern auch rot-weiss oder schwarz-weiss geflammt",
    "braunrote Biberschwanzdächer, im Voralpengebiet graue Schindel- und Blechdächer",
-   "Voralpen (Greyerz, Jaun, Schwarzsee) mit Chalets, Deutschfreiburg (Sense) im Stil des Berner Mittellands"
+   "Voralpen (Greyerz, Jaun, Schwarzsee, Veveyse) mit Chalets und gemauerten Greyerzer Häusern, Deutschfreiburg (Sense, See) im Stil des Berner Mittellands"
   ]
  },
  "bereiche": [
@@ -142,12 +146,12 @@
   },
   {
    "id": "fr_stadt",
-   "name": "Freiburg Stadtquartiere (Pérolles, Gambach, Beauregard, Jura, Schönberg)",
+   "name": "Freiburg Stadtquartiere und Agglomeration (Pérolles, Gambach, Beauregard, Jura, Schönberg, Marly, Villars-sur-Glâne, Givisiez)",
    "mitte": [
     46.8015,
     7.151
    ],
-   "radius": 2300,
+   "radius": 3000,
    "wand": [
     "#ebe6da",
     "#e4dac6",
@@ -172,9 +176,10 @@
    ],
    "fassaden": {
     "altes_wohnhaus": [
-     "gruenderzeit",
      "putz_glatt",
+     "gruenderzeit",
      "romand",
+     "putz",
      "gruenderzeit"
     ],
     "altstadt": [
@@ -188,16 +193,20 @@
      "putz"
     ],
     "modernes_haus": "modern",
-    "wohnblock": "wohnblock",
+    "wohnblock": [
+     "wohnblock",
+     "wohnblock",
+     "putz_glatt"
+    ],
     "buero": "buero",
     "industrie": "industrie",
     "scheune": "scheune"
    },
    "merkmale": [
-    "Boulevard de Pérolles mit Stadthäusern um 1900 und Universitätsbauten",
+    "Boulevard de Pérolles mit Mietshäusern 1900-1935 (Stein und Verputz, Gesimse, Balkone) und Universitätsbauten",
     "Gambach und Beauregard mit Villen und Mietshäusern 1900-1950",
-    "Hochhäuser und Wohnblöcke im Schönberg und Jura",
-    "Industrieareale im Pérolles (Cardinal/Bluefactory, Villars)"
+    "Hochhäuser und Wohnblöcke im Schönberg und Jura, Einfamilienhausquartiere in Marly, Villars-sur-Glâne und Givisiez",
+    "Industrieareale im Pérolles (Cardinal/Bluefactory, Villars-Schokolade)"
    ]
   },
   {
@@ -213,6 +222,7 @@
     "#e6dcc4",
     "#d9c08a",
     "#efebe2",
+    "#c2c0ab",
     "#e2d2b8",
     "#ddd7c9",
     "#e7cfbd"
@@ -220,6 +230,7 @@
    "stein": [
     "#d6be8a",
     "#cbb27e",
+    "#b9b49c",
     "#c9c2ae"
    ],
    "laeden": [
@@ -257,10 +268,10 @@
    },
    "merkmale": [
     "Zähringerstädtchen mit begehbarer Ringmauer aus dem 13. Jh.",
-    "Hauptgasse mit Laubengängen, Häuser hell verputzt",
-    "gelber Neuenburger Kalkstein (Hauterive) an Lauben, Gewänden und einzelnen Fassaden",
+    "Hauptgasse mit Laubengängen, darüber weisse, crème und ockerfarbene Fassaden, einzelne aus graugrüner Molasse",
+    "gelber Neuenburger Kalkstein (Hauterive) an Lauben, Gewänden und ganzen Fassaden (Grosshaus)",
     "Berntor (barocker Uhrturm) im Osten, Schloss im Westen",
-    "dunkelgrüne und rote Fensterläden, braune Ziegeldächer"
+    "dunkelgrüne und rote, am Rathaus rot-weiss geflammte Fensterläden, braune Ziegeldächer"
    ]
   },
   {
@@ -380,15 +391,16 @@
     "holzhaus": [
      "chalet",
      "chalet",
-     "schindel",
-     "holz_dunkel"
+     "romand",
+     "holz_dunkel",
+     "chalet"
     ]
    },
    "merkmale": [
-    "Greyerzer Bauernhaus: weiss verputzter Steinbau, Obergeschoss und Laube aus Holz",
-    "Chalets mit Zierfriesen, Alphütten mit tief heruntergezogenen Schindeldächern (Tavillons)",
-    "Jauntal deutschsprachig, Holzhäuser wie im Simmental",
-    "Bulle als Marktort mit verputzten Häusern"
+    "Greyerzer Haus im Tal (Intyamon, Bulle-Ebene): gemauert, grau-weiss verputzt, grüne oder braune Läden, Scheunenteil aus Holz",
+    "Chalets mit Zierfriesen und Lauben (Charmey, Moléson), Alphütten mit tief heruntergezogenen Schindeldächern (Tavillons)",
+    "Jauntal deutschsprachig, dunkle Holzhäuser wie im Simmental",
+    "Dächer braunrot (Ziegel) im Tal, grau (Schindeln, Eternit, Blech) in den Bergen"
    ]
   },
   {
@@ -462,7 +474,7 @@
     46.8498,
     6.847
    ],
-   "radius": 250,
+   "radius": 320,
    "wand": [
     "#e9e3d6",
     "#c9c3ae",
@@ -521,7 +533,7 @@
     46.6963,
     6.9183
    ],
-   "radius": 250,
+   "radius": 300,
    "wand": [
     "#e9e3d6",
     "#e4d9c2",
@@ -564,6 +576,263 @@
     "gotische Kollegiatskirche aus Molasse",
     "verputzte Bürgerhäuser an zwei Hauptgassen"
    ]
+  },
+  {
+   "id": "fr_see",
+   "name": "Seebezirk (Kerzers, Gurmels, Vully, Courtepin)",
+   "mitte": [
+    46.935,
+    7.135
+   ],
+   "radius": 9000,
+   "wand": [
+    "#efebe2",
+    "#e9dfc8",
+    "#e6d5b0",
+    "#ddd7c9",
+    "#ead8bf",
+    "#d9c08a",
+    "#c9c2ae"
+   ],
+   "holz": [
+    "#7a5a3e",
+    "#6e5038",
+    "#8b6b4c",
+    "#5a4332"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#7a3d30",
+    "#8c9190",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#8a4f3b",
+    "#7b5444",
+    "#94705e",
+    "#6f5045"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "romand",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "romand",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz",
+     "chalet"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer im Stil des Berner Mittellands (Kerzers, Ried, Gurmels): Krüppelwalmdächer mit Ründe, Holz und hell verputzte Wohnteile",
+    "Weindörfer am Mont Vully (Praz, Môtier, Sugiez): verputzte Stein- und Herrenhäuser in Crème und Ocker, grüne Läden",
+    "Herrenhäuser Berner Patrizier mit grauen Steingewänden"
+   ]
+  },
+  {
+   "id": "fr_bulle",
+   "name": "Bulle Zentrum (Grand-Rue, Schloss)",
+   "mitte": [
+    46.6185,
+    7.0572
+   ],
+   "radius": 550,
+   "wand": [
+    "#ece7dc",
+    "#e8dcc0",
+    "#e4d3b6",
+    "#b4b3a0",
+    "#dcd8cc",
+    "#e9d4c2",
+    "#d8cfb0",
+    "#c9c4b4"
+   ],
+   "laeden": [
+    "#8c9190",
+    "#7f8a76",
+    "#5d7350",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#7b5444",
+    "#6f5045",
+    "#8a5a48",
+    "#5f5a55"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "putz_glatt",
+     "romand",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "romand",
+     "altstadt",
+     "sandstein"
+    ],
+    "holzhaus": [
+     "romand",
+     "chalet"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Marktort des Greyerzerlands, nach dem Brand von 1805 in einem halben Jahrhundert neu gebaut: drei- bis viergeschossige klassizistische Häuser an der breiten Grand-Rue",
+    "hell verputzt in Weiss, Crème, Beige und Rosa, einzelne graugrüne Fassaden (Rathaus 1809), graue Steingewände",
+    "Schloss der Bischöfe von Lausanne aus Bruchstein mit runden Ecktürmen, Kapuzinerkloster"
+   ]
+  },
+  {
+   "id": "fr_veveyse",
+   "name": "Vivisbachbezirk (Châtel-St-Denis, Semsales, Attalens, Les Paccots)",
+   "mitte": [
+    46.545,
+    6.915
+   ],
+   "radius": 8000,
+   "wand": [
+    "#efece5",
+    "#e8e1d1",
+    "#e3d7bf",
+    "#e2d2a4",
+    "#dcd8cc",
+    "#d4cfc2",
+    "#e8d9c0"
+   ],
+   "holz": [
+    "#7a5a3e",
+    "#5f4632",
+    "#8b6b4c"
+   ],
+   "laeden": [
+    "#7f8a76",
+    "#8c9190",
+    "#5d7350",
+    "#7a3d30"
+   ],
+   "dach": [
+    "#7b5444",
+    "#7d8286",
+    "#6f5045",
+    "#8a5a48",
+    "#5f5a55"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "putz",
+     "romand",
+     "chalet"
+    ],
+    "altstadt": [
+     "romand",
+     "altstadt",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "romand",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "voralpines Hügelland über dem Genfersee: gemauerte, hell verputzte Bauernhäuser mit Scheune aus Holz",
+    "Chalets mit Holzbalkonen und grünen Läden in Châtel-St-Denis, Les Paccots und an den Hängen",
+    "Châtel-St-Denis als kleines Zentrum mit verputzten Häusern in Weiss und Ocker und neugotischer Kirche aus grauem Stein"
+   ]
+  },
+  {
+   "id": "fr_sense_oberland",
+   "name": "Sense-Oberland und Schwarzsee (Plaffeien, Plasselb, Zollhaus)",
+   "mitte": [
+    46.705,
+    7.285
+   ],
+   "radius": 6000,
+   "wand": [
+    "#ece9e1",
+    "#e6e0d2",
+    "#ddd7c9",
+    "#e8dcc2"
+   ],
+   "holz": [
+    "#6e5038",
+    "#5f4632",
+    "#7a5a3e",
+    "#4d3d30"
+   ],
+   "laeden": [
+    "#5d7350",
+    "#7a3d30",
+    "#8c9190"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6f5045",
+    "#8f877a",
+    "#5f5a55",
+    "#8a5a48"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "putz",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "chalet"
+    ],
+    "holzhaus": [
+     "chalet",
+     "holz_dunkel",
+     "chalet",
+     "holz_hell"
+    ],
+    "modernes_haus": [
+     "modern",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "deutschsprachige Voralpen: Holzhäuser und Chalets auf gemauertem Sockel, braunes Holz",
+    "Ferienchalets am Schwarzsee, Alphütten mit grauen Schindel- und Blechdächern"
+   ],
+   "sicherheit": "tief"
   }
  ],
  "wahrzeichen": [
@@ -605,19 +874,6 @@
    "notiz": "älteste Kirche der Stadt, weiss verputztes Schiff, Turm aus Molasse mit rotem Spitzhelm",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02117_0001.jpg",
    "sicherheit": "hoch"
-  },
-  {
-   "name": "Franziskanerkirche (Cordeliers)",
-   "lat": 46.807265,
-   "lon": 7.16117,
-   "kgs": 2074,
-   "fassade": "sandstein",
-   "wand": "#a9a397",
-   "laeden": null,
-   "dach": "#7a5040",
-   "notiz": "Kirche des Franziskanerklosters an der Murtengasse, barocke Fassade aus grauer Molasse; Gebäudezuordnung aus Höhe und Lage geschlossen",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02074_0001.jpg",
-   "sicherheit": "mittel"
   },
   {
    "name": "Museum für Kunst und Geschichte (Ratzéhof)",
@@ -703,10 +959,10 @@
    "lon": 7.151785,
    "kgs": 2097,
    "fassade": "modern",
-   "wand": "#cfc7ae",
+   "wand": "#c2baa0",
    "laeden": null,
    "dach": "#8a8a86",
-   "notiz": "Universitätsbau 1938-1941 (Honegger/Dumas), hellbeige Betonfassaden mit Bandfenstern, Flachdächer",
+   "notiz": "Universitätsbau 1938-1941 (Honegger/Dumas), hellbeiger Kunststein, grosse Fensterbänder, Flachdächer; Punkt auf dem Westflügel, die Anlage hat mehrere Flügel",
    "foto": "https://commons.wikimedia.org/wiki/File:University_Fribourg_004.JPG",
    "sicherheit": "mittel"
   },
@@ -722,6 +978,240 @@
    "notiz": "früheres Empfangsgebäude des Bahnhofs, klassizistisch aus graugrüner Molasse, Uhr und Figurengruppe auf dem Mittelrisalit",
    "foto": "https://commons.wikimedia.org/wiki/File:Ancienne_gare_de_Fribourg.JPG",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Château de la Poya",
+   "lat": 46.81379,
+   "lon": 7.159548,
+   "kgs": 2070,
+   "fassade": "sandstein",
+   "wand": "#b9a67f",
+   "laeden": null,
+   "dach": "#7a6a5e",
+   "notiz": "palladianische Villa (1698-1701) aus gelblicher Molasse, Säulenloggia, Balustrade, Freitreppe",
+   "foto": "https://commons.wikimedia.org/wiki/File:Castle_de_la_Poya_Jan_2011.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ehemalige Hauptpost (Square des Places)",
+   "lat": 46.804344,
+   "lon": 7.155672,
+   "kgs": 9956,
+   "fassade": "sandstein",
+   "wand": "#bdb7a8",
+   "laeden": null,
+   "dach": "#5c5f63",
+   "notiz": "Post- und Telegrafengebäude um 1900 in Neurenaissance, hellgrauer Haustein, Rundbogen-Erdgeschoss, Mansarddach mit Schiefer; im Spiel als Industriebau erfasst",
+   "foto": "https://commons.wikimedia.org/wiki/File:Square_des_Places_3_Fribourg-2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Peter (Saint-Pierre)",
+   "lat": 46.803102,
+   "lon": 7.146912,
+   "kgs": 9960,
+   "fassade": "kirche",
+   "wand": "#bab7ad",
+   "laeden": null,
+   "dach": "#6f5f55",
+   "notiz": "Kirche 1928-1931 im Gambach, hellgrauer Kunststein mit Rosette, freistehender kantiger Glockenturm",
+   "foto": "https://commons.wikimedia.org/wiki/File:%C3%89glise_St-Pierre_Jan_2011.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Grenier de la Planche",
+   "lat": 46.802614,
+   "lon": 7.163839,
+   "kgs": 2100,
+   "fassade": "putz",
+   "wand": "#ece8df",
+   "laeden": "#3c3c3a",
+   "dach": "#7a5040",
+   "notiz": "ehemaliges Kornhaus in der Unterstadt, weiss verputzt mit grauen Eckquadern, Treppengiebel, schwarz-weiss geflammte Läden (Kantonsfarben); im Spiel als Wohnblock erfasst",
+   "foto": "https://commons.wikimedia.org/wiki/File:Archaeological_Archives_Aug_2009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kirche Christ-Roi",
+   "lat": 46.796909,
+   "lon": 7.154047,
+   "kgs": 2116,
+   "fassade": "kirche",
+   "wand": "#b4b2aa",
+   "laeden": null,
+   "dach": "#6b6b6b",
+   "notiz": "Kirche und Pfarreizentrum 1951-1954 (Dumas/Honegger) im Pérolles, grauer Beton, halbrunde Eingangsfront mit Glasband, Vorhof mit Säulengang, hoher Campanile",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02116_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus der Gerber Reyff",
+   "lat": 46.803927,
+   "lon": 7.166677,
+   "kgs": 2149,
+   "fassade": "sandstein",
+   "wand": "#a9a491",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "spätgotisches Gerberhaus in der Au, Fassade aus graugrüner Molasse mit Reihenfenstern (Rue de la Samaritaine 16); im Spiel als Wohnblock erfasst",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02149_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bollwerk Belluard",
+   "lat": 46.808246,
+   "lon": 7.156048,
+   "kgs": 2098,
+   "fassade": "stein",
+   "wand": "#a7a28c",
+   "laeden": null,
+   "dach": "#6e6a60",
+   "notiz": "Bollwerk der Stadtbefestigung (15./16. Jh.) aus graugrüner Molasse, heute Festivalort; Zuordnung zum Gebäude 33x58 m nur aus der Wikidata-Koordinate des Festivals",
+   "foto": "",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schloss Greyerz",
+   "lat": 46.584658,
+   "lon": 7.084055,
+   "kgs": 2192,
+   "fassade": "stein",
+   "wand": "#bdb29c",
+   "laeden": null,
+   "dach": "#7a4a38",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Burg der Grafen von Greyerz, hellgrau-beige verputzte Mauern, runder Turm mit Kegeldach, braunrote Ziegeldächer mit Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02192_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Murten",
+   "lat": 46.928769,
+   "lon": 7.116359,
+   "kgs": 2258,
+   "fassade": "putz",
+   "wand": "#e3d2b4",
+   "laeden": "#8b2e24",
+   "dach": "#7a5040",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Crème verputzt, rot-weiss geflammte Läden im Erdgeschoss, rotbraune Läden oben, Walmdach mit Uhrtürmchen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02258_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Chenaux (Estavayer)",
+   "lat": 46.851512,
+   "lon": 6.848799,
+   "kgs": 2031,
+   "fassade": "backstein",
+   "wand": "#9a5a45",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Savoyerburg (13. Jh.) aus rotem Backstein auf Molassesockel, Türme mit spitzen Ziegeldächern",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02031_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kollegiatskirche St. Laurentius (Estavayer)",
+   "lat": 46.849956,
+   "lon": 6.847072,
+   "kgs": 2032,
+   "fassade": "sandstein",
+   "wand": "#b0aa94",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Gotische Kirche aus grauer Molasse, bemaltes Vordach-Portal, Turm mit Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02032_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kollegiatskirche Romont",
+   "lat": 46.695325,
+   "lon": 6.918111,
+   "kgs": 2294,
+   "fassade": "sandstein",
+   "wand": "#a8a48e",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Gotische Kollegiatskirche (13.-15. Jh.) aus graugrüner Molasse mit Glockenturm",
+   "foto": "",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Romont",
+   "lat": 46.694598,
+   "lon": 6.918589,
+   "kgs": 2293,
+   "fassade": "stein",
+   "wand": "#a29f8d",
+   "laeden": "#8b2e24",
+   "dach": "#7a5444",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Savoyerschloss (Vitromusée), Mauern aus graugrüner Molasse, geflammte Läden, braune Ziegeldächer, runder Bergfried",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02293_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Rue",
+   "lat": 46.619994,
+   "lon": 6.822431,
+   "kgs": 2304,
+   "fassade": "stein",
+   "wand": "#a8927a",
+   "laeden": "#3c3c3a",
+   "dach": "#7a5040",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Savoyerburg auf einem Molassefelsen, bräunlicher Bruchstein, schwarz-weiss geflammte Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02304_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarrkirche Châtel-St-Denis",
+   "lat": 46.52869,
+   "lon": 6.901244,
+   "kgs": 1985,
+   "fassade": "sandstein",
+   "wand": "#b5b3aa",
+   "laeden": null,
+   "dach": "#5f5f62",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Neugotische Kirche (1872-1876) aus hellgrauem Haustein mit hohem Turm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01985_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Bulle",
+   "lat": 46.61757,
+   "lon": 7.057924,
+   "kgs": 1965,
+   "fassade": "stein",
+   "wand": "#a39a88",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Savoyerburg (13. Jh.) aus grau-braunem Bruchstein, runde Ecktürme mit Kegeldächern, heute Oberamt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Bulle_by_ArmAg_(2).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Grosshaus des Venners Peter Schmid (Murten)",
+   "lat": 46.928827,
+   "lon": 7.117619,
+   "kgs": 9499,
+   "fassade": "laube",
+   "wand": "#d0b47e",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Patrizierhaus an der Hauptgasse aus gelbem Hauterive-Kalkstein mit Laubenbögen im Erdgeschoss",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09499_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Espace Jean Tinguely - Niki de Saint Phalle",
+   "lat": 46.80705,
+   "lon": 7.16135,
+   "kgs": null,
+   "fassade": "fabrik",
+   "wand": "#ddd6c4",
+   "laeden": null,
+   "dach": "#7a6a60",
+   "notiz": "ehemaliges Tramdepot (um 1900) an der Murtengasse, hellbeige Steinfassade mit geschweiften Giebeln und grossen Rundbogentoren; Gebäude 36x34 m, 9 m hoch",
+   "foto": "https://commons.wikimedia.org/wiki/File:Espace_Jean_Tinguely_Niki_de_Saint-Phalle.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -732,6 +1222,18 @@
   "https://commons.wikimedia.org/wiki/File:Eglise_Saint_Michel_Fribourg_015-2.jpg",
   "https://commons.wikimedia.org/wiki/File:Ancienne_gare_de_Fribourg.JPG",
   "https://commons.wikimedia.org/wiki/File:University_Fribourg_004.JPG",
-  "https://www.wikidata.org (Koordinaten Jesuitenkirche St. Michael, Ehemaliger Bahnhof Freiburg)"
+  "https://www.wikidata.org (Koordinaten Jesuitenkirche St. Michael, Ehemaliger Bahnhof Freiburg)",
+  "https://fribourg.ch/fr/la-gruyere/architecture-et-monuments/bulle-une-tradition-marchande-millenaire/",
+  "https://api.isos.bak.admin.ch/ob/1761/doc/ISOS_1761.pdf (Praz, Vully)",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (weitere KGS-Fotos: Bauernhäuser 9998, 9999, 1941, 9974, 9993, 9992, 9943, 1935, 10002, 2016, 2309, 2319, 2212, 9977, 2182, 9966, 2368, 2363; Bauten 2070, 2100, 2116, 2149, 2258, 2293, 2304, 2032, 1985)",
+  "https://commons.wikimedia.org/wiki/File:Castle_de_la_Poya_Jan_2011.jpg",
+  "https://commons.wikimedia.org/wiki/File:Square_des_Places_3_Fribourg-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:%C3%89glise_St-Pierre_Jan_2011.jpg",
+  "https://commons.wikimedia.org/wiki/File:Archaeological_Archives_Aug_2009.jpg",
+  "https://commons.wikimedia.org/wiki/File:2012-09-02_Bulle_Hotel_de_Ville.jpg",
+  "https://commons.wikimedia.org/wiki/File:House_Chatel-Saint-Denis.jpg",
+  "https://commons.wikimedia.org/wiki/File:PlacedArmesCastelli-20130717i.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hauptgasse_32_-_58_in_Murten_(2019).jpg",
+  "https://www.wikidata.org (Koordinaten Belluard, Espace Tinguely, Murten)"
  ]
 }

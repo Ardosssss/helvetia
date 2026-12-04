@@ -97,13 +97,14 @@
    "wand": [
     "#efe6d3",
     "#ebe8e2",
+    "#e9d39f",
     "#e8d9b9",
     "#e5cdb2",
+    "#dbb36e",
+    "#e7cab5",
     "#dcd5c7",
-    "#e9d39f",
     "#e6cdc6",
-    "#d7d1c3",
-    "#dbb36e"
+    "#d7d1c3"
    ],
    "laeden": [
     "#8b2e24",
@@ -145,23 +146,25 @@
     "3- bis 5-geschossige Bürgerhäuser, beige, gelblich, rosa und weiss verputzt",
     "Steingewände, Portale, Wohntürme (Majorie, Vidomnat), Hexenturm",
     "Rue du Grand-Pont über der eingedolten Sionne",
-    "graue Steinplatten- und braune Ziegeldächer"
+    "graue Steinplatten- und braune Ziegeldächer",
+    "viele ocker- und gelb verputzte Häuser, rote oder graue Läden (Grand-Pont, Rue de Lausanne)"
    ]
   },
   {
    "id": "vs_sion",
-   "name": "Sion Stadt und Talboden",
+   "name": "Sion, Conthey, Vétroz, Savièse, Bramois (Talboden und Hangdörfer)",
    "mitte": [
-    46.231,
-    7.358
+    46.2335,
+    7.345
    ],
-   "radius": 2600,
+   "radius": 5300,
    "wand": [
     "#ece8df",
     "#e5dccb",
-    "#ddd8ce",
     "#ebe0c6",
+    "#ddd8ce",
     "#e2d6c2",
+    "#e7cab5",
     "#d5d0c6",
     "#efe9db"
    ],
@@ -182,22 +185,30 @@
     "altes_wohnhaus": [
      "romand",
      "putz",
-     "putz_glatt"
+     "putz_glatt",
+     "putz",
+     "stein"
     ],
     "altstadt": [
      "altstadt",
      "romand"
     ],
     "holzhaus": [
+     "holz_dunkel",
+     "stein",
      "putz",
-     "romand",
      "holz_dunkel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
-    "modernes_haus": "modern",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
     "industrie": "industrie",
     "scheune": [
+     "holz_dunkel",
      "scheune",
      "stein"
     ]
@@ -205,18 +216,26 @@
    "merkmale": [
     "Kantonshauptort im Rhonetal, ringsum Weinberge",
     "viele Wohnblöcke 1960-1990 (Champsec, Platta, Avenue de France)",
-    "Stadthäuser und Villen um 1900 an der Avenue de la Gare",
-    "Dörfer am Hang (Savièse, Bramois) mit Holz- und Steinhäusern"
+    "Stadthäuser und Villen um 1900 an der Avenue de la Gare, Regierungsgebäude an der Planta lachsrosa mit roten Läden",
+    "Talboden Conthey/Vétroz/Châteauneuf: verputzte Häuser, Wohnblöcke, Gewerbe",
+    "Hangdörfer (Savièse, Bramois, Grimisuat, Les Agettes, Basse-Nendaz): alte Stein- und Holzhäuser, Chalets",
+    "Kreis so gelegt, dass der Ferienort Haute-Nendaz ausserhalb bleibt (Kantonsprofil)"
+   ],
+   "stein": [
+    "#b8ae9b",
+    "#a89f8d",
+    "#c4bba8",
+    "#9d968a"
    ]
   },
   {
    "id": "vs_brig",
    "name": "Brig-Glis und Naters",
    "mitte": [
-    46.3175,
-    7.987
+    46.32,
+    7.985
    ],
-   "radius": 1300,
+   "radius": 1900,
    "wand": [
     "#eee9dd",
     "#ecdcb4",
@@ -232,9 +251,10 @@
     "#5a4030"
    ],
    "dach": [
-    "#77736c",
     "#7a6450",
+    "#77736c",
     "#6a6864",
+    "#857055",
     "#8a5a48"
    ],
    "fassaden": {
@@ -262,17 +282,18 @@
     "Stockalperpalast mit drei Türmen und Zwiebelhauben",
     "Altstadt um den Sebastiansplatz: Häuser in Weiss, Creme, Gelb und Ocker, Stein- und Ziegeldächer",
     "Naters und Glis mit Wohnblöcken der 1960er bis 1980er",
-    "Bahnknoten am Simplon"
+    "Bahnknoten am Simplon",
+    "Dächer aus Steinplatten, von oben grau-braun"
    ]
   },
   {
    "id": "vs_martigny",
-   "name": "Martigny (Ville, Bourg, La Bâtiaz)",
+   "name": "Martigny (Ville, Bourg, La Bâtiaz, Martigny-Croix)",
    "mitte": [
-    46.1005,
-    7.0725
+    46.1,
+    7.07
    ],
-   "radius": 1400,
+   "radius": 2300,
    "wand": [
     "#e8e6df",
     "#ebe5d8",
@@ -559,18 +580,20 @@
   },
   {
    "id": "vs_weinbau",
-   "name": "Weinbaudörfer Fully bis Vétroz",
+   "name": "Weinbaudörfer Fully bis Ardon",
    "mitte": [
-    46.175,
-    7.195
+    46.165,
+    7.18
    ],
    "radius": 8000,
    "wand": [
     "#e7e0d0",
     "#ddd4c1",
     "#ece6d8",
+    "#dfc3a8",
     "#d3c9b5",
-    "#e5d6b4"
+    "#e5d6b4",
+    "#e3c995"
    ],
    "laeden": [
     "#8a8f92",
@@ -608,12 +631,17 @@
     ],
     "holzhaus": [
      "stein",
+     "holz_dunkel",
      "putz",
      "holz_dunkel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
-    "modernes_haus": "modern",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
     "industrie": "industrie",
     "scheune": [
      "stein",
@@ -621,11 +649,12 @@
     ]
    },
    "merkmale": [
-    "Weinbaudörfer am Sonnenhang (Fully, Saillon, Leytron, Chamoson, Ardon, Vétroz)",
-    "enge Gassen mit hohen Steinhäusern und Weinkellern, teils verputzt",
+    "Weinbaudörfer am Sonnenhang (Fully, Saillon, Leytron, Chamoson, Ardon), Obstbau im Talboden (Saxon, Riddes, Charrat)",
+    "enge Gassen mit hohen Steinhäusern und Weinkellern, teils verputzt; Winzerhäuser oft lachsrosa oder ocker",
     "Saillon: mittelalterliches Städtchen mit Mauerring und Bayart-Turm",
-    "Rebterrassen mit Trockenmauern, im Talboden Obstplantagen"
-   ]
+    "Rebterrassen mit Trockenmauern; der Kreis umfasst auch Isérables, Ovronnaz und La Tzoumaz (daher etwas Chalet)"
+   ],
+   "sicherheit": "mittel"
   },
   {
    "id": "vs_chablais",
@@ -639,14 +668,17 @@
     "#ece6d8",
     "#e6dccb",
     "#efe9dc",
+    "#c9c4bb",
     "#e2d3b6",
     "#ddd7cc",
     "#e8d2a6",
+    "#b9b4ab",
     "#e3cfc4"
    ],
    "laeden": [
     "#4d6a48",
     "#8a8f92",
+    "#8b2e24",
     "#6b4a32",
     "#e6e2d8"
    ],
@@ -687,7 +719,8 @@
     "Talstädtchen am Rhoneknie, französischsprachig",
     "Monthey: Schloss, Place Centrale mit Bürgerhäusern des 18./19. Jh., Chemie-Industrie",
     "Saint-Maurice: Abtei mit romanischem Turm, Grand-Rue mit Steingewänden",
-    "hell verputzte Häuser, grüne oder graue Läden, Ziegel- und Eternitdächer"
+    "hell verputzte Häuser, grüne oder graue Läden, Ziegel- und Eternitdächer",
+    "ältere Häuser oft grau rauverputzt mit grünen Läden (Grand-Rue Saint-Maurice), Schloss Monthey mit rot-weissen Läden"
    ],
    "sicherheit": "mittel"
   },
@@ -695,10 +728,10 @@
    "id": "vs_sierre_leuk",
    "name": "Sierre/Siders, Salgesch und Leuk",
    "mitte": [
-    46.302,
-    7.585
+    46.298,
+    7.572
    ],
-   "radius": 5500,
+   "radius": 5800,
    "wand": [
     "#ece7dc",
     "#e6dcc8",
@@ -957,7 +990,7 @@
    "wand": "#ebe6dc",
    "laeden": "#8a8f92",
    "dach": "#6e6a66",
-   "notiz": "spätgotisches Patrizierhaus 1503-1505 (Rue de Conthey/Rue Supersaxo), weiss verputzt, Hof mit Arkaden und Gewänden aus grauem Tuff, Treppenturm; Punkt auf KGS-/OSM-Koordinate",
+   "notiz": "spätgotisches Patrizierhaus 1503-1505 (Rue de Conthey/Rue Supersaxo), weiss verputzt, Hof mit Arkaden und Gewänden aus grauem Tuff, Treppenturm; Punkt auf Wikidata-Koordinate, im Spiel Einzelgebäude 30x37 m",
    "foto": "https://commons.wikimedia.org/wiki/File:Maison_Supersaxo_ext%C3%A9rieur.JPG",
    "sicherheit": "mittel"
   },
@@ -983,7 +1016,7 @@
    "wand": "#a49a85",
    "laeden": null,
    "dach": "#6b6862",
-   "notiz": "befestigte Kirche auf dem Valère-Hügel, grau-beiger Naturstein, Ringmauer mit Zinnen, Turm mit Pyramidendach",
+   "notiz": "befestigte Kirche auf dem Valère-Hügel, grau-beiger Naturstein, Ringmauer mit Zinnen, Turm mit Pyramidendach; im Spiel ein Block mit der ganzen Burganlage (147x116 m, wie OSM-Umriss «Valère»), alles Naturstein",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07037_0012.jpg",
    "sicherheit": "hoch"
   },
@@ -1010,6 +1043,19 @@
    "dach": "#5f6064",
    "notiz": "runder Wehrturm der Stadtmauer (Hexenturm), hellgrau verputzt, kleine Fenster, zwei spitze Kegeldächer aus Schiefer",
    "foto": "https://commons.wikimedia.org/wiki/File:Tour_des_Sorciers.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Palais du Gouvernement",
+   "lat": 46.2332,
+   "lon": 7.35843,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e7cab5",
+   "laeden": "#953531",
+   "dach": "#5f6469",
+   "notiz": "Regierungsgebäude (um 1840) an der Place de la Planta: klassizistischer Bau, lachsrosa verputzt, rote Läden, Mittelgiebel mit Kantonswappen, graues Walmdach; im Spiel ein Einzelgebäude 51x36 m (Wikidata Q29928421)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Palais_du_Gouvernement_Sion.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -1129,7 +1175,7 @@
    "wand": "#eceae3",
    "laeden": null,
    "dach": "#6f6c67",
-   "notiz": "Jesuitenkollegium (ab 1662) mit Kollegiumskirche: weiss verputzter Barockbau mit weissem Turm, graue Dächer; im Spiel ein Komplex mit den Schulbauten",
+   "notiz": "Jesuitenkollegium (ab 1662) mit Kollegiumskirche: weiss verputzter Barockbau mit weissem Turm, graue Dächer; im Spiel ein Block (116x114 m) aus Kollegium, Kirche und Turnhalle",
    "foto": "https://commons.wikimedia.org/wiki/File:Brig_Kollegiumskirche.jpg",
    "sicherheit": "mittel"
   },
@@ -1286,6 +1332,13 @@
   "https://commons.wikimedia.org/wiki/File:Monte_Rosa_Hotel.jpg",
   "https://commons.wikimedia.org/wiki/File:Brig_Sebastiansplatz.jpg",
   "https://commons.wikimedia.org/wiki/File:Manoir_de_la_Ville_de_Martigny_(1).jpg",
-  "https://de.wikipedia.org/wiki/Mont_Cervin_Palace"
+  "https://de.wikipedia.org/wiki/Mont_Cervin_Palace",
+  "https://commons.wikimedia.org/wiki/File:Palais_du_Gouvernement_Sion.jpg",
+  "https://commons.wikimedia.org/wiki/File:Maison_Saillon.JPG",
+  "https://commons.wikimedia.org/wiki/File:Haute-Nendaz_Plateau_Valais_044.JPG",
+  "https://commons.wikimedia.org/wiki/File:Grand-Rue_74-76_%C3%A0_Saint-Maurice_VS_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Monthey_2020.jpg",
+  "https://commons.wikimedia.org/wiki/File:Sion_Altstadt_5.JPG",
+  "https://www.openstreetmap.org/ (Gebäudeumrisse zur Prüfung der Wahrzeichen-Koordinaten)"
  ]
 }

@@ -70,7 +70,7 @@
    "Holzhäuser auf gemauertem, weiss verputztem Sockel, Holz sonnenverbrannt fast schwarzbraun",
    "verputzte Häuser meist weiss oder gebrochen weiss, kleine Fenster, grüne oder holzbraune Läden",
    "Dächer grau (Eternit, Blech, Steinplatten) oder dunkelbraune Schindeln, Ziegel nur im Rheintal und unteren Prättigau",
-   "Kantonsprofil gilt nur noch in den Lücken zwischen den Regionen (z. B. Rheinwald-Hinterrhein, Safien, Churwalden, Rhäzüns, Filisur, Wiesen, Monstein, Samnaun)",
+   "Kantonsprofil gilt nur noch in den Lücken zwischen den Regionen (z. B. Hinterrhein, Versam, Trin, Rhäzüns, Churwalden, Wiesen, Monstein, Tschamut, Samnaun)",
    "Kirchen werden automatisch weiss gezeichnet"
   ]
  },
@@ -226,8 +226,8 @@
     ],
     "altstadt": [
      "hotel",
-     "putz_glatt",
-     "putz"
+     "hotel",
+     "putz_glatt"
     ],
     "holzhaus": [
      "holz_dunkel",
@@ -235,7 +235,11 @@
      "putz",
      "chalet"
     ],
-    "wohnblock": "wohnblock",
+    "wohnblock": [
+     "wohnblock",
+     "wohnblock",
+     "putz_glatt"
+    ],
     "buero": [
      "buero",
      "hotel"
@@ -248,7 +252,8 @@
     "Kurort der Lungensanatorien: Flachdach-Bauten mit Liegebalkonen (Davoser Flachdach, 1900-1935)",
     "Hotels und Kliniken hell verputzt, weiss bis cremefarben, Holzbalkone",
     "Promenade mit Geschäftshäusern, Walserhäuser aus dunklem Holz am Talrand",
-    "Kirche St. Johann mit hohem Spitzturm, Kirchner Museum (Glaskuben)"
+    "Kirche St. Johann mit hohem Spitzturm, Kirchner Museum (Glaskuben)",
+    "viele Wohnhäuser in Eternitschindeln (grau) oder Holz verkleidet; Rathaus ockerbeige"
    ]
   },
   {
@@ -288,7 +293,7 @@
     ],
     "altstadt": [
      "hotel",
-     "engadin",
+     "hotel",
      "engadin"
     ],
     "holzhaus": [
@@ -771,12 +776,12 @@
   },
   {
    "id": "gr_mittelbuenden",
-   "name": "Domleschg, Schams, Rheinwald, Albula und Surses",
+   "name": "Domleschg, Schams, Rheinwald, Albula (bis Filisur) und Surses",
    "mitte": [
     46.62,
     9.47
    ],
-   "radius": 16000,
+   "radius": 18500,
    "wand": [
     "#f0ede5",
     "#e8e3d6",
@@ -1035,10 +1040,10 @@
    "lat": 46.4973,
    "lon": 9.84,
    "fassade": "hotel",
-   "wand": "#d8d0c2",
+   "wand": "#a39d93",
    "laeden": null,
    "dach": "#4f6d62",
-   "notiz": "Grandhotel (1896) mit Turm über dem See, Sockel aus Granit, grüne Turmhelme und Dächer; Punkt auf den Hauptbau mit Turm gesetzt (vorher auf dem Nebenbau)",
+   "notiz": "Grandhotel (1896) über dem See: Hauptbau aus grauem Granitmauerwerk mit dunklen Holzbalkonen, Turm oben rotbraun, grüne Turmhelme und Dächer; im Spiel ein Gebäude mit den Flügeln",
    "foto": "https://commons.wikimedia.org/wiki/File:Badrutt%27s_Palace.jpg",
    "sicherheit": "mittel"
   },
@@ -1092,6 +1097,19 @@
    "notiz": "Rundbau aus grauem Bruchstein mit Kuppel (1908, Nicolaus Hartmann)",
    "foto": "https://commons.wikimedia.org/wiki/File:Segantini_Museum.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Café Hanselmann",
+   "lat": 46.497659,
+   "lon": 9.839137,
+   "kgs": null,
+   "fassade": "bemalt",
+   "wand": "#c08a78",
+   "laeden": null,
+   "dach": "#5f6164",
+   "notiz": "Konditorei an der Via Maistra: ganze Fassade mit dichter rot-rosa Ornamentmalerei, Rundbogenportal über dem Laden; Spielgebäude 25x23 m, Punkt aus OSM/Wikidata",
+   "foto": "https://commons.wikimedia.org/wiki/File:Square_on_Via_Maistra_in_Sankt_Moritz_Graub%C3%BCnden_Switzerland_2012_July.jpg",
+   "sicherheit": "mittel"
   },
   {
    "name": "Schloss Haldenstein",
@@ -1172,19 +1190,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Casa Tomé Poschiavo",
-   "lat": 46.325807,
-   "lon": 10.057228,
-   "kgs": 10049,
-   "fassade": "stein",
-   "wand": "#8e877c",
-   "laeden": null,
-   "dach": "#77736c",
-   "notiz": "mittelalterliches Bauernhaus aus unverputztem Bruchstein mit Holzteilen und Steinplattendach, heute Museum",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10049_0004.jpg",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Schloss Tarasp",
    "lat": 46.778936,
    "lon": 10.261742,
@@ -1257,6 +1262,12 @@
   "https://commons.wikimedia.org/wiki/File:Caprau_Dorf.jpg",
   "https://commons.wikimedia.org/wiki/File:Vals_Oktober_2012.JPG",
   "https://commons.wikimedia.org/wiki/File:Haldenstein_Hauptgeb%C3%A4ude.jpg",
-  "https://commons.wikimedia.org/wiki/File:Kueblis_Kraftwerk.jpg"
+  "https://commons.wikimedia.org/wiki/File:Kueblis_Kraftwerk.jpg",
+  "https://commons.wikimedia.org/wiki/File:Badrutt%27s_Palace.jpg",
+  "https://commons.wikimedia.org/wiki/File:Square_on_Via_Maistra_in_Sankt_Moritz_Graub%C3%BCnden_Switzerland_2012_July.jpg",
+  "https://commons.wikimedia.org/wiki/File:Poschiavo_Winter.jpg",
+  "https://commons.wikimedia.org/wiki/File:Palazzo_Matossi-Lendi_in_Poschiavo_(2026)-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Palazzo_Tov%C3%A9da.jpg",
+  "https://commons.wikimedia.org/wiki/File:Zuoz_GR,_Plazzet_28,_Plantahaus.jpg"
  ]
 }

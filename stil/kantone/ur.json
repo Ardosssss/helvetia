@@ -16,6 +16,7 @@
    "#4d3f34",
    "#5a4a3e",
    "#43372e",
+   "#5a4033",
    "#665649",
    "#71655a"
   ],
@@ -27,10 +28,10 @@
   ],
   "laeden": [
    "#3f5a3a",
+   "#8b2e24",
    "#8a8f92",
    "#5d7a4e",
-   "#6b4a32",
-   "#8b2e24"
+   "#6b4a32"
   ],
   "dach": [
    "#6e6c6a",
@@ -62,6 +63,7 @@
    "Urner Haus: Blockbau (Strick) aus dunkelbraunem, sonnenverbranntem Holz auf gemauertem, weiss verputztem Sockel",
    "Klebdächer über den Fensterreihen, Wetterseiten oft mit Holzschindeln verkleidet",
    "in den Dörfern weiss verputzte Steinhäuser mit grünen, grauen oder roten Läden",
+   "Fensterläden meist grün oder grau, an Blockbauten oft rot; öffentliche Bauten mit gelb-schwarz geflammten Läden (Urner Farben: Zeughaus, A Pro, Treib)",
    "Dächer meist grau (Eternit, Blech, Steinplatten), im Talboden auch rotbraune Ziegel",
    "Kirchen und Kapellen weiss mit Spitz- oder Zwiebelhelm",
    "Gaden (Ställe) aus dunklem Holz auf Steinsockel, an den Hängen verstreut"
@@ -78,45 +80,55 @@
    "radius": 400,
    "wand": [
     "#f0ece4",
+    "#ebe9e3",
     "#ece4d0",
+    "#dcdcd6",
     "#e9dcc2",
     "#e7d6c6",
-    "#dcd8cf",
-    "#efe2b8",
-    "#d9cfbe"
+    "#d6dbd0",
+    "#e3c98f"
    ],
    "laeden": [
-    "#3f5a3a",
     "#8a8f92",
+    "#8c9688",
+    "#3f5a3a",
     "#5d7a4e",
     "#8b2e24"
    ],
    "dach": [
-    "#7a5446",
-    "#6f5e55",
-    "#8a5a48",
-    "#6e6c6a"
+    "#73746c",
+    "#7e6a5c",
+    "#6e6258",
+    "#5a5954",
+    "#8a5a48"
    ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt"
+    ],
     "altstadt": [
      "altstadt",
      "altstadt",
      "putz"
     ],
     "holzhaus": "putz",
+    "modernes_haus": "modern",
     "wohnblock": "putz_glatt",
     "buero": [
      "putz_glatt",
      "buero"
     ],
     "industrie": "putz_glatt",
-    "scheune": "putz",
-    "modernes_haus": "modern"
+    "scheune": [
+     "scheune",
+     "putz"
+    ]
    },
    "merkmale": [
     "nach dem Dorfbrand von 1799 klassizistisch wiederaufgebauter Flecken",
     "drei- bis viergeschossige, hell verputzte Häuser mit Ladengeschoss, Walm- und Satteldächer",
+    "Häuser weiss bis hellgrau mit grauen oder graugrünen Läden, einzelne ocker oder rot gefasst (Post, Tellspielhaus)",
     "Herrenhäuser des 16.-18. Jh. mit Gärten an der Herrengasse",
     "Rathausplatz mit Telldenkmal und Türmli"
    ]
@@ -125,10 +137,10 @@
    "id": "ur_reussebene",
    "name": "Urner Reussebene (Altdorf, Flüelen, Schattdorf, Bürglen, Seedorf, Attinghausen, Erstfeld)",
    "mitte": [
-    46.865,
-    8.635
+    46.856,
+    8.638
    ],
-   "radius": 5500,
+   "radius": 6000,
    "wand": [
     "#f1eee7",
     "#ebe6db",
@@ -140,15 +152,16 @@
    "laeden": [
     "#3f5a3a",
     "#8a8f92",
-    "#5d7a4e",
-    "#8b2e24"
+    "#8b2e24",
+    "#5d7a4e"
    ],
    "dach": [
+    "#787774",
+    "#7e6c60",
+    "#6e655b",
+    "#9fa09e",
     "#7a4f3e",
-    "#6e6c6a",
-    "#6b4f42",
-    "#5d5650",
-    "#7d8286"
+    "#5a5b55"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -175,7 +188,8 @@
    "merkmale": [
     "breiter Talboden mit Einfamilienhäusern, Wohnblöcken und Industrie (Dätwyler, RUAG, Eyschachen)",
     "ältere Häuser weiss verputzt, an den Talrändern dunkle Holzhäuser",
-    "Flüelen mit Seepromenade und Hotels um 1900"
+    "Flüelen mit Seepromenade und Hotels um 1900",
+    "Erstfeld als Eisenbahnerdorf der Gotthardbahn mit Wohnhäusern und Blöcken der Bahnangestellten"
    ],
    "holz": [
     "#4d3f34",
@@ -209,6 +223,7 @@
     "#4f4642",
     "#5a4233",
     "#736e66",
+    "#7e5a40",
     "#7d7465"
    ],
    "stein": [
@@ -223,11 +238,11 @@
     "#5d7a4e"
    ],
    "dach": [
-    "#5f5d5b",
+    "#757876",
     "#6e6c6a",
+    "#979894",
     "#4f4c4a",
-    "#7d8286",
-    "#5d4c45"
+    "#867e71"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -294,9 +309,10 @@
     "#8a8f92"
    ],
    "dach": [
-    "#5f5d5b",
-    "#4f4c4a",
-    "#6e6c6a"
+    "#9ea09d",
+    "#707074",
+    "#413d3e",
+    "#5f5d5b"
    ],
    "fassaden": {
     "altes_wohnhaus": "modern",
@@ -372,7 +388,7 @@
      "holz_dunkel",
      "holz_dunkel",
      "holz_dunkel",
-     "stein"
+     "putz"
     ],
     "scheune": "scheune"
    },
@@ -383,13 +399,83 @@
    ]
   },
   {
-   "id": "ur_schaechental",
-   "name": "Schächental (Spiringen, Unterschächen)",
+   "id": "ur_buerglen_dorf",
+   "name": "Dorfkern Bürglen (Tellendorf: Kirche, Tell-Museum, Meierturm)",
    "mitte": [
-    46.87,
-    8.74
+    46.8755,
+    8.6635
    ],
-   "radius": 7000,
+   "radius": 350,
+   "wand": [
+    "#f1eee7",
+    "#ebe6db",
+    "#e6dfcf",
+    "#dcd8cf",
+    "#efe6cf"
+   ],
+   "holz": [
+    "#4d3f34",
+    "#5a4033",
+    "#43372e",
+    "#5a4a3e"
+   ],
+   "stein": [
+    "#bdb8ae",
+    "#a8a399",
+    "#928d84"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a4f3e",
+    "#5d5650",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": [
+     "wohnblock",
+     "putz_glatt"
+    ],
+    "buero": "putz_glatt",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "ländliches Bauerndorf am Eingang zum Schächental",
+    "Urner Blockbauten aus dunkelbraunem Holz auf weissem Mauersockel, oft mit roten Läden",
+    "mittelalterliche Steintürme (Meierturm, Wattigwilerturm mit Tell-Museum)",
+    "weisse Barockkirche mit rotem Spitzhelm"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ur_schaechental",
+   "name": "Schächental und Urnerboden (Spiringen, Unterschächen, Urigen, Klausen, Urnerboden)",
+   "mitte": [
+    46.872,
+    8.79
+   ],
+   "radius": 9000,
    "holz": [
     "#4d3f34",
     "#43372e",
@@ -423,7 +509,8 @@
    "merkmale": [
     "Streusiedlung an steilen Hängen, Bauernhäuser in dunklem Blockbau",
     "weiss verputzter Mauersockel, Klebdächer, Schindelschirm auf der Wetterseite",
-    "viele Gaden und Ställe aus dunklem Holz"
+    "viele Gaden und Ställe aus dunklem Holz",
+    "Urnerboden: Alpsiedlung mit Holzhäusern und Ställen im flachen Talboden jenseits des Klausenpasses"
    ],
    "stein": [
     "#dcd8cf",
@@ -488,7 +575,7 @@
      "holz_dunkel",
      "holz_dunkel",
      "holz_dunkel",
-     "stein"
+     "putz"
     ],
     "modernes_haus": "modern",
     "wohnblock": [
@@ -840,19 +927,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Kapuzinerinnenkloster St. Karl",
-   "lat": 46.878985,
-   "lon": 8.643485,
-   "kgs": null,
-   "fassade": "putz_glatt",
-   "wand": "#efede7",
-   "laeden": null,
-   "dach": "#6e4a3c",
-   "notiz": "Frauenkloster um einen Innenhof: schlicht weiss verputzt, kleine Fenster ohne Läden, braunes Ziegeldach, Klosterpforte mit Rundbogenhalle",
-   "foto": "https://commons.wikimedia.org/wiki/File:Kloster_St._Karl_Nord.JPG",
-   "sicherheit": "hoch"
-  },
-  {
    "name": "Kantonales Zeughaus Altdorf",
    "lat": 46.880593,
    "lon": 8.644571,
@@ -968,6 +1042,19 @@
    "notiz": "berühmtes 'Chileli vo Wasse' auf dem Hügel über dem Dorf (1734): weiss, rotbraunes Dach, Turm mit Zwiebelhaube",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05883_0001.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Historisches Museum Uri",
+   "lat": 46.877835,
+   "lon": 8.644968,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#efeee9",
+   "laeden": null,
+   "dach": "#7a6a45",
+   "notiz": "Museumsbau 1905/06 im Heimatstil: weiss verputzt, Treppengiebel mit Figur, graue Fenstergewände ohne Läden, farbig glasiertes Ziegeldach (gelb-grün-rotes Rautenmuster)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Historisches_Museum_Uri.JPG",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -978,6 +1065,13 @@
   "https://de.wikipedia.org/wiki/Wikipedia:WikiProjekt_Schweiz/Kulturg%C3%BCterschutzinventar/UR/Uri",
   "https://commons.wikimedia.org/wiki/Category:Altdorf_UR",
   "https://commons.wikimedia.org/wiki/Category:Andermatt",
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos Nr. 5783, 5789, 9748)"
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos Nr. 5783, 5789, 9748)",
+  "https://de.wikipedia.org/wiki/B%C3%BCrglen_UR",
+  "https://commons.wikimedia.org/wiki/File:B%C3%BCrglen_mit_Pfarrkirche_St._Peter_und_Paul_und_Restaurant_Adler_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gasthof_Hirschen_Wassen-Sustenstrasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gasthaus_St._Gotthard_Hospental.jpg",
+  "https://commons.wikimedia.org/wiki/File:Kirchgasse_-_Andermatt,_Switzerland_-_August_16,_2022.jpg",
+  "https://commons.wikimedia.org/wiki/File:Post_Altdorf_Nordfassade.JPG",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos Nr. 5858, 5859, 5860, 5868, 5873, 5786, 5844, 5883)"
  ]
 }

@@ -4,14 +4,14 @@
  "kanton": "SO",
  "profil": {
   "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9", "#d9ccb0", "#d6d2c6", "#e3dcc0"],
-  "laeden": ["#4f6b4a", "#8a8f92", "#7a4b35", "#8b2e24"],
+  "laeden": ["#4f6b4a", "#5f6b5e", "#8a8f92", "#8b2e24", "#7a4b35"],
   "dach": ["#8a4a35", "#9c5c44", "#7a5444", "#6e4c40", "#7d8286"],
   "holz": ["#8a6a4a", "#7a5a3e", "#6b5040"],
   "stein": ["#d9d5c9", "#cdc8ba", "#c4bca9"],
   "fassaden": {
    "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
    "altstadt": ["putz", "putz", "altstadt"],
-   "holzhaus": ["holz_hell", "holz_hell", "putz", "putz", "riegel"],
+   "holzhaus": ["putz", "putz", "holz_hell", "holz_hell", "riegel"],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
@@ -19,10 +19,11 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Mittelland (Wasseramt, Lebern, Gäu, Niederamt): hell verputzte Bauernhäuser mit mächtigen Walm- und Halbwalmdächern aus Ziegel",
-   "Wasseramt und Bucheggberg: Holz-Ständerbauten nach Berner Art mit Ründi, daneben Riegelhäuser (z. B. Halten)",
-   "Jura (Thal, Schwarzbubenland): gemauerte Jurahäuser mit breiten, flachen Satteldächern, weisser oder grauer Putz",
-   "Solothurner Kalkstein (weiss-grau) bei Kirchen, Brunnen, Toren und Gewänden",
+   "weiss oder cremefarben verputzte Häuser, Fensterläden meist grün oder graugrün, braunrote Ziegeldächer",
+   "Bucheggberg und Wasseramt: Holz-Ständerbauten nach Berner Art mit Ründi und riesigen Walmdächern, daneben Riegelhäuser (Halten)",
+   "Gäu und Niederamt: steinerne, weiss verputzte Bauernhäuser (Gäuerhaus), steile Sattel- und Halbwalmdächer",
+   "Jura (Thal, Schwarzbubenland): gemauerte Jurahäuser mit breiten Satteldächern, weisser oder grauer Putz",
+   "Solothurner Kalkstein (weiss-grau) bei Kirchen, Brunnen, Toren und Gewänden; öffentliche Bauten oft mit rot-weiss geflammten Läden",
    "Industrieorte: Von Roll (Gerlafingen, Klus), Bally (Schönenwerd), Uhrenstadt Grenchen"
   ]
  },
@@ -33,12 +34,12 @@
    "mitte": [47.2075, 7.5378],
    "radius": 400,
    "wand": ["#efe7d6", "#e6cfc6", "#dde0e2", "#f0eee8", "#ecdcb4", "#d8d6ce", "#dcc49a", "#d3d9cb", "#c9a596"],
-   "laeden": ["#7d8794", "#5a6658", "#7a2e2a", "#8a8f92"],
+   "laeden": ["#7d8794", "#a33a2e", "#5a6658", "#8a8f92"],
    "dach": ["#9a7462", "#8a6a58", "#a9826b", "#76665a"],
    "stein": ["#dcd8cc", "#d0cbbd", "#c6c0b0"],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
-    "altstadt": ["altstadt", "altstadt", "altstadt", "kalkstein"],
+    "altstadt": ["altstadt", "altstadt", "altstadt", "altstadt", "kalkstein"],
     "holzhaus": "altstadt",
     "wohnblock": "altstadt",
     "buero": "altstadt",
@@ -49,7 +50,7 @@
    "merkmale": [
     "barocke Ambassadorenstadt hinter Schanzen, Türmen und Toren aus weissem Solothurner Kalkstein",
     "drei- bis viergeschossige Bürgerhäuser in Pastellputz (Creme, Rosa, Hellblau-Grau, Gelb), graue Kalkstein-Gewände",
-    "Läden oft grau-blau, auch bordeauxrot oder dunkelgrün, viele Häuser ganz ohne Läden",
+    "Läden oft grau-blau, auch rot (öffentliche Bauten rot-weiss geflammt) oder dunkelgrün, viele Häuser ganz ohne Läden",
     "Kathedrale St. Ursen und Rathaus aus hellem Kalkstein, Turmhelme in grünem Kupfer",
     "braune, gealterte Ziegeldächer mit Lukarnen"
    ]
@@ -131,11 +132,11 @@
   {
    "id": "so_bucheggberg",
    "name": "Bucheggberg",
-   "mitte": [47.135, 7.455],
-   "radius": 5500,
+   "mitte": [47.14, 7.46],
+   "radius": 6500,
    "wand": ["#efebe2", "#e9e1cc", "#e3dac4", "#dfdbd1"],
    "laeden": ["#4f6b4a", "#7a4b35", "#8b2e24"],
-   "dach": ["#a5654c", "#8a4a35", "#7a5444", "#7d8286"],
+   "dach": ["#a8634a", "#8a4a35", "#7a5444", "#7d8286"],
    "holz": ["#7a5a3e", "#8f6e4c", "#5e4a36"],
    "fassaden": {
     "altes_wohnhaus": ["putz", "putz", "holz_hell"],
@@ -144,9 +145,9 @@
     "scheune": "scheune"
    },
    "merkmale": [
-    "reformierte Bauerndörfer nach Berner Art (Nennigkofen, Hessigkofen, Messen)",
+    "reformierte Bauerndörfer nach Berner Art (Nennigkofen, Hessigkofen, Messen, Schnottwil)",
     "Holz-Ständerbauten mit riesigen, tief gezogenen Walmdächern aus orangeroten Ziegeln, Ründi und Laube",
-    "Speicher und Stöckli, Obstgärten"
+    "verputzte Wohnhäuser mit hölzerner Ründi und grünen Läden, Speicher und Stöckli, Obstgärten"
    ]
   },
   {
@@ -155,7 +156,7 @@
    "mitte": [47.3, 7.62],
    "radius": 8500,
    "wand": ["#eeece6", "#e2ded4", "#d9d5cb", "#e8e0cc", "#cfcbc0", "#e6dcc6"],
-   "laeden": ["#8a8f92", "#4f6b4a", "#7a4b35", "#a39c8f"],
+   "laeden": ["#5f6b5e", "#8a8f92", "#4f6b4a", "#7a4b35"],
    "dach": ["#7a5444", "#7d8286", "#8a4a35", "#686c70", "#6e4c40"],
    "stein": ["#d6d2c6", "#c9c3b4", "#bdb7a8"],
    "fassaden": {
@@ -177,19 +178,126 @@
    "mitte": [47.395, 7.565],
    "radius": 4500,
    "wand": ["#efebe3", "#e6dfcf", "#ddd8cd", "#e9dcbc", "#d2cdc2"],
-   "laeden": ["#8a8f92", "#4f6b4a", "#7a4b35"],
-   "dach": ["#8a4a35", "#7a5444", "#7d8286", "#6e4c40"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#7a4b35"],
+   "dach": ["#8a4a35", "#a5654c", "#7a5444", "#7d8286", "#6e4c40"],
    "stein": ["#d6d2c6", "#c9c3b4"],
    "fassaden": {
     "altes_wohnhaus": ["putz", "putz", "putz", "stein"],
     "altstadt": ["putz", "putz", "kalkstein"],
-    "holzhaus": ["putz", "putz", "riegel", "stein"],
+    "holzhaus": ["putz", "putz", "putz", "holz_hell", "riegel"],
     "scheune": "scheune"
    },
    "merkmale": [
-    "katholische Juradörfer nördlich des Passwangs, Richtung Basel orientiert",
-    "verputzte Steinhäuser, teils mit Riegel, Ziegeldächer",
-    "Burgruinen (Thierstein, Gilgenberg) und Kloster Mariastein"
+    "katholische Juradörfer nördlich des Passwangs, Richtung Basel orientiert (Breitenbach, Büsserach, Erschwil, Nunningen)",
+    "weiss verputzte Steinhäuser, Giebel oft mit hellen Holzbrettern, orangerote bis braune Ziegeldächer",
+    "Burgruinen (Thierstein, Gilgenberg), Kloster Beinwil"
+   ]
+  },
+  {
+   "id": "so_wasseramt",
+   "name": "Wasseramt (Biberist, Gerlafingen, Derendingen, Kriegstetten, Halten)",
+   "mitte": [47.186, 7.6],
+   "radius": 5200,
+   "wand": ["#efebe2", "#e9e1cc", "#e3dac4", "#dfdbd1", "#ece4d0"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#7a4b35", "#8b2e24"],
+   "dach": ["#9a5a42", "#8a4a35", "#7a5444", "#7d8286"],
+   "holz": ["#7a5a3e", "#8f6e4c", "#5e4a36"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "holz_hell"],
+    "altstadt": ["putz", "holz_hell", "riegel"],
+    "holzhaus": ["holz_hell", "holz_hell", "riegel", "putz"],
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer nach Berner Art: Holz-Ständerbauten mit Ründi, daneben Riegelhäuser (Halten, Recherswil)",
+    "mächtige Walm- und Halbwalmdächer aus Ziegel, Wohnturm Halten",
+    "Industrieorte: Stahlwerk Von Roll in Gerlafingen, Papierfabrik Biberist, Kammgarnspinnerei Derendingen"
+   ]
+  },
+  {
+   "id": "so_gaeu",
+   "name": "Gäu (Oensingen, Egerkingen, Neuendorf, Kestenholz, Härkingen)",
+   "mitte": [47.298, 7.78],
+   "radius": 5500,
+   "wand": ["#f1eee6", "#ece6d6", "#e6dcc4", "#dfdbd1", "#e9e0c8"],
+   "laeden": ["#4f6b4a", "#5f6b5e", "#8a8f92", "#8b2e24"],
+   "dach": ["#9c5c44", "#8a4a35", "#7a5444", "#7d8286"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+    "altstadt": ["putz", "putz", "putz", "holz_hell"],
+    "holzhaus": ["putz", "putz", "holz_hell"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Gäuerhaus: steinerne, weiss verputzte Wohnhäuser reicher Bauern (ab 1604, Oensingen), teils mit Berner Ründi (Ochsen Neuendorf)",
+    "grüne Fensterläden, rote Ziegeldächer mit Halbwalm",
+    "Strassendörfer am Jurasüdfuss, Burg Neu-Bechburg über Oensingen"
+   ]
+  },
+  {
+   "id": "so_niederamt",
+   "name": "Niederamt (Schönenwerd, Gösgen, Lostorf, Erlinsbach, Däniken)",
+   "mitte": [47.38, 7.97],
+   "radius": 4000,
+   "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9"],
+   "laeden": ["#4f6b4a", "#8b2e24", "#8a8f92"],
+   "dach": ["#8a4a35", "#7a5444", "#9c5c44", "#7d8286"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+    "altstadt": ["putz", "putz", "putz", "riegel"],
+    "holzhaus": ["putz", "putz", "putz", "holz_hell", "riegel"],
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "weiss verputzte Bauernhäuser mit steilen Sattel- und Krüppelwalmdächern (Lostorf, Erlinsbach), Holzscheunen angebaut",
+    "Schuhindustrie Bally in Schönenwerd: Fabrikbauten, Kosthäuser und Park",
+    "Kernkraftwerk Gösgen mit Kühlturm bei Däniken"
+   ]
+  },
+  {
+   "id": "so_grenchen",
+   "name": "Grenchen und Bettlach (Uhrenstadt)",
+   "mitte": [47.195, 7.405],
+   "radius": 2800,
+   "wand": ["#ece8de", "#e6dcb8", "#d9c79e", "#dcd8ce", "#e8e0cc", "#e4d2c4"],
+   "laeden": ["#4a5a50", "#8a8f92", "#4f6b4a"],
+   "dach": ["#8a5a48", "#7d8286", "#6e6b67", "#7a5444"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz_glatt"],
+    "altstadt": ["putz", "putz_glatt"],
+    "holzhaus": ["putz", "putz", "riegel", "holz_hell"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Uhrenstadt am Jurasüdfuss: Uhrenfabriken (ETA, Eterna, Breitling) und Arbeiterhäuser, kaum Altstadt",
+    "Schulhäuser und Geschäftshäuser der 1910er-1950er Jahre in Beige und Hellgelb, viele Wohnblöcke der Hochkonjunktur",
+    "alte Bauernhäuser mit Riegelgiebel und grünen Läden (Zehntenscheune Bettlach)"
+   ]
+  },
+  {
+   "id": "so_dorneck",
+   "name": "Dorneck und Leimental (Dornach, Gempen, Hofstetten-Flüh, Mariastein, Rodersdorf)",
+   "mitte": [47.468, 7.56],
+   "radius": 8500,
+   "wand": ["#f0ece4", "#e8e0cc", "#d8cca8", "#e4dccb", "#dcd6ca"],
+   "laeden": ["#4f6b4a", "#6e3a2e", "#8a8f92"],
+   "dach": ["#7a5444", "#8a4a35", "#6e4c40", "#9c5c44"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "riegel"],
+    "altstadt": ["putz", "putz", "riegel"],
+    "holzhaus": ["putz", "putz", "riegel", "holz_hell"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "katholische Dörfer im Basler Umland, weiss verputzt mit grünen oder rotbraunen Läden, steile Satteldächer",
+    "im Leimental (Rodersdorf, Metzerlen) Sundgauer Einfluss: Riegelgiebel, alter ockergrauer Kalkputz",
+    "Dornach als Vorort von Basel mit Goetheanum und Ruine Dorneck"
    ]
   }
  ],
@@ -200,10 +308,10 @@
    "lon": 7.539237,
    "kgs": 4692,
    "fassade": "kirche",
-   "wand": "#e6dcc4",
+   "wand": "#e4e2da",
    "laeden": null,
    "dach": "#7a5e4c",
-   "notiz": "frühklassizistische Kathedrale (1763-1773) aus hellem, warmweissem Solothurner Kalkstein, Freitreppe, Kuppel und Turmhelm in grünem Kupfer",
+   "notiz": "frühklassizistische Kathedrale (1763-1773), Schaufassade aus fast weissem, grau schimmerndem Solothurner Kalkstein, Freitreppe, Kuppel und Turmhelm in grünem Kupfer",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04692_0012.jpg",
    "sicherheit": "hoch"
   },
@@ -216,7 +324,7 @@
    "wand": "#d5d3cb",
    "laeden": null,
    "dach": "#7e6656",
-   "notiz": "Renaissance-Ostfassade aus grauem Kalkstein mit drei Türmen und grünen Zwiebelhauben, langer Seitenflügel weiss verputzt mit grauen Gewänden",
+   "notiz": "Renaissance-Ostfassade aus grauem Kalkstein mit drei Türmen und grünen Zwiebelhauben, langer Seitenflügel weiss verputzt mit grauen Gewänden; im Spiel ein Gebäude (82x50 m)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04687_0005.jpg",
    "sicherheit": "mittel"
   },
@@ -226,10 +334,10 @@
    "lon": 7.5379,
    "kgs": 4684,
    "fassade": "kirche",
-   "wand": "#eae8e0",
+   "wand": "#e2e0d8",
    "laeden": null,
    "dach": "#7a6252",
-   "notiz": "barocke Jesuitenkirche (1680-1689) an der Hauptgasse, hellgraue Schaufassade mit Pilastern und Figurennischen; im Spiel eigenes Gebäude (44x51 m, 34 m hoch)",
+   "notiz": "barocke Jesuitenkirche (1680-1689) an der Hauptgasse, hellgraue Schaufassade mit Pilastern und Figurennischen; im Spiel eigenes, schräg liegendes Gebäude (Umriss 44x51 m, 34 m hoch)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04684_0005.jpg",
    "sicherheit": "mittel"
   },
@@ -239,12 +347,12 @@
    "lon": 7.538688,
    "kgs": 4685,
    "fassade": "altstadt",
-   "wand": "#a48e84",
+   "wand": "#e0b8a4",
    "laeden": null,
    "dach": "#7a5e50",
-   "notiz": "mächtiges Zeughaus (1609-1614), rötlich-braun verputzt, graue Fenstergewände, hohe Giebelfront, Rundbogentore im Erdgeschoss",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04685_0008.jpg",
-   "sicherheit": "mittel"
+   "notiz": "mächtiges Zeughaus (1609-1614) mit hoher Giebelfront, lachsrosa verputzt, weisse Fenstereinfassungen, Rundbogentore im Erdgeschoss, braunes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zeughausplatz,_Altes_Zeughaus_Solothurn_20240331_0144.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Stadtkirche Olten",
@@ -265,7 +373,7 @@
    "lon": 7.898343,
    "kgs": 4644,
    "fassade": "kirche",
-   "wand": "#e2cea6",
+   "wand": "#d6bb8f",
    "laeden": null,
    "dach": "#4a4744",
    "notiz": "neuromanische Basilika (1908-1910) mit Doppelturmfront aus gelblichem Kalkstein, Rosette, dunkle Spitzhelme",
@@ -314,12 +422,12 @@
    "lat": 47.35086,
    "lon": 7.90114,
    "fassade": "buero",
-   "wand": "#bdbab2",
+   "wand": "#c4c3bd",
    "laeden": null,
    "dach": "#6e6e6c",
-   "notiz": "Verwaltungshochhaus von 1966 mit 13 Geschossen, prägt die Silhouette über der Altstadt",
+   "notiz": "Verwaltungshochhaus (1963-1967, Egger und Peterhans), 13 Geschosse, hellgrauer Beton mit Fensterbändern, prägt die Silhouette über der Altstadt",
    "foto": "https://commons.wikimedia.org/wiki/File:Stadthaus_Olten_1967_Egger_und_Peterhans.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Bahnhof Olten",
@@ -339,12 +447,221 @@
    "lat": 47.486111,
    "lon": 7.620278,
    "fassade": "modern",
-   "wand": "#a8a59c",
+   "wand": "#aca290",
    "laeden": null,
    "dach": "#66696b",
-   "notiz": "Sichtbeton-Skulpturbau nach Rudolf Steiner (1925-1928), grau, geschwungenes Schieferdach; Dornach noch kein Detailgebiet",
-   "foto": "https://commons.wikimedia.org/wiki/Category:Goetheanum",
+   "notiz": "Sichtbeton-Skulpturbau nach Rudolf Steiner (1925-1928), warmgrauer Beton, geschwungenes graues Schieferdach; Dornach noch kein Detailgebiet",
+   "foto": "https://commons.wikimedia.org/wiki/File:Goetheanum_Dornach2.jpg",
+   "sicherheit": "mittel",
+   "kgs": 4527
+  },
+  {
+   "name": "Baseltor",
+   "lat": 47.2083,
+   "lon": 7.54002,
+   "kgs": 10174,
+   "fassade": "kalkstein",
+   "wand": "#d9d6cc",
+   "laeden": null,
+   "dach": "#6e5e54",
+   "notiz": "Stadttor (1504-1508) östlich der Kathedrale: runder Torturm aus hellgrauem Kalkstein mit Kegeldach; im Spiel der Rundturm (22x22 m)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10174_0006.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Riedholzturm",
+   "lat": 47.20985,
+   "lon": 7.53887,
+   "kgs": 10174,
+   "fassade": "kalkstein",
+   "wand": "#ccc8be",
+   "laeden": null,
+   "dach": "#5e5a56",
+   "notiz": "runder Artillerieturm (1548) auf der Riedholzschanze, Quader aus grauem Kalkstein, dunkles Kegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10174_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Landhaus",
+   "lat": 47.2065,
+   "lon": 7.537756,
+   "kgs": null,
+   "fassade": "kalkstein",
+   "wand": "#bab6ae",
+   "laeden": null,
+   "dach": "#7a5a48",
+   "notiz": "mächtiges ehemaliges Lager- und Kaufhaus am Aareufer, graue Kalksteinmauern, viele kleine Fenster, grosses braunes Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Solothurn_Landhaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Palais Besenval",
+   "lat": 47.206889,
+   "lon": 7.538781,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e2dfd8",
+   "laeden": null,
+   "dach": "#5c5f63",
+   "notiz": "barockes Stadtpalais (1703-1706) an der Aare mit Gartenterrasse, weiss-grau verputzt, graues Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Solothurn_Palais_Besenval.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Reformierte Kirche Solothurn",
+   "lat": 47.20934,
+   "lon": 7.534901,
+   "kgs": 4734,
+   "fassade": "kirche",
+   "wand": "#cbbf9f",
+   "laeden": null,
+   "dach": "#7a6a5a",
+   "notiz": "neuklassizistischer Tempelbau (1925) mit Säulenfront und Turm, beige-grauer Kunststein statt weissem Verputz",
+   "foto": "https://commons.wikimedia.org/wiki/File:Solothurn_-_Reformierte_Kirche.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Spital",
+   "lat": 47.204856,
+   "lon": 7.535483,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": "#a8352b",
+   "dach": "#7a5444",
+   "notiz": "langer Barockbau am Aareufer (Oberer Winkel), weiss verputzt, rot-weiss geflammte Fensterläden, Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oberer_Winkel_2_Solothurn_20240331_0033.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Blumenstein",
+   "lat": 47.216415,
+   "lon": 7.53685,
+   "kgs": 4689,
+   "fassade": "putz",
+   "wand": "#ece9e1",
+   "laeden": "#9a3a30",
+   "dach": "#5f5a56",
+   "notiz": "Patrizier-Sommerhaus (1725-1728, heute Museum), weiss verputzt, rote Fensterläden, dunkles Walmdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04689_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Steinbrugg",
+   "lat": 47.21227,
+   "lon": 7.54652,
+   "kgs": 4690,
+   "fassade": "putz",
+   "wand": "#e3cd8e",
+   "laeden": "#9aa0a4",
+   "dach": "#6e5048",
+   "notiz": "barocker Landsitz an der Baselstrasse, gelb verputzt mit grauen Läden und Stuckgiebel; im Spiel mit dem langen Seitenflügel ein Gebäude",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04690_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Sommerhaus Vigier",
+   "lat": 47.212408,
+   "lon": 7.534049,
+   "kgs": 4691,
+   "fassade": "putz",
+   "wand": "#efede6",
+   "laeden": "#6f7a70",
+   "dach": "#6a5048",
+   "notiz": "Patrizier-Sommerhaus (1648-1650) mit zwei Ecktürmchen hinter einer Mauer, weiss verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sommerhaus_Vigier_Solothurn_Mai_2019_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hexenturm Olten",
+   "lat": 47.34936,
+   "lon": 7.90343,
+   "kgs": null,
+   "fassade": "stein",
+   "wand": "#aca69c",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "mittelalterlicher Wehrturm der Stadtmauer, grob verputztes graues Bruchsteinmauerwerk, kleine Fenster",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olten_Hexenturm_02.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Waldegg",
+   "lat": 47.223342,
+   "lon": 7.54842,
+   "kgs": 4539,
+   "fassade": "putz_glatt",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "barocker Landsitz (1682-1690) in Feldbrunnen-St. Niklaus, weiss verputzt, Ecktürmchen mit spitzen Helmen, rotbraune Ziegeldächer, Gartenterrasse; noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04539_0008.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kloster Mariastein",
+   "lat": 47.476339,
+   "lon": 7.491939,
+   "kgs": 4603,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "Benediktinerkloster und Wallfahrtsort, weisse Klosterkirche mit klassizistischer Säulenfront, Klostertrakte weiss verputzt; Punkt aus KGS, noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04603_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ruine Dorneck",
+   "lat": 47.479992,
+   "lon": 7.628098,
+   "kgs": 4526,
+   "fassade": "stein",
+   "wand": "#c9c4b6",
+   "laeden": null,
+   "dach": "#9a968c",
+   "notiz": "mittelalterliche Burgruine über Dornach, hohe Mauern aus hellgrauem Kalkstein-Bruchstein; noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04526_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ruine Neu-Falkenstein",
+   "lat": 47.32277,
+   "lon": 7.710331,
+   "kgs": 4497,
+   "fassade": "stein",
+   "wand": "#bdb8ab",
+   "laeden": null,
+   "dach": "#8f8b82",
+   "notiz": "Burgruine auf einem Felssporn in der Klus bei Balsthal, runder Bergfried und Mauern aus grauem Kalkstein; noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04497_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kirche St. Antonius Niedergösgen",
+   "lat": 47.372692,
+   "lon": 7.991819,
+   "kgs": 10463,
+   "fassade": "stein",
+   "wand": "#b8b0a0",
+   "laeden": null,
+   "dach": "#a0523a",
+   "notiz": "Kirche mit ehemaligem Burg-Wehrturm als Kirchturm, Mauern aus grauem Bruchstein, rote Ziegeldächer; noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10463_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Raststätte Silberkugel Deitingen",
+   "lat": 47.225991,
+   "lon": 7.616648,
+   "kgs": 13995,
+   "fassade": "modern",
+   "wand": "#e6e6e2",
+   "laeden": null,
+   "dach": "#dcdcd8",
+   "notiz": "Autobahnraststätte mit weissen Betonschalen von Heinz Isler (1968); noch kein Detailgebiet",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_13995_0001.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [
@@ -362,6 +679,27 @@
   "https://commons.wikimedia.org/wiki/File:Hessigkofen01.jpg",
   "https://commons.wikimedia.org/wiki/File:Halten_aug2012_01.jpg",
   "https://commons.wikimedia.org/wiki/File:Bergrestaurant_Hinterweissenstein_1.jpg",
-  "https://www.wikidata.org/wiki/Q659654"
+  "https://www.wikidata.org/wiki/Q659654",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Solothurn",
+  "https://so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/publikationen/weitere-publikationen-denkmalpflege/die-bauernhaeuser-des-kantons-solothurn/",
+  "https://www.srf.ch/news/solothurner-bauernhaeuser-die-reichen-gaeuer-bauern-und-ihre-steinhaeuser",
+  "https://commons.wikimedia.org/wiki/File:Zeughausplatz,_Altes_Zeughaus_Solothurn_20240331_0144.jpg",
+  "https://commons.wikimedia.org/wiki/File:Oberer_Winkel_2_Solothurn_20240331_0033.jpg",
+  "https://commons.wikimedia.org/wiki/File:Solothurn_Palais_Besenval.JPG",
+  "https://commons.wikimedia.org/wiki/File:Solothurn_-_Reformierte_Kirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Olten_Hexenturm_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:2017-Messen-Bauernhaus-Hauptstrasse-17.jpg",
+  "https://commons.wikimedia.org/wiki/File:2024-Oensingen-Wohnhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:Neuendorf_SO_gastejo_zum_Ochsen_089.JPG",
+  "https://commons.wikimedia.org/wiki/File:2018-Lostorf-Dorfmuseum-Haus-Nr-49.jpg",
+  "https://commons.wikimedia.org/wiki/File:2018-SO-Erlinsbach-Alte-Schmitte.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_Briesenmatt,_Laupersdorf_SO_20231012-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rodersdorf_Fideikomiss_2014.jpg",
+  "https://commons.wikimedia.org/wiki/File:Metzerlen_Burgstrasse_2.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Dornach-Gasthof-Engel.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alte_Laterne_Breitenbach_SO_2020.jpg",
+  "https://commons.wikimedia.org/wiki/File:Zehntenscheune_Bettlach_01.JPG",
+  "https://commons.wikimedia.org/wiki/File:2016-02-06-Grenchen_(Foto_Dietrich_Michael_Weidmann)_(53).JPG",
+  "https://commons.wikimedia.org/wiki/File:Kosthaus,_Bally-Areal,_Schoenenwerd.jpg"
  ]
 }

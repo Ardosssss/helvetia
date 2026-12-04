@@ -16,8 +16,8 @@
   "laeden": [
    "#3f5a3a",
    "#4f6b4a",
-   "#6f7f7a",
-   "#8b2e24"
+   "#8b2e24",
+   "#6f8796"
   ],
   "dach": [
    "#9a5a42",
@@ -94,7 +94,7 @@
     "#34473b",
     "#5a6e64",
     "#4f6b4a",
-    "#8a8f92"
+    "#8b3a2e"
    ],
    "dach": [
     "#8a5a48",
@@ -120,7 +120,6 @@
     ],
     "buero": [
      "altstadt",
-     "altstadt",
      "putz_glatt"
     ],
     "holzhaus": "altstadt",
@@ -131,8 +130,9 @@
    "merkmale": [
     "kleine Altstadt, nach den Bränden 1771 und 1788 barock und klassizistisch neu gebaut",
     "drei- bis viergeschossige Bürgerhäuser und Palais (Luzerner-, Berner-, Redinghaus), meist weiss, auch crème, blassgelb, rosa, blaugrau",
-    "Fenster mit grauen Sandsteingewänden, Läden dunkelgrün oder graugrün, Mansarddächer mit Lukarnen",
-    "Schloss mit Findlingsturm über der Murg, Rathaus mit achteckigem Turm, Haus zum Schwert mit Treppengiebel"
+    "Fenster mit grauen Sandsteingewänden, Läden meist dunkelgrün oder graugrün, einzelne rotbraun (Rathausapotheke), Mansarddächer mit Lukarnen",
+    "Schloss mit Findlingsturm über der Murg, Rathaus mit achteckigem Turm, Haus zum Schwert mit Treppengiebel",
+    "Geschäftsbauten im Kern (Passage, Verwaltungsbauten) glatt verputzt statt als Altstadthaus"
    ]
   },
   {
@@ -173,8 +173,9 @@
      "riegel"
     ],
     "altstadt": [
-     "gruenderzeit",
      "putz",
+     "gruenderzeit",
+     "altstadt",
      "riegel"
     ],
     "holzhaus": [
@@ -190,6 +191,7 @@
    },
    "merkmale": [
     "Villen und Stadthäuser um 1900 an Promenade und Ringstrasse, hell verputzt",
+    "Vorstädte an der Zürcherstrasse mit barocken und klassizistischen Bürgerhäusern wie in der Altstadt, Geschäftshäuser um 1900 an Rhein- und Bahnhofstrasse (Haus zum Gutenberg, Hauptpost)",
     "Riegelhäuser in den alten Dorfkernen Kurzdorf, Oberkirch und Huben",
     "Kaserne, Zeughäuser und Bahnhof nördlich der Altstadt, Allmend als Waffenplatz",
     "Wohnblöcke und Gewerbe in Langdorf und Ergaten"
@@ -399,12 +401,12 @@
   },
   {
    "id": "tg_oberthurgau",
-   "name": "Oberthurgau (Amriswil, Egnach, Roggwil, Hefenhofen, Salmsach, Romanshorn)",
+   "name": "Oberthurgau (Amriswil, Egnach, Roggwil, Hefenhofen, Romanshorn, Uttwil, Kesswil, Güttingen)",
    "mitte": [
-    47.535,
+    47.545,
     9.33
    ],
-   "radius": 7000,
+   "radius": 8000,
    "wand": [
     "#f3f0e8",
     "#eee8d8",
@@ -441,6 +443,7 @@
      "riegel",
      "riegel",
      "riegel",
+     "riegel",
      "holz_hell",
      "putz"
     ],
@@ -451,7 +454,7 @@
     ]
    },
    "merkmale": [
-    "Obstbaugebiet am Bodensee, Streusiedlung mit Weilern",
+    "Obstbaugebiet am Bodensee zwischen Güttingen und Arbon, Streusiedlung mit Weilern (Kreis reicht über die Kantonsgrenze, gilt nur im Thurgau)",
     "Riegelhäuser mit roten oder schwarzbraunen Balken und geschweiften Giebeln (Roter Öpfel, Hefenhofen)",
     "noch einzelne dunkelbraune Bohlenständerbauten (Egnach-Erdhausen, Amriswil-Schrofen), auch im Thurtal (Ottoberg)",
     "Romanshorn als Hafen- und Bahnstadt mit Lagerhäusern"
@@ -510,7 +513,8 @@
    "merkmale": [
     "hügeliges Voralpenland gegen das Toggenburg, Streusiedlung mit Höfen und Weilern",
     "verwitterte grau-braune Holzhäuser in Bohlen- und Strickbau wie im Toggenburg (Vorderanderwil, Au)",
-    "daneben Riegelhäuser und Gasthöfe mit roten Balken (Balterswil), Schindelschirme (sicherheit tief)",
+    "Schindelschirme mit Fensterreihen belegt (Vorderanderwil, naturbelassen dunkelgrau); im Spiel zeichnet \"schindel\" die Schindeln in der hellen Wandfarbe, darum nur selten gewählt",
+    "daneben Riegelhäuser und Gasthöfe mit roten Balken und roten Läden (Balterswil), weisse Häuser mit blauen Läden",
     "Kloster Fischingen als barocke Grossanlage"
    ]
   },
@@ -744,19 +748,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Evangelische Stadtkirche",
-   "lat": 47.55596,
-   "lon": 8.898306,
-   "kgs": null,
-   "fassade": "kirche",
-   "wand": "#e8e3d9",
-   "laeden": null,
-   "dach": "#7e5444",
-   "notiz": "weiss verputzt, hohe Rechteckfenster, quadratischer Turm aus den 1930er-Jahren",
-   "foto": "https://commons.wikimedia.org/wiki/File:FrauenfldEvanglKirche.JPG",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Regierungsgebäude",
    "lat": 47.557268,
    "lon": 8.899459,
@@ -781,19 +772,6 @@
    "notiz": "barockes Palais, weiss mit graugrünen Läden, Mansarddach mit Lukarnen; Museum für Archäologie und Naturmuseum",
    "foto": "https://commons.wikimedia.org/wiki/File:FrnfldLuzernerhaus.JPG",
    "sicherheit": "hoch"
-  },
-  {
-   "name": "Bernerhaus",
-   "lat": 47.556854,
-   "lon": 8.898767,
-   "kgs": null,
-   "fassade": "putz",
-   "wand": "#e3e2dd",
-   "laeden": "#4e6a58",
-   "dach": "#8a5a48",
-   "notiz": "barockes Bürgerhaus am Bankplatz, weiss mit grünen Läden und Mittelportal",
-   "foto": "https://commons.wikimedia.org/wiki/File:FrnfldBernerhaus.JPG",
-   "sicherheit": "mittel"
   },
   {
    "name": "Redinghaus",
@@ -874,7 +852,7 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Staatsarchiv (altes Zeughaus)",
+   "name": "Altes Zeughaus I (Staatsarchiv)",
    "lat": 47.559462,
    "lon": 8.9007,
    "kgs": null,
@@ -882,8 +860,47 @@
    "wand": "#a9b0aa",
    "laeden": "#3a4f45",
    "dach": "#7a5a4c",
-   "notiz": "grau-grüner Rauputz, dunkelgrüne Läden, Rundbogentor im Giebel",
+   "notiz": "Altes Zeughaus I, heute Teil des Staatsarchivs: Giebelbau mit grau-grünem Rauputz, dunkelgrünen Läden und Rundbogentor; im Spiel ist der Z-förmige Archivkomplex in Teile zerlegt, der Punkt liegt auf dem Zeughaus-Teil (Wikidata Q29882849)",
    "foto": "https://commons.wikimedia.org/wiki/File:FraunfldEhemZeughaus.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hauptpost Frauenfeld",
+   "lat": 47.555617,
+   "lon": 8.896237,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#a9a8a0",
+   "laeden": null,
+   "dach": "#6a7470",
+   "notiz": "neubarockes Postgebäude um 1898 aus grauem Sandstein mit Rustika-Erdgeschoss, Rundbogenfenstern und grüner Kupferkuppel über der Ecke",
+   "foto": "https://commons.wikimedia.org/wiki/File:FraunfldPost.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum Gutenberg",
+   "lat": 47.556222,
+   "lon": 8.896068,
+   "kgs": null,
+   "fassade": "gruenderzeit",
+   "wand": "#bf7a55",
+   "laeden": null,
+   "dach": "#8a5444",
+   "notiz": "Wohn- und Geschäftshaus um 1900 an der Rheinstrasse: orange-rote Fassade (vermutlich Backstein) mit hellen Gewänden, Erker und zwei Ecktürmchen mit Kupferhauben, Läden im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:FrauenfeldStadthaus.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Eisenwerk",
+   "lat": 47.560977,
+   "lon": 8.893461,
+   "kgs": null,
+   "fassade": "fabrik",
+   "wand": "#a9a290",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "ehemalige Fabrikhalle an der Industriestrasse, heute Kulturzentrum: grau-beiger Verputz, Giebel mit grossem Rundbogen-Sprossenfenster, rote Ziegeldächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:Industriestrasse_21%E2%80%9323_8500_Frauenfeld_1020206.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -991,19 +1008,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Klosterkirche St. Ulrich, Kreuzlingen",
-   "lat": 47.645615,
-   "lon": 9.178415,
-   "kgs": 5082,
-   "fassade": "kirche",
-   "wand": "#eeeae0",
-   "laeden": null,
-   "dach": "#6a4a3c",
-   "notiz": "ehemaliges Augustiner-Chorherrenstift: barocke Kirche und Konvent weiss verputzt, Turm mit Zwiebelhaube",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05082_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Schloss Seeburg, Kreuzlingen",
    "lat": 47.649487,
    "lon": 9.186608,
@@ -1051,9 +1055,9 @@
    "wand": "#a39b8c",
    "laeden": null,
    "dach": "#7a5a4c",
-   "notiz": "Wasserburg am Seerhein mit zwei Bruchsteintürmen, Wohntrakt verputzt",
+   "notiz": "Wasserburg am Seerhein mit zwei Bruchsteintürmen, Wohntrakt verputzt; OSM hat nur einen Umriss für die ganze Anlage, im Spiel wirkt sie dann ganz als Stein (nur Turmfoto gesehen)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05048_0005.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "tief"
   },
   {
    "name": "Unterhof Diessenhofen",
@@ -1103,6 +1107,11 @@
   "https://commons.wikimedia.org/wiki/Category:Timber_framed_houses_in_the_canton_of_Thurgau",
   "https://de.wikipedia.org/wiki/Frauenfeld (Türme von St. Nikolaus und Rathaus 1906)",
   "https://de.wikipedia.org/wiki/Weinfelden",
-  "https://www.openstreetmap.org/ (Gebäudeumrisse und building:colour zur Lageprüfung, z. B. Hamel, Arenenberg, Seeburg)"
+  "https://www.openstreetmap.org/ (Gebäudeumrisse und building:colour zur Lageprüfung, z. B. Hamel, Arenenberg, Seeburg)",
+  "https://www.wikidata.org/wiki/Q29882893 (Hauptpostamt Frauenfeld)",
+  "https://www.wikidata.org/wiki/Q29882924 (Haus zum Gutenberg, Rheinstrasse 10)",
+  "https://www.wikidata.org/wiki/Q29882871 (Eisenwerk Frauenfeld)",
+  "https://www.wikidata.org/wiki/Q29882849 (Altes Zeughaus I, Frauenfeld)",
+  "https://commons.wikimedia.org/wiki/File:Vorderanderwil_2_Au_TG.jpg (Schindelschirm im Hinterthurgau)"
  ]
 }

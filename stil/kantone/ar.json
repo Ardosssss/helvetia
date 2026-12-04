@@ -417,13 +417,70 @@
    ]
   },
   {
-   "id": "ar_vorderland",
-   "name": "Vorderland um Heiden (Grub, Wolfhalden)",
+   "id": "ar_mittelland",
+   "name": "Mittelland (Teufen, Bühler, Gais, Speicher, Trogen)",
    "mitte": [
-    47.445,
-    9.53
+    47.38,
+    9.435
    ],
-   "radius": 2500,
+   "radius": 5600,
+   "wand": [
+    "#f1eee7",
+    "#e8e4d8",
+    "#e2e1d9",
+    "#ece2c6",
+    "#dde1d6",
+    "#e6dccb",
+    "#cdd0c0",
+    "#d8dcdc"
+   ],
+   "laeden": [
+    "#4f6b45",
+    "#8a8f92",
+    "#efece4",
+    "#3f6e5e"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286",
+    "#94604a",
+    "#6a6c6e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "holz_hell"
+    ]
+   },
+   "merkmale": [
+    "reiche Textildörfer: weiss getäferte Giebelhäuser mit Fensterreihen neben steinernen Kaufmannshäusern",
+    "geschweifte Giebel am Dorfplatz (Gais, Teufen, Speicher)",
+    "Streuhöfe mit Kreuzfirst, hell gestrichen"
+   ]
+  },
+  {
+   "id": "ar_vorderland",
+   "name": "Vorderland (Rehetobel, Wald, Grub, Heiden, Wolfhalden, Reute, Lutzenberg, Walzenhausen)",
+   "mitte": [
+    47.44,
+    9.545
+   ],
+   "radius": 7000,
    "wand": [
     "#f0ede5",
     "#e9e4d6",
@@ -466,12 +523,12 @@
   },
   {
    "id": "ar_hinterland",
-   "name": "Hinterland (Urnäsch, Schwellbrunn, Waldstatt, Schönengrund)",
+   "name": "Hinterland (Urnäsch, Schwellbrunn, Waldstatt, Schönengrund, Hundwil, Stein, Schwägalp, Weiler von Herisau)",
    "mitte": [
-    47.34,
-    9.27
+    47.33,
+    9.285
    ],
-   "radius": 4200,
+   "radius": 9800,
    "wand": [
     "#efece4",
     "#e9e4d6",

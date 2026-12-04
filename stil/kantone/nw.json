@@ -1,634 +1,1252 @@
 {
-  "id": "nw",
-  "name": "Nidwalden",
-  "kanton": "NW",
-  "profil": {
-    "wand": [
-      "#f1efe9",
-      "#ece8df",
-      "#f3ead3",
-      "#e7e4dd",
-      "#efe4c7",
-      "#ddd6c9",
-      "#f0ece3",
-      "#e9dfcb"
-    ],
-    "holz": [
-      "#5f4634",
-      "#6b5441",
-      "#776a55",
-      "#8a7556"
-    ],
-    "stein": [
-      "#e4e0d7",
-      "#d9d4ca"
-    ],
-    "laeden": [
-      "#3f5a3a",
-      "#5d7a4e",
-      "#8a8f92",
-      "#8b2e24"
-    ],
-    "dach": [
-      "#7a4f3e",
-      "#6b4f42",
-      "#8c5a46",
-      "#5d4c45",
-      "#6e6c6a"
-    ],
-    "fassaden": {
-      "altes_wohnhaus": "putz",
-      "altstadt": "putz",
-      "holzhaus": "holz_dunkel",
-      "modernes_haus": "modern",
-      "wohnblock": "wohnblock",
-      "buero": "buero",
-      "industrie": "industrie",
-      "scheune": "scheune"
-    },
-    "merkmale": [
-      "Dörfer: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder roten Fensterläden",
-      "rot-weiss geflammte Fensterläden (Nidwaldner Farben) an vielen Häusern",
-      "Innerschweizer Bauernhaus: Blockbau aus dunklem, verwittertem Holz (teils mit Schindelschirm) auf weiss verputztem Mauersockel, steiles Dach, Klebdächer über den Fensterreihen",
-      "braune und rotbraune Ziegeldächer, neuere Dächer grau",
-      "Kirchen weiss mit braunem Ziegeldach, Turm mit Spitzhelm oder dunkler Zwiebelhaube"
-    ]
+ "id": "nw",
+ "name": "Nidwalden",
+ "kanton": "NW",
+ "profil": {
+  "wand": [
+   "#f1efe9",
+   "#ece8df",
+   "#f2e9d2",
+   "#e7e4dd",
+   "#efe4c7",
+   "#ddd6c9",
+   "#f0ece3",
+   "#e6dcc8"
+  ],
+  "holz": [
+   "#5f4634",
+   "#4e3a2c",
+   "#6b5441",
+   "#776a55",
+   "#8a7556"
+  ],
+  "stein": [
+   "#e4e0d7",
+   "#d9d4ca"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#8b2e24",
+   "#5d7a4e",
+   "#8a8f92",
+   "#6b4a32"
+  ],
+  "dach": [
+   "#7a4f3e",
+   "#6b4f42",
+   "#8c5a46",
+   "#5d4c45",
+   "#6e6c6a"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "putz",
+    "putz",
+    "putz",
+    "holz_dunkel",
+    "chalet"
+   ],
+   "altstadt": [
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "chalet",
+    "schindel"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
   },
-  "bereiche": [
-    {
-      "id": "nw_stans_dorfkern",
-      "name": "Stans Dorfplatz und Dorfkern",
-      "mitte": [
-        46.9565,
-        8.366
-      ],
-      "radius": 200,
-      "wand": [
-        "#f2f0eb",
-        "#eeebe4",
-        "#f4ecd6",
-        "#e8e5e0",
-        "#efe4c4",
-        "#f1ede4"
-      ],
-      "laeden": [
-        "#3f5a3a",
-        "#6b6461",
-        "#5d7a4e",
-        "#8b2e24"
-      ],
-      "dach": [
-        "#8f5a46",
-        "#6c4c41",
-        "#7a5244",
-        "#5e4a42"
-      ],
-      "fassaden": {
-        "altes_wohnhaus": "putz",
-        "altstadt": "altstadt",
-        "buero": "putz",
-        "holzhaus": "holz_dunkel"
-      },
-      "merkmale": [
-        "barocker Dorfplatz, nach dem Dorfbrand von 1713 neu aufgebaut",
-        "grosse weisse Giebelhäuser mit geschweiften Quergiebeln: Gasthaus Linde mit dunkelgrünen Läden, Haus Krone mit grau-braunen Läden, ein hellgelbes Haus mit türkisgrünen Läden",
-        "Steingewände und verzierte Fensterverdachungen, Geschäfte und Gaststuben im Erdgeschoss",
-        "Schmiedgasse und Knirigasse: schmale Häuserzeilen, teils mit dunklen Holzobergeschossen"
-      ]
-    },
-    {
-      "id": "nw_stans",
-      "name": "Stans",
-      "mitte": [
-        46.9579,
-        8.3659
-      ],
-      "radius": 1100,
-      "wand": [
-        "#f1efe9",
-        "#eae6dd",
-        "#f2e8d0",
-        "#e5e2db",
-        "#dcd5c7",
-        "#efe2c3",
-        "#f0ebe1",
-        "#e8e0cf"
-      ],
-      "laeden": [
-        "#3f5a3a",
-        "#8a8f92",
-        "#8b2e24",
-        "#e9e7e0"
-      ],
-      "dach": [
-        "#7f5545",
-        "#6c4c41",
-        "#5f5552",
-        "#8c5a45",
-        "#6e6c6a"
-      ],
-      "fassaden": {
-        "altes_wohnhaus": "putz",
-        "altstadt": "putz",
-        "holzhaus": "holz_dunkel",
-        "modernes_haus": "modern",
-        "wohnblock": "wohnblock",
-        "buero": "buero"
-      },
-      "merkmale": [
-        "Kantonshauptort in der Ebene zwischen Stanserhorn und Buochserhorn",
-        "um den Dorfkern weiss und hell verputzte Häuser, dazu neuere Wohnblöcke und Geschäftshäuser",
-        "rot-weiss geflammte Läden und rote Ründen (z. B. an der Stansstaderstrasse), an Häusern der 1950er-Jahre auch weisse oder hellgraue Läden",
-        "dunkle Holzhäuser und Bauernhäuser mit grossen braunen Dächern am Dorfrand",
-        "braune und rotbraune Ziegeldächer, Kirchturm mit hohem Spitzhelm als Wahrzeichen"
-      ]
-    },
-    {
-      "id": "nw_buergenstock",
-      "name": "Bürgenstock Resort",
-      "mitte": [
-        46.9966,
-        8.38
-      ],
-      "radius": 450,
-      "wand": [
-        "#e6e0d1",
-        "#ede9df",
-        "#f0eee8",
-        "#d8d2c4",
-        "#cfc8b9"
-      ],
-      "laeden": [
-        "#8a8f92"
-      ],
-      "dach": [
-        "#474d55",
-        "#5a5e63",
-        "#6b5a50"
-      ],
-      "fassaden": {
-        "altstadt": "hotel",
-        "altes_wohnhaus": "putz",
-        "wohnblock": "modern",
-        "buero": "modern",
-        "modernes_haus": "modern"
-      },
-      "merkmale": [
-        "Hotelsiedlung auf der Alp Tritt, hoch über dem Vierwaldstättersee",
-        "Palace Hotel (1904): cremeweisse Belle-Époque-Fassade, schiefergraues Mansarddach, Balkone mit Eisengeländern",
-        "neue Hotelbauten (2017) als helle, kubische Blöcke mit grossen Fensterflächen",
-        "von Luzern und Weggis aus als helle Silhouette auf dem Grat sichtbar"
-      ]
-    },
-    {
-      "id": "nw_hergiswil",
-      "name": "Hergiswil",
-      "mitte": [
-        46.9838,
-        8.31
-      ],
-      "radius": 800,
-      "wand": [
-        "#efebe2",
-        "#e8dfcb",
-        "#f1efe9",
-        "#e2dccf",
-        "#ece6d8",
-        "#f2ece0"
-      ],
-      "laeden": [
-        "#8b2e24",
-        "#3f5a3a",
-        "#8a8f92"
-      ],
-      "dach": [
-        "#6e5a50",
-        "#7a4f3e",
-        "#5e5450",
-        "#6e6c6a"
-      ],
-      "fassaden": {
-        "altes_wohnhaus": "putz",
-        "altstadt": "putz",
-        "holzhaus": "holz_dunkel",
-        "modernes_haus": "modern"
-      },
-      "merkmale": [
-        "Seedorf am Fuss des Pilatus, eng an den Hang gebaut, zur Agglomeration Luzern gehörend",
-        "um Kirche und Dorfplatz cremefarbene und weisse Putzbauten mit kräftig roten Läden und roten Dachrändern",
-        "Glasi Hergiswil: weisser Fabrikbau mit dunkler Holzverschalung im Giebel, direkt am See",
-        "uralter Blockbau Hostettli am Dorfplatz, am Bahnhof einzelne bunt gestrichene Gewerbebauten (blau, rot)"
-      ]
-    },
-    {
-      "id": "nw_emmetten",
-      "name": "Emmetten",
-      "mitte": [
-        46.9566,
-        8.5165
-      ],
-      "radius": 700,
-      "wand": [
-        "#d8d3ca",
-        "#ebe8e1",
-        "#cfc6ba",
-        "#e6dfd0",
-        "#f0eee8",
-        "#e2ddd3"
-      ],
-      "laeden": [
-        "#6e2a30",
-        "#8b2e24",
-        "#3f5a3a"
-      ],
-      "dach": [
-        "#4f4642",
-        "#6a5a50",
-        "#6e6c6a",
-        "#7a4f3e"
-      ],
-      "fassaden": {
-        "altes_wohnhaus": "putz",
-        "altstadt": "putz",
-        "holzhaus": "holz_dunkel"
-      },
-      "merkmale": [
-        "Bergdorf auf einer Terrasse über dem See an der Strasse nach Seelisberg",
-        "ältere Häuser mit hellgrauem bis beigem Schindelschirm (Holz oder Eternit) über weiss verputztem Erdgeschoss",
-        "weinrote Fensterläden, z. B. am Hotel Engel an der Dorfstrasse",
-        "Pfarrkirche aus grauem Naturstein, dunkle Schiefer- und Ziegeldächer"
-      ]
-    }
-  ],
-  "wahrzeichen": [
-    {
-      "name": "Pfarrkirche St. Peter und Paul, Stans",
-      "lat": 46.956904,
-      "lon": 8.365647,
-      "kgs": 4196,
-      "fassade": "kirche",
-      "wand": "#f1f0ec",
-      "laeden": null,
-      "dach": "#5e4a3e",
-      "notiz": "Frühbarocke Pfarrkirche (1641–47), weiss verputzt, Vorhalle mit drei Bögen, braunes Ziegeldach; romanischer Glockenturm aus grauem Stein mit sehr hohem, dunklem Spitzhelm. Koordinate: KGS, auf Gebäudemitte gesetzt. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04196_0009.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Beinhauskapelle, Stans",
-      "lat": 46.95697,
-      "lon": 8.365247,
-      "kgs": 9741,
-      "fassade": "kirche",
-      "wand": "#f0efeb",
-      "laeden": null,
-      "dach": "#6a4636",
-      "notiz": "Kapelle neben der Pfarrkirche, weiss, braunes Ziegeldach, roter Zwiebel-Dachreiter, Masswerkfenster. Koordinate: KGS. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09741_0007.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Rathaus Stans",
-      "lat": 46.956269,
-      "lon": 8.36626,
-      "kgs": 4197,
-      "fassade": "altstadt",
-      "wand": "#f0eee9",
-      "laeden": null,
-      "dach": "#6b5a52",
-      "notiz": "Barockes Rathaus (Neubau nach dem Dorfbrand von 1713), weiss verputzt, graue Ecklisenen und Fenstergewände, zwei geschweifte Quergiebel, keine Läden. Koordinate: KGS. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Stans.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Höfli (Rosenburg), Stans",
-      "lat": 46.957779,
-      "lon": 8.365327,
-      "kgs": 4195,
-      "fassade": "riegel",
-      "wand": "#f2f0ea",
-      "laeden": "#8b2e24",
-      "dach": "#9a6450",
-      "notiz": "Mittelalterlicher Wohnturm, weiss verputzt, Obergeschoss und Giebel mit rotem Fachwerk, Bogenloggien, Treppenturm mit rotem Spitzhelm; daneben Scheune mit braunem Walmdach. Koordinate: KGS. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Hoefli_Stans.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Winkelriedhaus (Lussyhaus), Stans",
-      "lat": 46.955607,
-      "lon": 8.372515,
-      "kgs": 4198,
-      "fassade": "putz_glatt",
-      "wand": "#efeeea",
-      "laeden": null,
-      "dach": "#4a3f3a",
-      "notiz": "Spätgotischer Herrensitz (16. Jh.), weiss verputzt, graue Eckquader, Bogenloggien, sehr dunkles Ziegeldach mit roten Ründen, keine Läden. Koordinate: KGS. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04198_0009.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Haus Krone, Dorfplatz Stans",
-      "lat": 46.956929,
-      "lon": 8.36648,
-      "kgs": 16986,
-      "fassade": "putz",
-      "wand": "#eceae6",
-      "laeden": "#6b6461",
-      "dach": "#6c4c41",
-      "notiz": "Grosses Giebelhaus am Dorfplatz (KGS B), weiss mit grauen Lisenen und grau-braunen Läden, Schriftzug HAUS KRONE, Geschäfte im Erdgeschoss. Koordinate: Kulturgüterliste Stans (Wikipedia). Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_01.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Talstation Stanserhornbahn, Stans",
-      "lat": 46.9586,
-      "lon": 8.36348,
-      "kgs": 4223,
-      "fassade": "holz_hell",
-      "wand": "#9c3a33",
-      "laeden": "#4a6c5a",
-      "dach": "#6e5f58",
-      "notiz": "Bahnhof der Stanserhornbahn von 1893 (KGS B): rot gestrichener Holzbau mit grünen Läden, Blumenbalkon, beiger Ründebogen, grüner Schriftzug STANSERHORNBAHN. Koordinate: Kulturgüterliste Stans (Wikipedia) und Wikidata. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Switzerland-03569_-_Stanserhornbahn_(23483630243).jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Gasthaus Linde (Hugsches Haus), Dorfplatz Stans",
-      "lat": 46.956763,
-      "lon": 8.366321,
-      "kgs": 4210,
-      "fassade": "putz",
-      "wand": "#efeeea",
-      "laeden": "#3f5a3a",
-      "dach": "#985e4b",
-      "notiz": "Grosses weisses Giebelhaus am Dorfplatz (Dorfplatz 7, KGS B «Hugsches Haus») mit Schriftzug Gasthaus Linde, dunkelgrüne Läden, geschweifte Quergiebel, rotbraunes Ziegeldach. Koordinate: Kulturgüterliste Stans; liegt auf dem Spielgebäude 31x28 m (geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_02.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Kapuzinerinnenkloster St. Klara, Stans",
-      "lat": 46.95558,
-      "lon": 8.365275,
-      "kgs": 4211,
-      "fassade": "putz",
-      "wand": "#efede8",
-      "laeden": "#7d7768",
-      "dach": "#7a5546",
-      "notiz": "Frauenkloster südlich des Dorfplatzes (KGS B): langer weisser Bau mit grau-olivfarbenen Läden, Klosterkirche mit Dachreiter und grüner Kupfer-Zwiebelhaube. Koordinate: Mitte des Spielgebäudes nahe KGS-Punkt. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
-      "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_Jun_2012.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Sigristenhaus Hostettli, Hergiswil",
-      "lat": 46.984158,
-      "lon": 8.31098,
-      "kgs": 4185,
-      "fassade": "holz_dunkel",
-      "wand": "#6a5241",
-      "laeden": null,
-      "dach": "#6f6a62",
-      "notiz": "Mittelalterlicher Blockbau am Dorfplatz, stark verwittertes braunes Holz, kleine Fenster mit Butzenscheiben, weisser Mauersockel, flaches Tätschdach mit Steinen. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04185_0005.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Pfarrkirche St. Nikolaus, Hergiswil",
-      "lat": 46.984017,
-      "lon": 8.310636,
-      "kgs": 4183,
-      "fassade": "kirche",
-      "wand": "#f0efea",
-      "laeden": null,
-      "dach": "#5e5450",
-      "notiz": "Pfarrkirche (KGS B), weiss, Turm mit roten Schallläden, blau-goldenen Zifferblättern und dunkler Zwiebelhaube mit Laterne, braungraues Ziegeldach. Koordinate: Kulturgüterliste Hergiswil (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:00_0050_Hergiswil_-_Kirche.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Schnitzturm, Stansstad",
-      "lat": 46.980929,
-      "lon": 8.337676,
-      "kgs": 9646,
-      "fassade": "stein",
-      "wand": "#857a68",
-      "laeden": "#55595c",
-      "dach": "#857a68",
-      "notiz": "Mittelalterlicher Wehrturm am Hafen von Stansstad, grauer Bruchstein, Zinnenkranz, kleine Rundbogenfenster, kein Dach. Koordinate: KGS (Objekt Teller/Palisaden inkl. Schnitzturm) und Wikidata. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09646_0002.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Palace Hotel, Bürgenstock",
-      "lat": 46.996994,
-      "lon": 8.380454,
-      "kgs": 16831,
-      "fassade": "hotel",
-      "wand": "#e6e0d1",
-      "laeden": null,
-      "dach": "#474d55",
-      "notiz": "Belle-Époque-Hotel von 1904 (KGS B, auch 12252), cremeweisse Fassade mit vielen Fenstern und Eisenbalkonen, schiefergraues Mansarddach mit Lukarnen. Koordinate: Kulturgüterlisten Stansstad/Ennetbürgen (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Buergenstock-Hotel_Palace-01ASD.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Pfarrkirche St. Martin, Buochs",
-      "lat": 46.971348,
-      "lon": 8.420035,
-      "kgs": 4161,
-      "fassade": "kirche",
-      "wand": "#efeeea",
-      "laeden": null,
-      "dach": "#6b4535",
-      "notiz": "Barocke Pfarrkirche (KGS B) auf dem Kirchhügel, weiss, rotbraunes Ziegeldach, Turm mit grünen Schallläden und dunkler Zwiebelhaube mit Laterne. Koordinate: Kulturgüterliste Buochs (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:2014-Buochs-Kath-Kirche.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Pfarrkirche St. Heinrich, Beckenried",
-      "lat": 46.966,
-      "lon": 8.475785,
-      "kgs": 4151,
-      "fassade": "kirche",
-      "wand": "#eeeee9",
-      "laeden": null,
-      "dach": "#7a4a3e",
-      "notiz": "Pfarrkirche am Seeufer (KGS B), weiss mit grauen Lisenen und Rundfenstern, rotbraunes Ziegeldach, Turm mit dunkler Zwiebelhaube. Koordinate: Kulturgüterliste Beckenried (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Kirche_St._Heinrich_(Beckenried)-_MG_0928.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Pfarrkirche St. Anton, Ennetbürgen",
-      "lat": 46.984872,
-      "lon": 8.414406,
-      "kgs": 4174,
-      "fassade": "kirche",
-      "wand": "#ece8df",
-      "laeden": null,
-      "dach": "#3f3a38",
-      "notiz": "Neugotische Kirche (KGS B), weiss mit grauen Hausteinlisenen und Strebepfeilern, Turm aus grauem Haustein mit hohem schwarzgrauem Spitzhelm, dunkles Schieferdach. Koordinate: Kulturgüterliste Ennetbürgen (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Pfarrkirche.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Pfarrkirche St. Jakob und Theresia, Emmetten",
-      "lat": 46.956672,
-      "lon": 8.519041,
-      "kgs": 16852,
-      "fassade": "stein",
-      "wand": "#7a7264",
-      "laeden": "#55595c",
-      "dach": "#6e4a3b",
-      "notiz": "Pfarrkirche (KGS B) aus grauem, grob behauenem Naturstein, Turm mit schiefergrauem Pyramidendach, braunes Ziegeldach, auf Mauersockel über dem Dorf. Koordinate: Kulturgüterliste Emmetten (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Emmetten_kath_Kirche_5109.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Haus Hostettli, Oberdorf",
-      "lat": 46.953671,
-      "lon": 8.378249,
-      "kgs": 4188,
-      "fassade": "schindel",
-      "wand": "#5c4f47",
-      "laeden": null,
-      "dach": "#8a5a46",
-      "notiz": "Innerschweizer Bauernhaus (KGS B) mit Schindelschirm aus dunkel verwitterten Holzschindeln, Fensterreihen mit braunen Rahmen, Klebdächer mit Ziegeln, weisser Mauersockel. Koordinate: Kulturgüterliste Oberdorf (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Hostettli.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Pfarrkirche St. Laurentius, Dallenwil",
-      "lat": 46.924101,
-      "lon": 8.390285,
-      "kgs": 4166,
-      "fassade": "kirche",
-      "wand": "#f0efeb",
-      "laeden": null,
-      "dach": "#835a46",
-      "notiz": "Barocke Pfarrkirche (KGS B) im Engelbergertal, weiss mit grauen Ecklisenen und Rundfenstern, rotbraunes Ziegeldach, weisser Turm mit auffälliger roter Zwiebelhaube. Koordinate: Kulturgüterliste Dallenwil (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Dallenwil-Kirche.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Hechhuis (Höchhuis, Lussyhaus), Wolfenschiessen",
-      "lat": 46.901689,
-      "lon": 8.390689,
-      "kgs": 4232,
-      "fassade": "holz_dunkel",
-      "wand": "#5e4a36",
-      "laeden": null,
-      "dach": "#765d4a",
-      "notiz": "Herrenhaus aus dem 16. Jahrhundert: dunkler Blockbau mit Klebdächern, Zierfriesen und Fensterreihen, weisser Mauersockel, steiles Ziegeldach mit Dachreiter und Spitzhelm. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04232_0009.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Bauernhaus Grossitz, Wolfenschiessen",
-      "lat": 46.905332,
-      "lon": 8.39502,
-      "kgs": 4230,
-      "fassade": "holz_dunkel",
-      "wand": "#8c7d5c",
-      "laeden": null,
-      "dach": "#9a7560",
-      "notiz": "Bauernhaus aus hell verwittertem Holz mit Klebdächern und Laube, breites braunes Ziegeldach. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04230_0001.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Bauernhaus Unteres Brunnifeld, Wolfenschiessen",
-      "lat": 46.903593,
-      "lon": 8.394214,
-      "kgs": 4231,
-      "fassade": "holz_dunkel",
-      "wand": "#74695a",
-      "laeden": null,
-      "dach": "#77705e",
-      "notiz": "Bauernhaus, grau-braun verwitterter Blockbau mit Klebdächern und Zierfriesen, weisser Mauersockel, Blumen an den Fensterbänken. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04231_0004.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Glasi Hergiswil",
-      "lat": 46.982209,
-      "lon": 8.31179,
-      "kgs": 4181,
-      "fassade": "putz_glatt",
-      "wand": "#efeee9",
-      "laeden": null,
-      "dach": "#7a4a3a",
-      "notiz": "Glashütte am See (seit 1817, KGS B): weiss verputzter Hauptbau mit dunkelbraun verschaltem Giebel, braune Fensterrahmen, grosses rundes Glasi-Schild, rotbraunes Ziegeldach. Koordinate: Kulturgüterliste Hergiswil (Wikipedia) und Wikidata. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Glasi_1.jpg",
-      "sicherheit": "mittel"
-    },
-    {
-      "name": "Bürgenstockkapelle",
-      "lat": 46.99715,
-      "lon": 8.382245,
-      "kgs": 4172,
-      "fassade": "kirche",
-      "wand": "#f2f2ef",
-      "laeden": null,
-      "dach": "#5c5f63",
-      "notiz": "Kleine Kapelle von 1892 (KGS B), weiss verputzt, steile Giebel, Glockengiebel mit Rundbogenöffnung, graues Schieferdach. Koordinate: Kulturgüterliste Ennetbürgen (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Buergenstock-Chapel-01ASD.jpg",
-      "sicherheit": "hoch"
-    },
-    {
-      "name": "Wallfahrtskirche Maria-Rickenbach, Niederrickenbach",
-      "lat": 46.926671,
-      "lon": 8.426704,
-      "kgs": 4190,
-      "fassade": "kirche",
-      "wand": "#efeeea",
-      "laeden": null,
-      "dach": "#7e6456",
-      "notiz": "Wallfahrtskirche (KGS B) auf der Bergterrasse, weiss verputzt, braunrotes Ziegeldach, weisser Turm mit Zifferblättern, Giebeln und schiefergrauem Spitzhelm. Koordinate: Kulturgüterliste Oberdorf (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen.",
-      "foto": "https://commons.wikimedia.org/wiki/File:Niederrickenbach_Sept2012_06.jpg",
-      "sicherheit": "hoch"
-    }
-  ],
-  "quellen": [
-    "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos der A-Objekte 4185, 4195, 4196, 4197, 4198, 4224, 4230, 4231, 4232, 9643, 9646, 9741, 11749)",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_im_Kanton_Nidwalden",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Stans",
-    "https://de.wikipedia.org/wiki/Stans",
-    "https://de.wikipedia.org/wiki/B%C3%BCrgenstock",
-    "https://de.wikipedia.org/wiki/Kanton_Nidwalden",
-    "https://commons.wikimedia.org/wiki/Category:Old_city_of_Stans",
-    "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_01.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_02.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_03.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_04.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_Jun_2012.jpg",
-    "https://commons.wikimedia.org/wiki/File:Stans_Dorfplatz.JPG",
-    "https://commons.wikimedia.org/wiki/File:Stans_dorfkern_thm.JPG",
-    "https://commons.wikimedia.org/wiki/File:Ortsmitte_Stans.JPG",
-    "https://commons.wikimedia.org/wiki/File:20180617_Stans_4690_(48401441956).jpg",
-    "https://commons.wikimedia.org/wiki/File:Rathaus_Stans.jpg",
-    "https://commons.wikimedia.org/wiki/File:Hoefli_Stans.jpg",
-    "https://commons.wikimedia.org/wiki/File:Switzerland-03569_-_Stanserhornbahn_(23483630243).jpg",
-    "https://commons.wikimedia.org/wiki/File:00_0050_Hergiswil_-_Kirche.jpg",
-    "https://commons.wikimedia.org/wiki/File:Bunte_Geb%C3%A4ude_am_Bahnhof_Hergiswil_(2014).jpg",
-    "https://commons.wikimedia.org/wiki/File:Buergenstock-Hotel_Palace-01ASD.jpg",
-    "https://commons.wikimedia.org/wiki/File:Buergenstockresort-seen_from_Weggis-01ASD.jpg",
-    "https://commons.wikimedia.org/wiki/File:2014-Buochs-Kath-Kirche.jpg",
-    "https://commons.wikimedia.org/wiki/File:Kirche_St._Heinrich_(Beckenried)-_MG_0928.jpg",
-    "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Pfarrkirche.jpg",
-    "https://commons.wikimedia.org/wiki/File:Emmetten_kath_Kirche_5109.jpg",
-    "https://commons.wikimedia.org/wiki/File:Emmetten_Dorfstrasse_Hotel_Engel.jpg",
-    "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Hostettli.jpg",
-    "https://commons.wikimedia.org/wiki/File:Glasi_1.jpg",
-    "https://commons.wikimedia.org/wiki/File:Dallenwil-Kirche.jpg",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Dallenwil",
-    "https://commons.wikimedia.org/wiki/File:Buergenstock-Chapel-01ASD.jpg",
-    "https://commons.wikimedia.org/wiki/File:Niederrickenbach_Sept2012_06.jpg",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Hergiswil_NW",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Ennetb%C3%BCrgen",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Oberdorf_NW",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Buochs",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Beckenried",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Emmetten",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Stansstad",
-    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Wolfenschiessen"
+  "merkmale": [
+   "Dörfer: weiss oder hell cremefarben verputzte Häuser mit grünen, rot-weiss geflammten (Nidwaldner Farben), grauen oder braunen Läden",
+   "Innerschweizer Bauernhaus: Blockbau aus dunkelbraunem, verwittertem Holz auf weiss verputztem Mauersockel, Fensterreihen mit weissen Rahmen, Klebdächer, steiles Dach mit Ründe",
+   "Holzhäuser teils mit grünen Läden und Zierfriesen (chaletartig), teils mit grau-braunem Schindelschirm",
+   "braune und rotbraune Ziegeldächer, neuere Dächer grau",
+   "Kirchen weiss mit braunem Ziegeldach, Turm mit Spitzhelm oder dunkler Zwiebelhaube"
   ]
+ },
+ "bereiche": [
+  {
+   "id": "nw_stans_dorfkern",
+   "name": "Stans Dorfkern (Dorfplatz, Schmiedgasse, Knirigasse)",
+   "mitte": [
+    46.9565,
+    8.3655
+   ],
+   "radius": 280,
+   "wand": [
+    "#f2f0eb",
+    "#eeebe4",
+    "#f4ecd6",
+    "#e8e5e0",
+    "#efe4c4",
+    "#f1ede4"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#6b6461",
+    "#8a8f92",
+    "#43666b",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8f5a46",
+    "#6c4c41",
+    "#7a5244",
+    "#5e4a42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "buero": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "wohnblock": [
+     "putz_glatt",
+     "wohnblock"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "chalet"
+    ],
+    "industrie": "putz_glatt",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "barocker Dorfplatz, nach dem Dorfbrand von 1713 neu aufgebaut",
+    "grosse weisse Giebelhäuser mit geschweiften Quergiebeln: Linde mit dunkelgrünen, Krone mit grau-braunen Läden, ein Haus mit türkisgrünen Läden",
+    "Rathaus und Regierungsgebäude weiss mit grauen Ecklisenen und Steingewänden, ohne Läden",
+    "Geschäfte und Gaststuben im Erdgeschoss, Schmiedgasse und Knirigasse mit schmalen Häuserzeilen, teils dunkle Holzobergeschosse",
+    "kleine Nebenbauten und Garagen verputzt"
+   ]
+  },
+  {
+   "id": "nw_stans",
+   "name": "Stans und Oberdorf",
+   "mitte": [
+    46.9575,
+    8.369
+   ],
+   "radius": 1500,
+   "wand": [
+    "#f1efe9",
+    "#eae6dd",
+    "#f2e8d0",
+    "#e5e2db",
+    "#dcd5c7",
+    "#efe2c3",
+    "#f0ebe1",
+    "#e8e0cf"
+   ],
+   "holz": [
+    "#5f4634",
+    "#4e3a2c",
+    "#6b5441",
+    "#776a55"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#7f5545",
+    "#6c4c41",
+    "#5f5552",
+    "#8c5a45",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Kantonshauptort in der Ebene zwischen Stanserhorn und Buochserhorn, mit Oberdorf zusammengewachsen",
+    "um den Dorfkern weiss und hell verputzte Häuser, Landsitze (Turmatt, Breitenhaus) mit Läden, dazu Wohnblöcke und Geschäftshäuser",
+    "rot-weiss geflammte Läden und rote Ründen, an Häusern der 1950er-Jahre weisse oder hellgraue Läden",
+    "dunkle Holzhäuser und Bauernhäuser mit grossen braunen Dächern am Dorfrand und in Oberdorf",
+    "Gewerbe und Pilatus-Flugzeugwerke im Norden Richtung Flugplatz Buochs"
+   ]
+  },
+  {
+   "id": "nw_hergiswil",
+   "name": "Hergiswil",
+   "mitte": [
+    46.9885,
+    8.31
+   ],
+   "radius": 1400,
+   "wand": [
+    "#efebe2",
+    "#e8dfcb",
+    "#f1efe9",
+    "#e2dccf",
+    "#ece6d8",
+    "#f2ece0"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6e5a50",
+    "#7a4f3e",
+    "#5e5450",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "chalet"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "chalet",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Seedorf am Fuss des Pilatus, eng an den Hang gebaut, zur Agglomeration Luzern gehörend: viele Villen und Wohnblöcke am Hang",
+    "um Kirche und Dorfplatz cremefarbene und weisse Putzbauten mit roten oder grünen Läden, Pfarrhelferei weiss mit grünen Läden",
+    "dunkle Holzhäuser mit grünen Läden (Chäppelimatt), uralter Blockbau Hostettli am Dorfplatz",
+    "Glasi Hergiswil am See: weisser Bau mit dunkler Holzverschalung im Giebel; am Bahnhof bunt gestrichene Gewerbebauten (blau, rot)"
+   ]
+  },
+  {
+   "id": "nw_stansstad",
+   "name": "Stansstad",
+   "mitte": [
+    46.9775,
+    8.343
+   ],
+   "radius": 1000,
+   "wand": [
+    "#efebe2",
+    "#e9e1cf",
+    "#f1efe9",
+    "#e4ddcf",
+    "#efe5c9",
+    "#dcd6ca"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6e5a50",
+    "#7a4f3e",
+    "#5e5450",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "hotel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "chalet"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "Hafenort am Übergang zum Alpnachersee, Schnitzturm aus Bruchstein an der Hafeneinfahrt",
+    "Sustgebäude weiss mit rot-weiss geflammten Läden, Hotels und Seevillen um 1900",
+    "an der Kehrsiten- und Bahnhofstrasse beige verputzte Wohnhäuser der 1950er/60er-Jahre"
+   ]
+  },
+  {
+   "id": "nw_buergenstock",
+   "name": "Bürgenstock Resort",
+   "mitte": [
+    46.9966,
+    8.379
+   ],
+   "radius": 450,
+   "wand": [
+    "#e6e0d1",
+    "#ede9df",
+    "#f0eee8",
+    "#d8d2c4",
+    "#cfc8b9"
+   ],
+   "laeden": [
+    "#8a8f92"
+   ],
+   "dach": [
+    "#474d55",
+    "#5a5e63",
+    "#6b5a50"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "hotel",
+     "hotel",
+     "putz"
+    ],
+    "altes_wohnhaus": "putz",
+    "wohnblock": "modern",
+    "buero": "modern",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Hotelsiedlung auf der Alp Tritt, hoch über dem Vierwaldstättersee",
+    "Palace Hotel (1904): cremeweisse Belle-Époque-Fassade, schiefergraues Mansarddach, Balkone mit Eisengeländern",
+    "neue Hotelbauten (2017) als helle, kubische Blöcke mit grossen Fensterflächen"
+   ]
+  },
+  {
+   "id": "nw_buochs",
+   "name": "Buochs",
+   "mitte": [
+    46.9735,
+    8.422
+   ],
+   "radius": 900,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#f2e8cf",
+    "#e4dfd6",
+    "#ddd6c9",
+    "#ebd3a0",
+    "#c06656"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#6f8796",
+    "#43666b",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#8c5a46",
+    "#6b4f42",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "chalet",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "hotel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "Seedorf in der Ebene an der Engelberger Aa, Kirche St. Martin auf dem Kirchhügel",
+    "Dorfplatz mit Hotel Krone (grau mit grau-blauen Läden, Mansarde), Seehotel Rigiblick ockergelb",
+    "dunkelbraune Holzhäuser (Blauhaus, Dorfstrasse), grau beschindelte Häuser, einzelne rot gestrichene Holzhäuser mit grünen Läden",
+    "Villen im Schweizer Holzstil: weiss mit roten Zierbalken und türkisgrünen Läden"
+   ]
+  },
+  {
+   "id": "nw_ennetbuergen",
+   "name": "Ennetbürgen",
+   "mitte": [
+    46.9865,
+    8.413
+   ],
+   "radius": 1000,
+   "wand": [
+    "#f1efe9",
+    "#ece8df",
+    "#f2e9d2",
+    "#e5e2db",
+    "#efe3c6",
+    "#e6dcc8"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#6b4f42",
+    "#5d4c45",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "chalet"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "chalet",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "Dorf am Fuss des Bürgenbergs, viele neuere Einfamilienhäuser",
+    "Dorfkern mit neugotischer Kirche (graue Hausteinlisenen, schwarzgrauer Spitzhelm) und Hotel Kreuz mit rot-weiss geflammten Läden",
+    "ältere Häuser weiss verputzt, Bauernhäuser aus dunklem Holz"
+   ]
+  },
+  {
+   "id": "nw_beckenried",
+   "name": "Beckenried",
+   "mitte": [
+    46.9665,
+    8.472
+   ],
+   "radius": 1200,
+   "wand": [
+    "#f0ede6",
+    "#ebe3d1",
+    "#f2e8cf",
+    "#e2ddd3",
+    "#e9d9b4",
+    "#ddd6c9"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6b4f42",
+    "#7a4f3e",
+    "#5d4c45",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "hotel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "langgezogenes Seedorf am Fuss der Klewenalp, Kirche St. Heinrich am Seeufer",
+    "dunkle Holzhäuser auf weissem Sockel mit weissen Fensterrahmen und roten Läden",
+    "Gasthäuser und Hotels hell beige oder weiss (Rössli), Wohnhaus Rüti als ockergelbe Villa mit grünen Läden"
+   ]
+  },
+  {
+   "id": "nw_emmetten",
+   "name": "Emmetten",
+   "mitte": [
+    46.9572,
+    8.514
+   ],
+   "radius": 900,
+   "wand": [
+    "#d8d3ca",
+    "#ebe8e1",
+    "#cfc6ba",
+    "#e6dfd0",
+    "#f0eee8",
+    "#e2ddd3"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#6e2a30",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#4f4642",
+    "#6a5a50",
+    "#6e6c6a",
+    "#7a4f3e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "schindel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "chalet"
+    ],
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ]
+   },
+   "merkmale": [
+    "Bergdorf auf einer Terrasse über dem See an der Strasse nach Seelisberg",
+    "ältere Häuser mit hellgrauem bis beigem Schindelschirm (Holz oder Eternit) über weiss verputztem Erdgeschoss",
+    "rot-weiss geflammte und weinrote Läden, z. B. am Hotel Engel an der Dorfstrasse",
+    "Pfarrkirche aus grauem Naturstein, dunkle Schiefer- und Ziegeldächer"
+   ]
+  },
+  {
+   "id": "nw_engelbergertal",
+   "name": "Engelbergertal (Büren, Dallenwil, Wolfenschiessen, Oberrickenbach)",
+   "mitte": [
+    46.912,
+    8.395
+   ],
+   "radius": 4000,
+   "wand": [
+    "#f1efe9",
+    "#ebe7de",
+    "#e5e1d8",
+    "#efe6cf",
+    "#ddd6c9"
+   ],
+   "holz": [
+    "#5a412f",
+    "#4e3a2c",
+    "#6b5441",
+    "#7a6a58",
+    "#8a7556"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a4f3e",
+    "#5d4c45",
+    "#8c5a46"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet",
+     "schindel"
+    ],
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Talboden mit Streusiedlung: viele Innerschweizer Bauernhäuser aus dunkelbraunem Holz auf weissem Sockel, Klebdächer, steile Dächer",
+    "Gasthäuser ebenfalls als dunkle Holzbauten (Kreuz Dallenwil), Herrenhäuser wie das Hechhuis in Wolfenschiessen",
+    "Kirchen weiss, Dallenwil mit roter Zwiebelhaube",
+    "neuere Häuser weiss verputzt, Ställe und Speicher aus Holz"
+   ]
+  },
+  {
+   "id": "nw_wirzweli",
+   "name": "Feriensiedlung Wirzweli",
+   "mitte": [
+    46.9125,
+    8.366
+   ],
+   "radius": 700,
+   "wand": [
+    "#ece8df",
+    "#f1efe9",
+    "#e5e1d8",
+    "#ddd6c9"
+   ],
+   "holz": [
+    "#6b4a33",
+    "#5f4634",
+    "#7a5a3e",
+    "#8a6a4a"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#5d5a58",
+    "#6e6c6a",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "chalet",
+     "putz"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "chalet",
+     "wohnblock"
+    ],
+    "buero": [
+     "chalet",
+     "buero"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Ferien- und Skisiedlung auf der Terrasse über Dallenwil",
+    "Ferienchalets der 1960er- bis 1990er-Jahre aus braunem Holz auf weissem Sockel, Alphütten und Ställe aus dunklem Holz"
+   ]
+  },
+  {
+   "id": "nw_klewenalp",
+   "name": "Klewenalp und Stockhütte",
+   "mitte": [
+    46.939,
+    8.488
+   ],
+   "radius": 1700,
+   "wand": [
+    "#ece8df",
+    "#f1efe9",
+    "#e5e1d8",
+    "#ddd6c9"
+   ],
+   "holz": [
+    "#6b4a33",
+    "#5f4634",
+    "#7a5a3e",
+    "#8a6a4a"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#5d5a58",
+    "#6e6c6a",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "chalet",
+     "putz"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "chalet",
+     "wohnblock"
+    ],
+    "buero": [
+     "chalet",
+     "buero"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Ferien- und Skigebiet über Beckenried und Emmetten",
+    "Ferienchalets aus braunem Holz auf weissem Sockel, Berggasthäuser und Alphütten aus dunklem Holz"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Pfarrkirche St. Peter und Paul, Stans",
+   "lat": 46.956904,
+   "lon": 8.365647,
+   "kgs": 4196,
+   "fassade": "kirche",
+   "wand": "#f1f0ec",
+   "laeden": null,
+   "dach": "#5e4a3e",
+   "notiz": "Frühbarocke Pfarrkirche (1641–47), weiss verputzt, Vorhalle mit drei Bögen, braunes Ziegeldach; romanischer Glockenturm aus grauem Stein mit sehr hohem, dunklem Spitzhelm. Koordinate: KGS, auf Gebäudemitte gesetzt. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04196_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Höfli (Rosenburg), Stans",
+   "lat": 46.957779,
+   "lon": 8.365327,
+   "kgs": 4195,
+   "fassade": "riegel",
+   "wand": "#f2f0ea",
+   "laeden": "#8b2e24",
+   "dach": "#9a6450",
+   "notiz": "Mittelalterlicher Wohnturm, weiss verputzt, Obergeschoss und Giebel mit rotem Fachwerk, Bogenloggien, Treppenturm mit rotem Spitzhelm. Koordinate: KGS. Spielgebäude 26x30 m (Höfli 20x26 m mit Anbau), mit ref.py gebaeude geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hoefli_Stans.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Winkelriedhaus (Lussyhaus), Stans",
+   "lat": 46.955607,
+   "lon": 8.372515,
+   "kgs": 4198,
+   "fassade": "putz_glatt",
+   "wand": "#efeeea",
+   "laeden": null,
+   "dach": "#4a3f3a",
+   "notiz": "Spätgotischer Herrensitz (16. Jh.), weiss verputzt, graue Eckquader, Bogenloggien, sehr dunkles Ziegeldach mit roten Ründen, keine Läden. Koordinate: KGS. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04198_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Krone, Dorfplatz Stans",
+   "lat": 46.956929,
+   "lon": 8.36648,
+   "kgs": 16986,
+   "fassade": "putz",
+   "wand": "#eceae6",
+   "laeden": "#6b6461",
+   "dach": "#6c4c41",
+   "notiz": "Grosses Giebelhaus am Dorfplatz (KGS B), weiss mit grauen Lisenen und grau-braunen Läden, Schriftzug HAUS KRONE, Geschäfte im Erdgeschoss. Koordinate: Kulturgüterliste Stans (Wikipedia). Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_01.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Talstation Stanserhornbahn, Stans",
+   "lat": 46.9586,
+   "lon": 8.36348,
+   "kgs": 4223,
+   "fassade": "holz_hell",
+   "wand": "#9c3a33",
+   "laeden": "#4a6c5a",
+   "dach": "#6e5f58",
+   "notiz": "Bahnhof der Stanserhornbahn von 1893 (KGS B): rot gestrichener Holzbau mit grünen Läden, Blumenbalkon, beiger Ründebogen, grüner Schriftzug STANSERHORNBAHN. Koordinate: Kulturgüterliste Stans (Wikipedia) und Wikidata. Liegt auf dem Spielgebäude (mit ref.py gebaeude geprüft).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Switzerland-03569_-_Stanserhornbahn_(23483630243).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Gasthaus Linde (Hugsches Haus), Dorfplatz Stans",
+   "lat": 46.956763,
+   "lon": 8.366321,
+   "kgs": 4210,
+   "fassade": "putz",
+   "wand": "#efeeea",
+   "laeden": "#3f5a3a",
+   "dach": "#985e4b",
+   "notiz": "Grosses weisses Giebelhaus am Dorfplatz (Dorfplatz 7, KGS B «Hugsches Haus») mit Schriftzug Gasthaus Linde, dunkelgrüne Läden, geschweifte Quergiebel, rotbraunes Ziegeldach. Koordinate: Kulturgüterliste Stans; liegt auf dem Spielgebäude 31x28 m (geprüft).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_02.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kapuzinerinnenkloster St. Klara, Stans",
+   "lat": 46.95558,
+   "lon": 8.365275,
+   "kgs": 4211,
+   "fassade": "putz",
+   "wand": "#efede8",
+   "laeden": "#7d7768",
+   "dach": "#7a5546",
+   "notiz": "Frauenkloster südlich des Dorfplatzes (KGS B): langer weisser Bau mit grau-olivfarbenen Läden, Klosterkirche mit Dachreiter und grüner Kupfer-Zwiebelhaube. Punkt liegt auf dem westlichen Klosterflügel (Spielgebäude 42x36 m, kleinstes Gebäude am Punkt; die ganze Anlage misst 102x72 m).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_Jun_2012.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Salzmagazin (Nidwaldner Museum), Stans",
+   "lat": 46.958766,
+   "lon": 8.363449,
+   "kgs": 4220,
+   "fassade": "putz",
+   "wand": "#f1f0ec",
+   "laeden": "#8b2e24",
+   "dach": "#7a5042",
+   "notiz": "Ehemaliges Salzmagazin, heute Nidwaldner Museum (KGS B): weiss verputzt, rot und rot-weiss geflammte Läden, rote Ründe am Giebel, braunes Ziegeldach. Koordinate: Wikidata/Kulturgüterliste, auf Mitte des Spielgebäudes 25x21 m gesetzt (mit ref.py gebaeude und OSM geprüft).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Salzmagazin_2014.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Sigristenhaus Hostettli, Hergiswil",
+   "lat": 46.984158,
+   "lon": 8.31098,
+   "kgs": 4185,
+   "fassade": "holz_dunkel",
+   "wand": "#6a5241",
+   "laeden": null,
+   "dach": "#6f6a62",
+   "notiz": "Mittelalterlicher Blockbau am Dorfplatz, stark verwittertes braunes Holz, kleine Fenster mit Butzenscheiben, weisser Mauersockel, flaches Tätschdach mit Steinen. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft. (10x11 m)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04185_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Nikolaus, Hergiswil",
+   "lat": 46.984017,
+   "lon": 8.310636,
+   "kgs": 4183,
+   "fassade": "kirche",
+   "wand": "#f0efea",
+   "laeden": null,
+   "dach": "#5e5450",
+   "notiz": "Pfarrkirche (KGS B), weiss, Turm mit roten Schallläden, blau-goldenen Zifferblättern und dunkler Zwiebelhaube mit Laterne, braungraues Ziegeldach. Koordinate: Kulturgüterliste Hergiswil (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:00_0050_Hergiswil_-_Kirche.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schnitzturm, Stansstad",
+   "lat": 46.980929,
+   "lon": 8.337676,
+   "kgs": 9646,
+   "fassade": "stein",
+   "wand": "#857a68",
+   "laeden": "#55595c",
+   "dach": "#857a68",
+   "notiz": "Mittelalterlicher Wehrturm am Hafen von Stansstad, grauer Bruchstein, Zinnenkranz, kleine Rundbogenfenster, kein Dach. Koordinate: KGS (Objekt Teller/Palisaden inkl. Schnitzturm) und Wikidata. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft. (8x10 m)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09646_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Palace Hotel, Bürgenstock",
+   "lat": 46.996852,
+   "lon": 8.380447,
+   "kgs": 16831,
+   "fassade": "hotel",
+   "wand": "#e6e0d1",
+   "laeden": null,
+   "dach": "#474d55",
+   "notiz": "Belle-Époque-Hotel von 1904 (KGS B 12252/16831), cremeweisse Fassade mit vielen Fenstern und Eisenbalkonen, schiefergraues Mansarddach mit Lukarnen. KGS-Punkt lag 11 m neben dem Gebäude; auf die Mitte des OSM-Umrisses (69x48 m) verschoben. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Buergenstock-Hotel_Palace-01ASD.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Martin, Buochs",
+   "lat": 46.971419,
+   "lon": 8.420552,
+   "kgs": 4161,
+   "fassade": "kirche",
+   "wand": "#efeeea",
+   "laeden": null,
+   "dach": "#6b4535",
+   "notiz": "Barocke Pfarrkirche (KGS B) auf dem Kirchhügel, weiss, rotbraunes Ziegeldach, Turm mit grünen Schallläden und dunkler Zwiebelhaube mit Laterne. KGS-Punkt lag neben der Kirche (auf einem Nebenbau); auf die Mitte des OSM-Umrisses (54x29 m) verschoben. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Buochs-Kath-Kirche.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Heinrich, Beckenried",
+   "lat": 46.966,
+   "lon": 8.475785,
+   "kgs": 4151,
+   "fassade": "kirche",
+   "wand": "#eeeee9",
+   "laeden": null,
+   "dach": "#7a4a3e",
+   "notiz": "Pfarrkirche am Seeufer (KGS B), weiss mit grauen Lisenen und Rundfenstern, rotbraunes Ziegeldach, Turm mit dunkler Zwiebelhaube. Koordinate: Kulturgüterliste Beckenried (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirche_St._Heinrich_(Beckenried)-_MG_0928.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Anton, Ennetbürgen",
+   "lat": 46.984872,
+   "lon": 8.414406,
+   "kgs": 4174,
+   "fassade": "kirche",
+   "wand": "#ece8df",
+   "laeden": null,
+   "dach": "#3f3a38",
+   "notiz": "Neugotische Kirche (KGS B), weiss mit grauen Hausteinlisenen und Strebepfeilern, Turm aus grauem Haustein mit hohem schwarzgrauem Spitzhelm, dunkles Schieferdach. Koordinate: Kulturgüterliste Ennetbürgen (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Pfarrkirche.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Jakob und Theresia, Emmetten",
+   "lat": 46.956672,
+   "lon": 8.519041,
+   "kgs": 16852,
+   "fassade": "stein",
+   "wand": "#7a7264",
+   "laeden": "#55595c",
+   "dach": "#6e4a3b",
+   "notiz": "Pfarrkirche (KGS B) aus grauem, grob behauenem Naturstein, Turm mit schiefergrauem Pyramidendach, braunes Ziegeldach, auf Mauersockel über dem Dorf. Koordinate: Kulturgüterliste Emmetten (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Emmetten_kath_Kirche_5109.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Hostettli, Oberdorf",
+   "lat": 46.953671,
+   "lon": 8.378249,
+   "kgs": 4188,
+   "fassade": "schindel",
+   "wand": "#5c4f47",
+   "laeden": null,
+   "dach": "#8a5a46",
+   "notiz": "Innerschweizer Bauernhaus (KGS B) mit Schindelschirm aus dunkel verwitterten Holzschindeln, Fensterreihen mit braunen Rahmen, Klebdächer mit Ziegeln, weisser Mauersockel. Koordinate: Kulturgüterliste Oberdorf (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Hostettli.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarrkirche St. Laurentius, Dallenwil",
+   "lat": 46.924101,
+   "lon": 8.390285,
+   "kgs": 4166,
+   "fassade": "kirche",
+   "wand": "#f0efeb",
+   "laeden": null,
+   "dach": "#835a46",
+   "notiz": "Barocke Pfarrkirche (KGS B) im Engelbergertal, weiss mit grauen Ecklisenen und Rundfenstern, rotbraunes Ziegeldach, weisser Turm mit auffälliger roter Zwiebelhaube. Koordinate: Kulturgüterliste Dallenwil (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dallenwil-Kirche.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hechhuis (Höchhuis, Lussyhaus), Wolfenschiessen",
+   "lat": 46.901689,
+   "lon": 8.390689,
+   "kgs": 4232,
+   "fassade": "holz_dunkel",
+   "wand": "#5e4a36",
+   "laeden": null,
+   "dach": "#765d4a",
+   "notiz": "Herrenhaus aus dem 16. Jahrhundert: dunkler Blockbau mit Klebdächern, Zierfriesen und Fensterreihen, weisser Mauersockel, steiles Ziegeldach mit Dachreiter und Spitzhelm. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04232_0009.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bauernhaus Grossitz, Wolfenschiessen",
+   "lat": 46.905332,
+   "lon": 8.39502,
+   "kgs": 4230,
+   "fassade": "holz_dunkel",
+   "wand": "#8c7d5c",
+   "laeden": null,
+   "dach": "#9a7560",
+   "notiz": "Bauernhaus aus hell verwittertem Holz mit Klebdächern und Laube, breites braunes Ziegeldach. Koordinate: KGS. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04230_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bauernhaus Unteres Brunnifeld, Wolfenschiessen",
+   "lat": 46.903648,
+   "lon": 8.394224,
+   "kgs": 4231,
+   "fassade": "holz_dunkel",
+   "wand": "#74695a",
+   "laeden": null,
+   "dach": "#77705e",
+   "notiz": "Bauernhaus, grau-braun verwitterter Blockbau mit Klebdächern und Zierfriesen, weisser Mauersockel, Blumen an den Fensterbänken. KGS-Punkt lag knapp neben dem Haus; auf die Mitte des OSM-Umrisses (14x14 m) gesetzt. Ort noch ohne Spielgebäude.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04231_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Glasi Hergiswil",
+   "lat": 46.982209,
+   "lon": 8.31179,
+   "kgs": 4181,
+   "fassade": "putz_glatt",
+   "wand": "#efeee9",
+   "laeden": null,
+   "dach": "#7a4a3a",
+   "notiz": "Glashütte am See (seit 1817, KGS B): weiss verputzter Hauptbau mit dunkelbraun verschaltem Giebel, braune Fensterrahmen, grosses rundes Glasi-Schild, rotbraunes Ziegeldach. Koordinate: Kulturgüterliste Hergiswil (Wikipedia) und Wikidata. Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. Punkt liegt im OSM-Umriss 47x45 m neben dem Glasi-Werkbau; welcher Bau der historische ist, nicht sicher.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glasi_1.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wallfahrtskirche Maria-Rickenbach, Niederrickenbach",
+   "lat": 46.926671,
+   "lon": 8.426704,
+   "kgs": 4190,
+   "fassade": "kirche",
+   "wand": "#efeeea",
+   "laeden": null,
+   "dach": "#7e6456",
+   "notiz": "Wallfahrtskirche (KGS B) auf der Bergterrasse, weiss verputzt, braunrotes Ziegeldach, weisser Turm mit Zifferblättern, Giebeln und schiefergrauem Spitzhelm. Koordinate: Kulturgüterliste Oberdorf (Wikipedia). Ort noch ohne Spielgebäude: Koordinate aus Quelle, später prüfen. OSM-Umriss geprüft.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Niederrickenbach_Sept2012_06.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Wohnhaus Hofstatt im Dörfli, Wolfenschiessen",
+   "lat": 46.897127,
+   "lon": 8.391829,
+   "kgs": 10123,
+   "fassade": "chalet",
+   "wand": "#86603f",
+   "laeden": "#3f5a3a",
+   "dach": "#6e5f58",
+   "notiz": "Holzhaus (KGS A) auf hohem weissem Mauersockel: braune Blockwände mit Zierfriesen und Klebdächern, grüne Läden, Laube mit Aussentreppe. Koordinate: KGS (Dörfli 9), liegt im OSM-Umriss 16x22 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hofstatt_im_D%C3%B6rfli_Wolfenschiessen_Jun_2012.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Seehotel Rigiblick, Buochs",
+   "lat": 46.975259,
+   "lon": 8.425521,
+   "kgs": 4164,
+   "fassade": "hotel",
+   "wand": "#ecc88c",
+   "laeden": null,
+   "dach": "#6b4e44",
+   "notiz": "Jugendstil-Seehotel am Quai (KGS B): ockergelb mit weissen Fenstergewänden, geschweifte Giebel, Ecktürmchen mit rotem Helm, Balkone. Koordinate: Kulturgüterliste Buochs/Wikidata, liegt im OSM-Umriss 34x34 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Buochs-Rigiblick.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hotel Krone, Dorfplatz Buochs",
+   "lat": 46.97342,
+   "lon": 8.4207,
+   "kgs": 4160,
+   "fassade": "putz",
+   "wand": "#c9ccca",
+   "laeden": "#6f8796",
+   "dach": "#5a5e63",
+   "notiz": "Grosses Hotel am Dorfplatz (KGS B): hellgrau verputzt, grau-blaue Läden, Mansarddach mit Lukarnen, seitlich Holzbalkone mit Laubsägezier. Koordinate: Kulturgüterliste Buochs; liegt im OSM-Umriss «Dorfplatz 2», der Nachbarumriss «Krone» (Dorfplatz 2a) ist 11 m entfernt – welcher Bau das Hotel ist, unsicher. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Krone_Buochs.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Haus am Fruomattliplatz, Buochs",
+   "lat": 46.972086,
+   "lon": 8.42119,
+   "kgs": 16839,
+   "fassade": "chalet",
+   "wand": "#b5584a",
+   "laeden": "#3f5a3a",
+   "dach": "#7a4f3e",
+   "notiz": "Wohnhaus (KGS B, Dorfstrasse 13): rot gestrichene Holzfassade mit grünen Läden und Fensterreihen, weiss verputzter Sockel, Quergiebel. Koordinate: Kulturgüterliste Buochs, liegt im OSM-Umriss 25x20 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_am_Fruomattliplatz,_Buochs_NW_20241105-jag9889.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Herrensitz Ennerberg, Buochs",
+   "lat": 46.96566,
+   "lon": 8.4017,
+   "kgs": 4157,
+   "fassade": "putz",
+   "wand": "#f2f1ec",
+   "laeden": "#4f5a42",
+   "dach": "#8a4f3e",
+   "notiz": "Barocker Herrensitz mit Loretokapelle (KGS B): weiss verputzt, Erdgeschoss hellgelb, dunkel graugrüne Läden, steiles rotbraunes Krüppelwalmdach mit Ochsenauge im Giebel. Koordinate: Kulturgüterliste Buochs, liegt im OSM-Umriss 18x17 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Buochs-Herrensitz-Ennerberg.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hotel Villa Honegg, Ennetbürgen",
+   "lat": 46.994707,
+   "lon": 8.402987,
+   "kgs": 16863,
+   "fassade": "hotel",
+   "wand": "#ddcfb6",
+   "laeden": null,
+   "dach": "#5a4a44",
+   "notiz": "Belle-Époque-Hotel (1905) am Bürgenberg (KGS B): hell beige, viele Fenster, Balkone und Veranda, Schriftzug HOTEL VILLA HONEGG, dunkles Walmdach mit Quergiebeln. Koordinate: Kulturgüterliste Ennetbürgen, liegt im OSM-Umriss 25x38 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Honegg.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Sustgebäude, Stansstad",
+   "lat": 46.979725,
+   "lon": 8.337103,
+   "kgs": 17014,
+   "fassade": "putz",
+   "wand": "#efede8",
+   "laeden": "#8b2e24",
+   "dach": "#6e5246",
+   "notiz": "Ehemaliges Sustgebäude am Dorfplatz (KGS B): weiss verputzt mit grauen Ecklisenen, rot-weiss geflammte Läden (Nidwaldner Farben), Krüppelwalmdach mit Ründe. Koordinate: Kulturgüterliste Stansstad, liegt im OSM-Umriss «Sust» 19x27 m. Ort noch ohne Spielgebäude.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sustgeb%C3%A4ude,_Stansstad_NW_20241105-jag9889.jpg",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos der A-Objekte 4185, 4195, 4196, 4197, 4198, 4224, 4230, 4231, 4232, 9643, 9646, 9741, 11749)",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_im_Kanton_Nidwalden",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Stans",
+  "https://de.wikipedia.org/wiki/Stans",
+  "https://de.wikipedia.org/wiki/B%C3%BCrgenstock",
+  "https://de.wikipedia.org/wiki/Kanton_Nidwalden",
+  "https://commons.wikimedia.org/wiki/Category:Old_city_of_Stans",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_03.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_04.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Stans_Jun_2012.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stans_Dorfplatz.JPG",
+  "https://commons.wikimedia.org/wiki/File:Stans_dorfkern_thm.JPG",
+  "https://commons.wikimedia.org/wiki/File:Ortsmitte_Stans.JPG",
+  "https://commons.wikimedia.org/wiki/File:20180617_Stans_4690_(48401441956).jpg",
+  "https://commons.wikimedia.org/wiki/File:Rathaus_Stans.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hoefli_Stans.jpg",
+  "https://commons.wikimedia.org/wiki/File:Switzerland-03569_-_Stanserhornbahn_(23483630243).jpg",
+  "https://commons.wikimedia.org/wiki/File:00_0050_Hergiswil_-_Kirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bunte_Geb%C3%A4ude_am_Bahnhof_Hergiswil_(2014).jpg",
+  "https://commons.wikimedia.org/wiki/File:Buergenstock-Hotel_Palace-01ASD.jpg",
+  "https://commons.wikimedia.org/wiki/File:Buergenstockresort-seen_from_Weggis-01ASD.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Kath-Kirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Kirche_St._Heinrich_(Beckenried)-_MG_0928.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Pfarrkirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Emmetten_kath_Kirche_5109.jpg",
+  "https://commons.wikimedia.org/wiki/File:Emmetten_Dorfstrasse_Hotel_Engel.jpg",
+  "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Hostettli.jpg",
+  "https://commons.wikimedia.org/wiki/File:Glasi_1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dallenwil-Kirche.jpg",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Dallenwil",
+  "https://commons.wikimedia.org/wiki/File:Buergenstock-Chapel-01ASD.jpg",
+  "https://commons.wikimedia.org/wiki/File:Niederrickenbach_Sept2012_06.jpg",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Hergiswil_NW",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Ennetb%C3%BCrgen",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Oberdorf_NW",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Buochs",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Beckenried",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Emmetten",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Stansstad",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Wolfenschiessen",
+  "https://commons.wikimedia.org/wiki/File:Salzmagazin_2014.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stans-St-Fidelis.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stans-Kapuzinerkloster.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hofstatt_im_D%C3%B6rfli_Wolfenschiessen_Jun_2012.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Rigiblick.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hotel_Krone_Buochs.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_am_Fruomattliplatz,_Buochs_NW_20241105-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Herrensitz-Ennerberg.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Honegg.jpg",
+  "https://commons.wikimedia.org/wiki/File:Sustgeb%C3%A4ude,_Stansstad_NW_20241105-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_Ch%C3%A4ppelimatt,_Hergiswil_NW_20241105-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dallenwil-Kreuz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dallenwil_dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Wolfenschiessen,_Switzerland_-_panoramio_(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Bauernhaus-Hofstatt-S.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_Windleten_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:6477_-_Stansstad_-_Kehrsitenstrasse_at_Dortstrasse.JPG",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Dorfstrasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Beckenriedstrasse-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Beckenriedstrasse-4.jpg",
+  "https://commons.wikimedia.org/wiki/File:2014-Buochs-Blauhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Ennetbuergen-Dorfkern.jpg",
+  "https://commons.wikimedia.org/wiki/File:2008-Beckenried-Wohnhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2008-Beckenried-Roessli.jpg",
+  "https://commons.wikimedia.org/wiki/File:Wohnhaus_R%C3%BCti,_Beckenried_NW_20260304-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfstrasse_Emmetten.jpg",
+  "https://commons.wikimedia.org/wiki/File:Pfarrhelferei,_Hergiswil_NW_20241105-jag9889.jpg",
+  "https://www.openstreetmap.org (Gebäudeumrisse zur Prüfung der Koordinaten, ODbL)"
+ ]
 }

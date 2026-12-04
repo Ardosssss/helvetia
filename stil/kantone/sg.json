@@ -59,13 +59,17 @@
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
-   "industrie": "industrie",
+   "industrie": [
+    "industrie",
+    "industrie",
+    "fabrik"
+   ],
    "scheune": "scheune"
   },
   "merkmale": [
-   "Fürstenland, Rheintal und Linthgebiet: viele Riegelbauten (weiss, rotbraune Balken) wie im Thurgau",
-   "Bauernhäuser mit Schindel- oder Täferschirm, hell gestrichen oder rotbraun, lange Fensterreihen",
-   "weiss bis cremefarben verputzte Häuser mit grünen oder roten Läden",
+   "gilt v. a. für Rorschach und Bodenseeufer, Stadtrand von St. Gallen und die Hügeldörfer gegen das Appenzellerland",
+   "Riegelbauten (weiss, rotbraune Balken) wie im Thurgau, daneben weiss bis cremefarben verputzte Häuser mit grünen oder roten Läden",
+   "Bauernhäuser mit Schindel- oder Täferschirm, weiss oder hell gestrichen, lange Fensterreihen",
    "steile Satteldächer, rote Biberschwanzziegel, im Berggebiet Eternit",
    "Textilindustrie: Stickereifabriken des 19./20. Jh."
   ]
@@ -92,21 +96,30 @@
    ],
    "laeden": [
     "#3f5a3a",
+    "#4d6f80",
     "#8b2e24",
     "#7a8a96"
    ],
    "dach": [
+    "#9c5a44",
     "#8a5a46",
+    "#b06a50",
     "#7a5a4c",
-    "#6f5f58",
-    "#94705e"
+    "#6f5f58"
    ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "riegel"
+    ],
     "altstadt": [
      "altstadt",
      "altstadt",
-     "bemalt"
+     "altstadt",
+     "bemalt",
+     "riegel"
     ],
     "holzhaus": "altstadt",
     "wohnblock": "altstadt",
@@ -119,17 +132,19 @@
     "Erkerstadt: über 100 kunstvoll geschnitzte und bemalte Erker (Pelikan, Kamel, Greif)",
     "schmale 4- bis 5-geschossige Bürgerhäuser mit Ladengeschoss in Gallusstrasse, Spisergasse, Multergasse",
     "Pastellputz: weiss, ocker, rosa, hellgrün, hellblau",
-    "Stiftsbezirk (UNESCO) mit barocker Kathedrale"
+    "Stiftsbezirk (UNESCO) mit barocker Kathedrale",
+    "Riegelhäuser mit roten, braunen oder blau-schwarzen Balken zwischen den Putzbauten (Gallusstrasse, Spisergasse, Schmiedgasse)",
+    "orange-rote Biberschwanzdächer mit Lukarnen, Läden grün, blaugrün oder rot"
    ]
   },
   {
    "id": "sg_stadt",
-   "name": "Stadt St. Gallen (Quartiere der Stickereiblüte)",
+   "name": "Stadt St. Gallen (Quartiere von Bruggen bis Neudorf)",
    "mitte": [
-    47.428,
-    9.375
+    47.425,
+    9.368
    ],
-   "radius": 2000,
+   "radius": 3500,
    "wand": [
     "#ebe6da",
     "#e3dac6",
@@ -162,7 +177,11 @@
      "schindel"
     ],
     "wohnblock": "wohnblock",
-    "buero": "buero",
+    "buero": [
+     "buero",
+     "buero",
+     "gruenderzeit"
+    ],
     "industrie": [
      "industrie",
      "fabrik"
@@ -190,7 +209,9 @@
     "#e2c8b8",
     "#dcdcd2",
     "#ebdfc4",
-    "#d2d9c8"
+    "#d2d9c8",
+    "#ecd9a0",
+    "#cfdcb8"
    ],
    "laeden": [
     "#3f5a3a",
@@ -205,11 +226,14 @@
    "fassaden": {
     "altes_wohnhaus": [
      "altstadt",
+     "laube",
      "riegel"
     ],
     "altstadt": [
      "altstadt",
      "altstadt",
+     "laube",
+     "laube",
      "riegel"
     ],
     "holzhaus": "riegel",
@@ -219,9 +243,10 @@
    },
    "merkmale": [
     "äbtische Residenzstadt auf dem Hügel, Hof zu Wil",
-    "Marktgasse mit giebelständigen, farbig verputzten Häusern, einzelne Riegelbauten"
+    "Marktgasse mit Laubengängen auf grauen Steinsäulen unter giebelständigen Häusern: weiss, creme, gelb, rosa, hellgrün, einzelne Riegelbauten",
+    "Baronenhaus mit Stuckrahmen, Häuser weiss, creme, ocker und rosa"
    ],
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "id": "sg_rapperswil_altstadt",
@@ -276,13 +301,13 @@
     47.215,
     9.28
    ],
-   "radius": 6500,
+   "radius": 7000,
    "wand": [
-    "#9a6a58",
-    "#a8786a",
     "#e9e3d3",
-    "#8a5c4c",
+    "#9a6a58",
     "#f0ece2",
+    "#a8786a",
+    "#8a5c4c",
     "#b4aea2",
     "#6e4a3c"
    ],
@@ -326,16 +351,21 @@
     "alte Blockbauten dunkel verwittert (Zwingli-Geburtshaus Wildhaus)",
     "Streusiedlung mit Ställen, Eternit- und Blechdächer"
    ],
-   "sicherheit": "mittel"
+   "sicherheit": "mittel",
+   "stein": [
+    "#b4aea2",
+    "#a8a294",
+    "#c2bcae"
+   ]
   },
   {
    "id": "sg_toggenburg",
-   "name": "Mittel- und Neutoggenburg (Wattwil, Lichtensteig, Ebnat-Kappel, Bütschwil, Neckertal)",
+   "name": "Mittel- und Neutoggenburg (Wattwil, Lichtensteig, Ebnat-Kappel, Krummenau, Bütschwil, Mosnang, Neckertal)",
    "mitte": [
-    47.31,
-    9.1
+    47.3,
+    9.11
    ],
-   "radius": 7500,
+   "radius": 8500,
    "wand": [
     "#e9e3d3",
     "#9a6a58",
@@ -347,8 +377,8 @@
    ],
    "laeden": [
     "#4f6b4a",
-    "#3f5a3a",
-    "#8b2e24"
+    "#8b2e24",
+    "#3f5a3a"
    ],
    "dach": [
     "#7d8286",
@@ -366,6 +396,8 @@
     "altstadt": [
      "putz",
      "altstadt",
+     "altstadt",
+     "laube",
      "schindel"
     ],
     "holzhaus": [
@@ -379,22 +411,29 @@
    "merkmale": [
     "Toggenburger Häuser mit Schindel- oder Täferschirm, rotbraun oder hell gestrichen, Fensterreihen",
     "Textildörfer mit Fabrikantenvillen und Kosthäusern (Wattwil, Ebnat-Kappel)",
-    "Städtchen Lichtensteig mit Bürgerhäusern"
+    "Städtchen Lichtensteig mit Bürgerhäusern und Laubengängen an der Hauptgasse",
+    "Neckertal und Unteres Toggenburg: weiss gestrichene Täfer- und Schindelhäuser mit geschweiften Giebeln (Brunnadern)"
    ],
    "holz": [
     "#7a4f42",
     "#8a6a4c",
     "#6e4a3c"
-   ]
+   ],
+   "stein": [
+    "#b4aea2",
+    "#c2bcae",
+    "#a8a294"
+   ],
+   "sicherheit": "mittel"
   },
   {
    "id": "sg_sarganserland",
-   "name": "Sarganserland und Walensee (Sargans, Mels, Flums, Walenstadt)",
+   "name": "Sarganserland und Walensee (Sargans, Mels, Flums, Walenstadt, Bad Ragaz, Pfäfers, Taminatal, Quarten)",
    "mitte": [
-    47.07,
-    9.38
+    47.03,
+    9.36
    ],
-   "radius": 8000,
+   "radius": 16000,
    "wand": [
     "#efebe2",
     "#e6dfcf",
@@ -439,10 +478,15 @@
    },
    "merkmale": [
     "weiss verputzte Steinhäuser mit Satteldach, Bündner Einfluss",
-    "Holzhäuser (Strickbau) dunkel verwittert, in Seitentälern",
-    "Burgen und Schlösser (Sargans) über den Dörfern"
+    "Bauernhäuser mit Bruchstein-Erdgeschoss und dunkel verwittertem Strickbau darüber (Flums, Mels, Weisstannental)",
+    "Burgen und Schlösser (Sargans, Gräpplang) über den Dörfern, Kurort Bad Ragaz mit Hotelbauten"
    ],
-   "sicherheit": "mittel"
+   "sicherheit": "mittel",
+   "stein": [
+    "#b5ab9a",
+    "#a39b8c",
+    "#c4bcac"
+   ]
   },
   {
    "id": "sg_werdenberg",
@@ -493,6 +537,251 @@
     "#6a4030",
     "#5e4434"
    ]
+  },
+  {
+   "id": "sg_rheintal",
+   "name": "St. Galler Rheintal (Altstätten, Berneck, Balgach, Marbach, Oberriet, Au, Rheineck, Thal)",
+   "mitte": [
+    47.37,
+    9.58
+   ],
+   "radius": 11000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#e8dcc0",
+    "#dedbd2",
+    "#e2b9a6",
+    "#ecdcbc",
+    "#d6d2c6",
+    "#a8574a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#3f5a3a",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#94604a",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel",
+     "schindel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "laube",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "schindel",
+     "schindel",
+     "holz_hell"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Weinbaudörfer am Hang (Berneck, Balgach, Marbach, Thal) und Rheineck mit Riegelhäusern: rote, braune oder graublaue Balken",
+    "Altstätten: Marktgasse mit Bogengängen, Bürgerhäuser weiss, creme und lachsrosa, daneben rot gestrichene Täferhäuser",
+    "weiss gestrichene Giebelhäuser mit Täfer oder Schindeln wie im Appenzellerland, Fensterreihen",
+    "steile Ziegeldächer, Ställe aus naturbelassenem Holz"
+   ],
+   "sicherheit": "mittel",
+   "holz": [
+    "#9a7b58",
+    "#8a6a4c",
+    "#7a5a44"
+   ]
+  },
+  {
+   "id": "sg_werdenberg_land",
+   "name": "Werdenberg (Buchs, Grabs, Gams, Sevelen, Sennwald)",
+   "mitte": [
+    47.185,
+    9.465
+   ],
+   "radius": 9000,
+   "wand": [
+    "#efebe2",
+    "#7a4f42",
+    "#e6dfcf",
+    "#c2c4c2",
+    "#6b5440",
+    "#ebe0c4",
+    "#dcd5c4",
+    "#8a6a4c"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a5a46",
+    "#6e6a66",
+    "#94705e"
+   ],
+   "holz": [
+    "#7a4f42",
+    "#6b5440",
+    "#5e4434"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Strickbauten über gemauertem, weiss gekalktem Sockel, Holz rotbraun bis dunkel verwittert (Werdenberg, Grabs)",
+    "stattliche weiss verputzte Steinhäuser der Viehzüchter (Grabser Berg, Gams, Sennwald, Wartau)",
+    "Giebelhäuser mit hellgrau oder weiss gestrichenem Täfer (Gams, Gasenzen)",
+    "Streusiedlung am Hang mit Ställen, viele dunkle Dächer"
+   ],
+   "sicherheit": "mittel",
+   "stein": [
+    "#bdb5a5",
+    "#a8a090",
+    "#cdc6b6"
+   ]
+  },
+  {
+   "id": "sg_fuerstenland",
+   "name": "Fürstenland und Untertoggenburg (Gossau, Flawil, Uzwil, Wil, Kirchberg, Waldkirch)",
+   "mitte": [
+    47.44,
+    9.16
+   ],
+   "radius": 11000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#e6dcc4",
+    "#dedbd2",
+    "#ede0bd",
+    "#e7d3c6",
+    "#d4cfc2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#94604a",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "altstadt",
+     "riegel"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "riegel",
+     "schindel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Thurgauer Art: Riegelbauernhäuser mit rotbraunem Fachwerk, Vielzweckbauten mit angebauter Scheune",
+    "weiss bis cremefarben verputzte Häuser mit grünen Läden, Textil- und Stickereidörfer (Flawil, Uzwil)",
+    "vereinzelt rot gestrichene Täferhäuser mit geschweiftem Giebel (Kommandantenhaus Flawil)"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sg_see_gaster",
+   "name": "See-Gaster und Linthgebiet (Rapperswil-Jona, Eschenbach, Uznach, Kaltbrunn, Benken, Schänis, Weesen, Amden)",
+   "mitte": [
+    47.18,
+    8.98
+   ],
+   "radius": 14000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#e6dcc4",
+    "#dedbd2",
+    "#ede0bd",
+    "#e7d3c6",
+    "#8a6a4c"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4a35",
+    "#6a5a52",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "altstadt",
+     "riegel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "riegel",
+     "holz_hell",
+     "holz_dunkel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Kleinstädtchen Uznach und Kirchdörfer: weiss verputzte Giebelhäuser mit grünen Läden, dunkelbraune Ziegeldächer",
+    "Zürichsee-Ufer (Jona, Schmerikon): verputzte Wohnhäuser und Riegelbauten",
+    "Linthebene und Gaster: Bauernhäuser mit Täfer- oder Schindelschirm",
+    "Amden und Berggebiet: dunkle Holzhäuser"
+   ],
+   "sicherheit": "tief"
   }
  ],
  "wahrzeichen": [
@@ -590,20 +879,20 @@
    "wand": "#f0eee8",
    "laeden": null,
    "dach": "#7a5a4c",
-   "notiz": "Bürgerhaus mit prächtigem, grau und golden gefasstem Holzerker mit Figurenschmuck",
+   "notiz": "Bürgerhaus mit prächtigem, grau und golden gefasstem Holzerker mit Figurenschmuck; im Spiel 22x23-m-Bau, evtl. mit Nachbarhaus zusammengefasst",
    "foto": "https://commons.wikimedia.org/wiki/File:St_Gallen_Kugelgasse_8_Zur_Kugel_Erker_01.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Haus zum Goldenen Apfel",
-   "lat": 47.424802,
-   "lon": 9.375661,
+   "lat": 47.424873,
+   "lon": 9.375613,
    "kgs": 8322,
    "fassade": "altstadt",
-   "wand": "#cfcbc3",
+   "wand": "#d8d2c8",
    "laeden": null,
    "dach": "#6f5a50",
-   "notiz": "barockes Bürgerhaus, hellgrauer Verputz, Sandsteinportal mit Wappenkartusche",
+   "notiz": "barockes Bürgerhaus, hellgrauer Verputz, Sandsteinportal mit Wappenkartusche; Hinterlauben 8, Nachbarhäuser im Spiel getrennt",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08322_0001.jpg",
    "sicherheit": "mittel"
   },
@@ -684,6 +973,196 @@
    "notiz": "1963 von Förderer/Otto/Zwimpfer, Sichtbeton auf Stützen, Fensterbänder, Flachdach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08331_0006.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Rapperswil",
+   "lat": 47.227326,
+   "lon": 8.81567,
+   "kgs": 8234,
+   "fassade": "stein",
+   "wand": "#b5a894",
+   "laeden": null,
+   "dach": "#6e5a4c",
+   "notiz": "Burg aus grauem Bruchstein über der Altstadt, drei Türme, braunes Ziegeldach (kein Detailgebiet, Punkt aus KGS)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08234_0013.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Rapperswil",
+   "lat": 47.226311,
+   "lon": 8.816291,
+   "kgs": 8233,
+   "fassade": "altstadt",
+   "wand": "#dcd8ce",
+   "laeden": null,
+   "dach": "#6a5a52",
+   "notiz": "spätgotisch, hellgrau verputzt mit gemaltem Wappenfries, hohes Walmdach mit Treppentürmchen (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08233_0007.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hof zu Wil",
+   "lat": 47.467609,
+   "lon": 9.049971,
+   "kgs": 8414,
+   "fassade": "putz_glatt",
+   "wand": "#e9e8e4",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "äbtische Residenz, grosser weiss verputzter Giebelbau mit gemalten Wappen, steiles Ziegeldach (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08414_0004.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Baronenhaus Wil",
+   "lat": 47.467304,
+   "lon": 9.049935,
+   "kgs": 8413,
+   "fassade": "laube",
+   "wand": "#e6dcc4",
+   "laeden": null,
+   "dach": "#6a5f58",
+   "notiz": "Barockpalais 1795, hell mit rosa-ockerfarbenen Stuckrahmen, Arkaden im Erdgeschoss, Mansarddach (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08413_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kornhaus Rorschach",
+   "lat": 47.479202,
+   "lon": 9.49172,
+   "kgs": 8259,
+   "fassade": "putz_glatt",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#5f5a56",
+   "notiz": "barockes Kornhaus 1746-49 am Hafen, weiss, Mittelrisalit mit Giebel, dunkles Walmdach (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08259_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Werdenberg",
+   "lat": 47.168367,
+   "lon": 9.461649,
+   "kgs": 8149,
+   "fassade": "putz",
+   "wand": "#ece2d2",
+   "laeden": "#8b2e24",
+   "dach": "#7a5444",
+   "notiz": "weiss verputztes Schloss mit Bergfried über dem Städtchen, rot-weiss geflammte Läden (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08149_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Schloss Sargans",
+   "lat": 47.050274,
+   "lon": 9.437181,
+   "kgs": 8270,
+   "fassade": "stein",
+   "wand": "#a09888",
+   "laeden": null,
+   "dach": "#6a5c50",
+   "notiz": "Burg mit grauem Bruchstein-Bergfried und Palas (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08270_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Lokremise St. Gallen",
+   "lat": 47.421748,
+   "lon": 9.365661,
+   "kgs": 9511,
+   "fassade": "fabrik",
+   "wand": "#bcae8e",
+   "laeden": null,
+   "dach": "#6e6a64",
+   "notiz": "Ringlokschuppen 1903-1911, heute Kulturzentrum: ockergrau verputzt, Pilaster, grosse Sprossenfenster, flache Dächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09511_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Synagoge St. Gallen",
+   "lat": 47.422305,
+   "lon": 9.372694,
+   "kgs": 8345,
+   "fassade": "kirche",
+   "wand": "#ddd2c8",
+   "laeden": null,
+   "dach": "#5e7466",
+   "notiz": "1881 im maurischen Stil: heller Verputz mit rotbraunen Bändern, Rosette, kleine grüne Kuppeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08345_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Textilmuseum St. Gallen",
+   "lat": 47.42342,
+   "lon": 9.37362,
+   "fassade": "gruenderzeit",
+   "wand": "#a8735e",
+   "laeden": null,
+   "dach": "#5f5d5a",
+   "notiz": "1886 Neurenaissance, rotbraune Fassade mit hellen Gesimsen, Eckbau an der Vadianstrasse",
+   "foto": "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Textilmuseum_img1.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum Pelikan",
+   "lat": 47.424021,
+   "lon": 9.37607,
+   "fassade": "bemalt",
+   "wand": "#efefeb",
+   "laeden": null,
+   "dach": "#8a5a46",
+   "notiz": "Schmiedgasse 15, 1707: weisses Bürgerhaus mit zweigeschossigem, grau-weiss gefasstem Prunkerker",
+   "foto": "https://commons.wikimedia.org/wiki/File:St_Gallen_Haus_zum_Pelikan_01.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum grünen Hof",
+   "lat": 47.422794,
+   "lon": 9.375761,
+   "fassade": "riegel",
+   "wand": "#eeece6",
+   "laeden": "#4f6b4a",
+   "dach": "#8a5a46",
+   "notiz": "Riegelbau mit dunkelbraunem Fachwerk über verputztem Erdgeschoss, grünes Erkertürmchen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_zum_gr%C3%BCnen_Hof_St._Gallen.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schlössli am Spisertor",
+   "lat": 47.424374,
+   "lon": 9.379047,
+   "fassade": "altstadt",
+   "wand": "#eeeeea",
+   "laeden": null,
+   "dach": "#9a5a44",
+   "notiz": "Spisergasse 42, um 1590: weiss verputzt, Treppengiebel und runde Ecktürme mit roten Kegeldächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Schl%C3%B6ssli_Spisertor.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zwingli-Geburtshaus",
+   "lat": 47.200987,
+   "lon": 9.340028,
+   "kgs": 8422,
+   "fassade": "holz_dunkel",
+   "wand": "#5e4a3c",
+   "laeden": null,
+   "dach": "#6a5f58",
+   "notiz": "Wildhaus, Blockbau um 1450: dunkel verwittertes Holz, flaches Satteldach, kleine Fensterreihen (kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08422_0004.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus zur Hechel",
+   "lat": 47.424923,
+   "lon": 9.379669,
+   "fassade": "riegel",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "Riegelbau mit grauem Fachwerk über verputztem Erdgeschoss, Eckerker mit grünem Spitzhelm (heute Kantiheim)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_zur_Hechel_-_Kantiheim,_St._Gallen.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -698,6 +1177,25 @@
   "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8297, 8322, 8331, 8354, 8995, nur als Referenz angesehen)",
   "https://query.wikidata.org/ (Koordinaten der Bauten in St. Gallen, Wil, Rapperswil, Werdenberg)",
   "https://commons.wikimedia.org/wiki/File:2011-08-04_10-05-46_Switzerland_Unterwasser.jpg",
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8422 Wildhaus, 8233 Rathaus Rapperswil, 8414 Hof zu Wil, 17248 Werdenberg)"
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8422 Wildhaus, 8233 Rathaus Rapperswil, 8414 Hof zu Wil, 17248 Werdenberg)",
+  "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Textilmuseum_img1.jpg",
+  "https://commons.wikimedia.org/wiki/File:St_Gallen_Haus_zum_Pelikan_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_zum_gr%C3%BCnen_Hof_St._Gallen.jpg",
+  "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Schl%C3%B6ssli_Spisertor.jpg",
+  "https://commons.wikimedia.org/wiki/File:Altst%C3%A4tten_Stadt_2023_2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Altst%C3%A4tten_SG1.JPG",
+  "https://commons.wikimedia.org/wiki/File:St%C3%A4dligasse_Berneck_SG_Ansicht_Ost.jpg",
+  "https://commons.wikimedia.org/wiki/File:Doktorhus_Berneck_Westansicht.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hauptstrasse_in_Rheineck_SG_(2016).jpg",
+  "https://commons.wikimedia.org/wiki/File:Hinter_dem_Markt_in_Rheineck_SG_(2016).jpg",
+  "https://commons.wikimedia.org/wiki/File:Laubeng%C3%A4nge_in_Lichtensteig.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hauptgasse_in_Lichtensteig.jpg",
+  "https://commons.wikimedia.org/wiki/File:Flums_2011-08-04c.jpg",
+  "https://commons.wikimedia.org/wiki/File:Marktgasse_mit_Laubeng%C3%A4ngen_in_Wil_SG_(2019).jpg",
+  "https://commons.wikimedia.org/wiki/File:Die_Wiler_Altstadt_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Uznach_-_Grynaustrasse_2015-11-10_13-23-47.JPG",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8149, 8223, 8233, 8234, 8248, 8258, 8259, 8270, 8298, 8333, 8345, 8352, 8413, 8414, 8422, 9511, 17248, nur als Referenz angesehen)",
+  "https://hls-dhs-dss.ch/de/articles/001340/ (Altstätten: Bürgerhäuser der Marktgasse mit Bogengängen)",
+  "https://de.wikivoyage.org/wiki/Altst%C3%A4tten (Marktgasse teilweise mit Arkaden)"
  ]
 }

@@ -549,7 +549,7 @@
    "merkmale": [
     "nach dem Brand von 1743 barock wieder aufgebaut, geschlossene Gassen",
     "Bürgerhäuser weiss oder hellgrau mit graugrünen Läden (Dallerhaus, Rebstock/Rosenstock)",
-    "lachsrosa Rathaus von Grubenmann, Stiftskirche St. Pelagius, Bogenturm, mittelalterliche Thurbrücke"
+    "lachsrosa Rathaus von Bagnato (1747-50), Stiftskirche St. Pelagius, Bogenturm, mittelalterliche Thurbrücke"
    ]
   },
   {
@@ -702,7 +702,7 @@
    "wand": "#e9e8e4",
    "laeden": "#34473b",
    "dach": "#8c5442",
-   "notiz": "klassizistisch 1790-94, weiss mit dunkelgrünen Läden und grauen Steingewänden; 1906 nach Süden erweitert, achteckiger Turm mit rotem Spitzhelm",
+   "notiz": "klassizistisch 1790-94 (Joseph Purtscher), weiss mit dunkelgrünen Läden und grauen Steingewänden; 1906 nach Süden erweitert, achteckiger Turm mit rotem Spitzhelm",
    "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_in_Frauenfeld.jpg",
    "sicherheit": "hoch"
   },
@@ -924,7 +924,7 @@
    "laeden": null,
    "dach": "#7d8286",
    "notiz": "Fabrik- und Direktionsgebäude aus rotbraunem Backstein, weisse Balustrade am Flachdach, grosse Fensterreihen",
-   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Direktionsgebäude_Arnold_B._Heine_&_Co._Arbon_(\"Hamel\").jpg",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Direktionsgeb%C3%A4ude_Arnold_B._Heine_%26_Co._Arbon_(%22Hamel%22).jpg",
    "sicherheit": "hoch"
   },
   {
@@ -936,7 +936,7 @@
    "wand": "#d8ab8f",
    "laeden": null,
    "dach": "#7a5a50",
-   "notiz": "barockes Rathaus (1747-50, Grubenmann): lachsrosa Lisenen und Fenstereinfassungen, hellgraue Felder, reicher Stuck, Giebel mit Uhr",
+   "notiz": "barockes Rathaus (1747-50, Johann Caspar Bagnato): lachsrosa Lisenen und Fenstereinfassungen, hellgraue Felder, reicher Stuck, Giebel mit Uhr",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04942_0001.jpg",
    "sicherheit": "hoch"
   },

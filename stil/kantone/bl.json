@@ -218,10 +218,10 @@
     "#d2c9b4"
    ],
    "laeden": [
-    "#4f6b4a",
+    "#8e3a30",
     "#8a8f92",
-    "#7a5a44",
-    "#8b2e24"
+    "#4f6b4a",
+    "#7a5a44"
    ],
    "dach": [
     "#8a5a48",
@@ -246,8 +246,9 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "kleines Stedtli an der Birs mit Obertor und Rathaus, Hauptstrasse als Marktgasse",
-    "zwei- bis dreigeschossige Bürgerhäuser, Kalksteingewände, Pastellputz"
+    "Stedtli an der Birs (gegründet 1295) mit Obertor (Zeitturm mit grosser Uhr), Untertor und Wassertor, Hauptstrasse als Marktgasse",
+    "zwei- bis dreigeschossige Bürgerhäuser, Kalksteingewände, Verputz weiss bis pastellfarben (ocker, grün, lachs)",
+    "Läden oft rot-weiss geflammt (fürstbischöfliche Tradition, Stadthaus 1672), sonst grau oder grün"
    ]
   },
   {
@@ -638,6 +639,68 @@
     "alte Dorfkerne (Muttenz, Münchenstein, Binningen) mit Bauernhäusern, im Westen Fachwerk (Sundgau)"
    ],
    "sicherheit": "mittel"
+  },
+  {
+   "id": "bl_waldenburg",
+   "name": "Stedtli Waldenburg",
+   "mitte": [
+    47.3826,
+    7.7478
+   ],
+   "radius": 160,
+   "wand": [
+    "#ece6d8",
+    "#e6dcc4",
+    "#efe9de",
+    "#ddd3bf",
+    "#e8d8c8",
+    "#d8cfbb",
+    "#e9dcae"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#7a5444",
+    "#6e4e36",
+    "#86644a",
+    "#8a5040"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "riegel"
+    ],
+    "holzhaus": [
+     "altstadt",
+     "riegel"
+    ],
+    "wohnblock": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "modernes_haus": "modern",
+    "industrie": [
+     "fabrik",
+     "industrie"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Kleinstadt der Frohburger am Oberen Hauenstein: eine lange Gasse zwischen Obertor (Süden) und Talausgang, darüber Burgruine",
+    "zwei- bis dreigeschossige verputzte Häuser, vereinzelt Fachwerk (Untere Wacht), braune Ziegeldächer",
+    "Uhrenindustrie (Revue Thommen) im Tal"
+   ],
+   "sicherheit": "mittel"
   }
  ],
  "wahrzeichen": [
@@ -913,11 +976,33 @@
    "notiz": "ehemaliges Lagerhaus (Emma Herwegh-Platz 4), 2005 umgebaut: Wände und Dach ganz mit rotbraunen Biberschwanzziegeln verkleidet, verglastes Erdgeschoss und Glasaufbau",
    "foto": "https://commons.wikimedia.org/wiki/File:Kantonsbibliothek_Baselland_au%C3%9Fen.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Stadthaus Laufen",
+   "lat": 47.42081,
+   "lon": 7.50025,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#eeeeea",
+   "laeden": "#8e3a30",
+   "dach": "#5e4038",
+   "notiz": "barocker Adelssitz 1672, später Spital, heute Gemeindeverwaltung: weiss verputzt, rot-weiss geflammte Läden, Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stadthaus_mit_Brunnen_-_B-Laufen-Obertor_(cropped).jpg",
+   "sicherheit": "hoch"
   }
  ],
  "quellen": [
   "https://de.wikipedia.org/wiki/Liestal",
+  "https://de.wikipedia.org/wiki/Laufen_BL",
+  "https://en.wikipedia.org/wiki/Wildenstein_Castle_(Bubendorf)",
   "https://commons.wikimedia.org/wiki/Category:Buildings_in_Liestal",
-  "Gebäude- und Wohnungsregister (GWR, BFS): Adressen und Baujahre der Altstadt Liestal"
+  "https://commons.wikimedia.org/wiki/Category:Rathaus_(Rathausstrasse_36,_Liestal)",
+  "https://commons.wikimedia.org/wiki/Category:Olsbergerhof",
+  "https://commons.wikimedia.org/wiki/Category:Oberes_Tor_(Liestal)",
+  "https://www.baselland.ch/politik-und-behorden/direktionen/bau-und-umweltschutzdirektion/raumplanung/denkmalpflege/inventare/kantonales-inventar-der-geschuetzten-kulturdenkmaeler/liestal/rathausstrasse-28",
+  "https://www.baselland.ch/politik-und-behorden/direktionen/bau-und-umweltschutzdirektion/raumplanung/denkmalpflege/inventare/kantonales-inventar-der-geschuetzten-kulturdenkmaeler/arlesheim/dom-domplatz-16",
+  "https://www.babs.admin.ch/de/kgs-inventar (KGS-Inventar mit Fotos, Objekte 1383, 1384, 1401, 1403, 1418, 1420, 1447, 1483, 1484, 1494, 1523, 1524, 8469)",
+  "https://www.wikidata.org (Koordinaten der Liestaler, Laufner und Arlesheimer Bauten)",
+  "Gebäude- und Wohnungsregister GWR (BFS): Adressen, Baujahre und Gebäudepunkte in Liestal, Laufen, Waldenburg, Arlesheim, Muttenz, Sissach, Pratteln"
  ]
 }

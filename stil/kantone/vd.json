@@ -958,14 +958,14 @@
     },
     {
       "name": "Ancien Grand-Hôtel Territet",
-      "lat": 46.425396,
-      "lon": 6.924104,
+      "lat": 46.424889,
+      "lon": 6.924488,
       "kgs": 6244,
       "fassade": "hotel",
       "wand": "#ece6d6",
       "laeden": null,
       "dach": "#6f7272",
-      "notiz": "ehemaliges Grand-Hôtel und Hôtel des Alpes (ab 1888) am Seeufer von Territet, weisse Belle-Époque-Fassaden mit Balkonen, heute Wohnungen",
+      "notiz": "ehemaliges Grand-Hôtel und Hôtel des Alpes (ab 1888) am Seeufer von Territet, weisse Belle-Époque-Fassaden mit Balkonen, heute Wohnungen; im Spiel in mehrere Teile zerlegt, das Wahrzeichen liegt auf dem grössten Teil (69 x 68 m, 31 m hoch)",
       "foto": "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg",
       "sicherheit": "mittel"
     },
@@ -1006,6 +1006,19 @@
       "dach": "#8f9290",
       "notiz": "Olympisches Museum (1993) im Park von Ouchy, weisser Marmor, Säulenfront und grosse Glasflächen",
       "foto": "https://commons.wikimedia.org/wiki/File:Losanna,_museo_olimpico,_int,_torce_olimpiche.JPG",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Hôtel de Ville Lausanne",
+      "lat": 46.521797,
+      "lon": 6.632909,
+      "kgs": 6127,
+      "fassade": "laube",
+      "wand": "#a9a79c",
+      "laeden": null,
+      "dach": "#6f5a4e",
+      "notiz": "Rathaus 1672-75 an der Place de la Palud, Fassade aus grauer Molasse, Erdgeschoss mit Arkaden, Dachreiter mit Uhr; im Spiel jetzt ein eigenes Gebäude (50 x 51 m mit Hofflügeln)",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06127_0002.jpg",
       "sicherheit": "mittel"
     },
     {

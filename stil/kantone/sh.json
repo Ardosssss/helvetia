@@ -603,19 +603,6 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Kaufleutestube",
-   "lat": 47.696634,
-   "lon": 8.635104,
-   "kgs": 4434,
-   "fassade": "altstadt",
-   "wand": "#e6e2db",
-   "laeden": null,
-   "dach": "#6f5a50",
-   "notiz": "weiss mit grauen Fenstergewänden (Vordergasse 58); im Spiel Teil eines grösseren Häuserblocks",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04434_0001.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Altes Zeughaus (Regierungsgebäude)",
    "lat": 47.695145,
    "lon": 8.634561,
@@ -682,14 +669,14 @@
   },
   {
    "name": "Munot",
-   "lat": 47.696576,
-   "lon": 8.640222,
+   "lat": 47.69689,
+   "lon": 8.639859,
    "kgs": 10160,
    "fassade": "stein",
    "wand": "#c9c2ae",
    "laeden": null,
    "dach": "#6a5446",
-   "notiz": "Rundfestung aus hellem Kalkstein (16. Jh.), Turm mit Riegel-Wächterstube und Ziegeldach",
+   "notiz": "Rundfestung (16. Jh.) aus hellem Kalk-Bruchstein, runder Turm mit Riegel-Wächterstube und Ziegeldach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10160_0004.jpg",
    "sicherheit": "hoch"
   },

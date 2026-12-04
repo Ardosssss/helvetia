@@ -514,7 +514,7 @@ const VARIANT = {
   modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
   backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' }
 };
-const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c'];
+const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c', '#43666b'];
 const SHUT3 = SHUT.map(C3);
 function shutQ(hex) { if (!hex) return SHUT[0]; const c = C3(hex); let best = 0, bd = 1e9; SHUT3.forEach((s, i) => { const d = (s[0] - c[0]) ** 2 + (s[1] - c[1]) ** 2 + (s[2] - c[2]) ** 2; if (d < bd) { bd = d; best = i; } }); return SHUT[best]; }
 

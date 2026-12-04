@@ -5,7 +5,8 @@ aus dem Gebäuderegister. **Wie die Wände aussehen** – Farbe, Fensterläden, 
 Jede Datei beschreibt einen Kanton (`kantone/`) oder einen Ort (`orte/`). Das Spiel sucht für jedes Haus das genauste
 passende Profil:
 
-1. **Wahrzeichen**: ein bestimmtes Gebäude (Koordinate liegt auf dem Gebäude) – zum Beispiel die Stiftskirche Beromünster
+1. **Wahrzeichen**: ein bestimmtes Gebäude (Koordinate liegt auf dem Gebäude) – zum Beispiel die Stiftskirche Beromünster.
+   Kirchen und Kapellen ohne eigenes Wahrzeichen werden automatisch erkannt (`stil/auto/kirchen.json`) und weiss als Kirche gezeichnet
 2. **Bereich** in einer Ortsdatei (Kreis um eine Koordinate) – zum Beispiel die Altstadt von Biel
 3. **Bereich** in einer Kantonsdatei – zum Beispiel das Berner Oberland (gilt nur innerhalb des eigenen Kantons, auch wenn der Kreis über die Grenze reicht)
 4. **Kanton** – alle übrigen Häuser im Kanton
@@ -111,6 +112,7 @@ Gebäude und meldet Wahrzeichen, die auf keinem Gebäude liegen.
 | `python3 pipeline/ref.py kgs <Gemeinde>` | Kulturgüter des Bundes mit Koordinaten (Kandidaten für Wahrzeichen) |
 | `python3 pipeline/ref.py bild "File:…"` / `geo` / `nahe` / `wiki` / `seite` | freie Referenzfotos und Texte laden (gedrosselt, nach den Regeln von Wikimedia) |
 | `python3 pipeline/kantone.py` | Kantonsraster `media/kantone.png` aus swissBOUNDARIES3D |
+| `python3 pipeline/kirchen.py` | Kirchen und Kapellen aus OpenStreetMap erkennen → `stil/auto/kirchen.json`: sie bekommen automatisch die Fassade `kirche` (weiss), ausser ein Wahrzeichen sagt etwas anderes |
 
 Im Spiel zeigt die Ortsanzeige oben links den Namen eines erkannten Wahrzeichens, wenn man davor steht.
 

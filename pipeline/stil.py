@@ -98,10 +98,23 @@ for f in files:
                 if hexok(l[k]): e[k] = l[k]
                 else: warn.append(f'{w}: ungueltige Farbe "{k}"')
         wahr.append(e)
+# automatisch erkannte Kirchen (pipeline/kirchen.py, OpenStreetMap): Fassade "kirche", weisser Verputz; ausdrückliche Wahrzeichen haben Vorrang
+auto = 0; kf = os.path.join(ROOT, 'stil', 'auto', 'kirchen.json')
+if os.path.exists(kf):
+    nah = lambda a, b, d: a['x0'] - d < b['x1'] and b['x0'] - d < a['x1'] and a['z0'] - d < b['z1'] and b['z0'] - d < a['z1']
+    grid = {}
+    for e in wahr: grid.setdefault((math.floor(e['x0'] / 200), math.floor(e['z0'] / 200)), []).append(e)
+    def bei(k):    # ausdrückliches Wahrzeichen auf oder direkt neben diesem Gebäude (Turm/Schiff derselben Kirche)?
+        i, j = math.floor(k['x0'] / 200), math.floor(k['z0'] / 200)
+        return any(nah(k, e, 12) for a in range(i - 1, i + 2) for b in range(j - 1, j + 2) for e in grid.get((a, b), []))
+    for k in json.load(open(kf, encoding='utf-8'))['kirchen']:
+        if bei(k): continue
+        wahr.append({'name': k.get('name', ''), 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'fassade': 'kirche', 'wand': '#eeeae1'}); auto += 1
 bereiche.sort(key=lambda b: b['r'])
 out = dict(codes=CODES, raster=dict(x0=-180000, z0=-118000, step=500), kantone=kantone, bereiche=bereiche, wahrzeichen=wahr)
 json.dump(out, open(os.path.join(ROOT, 'media', 'stil.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(os.path.join(ROOT, "media", "stil.json")) // 1024} KB)')
+if auto: print(f'{auto} Kirchen automatisch erkannt (stil/auto/kirchen.json)')
 if aussen: print(f'{len(aussen)} Wahrzeichen liegen ausserhalb der Ortschaften mit Gebaeudedaten (werden aktiv, sobald dort Gebaeude geladen sind)')
 if warn:
     print(len(warn), 'Hinweise:'); [print('  -', w) for w in warn]

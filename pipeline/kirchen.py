@@ -16,9 +16,13 @@ class H(osmium.SimpleHandler):
     def area(self, o):
         t = o.tags; b = t.get('building') or t.get('building:part')
         if not b or b == 'no': return
-        rel = t.get('religion'); pw = t.get('amenity') == 'place_of_worship'
-        if not (b in KB or pw or (t.get('man_made') == 'tower' and t.get('tower:type') == 'bell_tower')): return
-        if b in ('monastery', 'convent') and not pw: return
+        rel = t.get('religion'); pw = t.get('amenity') == 'place_of_worship'; nm = (t.get('name') or '').lower()
+        # nur echte Kirchenbauten: building=church/... oder ein Gotteshaus, dessen Name nach Kirche klingt (keine Gemeindezentren, Freikirchen in Bürohäusern)
+        kirchlich = b in KB - {'monastery', 'convent'} or (t.get('man_made') == 'tower' and t.get('tower:type') == 'bell_tower')
+        if not kirchlich and pw and rel in (None, 'christian') and b in ('yes', 'religious', 'public'):
+            kirchlich = bool(re.search(r'kirche|kapelle|münster|kathedrale|église|eglise|chapelle|chiesa|oratorio|basilica|basilika|collégiale|cathédrale|temple|cappella|baselgia|chapel', nm)) \
+                and not re.search(r'zentrum|centre|center|haus|saal|maison|gemeinde|freie|evangelisch-methodist|adventist|apostol|chrischona|heilsarmee|neuapostol', nm)
+        if not kirchlich or rel not in (None, 'christian'): return
         for outer in o.outer_rings():
             pts = [(wx(n.lon), wz(n.lat)) for n in outer if n.location.valid()]
             if len(pts) < 4: continue

@@ -27,7 +27,6 @@
   "laeden": [
    "#3f5a3a",
    "#8b2e24",
-   "#5d7a4e",
    "#8a8f92",
    "#6b4a32"
   ],
@@ -94,7 +93,6 @@
    "laeden": [
     "#3f5a3a",
     "#6b6461",
-    "#8a8f92",
     "#43666b",
     "#8b2e24"
    ],
@@ -150,6 +148,7 @@
     "#e5e2db",
     "#dcd5c7",
     "#efe2c3",
+    "#ede0b4",
     "#f0ebe1",
     "#e8e0cf"
    ],
@@ -162,8 +161,8 @@
    "laeden": [
     "#3f5a3a",
     "#8b2e24",
-    "#8a8f92",
-    "#e9e7e0"
+    "#6b4a32",
+    "#8a8f92"
    ],
    "dach": [
     "#7f5545",
@@ -205,6 +204,7 @@
     "um den Dorfkern weiss und hell verputzte Häuser, Landsitze (Turmatt, Breitenhaus) mit Läden, dazu Wohnblöcke und Geschäftshäuser",
     "rot-weiss geflammte Läden und rote Ründen, an Häusern der 1950er-Jahre weisse oder hellgraue Läden",
     "dunkle Holzhäuser und Bauernhäuser mit grossen braunen Dächern am Dorfrand und in Oberdorf",
+    "an der Stansstaderstrasse hellgelbe und beige Wohn- und Geschäftshäuser, Läden auch braun",
     "Gewerbe und Pilatus-Flugzeugwerke im Norden Richtung Flugplatz Buochs"
    ]
   },
@@ -377,7 +377,6 @@
     "#3f5a3a",
     "#8b2e24",
     "#6f8796",
-    "#43666b",
     "#6b4a32"
    ],
    "dach": [

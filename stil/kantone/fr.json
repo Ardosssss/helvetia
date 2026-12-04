@@ -93,6 +93,7 @@
    ],
    "stein": [
     "#b3ae97",
+    "#c2bfb1",
     "#a39f8a",
     "#b8a57c",
     "#bdb5a0"
@@ -138,8 +139,8 @@
    },
    "merkmale": [
     "gotische Altstadt auf dem Felssporn über der Saane, Unterstadt (Au, Neustadt, Matte) am Fluss",
-    "Fassaden aus graugrüner bis gelblicher Molasse mit gotischen Reihenfenstern",
-    "andere Häuser beige, ocker oder rosa verputzt mit Sandsteingewänden",
+    "im Burgquartier viele Fassaden aus hellgrauer bis graugrüner Molasse mit gotischen Reihenfenstern, oft mit bernischer Ründe unter dem Dachvorsprung",
+    "andere Häuser weiss, crème, beige oder ocker verputzt mit Sandsteingewänden, in der Unterstadt überwiegend verputzt",
     "steile rotbraune Ziegeldächer, Kathedralturm über allem",
     "gedeckte Holzbrücke (Bernbrücke), Brunnen, Stadtmauer mit Türmen"
    ]
@@ -157,6 +158,7 @@
     "#e4dac6",
     "#ddd6c6",
     "#e8d9b8",
+    "#e3cf8c",
     "#d8d3c6",
     "#e2cfc0",
     "#c2bfa8"
@@ -199,7 +201,11 @@
      "putz_glatt"
     ],
     "buero": "buero",
-    "industrie": "industrie",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "scheune": "scheune"
    },
    "merkmale": [
@@ -923,9 +929,9 @@
    "wand": "#b49a6c",
    "laeden": null,
    "dach": "#8a5a48",
-   "notiz": "Torturm der Stadtbefestigung (15. Jh.) über der Murtenstrasse, gelblich-braune Molasse, Wehrgang oben",
+   "notiz": "Torturm der Stadtbefestigung (15. Jh.) über der Murtenstrasse, gelblich-braune Molasse, Durchfahrt im Erdgeschoss, Zinnenkranz oben (KGS-Foto zeigt diesen Turm)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02098_0005.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Augustinerkirche St. Moritz",
@@ -1128,12 +1134,12 @@
    "lon": 6.918111,
    "kgs": 2294,
    "fassade": "sandstein",
-   "wand": "#a8a48e",
+   "wand": "#b4b1a6",
    "laeden": null,
    "dach": "#7a5444",
-   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Gotische Kollegiatskirche (13.-15. Jh.) aus graugrüner Molasse mit Glockenturm",
-   "foto": "",
-   "sicherheit": "mittel"
+   "notiz": "Noch keine Spielgebäude hier: Koordinate aus dem Kulturgüterinventar (KGS), beim Ausbau prüfen. Gotische Kollegiatskirche (13.-15. Jh.) aus hellgrauem Sandstein, braunrotes Ziegeldach, Vordach über dem Seitenportal, Dachreiter",
+   "foto": "https://commons.wikimedia.org/wiki/File:Romont_eglise1_ag1.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Schloss Romont",
@@ -1234,6 +1240,9 @@
   "https://commons.wikimedia.org/wiki/File:House_Chatel-Saint-Denis.jpg",
   "https://commons.wikimedia.org/wiki/File:PlacedArmesCastelli-20130717i.jpg",
   "https://commons.wikimedia.org/wiki/File:Hauptgasse_32_-_58_in_Murten_(2019).jpg",
-  "https://www.wikidata.org (Koordinaten Belluard, Espace Tinguely, Murten)"
+  "https://www.wikidata.org (Koordinaten Belluard, Espace Tinguely, Murten)",
+  "https://commons.wikimedia.org/wiki/File:Romont_eglise1_ag1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_26,_Fribourg.JPG",
+  "https://commons.wikimedia.org/wiki/File:Grand-Rue_37_(Fribourg).JPG"
  ]
 }

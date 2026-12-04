@@ -16,7 +16,9 @@
   "holz": [
    "#4a382c",
    "#5c4433",
+   "#54382f",
    "#6b5040",
+   "#7a6550",
    "#7a5f46"
   ],
   "stein": [
@@ -43,9 +45,14 @@
     "putz",
     "putz",
     "putz",
+    "schindel",
     "holz_dunkel"
    ],
-   "altstadt": "putz",
+   "altstadt": [
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
    "holzhaus": [
     "holz_dunkel",
     "holz_dunkel",
@@ -59,12 +66,12 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Dörfer: weiss oder hell cremefarben verputzte Häuser, Fensterläden meist grün (auch graugrün), dazu rot-weiss geflammte oder graue",
-   "Schwyzer Bauernhaus: Blockbau aus dunkel verwittertem Holz auf weissem Mauersockel, steiles Giebeldach, Klebdächer über den Fensterreihen",
-   "an der Wetterseite oft Schindelschirm (Ybrig, Einsiedeln, Sihltal)",
-   "Herrenhäuser im Talkessel Schwyz: weiss verputzt, hohe geknickte Dächer, Ecklisenen",
-   "braune und rotbraune Ziegeldächer, neuere Dächer grau (Eternit)",
-   "Kirchen weiss mit Ziegeldach, Türme mit Spitzhelm oder Zwiebelhaube"
+   "Dörfer: weiss oder hell cremefarben verputzte Häuser, Fensterläden meist grün (hell- bis dunkelgrün, auch graugrün), dazu hellgraue und rot-weiss geflammte",
+   "Schwyzer Haus: Blockbau aus dunkelbraunem bis rotbraunem, verwittertem Holz auf weissem Mauersockel, weisse Fensterrahmen, Klebdächer über den Fensterreihen",
+   "viele Holzhäuser mit Schindelschirm (Naturschindeln braungrau, im Ybrig auch rotbraun gestrichen)",
+   "Herrenhäuser (Hofstatten): weiss verputzt, hohe geknickte oder Mansarddächer, Holz-Klebdächer, ummauerte Gärten",
+   "braune und rotbraune Ziegeldächer, neuere Dächer grau (Eternit), Ställe mit Blech",
+   "Kirchen weiss mit grauen Lisenen und Ziegeldach, Türme mit Spitzhelm oder Zwiebelhaube"
   ]
  },
  "bereiche": [
@@ -165,7 +172,7 @@
     47.1275,
     8.7495
    ],
-   "radius": 800,
+   "radius": 900,
    "wand": [
     "#f1eee6",
     "#ece5d4",
@@ -180,8 +187,9 @@
     "#8b2e24"
    ],
    "dach": [
-    "#6e6c6a",
     "#7a4f3e",
+    "#8a5a46",
+    "#6e6c6a",
     "#5d4c45",
     "#7d8286"
    ],
@@ -199,11 +207,16 @@
     "holzhaus": [
      "schindel",
      "holz_dunkel"
+    ],
+    "buero": [
+     "buero",
+     "hotel"
     ]
    },
    "merkmale": [
-    "Pilgerdorf: Gasthäuser und Hotels mit hell verputzten Fassaden um den Klosterplatz",
-    "viele Häuser mit Schindelschirm, graue Dächer (Hochtal, viel Schnee)"
+    "Pilgerdorf: Gasthäuser und Hotels mit hell verputzten Fassaden um Klosterplatz und Hauptstrasse",
+    "steile rotbraune Ziegeldächer, daneben graue Dächer; viele Häuser mit Schindelschirm",
+    "Kloster als hellbeiger Sandsteinbau mit Doppeltürmen über dem Dorf"
    ]
   },
   {
@@ -265,7 +278,8 @@
    "holz": [
     "#5c4433",
     "#6b5040",
-    "#7a5f46"
+    "#7a5f46",
+    "#5e3a2e"
    ],
    "dach": [
     "#6e6c6a",
@@ -290,18 +304,18 @@
     ]
    },
    "merkmale": [
-    "Voralpendörfer mit Schindelschirmen und Holzhäusern",
+    "Voralpendörfer mit Schindelschirmen und Holzhäusern, Schindeln teils rotbraun gestrichen",
     "Ferienchalets am Hoch-Ybrig, graue Dächer"
    ]
   },
   {
    "id": "sz_hoefe",
-   "name": "Höfe am Zürichsee (Pfäffikon, Freienbach, Bäch)",
+   "name": "Höfe am Zürichsee (Wollerau, Schindellegi, Feusisberg, Freienbach, Pfäffikon, Bäch, Hurden)",
    "mitte": [
     47.195,
-    8.76
+    8.752
    ],
-   "radius": 2200,
+   "radius": 4300,
    "wand": [
     "#f2f0ea",
     "#ebe6dc",
@@ -330,26 +344,26 @@
      "riegel"
     ],
     "holzhaus": [
-     "holz_dunkel",
      "riegel",
-     "putz"
+     "schindel",
+     "holz_dunkel"
     ],
     "modernes_haus": "modern"
    },
    "merkmale": [
     "Zürichsee-Ufer: viele Villen und Neubauten, hell verputzt",
-    "alte Dorfkerne verputzt, vereinzelt Riegelhäuser",
-    "Kreis bewusst klein, damit er nicht über die Kantonsgrenze (Richterswil, Rapperswil) reicht"
+    "alte Dorfkerne verputzt, vereinzelt Riegelhäuser wie am Zürcher Ufer",
+    "Kreis reicht über die Grenze (gilt nur im Kanton Schwyz)"
    ]
   },
   {
    "id": "sz_march",
-   "name": "March (Lachen, Altendorf, Galgenen, Siebnen)",
+   "name": "March (Altendorf, Lachen, Galgenen, Siebnen, Wangen, Tuggen, Reichenburg, Wägital)",
    "mitte": [
-    47.18,
-    8.875
+    47.183,
+    8.915
    ],
-   "radius": 3500,
+   "radius": 7500,
    "wand": [
     "#f2f0ea",
     "#ebe6dc",
@@ -370,23 +384,24 @@
      "putz",
      "putz",
      "putz",
-     "riegel"
+     "schindel"
     ],
     "altstadt": [
      "putz",
      "putz",
-     "riegel"
+     "schindel"
     ],
     "holzhaus": [
+     "schindel",
      "holz_dunkel",
-     "riegel",
      "putz"
     ],
     "modernes_haus": "modern"
    },
    "merkmale": [
-    "Lachen: Barockkirche mit Doppeltürmen, verputzte Bürgerhäuser am Seeufer",
-    "Dörfer der Linthebene verputzt, vereinzelt Riegelhäuser, Gewerbe in Siebnen und Galgenen"
+    "Linthebene und Seeufer: verputzte Häuser weiss und creme, grüne Läden",
+    "ältere Bauernhäuser mit Schindelschirm oder Holz, Gewerbe in Siebnen und Galgenen",
+    "Kreis reicht über die Grenze (gilt nur im Kanton Schwyz)"
    ]
   },
   {
@@ -413,8 +428,188 @@
     ]
    },
    "merkmale": [
-    "alter Marktflecken am Vierwaldstättersee: verputzte Bürgerhäuser und Gasthäuser",
-    "Gasthaus Engel als Riegelbau mit Malereien"
+    "alter Marktflecken am Vierwaldstättersee: verputzte Bürger- und Gasthäuser in Weiss und Creme",
+    "am Hauptplatz einzelne Fachwerk-/Riegelhäuser (Gasthaus Engel 16. Jh., Fassade unsicher)"
+   ]
+  },
+  {
+   "id": "sz_lachen",
+   "name": "Lachen Dorfkern",
+   "mitte": [
+    47.1925,
+    8.853
+   ],
+   "radius": 450,
+   "wand": [
+    "#f1eee6",
+    "#efe4cc",
+    "#ece0c4",
+    "#e9dccf",
+    "#e6d1bd",
+    "#dcd6cb"
+   ],
+   "laeden": [
+    "#4f7d6b",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#6b5244",
+    "#8a5a46",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "buero": [
+     "altstadt",
+     "buero"
+    ],
+    "wohnblock": [
+     "wohnblock",
+     "putz_glatt"
+    ]
+   },
+   "merkmale": [
+    "Marktflecken am Obersee: geschlossene Häuserzeilen an Herrengasse und Seestrasse",
+    "weiss, creme und blass rosé verputzt, grüne Läden, Doppelturmkirche"
+   ]
+  },
+  {
+   "id": "sz_brunnen",
+   "name": "Brunnen Seefront und Dorfzentrum",
+   "mitte": [
+    46.9975,
+    8.605
+   ],
+   "radius": 650,
+   "wand": [
+    "#f2f0ea",
+    "#efe6cf",
+    "#f0e2c0",
+    "#e8e3d8",
+    "#ecdcc4",
+    "#dcd6cb"
+   ],
+   "laeden": [
+    "#4f7d6b",
+    "#8a8f92",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#6b5244",
+    "#7a4f3e",
+    "#6e6c6a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "hotel",
+     "putz",
+     "putz"
+    ],
+    "buero": [
+     "hotel",
+     "buero"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "wohnblock": [
+     "wohnblock",
+     "putz_glatt"
+    ]
+   },
+   "merkmale": [
+    "Ferienort der Belle Époque: Hotels in Weiss und Creme am Seequai",
+    "dahinter verputzte Wohn- und Geschäftshäuser, grüne oder graue Läden"
+   ]
+  },
+  {
+   "id": "sz_gersau",
+   "name": "Gersau Dorfkern",
+   "mitte": [
+    46.9925,
+    8.5255
+   ],
+   "radius": 550,
+   "holz": [
+    "#6b4a3a",
+    "#7d5e48",
+    "#5c4433"
+   ],
+   "laeden": [
+    "#4f7d6b",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "hotel"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "alte Republik am See: weisse und cremefarbene Häuser neben warm braunen Holzhäusern mit Klebdächern",
+    "Hotels am Ufer, weisse Kirche St. Marzellus mit Zwiebelhaube"
+   ]
+  },
+  {
+   "id": "sz_voralpen",
+   "name": "Steinen, Sattel und Rothenthurm",
+   "mitte": [
+    47.075,
+    8.64
+   ],
+   "radius": 4500,
+   "holz": [
+    "#7a6550",
+    "#6b5040",
+    "#5c4433",
+    "#4a382c"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "schindel",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Voralpendörfer zwischen Lauerzersee und Hochmoor: viele Häuser mit Schindelschirm (braungrau), grüne Läden",
+    "Letziturm Morgarten und Roter Turm aus Bruchstein"
    ]
   }
  ],
@@ -438,10 +633,10 @@
    "lon": 8.653872,
    "kgs": 4855,
    "fassade": "bemalt",
-   "wand": "#c9a47e",
+   "wand": "#c8aa86",
    "laeden": null,
    "dach": "#6b5a4e",
-   "notiz": "Rathaus (1642–45) am Hauptplatz, ringsum bemalt (Fassadenmalerei 1891, u. a. Schlacht am Morgarten) auf warmem Ocker-Sandton, graue Steinsockel und Freitreppe, braungraues Walmdach mit Lukarnen, grüne Kupferhaube als Dachreiter.",
+   "notiz": "Rathaus (1642–45) am Hauptplatz, ringsum bemalt (Fassadenmalerei 1891, u. a. Schlacht am Morgarten) auf warmem Ocker-Sandton (aus Sonnenfoto nachgemessen), graue Steinsockel und Freitreppe, braungraues Walmdach mit Lukarnen, grüne Kupferhaube als Dachreiter.",
    "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Schwyz_12.jpg",
    "sicherheit": "hoch"
   },
@@ -492,9 +687,9 @@
    "wand": "#ebe7db",
    "laeden": "#8b2e24",
    "dach": "#5d4c45",
-   "notiz": "Herrenhaus 1609: weiss verputzt, mehrere Geschosse mit dunklen Holz-Klebdächern und Giebelfeldern, hohes Dach mit zwei roten Zwiebeltürmchen; Läden-Farbe unsicher.",
+   "notiz": "Herrenhaus 1609: weiss verputzt, mehrere Geschosse mit dunklen Holz-Klebdächern und Giebelfeldern, Fenster mit rot-weiss geflammten Läden (KGS-Foto), hohes Dach mit zwei roten Zwiebeltürmchen.",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04852_0009.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Reding-Haus an der Schmiedgasse, Schwyz",
@@ -526,23 +721,23 @@
    "name": "Forum Schweizer Geschichte (Zeughaus), Schwyz",
    "lat": 47.021348,
    "lon": 8.651612,
-   "fassade": "putz",
+   "fassade": "putz_glatt",
    "wand": "#ebebe7",
-   "laeden": "#8b2e24",
+   "laeden": null,
    "dach": "#6a4c3e",
-   "notiz": "Langer ehemaliger Kornspeicher/Zeughaus: weiss verputzt, kleine Fenster mit rot-weiss geflammten Läden, mächtiges braunes Ziegeldach mit Gauben, gemalte Krieger an der Fassade.",
+   "notiz": "Langer ehemaliger Kornspeicher/Zeughaus: weiss verputzt, kleine Fenster ohne Läden, gemalte Krieger an der Fassade, mächtiges braunes Ziegeldach mit Gauben (rot-weisse Läden nur an den Gauben).",
    "foto": "https://commons.wikimedia.org/wiki/File:Forum_Schweizer_Geschichte_Schwyz_04.jpg",
    "sicherheit": "hoch"
   },
   {
    "name": "Kantonsschule Kollegium, Schwyz",
-   "lat": 47.024449,
-   "lon": 8.653729,
+   "lat": 47.024504,
+   "lon": 8.653557,
    "fassade": "gruenderzeit",
    "wand": "#d6bf8c",
    "laeden": null,
    "dach": "#5d5654",
-   "notiz": "Grosser neubarocker Schulbau (nach Brand 1910): ockergelb-sandfarben verputzt, viele Fensterachsen, Mansarddächer, Turm mit grüner Kupferkuppel und Laterne.",
+   "notiz": "Neubarocker Schulbau (nach Brand 1910, Davinet) mit Kirche Maria Hilf in der Mitte: ockergelb-sandfarben verputzt, weisse Gliederung, viele Fensterachsen, graue Mansarddächer, grüne Kupferkuppel mit Laterne. Spielgrundriss 157x100 m = ganzer Kollegiumsbau (evtl. mit Anbau), Punkt = Wikidata-Koordinate.",
    "foto": "https://commons.wikimedia.org/wiki/File:Kantonsschule_Kollegium_in_Schwyz_(2022).jpg",
    "sicherheit": "mittel"
   },
@@ -570,7 +765,7 @@
    "dach": "#6b5244",
    "notiz": "Klosteranlage, weiss verputzt, dunkelgrüne Läden, braune Ziegeldächer, Kirche mit Säulenvorhalle.",
    "foto": "https://commons.wikimedia.org/wiki/File:Dominikanerinnenkloster_St._Peter_2.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Hettlingerhäuser, Schwyz",
@@ -592,10 +787,179 @@
    "kgs": 4862,
    "fassade": "putz",
    "wand": "#eeedea",
-   "laeden": "#4f7d6b",
-   "dach": "#7a5f4c",
-   "notiz": "Herrenhaus mit Ummauerung, weiss verputzt, rotbraunes Walmdach; Läden-Farbe unsicher.",
+   "laeden": "#b4b9bc",
+   "dach": "#5d4c45",
+   "notiz": "Herrenhaus mit Ummauerung und Ecktürmchen: weiss verputzt, hellgraue Läden, unter dem Dach ein Fensterband mit roten Rahmen, dunkelbraunes Walmdach (KGS- und Commons-Foto).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_Ceberg_Schwyz_www.f64.ch-3.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Palais Büeler (Herrenhaus Friedberg), Schwyz",
+   "lat": 47.023391,
+   "lon": 8.648727,
+   "kgs": 4854,
+   "fassade": "putz",
+   "wand": "#f0ede6",
+   "laeden": "#a3a5a2",
+   "dach": "#6b5a50",
+   "notiz": "Barockpalais 1740 an der Herrengasse: weiss verputzt, hellgraue Läden, Mansarddach mit vielen Gauben, Stützmauer aus Bruchstein. Koordinate Wikidata.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herrengasse_42_in_Schwyz_(Herrenhaus_Friedberg).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Herrenhaus Waldegg, Schwyz",
+   "lat": 47.015071,
+   "lon": 8.662193,
+   "kgs": 4879,
+   "fassade": "putz",
+   "wand": "#efede6",
+   "laeden": "#2f4030",
+   "dach": "#7a5040",
+   "notiz": "Herrenhaus mit steilem Giebeldach: weiss verputzt, dunkle Holz-Klebdächer über jeder Fensterreihe, dunkelgrüne Läden, Giebelfront mit vielen Fenstern.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Waldegg_Schwyz_www.f64.ch-3.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Ab Yberg im Grund, Schwyz",
+   "lat": 47.012603,
+   "lon": 8.657454,
+   "kgs": 4861,
+   "fassade": "putz",
+   "wand": "#eeeeea",
+   "laeden": "#4f6b55",
+   "dach": "#6b5244",
+   "notiz": "Herrenhaus mit Walmdach: weiss verputzt, grüne Läden, ummauerter Garten mit zwei weissen Ecktürmchen.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schwyz_Ab_Yberg.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Palais Nideröst (Maihof), Schwyz",
+   "lat": 47.028075,
+   "lon": 8.645662,
+   "kgs": 4873,
+   "fassade": "putz",
+   "wand": "#efeee9",
+   "laeden": "#4f7d6b",
+   "dach": "#6b5244",
+   "notiz": "Herrenhaus im Park mit Schutzengelkapelle: weiss verputzt, Walmdach; Läden auf dem Foto kaum erkennbar.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maihof_Palais_Niederoest_3-www.f64.ch.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Köplihaus, Schwyz",
+   "lat": 47.037358,
+   "lon": 8.630212,
+   "kgs": 9757,
+   "fassade": "holz_dunkel",
+   "wand": "#523a33",
+   "laeden": "#8b2e24",
+   "dach": "#5d5450",
+   "notiz": "Mittelalterlicher Blockbau: dunkel rotbraunes Holz auf weissem Mauersockel, Fenster mit roten Rahmen, flaches Satteldach. Koordinate KGS (noch ohne Spielgebäude).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09757_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kloster Einsiedeln",
+   "lat": 47.126632,
+   "lon": 8.751867,
+   "kgs": 4774,
+   "fassade": "sandstein",
+   "wand": "#cbbb95",
+   "laeden": null,
+   "dach": "#8a4a3a",
+   "notiz": "Barocke Klosteranlage mit Doppelturmfassade: hellbeiger bis graugelber Sandstein, Konventflügel hell verputzt mit Steingewänden, rotbraune Ziegeldächer, grüne Turmhauben. Koordinate Wikidata (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04774_0019.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarrkirche Heilig Kreuz, Lachen",
+   "lat": 47.192381,
+   "lon": 8.850971,
+   "kgs": 4823,
+   "fassade": "kirche",
+   "wand": "#ecd3b0",
+   "laeden": null,
+   "dach": "#7a4f3e",
+   "notiz": "Barocke Doppelturmkirche am See: Fassade und Türme hell apricot-creme mit weissen Gliederungen, dunkle Kupferhauben. Koordinate KGS (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04823_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Stiftsstatthalterei (Schloss Pfäffikon)",
+   "lat": 47.204615,
+   "lon": 8.774929,
+   "kgs": 4788,
+   "fassade": "putz_glatt",
+   "wand": "#ece6df",
+   "laeden": null,
+   "dach": "#6b4a3c",
+   "notiz": "Langer Verwaltungsbau des Klosters Einsiedeln: weiss verputzt, viele Fenster ohne Läden, braunes Walm-/Satteldach; daneben mittelalterlicher Schlossturm. Koordinate KGS.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04788_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Letziturm Morgarten, Sattel",
+   "lat": 47.091305,
+   "lon": 8.633941,
+   "kgs": 10210,
+   "fassade": "stein",
+   "wand": "#9d917f",
+   "laeden": null,
+   "dach": "#4e4844",
+   "notiz": "Mittelalterlicher Wehrturm der Letzi: graues Bruchsteinmauerwerk, steiles dunkles Zeltdach. Koordinate KGS (noch ohne Spielgebäude).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10210_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Roter Turm, Rothenthurm",
+   "lat": 47.106052,
+   "lon": 8.676182,
+   "kgs": 11652,
+   "fassade": "stein",
+   "wand": "#a3866a",
+   "laeden": null,
+   "dach": "#9a5444",
+   "notiz": "Letziturm, Namensgeber des Dorfs: warmes graubraunes Bruchsteinmauerwerk, spitzes rotes Ziegel-Zeltdach. Koordinate KGS (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_11652_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Streiff-Sebi-Haus, Küssnacht",
+   "lat": 47.081812,
+   "lon": 8.443011,
+   "kgs": 16816,
+   "fassade": "holz_dunkel",
+   "wand": "#6e6555",
+   "laeden": "#4f7d6b",
+   "dach": "#6b5a50",
+   "notiz": "Alter Blockbau: graubraun verwittertes Holz, grüne Läden, flach geneigtes Satteldach. Koordinate Wikidata (noch ohne Spielgebäude).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16816_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Turm Grinau, Tuggen",
+   "lat": 47.216479,
+   "lon": 8.970137,
+   "kgs": 10211,
+   "fassade": "stein",
+   "wand": "#9a9488",
+   "laeden": null,
+   "dach": "#5a4a40",
+   "notiz": "Mittelalterlicher Wohnturm an der Linth: graues Bruchsteinmauerwerk mit Wandbildresten, dunkelbraunes Zeltdach. Koordinate KGS (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10211_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Steinhaus, Tuggen",
+   "lat": 47.203311,
+   "lon": 8.94192,
+   "kgs": 12982,
+   "fassade": "stein",
+   "wand": "#bdb8ab",
+   "laeden": "#7d8f86",
+   "dach": "#6b5a50",
+   "notiz": "Ehemalige Sust: dicke Mauern mit grauem, grob abgewittertem Putz, graugrüne Läden, Satteldach. Koordinate KGS (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_12982_0001.jpg",
    "sicherheit": "mittel"
   }
  ],
@@ -608,6 +972,24 @@
   "https://commons.wikimedia.org/wiki/File:Muotatal_1.jpg",
   "https://commons.wikimedia.org/wiki/File:Sunnenberg.1563.jpg",
   "https://commons.wikimedia.org/wiki/File:20140223_K%C3%BCssnacht_2.jpg",
-  "https://commons.wikimedia.org/wiki/File:Lachen_vilagheniro_(venante_de_Altendorf)_196.JPG"
+  "https://commons.wikimedia.org/wiki/File:Lachen_vilagheniro_(venante_de_Altendorf)_196.JPG",
+  "https://commons.wikimedia.org/wiki/File:Herrengasse_42_in_Schwyz_(Herrenhaus_Friedberg).jpg",
+  "https://commons.wikimedia.org/wiki/File:Waldegg_Schwyz_www.f64.ch-3.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schwyz_Ab_Yberg.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gersau_haus.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gersau_mit_Marcellus-Kirche_(2014).jpg",
+  "https://commons.wikimedia.org/wiki/File:Brunnen_-_panoramio_-_Jan_Uyttebroeck.jpg",
+  "https://commons.wikimedia.org/wiki/File:Einsiedeln,_2017_(01).jpg",
+  "https://commons.wikimedia.org/wiki/File:Einsiedeln_2021.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfbild.lachen.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hoefe_(distrikto)_219.JPG",
+  "https://commons.wikimedia.org/wiki/File:Arth-SZ.jpg",
+  "https://commons.wikimedia.org/wiki/File:Steinen_SZ.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Muotathal-Wil.jpg",
+  "https://commons.wikimedia.org/wiki/File:2017-Unteriberg-Waagtalstrasse.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_11767_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_11766_0001.jpg",
+  "https://de.wikipedia.org/wiki/Kantonsschule_Kollegium_Schwyz",
+  "https://de.wikipedia.org/wiki/Kloster_Einsiedeln"
  ]
 }

@@ -92,7 +92,8 @@
     "#d9d0b9",
     "#ebe0bd",
     "#dcdcd6",
-    "#d8c8ae"
+    "#d8c8ae",
+    "#e6d3c8"
    ],
    "laeden": [
     "#8a8f92",
@@ -207,8 +208,8 @@
    "radius": 480,
    "wand": [
     "#efe6d2",
-    "#e4c08a",
     "#f1eee7",
+    "#d6b27c",
     "#e6cfc4",
     "#dcdcd6",
     "#ead9a8",
@@ -268,7 +269,8 @@
     "#e5e0d4",
     "#eee4cc",
     "#dcd8cf",
-    "#e8dccc"
+    "#e8dccc",
+    "#e2c0b0"
    ],
    "laeden": [
     "#3f5a3a",
@@ -308,7 +310,7 @@
    },
    "merkmale": [
     "breite Talebene am Fuss von Wiggis und Kerenzerberg, viele Neubauquartiere",
-    "Dorfkerne mit weiss verputzten Herrenhäusern, Walmdächer mit braunroten Ziegeln",
+    "Dorfkerne mit weiss verputzten Herrenhäusern und Bürgerhäusern, vereinzelt lachsrosa (Bilten), Walmdächer mit braunroten Ziegeln",
     "Fabriken (Eternit Niederurnen, Spinnereien) und Kosthäuser",
     "Bauernhäuser weiss verputzt oder aus dunklem Holz, grüne Läden"
    ]
@@ -489,10 +491,10 @@
     "#dcd6cb"
    ],
    "holz": [
-    "#4a3c32",
     "#55453a",
-    "#3f342c",
-    "#6e4a33"
+    "#4a3c32",
+    "#6b5444",
+    "#5e5248"
    ],
    "laeden": [
     "#3f5a3a",
@@ -538,6 +540,11 @@
     "Fensterreihen mit weissen oder roten Rahmen, Blumenkästen",
     "graue Dächer aus Schiefer und Eternit (Landesplattenberg Engi)",
     "Stadel und Gaden an den Hängen"
+   ],
+   "stein": [
+    "#e4e0d6",
+    "#d6d1c6",
+    "#bdb7aa"
    ]
   },
   {
@@ -556,9 +563,9 @@
    ],
    "holz": [
     "#4a3c32",
-    "#3f342c",
     "#55453a",
-    "#5e4c40"
+    "#3f342c",
+    "#6b5444"
    ],
    "laeden": [
     "#8a5530",
@@ -603,6 +610,11 @@
     "Fensterbänder mit weissen oder roten Rahmen, braunrote Läden, rote Geranien, weisser gemauerter Sockel",
     "einzelne weiss verputzte Steinhäuser (Suworowhaus, Pfarrhaus) mit gemalten Eckquadern",
     "weisse Kirche mit Käsbissenturm, graue Schiefer- und Eternitdächer"
+   ],
+   "stein": [
+    "#e4e0d6",
+    "#d6d1c6",
+    "#bdb7aa"
    ]
   },
   {
@@ -671,6 +683,164 @@
     "Grand Hotel von 1907 (heute Märchenhotel Bellevue): crèmefarben, Balkone, Glasaufbau",
     "Kirche aus weissem Beton mit Holzlamellen"
    ]
+  },
+  {
+   "id": "gl_hinterland",
+   "name": "Glarner Hinterland (Mitlödi, Schwanden, Haslen, Luchsingen, Betschwanden, Rüti, Linthal)",
+   "mitte": [
+    46.965,
+    9.042
+   ],
+   "radius": 6200,
+   "wand": [
+    "#f1eee7",
+    "#ebe5d6",
+    "#e4d6b0",
+    "#e8e2d6",
+    "#e3c8b8",
+    "#dcd8cf",
+    "#d3d6c8",
+    "#9e3b34"
+   ],
+   "holz": [
+    "#55453a",
+    "#4a3c32",
+    "#6b5444",
+    "#76675a"
+   ],
+   "stein": [
+    "#e2ded4",
+    "#cfcabe",
+    "#b8b3a8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#7a6258",
+    "#4f4c4a",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz",
+     "putz",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": [
+     "putz_glatt",
+     "buero"
+    ],
+    "industrie": [
+     "fabrik",
+     "industrie",
+     "industrie"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Industriedörfer im engen Linthtal: Spinnereien, Webereien und Stoffdruckereien des 19. Jh. mit Hänggitürmen und Kosthäusern",
+    "weiss, crème oder blassgelb verputzte Steinhäuser mit grünen Läden, Häuserzeilen auch lachsrosa oder graugrün (Haslen, Luchsingen)",
+    "dunkle Blockbauten auf weissem Sockel, Scheunen und Anbauten mit silbergrau verwitterten Brettern",
+    "vereinzelt ochsenblutrot gestrichene Häuser, Heimatstilhäuser mit geschweiftem Giebel (Haus Sunnezyt)",
+    "graue Eternit- und Schieferdächer, seltener braune Ziegel"
+   ]
+  },
+  {
+   "id": "gl_schwanden",
+   "name": "Dorfkern Schwanden (Blumerhäuser, Häusergruppe an der Wühre)",
+   "mitte": [
+    46.9952,
+    9.0725
+   ],
+   "radius": 650,
+   "wand": [
+    "#f1eee7",
+    "#ebe6da",
+    "#e6dfcf",
+    "#d9d1bf",
+    "#efe4cc",
+    "#9e3b34"
+   ],
+   "holz": [
+    "#55453a",
+    "#6b5444",
+    "#4a3c32"
+   ],
+   "stein": [
+    "#e2ded4",
+    "#cfcabe",
+    "#b8b3a8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#7a6258",
+    "#4f4c4a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "riegel"
+    ],
+    "holzhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": [
+     "putz_glatt",
+     "buero"
+    ],
+    "industrie": [
+     "fabrik",
+     "fabrik",
+     "industrie"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Hauptort des Hinterlands am Zusammenfluss von Linth und Sernf, Textildorf der Familie Blumer",
+    "Blumerhäuser: weisse Herrenhäuser mit grünen Läden und steilen Giebeln in Gärten",
+    "Häusergruppe an der Wühre: Bürgerhäuser mit Fachwerkgiebel (Haus Tschudi) und gemauerter Hänggiturm mit hölzernem Trockenboden",
+    "einzelne ochsenblutrote Häuser, weisse reformierte Kirche mit grünem Spitzhelm"
+   ]
   }
  ],
  "wahrzeichen": [
@@ -722,7 +892,7 @@
    "wand": "#b6aa90",
    "laeden": null,
    "dach": "#7a4f3e",
-   "notiz": "historistischer Bahnhof um 1900: graubeiges Bossenmauerwerk, Treppengiebel, braunrote Ziegeldächer, Uhrturm mit Spitzhelm",
+   "notiz": "historistischer Bahnhof um 1900: graubeiges Bossenmauerwerk, Treppengiebel, braunrote Ziegeldächer, Uhrturm mit Spitzhelm; im Spiel ein Körper mit Perrondach und angebautem Güterschuppen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02701_0002.jpg",
    "sicherheit": "mittel"
   },
@@ -740,6 +910,19 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Ehemalige Höhere Stadtschule (Landesbibliothek und Landesarchiv)",
+   "lat": 47.041494,
+   "lon": 9.067172,
+   "kgs": 2690,
+   "fassade": "gruenderzeit",
+   "wand": "#bcb9b1",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "spätklassizistischer Schulbau am Spielhof: grauer Verputz mit Sandsteingliederung, gequadertes Erdgeschoss, Mittelrisalit mit Giebel, keine Läden; Innenhof mit Glasdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Glarus-Landesbibliothek.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Kantonales Zeughaus",
    "lat": 47.044221,
    "lon": 9.062873,
@@ -748,7 +931,7 @@
    "wand": "#e5e1d6",
    "laeden": null,
    "dach": "#6f6b62",
-   "notiz": "langgestreckter Zeughausbau: weiss verputzt, Rundbogenfenster mit roten Einfassungen, graue Eckquader, rotes Rundbogentor",
+   "notiz": "langgestreckter Zeughausbau: weiss verputzt, Rundbogenfenster mit roten Einfassungen, graue Eckquader, rotes Rundbogentor; im Spiel samt schmalem Anbau mit Ziegeldach an der Ostseite",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02724_0005.jpg",
    "sicherheit": "hoch"
   },
@@ -795,12 +978,12 @@
    "name": "Hänggiturm Trümpyger (Jenny & Co.)",
    "lat": 47.037265,
    "lon": 9.07513,
-   "kgs": null,
+   "kgs": 2676,
    "fassade": "scheune",
    "wand": "#6e5644",
    "laeden": null,
    "dach": "#5f5d5b",
-   "notiz": "Trockenturm der Stoffdruckerei: gemauerte, hell verputzte Untergeschosse, darüber hohe Holzlamellenwand, weit vorkragendes Dach",
+   "notiz": "Trockenturm der Stoffdruckerei Jenny & Co. (Teil KGS 2676): gemauerte, hell verputzte Untergeschosse, darüber hohe Holzlamellenwand, weit vorkragendes Dach",
    "foto": "https://commons.wikimedia.org/wiki/File:H%C3%A4nggiturm,_Tr%C3%BCmpyger_-_Jenny_%26_Co,_Ennenda.jpg",
    "sicherheit": "mittel"
   },
@@ -935,19 +1118,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Hof und Höfli",
-   "lat": 47.089591,
-   "lon": 9.075212,
-   "kgs": 2758,
-   "fassade": "putz",
-   "wand": "#f4f5f2",
-   "laeden": "#a9aeb0",
-   "dach": "#6b4f42",
-   "notiz": "Herrensitz in Mollis: weiss, hellgraue Läden, Dachaufbau mit Schindeln",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02758_0004.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Grosshaus Elm",
    "lat": 46.919411,
    "lon": 9.172456,
@@ -1021,8 +1191,8 @@
    "wand": "#e6e0d2",
    "laeden": null,
    "dach": "#6e6c6a",
-   "notiz": "Spinnerei des 19. Jh. mit erhaltener Dampfmaschine: langer mehrgeschossiger Fabrikbau, hell verputzt (ohne eigenes Foto)",
-   "foto": "",
+   "notiz": "Spinnerei und Weberei des 19. Jh. mit erhaltener Dampfmaschine: lange mehrgeschossige Fabrikbauten mit flachem Satteldach, hell verputzt (Farbe nur aus Schwarzweissfoto 1964 geschätzt)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haslen_GL_Spinnerei_Weberei_Jenny_1964.jpg",
    "sicherheit": "tief"
   },
   {
@@ -1039,29 +1209,29 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Haus Sunnezyt",
-   "lat": 46.949162,
-   "lon": 9.028773,
-   "kgs": 2655,
-   "fassade": "putz",
-   "wand": "#eceeee",
-   "laeden": "#3f5a46",
-   "dach": "#4f4c4a",
-   "notiz": "Heimatstilhaus mit geschweiftem Giebel: weiss verputzt, dunkelgrüne Läden, grau-schwarzes Dach",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02655_0005.jpg",
-   "sicherheit": "hoch"
+   "name": "Kraftwerk am Löntsch",
+   "lat": 47.05625,
+   "lon": 9.04905,
+   "kgs": 2786,
+   "fassade": "fabrik",
+   "wand": "#cdbf9f",
+   "laeden": null,
+   "dach": "#5f5654",
+   "notiz": "Maschinenhaus 1908: beigegrau verputzt, grosses Rundbogenportal aus Bruchstein, hohe Sprossenfenster, Walmdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02786_0005.jpg",
+   "sicherheit": "mittel"
   },
   {
-   "name": "Herrensitz Milt",
-   "lat": 47.145349,
-   "lon": 9.023498,
-   "kgs": 2650,
-   "fassade": "putz",
-   "wand": "#efefec",
-   "laeden": "#8a8f92",
+   "name": "Stählihaus Netstal",
+   "lat": 47.058533,
+   "lon": 9.049158,
+   "kgs": 2791,
+   "fassade": "riegel",
+   "wand": "#efeeea",
+   "laeden": null,
    "dach": "#5f5d5b",
-   "notiz": "Herrenhaus in Bilten: weiss verputzt, steile Giebel, graue Fenstergewände",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02650_0004.jpg",
+   "notiz": "Heimatstil-Fachwerkhaus: weisser Verputz mit dunkelgrauem Riegelwerk und Zierfachwerk im Giebel (Spiel zeichnet die Balken rotbraun)",
+   "foto": "https://commons.wikimedia.org/wiki/File:St%C3%A4hlihaus,_Netstal.jpg",
    "sicherheit": "mittel"
   }
  ],
@@ -1090,6 +1260,22 @@
   "https://commons.wikimedia.org/wiki/File:2005-Braunwald-Huettenberg.jpg",
   "https://commons.wikimedia.org/wiki/File:2005-Braunwald-Maerchenhotel.jpg",
   "https://commons.wikimedia.org/wiki/File:Niederurnen_Bandfabrik.JPG",
-  "https://commons.wikimedia.org/wiki/File:Kerenzerberg_N%C3%A4fels.JPG"
+  "https://commons.wikimedia.org/wiki/File:Kerenzerberg_N%C3%A4fels.JPG",
+  "https://commons.wikimedia.org/wiki/File:Glarus-Landesbibliothek.jpg",
+  "https://commons.wikimedia.org/wiki/File:St%C3%A4hlihaus,_Netstal.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bilten_vilaghocentro_013.jpg",
+  "https://commons.wikimedia.org/wiki/File:Luchsingen_098.jpg",
+  "https://commons.wikimedia.org/wiki/File:Luchsingen_vilagheniro_096.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Blumerhaus-II-Oberes-Blumerhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Haenggiturm-Blumer-Co.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Holzhaus-Ablaesch.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_11741_0001.jpg",
+  "https://www.wikidata.org/wiki/Q29784417",
+  "https://commons.wikimedia.org/wiki/File:Haslen_158.jpg",
+  "https://commons.wikimedia.org/wiki/File:Luchsingen_100.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_an_der_W%C3%BChre,_Schwanden_GL_20230911-jag9889.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Turrehaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Blumerhaus-V-Unteres-Blumerhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haslen_GL_Spinnerei_Weberei_Jenny_1964.jpg"
  ]
 }

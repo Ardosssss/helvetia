@@ -14,12 +14,12 @@
    "#e8dcc6"
   ],
   "holz": [
+   "#6b4530",
    "#5c4030",
-   "#6b4a33",
+   "#7a4a32",
    "#4e3a2c",
-   "#7a5a3e",
-   "#8a6a4a",
-   "#8e5a48",
+   "#8a5a3e",
+   "#8e5a50",
    "#b5784a"
   ],
   "stein": [
@@ -28,9 +28,9 @@
   ],
   "laeden": [
    "#3f5a3a",
-   "#8b2e24",
    "#8a8f92",
-   "#5d7a4e"
+   "#5d7a4e",
+   "#8b2e24"
   ],
   "dach": [
    "#7a4e3d",
@@ -56,7 +56,7 @@
     "holz_dunkel",
     "holz_dunkel",
     "holz_dunkel",
-    "schindel"
+    "holz_hell"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -67,11 +67,12 @@
   "merkmale": [
    "Dörfer am Sarner- und Lungerersee: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder roten Läden",
    "Obwaldner Bauernhaus: Blockbau aus rot- bis dunkelbraunem, verwittertem Holz auf weiss gemauertem Sockel, steiles Satteldach, Klebdächer über den Fensterreihen, weisse Fensterrahmen, viele Geranien",
-   "teils Schindelschirm an den Wetterseiten, daneben Stallscheunen und Speicher aus Holz",
+   "teils grau verwitterter Schindel- oder Bretterschirm an den Wetterseiten, daneben Stallscheunen und Speicher aus Holz",
    "gestrichene Holzfassaden mit grünen Läden: ochsenblutrot (Gasthaus Rose Kerns) oder orangebraun (Haus im Feld Giswil)",
    "rot-weiss geflammte Läden (Standesfarben) an öffentlichen Bauten, z. B. Museum und Landenberg in Sarnen",
    "braune und rotbraune Ziegeldächer, neuere und hochgelegene Dächer grau (Eternit, Blech)",
-   "barocke Kirchen weiss mit braunem oder grauem Dach, Zwiebelhauben oder schlanke Spitzhelme (Sarnen, Sachseln, Kerns, Alpnach)"
+   "barocke Kirchen weiss mit braunem oder grauem Dach, Zwiebelhauben oder schlanke Spitzhelme (Sarnen, Sachseln, Kerns, Alpnach)",
+   "Pilatus Kulm (Gemeinde Alpnach): cremefarbenes historisches Hotel Pilatus-Kulm und Rundbau Hotel Bellevue"
   ]
  },
  "bereiche": [
@@ -130,14 +131,20 @@
      "altstadt"
     ],
     "modernes_haus": "modern",
-    "scheune": "holz_dunkel"
+    "scheune": "holz_dunkel",
+    "industrie": [
+     "putz_glatt",
+     "putz_glatt",
+     "industrie"
+    ]
    },
    "merkmale": [
     "lockerer Flecken um Dorfplatz und Sarner Aa, kein geschlossenes Altstadtgeviert",
     "barocke Herren- und Patrizierhäuser: weiss oder hell cremefarben verputzt, grosse Walm- oder Mansarddächer, graue oder grüne Läden (Rathaus, Grundacher)",
     "dazwischen dunkle Blockbauten mit Lauben (Doppelhaus am Grund, Grossgasse) und Häuser mit roten Läden",
     "farbige Akzente: lachs-ockerfarbenes Von Wyl-Haus, gelbes Jugendstil-Eckhaus Dorfplatz 12, Bankgebäude von 1909",
-    "Rathaus weiss mit rotem Uhrtürmchen, Landenberg mit rot-weiss geflammten Läden über dem Dorf"
+    "Rathaus weiss mit rotem Uhrtürmchen, Landenberg mit rot-weiss geflammten Läden über dem Dorf",
+    "Nebenbauten und Garagen im Kern meist schlicht verputzt"
    ]
   },
   {
@@ -184,7 +191,7 @@
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ],
     "modernes_haus": "modern",
     "wohnblock": "wohnblock",
@@ -256,7 +263,8 @@
     "#5c4433",
     "#6e5440",
     "#7f6449",
-    "#8c7355"
+    "#8c7355",
+    "#7a4632"
    ],
    "laeden": [
     "#3f5a3a",
@@ -305,7 +313,8 @@
     "Belle-Époque-Hotels hell verputzt (Titlis Palace/Europäischer Hof, Hotel Terrace über dem Dorf)",
     "viele Chalets und Ferienhäuser mit Holzobergeschossen, Balkonen und flachen grauen Dächern",
     "Ferienwohnblöcke der 1970er mit Holzbalkonen",
-    "Talmuseum im Wappenhaus: dunkler Blockbau mit gemalten Wappen, weisse Fensterrahmen; Titlis Palace ockergelb mit dunklem Dach"
+    "Talmuseum im Wappenhaus: dunkler Blockbau mit gemalten Wappen, weisse Fensterrahmen; Titlis Palace ockergelb mit dunklem Dach",
+    "rotbraune Heimatstil-Holzbauten mit Türmchen an der Bahnhofstrasse"
    ]
   },
   {
@@ -342,8 +351,10 @@
    "fassaden": {
     "altes_wohnhaus": [
      "holz_dunkel",
+     "putz",
      "holz_dunkel",
-     "putz"
+     "putz",
+     "holz_hell"
     ],
     "holzhaus": [
      "holz_dunkel",
@@ -359,7 +370,8 @@
    "merkmale": [
     "Holzhäuser (Blockbau) aus dunkel verwittertem Holz, oft mit weissen Fensterrahmen und Klebdächern",
     "Übergang zum Berner Oberland: einzelne Chalets mit Zierfriesen",
-    "Pfarrkirche Lungern neugotisch, alter Kirchturm am Dorfeingang"
+    "Pfarrkirche Lungern neugotisch, alter Kirchturm am Dorfeingang",
+    "im Dorf Lungern auch viele weiss verputzte Häuser, an den Hängen fast nur Holzhäuser"
    ],
    "sicherheit": "mittel"
   },
@@ -461,12 +473,12 @@
   },
   {
    "id": "ow_sachseln",
-   "name": "Sachseln Dorfkern",
+   "name": "Sachseln",
    "mitte": [
     46.868,
     8.2398
    ],
-   "radius": 450,
+   "radius": 800,
    "wand": [
     "#efede8",
     "#e8e7e3",
@@ -521,12 +533,12 @@
   },
   {
    "id": "ow_kerns",
-   "name": "Kerns Dorfkern",
+   "name": "Kerns",
    "mitte": [
     46.9012,
     8.2752
    ],
-   "radius": 450,
+   "radius": 1000,
    "wand": [
     "#f0eee8",
     "#ece6d8",
@@ -619,17 +631,17 @@
      "putz",
      "putz",
      "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ],
     "altes_wohnhaus": [
      "putz",
      "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ],
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ]
    },
    "merkmale": [
@@ -638,6 +650,75 @@
     "Holzhäuser mit grau verwittertem Schindel- oder Bretterschirm und hellgrünen Läden (Majorenhaus)"
    ],
    "sicherheit": "tief"
+  },
+  {
+   "id": "ow_giswil",
+   "name": "Giswil",
+   "mitte": [
+    46.838,
+    8.178
+   ],
+   "radius": 2300,
+   "wand": [
+    "#f1efe9",
+    "#ece6da",
+    "#efe4cc",
+    "#e6e1d6",
+    "#f0e8d8"
+   ],
+   "holz": [
+    "#5c4030",
+    "#58382b",
+    "#6b4530",
+    "#b5784a",
+    "#4e3a2c",
+    "#8e5a50"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#5d7a4e",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6a4e42",
+    "#7a4e3d",
+    "#5c4b44",
+    "#6e6c6a",
+    "#8a5a47"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_hell",
+     "putz",
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_hell",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Streusiedlung Rudenz, Grossteil und Kleinteil in der Ebene zwischen Sarnersee und Kaiserstuhl",
+    "viele dunkelbraune Blockbauten auf weiss gemauertem Sockel, weisse Fensterrahmen, Klebdächer (Bauernhaus Kapellmatt)",
+    "braune Schindelschirme mit grünen Läden (Wohnhaus Spechtsbrenden), vereinzelt orangebraun gestrichene Holzfassaden (Haus im Feld)",
+    "Pfarrkirche St. Laurentius weiss mit dunklem Spitzhelm auf dem Hügel über Rudenz"
+   ],
+   "sicherheit": "mittel"
   }
  ],
  "wahrzeichen": [
@@ -863,6 +944,19 @@
    "sicherheit": "hoch"
   },
   {
+   "name": "Villa am Bahnhofplatz (ehem. Bahnhofstrasse 1), Sarnen",
+   "lat": 46.894573,
+   "lon": 8.246986,
+   "kgs": null,
+   "fassade": "riegel",
+   "wand": "#efede8",
+   "laeden": "#a8342a",
+   "dach": "#8a4a35",
+   "notiz": "Heimatstil-Villa um 1898 (GWR Bahnhofplatz 3): weisser Verputz mit rotem Zierfachwerk und roten Läden, Erker und Eckturm mit Spitzhelm, rotbraunes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_1_in_Sarnen_OW_(2017).jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Pfarr- und Wallfahrtskirche St. Theodul, Sachseln",
    "lat": 46.867625,
    "lon": 8.239889,
@@ -954,6 +1048,19 @@
    "sicherheit": "mittel"
   },
   {
+   "name": "Hotel Pilatus-Kulm",
+   "lat": 46.979529,
+   "lon": 8.253634,
+   "kgs": 12277,
+   "fassade": "hotel",
+   "wand": "#e6dfcf",
+   "laeden": "#3f5a3a",
+   "dach": "#4f4f50",
+   "notiz": "historisches Berghotel auf dem Pilatus (1890, GWR Alpnach): lange, hell cremefarben verputzte Fassade mit regelmässigen Fensterreihen und dunkelgrünen Läden, dunkelgraues Dach; Koordinate aus GWR/KGS",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Pilatus-Kulm_%E2%80%93_facade_and_terrace.jpg",
+   "sicherheit": "mittel"
+  },
+  {
    "name": "Kloster Engelberg (Konventsbauten)",
    "lat": 46.820555,
    "lon": 8.409722,
@@ -967,19 +1074,6 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Herrenhaus Grafenort",
-   "lat": 46.869804,
-   "lon": 8.371843,
-   "kgs": 4249,
-   "fassade": "putz",
-   "wand": "#ece9e2",
-   "laeden": "#5a6a4a",
-   "dach": "#514a42",
-   "notiz": "barockes Ferien- und Gasthaus des Klosters Engelberg 1689–92: weiss, regelmässige Fensterachsen, dunkles Walmdach mit Lukarne",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04249_0003.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Kapelle Heiligkreuz, Grafenort",
    "lat": 46.869609,
    "lon": 8.37309,
@@ -990,19 +1084,6 @@
    "dach": "#5f6466",
    "notiz": "barocke Zentralbaukapelle: hellgelb verputzt, graues Schieferdach mit Laterne und Zwiebelhaube, offene Vorhalle",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04250_0008.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Bauernhaus Grosshostett, Kerns",
-   "lat": 46.889151,
-   "lon": 8.29653,
-   "kgs": 4263,
-   "fassade": "holz_dunkel",
-   "wand": "#6b4530",
-   "laeden": "#5a3e2e",
-   "dach": "#8a5a40",
-   "notiz": "stattliches Obwaldner Bauernhaus: rotbrauner Blockbau mit Klebdächern über den Fensterreihen, weiss gemauerter Sockel, Ziegeldach",
-   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhof_Grosshostett.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -1069,6 +1150,17 @@
   "https://commons.wikimedia.org/wiki/File:B-Alpnach-Schlosshof-1.jpg",
   "https://www.finews.ch/news/banken/26928-bundesgericht-obwaldner-kantonalbank-hauptsitz-sarnen-thuerig",
   "https://www.luzern.com/de/poi/alter-kirchturm",
-  "https://commons.wikimedia.org/wiki/File:Grosshaus_Hofmatt.JPG"
+  "https://commons.wikimedia.org/wiki/File:Grosshaus_Hofmatt.JPG",
+  "https://commons.wikimedia.org/wiki/File:Giswil_Spechtsbrenden_7.jpg",
+  "https://commons.wikimedia.org/wiki/File:Giswil_Bauernhaus_Kapellmatt.jpg",
+  "https://commons.wikimedia.org/wiki/File:Giswil08.JPG",
+  "https://commons.wikimedia.org/wiki/File:Kirche_Sachseln_mit_Friedhof.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hotel_Pilatus-Kulm_%E2%80%93_facade_and_terrace.jpg",
+  "https://commons.wikimedia.org/wiki/File:The_Pilatus_Hotel_-_panoramio.jpg",
+  "https://www.wikidata.org/wiki/Q111409702",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Sarnen (KGS-B-Objekte mit Adressen)",
+  "https://www.housing-stat.ch/ (GWR: Bahnhofplatz 3 Sarnen Baujahr 1898, Hotel Pilatus Kulm Alpnach)",
+  "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse,Engelberg_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Lungern2.jpg"
  ]
 }

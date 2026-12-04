@@ -5,26 +5,27 @@
  "profil": {
   "wand": [
    "#f0ede5",
-   "#e9e4d6",
-   "#e2e0d8",
-   "#ebdfba",
-   "#d9ddd1",
-   "#c8cbb2",
-   "#d6dadb",
+   "#e6e3da",
+   "#ece3cc",
+   "#dfe4d8",
+   "#e9dfc0",
+   "#d9ddd8",
+   "#9a7a5c",
    "#e8d8cb",
-   "#8a6a4c"
+   "#c8cbb2"
   ],
   "laeden": [
-   "#efece4",
    "#4f6b45",
    "#8a8f92",
-   "#6f7a4a"
+   "#7f9478",
+   "#8b2e24",
+   "#efece4"
   ],
   "dach": [
    "#8a4f3a",
+   "#7a5444",
    "#7d8286",
    "#6a6c6e",
-   "#7a5444",
    "#94604a"
   ],
   "holz": [
@@ -48,7 +49,8 @@
     "schindel",
     "schindel",
     "schindel",
-    "putz"
+    "putz",
+    "altstadt"
    ],
    "holzhaus": [
     "schindel",
@@ -59,6 +61,7 @@
    "modernes_haus": [
     "modern",
     "modern",
+    "schindel",
     "holz_hell"
    ],
    "wohnblock": "wohnblock",
@@ -67,77 +70,88 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Streusiedlung: Appenzeller Bauernhäuser, Wohnteil mit quer oder giebelseitig angebautem Stall",
-   "Holzbauten mit Schindelschirm oder Täfer, hell gestrichen (weiss, crème, hellgrau, blassgelb, blassgrün)",
-   "lange Fensterreihen (Fensterwagen) mit weissen Rahmen und Zugläden, Giebelfront zum Tal",
-   "Wetterseiten und Ställe mit silbergrau bis braun verwitterten Schindeln",
-   "reformierte Dörfer mit stattlichen Fabrikantenhäusern (geschweifte Giebel) um den Dorfplatz",
-   "gelegentlich salbeigrün, graugrün oder blassblau gestrichenes Täfer (Urnäsch, Herisau)"
+   "Streusiedlung: Appenzeller Bauernhäuser mit Kreuzfirst (Stall quer angebaut), Stubenfront nach Südosten",
+   "Holzbau mit Täfer oder Schindelschirm und langen Fensterreihen (Fensterbänder), meist hell gestrichen: weiss, crème, hellgrau, blassgrün, blassgelb",
+   "naturbraunes bis silbergrau verwittertes Holz vor allem im Hinterland und an Ställen",
+   "Dorfplätze mit geschweiften Barockgiebeln; Bürger- und Fabrikantenhäuser überwiegend weiss",
+   "Zugläden in der Fassade; Klappläden (grün, grau, ochsenblutrot) an Bürgerhäusern und Steinbauten",
+   "rotbraune Ziegeldächer, im Hinterland viel graues Eternit"
   ]
  },
  "bereiche": [
   {
    "id": "ar_herisau_dorf",
-   "name": "Herisau Dorfkern (Platz, Obstmarkt, Oberdorf)",
+   "name": "Herisau Dorfkern (Platz, Obstmarkt, Oberdorf, Buchenstrasse, Schmiedgasse, obere Poststrasse)",
    "mitte": [
-    47.3858,
-    9.2789
+    47.3857,
+    9.2795
    ],
-   "radius": 330,
+   "radius": 450,
    "wand": [
     "#f0eee8",
-    "#e8e6df",
-    "#ece3cc",
-    "#e2e2dc",
-    "#efe6d2",
-    "#d9dcd4",
-    "#e8d6c6"
+    "#e6e5df",
+    "#dfe7da",
+    "#efe6cc",
+    "#ede3bb",
+    "#e6d9c3",
+    "#dadfe0",
+    "#cfd3c0"
    ],
    "laeden": [
-    "#6f7a3c",
     "#4f6b45",
-    "#7d8466",
-    "#8a8f92"
+    "#7f9478",
+    "#8b2e24",
+    "#55595c",
+    "#6f7a3c"
    ],
    "dach": [
     "#8a4f3a",
+    "#94604a",
     "#7a5444",
     "#6e4c40",
-    "#94604a",
     "#7d8286"
    ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
+   ],
    "fassaden": {
-    "altes_wohnhaus": [
-     "altstadt",
-     "altstadt",
-     "schindel",
-     "putz"
-    ],
     "altstadt": [
-     "altstadt",
-     "altstadt",
      "schindel",
-     "putz"
+     "schindel",
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel",
+     "schindel",
+     "putz_glatt"
     ],
     "holzhaus": "schindel",
     "wohnblock": [
-     "putz_glatt",
-     "wohnblock"
+     "wohnblock",
+     "putz_glatt"
     ],
     "buero": [
-     "altstadt",
-     "putz_glatt",
-     "buero"
+     "buero",
+     "buero",
+     "putz_glatt"
     ],
     "modernes_haus": "modern",
-    "industrie": "putz_glatt",
-    "scheune": "schindel"
+    "industrie": [
+     "putz_glatt",
+     "industrie"
+    ],
+    "scheune": "scheune"
    },
    "merkmale": [
-    "Dorfplatz mit spätgotischer Kirche, barocken Steinhäusern (Walsersches Doppelhaus, Wetterhaus)",
-    "weisser bis hellgrauer Verputz, graue Rokoko-Stuckrahmen, oliv- oder graugrüne Läden",
-    "geschweifte Giebel, Ecktürmchen mit Kupferhelm, Lauben im Erdgeschoss",
-    "dazwischen getäferte Holzhäuser mit Fensterreihen, braunrote Ziegeldächer"
+    "Dorfplatz mit spätgotischer Kirche und barocken Steinhäusern (Walsersches Doppelhaus, Wetterhaus): weiss, graue Stuckrahmen, olivgrüne Läden",
+    "Buchenstrasse, Schmiedgasse, Oberdorf: hohe getäferte Giebelhäuser, weiss, hellgrau, blassgrün oder crème, Fensterreihen",
+    "viele Täferhäuser mit Klappläden: grün, blassgrün, ochsenblutrot, dunkelgrau; Ladengeschosse",
+    "Poststrasse: klassizistische Bauten mit Sandsteinsockel (Gemeindehaus), rotes Altes Zeughaus"
    ]
   },
   {
@@ -147,21 +161,23 @@
     47.3861,
     9.2792
    ],
-   "radius": 1700,
+   "radius": 1800,
    "wand": [
     "#efece4",
-    "#e9e4d6",
-    "#e2e0d8",
-    "#ebdfba",
-    "#dcdfd6",
+    "#e4e2da",
+    "#ebe2c8",
+    "#dfe5d8",
+    "#ece0b8",
     "#e6d8c8",
-    "#d6dadb"
+    "#d6dadb",
+    "#9a7a5c"
    ],
    "laeden": [
     "#4f6b45",
-    "#efece4",
+    "#7f9478",
     "#8a8f92",
-    "#6f7a4a"
+    "#8b2e24",
+    "#efece4"
    ],
    "dach": [
     "#8a4f3a",
@@ -170,17 +186,22 @@
     "#6a6c6e",
     "#94604a"
    ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
+   ],
    "fassaden": {
     "altes_wohnhaus": [
      "schindel",
      "schindel",
      "putz",
      "putz",
-     "gruenderzeit"
+     "putz_glatt"
     ],
     "altstadt": [
-     "putz",
      "schindel",
+     "schindel",
+     "putz",
      "gruenderzeit"
     ],
     "holzhaus": [
@@ -195,13 +216,17 @@
      "industrie",
      "fabrik"
     ],
-    "modernes_haus": "modern",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "schindel"
+    ],
     "scheune": "scheune"
    },
    "merkmale": [
-    "Textil- und Fabrikantendorf: Holzhäuser mit Schindeln neben verputzten Stadthäusern um 1900",
-    "Fabrikbauten der Textilveredelung (Cilander) im Tal, Kasernen und Zeughäuser",
-    "Wohnblöcke an den Hängen, Streuhöfe am Ortsrand"
+    "Textil- und Fabrikantenort: getäferte Appenzellerhäuser neben verputzten Fabrikanten- und Stadthäusern um 1900",
+    "Textilveredelung Cilander mit Schwarzem Haus im Tal, Zeughäuser und Kaserne, Spital",
+    "Wohnblöcke an den Hängen (Ebnet, Wilen, Saum), Streuhöfe am Ortsrand"
    ]
   },
   {
@@ -213,18 +238,18 @@
    ],
    "radius": 230,
    "wand": [
-    "#ecebe6",
-    "#e3dcc8",
-    "#cfcbb4",
-    "#e6dcc4",
+    "#e6e6e0",
+    "#cbcab8",
+    "#ddd0b0",
     "#efece4",
-    "#e8d9b4"
+    "#e2d6c0",
+    "#d2d2c0"
    ],
    "laeden": [
-    "#3f6e5e",
-    "#4a7a45",
-    "#8a8f92",
-    "#efece4"
+    "#3f5a3a",
+    "#43666b",
+    "#4f6b45",
+    "#6f7a3c"
    ],
    "dach": [
     "#8a4f3a",
@@ -232,43 +257,48 @@
     "#6e4c40",
     "#7d8286"
    ],
+   "stein": [
+    "#c9cbb8",
+    "#d2c6a8",
+    "#bfb8a8"
+   ],
    "fassaden": {
     "altes_wohnhaus": [
-     "altstadt",
      "putz",
+     "schindel",
      "schindel"
     ],
     "altstadt": [
-     "altstadt",
-     "altstadt",
      "putz",
+     "putz",
+     "altstadt",
      "schindel"
     ],
     "holzhaus": "schindel",
     "wohnblock": "putz",
     "buero": [
-     "altstadt",
-     "putz"
+     "putz",
+     "altstadt"
     ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "schindel"
    },
    "merkmale": [
-    "Landsgemeindeplatz mit den Steinpalästen der Kaufmannsfamilie Zellweger (18. Jh.)",
-    "lange Fassaden mit vielen Fensterachsen, Lisenen, Walm- und Mansarddächer mit Gauben",
-    "hellgrau, crème und sandgelb verputzt, grüne bis blaugrüne Läden",
-    "Grubenmann-Kirche, daneben getäferte Holzhäuser"
+    "Landsgemeindeplatz mit den Steinpalästen der Kaufmannsfamilie Zellweger (1747–1809)",
+    "lange Fassaden mit vielen Fensterachsen und Reihen grüner oder blaugrüner Läden, Walm- und Mansarddächer mit Gauben",
+    "hellgrau, graugrün und sandfarben verputzt (Rathaus graugrün, Doppelpalast hellgrau, Fünfeckpalast hell sandfarben)",
+    "Grubenmann-Kirche hell mit Kuppelturm, daneben bemalte und getäferte Holzhäuser (Krone)"
    ]
   },
   {
    "id": "ar_gais",
    "name": "Gais Dorfplatz",
    "mitte": [
-    47.3622,
-    9.454
+    47.3625,
+    9.4542
    ],
-   "radius": 200,
+   "radius": 220,
    "wand": [
     "#f2f0ea",
     "#ece7da",
@@ -277,9 +307,10 @@
     "#dfe2da"
    ],
    "laeden": [
-    "#efece4",
+    "#7f9478",
     "#8a8f92",
-    "#4f6b45"
+    "#4f6b45",
+    "#efece4"
    ],
    "dach": [
     "#8a4f3a",
@@ -297,7 +328,7 @@
      "schindel",
      "schindel",
      "schindel",
-     "bemalt"
+     "putz"
     ],
     "holzhaus": "schindel",
     "wohnblock": "putz",
@@ -308,72 +339,17 @@
     "scheune": "schindel"
    },
    "merkmale": [
-    "geschlossene Reihe von Giebelhäusern mit geschweiften (barocken) Giebeln",
-    "weiss bis crème gestrichenes Täfer, Fensterreihen mit weissen Rahmen",
-    "Dorfplatz nach Brand 1780 neu gebaut, Kirche weiss mit Spitzhelm"
-   ]
-  },
-  {
-   "id": "ar_heiden",
-   "name": "Heiden Biedermeierdorf",
-   "mitte": [
-    47.443,
-    9.533
-   ],
-   "radius": 450,
-   "wand": [
-    "#f2f0ea",
-    "#ece7da",
-    "#efe5c8",
-    "#e4e4dc",
-    "#e9dcd0",
-    "#dfe3da"
-   ],
-   "laeden": [
-    "#3f6e5e",
-    "#4f6b45",
-    "#8a8f92",
-    "#efece4"
-   ],
-   "dach": [
-    "#9a5a40",
-    "#8a4f3a",
-    "#a86a4e",
-    "#7d8286"
-   ],
-   "fassaden": {
-    "altes_wohnhaus": [
-     "putz",
-     "putz",
-     "schindel"
-    ],
-    "altstadt": [
-     "putz",
-     "putz",
-     "schindel"
-    ],
-    "holzhaus": [
-     "schindel",
-     "putz"
-    ],
-    "buero": [
-     "buero",
-     "putz"
-    ],
-    "scheune": "scheune"
-   },
-   "merkmale": [
-    "nach dem Dorfbrand 1838 klassizistisch neu gebaut (Biedermeier)",
-    "weisse oder hell gestrichene Häuser mit grünen Läden, Giebel- und Walmdächer",
-    "rote bis orangerote Ziegeldächer, Kurort mit Hotels und Kursaal"
+    "geschlossene Reihe von Giebelhäusern mit geschweiften Barockgiebeln, einzelne Giebelfelder bemalt (Wappen, Ornamente)",
+    "weiss bis crème gestrichenes Täfer, Fensterreihen mit weissen Rahmen, einzelne Häuser mit salbeigrünen Läden",
+    "Dorfplatz nach dem Brand von 1780 neu gebaut, Kirche weiss mit Spitzhelm"
    ]
   },
   {
    "id": "ar_teufen",
    "name": "Teufen Dorf",
    "mitte": [
-    47.3905,
-    9.3878
+    47.3902,
+    9.3876
    ],
    "radius": 330,
    "wand": [
@@ -403,7 +379,8 @@
     "altstadt": [
      "schindel",
      "schindel",
-     "putz"
+     "putz",
+     "altstadt"
     ],
     "holzhaus": "schindel",
     "buero": [
@@ -413,7 +390,173 @@
    },
    "merkmale": [
     "stattliche Kaufmanns- und Fabrikantenhäuser in Holz, weiss oder hellgrau getäfert, graue Läden",
-    "Grubenmann-Kirche mit hohem Turm, Appenzeller Bahn mitten durchs Dorf"
+    "geschweifte Giebel und Ladengeschosse an der Hauptstrasse, Appenzeller Bahn mitten durchs Dorf",
+    "Grubenmann-Kirche weiss mit hohem Turm"
+   ]
+  },
+  {
+   "id": "ar_speicher",
+   "name": "Speicher Dorf",
+   "mitte": [
+    47.4125,
+    9.4425
+   ],
+   "radius": 300,
+   "wand": [
+    "#f1efe9",
+    "#e6e4dc",
+    "#ece4cf",
+    "#dde2d8",
+    "#e9dcc6"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#4f6b45",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": "schindel"
+   },
+   "merkmale": [
+    "weiss getäferte Giebelhäuser mit Fensterreihen an der Hauptstrasse, Fensterrahmen und Läden teils ochsenblutrot",
+    "Kaufmannshäuser mit Mansarddach (Haus Zuberbühler), Kirche weiss"
+   ]
+  },
+  {
+   "id": "ar_urnaesch",
+   "name": "Urnäsch Dorfplatz",
+   "mitte": [
+    47.317,
+    9.2833
+   ],
+   "radius": 250,
+   "wand": [
+    "#efece4",
+    "#9a7a5c",
+    "#e4e2da",
+    "#dfbd6a",
+    "#cf6440",
+    "#ebe3cc",
+    "#b5b598",
+    "#d6dfcc"
+   ],
+   "laeden": [
+    "#efece4",
+    "#4f6b45",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3a",
+    "#7d8286",
+    "#6e5a4e"
+   ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "schindel",
+     "altstadt"
+    ],
+    "holzhaus": "schindel",
+    "buero": [
+     "schindel",
+     "buero"
+    ],
+    "wohnblock": [
+     "putz",
+     "wohnblock"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Dorfplatz mit farbig gestrichenen Holzhäusern: orangerot, ockergelb, weiss, hellgrau, olivgrau",
+    "daneben naturbraune, ungestrichene Täferhäuser; Fensterreihen, Geranien",
+    "Kirche weiss mit Spitzhelm, Museum für Appenzeller Brauchtum"
+   ]
+  },
+  {
+   "id": "ar_heiden",
+   "name": "Heiden Biedermeierdorf",
+   "mitte": [
+    47.4445,
+    9.534
+   ],
+   "radius": 420,
+   "wand": [
+    "#f2f0ea",
+    "#ece7da",
+    "#efe5c8",
+    "#e4e4dc",
+    "#e9dcd0",
+    "#dfe3da"
+   ],
+   "laeden": [
+    "#3f6e5e",
+    "#4f6b45",
+    "#8a8f92",
+    "#efece4"
+   ],
+   "dach": [
+    "#9a5a40",
+    "#8a4f3a",
+    "#a86a4e",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "schindel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "putz"
+    ],
+    "buero": [
+     "buero",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "nach dem Dorfbrand 1838 klassizistisch neu gebaut (Biedermeier), Kirchplatz",
+    "weisse oder hell gestrichene Häuser mit grünen Läden, Giebel- und Walmdächer",
+    "rote bis orangerote Ziegeldächer, Kurort mit Hotels und Kursaal"
    ]
   },
   {
@@ -431,14 +574,14 @@
     "#ece2c6",
     "#dde1d6",
     "#e6dccb",
-    "#cdd0c0",
-    "#d8dcdc"
+    "#9a7a5c",
+    "#cdd0c0"
    ],
    "laeden": [
     "#4f6b45",
     "#8a8f92",
-    "#efece4",
-    "#3f6e5e"
+    "#8b2e24",
+    "#7f9478"
    ],
    "dach": [
     "#8a4f3a",
@@ -446,6 +589,10 @@
     "#7d8286",
     "#94604a",
     "#6a6c6e"
+   ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -469,8 +616,8 @@
    },
    "merkmale": [
     "reiche Textildörfer: weiss getäferte Giebelhäuser mit Fensterreihen neben steinernen Kaufmannshäusern",
-    "geschweifte Giebel am Dorfplatz (Gais, Teufen, Speicher)",
-    "Streuhöfe mit Kreuzfirst, hell gestrichen"
+    "geschweifte Giebel an den Dorfplätzen (Gais, Teufen, Speicher)",
+    "Streuhöfe mit Kreuzfirst, meist hell gestrichen"
    ]
   },
   {
@@ -488,20 +635,24 @@
     "#e2e0d8",
     "#e8d8cb",
     "#d9ddd1",
-    "#8a6a4c"
+    "#9a7a5c"
    ],
    "laeden": [
     "#4f6b45",
-    "#efece4",
     "#3f6e5e",
-    "#8a8f92"
+    "#8a8f92",
+    "#efece4"
    ],
    "dach": [
     "#94604a",
     "#8a4f3a",
-    "#7d8286",
     "#9a5a40",
+    "#7d8286",
     "#6a6c6e"
+   ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
    ],
    "fassaden": {
     "altes_wohnhaus": [
@@ -512,14 +663,22 @@
     ],
     "altstadt": [
      "putz",
-     "schindel"
+     "schindel",
+     "schindel",
+     "putz_glatt"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_hell"
     ]
    },
    "merkmale": [
-    "Hügelland über dem Bodensee, mehr verputzte und hell gestrichene Häuser",
-    "orangerote Ziegeldächer häufiger als im Hinterland"
+    "Hügelland über Bodensee und Rheintal: weiss getäferte Giebelhäuser und mehr verputzte Biedermeierbauten als im Hinterland",
+    "Kurorte Heiden und Walzenhausen mit Hotels; Weinbau an den Hängen bei Lutzenberg",
+    "rote bis orangerote Ziegeldächer häufiger als im Hinterland, Läden grün oder dunkel"
    ],
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "id": "ar_hinterland",
@@ -531,19 +690,19 @@
    "radius": 9800,
    "wand": [
     "#efece4",
-    "#e9e4d6",
-    "#c8cbb2",
+    "#9a7a5c",
     "#e2e0d8",
-    "#8a6a4c",
+    "#e9e2cc",
+    "#a39d90",
+    "#c8cbb2",
     "#ebdfba",
-    "#d6dadb",
-    "#9c7a56"
+    "#8f7458"
    ],
    "laeden": [
     "#efece4",
-    "#8a8f92",
     "#4f6b45",
-    "#7a3a2e"
+    "#8a8f92",
+    "#8b2e24"
    ],
    "dach": [
     "#7d8286",
@@ -554,35 +713,44 @@
    ],
    "holz": [
     "#8a6a4c",
-    "#9c7a56",
     "#7a5c42",
+    "#a08a6e",
     "#9c968a"
+   ],
+   "stein": [
+    "#cfc9ba",
+    "#bfb8a8"
    ],
    "fassaden": {
     "altes_wohnhaus": [
      "schindel",
      "schindel",
      "schindel",
-     "holz_hell"
+     "putz"
     ],
     "altstadt": [
      "schindel",
      "schindel",
      "schindel",
-     "bemalt"
+     "putz"
     ],
     "holzhaus": [
      "schindel",
      "schindel",
-     "holz_hell",
-     "holz_dunkel"
+     "schindel",
+     "holz_hell"
+    ],
+    "modernes_haus": [
+     "modern",
+     "schindel",
+     "holz_hell"
     ],
     "scheune": "scheune"
    },
    "merkmale": [
     "Streusiedlung am Fuss des Säntis, fast nur Holzbauten",
-    "Bauernhäuser mit Schindelschirm, teils hell gestrichen, teils naturbraun bis silbergrau verwittert",
-    "Dorfplätze (Urnäsch, Schwellbrunn) mit farbig gestrichenen Giebelhäusern, graue Eternit- und braune Ziegeldächer"
+    "Bauernhäuser mit Täfer oder Schindelschirm: teils weiss oder hell gestrichen, teils naturbraun bis silbergrau verwittert",
+    "Dorfzeilen auf dem Grat (Schwellbrunn) und Dorfplätze (Urnäsch, Hundwil) mit Giebelhäusern; graue Eternit- und braune Ziegeldächer"
    ]
   }
  ],
@@ -605,11 +773,11 @@
    "lat": 47.386137,
    "lon": 9.279,
    "kgs": 445,
-   "fassade": "altstadt",
-   "wand": "#ecebe6",
+   "fassade": "putz",
+   "wand": "#eeede6",
    "laeden": "#6f7a3c",
    "dach": "#8a4a38",
-   "notiz": "barockes Steinhaus am Platz, hellgrau verputzt mit weissem Stuck, olivgrüne Läden, Ecktürmchen mit Kupferhelm, Ladengeschoss",
+   "notiz": "barockes Steinhaus am Platz (Platz 1), weiss bis hellgrau verputzt mit grauem Stuck, Reihen olivgrüner Läden, Ecktürmchen mit Kupferhelm, Ladengeschoss",
    "foto": "https://commons.wikimedia.org/wiki/File:Herisau-Walsersches-Doppelhaus.jpg",
    "sicherheit": "hoch"
   },
@@ -618,24 +786,24 @@
    "lat": 47.386132,
    "lon": 9.278839,
    "kgs": 445,
-   "fassade": "altstadt",
-   "wand": "#ecebe6",
+   "fassade": "putz",
+   "wand": "#eeede6",
    "laeden": "#6f7a3c",
    "dach": "#8a4a38",
-   "notiz": "zweite, gleich gestaltete Hälfte des Doppelhauses",
+   "notiz": "zweite Hälfte des Doppelhauses (Platz 2, eigenes Gebäude im Spiel), gleich gestaltet: weiss, olivgrüne Läden",
    "foto": "https://commons.wikimedia.org/wiki/File:Herisau-Walsersches-Doppelhaus.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Wetterhaus",
    "lat": 47.385669,
    "lon": 9.27871,
    "kgs": 432,
-   "fassade": "altstadt",
-   "wand": "#eeede8",
+   "fassade": "putz",
+   "wand": "#f0efea",
    "laeden": "#7d8466",
    "dach": "#6e4c40",
-   "notiz": "Rokoko-Steinhaus mit geschweiftem Mittelgiebel, graue Stuckrahmen um die Fenster, graugrüne Läden",
+   "notiz": "Rokoko-Steinhaus (Platz 12) mit geschweiftem Mittelgiebel, weiss mit grauen Stuckrahmen, graugrüne Läden; Nachbarhaus Platz 11 ist ein eigenes Gebäude",
    "foto": "https://commons.wikimedia.org/wiki/File:%22Wetterhaus%22,_Platz_12_in_Herisau.jpg",
    "sicherheit": "hoch"
   },
@@ -643,11 +811,11 @@
    "name": "Altes Rathaus (Museum Herisau)",
    "lat": 47.385559,
    "lon": 9.278885,
-   "fassade": "altstadt",
+   "fassade": "putz",
    "wand": "#f0eee8",
    "laeden": "#2f4a38",
    "dach": "#7a5444",
-   "notiz": "weiss verputzt, dunkelgrüne Läden, zwei Rundbogen-Arkaden im Erdgeschoss, Dachreiter",
+   "notiz": "Platz 13: weiss verputzt, dunkelgrüne Läden an allen Fenstern, zwei Rundbogen-Arkaden im Erdgeschoss, Dachreiter",
    "foto": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_(Museum)_in_Herisau.jpg",
    "sicherheit": "mittel"
   },
@@ -660,9 +828,9 @@
    "wand": "#ede8dc",
    "laeden": null,
    "dach": "#6e4a3c",
-   "notiz": "Sitz von Regierung und Kantonsrat; hell verputzt, farbiger Figurenfries unter der Traufe, Mansarddach mit geschweiften Gauben und Dachreiter, keine Läden",
+   "notiz": "Sitz von Regierung und Kantonsrat (Obstmarkt 3/5, ein Gebäude); hell verputzt, farbiger Figurenfries unter der Traufe, Mansarddach mit geschweiften Gauben und Dachreiter, keine Läden. Fassadenart bemalt wegen des Frieses (sonst schlicht)",
    "foto": "https://commons.wikimedia.org/wiki/File:Herisau_Obstmarkt_3_5_Regierungsgebäude_Eckansicht_Nordost.jpg",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "Gemeindehaus Herisau",
@@ -672,7 +840,7 @@
    "wand": "#e6e4de",
    "laeden": "#3f6e45",
    "dach": "#6e6a66",
-   "notiz": "klassizistischer Repräsentationsbau, Sockel und Gliederung aus grauem Sandstein, grüne Läden",
+   "notiz": "Poststrasse 6: klassizistischer Bau, hellgrau verputzt, Sockel und Gliederung aus grauem Sandstein, grüne Läden",
    "foto": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_Herisau.jpg",
    "sicherheit": "mittel"
   },
@@ -681,11 +849,11 @@
    "lat": 47.385964,
    "lon": 9.273524,
    "kgs": 9037,
-   "fassade": "holz_dunkel",
-   "wand": "#5a4232",
+   "fassade": "schindel",
+   "wand": "#5e4534",
    "laeden": null,
    "dach": "#6e5a50",
-   "notiz": "grosser dunkelbrauner Holzbau (ehem. Handelshaus, heute Cilander), lange Fensterreihen, mächtiges Dach",
+   "notiz": "grosser dunkelbrauner Holzbau (Handelshaus 18. Jh., heute Cilander), lange Fensterreihen mit weissen Rahmen, mächtiges Dach",
    "foto": "https://commons.wikimedia.org/wiki/File:Herisau_Schwarzes_Haus.JPG",
    "sicherheit": "hoch"
   },
@@ -706,13 +874,195 @@
    "name": "Bahnhof Herisau",
    "lat": 47.389996,
    "lon": 9.276522,
-   "fassade": "buero",
-   "wand": "#e8e8e4",
+   "fassade": "putz_glatt",
+   "wand": "#e8e7e2",
    "laeden": null,
    "dach": "#7d8286",
-   "notiz": "Knoten von SOB und Appenzeller Bahnen, modernes helles Aufnahmegebäude mit langen Perrondächern",
+   "notiz": "Gemeinschaftsbahnhof SOB/AB (1910), Aufnahmegebäude mehrfach umgebaut (1932 aufgestockt), heute schlicht hell verputzt, lange Perrondächer",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Herisau.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Zeughaus Herisau",
+   "lat": 47.384237,
+   "lon": 9.277757,
+   "kgs": null,
+   "fassade": "fabrik",
+   "wand": "#b4604c",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Poststrasse 13: auffällig pompejanischrot verputzt, graue Eckquader und Lisenen, Rundbogenfenster, grosse Tore im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altes_Zeughaus_Herisau.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Zum Grossen Haus",
+   "lat": 47.385024,
+   "lon": 9.279312,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#f1efe9",
+   "laeden": "#7f9478",
+   "dach": "#8a4f3a",
+   "notiz": "Oberdorfstrasse 14b: grosses weiss getäfertes Bürgerhaus mit reichen Rokoko-Schnitzereien, Fensterreihen, blassgrüne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oberdorfstrasse_14b_in_Herisau_AR.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Altes Rathaus Schwänberg",
+   "lat": 47.394191,
+   "lon": 9.239614,
+   "kgs": 10418,
+   "fassade": "schindel",
+   "wand": "#8a6446",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "Weiler Schwänberg (Herisau): naturbrauner Holzbau des 17. Jh. mit geschnitzten Fensterreihen und Zugläden; Koordinate aus KGS/OSM (noch kein Detailgebiet)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10418_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rathaus Trogen",
+   "lat": 47.407833,
+   "lon": 9.465263,
+   "kgs": 527,
+   "fassade": "putz",
+   "wand": "#cbcab8",
+   "laeden": "#3f5a3a",
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 2, ehemaliger Zellweger-Palast: graugrün verputzt, viele Fensterachsen mit dunkelgrünen Läden, Mittelportal. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00527_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zellwegerscher Doppelpalast",
+   "lat": 47.408151,
+   "lon": 9.464959,
+   "kgs": 528,
+   "fassade": "putz",
+   "wand": "#e6e6e0",
+   "laeden": "#43666b",
+   "dach": "#8a4f3a",
+   "notiz": "Landsgemeindeplatz 5/6: hellgrau verputzter Steinpalast mit zwei Portalen, Reihen blaugrüner Läden, Walmdach mit Gauben. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00528_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Fünfeckpalast",
+   "lat": 47.408229,
+   "lon": 9.464197,
+   "kgs": 529,
+   "fassade": "putz",
+   "wand": "#ddd2b4",
+   "laeden": "#4f6b45",
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 7, fünfeckiger Grundriss: hell sandfarben bis hellgrau verputzt, graue Ecklisenen, grüne Läden, rote Fensterrahmen. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00529_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarr- und Gemeindehaus Trogen",
+   "lat": 47.407676,
+   "lon": 9.465054,
+   "kgs": 525,
+   "fassade": "altstadt",
+   "wand": "#c5c6b4",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 1, ehemaliger Herrensitz: graugrün verputzt, weisse Stuck-Hermen zwischen den Fenstern, gelbliche Fensterrahmen, Giebel mit Dreieck. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00525_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Ehemaliges Haus Zellweger Trogen",
+   "lat": 47.408044,
+   "lon": 9.465573,
+   "kgs": 532,
+   "fassade": "putz",
+   "wand": "#d6c6a6",
+   "laeden": "#6f7a3c",
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 4: sandfarben verputzt, olivgrüne Läden, graue Stuckgliederung, Quergiebel. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00532_0008.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gasthaus Krone Trogen",
+   "lat": 47.407915,
+   "lon": 9.465454,
+   "kgs": 536,
+   "fassade": "bemalt",
+   "wand": "#c9ced2",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Landsgemeindeplatz 3: Holzhaus mit reich bemaltem Rokoko-Täfer in Grau- und Blautönen, geschweifter Giebel, Fensterreihen. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00536_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum Neuen Ochsen Gais",
+   "lat": 47.362833,
+   "lon": 9.45454,
+   "kgs": 407,
+   "fassade": "putz",
+   "wand": "#f1f0ec",
+   "laeden": "#7f9478",
+   "dach": "#8a4f3a",
+   "notiz": "Dorfplatz 14: grosser weisser Bau mit salbeigrünen Läden und Zwiebelhaube auf dem Dach. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00407_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Gasthof Krone Gais",
+   "lat": 47.362525,
+   "lon": 9.453572,
+   "kgs": 408,
+   "fassade": "putz",
+   "wand": "#eceae4",
+   "laeden": "#55595c",
+   "dach": "#8a4f3a",
+   "notiz": "Dorfplatz 6: weiss getäfertes Gasthaus mit geschweiftem Giebel, dunkelgraugrüne Läden, Wirtshausschild. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00408_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kaufmannshaus Gruber Gais",
+   "lat": 47.363035,
+   "lon": 9.454959,
+   "kgs": 411,
+   "fassade": "schindel",
+   "wand": "#f3f2ee",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Schwantlern 5: weiss getäfertes Giebelhaus mit geschweiftem, bemaltem Barockgiebel (Wappen) und Fensterreihen. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00411_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Zuberbühler Speicher",
+   "lat": 47.411562,
+   "lon": 9.44094,
+   "kgs": 491,
+   "fassade": "putz",
+   "wand": "#f2f1ed",
+   "laeden": "#8a8f92",
+   "dach": "#8a4f3a",
+   "notiz": "Oberdorf 2: weisses Kaufmannshaus mit Mansarddach, viele Fensterachsen mit grauen Läden. Koordinate: KGS-Punkt auf OSM-Gebäudemitte gesetzt (noch kein Detailgebiet).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00491_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Henry-Dunant-Museum Heiden",
+   "lat": 47.443316,
+   "lon": 9.531332,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#eef0ec",
+   "laeden": "#43666b",
+   "dach": "#7a5444",
+   "notiz": "ehemaliges Bezirksspital, in dem Henry Dunant lebte: weiss verputzter klassizistischer Bau mit Mittelgiebel und blaugrünen Läden. Koordinate: OSM-Gebäude (noch kein Detailgebiet).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Henry-Dunant-Museum_Heiden.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -735,6 +1085,34 @@
   "https://commons.wikimedia.org/wiki/File:T%C3%A4tschdachhaus_Riesern_Gais.jpg",
   "https://commons.wikimedia.org/wiki/File:Dorf_18_Teufen_P1031257.jpg",
   "https://commons.wikimedia.org/wiki/File:Henry-Dunant-Museum_Heiden.jpg",
-  "https://commons.wikimedia.org/wiki/File:2011-Herisau.jpg"
+  "https://commons.wikimedia.org/wiki/File:2011-Herisau.jpg",
+  "https://de.wikipedia.org/wiki/Appenzeller_Bauernhaus",
+  "https://de.wikipedia.org/wiki/Bahnhof_Herisau",
+  "https://commons.wikimedia.org/wiki/File:Buchenstrasse_22_-_32_in_Herisau_AG_(2019).jpg",
+  "https://commons.wikimedia.org/wiki/File:Buchenstrasse_30,28,26_in_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schmiedgasse_in_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Poststrasse_22_in_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Sonnenhof_1_-_5_in_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Altes_Zeughaus_Herisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Oberdorfstrasse_14b_in_Herisau_AR.jpg",
+  "https://commons.wikimedia.org/wiki/File:Urn%C3%A4sch_Dorfplatz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Urn%C3%A4sch_Dorfkern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schwellbrunn-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stein-AR-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Teufen-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Speicher-AR-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Heiden-Kirchplatz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Heiden_Werdstrasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Rehetobel-Oberdorf.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00407_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00408_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00411_0003.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00491_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00525_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00526_0004.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00532_0008.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00536_0009.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10418_0004.jpg",
+  "Gebäude- und Wohnungsregister (BFS) und OpenStreetMap-Gebäudeumrisse: Prüfung der Wahrzeichen-Koordinaten"
  ]
 }

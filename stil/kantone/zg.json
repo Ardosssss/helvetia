@@ -14,10 +14,11 @@
    "#e2e4dc"
   ],
   "holz": [
-   "#5a4231",
    "#6b4e38",
+   "#5a4231",
    "#4a3a2e",
-   "#7a5c42"
+   "#7a5636",
+   "#8a3a2c"
   ],
   "stein": [
    "#d9d4c8",
@@ -42,7 +43,7 @@
     "putz",
     "putz",
     "putz",
-    "holz_dunkel"
+    "holz_hell"
    ],
    "altstadt": [
     "putz",
@@ -51,9 +52,9 @@
    ],
    "holzhaus": [
     "holz_dunkel",
+    "holz_hell",
     "holz_dunkel",
-    "schindel",
-    "holz_hell"
+    "putz"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -62,14 +63,14 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "Innerschweizer Bauernhaus: Blockbau aus dunkel verwittertem Holz auf weissem Sockel, steiles Giebeldach, Klebdächer über den Fensterreihen",
-   "Gasthäuser und Höfe im Blockbau mit weiss gestrichenen Fensterrahmen, Läden und Geranien (Oberägeri, Walchwil)",
-   "an der Wetterseite oft Schindelschirm (Ägerital, Menzingen, Walchwil)",
-   "vereinzelt rot gestrichene Holz- und Schindelhäuser (Gubel, Menzingen)",
-   "Dorfkerne (Baar, Cham, Steinhausen) mit weiss oder cremefarben verputzten Häusern, grüne oder graue Läden",
+   "Innerschweizer Bauernhaus: Blockbau aus mittel- bis dunkelbraunem Holz auf weissem Sockel, steiles Giebeldach, Klebdächer über den Fensterreihen",
+   "Gasthäuser und Höfe im Blockbau mit weiss gestrichenen Fensterrahmen und Geranien (Rössli Oberägeri, Pfrundhaus Oberägeri)",
+   "viele alte Wohnhäuser weiss verputzt mit dunkelgrünen Läden, Holzründi am Giebel; Läden teils grün-weiss geflammt",
+   "vereinzelt rot gestrichene Holzhäuser (Gubel, Pächterhaus Risch) und Riegelbauten (Baar, Neuheim)",
+   "Schindelschirme an der Wetterseite meist naturbraun (deshalb als Holz gezeichnet)",
    "sehr viel Neubau: moderne Wohnhäuser und Bürobauten in Zug, Baar, Cham, Rotkreuz",
    "braunrote Ziegeldächer, neuere Dächer grau",
-   "Kirchen weiss oder grauer Sandstein, Türme mit Spitzhelm"
+   "Kirchen meist weiss mit Spitzhelm, in Zug auch grauer Sandstein (St. Oswald, St. Michael, Reformierte Kirche)"
   ]
  },
  "bereiche": [
@@ -77,25 +78,28 @@
    "id": "zg_altstadt",
    "name": "Altstadt Zug",
    "mitte": [
-    47.1655,
-    8.5157
+    47.1657,
+    8.5155
    ],
-   "radius": 260,
+   "radius": 250,
    "wand": [
     "#efede6",
     "#ebe4d4",
     "#e6dcc4",
-    "#dcd2cc",
+    "#ddd8c8",
+    "#d8dcd6",
     "#e9d9a8",
-    "#d9cfc3",
-    "#e4c9a8",
+    "#dcd2cc",
+    "#cf8f84",
+    "#e0b070",
     "#d7ddd0"
    ],
    "laeden": [
     "#3f5a3a",
+    "#6f7f8c",
     "#7a8a96",
-    "#8b2e24",
-    "#6b7f73"
+    "#3f6b45",
+    "#8b2e24"
    ],
    "dach": [
     "#7a5a4c",
@@ -105,7 +109,15 @@
    ],
    "fassaden": {
     "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "riegel",
+     "bemalt"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "holzhaus": "altstadt",
@@ -114,43 +126,48 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "kleine mittelalterliche Altstadt am See: Unter- und Ober-Altstadt, Kolinplatz, Fischmarkt",
-    "schmale 3- bis 5-geschossige Bürgerhäuser, meist weiss verputzt mit grauen Eckquadern, dazu Creme, Ocker, Altrosa",
-    "mehrere Treppengiebel (Rathaus, Hotel Ochsen), Fassadenmalerei an der Münz und am Kolinplatz",
-    "Häuserzeile der Unter-Altstadt direkt am Seeufer",
-    "Läden grün, grau-blau oder rot",
-    "Zytturm mit blau-weiss gemustertem Ziegeldach (Zuger Farben), Stadtmauer mit Rundtürmen"
+    "kleine mittelalterliche Altstadt am See: Unter- und Ober-Altstadt, Kolinplatz, Fischmarkt, Neugasse",
+    "schmale 3- bis 5-geschossige Bürgerhäuser, meist weiss oder hell grau-beige verputzt mit grauen Eckquadern; dazu blassgelb, ocker, lachsrot, hellgrau-grün",
+    "mehrere Treppengiebel (Rathaus, Rathauskeller, Grosshaus, Hotel Ochsen), Fassadenmalerei am Rathauskeller und an der Münz",
+    "einzelne Riegelgeschosse mit rotbraunem Fachwerk (Pfrundhaus St. Karl, Stadthaus am Kolinplatz)",
+    "Unter-Altstadt am Seeufer: Häuserzeile, teils mit dunklen bemalten Holzfassaden (Kaufhaus)",
+    "Läden grün, grau-blau, teils grün-weiss geflammt; Zytturm mit blau-weiss gemustertem Ziegeldach, Rundtürme der Stadtmauer"
    ]
   },
   {
    "id": "zg_stadt",
-   "name": "Zug Stadt (Vorstadt, Neustadt, Bahnhof)",
+   "name": "Zug Stadt (Vorstadt, Neustadt, Bahnhof, Hanglagen, Herti, Guggi)",
    "mitte": [
-    47.1705,
-    8.5165
+    47.17,
+    8.516
    ],
-   "radius": 1100,
+   "radius": 1700,
    "wand": [
     "#eeebe3",
     "#e8e0cc",
     "#e2dccf",
-    "#ece0bc",
     "#dcdcd6",
-    "#e6d2c4"
+    "#ece0bc",
+    "#d6d2c4",
+    "#e6d2c4",
+    "#d9ddd6"
    ],
    "laeden": [
     "#3f5a3a",
     "#8a8f92",
-    "#7f9478"
+    "#7f9478",
+    "#6f7f8c"
    ],
    "dach": [
     "#7d8286",
     "#8a5a48",
     "#6f5f5a",
-    "#5e5a58"
+    "#5e5a58",
+    "#94705e"
    ],
    "fassaden": {
     "altes_wohnhaus": [
+     "putz",
      "putz",
      "putz",
      "putz_glatt"
@@ -158,28 +175,44 @@
     "altstadt": [
      "gruenderzeit",
      "gruenderzeit",
-     "putz"
+     "putz",
+     "altstadt"
     ],
-    "holzhaus": "putz",
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
     "wohnblock": "wohnblock",
     "buero": "buero",
-    "industrie": "industrie",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
     "modernes_haus": "modern",
-    "scheune": "putz_glatt"
+    "scheune": "scheune"
    },
    "merkmale": [
-    "Neustadt um 1900 zwischen Postplatz und Bahnhof: Geschäftshäuser mit Gesimsen und Erkern",
-    "Villen am Hang (Rosenberg, St. Michael) hell verputzt",
-    "viele Bürobauten aus Glas und Naturstein (Firmensitze), Hochhäuser Park Tower und Uptown",
-    "Industrieareal Landis & Gyr nördlich des Bahnhofs"
-   ]
+    "Vorstadt und Neustadt um 1900 zwischen Postplatz und Bahnhof: vier- bis fünfgeschossige Stadthäuser, weiss, creme oder hellgrau, Gesimse und Erker",
+    "Post und Regierungsgebäude aus grauem Sandstein, einzelne Backsteinbauten (Felberhaus) und rosa Villen (Villa Hotz)",
+    "Villen am Hang (Rosenberg, St. Michael, Guggi) hell verputzt, grüne oder graue Läden",
+    "viele Bürobauten aus Glas und Naturstein (Firmensitze), Hochhäuser Park Tower und Uptown, Wohnblöcke in Herti und Letzi",
+    "Industrieareal Landis & Gyr / Siemens nördlich des Bahnhofs mit Fabrikbauten 1914-1940, Untermühle an der Lorze"
+   ],
+   "holz": [
+    "#6b4e38",
+    "#5a4231",
+    "#7a5636"
+   ],
+   "sicherheit": "mittel"
   },
   {
    "id": "zg_baar",
    "name": "Dorfkern Baar",
    "mitte": [
-    47.1958,
-    8.5285
+    47.194,
+    8.5248
    ],
    "radius": 450,
    "wand": [
@@ -187,49 +220,132 @@
     "#ece4d2",
     "#efe4cc",
     "#e4e0d6",
-    "#e8d8c4"
+    "#e8d8c4",
+    "#dcd8cc"
+   ],
+   "holz": [
+    "#6b4e38",
+    "#5a4231",
+    "#7a5636",
+    "#4a3a2e",
+    "#8a3a2c"
    ],
    "laeden": [
     "#3f5a3a",
+    "#4f6b4a",
     "#8a8f92",
     "#8b2e24"
    ],
    "dach": [
     "#8a4f3a",
     "#7a5444",
+    "#9a6650",
     "#7d8286"
    ],
    "fassaden": {
     "altes_wohnhaus": [
      "putz",
      "putz",
-     "holz_dunkel"
+     "putz",
+     "holz_hell"
     ],
     "altstadt": [
      "putz",
      "putz",
      "riegel",
-     "altstadt"
+     "altstadt",
+     "holz_hell"
     ],
     "holzhaus": [
+     "holz_hell",
      "holz_dunkel",
-     "putz"
+     "putz",
+     "riegel"
     ]
    },
    "merkmale": [
-    "Strassendorf um die Pfarrkirche St. Martin mit hohem Turm",
-    "weiss verputzte Gasthäuser und Bürgerhäuser; Rathaus mit dunklem Riegelwerk über Arkaden",
-    "Spinnerei an der Lorze (Industriedenkmal)"
+    "Strassendorf zwischen Pfarrkirche St. Martin (romanischer Turm) und Rathaus",
+    "weiss verputzte Gasthäuser und Bürgerhäuser mit grünen Läden",
+    "Rathaus und Rathausscheune mit dunkelbraunem Riegelwerk, Wohnhäuser mit weissem Erdgeschoss und dunkler Holz-Oberetage (Kirchgasse)",
+    "Spinnerei an der Lorze (Industriedenkmal) am Ostrand"
    ]
   },
   {
-   "id": "zg_ennetsee",
-   "name": "Ennetsee (Cham, Hünenberg, Risch, Steinhausen)",
+   "id": "zg_cham",
+   "name": "Dorfkern Cham (Kirchbühl, Villette, Papieri)",
    "mitte": [
-    47.165,
-    8.445
+    47.181,
+    8.46
    ],
-   "radius": 6500,
+   "radius": 450,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#e4e0d6",
+    "#efe4cc",
+    "#dcdcd4",
+    "#e8dcd0"
+   ],
+   "holz": [
+    "#6b4e38",
+    "#5a4231",
+    "#7a5636",
+    "#4a3a2e",
+    "#8a3a2c"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286",
+    "#6f6a66"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz_glatt",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ]
+   },
+   "merkmale": [
+    "Kirche St. Jakob auf dem Kirchbühl, Schloss St. Andreas am See",
+    "weiss verputzte Häuser mit dunkelgrünen Läden (Bänihaus), Villa Villette hellgrau mit grünen Läden",
+    "Kolonialstil-Holzhäuser um 1900 (Arbeiterhäuser der Milchgesellschaft), heute Nestlé-Haus",
+    "ehemalige Papierfabrik an der Lorze (Papieri), heute Neubauquartier"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "zg_talboden",
+   "name": "Zuger Talboden und Ennetsee (Baar, Steinhausen, Cham, Hünenberg, Risch)",
+   "mitte": [
+    47.18,
+    8.475
+   ],
+   "radius": 6000,
    "wand": [
     "#f1efe9",
     "#ece6d8",
@@ -238,11 +354,19 @@
     "#e9dcc0",
     "#ddd6c8"
    ],
+   "holz": [
+    "#6b4e38",
+    "#5a4231",
+    "#7a5636",
+    "#4a3a2e",
+    "#8a3a2c"
+   ],
    "laeden": [
-    "#4f6b4a",
     "#3f5a3a",
+    "#4f6b4a",
+    "#8b2e24",
     "#8a8f92",
-    "#8b2e24"
+    "#c9b48a"
    ],
    "dach": [
     "#8a4f3a",
@@ -255,25 +379,30 @@
      "putz",
      "putz",
      "putz",
-     "holz_hell",
-     "riegel"
+     "putz",
+     "holz_hell"
     ],
     "altstadt": [
      "putz",
      "putz",
-     "riegel"
+     "putz",
+     "riegel",
+     "holz_hell"
     ],
     "holzhaus": [
      "holz_hell",
+     "holz_hell",
      "holz_dunkel",
+     "putz",
+     "putz",
      "riegel"
     ]
    },
    "merkmale": [
-    "flaches Land an Reuss und Zugersee, Bauernhäuser wie im Luzerner und Freiämter Mittelland",
-    "weiss verputzte Bauern- und Herrenhäuser, vereinzelt Riegel",
-    "Schloss St. Andreas und Papierfabrik in Cham",
-    "viel Neubau in Rotkreuz, Steinhausen, Hünenberg"
+    "flaches Land an Lorze, Reuss und Zugersee, viel Neubau (Rotkreuz, Steinhausen, Hünenberg, Baar)",
+    "alte Wohnhäuser meist weiss verputzt mit dunkelgrünen Läden und steilen braunroten Dächern (Kaplanei Steinhausen, Bänihaus Cham)",
+    "Bauernhäuser als Blockbau mit Klebdächern, Holz mittel- bis dunkelbraun, Läden gelblich oder grün (Burghuus Hünenberg); einzelne rot gestrichen (Pächterhaus Risch)",
+    "grosse weiss verputzte Bauernhäuser mit Klebdächern und Geranien (Bibersee, Cham); Riegelgiebel in Baar (Sennweid)"
    ],
    "sicherheit": "mittel"
   },
@@ -289,13 +418,18 @@
     "#f1efe9",
     "#ece6d8",
     "#e4e0d6",
-    "#5a4231",
-    "#6b4e38",
+    "#efe4cc",
     "#ddd6c8"
    ],
+   "holz": [
+    "#4f3a2c",
+    "#5a4231",
+    "#6b4e38",
+    "#4a3a2e"
+   ],
    "laeden": [
-    "#4f6b4a",
     "#3f5a3a",
+    "#4f6b4a",
     "#8b2e24"
    ],
    "dach": [
@@ -308,8 +442,9 @@
     "altes_wohnhaus": [
      "putz",
      "putz",
+     "putz",
      "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ],
     "altstadt": [
      "putz",
@@ -319,35 +454,42 @@
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_hell",
+     "putz"
     ]
    },
    "merkmale": [
-    "Hochtal am Ägerisee, Bauernhäuser in dunklem Blockbau mit Klebdächern",
-    "Schindelschirme an den Wetterseiten",
-    "Dorfkerne mit weissen Kirchen, ehemaligen Kurhäusern und Spinnereien",
-    "Gasthaus Rössli und Zurlaubenhaus in Oberägeri: dunkler Blockbau mit Klebdächern bzw. weisser Putz mit grünen Läden"
+    "Hochtal am Ägerisee, Bauernhäuser und Gasthäuser in dunklem Blockbau auf weissem Sockel, Klebdächer über jeder Fensterreihe",
+    "dazu weiss verputzte Häuser mit grünen Läden und Holzründi am Giebel",
+    "Dorfkerne mit grossen weissen Kirchen, ehemaligen Kurhäusern und Spinnereien; viel Neubau am Hang"
    ]
   },
   {
    "id": "zg_berg",
-   "name": "Zuger Berggemeinden (Menzingen, Neuheim)",
+   "name": "Zuger Berggemeinden (Menzingen, Neuheim, Allenwinden, Gubel)",
    "mitte": [
-    47.18,
-    8.595
+    47.183,
+    8.6
    ],
-   "radius": 4200,
+   "radius": 4300,
    "wand": [
     "#f1efe9",
     "#ece6d8",
     "#e4e0d6",
+    "#efe4cc"
+   ],
+   "holz": [
+    "#4f3a2c",
     "#5a4231",
-    "#6b4e38"
+    "#6b4e38",
+    "#4a3a2e",
+    "#8a3a2c"
    ],
    "laeden": [
-    "#4f6b4a",
     "#3f5a3a",
-    "#8a8f92"
+    "#4f6b4a",
+    "#8a8f92",
+    "#8b2e24"
    ],
    "dach": [
     "#7a5444",
@@ -358,51 +500,53 @@
    "fassaden": {
     "altes_wohnhaus": [
      "putz",
+     "putz",
      "holz_dunkel",
-     "holz_dunkel",
-     "schindel"
+     "holz_hell"
     ],
     "altstadt": [
      "putz",
      "putz",
-     "holz_dunkel"
+     "holz_dunkel",
+     "riegel"
     ],
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "holz_hell",
+     "putz"
     ]
    },
    "merkmale": [
-    "Moränenhügel mit Einzelhöfen, Bauernhäuser in Blockbau mit Klebdächern und Schindeln",
-    "Menzingen mit Pfarrkirche und dem grossen Institut der Schwestern vom Heiligen Kreuz",
-    "Wallfahrtskirche und Kloster Gubel auf der Anhöhe"
+    "Moränenhügel mit Einzelhöfen, Bauernhäuser im Blockbau mit Klebdächern",
+    "vereinzelt rot gestrichene Holzhäuser (Gubel) und Riegelhäuser (Altes Schmiedhaus Neuheim)",
+    "Menzingen mit Pfarrkirche und dem grossen gelblichen Mutterhaus der Schwestern vom Heiligen Kreuz",
+    "Wallfahrtskapelle und Kloster Gubel auf der Anhöhe"
+   ]
+  },
+  {
+   "id": "zg_walchwil",
+   "name": "Walchwil, Zugerberg und Oberwil",
+   "mitte": [
+    47.117,
+    8.525
+   ],
+   "radius": 4500,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#efe4cc",
+    "#e4e0d6"
    ],
    "holz": [
     "#5a4231",
     "#6b4e38",
     "#4a3a2e",
-    "#7e3a2e"
-   ]
-  },
-  {
-   "id": "zg_walchwil",
-   "name": "Walchwil und Zugerberg",
-   "mitte": [
-    47.11,
-    8.525
-   ],
-   "radius": 3200,
-   "wand": [
-    "#f1efe9",
-    "#ece6d8",
-    "#5a4231",
-    "#efe4cc",
-    "#6b4e38"
+    "#7a5636"
    ],
    "laeden": [
-    "#8b2e24",
     "#3f5a3a",
+    "#8b2e24",
     "#4f6b4a"
    ],
    "dach": [
@@ -414,19 +558,193 @@
     "altes_wohnhaus": [
      "putz",
      "putz",
+     "putz",
+     "holz_hell",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
      "holz_dunkel",
-     "schindel"
+     "holz_hell",
+     "holz_dunkel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Seedorf am steilen Ostufer des Zugersees mit Rebbergen und Kastanienbäumen; am Hang sehr viele helle Neubauten mit Seesicht",
+    "Dorfkern um die weisse Pfarrkirche St. Johannes mit Zwiebelhaube, daneben dunkle Blockbauten mit weissem Erdgeschoss",
+    "alte Häuser mit weissem Erdgeschoss und Holz-Obergeschoss, Klebdächer, rote oder grüne Läden (Oberwil, Widenstrasse)",
+    "weiss verputzte Kaplanen- und Pfrundhäuser mit grünen Läden (Oberwil); Zugerberg: Einzelhöfe im Blockbau, Hotels und Institute"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "zg_oberaegeri",
+   "name": "Dorfkern Oberägeri",
+   "mitte": [
+    47.135,
+    8.6135
+   ],
+   "radius": 400,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#efe4cc",
+    "#e4e0d6"
+   ],
+   "holz": [
+    "#4f3a2c",
+    "#5a4231",
+    "#6b4e38"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5444",
+    "#6e4c40",
+    "#8a4f3a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "altstadt"
     ],
     "holzhaus": [
      "holz_dunkel",
      "holz_dunkel",
-     "schindel"
+     "putz"
     ]
    },
    "merkmale": [
-    "Seedorf am steilen Ostufer des Zugersees mit Rebbergen und Kastanienbäumen",
-    "alte Holzhäuser mit Schindeln, dazu viele Neubauten mit Seesicht"
+    "Dorfkern um die Pfarrkirche St. Peter und Paul",
+    "Gasthäuser Rössli, Ochsen, Bären, Hirschen; Rössli und Pfrundhaus als dunkle Blockbauten mit Klebdächern und Geranien",
+    "Zurlaubenhaus weiss verputzt mit grünen Läden"
    ]
+  },
+  {
+   "id": "zg_unteraegeri",
+   "name": "Dorfkern Unterägeri",
+   "mitte": [
+    47.1378,
+    8.5845
+   ],
+   "radius": 450,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#efe4cc",
+    "#e4e0d6",
+    "#e8dcc8"
+   ],
+   "holz": [
+    "#4f3a2c",
+    "#5a4231",
+    "#6b4e38"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_hell",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Dorfkern zwischen der grossen weissen Pfarrkirche Heilige Familie (1908) und der alten Marienkirche",
+    "ehemaliger Kurort: Hotels Aegerihof und Lindenhof, Gasthaus Kreuz, weiss oder hell verputzt",
+    "Spinnerei-Arbeiterhäuser an der Lorze"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "zg_menzingen",
+   "name": "Dorfkern Menzingen",
+   "mitte": [
+    47.1785,
+    8.59
+   ],
+   "radius": 350,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#efe4cc",
+    "#e6d6ad"
+   ],
+   "holz": [
+    "#4f3a2c",
+    "#5a4231",
+    "#6b4e38"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#4f6b4a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3a",
+    "#9a5a44"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz_glatt",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_hell",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Dorfplatz mit Pfarrkirche St. Johannes (weiss, grüner Spitzhelm), Hotel Ochsen und Gasthaus Löwen",
+    "Institut Menzingen: grosser gelblicher Klosterbau mit roten Dächern und grünen Kuppeln über dem Dorf"
+   ],
+   "sicherheit": "mittel"
   }
  ],
  "wahrzeichen": [
@@ -646,7 +964,7 @@
    "sicherheit": "mittel"
   },
   {
-   "name": "Spinnerei an der Lorze, Westbau",
+   "name": "Spinnerei an der Lorze",
    "lat": 47.195601,
    "lon": 8.536662,
    "kgs": 7243,
@@ -656,19 +974,6 @@
    "dach": "#8a4a35",
    "notiz": "Spinnerei 1853-1857, langer fünfgeschossiger Fabrikbau, cremeweiss verputzt, Reihen hoher Fenster, rotes Satteldach (GWR Haldenstrasse 1)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07243_0010.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Spinnerei an der Lorze, Mittelbau",
-   "lat": 47.195808,
-   "lon": 8.537462,
-   "kgs": 7243,
-   "fassade": "fabrik",
-   "wand": "#ecebe6",
-   "laeden": null,
-   "dach": "#7d8286",
-   "notiz": "weiss verputzter Industriebau mit grossen Fensterbändern und grünen Rahmen (GWR Haldenstrasse 3)",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07243_0004.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -689,26 +994,13 @@
    "lat": 47.135226,
    "lon": 8.612929,
    "kgs": null,
-   "fassade": "holz_dunkel",
+   "fassade": "holz_hell",
    "wand": "#5a4231",
-   "laeden": null,
+   "laeden": "#4f7a3a",
    "dach": "#7a5444",
-   "notiz": "Blockbau mit Klebdächern über jeder Fensterreihe, weiss gestrichene Fensterrahmen, Geranien (GWR Gasthaus Rössli)",
+   "notiz": "dunkelbrauner Blockbau mit Klebdächern über jeder Fensterreihe, weiss gestrichene Fensterrahmen, grüne Läden, Geranien (GWR Gasthaus Rössli)",
    "foto": "https://commons.wikimedia.org/wiki/File:Hauptfassade_mit_Blumen.jpg",
    "sicherheit": "hoch"
-  },
-  {
-   "name": "Sakristanenhaus Unterägeri",
-   "lat": 47.137708,
-   "lon": 8.595675,
-   "kgs": null,
-   "fassade": "holz_dunkel",
-   "wand": "#4f3a2c",
-   "laeden": null,
-   "dach": "#6e4c40",
-   "notiz": "schmaler Blockbau aus dunklem Holz auf weissem Sockel, Klebdächer, bei der Dreifaltigkeitskapelle (GWR Sakristanenhaus)",
-   "foto": "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG",
-   "sicherheit": "mittel"
   },
   {
    "name": "Restaurant Gubel",
@@ -787,6 +1079,58 @@
    "notiz": "Unter Altstadt 14: Rundbogenhalle im Erdgeschoss mit grünen Toren, darüber dunkelbraune Holzfassade mit bemalten Brüstungsbändern und Laube (GWR Unter Altstadt 14)",
    "foto": "https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_14.JPG",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Institut Menzingen (Mutterhaus)",
+   "lat": 47.178216,
+   "lon": 8.58875,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e6d6ad",
+   "laeden": null,
+   "dach": "#9a5a44",
+   "notiz": "Mutterhaus der Schwestern vom Heiligen Kreuz, langer viergeschossiger Klosterbau, gelblich-cremefarben verputzt, rote Walmdächer, Kirche mit grüner Kuppel (GWR Nordost- und Osttrakt)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Menzingen-Institut.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Felberhaus (ehem. Lagerhaus Felber)",
+   "lat": 47.172523,
+   "lon": 8.511883,
+   "kgs": null,
+   "fassade": "backstein",
+   "wand": "#a04a3a",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "ehemaliges Lagerhaus um 1900, rote Backsteinfassade mit Treppengiebel, hell verputzte Felder und Fenstereinfassungen (GWR Bürogebäude Felberhaus)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Gotthardstr_31.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Villa Hotz",
+   "lat": 47.170952,
+   "lon": 8.512666,
+   "kgs": null,
+   "fassade": "putz",
+   "wand": "#e6c3bd",
+   "laeden": "#8a8f92",
+   "dach": "#7a5a4c",
+   "notiz": "neubarocke Villa an der Chamerstrasse, rosa verputzt mit grauen Steingliederungen und grauen Läden, Mansard-Walmdach (GWR Chamerstrasse 1)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Hotz,_Zug.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Untermühle",
+   "lat": 47.180204,
+   "lon": 8.517018,
+   "kgs": null,
+   "fassade": "fabrik",
+   "wand": "#eceae4",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "historische Mühle und Speisefettfabrik an der Lorze, weiss verputzte Fabrikbauten mit Treppengiebeln aus rotem Backstein, rote Ziegeldächer (GWR Untermüli 1/3)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Unterm%C3%BChle.JPG",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -809,6 +1153,27 @@
   "https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_6.JPG",
   "https://commons.wikimedia.org/wiki/File:Zug_Oswaldsgasse_10.JPG",
   "https://data.geo.admin.ch/ch.babs.kulturgueter/ (Fotos KGS 7243, 10369, 10371, 10414)",
-  "https://www.housing-stat.ch/ (Gebäude- und Wohnungsregister: Gebäudepunkte und -namen)"
+  "https://www.housing-stat.ch/ (Gebäude- und Wohnungsregister: Gebäudepunkte und -namen)",
+  "https://commons.wikimedia.org/wiki/File:Menzingen-Institut.jpg",
+  "https://commons.wikimedia.org/wiki/File:H%C3%BCnenberg_Burgstr_14.JPG",
+  "https://commons.wikimedia.org/wiki/File:2021-Risch-Paechterhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2017-Steinhausen-Kaplanei.jpg",
+  "https://commons.wikimedia.org/wiki/File:2015-Cham-Baenihaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2017-Neuheim-Altes-Schmiedhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:2020-Baar-WH-Kirchgasse-1.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Oberaegeri-Pfrundhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:ZugWidenstrasse5-1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Oberwil_Kaplanenhaus.JPG",
+  "https://commons.wikimedia.org/wiki/File:2020-Baar-Rathausscheune.jpg",
+  "https://commons.wikimedia.org/wiki/File:Villa_Vilette_Cham_Zug_Schweiz.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Gotthardstr_31.JPG",
+  "https://commons.wikimedia.org/wiki/File:Villa_Hotz,_Zug.jpg",
+  "https://commons.wikimedia.org/wiki/File:Zug_Unterm%C3%BChle.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_-_panoramio_(120).jpg",
+  "https://commons.wikimedia.org/wiki/File:Zugerberg_Obersicht_Zug.jpg",
+  "https://commons.wikimedia.org/wiki/File:00_walchwil1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Walchwil_kirche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Unteraegeri.JPG",
+  "https://commons.wikimedia.org/wiki/File:Oberaegeri-ZG.jpg"
  ]
 }

@@ -15,9 +15,9 @@
   ],
   "laeden": [
    "#8a8f92",
-   "#7c7069",
+   "#a83a30",
    "#5d6f55",
-   "#a83a30"
+   "#7c7069"
   ],
   "dach": [
    "#8a4a35",
@@ -50,8 +50,10 @@
    ],
    "holzhaus": [
     "putz",
+    "putz",
     "romand",
-    "putz"
+    "putz",
+    "stein"
    ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
@@ -60,12 +62,11 @@
    "scheune": "scheune"
   },
   "merkmale": [
-   "französischsprachiger Jurabogen: Häuser aus Jurakalk, hell beige oder weiss verputzt",
-   "Fenster- und Türgewände aus hellem Kalkstein, Läden grau, grün, braun oder weiss",
-   "Amts- und Altstadtbauten oft mit rot-weiss geflammten Läden (Farben von Delémont)",
-   "Bauernhäuser (Wohnteil, Tenn und Stall unter einem breiten, flachen Satteldach)",
+   "französischsprachiger Jurabogen: Häuser aus Jurakalk, meist weiss oder hell beige verputzt",
+   "Fenster- und Türgewände aus hellem Kalkstein; Läden grau, rot (oft rot-weiss geflammt), grün oder braun",
+   "Bauernhäuser: Wohnteil, Tenn und Stall unter einem breiten, flachen Satteldach, Giebel oft mit Holzschirm; ältere aus unverputztem Kalkbruchstein",
    "Ajoie und Delsberger Becken: rotbraune Ziegeldächer; Freiberge: graue Blech- und Eternitdächer",
-   "Uhrenindustrie: Fabrikbauten mit Fensterbändern (Delémont, Porrentruy, Le Noirmont)"
+   "Uhren- und Maschinenindustrie: Fabrikbauten mit grossen Fenstern (Moutier, Delémont, Le Noirmont)"
   ]
  },
  "bereiche": [
@@ -73,10 +74,10 @@
    "id": "ju_delemont_vieille_ville",
    "name": "Vieille Ville Delémont",
    "mitte": [
-    47.3653,
-    7.3433
+    47.3654,
+    7.3438
    ],
-   "radius": 280,
+   "radius": 200,
    "wand": [
     "#ebe6dc",
     "#e8e1d4",
@@ -114,10 +115,11 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "barocke Kleinstadt der Fürstbischöfe von Basel, Gassen mit Brunnen",
+    "barocke Kleinstadt der Fürstbischöfe von Basel, Gassen mit Figurenbrunnen",
     "3- bis 4-geschossige Bürgerhäuser, Pastellputz mit hellen Kalksteingewänden",
     "Torturm Porte au Loup, Schloss, Rathaus und St-Marcel prägen die Silhouette",
-    "Pastelltöne: Crème, Hellgrau, Altrosa, Hellblau, Mint; Läden grau, grün oder rot-weiss geflammt"
+    "Pastelltöne: Crème, Hellgrau, Altrosa, Hellblau, Mint, Gelb; Läden grau, grün oder rot-weiss geflammt",
+    "Kreis auf den Altstadtkern verkleinert (vorher 280 m: färbte Wohnblöcke ausserhalb als Altstadt)"
    ]
   },
   {
@@ -139,6 +141,7 @@
    "laeden": [
     "#8a8f92",
     "#5d6f55",
+    "#a83a30",
     "#7a5a44"
    ],
    "dach": [
@@ -176,10 +179,10 @@
    "id": "ju_porrentruy_vieille_ville",
    "name": "Vieille Ville Porrentruy",
    "mitte": [
-    47.4162,
-    7.0752
+    47.4168,
+    7.0745
    ],
-   "radius": 380,
+   "radius": 420,
    "wand": [
     "#ece4d2",
     "#e4cb98",
@@ -217,26 +220,33 @@
     "scheune": "altstadt"
    },
    "merkmale": [
-    "ehemalige Residenz der Fürstbischöfe: barocke Stadtpaläste aus Kalkstein",
-    "Bürgerhäuser in Ocker, Beige, Altrosa und Grau, Kalksteingewände",
-    "Schloss mit Tour Réfous über der Stadt"
+    "ehemalige Residenz der Fürstbischöfe: Schloss mit Tour Réfous über der Stadt",
+    "barocke Stadtpaläste und Amtsbauten aus grauem oder ockergelbem Kalkstein (Rathaus, Hôtel des Halles, Hôtel de Gléresse)",
+    "Bürgerhäuser in Beige, Crème, Ocker, Altrosa und Grau, Kalksteingewände; Läden grau oder grün",
+    "Kreis so verschoben und vergrössert, dass Schloss und Jesuitenkollegium dazugehören"
+   ],
+   "stein": [
+    "#d6cbb2",
+    "#d9c49e",
+    "#cfc6b0"
    ]
   },
   {
    "id": "ju_saint_ursanne",
    "name": "Saint-Ursanne",
    "mitte": [
-    47.3647,
-    7.1548
+    47.3651,
+    7.1547
    ],
-   "radius": 230,
+   "radius": 200,
    "wand": [
     "#e3dccb",
+    "#e4cfc6",
     "#d8d1c0",
+    "#e6c9a6",
     "#ece6d8",
-    "#dcc9a6",
-    "#cfc8b6",
-    "#e2d0bf"
+    "#d7dcc6",
+    "#cfc8b6"
    ],
    "laeden": [
     "#8a8f92",
@@ -263,8 +273,9 @@
     "scheune": "putz"
    },
    "merkmale": [
-    "mittelalterliches Städtchen am Doubs mit drei Toren und Brücke",
-    "gedrungene Häuser aus Kalkstein, grau-beige verputzt, Stiftskirche"
+    "mittelalterliches Städtchen am Doubs mit drei Toren (St-Paul, St-Pierre, St-Jean) und Steinbrücke",
+    "gedrungene Häuser aus Kalkstein, verputzt in Crème, Altrosa, Pfirsich und Blassgrün; zum Fluss hin Holzlauben",
+    "romanisch-gotische Stiftskirche aus gelbgrauem Kalkstein"
    ]
   },
   {
@@ -285,15 +296,16 @@
    ],
    "laeden": [
     "#8a8f92",
+    "#a83a30",
     "#7a5a44",
-    "#5d6f55",
-    "#e8e4da"
+    "#5d6f55"
    ],
    "dach": [
     "#7d8286",
     "#5e4a3e",
-    "#6e7276",
     "#8a4a35",
+    "#6e7276",
+    "#9a5a42",
     "#8d8f8c"
    ],
    "holz": [
@@ -314,14 +326,24 @@
     "holzhaus": [
      "putz",
      "putz",
-     "holz_dunkel"
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "stein"
     ],
     "scheune": "scheune"
    },
    "merkmale": [
     "Hochplateau mit Weiden und Pferdezucht, Streusiedlung",
-    "breite Franc-montagnard-Bauernhäuser: weiss getünchter Kalkstein, Giebel mit grauem Holzschirm",
-    "sehr flache, weit heruntergezogene Satteldächer, heute meist graues Blech oder Eternit"
+    "breite Freiberger Bauernhäuser: weiss getünchter Kalkstein, Giebel oft ganz mit dunklem Holz verschalt (Le Bémont)",
+    "ältere Höfe aus unverputztem Kalkbruchstein (Les Genevez, Musée rural)",
+    "sehr flache, weit heruntergezogene Satteldächer: Höfe grau (Blech, Eternit), Dörfer rotbraune Ziegel",
+    "rote Läden häufig (Saignelégier)"
+   ],
+   "stein": [
+    "#c9bfa6",
+    "#b9ab8a",
+    "#d0c8b4"
    ]
   },
   {
@@ -342,9 +364,9 @@
    ],
    "laeden": [
     "#8a8f92",
+    "#a83a30",
     "#5d6f55",
-    "#7a5a44",
-    "#8b2e24"
+    "#7a5a44"
    ],
    "dach": [
     "#8a4a35",
@@ -371,7 +393,7 @@
    },
    "merkmale": [
     "Hügelland zur Burgunder Pforte, Strassendörfer mit Bauernhäusern quer zur Strasse",
-    "Kalksteinmauern, hell verputzt, rote Ziegeldächer mit Krüppelwalm",
+    "Kalksteinmauern, weiss verputzt, rote Ziegeldächer, oft rote Läden (Miécourt, Fahy)",
     "Damvant bis Bonfol: französisch geprägte Dorfbilder"
    ]
   },
@@ -415,11 +437,181 @@
      "putz",
      "romand"
     ],
-    "industrie": "industrie"
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ]
    },
    "merkmale": [
-    "Industriestädtchen der Werkzeugmaschinen und Uhrenteile in der Klus der Birs",
-    "Arbeiterhäuser, Fabriken mit Fensterbändern, Collégiale auf dem Hügel"
+    "Industriestädtchen der Werkzeugmaschinen und Uhrenteile in der Klus der Birs (seit 2026 jurassisch)",
+    "Arbeiter- und Mietshäuser um 1900, Fabriken mit grossen Fenstern (Tornos, Bechler, Petermann)",
+    "Rathaus mit Uhrtürmchen, Collégiale auf dem Hügel, Betonkirche Notre-Dame de la Prévôté"
+   ]
+  },
+  {
+   "id": "ju_porrentruy_ville",
+   "name": "Porrentruy Stadt",
+   "mitte": [
+    47.4155,
+    7.077
+   ],
+   "radius": 1600,
+   "wand": [
+    "#ebe6da",
+    "#e3d9c3",
+    "#dcd8cd",
+    "#e6d3a8",
+    "#e8d6c6",
+    "#d6d9cc"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#5d6f55",
+    "#a83a30",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7d5546",
+    "#9a5a42",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "romand",
+     "gruenderzeit"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Faubourgs und Bahnhofsquartier um 1900, Villen, Uhrenfabriken",
+    "Nachkriegsquartiere mit Wohnblöcken"
+   ]
+  },
+  {
+   "id": "ju_saignelegier",
+   "name": "Saignelégier Bourg",
+   "mitte": [
+    47.2557,
+    6.9965
+   ],
+   "radius": 500,
+   "wand": [
+    "#efede8",
+    "#e8e1d4",
+    "#e8d4cc",
+    "#e3d9c3",
+    "#dcd8cf",
+    "#e6d3a8"
+   ],
+   "laeden": [
+    "#a83a30",
+    "#8a8f92",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#9a5a42",
+    "#7d8286",
+    "#5e5a56"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "romand",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "romand"
+    ]
+   },
+   "merkmale": [
+    "Hauptort der Freiberge: Bourg mit Châtellenie, Kirche, Marché-Concours-Halle",
+    "weisse und altrosa Häuser, oft rote Läden, rotbraune Ziegeldächer"
+   ]
+  },
+  {
+   "id": "ju_vallee_delemont",
+   "name": "Delsberger Becken, Haute-Sorne und Val Terbi",
+   "mitte": [
+    47.345,
+    7.35
+   ],
+   "radius": 12000,
+   "wand": [
+    "#eeece6",
+    "#e7e0d2",
+    "#e2d8c2",
+    "#dcd8ce",
+    "#e6d3a8",
+    "#e7d5c6",
+    "#d4d0c0"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#a83a30",
+    "#5d6f55",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#9a5a42",
+    "#7d5546",
+    "#7d8286",
+    "#6e6b67"
+   ],
+   "stein": [
+    "#cfc4aa",
+    "#c2b79c",
+    "#d6cfbd"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "romand",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "putz",
+     "kalkstein"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "romand",
+     "stein"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer im Talboden der Sorne und Birs (Courroux, Courtételle, Develier, Bassecourt, Glovelier, Vicques)",
+    "Jurahäuser hell verputzt, ältere aus Kalkbruchstein mit Holzgiebel (Glovelier), rotbraune Ziegeldächer",
+    "Industriedörfer Courrendlin/Choindez und Bassecourt"
    ]
   }
  ],
@@ -443,11 +635,11 @@
    "lon": 7.343619,
    "kgs": 3510,
    "fassade": "kirche",
-   "wand": "#ece9e2",
+   "wand": "#e8e5de",
    "laeden": null,
    "dach": "#7a4a3a",
-   "notiz": "spätbarock-klassizistische Kirche (1762-67), helle Fassade mit grauen Kalkstein-Pilastern, Turm mit weisser Laterne und Uhr",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03510_0001.jpg",
+   "notiz": "spätbarock-klassizistische Kirche (1762-67), Fassade aus hellgrauem Kalkstein, Schiff weiss verputzt, Turm mit weisser Laterne und Uhr",
+   "foto": "https://commons.wikimedia.org/wiki/File:Delemont-Eglise-St-Marcel-1.jpg",
    "sicherheit": "hoch"
   },
   {
@@ -475,39 +667,39 @@
    "sicherheit": "hoch"
   },
   {
-   "name": "Porte de Porrentruy (Tour Rouge)",
+   "name": "Porte de Porrentruy",
    "lat": 47.364395,
    "lon": 7.341957,
    "fassade": "putz",
-   "wand": "#c8d0d8",
+   "wand": "#e4e3df",
    "laeden": "#a83a30",
    "dach": "#7a4e3e",
-   "notiz": "westliches Stadttor, hellblaugrau verputzt mit rot-weiss geflammten Läden; daneben runder weisser Turm mit rotem Holzaufsatz (Tour Rouge)",
+   "notiz": "westliches Stadttor: Torturm mit Rundbogen, hell (leicht bläulich-weiss) verputzt, rot-weiss geflammte Läden; daneben die runde Tour Rouge des Museums",
    "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Porte-de-Porrentruy.jpg",
    "sicherheit": "mittel"
   },
   {
    "name": "Musée jurassien d'art et d'histoire",
-   "lat": 47.364543,
-   "lon": 7.341881,
+   "lat": 47.364493,
+   "lon": 7.341892,
    "kgs": 3511,
    "fassade": "romand",
    "wand": "#e6d0c6",
-   "laeden": "#6a2e2a",
+   "laeden": "#5a3a34",
    "dach": "#6e4c40",
-   "notiz": "barockes Stadthaus in Altrosa mit grauen Kalkstein-Lisenen und weinroten Läden",
+   "notiz": "barockes Stadthaus am Wildmannbrunnen (Rue du 23-Juin 52): altrosa Putz, graue Kalkstein-Ecklisenen und Gesimse, dunkelbraune Läden; Punkt auf dem OSM-Umriss des Museums (vorher lag er auf dem kleinen Nachbarhaus)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03511_0003.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Hôtel du Parlement",
-   "lat": 47.366822,
-   "lon": 7.343963,
+   "lat": 47.36678,
+   "lon": 7.34398,
    "fassade": "romand",
    "wand": "#e9e8e3",
    "laeden": "#a3a8ab",
    "dach": "#65564c",
-   "notiz": "Sitz von Parlament und Regierung: langer weiss verputzter Bau, graue Läden, braunes Ziegeldach mit Lukarnen, an der Stadtmauer",
+   "notiz": "Sitz von Parlament und Regierung (Wikidata-Punkt): langer weiss verputzter Bau, graue Läden, braunes Ziegeldach mit Lukarnen, an der Stadtmauer neben der Tour de la Courtine (vorher lag der Punkt auf einem schmalen Anbau)",
    "foto": "https://commons.wikimedia.org/wiki/File:2006-Delsberg-Hotel-du-Parlement.jpg",
    "sicherheit": "mittel"
   },
@@ -543,7 +735,7 @@
    "wand": "#dccfa6",
    "laeden": null,
    "dach": "#5e5a56",
-   "notiz": "Bahnhofgebäude, blass ockergelber Putz mit weissen Einfassungen, Mittelgiebel mit Uhr, Platz mit Wasserspielen",
+   "notiz": "langes Bahnhofgebäude, blass ockergelber Putz mit weissen Einfassungen, Mittelbau mit Uhrgiebel, Platz mit Wasserspielen (Spielgebäude 128 m: ganze Häuserzeile des Bahnhofs)",
    "foto": "https://commons.wikimedia.org/wiki/File:Gare_CFF_Delémont.jpg",
    "sicherheit": "mittel"
   },
@@ -553,22 +745,274 @@
    "lon": 7.359288,
    "kgs": 3527,
    "fassade": "fabrik",
-   "wand": "#e2ded4",
+   "wand": "#d9caa4",
    "laeden": null,
-   "dach": "#6e6b67",
-   "notiz": "halbrunder Lokomotiv-Ringschuppen mit Drehscheibe, hell verputzte Pfeiler, grosse Tore, graues Dach",
+   "dach": "#76665a",
+   "notiz": "halbrunder Lokomotiv-Ringschuppen mit Drehscheibe: cremefarbene Pfeiler, braune Holztore in Rundbögen, braungraues Dach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03527_0001.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Maisons Wicka",
+   "lat": 47.36499,
+   "lon": 7.34176,
+   "fassade": "putz",
+   "wand": "#eeece6",
+   "laeden": "#a83a30",
+   "dach": "#7a4e3e",
+   "notiz": "hohes weisses Giebelhaus (Rue de la Constituante 7) mit roten Läden, Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maisons_Wicka.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Maison du Général Nouvion",
+   "lat": 47.3659711,
+   "lon": 7.3448458,
+   "fassade": "romand",
+   "wand": "#ead39c",
+   "laeden": "#8a483c",
+   "dach": "#6e4c40",
+   "notiz": "blassgelb verputztes Herrenhaus mit rundem Treppenturm, rotbraune Läden, Lukarnen; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maison_du_Général_Nouvion_(1).JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Synagogue de Delémont",
+   "lat": 47.36374,
+   "lon": 7.34178,
+   "fassade": "kirche",
+   "wand": "#e0ddd5",
+   "laeden": null,
+   "dach": "#9a5a42",
+   "notiz": "Synagoge: hell verputzt mit Steingliederung, Rundfenster, drei Kuppeln mit roten Ziegeln; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Synagogue.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Couvent de Montcroix",
+   "lat": 47.368,
+   "lon": 7.3466,
+   "fassade": "putz",
+   "wand": "#efede7",
+   "laeden": "#4d8a4f",
+   "dach": "#7a5a4a",
+   "notiz": "Kapuzinerkloster: weiss verputzter Kreuzbau mit hellgrünen Läden; Punkt auf dem Klosterflügel (Kirche daneben wird automatisch weiss)",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016_Montcroix_LM_2.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Chapelle du Vorbourg",
+   "lat": 47.379492,
+   "lon": 7.358128,
+   "kgs": 3508,
+   "fassade": "kirche",
+   "wand": "#ebe7de",
+   "laeden": null,
+   "dach": "#6e5444",
+   "notiz": "Wallfahrtskapelle auf dem Felssporn über der Birs, weiss verputzt, Dachreiter mit grüner Haube; KGS-Punkt (noch kein Spielgebäude)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chapelle_Du_Vorbourg.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Château de Porrentruy",
+   "lat": 47.41949,
+   "lon": 7.0724,
+   "kgs": 3567,
+   "fassade": "stein",
+   "wand": "#c9b89a",
+   "laeden": null,
+   "dach": "#7a4e3e",
+   "notiz": "Schloss der Fürstbischöfe über der Altstadt: Flügel aus rauem, ockergrauem Kalkstein, Rundturm mit aufgemaltem Baselstab und Hahn, braune Ziegeldächer; Wikidata-Punkt (KGS-Punkt liegt am Rand)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03567_0017.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Tour Réfous",
+   "lat": 47.41908,
+   "lon": 7.07152,
+   "fassade": "stein",
+   "wand": "#d3cdc0",
+   "laeden": null,
+   "dach": "#7a4e3e",
+   "notiz": "runder Bergfried des Schlosses aus hellgrauem Kalkbruchstein, Kegeldach; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Blick_vom_Schloss_auf_Pruntrut_JU_(2019).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hôtel de Ville Porrentruy",
+   "lat": 47.41694,
+   "lon": 7.07497,
+   "fassade": "kalkstein",
+   "wand": "#d9c49e",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "spätbarockes Rathaus, Fassade aus ockergelbem Kalkstein, Dachreiter mit grüner Kupferhaube und Uhr; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Porrentruy_Hotel_de_Ville.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hôtel-Dieu Porrentruy",
+   "lat": 47.416663,
+   "lon": 7.07543,
+   "kgs": 3572,
+   "fassade": "romand",
+   "wand": "#e8e3da",
+   "laeden": "#9a9ea0",
+   "dach": "#8a4f3c",
+   "notiz": "barockes Spital (heute Museum): hell verputzt, graue Kalkstein-Lisenen, Prunkportal mit doppelter Freitreppe, graue Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hôtel-Dieu_Porrentruy.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Église St-Pierre Porrentruy",
+   "lat": 47.415766,
+   "lon": 7.07643,
+   "kgs": 3569,
+   "fassade": "kalkstein",
+   "wand": "#cdc6b5",
+   "laeden": null,
+   "dach": "#6e5444",
+   "notiz": "gotische Stadtkirche: Chor und Turm aus grauem Kalkstein, Schiff teils weiss verputzt, Turm mit dunkler Haube",
+   "foto": "https://commons.wikimedia.org/wiki/File:Porrentruy_Saint-Pierre.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hôtel des Halles",
+   "lat": 47.41724,
+   "lon": 7.07395,
+   "fassade": "laube",
+   "wand": "#d5d0c4",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "barockes Kaufhaus mit Arkaden im Erdgeschoss und Dreiecksgiebel, grauer Kalkstein (heute Kantonsbibliothek); Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hôtel_des_Halles_1.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Porte de France",
+   "lat": 47.41918,
+   "lon": 7.073581,
+   "fassade": "putz",
+   "wand": "#dcc3a4",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Stadttor mit zwei Rundtürmen und spitzem Dachreiter mit Uhr, blass ockerfarbener Putz; Punkt aus dem OSM-Umriss (Wikidata-Punkt liegt 2 m daneben)",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Porrentruy-Porte-de-France.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Collégiale de Saint-Ursanne",
+   "lat": 47.364759,
+   "lon": 7.153785,
+   "kgs": 3607,
+   "fassade": "kalkstein",
+   "wand": "#cfc8b8",
+   "laeden": null,
+   "dach": "#7a5a4a",
+   "notiz": "romanisch-gotische Stiftskirche aus hellgrauem Kalkstein mit Strebepfeilern, Westturm mit Uhr; Punkt = Mitte des OSM-Umrisses (KGS- und Wikidata-Punkt liegen neben dem Schiff)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03607_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hôtel de Ville Saint-Ursanne",
+   "lat": 47.36442,
+   "lon": 7.15397,
+   "fassade": "romand",
+   "wand": "#e3d2c8",
+   "laeden": null,
+   "dach": "#6f5f5a",
+   "notiz": "altrosa verputztes Rathaus mit Kalksteingewänden am Platz mit dem Maibrunnen; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:St-Ursanne-Hotel-de-Ville.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Porte Saint-Jean",
+   "lat": 47.364174,
+   "lon": 7.154509,
+   "kgs": 3618,
+   "fassade": "stein",
+   "wand": "#c9c2b5",
+   "laeden": null,
+   "dach": "#7a5a4a",
+   "notiz": "Brückentor am Doubs mit Rundturm, grauer verwitterter Kalkputz; Punkt aus dem OSM-Umriss",
+   "foto": "https://commons.wikimedia.org/wiki/File:090728-StUrsanne_031.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Châtellenie de Saignelégier",
+   "lat": 47.25633,
+   "lon": 6.99635,
+   "fassade": "putz",
+   "wand": "#efede8",
+   "laeden": "#b8322c",
+   "dach": "#6e5444",
+   "notiz": "ehemalige Landvogtei: weiss verputzt mit rot-weiss geflammten Läden, Rundturm aus Kalkstein, mächtiges Walmdach mit Lukarnen; Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:20170409_Etang-Saignelegier-71.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hôtel de Ville Moutier",
+   "lat": 47.27971,
+   "lon": 7.370348,
+   "fassade": "romand",
+   "wand": "#eceae4",
+   "laeden": "#9aa3a8",
+   "dach": "#b0583a",
+   "notiz": "Rathaus mit Uhrtürmchen (grüne Haube), weiss verputzt, graue Läden, orangerotes Ziegeldach; Punkt aus dem OSM-Umriss (Wikidata-Punkt liegt 20 m daneben)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_de_Ville_de_Moutier.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Notre-Dame de la Prévôté",
+   "lat": 47.2783,
+   "lon": 7.37245,
+   "fassade": "putz_glatt",
+   "wand": "#aeaca6",
+   "laeden": null,
+   "dach": "#8d8f8c",
+   "notiz": "katholische Kirche der Nachkriegsmoderne aus Sichtbeton mit freistehendem Betonturm (grau, nicht weiss); Wikidata-Punkt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kath._Kirche_Moutier_(1).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Musée rural jurassien",
+   "lat": 47.259011,
+   "lon": 7.132243,
+   "kgs": 3539,
+   "fassade": "putz",
+   "wand": "#efede7",
+   "laeden": null,
+   "dach": "#8c8178",
+   "notiz": "Freiberger Bauernhaus: lang, weiss getüncht, sehr flaches, weit heruntergezogenes graues Dach; KGS-Punkt",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03539_0001.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
   "https://www.babs.admin.ch/de/kgs-inventar",
-  "https://commons.wikimedia.org/wiki/Category:Delémont",
-  "https://commons.wikimedia.org/wiki/Category:Farmhouses_in_the_canton_of_Jura",
-  "https://commons.wikimedia.org/wiki/File:2016-Le-Bemont-La-Bosse-Ferme.jpg",
-  "https://commons.wikimedia.org/wiki/File:Delémont_Rue_23_Juin.JPG",
-  "https://commons.wikimedia.org/wiki/File:Porrentruy_Hotel_de_Ville.JPG",
+  "https://de.wikipedia.org/wiki/Kanton_Jura",
   "https://fr.wikipedia.org/wiki/Delémont",
-  "https://de.wikipedia.org/wiki/Kanton_Jura"
+  "https://www.wikidata.org (Koordinaten der Wahrzeichen)",
+  "https://www.openstreetmap.org (Gebäudeumrisse)",
+  "https://commons.wikimedia.org/wiki/Category:Delémont",
+  "https://commons.wikimedia.org/wiki/Category:Porrentruy",
+  "https://commons.wikimedia.org/wiki/Category:Saint-Ursanne",
+  "https://commons.wikimedia.org/wiki/Category:Saignelégier",
+  "https://commons.wikimedia.org/wiki/Category:Moutier",
+  "https://commons.wikimedia.org/wiki/Category:Farmhouses_in_the_canton_of_Jura",
+  "https://commons.wikimedia.org/wiki/File:Delémont_Rue_23_Juin.JPG",
+  "https://commons.wikimedia.org/wiki/File:Blick_auf_die_Altstadt_von_Porrentruy.jpg",
+  "https://commons.wikimedia.org/wiki/File:Altstadt_am_Doubs_-_St._Ursanne.jpg",
+  "https://commons.wikimedia.org/wiki/File:Houses_SaintUrsanne.jpg",
+  "https://commons.wikimedia.org/wiki/File:Miécourt_Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:Fahy_Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:Glovelier_Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:Les_Genevez_Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:La_Chaux-des-Breuleux_Ferme_Nr._22.jpg",
+  "https://commons.wikimedia.org/wiki/File:2016-Le-Bemont-La-Bosse-Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:2009-Saignelegier-Rue-de-l-Hopital.jpg",
+  "https://commons.wikimedia.org/wiki/File:Saignelegier-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:2019-Moutier-Rue-du-Chateau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Moutier,_Rue_du_Viaduc_21.jpg"
  ]
 }

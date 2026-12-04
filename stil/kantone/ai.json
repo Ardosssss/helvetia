@@ -5,33 +5,35 @@
  "profil": {
   "wand": [
    "#f1eee6",
+   "#e2e3e0",
    "#ece4cf",
-   "#dcdad3",
-   "#e9dfb8",
-   "#d5dacd",
-   "#e6d3c6",
-   "#c9cfd3",
-   "#8c7a68"
+   "#c9d6da",
+   "#9a7b5c",
+   "#d6d8b4",
+   "#e9dcb0",
+   "#878079",
+   "#8c3f3c",
+   "#c08d5f"
   ],
   "laeden": [
-   "#5a7350",
+   "#4f6b4a",
    "#7a3a2e",
    "#efece4",
    "#8a8f92"
   ],
   "dach": [
    "#8a4f3a",
-   "#7a5444",
    "#7d8286",
-   "#9a6650",
-   "#6c6e70"
+   "#7a5444",
+   "#6c6e70",
+   "#9a6650"
   ],
   "holz": [
+   "#73503a",
    "#7d5641",
-   "#6e4f3c",
-   "#7b5b4a",
-   "#5f4433",
-   "#8a6a50"
+   "#5e4535",
+   "#8a6a50",
+   "#8a8580"
   ],
   "stein": [
    "#cfc8b8",
@@ -42,8 +44,9 @@
     "schindel",
     "schindel",
     "schindel",
-    "holz_dunkel",
-    "putz"
+    "schindel",
+    "putz",
+    "holz_dunkel"
    ],
    "altstadt": [
     "schindel",
@@ -53,9 +56,9 @@
     "putz"
    ],
    "holzhaus": [
-    "holz_dunkel",
-    "holz_dunkel",
-    "schindel"
+    "schindel",
+    "schindel",
+    "holz_dunkel"
    ],
    "modernes_haus": [
     "modern",
@@ -73,21 +76,22 @@
   },
   "merkmale": [
    "Streusiedlung: Appenzeller Bauernhäuser, Wohnhaus mit quer angebauter Stallscheune, Giebel zum Tal",
-   "Strickbau mit Täfer und Schindeln, oft naturbraun verwittert (Innerrhoden), sonst hell gestrichen (weiss, crème, hellgrau, blassgelb)",
-   "lange Fensterreihen mit weissen Rahmen und Zugläden, kaum Klappläden",
-   "niedriger gemauerter Sockel, steile Satteldächer mit Ziegeln oder Eternit",
-   "Dörfer klein, Kirchen weiss mit Spitzhelm"
+   "Strickbau mit Täfer und Schindeln: meist hell gestrichen (weiss, hellgrau, crème, blassblau, blassgrün, hellgelb), etwa ein Viertel naturbraun bis silbergrau verwittert",
+   "Gasthäuser oft ochsenblutrot (Bären Gonten, Roothuus), Anbauten und Scheunen ockergelb",
+   "lange Fensterreihen mit weissen Rahmen und Zugläden, rote Fensterrahmen; Klappläden selten, dann grün",
+   "weiss verputzter Sockel, Ziegeldächer rotbraun, viele Blech- und Eternitdächer grau",
+   "Kirchen und Kapellen weiss mit Spitzhelm oder Zwiebel"
   ]
  },
  "bereiche": [
   {
    "id": "ai_appenzell_kern",
-   "name": "Dorfkern Appenzell (Hauptgasse, Landsgemeindeplatz, Postplatz)",
+   "name": "Dorfkern Appenzell (Hauptgasse, Landsgemeindeplatz, Postplatz, Marktgasse)",
    "mitte": [
     47.3308,
-    9.4085
+    9.408
    ],
-   "radius": 260,
+   "radius": 240,
    "wand": [
     "#eeebe4",
     "#c5cbcc",
@@ -97,11 +101,21 @@
     "#b5463a",
     "#d6dfc6",
     "#e8cbc2",
-    "#c98376"
+    "#d5b87a",
+    "#8a5450"
+   ],
+   "holz": [
+    "#7b5b4a",
+    "#866650",
+    "#5e4a3e"
+   ],
+   "stein": [
+    "#cfc8b8",
+    "#bdb6a8"
    ],
    "laeden": [
     "#f0ede6",
-    "#5a7350",
+    "#4f6b4a",
     "#8b2e24",
     "#8a8f92"
    ],
@@ -114,10 +128,11 @@
    "fassaden": {
     "altes_wohnhaus": [
      "schindel",
-     "bemalt",
+     "putz",
      "altstadt"
     ],
     "altstadt": [
+     "schindel",
      "schindel",
      "schindel",
      "bemalt",
@@ -127,8 +142,8 @@
     "holzhaus": "schindel",
     "wohnblock": "altstadt",
     "buero": [
-     "altstadt",
-     "bemalt"
+     "putz_glatt",
+     "altstadt"
     ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
@@ -136,66 +151,77 @@
    },
    "merkmale": [
     "Hauptgasse mit giebelständigen Holzhäusern, Täfer hellgrau, weiss oder crème gestrichen, lange Fensterreihen, Ladengeschoss",
-    "Landsgemeindeplatz mit bunt bemalten Gasthäusern: rot (Hotel Säntis), hellblau, blau mit braunen Rahmen, Ornamentbänder",
-    "geschweifte Giebel und Erker, Rathaus rosarot mit Wandbild und Arkaden",
+    "Landsgemeindeplatz mit bunt bemalten Gasthäusern: rot (Hotel Säntis), hellblau, ocker, Ornamentbänder und Inschriften",
+    "geschweifte Giebel und Erker, Rathaus rosarot mit Wandbild und Arkaden; einzelne naturbraune Holzhäuser (Dr. Sutters, Tschölis)",
     "Kirche weiss mit Steinturm, Kapellen weiss mit roten Türmchen"
-   ],
-   "holz": [
-    "#7b5b4a",
-    "#866650",
-    "#685146"
    ]
   },
   {
    "id": "ai_appenzell_dorf",
-   "name": "Appenzell Dorf (Quartiere um den Kern)",
+   "name": "Appenzell Dorf (Quartiere um den Kern bis Ried, Rinkenbach, Mettlen)",
    "mitte": [
     47.3305,
     9.4085
    ],
-   "radius": 1000,
+   "radius": 1300,
    "wand": [
     "#f1eee6",
+    "#e2e3e0",
     "#ece6d6",
-    "#e6dcc4",
-    "#d9d5ca",
     "#e8d8b0",
+    "#c9d6da",
     "#d4d8cc",
+    "#9a7b5c",
     "#e8d4c8",
-    "#7b5b4a"
+    "#878079",
+    "#8c3f3c"
+   ],
+   "stein": [
+    "#cfc8b8",
+    "#bdb6a8"
+   ],
+   "holz": [
+    "#73503a",
+    "#7b5b4a",
+    "#5e4a3e",
+    "#8a6a50"
    ],
    "laeden": [
-    "#f0ede6",
-    "#5a7350",
-    "#8a8f92",
-    "#8b2e24"
+    "#4f6b4a",
+    "#efece4",
+    "#8b2e24",
+    "#8a8f92"
    ],
    "dach": [
     "#8a4f3a",
-    "#7d8286",
     "#7a5444",
+    "#7d8286",
     "#6c6e70"
    ],
    "fassaden": {
     "altes_wohnhaus": [
      "schindel",
      "schindel",
+     "schindel",
+     "putz",
      "putz",
      "holz_dunkel"
     ],
     "altstadt": [
+     "schindel",
      "schindel",
      "bemalt",
      "putz"
     ],
     "holzhaus": [
      "schindel",
+     "schindel",
      "holz_dunkel"
     ],
     "modernes_haus": [
      "modern",
      "modern",
-     "holz_hell"
+     "schindel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -203,31 +229,37 @@
     "scheune": "scheune"
    },
    "merkmale": [
-    "hell gestrichene Holzhäuser mit Schindeln und Fensterreihen",
-    "Kloster, Kollegium und Kirchen weiss verputzt",
-    "Gewerbe und Brauerei Locher im Osten, Kunstmuseum (Gigon/Guyer) beim Bahnhof"
+    "hell gestrichene Holzhäuser mit Schindeln und Fensterreihen, dazwischen verputzte Häuser mit grünen Läden (Neuhaus, Zeughaus)",
+    "Bauernhäuser am Dorfrand gelb, blassblau oder naturbraun, Scheunen angebaut",
+    "Kloster, Kollegium und Kirchen weiss verputzt; Gewerbe und Brauerei Locher im Osten, Kunstmuseum (Gigon/Guyer) beim Bahnhof"
    ]
   },
   {
    "id": "ai_gonten_dorf",
    "name": "Dorf Gonten",
    "mitte": [
-    47.3272,
-    9.3475
+    47.328,
+    9.347
    ],
-   "radius": 350,
+   "radius": 450,
    "wand": [
     "#f1eee6",
-    "#ece6d6",
+    "#e2e3e0",
+    "#ece4cf",
     "#e8d8b0",
-    "#d9d5ca",
-    "#e8cbc2",
-    "#7b5b4a"
+    "#8c3f3c",
+    "#9a7b5c",
+    "#c9d6da",
+    "#c08d5f"
+   ],
+   "stein": [
+    "#cfc8b8",
+    "#bdb6a8"
    ],
    "laeden": [
-    "#f0ede6",
+    "#efece4",
     "#8b2e24",
-    "#5a7350"
+    "#4f6b4a"
    ],
    "dach": [
     "#8a4f3a",
@@ -236,6 +268,7 @@
    ],
    "fassaden": {
     "altes_wohnhaus": [
+     "schindel",
      "schindel",
      "schindel",
      "holz_dunkel"
@@ -251,30 +284,100 @@
     ]
    },
    "merkmale": [
-    "Strassendorf mit Gasthäusern und Kirche St. Verena",
-    "bemalte und hell gestrichene Schindelfassaden"
+    "Strassendorf mit Gasthäusern (Bären ochsenblutrot, Krone naturbraun) und Kirche St. Verena",
+    "hell gestrichene Schindelfassaden, Ziegeldächer rotbraun"
+   ]
+  },
+  {
+   "id": "ai_oberegg_dorf",
+   "name": "Dorf Oberegg (um die Pfarrkirche)",
+   "mitte": [
+    47.4222,
+    9.553
+   ],
+   "radius": 450,
+   "wand": [
+    "#f1eee6",
+    "#ece4cf",
+    "#e2e3e0",
+    "#9a7b5c",
+    "#e9dcb0",
+    "#a0644a",
+    "#c9d6da"
+   ],
+   "stein": [
+    "#cfc8b8",
+    "#bdb6a8"
+   ],
+   "holz": [
+    "#73503a",
+    "#5e4535",
+    "#8a6a50",
+    "#9a7550"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#efece4"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "schindel",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Kirchdorf auf der Höhe über dem Rheintal, Häuser hell, Ziegeldächer rotbraun (nach Übersichtsfotos)",
+    "Gasthäuser und verputzte Häuser mit grünen oder grauen Läden neben Schindelhäusern"
    ]
   },
   {
    "id": "ai_oberegg",
-   "name": "Bezirk Oberegg (Oberegg, St. Anton, Büriswilen)",
+   "name": "Bezirk Oberegg (Oberegg, St. Anton, Büriswilen, Kapf; Enklave Grimmenstein)",
    "mitte": [
-    47.4245,
-    9.562
+    47.418,
+    9.56
    ],
-   "radius": 3000,
+   "radius": 5000,
    "wand": [
     "#f1eee6",
-    "#ece6d6",
-    "#e6dcc4",
-    "#d9d5ca",
-    "#e8d8b0",
-    "#d4d8cc",
-    "#7b5b4a"
+    "#9a7b5c",
+    "#e6e0d0",
+    "#e2e3e0",
+    "#a0644a",
+    "#ece4cf",
+    "#878079",
+    "#d6d8b4"
+   ],
+   "stein": [
+    "#cfc8b8",
+    "#bdb6a8"
+   ],
+   "holz": [
+    "#73503a",
+    "#5e4535",
+    "#8a6a50",
+    "#9a7550"
    ],
    "laeden": [
-    "#f0ede6",
-    "#5a7350",
+    "#4f6b4a",
+    "#efece4",
     "#8a8f92"
    ],
    "dach": [
@@ -287,8 +390,9 @@
     "altes_wohnhaus": [
      "schindel",
      "schindel",
-     "putz",
-     "holz_dunkel"
+     "schindel",
+     "holz_dunkel",
+     "putz"
     ],
     "altstadt": [
      "schindel",
@@ -301,22 +405,23 @@
     ]
    },
    "merkmale": [
-    "Exklave im Appenzeller Vorderland über dem Rheintal",
-    "Streusiedlung mit weiss und hell gestrichenen Holzhäusern, Fensterreihen",
-    "Textil- und Stickereihäuser des 19. Jahrhunderts"
+    "Exklave im Appenzeller Vorderland über dem Rheintal, Streusiedlung",
+    "Heidenhäuser und Weberhäuser: Schindeln naturbraun, rotbraun oder honigfarben, daneben hell gestrichene Häuser mit Fensterreihen",
+    "Textil- und Stickereihäuser des 19. Jahrhunderts; Kloster Grimmenstein weiss verputzt"
    ]
   },
   {
    "id": "ai_alpstein",
-   "name": "Alpstein (Wasserauen, Seealpsee, Ebenalp, Meglisalp)",
+   "name": "Alpstein (Wasserauen, Seealpsee, Ebenalp, Schäfler, Meglisalp, Fälensee)",
    "mitte": [
     47.262,
     9.4
    ],
    "radius": 4800,
    "wand": [
-    "#7b5b4a",
     "#73503d",
+    "#7b5b4a",
+    "#c8c6bc",
     "#9c8f80",
     "#633f2b",
     "#d9d5ca",
@@ -333,9 +438,9 @@
     "#a8a196"
    ],
    "laeden": [
+    "#4f6b4a",
     "#f0ede6",
-    "#8b2e24",
-    "#5a7350"
+    "#8b2e24"
    ],
    "dach": [
     "#6c6e70",
@@ -350,22 +455,92 @@
      "schindel"
     ],
     "altstadt": [
-     "holz_dunkel",
-     "schindel"
+     "schindel",
+     "holz_dunkel"
     ],
     "holzhaus": "holz_dunkel",
     "modernes_haus": [
      "holz_dunkel",
      "modern"
     ],
-    "wohnblock": "holz_dunkel",
-    "buero": "holz_dunkel",
+    "wohnblock": [
+     "schindel",
+     "holz_dunkel"
+    ],
+    "buero": "schindel",
     "industrie": "industrie",
     "scheune": "scheune"
    },
    "merkmale": [
-    "Berggasthäuser und Alphütten aus dunklem Holz mit Schindeln, Bruchsteinsockel",
+    "Berggasthäuser und Alphütten aus dunklem Holz mit Bruchsteinmauern (Hundsteinhütte)",
+    "grosse Berggasthäuser mit grauem Schindelschirm und grünen Läden (Schäfler), Alpställe teils gestrichen (Häderen orange, Augstberg ocker)",
     "Aescher-Wildkirchli an der Felswand, Säntis-Gipfel an der Grenze"
+   ]
+  },
+  {
+   "id": "ai_alpstein_ost",
+   "name": "Alpstein Ost (Hoher Kasten, Staubern, Sämtisersee, Plattenbödeli)",
+   "mitte": [
+    47.27,
+    9.47
+   ],
+   "radius": 2400,
+   "wand": [
+    "#73503d",
+    "#7b5b4a",
+    "#c8c6bc",
+    "#9c8f80",
+    "#633f2b",
+    "#d9d5ca",
+    "#ece6d6"
+   ],
+   "holz": [
+    "#73503d",
+    "#633f2b",
+    "#7b5b4a",
+    "#8a7a68"
+   ],
+   "stein": [
+    "#bdb7ab",
+    "#a8a196"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#f0ede6",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6c6e70",
+    "#7d8286",
+    "#7a5444",
+    "#8a8f92"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "schindel",
+     "holz_dunkel"
+    ],
+    "holzhaus": "holz_dunkel",
+    "modernes_haus": [
+     "holz_dunkel",
+     "modern"
+    ],
+    "wohnblock": [
+     "schindel",
+     "holz_dunkel"
+    ],
+    "buero": "schindel",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Alphütten und Berggasthäuser wie im übrigen Alpstein: dunkles Holz, Bruchstein, graue Blechdächer",
+    "Kapelle Plattenbödeli aus dunklem Holz"
    ]
   }
  ],
@@ -577,12 +752,12 @@
    "lon": 9.392422,
    "kgs": 16461,
    "fassade": "scheune",
-   "wand": "#c98a4a",
+   "wand": "#e0905f",
    "laeden": null,
    "dach": "#8a8f92",
-   "notiz": "Alpstall-Ensemble, Holz ocker-orange gestrichen (Koordinate GWR, EGID 191536500)",
+   "notiz": "Alpstall-Ensemble, Holz lachs- bis orangerot gestrichen, Blechdach grau (gemessen #ea956c; Koordinate GWR, EGID 191536500)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16461_0001.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "Kloster Wonnenstein",
@@ -590,12 +765,12 @@
    "lon": 9.362398,
    "kgs": 16458,
    "fassade": "kirche",
-   "wand": "#efede6",
+   "wand": "#dccb98",
    "laeden": null,
    "dach": "#7a5444",
-   "notiz": "Kapuzinerinnenkloster (Innerrhoder Enklave in Teufen AR): Kirche und Konvent weiss verputzt, Dachreiter mit Zwiebelhaube (Koordinate GWR, EGID 3122320)",
+   "notiz": "Kapuzinerinnenkloster (Innerrhoder Enklave in Teufen AR): Koordinate auf der Klosterkirche (GWR EGID 3122320, Kirche), Kirche hell ockergelb mit Zwiebeltürmchen (kleines Foto), Konvent weiss",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16458_0001.jpg",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "Haus Tschölis",
@@ -739,18 +914,40 @@
    "notiz": "Gipfelbau aus grauem Kalkstein-Quaderwerk mit roten Fensterläden und Aussichtsplattform (Koordinate KGS)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16459_0002.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Kloster Grimmenstein (Konvent)",
+   "lat": 47.443427,
+   "lon": 9.612727,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#eeeae0",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Kapuzinerinnenkloster St. Ottilia, Innerrhoder Enklave in Walzenhausen AR: grosser viergeschossiger Konventbau weiss verputzt, viele Fenster, braunrotes Ziegeldach mit Lukarnen (Koordinate GWR EGID 9018175, 10 m neben Wikidata Q1346202)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kloster_Grimmenstein_von_Süden.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
-  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS 331, 332, 342, 354, 356, 16463)",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS 331, 332, 342, 354, 356, 363, 386, 16458, 16459, 16460, 16461, 16463)",
   "https://de.wikipedia.org/wiki/Appenzell_AI",
   "https://de.wikipedia.org/wiki/Appenzeller_Haus",
+  "https://www.wikidata.org (Q29581974, Q29581976, Q29581984, Q29582008, Q114930416, Q19439354, Q114958465, Q114959431, Q29650367, Q29582001, Q1346202)",
   "https://commons.wikimedia.org/wiki/File:Appenzell-hauptgasse01.jpg",
-  "https://commons.wikimedia.org/wiki/File:Appenzell Landsgemeindeplatz 20210528.jpg",
+  "https://commons.wikimedia.org/wiki/File:Appenzell_Landsgemeindeplatz_20210528.jpg",
   "https://commons.wikimedia.org/wiki/File:Appenzell-landgemeindeplatz01.jpg",
-  "https://commons.wikimedia.org/wiki/File:Maison peinte.jpg",
-  "https://commons.wikimedia.org/wiki/File:Gonten AI.jpg",
-  "https://commons.wikimedia.org/wiki/File:Gonten AI 02.jpg",
-  "https://commons.wikimedia.org/wiki/File:Appenzell Hauptgasse4.JPG"
+  "https://commons.wikimedia.org/wiki/File:Gonten_AI_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gonten_Gasthof_Bären.JPG",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Haslen_AI.jpg",
+  "https://commons.wikimedia.org/wiki/File:Egg,_Brülisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Baschenheimat,_Brülisau.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rüte_Blumenau_o.JPG",
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Dörig_Lehnerlis_P1030950.jpg",
+  "https://commons.wikimedia.org/wiki/File:Rickenbach_220.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gern_84.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hirschberg_201.jpg",
+  "https://commons.wikimedia.org/wiki/File:GasthausSchaefler.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hundsteinhütte.JPG"
  ]
 }

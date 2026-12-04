@@ -1,0 +1,574 @@
+{
+ "id": "ju",
+ "name": "Jura",
+ "kanton": "JU",
+ "profil": {
+  "wand": [
+   "#efede7",
+   "#e8e1d4",
+   "#e3d9c3",
+   "#ddd8cf",
+   "#e6d3a8",
+   "#e8d6c6",
+   "#d2cfbf",
+   "#dcc49a"
+  ],
+  "laeden": [
+   "#8a8f92",
+   "#7c7069",
+   "#5d6f55",
+   "#a83a30"
+  ],
+  "dach": [
+   "#8a4a35",
+   "#7d5546",
+   "#7d8286",
+   "#9a5a42",
+   "#6e6b67"
+  ],
+  "holz": [
+   "#5e4a3a",
+   "#6e5a48",
+   "#7c6a58"
+  ],
+  "stein": [
+   "#d9d0bc",
+   "#cfc6b0",
+   "#c8c2b4"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "romand",
+    "romand",
+    "putz"
+   ],
+   "altstadt": [
+    "romand",
+    "romand",
+    "putz",
+    "kalkstein"
+   ],
+   "holzhaus": [
+    "putz",
+    "romand",
+    "putz"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "französischsprachiger Jurabogen: Häuser aus Jurakalk, hell beige oder weiss verputzt",
+   "Fenster- und Türgewände aus hellem Kalkstein, Läden grau, grün, braun oder weiss",
+   "Amts- und Altstadtbauten oft mit rot-weiss geflammten Läden (Farben von Delémont)",
+   "Bauernhäuser (Wohnteil, Tenn und Stall unter einem breiten, flachen Satteldach)",
+   "Ajoie und Delsberger Becken: rotbraune Ziegeldächer; Freiberge: graue Blech- und Eternitdächer",
+   "Uhrenindustrie: Fabrikbauten mit Fensterbändern (Delémont, Porrentruy, Le Noirmont)"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ju_delemont_vieille_ville",
+   "name": "Vieille Ville Delémont",
+   "mitte": [
+    47.3653,
+    7.3433
+   ],
+   "radius": 280,
+   "wand": [
+    "#ebe6dc",
+    "#e8e1d4",
+    "#e6d4ac",
+    "#e6d0c6",
+    "#c8d0d8",
+    "#ddd8d1",
+    "#d6dccd",
+    "#e2c89a"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#a83a30",
+    "#5d6f55",
+    "#7c7069"
+   ],
+   "dach": [
+    "#6e4c40",
+    "#7a5444",
+    "#5e4e44",
+    "#8a5a48"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "romand"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "barocke Kleinstadt der Fürstbischöfe von Basel, Gassen mit Brunnen",
+    "3- bis 4-geschossige Bürgerhäuser, Pastellputz mit hellen Kalksteingewänden",
+    "Torturm Porte au Loup, Schloss, Rathaus und St-Marcel prägen die Silhouette",
+    "Pastelltöne: Crème, Hellgrau, Altrosa, Hellblau, Mint; Läden grau, grün oder rot-weiss geflammt"
+   ]
+  },
+  {
+   "id": "ju_delemont_ville",
+   "name": "Delémont Stadt",
+   "mitte": [
+    47.3635,
+    7.3465
+   ],
+   "radius": 1400,
+   "wand": [
+    "#ebe6da",
+    "#e3d9c3",
+    "#dcd8cd",
+    "#e6d3a8",
+    "#e8d6c6",
+    "#d6d9cc"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#5d6f55",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7d5546",
+    "#7d8286",
+    "#6e6b67"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "romand"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bahnhofsquartier um 1900 und Wohnquartiere der Nachkriegszeit",
+    "Wohnblöcke und Uhren-/Metallindustrie im Talboden der Sorne"
+   ]
+  },
+  {
+   "id": "ju_porrentruy_vieille_ville",
+   "name": "Vieille Ville Porrentruy",
+   "mitte": [
+    47.4162,
+    7.0752
+   ],
+   "radius": 380,
+   "wand": [
+    "#ece4d2",
+    "#e4cb98",
+    "#e3d6bd",
+    "#e2c3b2",
+    "#d8d6c8",
+    "#d9b98a",
+    "#efe9dd",
+    "#cfd4c4"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#5d6f55",
+    "#8b2e24",
+    "#e8e4da"
+   ],
+   "dach": [
+    "#7d5546",
+    "#8a5a48",
+    "#94705e",
+    "#6f5f5a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "ehemalige Residenz der Fürstbischöfe: barocke Stadtpaläste aus Kalkstein",
+    "Bürgerhäuser in Ocker, Beige, Altrosa und Grau, Kalksteingewände",
+    "Schloss mit Tour Réfous über der Stadt"
+   ]
+  },
+  {
+   "id": "ju_saint_ursanne",
+   "name": "Saint-Ursanne",
+   "mitte": [
+    47.3647,
+    7.1548
+   ],
+   "radius": 230,
+   "wand": [
+    "#e3dccb",
+    "#d8d1c0",
+    "#ece6d8",
+    "#dcc9a6",
+    "#cfc8b6",
+    "#e2d0bf"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#7a5a44",
+    "#5d6f55"
+   ],
+   "dach": [
+    "#7d5546",
+    "#6f5f5a",
+    "#8a5a48"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "mittelalterliches Städtchen am Doubs mit drei Toren und Brücke",
+    "gedrungene Häuser aus Kalkstein, grau-beige verputzt, Stiftskirche"
+   ]
+  },
+  {
+   "id": "ju_franches_montagnes",
+   "name": "Franches-Montagnes (Freiberge)",
+   "mitte": [
+    47.245,
+    7.02
+   ],
+   "radius": 12500,
+   "wand": [
+    "#f1efec",
+    "#ebe8e0",
+    "#e0dbcf",
+    "#d6d3ca",
+    "#e3d9c3",
+    "#cdcac0"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#7a5a44",
+    "#5d6f55",
+    "#e8e4da"
+   ],
+   "dach": [
+    "#7d8286",
+    "#5e4a3e",
+    "#6e7276",
+    "#8a4a35",
+    "#8d8f8c"
+   ],
+   "holz": [
+    "#392c22",
+    "#5a4a3c",
+    "#685a4d"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "romand"
+    ],
+    "altstadt": [
+     "putz",
+     "romand"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Hochplateau mit Weiden und Pferdezucht, Streusiedlung",
+    "breite Franc-montagnard-Bauernhäuser: weiss getünchter Kalkstein, Giebel mit grauem Holzschirm",
+    "sehr flache, weit heruntergezogene Satteldächer, heute meist graues Blech oder Eternit"
+   ]
+  },
+  {
+   "id": "ju_ajoie",
+   "name": "Ajoie",
+   "mitte": [
+    47.44,
+    7.06
+   ],
+   "radius": 13000,
+   "wand": [
+    "#e9e2d2",
+    "#e3d5b8",
+    "#ddd6c8",
+    "#e4cba0",
+    "#e6d2c2",
+    "#d4d0c2"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#5d6f55",
+    "#7a5a44",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#9a5a42",
+    "#7d5546",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "putz",
+     "kalkstein"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Hügelland zur Burgunder Pforte, Strassendörfer mit Bauernhäusern quer zur Strasse",
+    "Kalksteinmauern, hell verputzt, rote Ziegeldächer mit Krüppelwalm",
+    "Damvant bis Bonfol: französisch geprägte Dorfbilder"
+   ]
+  },
+  {
+   "id": "ju_moutier",
+   "name": "Moutier (seit 2026 jurassisch)",
+   "mitte": [
+    47.2795,
+    7.3705
+   ],
+   "radius": 1600,
+   "wand": [
+    "#e9e4d8",
+    "#e1d7c1",
+    "#dad6cb",
+    "#e6d3a8",
+    "#e5d3c4"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#5d6f55",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7d5546",
+    "#7d8286",
+    "#6e6b67"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "putz_glatt",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "Industriestädtchen der Werkzeugmaschinen und Uhrenteile in der Klus der Birs",
+    "Arbeiterhäuser, Fabriken mit Fensterbändern, Collégiale auf dem Hügel"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Château des princes-évêques",
+   "lat": 47.363902,
+   "lon": 7.342852,
+   "kgs": 3509,
+   "fassade": "romand",
+   "wand": "#eeebe4",
+   "laeden": null,
+   "dach": "#6e4c3e",
+   "notiz": "barocke Residenz der Fürstbischöfe (1716-21), weiss verputzt mit grauen Kalkstein-Lisenen und Gesimsen, geschweifter Mittelgiebel, braunes Ziegeldach mit vielen Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03509_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Eglise St-Marcel",
+   "lat": 47.364525,
+   "lon": 7.343619,
+   "kgs": 3510,
+   "fassade": "kirche",
+   "wand": "#ece9e2",
+   "laeden": null,
+   "dach": "#7a4a3a",
+   "notiz": "spätbarock-klassizistische Kirche (1762-67), helle Fassade mit grauen Kalkstein-Pilastern, Turm mit weisser Laterne und Uhr",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03510_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hôtel de Ville Delémont",
+   "lat": 47.365162,
+   "lon": 7.34409,
+   "fassade": "romand",
+   "wand": "#e8e1d6",
+   "laeden": "#7c7069",
+   "dach": "#5a4a40",
+   "notiz": "barockes Rathaus (1742-45), cremeweisser Putz, graue Kalkstein-Lisenen und Fenstergewände, graubraune Läden, Dachreiter mit Glocke",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Hotel-de-Ville.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Porte au Loup",
+   "lat": 47.366681,
+   "lon": 7.343284,
+   "fassade": "putz",
+   "wand": "#ebe8e0",
+   "laeden": "#a83a30",
+   "dach": "#7a4e3e",
+   "notiz": "nördliches Stadttor, weiss verputzter Torturm mit rot-weiss geflammten Läden, Walmdach mit Lukarne, Torbogen",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Porte-au-Loup.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Porte de Porrentruy (Tour Rouge)",
+   "lat": 47.364395,
+   "lon": 7.341957,
+   "fassade": "putz",
+   "wand": "#c8d0d8",
+   "laeden": "#a83a30",
+   "dach": "#7a4e3e",
+   "notiz": "westliches Stadttor, hellblaugrau verputzt mit rot-weiss geflammten Läden; daneben runder weisser Turm mit rotem Holzaufsatz (Tour Rouge)",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Porte-de-Porrentruy.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Musée jurassien d'art et d'histoire",
+   "lat": 47.364543,
+   "lon": 7.341881,
+   "kgs": 3511,
+   "fassade": "romand",
+   "wand": "#e6d0c6",
+   "laeden": "#6a2e2a",
+   "dach": "#6e4c40",
+   "notiz": "barockes Stadthaus in Altrosa mit grauen Kalkstein-Lisenen und weinroten Läden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03511_0003.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hôtel du Parlement",
+   "lat": 47.366822,
+   "lon": 7.343963,
+   "fassade": "romand",
+   "wand": "#e9e8e3",
+   "laeden": "#a3a8ab",
+   "dach": "#65564c",
+   "notiz": "Sitz von Parlament und Regierung: langer weiss verputzter Bau, graue Läden, braunes Ziegeldach mit Lukarnen, an der Stadtmauer",
+   "foto": "https://commons.wikimedia.org/wiki/File:2006-Delsberg-Hotel-du-Parlement.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Tour de la Courtine",
+   "lat": 47.36693,
+   "lon": 7.344164,
+   "fassade": "stein",
+   "wand": "#a8a296",
+   "laeden": null,
+   "dach": "#7a4a3a",
+   "notiz": "runder Wehrturm der Stadtmauer aus grauem Kalkbruchstein, spitzes rotbraunes Kegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Tour-de-la-Courtine.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Maison de Grandvillers",
+   "lat": 47.366277,
+   "lon": 7.343853,
+   "fassade": "romand",
+   "wand": "#ddd8d1",
+   "laeden": "#b8aea4",
+   "dach": "#5e4e44",
+   "notiz": "Patrizierhaus, hellgrauer Putz, Erdgeschoss mit Kalksteinquadern, hellgraue Läden, Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Delemont-Maison-de-Grandvillers.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gare de Delémont",
+   "lat": 47.362164,
+   "lon": 7.350518,
+   "fassade": "romand",
+   "wand": "#dccfa6",
+   "laeden": null,
+   "dach": "#5e5a56",
+   "notiz": "Bahnhofgebäude, blass ockergelber Putz mit weissen Einfassungen, Mittelgiebel mit Uhr, Platz mit Wasserspielen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gare_CFF_Delémont.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rotonde CFF Delémont",
+   "lat": 47.363348,
+   "lon": 7.359288,
+   "kgs": 3527,
+   "fassade": "fabrik",
+   "wand": "#e2ded4",
+   "laeden": null,
+   "dach": "#6e6b67",
+   "notiz": "halbrunder Lokomotiv-Ringschuppen mit Drehscheibe, hell verputzte Pfeiler, grosse Tore, graues Dach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03527_0001.jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://www.babs.admin.ch/de/kgs-inventar",
+  "https://commons.wikimedia.org/wiki/Category:Delémont",
+  "https://commons.wikimedia.org/wiki/Category:Farmhouses_in_the_canton_of_Jura",
+  "https://commons.wikimedia.org/wiki/File:2016-Le-Bemont-La-Bosse-Ferme.jpg",
+  "https://commons.wikimedia.org/wiki/File:Delémont_Rue_23_Juin.JPG",
+  "https://commons.wikimedia.org/wiki/File:Porrentruy_Hotel_de_Ville.JPG",
+  "https://fr.wikipedia.org/wiki/Delémont",
+  "https://de.wikipedia.org/wiki/Kanton_Jura"
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "id": "tg",
+ "name": "Thurgau",
+ "kanton": "TG",
+ "profil": {
+  "wand": [
+   "#f3f0e8",
+   "#eee8d8",
+   "#e9e1cc",
+   "#f0e6c6",
+   "#e5ddd0",
+   "#ecdccd",
+   "#dedbd2",
+   "#e2e2d4"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#3f5a3a",
+   "#8b2e24",
+   "#7a8a96"
+  ],
+  "dach": [
+   "#9a5a42",
+   "#8a4a35",
+   "#7e5444",
+   "#6e4c40",
+   "#7d8286"
+  ],
+  "holz": [
+   "#7a5a3e",
+   "#8b6b4c",
+   "#655040"
+  ],
+  "stein": [
+   "#cfc8b6",
+   "#bdb7aa",
+   "#c8bfa8"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": ["putz", "putz", "riegel"],
+   "altstadt": ["riegel", "riegel", "putz", "altstadt"],
+   "holzhaus": ["riegel", "riegel", "riegel", "holz_hell"],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Riegelbau-Kanton: weisser Putz, ochsenblutrote Balken (Bauern-, Wein- und Pfarrhäuser)",
+   "Thurgauer Vielzweckbauernhaus: Wohnteil in Riegel, Scheune mit Bretterwand unter einem First",
+   "jüngere Häuser hell verputzt (weiss, crème, blassgelb) mit grünen oder roten Läden",
+   "steile Satteldächer mit roten Biberschwanzziegeln, Obstbäume (Mostindien)",
+   "Kleinstädte mit barocken Bürgerhäusern nach Stadtbränden (Frauenfeld, Bischofszell)"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "tg_frauenfeld_altstadt",
+   "name": "Altstadt Frauenfeld",
+   "mitte": [47.5562, 8.8977],
+   "radius": 210,
+   "wand": [
+    "#efeadf",
+    "#ebe0c6",
+    "#e6d6bd",
+    "#f0e4c4",
+    "#e4cfc0",
+    "#dcdad2",
+    "#d9dccd",
+    "#e8dcc8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7e5a4c",
+    "#94705e",
+    "#6f5f5a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": ["altstadt", "altstadt", "altstadt", "putz"],
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "kleine Altstadt, nach den Bränden 1771 und 1788 barock und klassizistisch neu gebaut",
+    "drei- bis viergeschossige Bürgerhäuser, Putz weiss, crème, blassgelb, rosa, hellgrau",
+    "Fenster mit grauen Sandsteingewänden, Läden grün oder grau",
+    "Schloss mit Findlingsturm über der Murg, Rathaus am Rathausplatz"
+   ]
+  },
+  {
+   "id": "tg_frauenfeld_stadt",
+   "name": "Frauenfeld Stadtquartiere (Kurzdorf, Bahnhof, Promenade, Huben, Langdorf)",
+   "mitte": [47.5565, 8.8985],
+   "radius": 1700,
+   "wand": [
+    "#efebe2",
+    "#e9e1cd",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d4c6",
+    "#dcdcd6",
+    "#d8dfd4"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8e5442",
+    "#7e5a4c",
+    "#6f5f5a",
+    "#7d8286",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "riegel"],
+    "altstadt": ["gruenderzeit", "putz", "riegel"],
+    "holzhaus": ["riegel", "riegel", "putz"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Villen und Stadthäuser um 1900 an Promenade und Ringstrasse, hell verputzt",
+    "Riegelhäuser in den alten Dorfkernen Kurzdorf, Oberkirch und Huben",
+    "Kaserne und Zeughäuser beim Bahnhof, Allmend als Waffenplatz",
+    "Wohnblöcke und Gewerbe in Langdorf und Ergaten"
+   ]
+  },
+  {
+   "id": "tg_untersee",
+   "name": "Untersee und Seerücken (Steckborn, Berlingen, Mannenbach, Ermatingen, Gottlieben)",
+   "mitte": [47.662, 9.045],
+   "radius": 8000,
+   "wand": [
+    "#f4f1ea",
+    "#efe8d6",
+    "#ebe2cc",
+    "#f1e7c8",
+    "#e9ddd0",
+    "#e2ded4"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#3f5a3a",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#9a5a42",
+    "#8a4a35",
+    "#7e5444",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["riegel", "riegel", "putz"],
+    "altstadt": ["riegel", "riegel", "riegel", "putz"],
+    "holzhaus": "riegel"
+   },
+   "merkmale": [
+    "Fischer- und Weinbauerndörfer am Untersee mit dichten Riegelzeilen",
+    "Gottlieben: Riegelhäuser am Rhein (Drachenburg, Waaghaus)",
+    "Schlösser und Landsitze am Seerücken (Arenenberg, Eugensberg, Wolfsberg)",
+    "Reben am Hang, rote Biberschwanzdächer"
+   ]
+  },
+  {
+   "id": "tg_hinterthurgau",
+   "name": "Hinterthurgau / Tannzapfenland (Fischingen, Dussnang, Bichelsee)",
+   "mitte": [47.428, 8.955],
+   "radius": 6000,
+   "wand": [
+    "#efebe2",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ebe2cc",
+    "#dedbd2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7e5444",
+    "#6e4c40",
+    "#7d8286"
+   ],
+   "holz": [
+    "#8b6b4c",
+    "#a07a52",
+    "#6e5440"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "riegel", "schindel"],
+    "holzhaus": ["riegel", "schindel", "holz_hell"],
+    "altstadt": ["putz", "riegel"]
+   },
+   "merkmale": [
+    "hügeliges Voralpenland gegen das Toggenburg, Streusiedlung",
+    "neben Riegelhäusern auch Holz- und Schindelhäuser wie im Toggenburg (sicherheit tief)",
+    "Kloster Fischingen als barocke Grossanlage"
+   ]
+  },
+  {
+   "id": "tg_bischofszell",
+   "name": "Altstadt Bischofszell",
+   "mitte": [47.4957, 9.2385],
+   "radius": 230,
+   "wand": [
+    "#efe9dc",
+    "#ecdfc0",
+    "#e8d6c2",
+    "#f0e4c4",
+    "#dedbd2",
+    "#e4cfc0"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7e5a4c",
+    "#94705e",
+    "#6f5f5a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": ["altstadt", "altstadt", "putz"],
+    "holzhaus": "riegel",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "nach dem Brand von 1743 barock wieder aufgebaut, geschlossene Gassen",
+    "Rathaus von Grubenmann, Stiftskirche St. Pelagius, Bogenturm",
+    "mittelalterliche Thurbrücke"
+   ]
+  },
+  {
+   "id": "tg_diessenhofen",
+   "name": "Altstadt Diessenhofen",
+   "mitte": [47.6893, 8.7497],
+   "radius": 220,
+   "wand": [
+    "#f0ece3",
+    "#ebe0c6",
+    "#e6d4c6",
+    "#efe3c3",
+    "#dcdad2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7e5a4c",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["altstadt", "riegel"],
+    "altstadt": ["altstadt", "altstadt", "riegel"],
+    "holzhaus": "riegel",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Rheinstädtchen mit Siegelturm, Unterhof und gedeckter Holzbrücke nach Gailingen",
+    "verputzte Bürgerhäuser mit einzelnen Riegelfassaden"
+   ]
+  },
+  {
+   "id": "tg_arbon",
+   "name": "Altstadt Arbon",
+   "mitte": [47.5163, 9.4360],
+   "radius": 260,
+   "wand": [
+    "#efeadf",
+    "#ebe0c6",
+    "#e6d6bd",
+    "#e4cfc0",
+    "#dcdad2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7e5a4c",
+    "#6f5f5a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["altstadt", "riegel"],
+    "altstadt": ["altstadt", "riegel", "riegel"],
+    "holzhaus": "riegel",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Altstadt am Bodensee mit Schloss (römisches Kastell), Riegelhäusern und Martinskirche",
+    "Industrie der Saurer-Werke im Westen"
+   ]
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/Category:Frauenfeld",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte, nur als Referenz angesehen)",
+  "https://query.wikidata.org/ (Koordinaten der Bauten in Frauenfeld)"
+ ]
+}

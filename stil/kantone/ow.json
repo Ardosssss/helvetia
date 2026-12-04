@@ -1,0 +1,442 @@
+{
+ "id": "ow",
+ "name": "Obwalden",
+ "kanton": "OW",
+ "profil": {
+  "wand": [
+   "#f1efe9",
+   "#ece7dc",
+   "#f2e9d2",
+   "#e6e2da",
+   "#efe3c6",
+   "#ddd5c7",
+   "#f0ebe2",
+   "#e8dcc6"
+  ],
+  "holz": [
+   "#5c4433",
+   "#6a523f",
+   "#7a6650",
+   "#88725a"
+  ],
+  "stein": [
+   "#e3dfd6",
+   "#d6d0c4"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#8b2e24",
+   "#8a8f92",
+   "#5d7a4e"
+  ],
+  "dach": [
+   "#7a4e3d",
+   "#6a4e42",
+   "#8a5a47",
+   "#5c4b44",
+   "#6e6c6a"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
+   "altstadt": "putz",
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "schindel"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Dörfer am Sarner- und Lungerersee: weiss oder hell cremefarben verputzte Häuser mit grünen, grauen oder rot-weissen Läden",
+   "Innerschweizer Bauernhaus: Blockbau aus dunkelbraunem, verwittertem Holz auf weissem Mauersockel, steiles Satteldach, Klebdächer über den Fensterreihen",
+   "teils Schindelschirm an den Wetterseiten, Fensterreihen mit weissen Rahmen",
+   "braune und rotbraune Ziegeldächer, neuere Dächer grau",
+   "barocke Kirchen weiss mit braunem Ziegeldach und Spitzhelm (Sarnen, Sachseln, Kerns, Alpnach)"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ow_sarnen_dorfkern",
+   "name": "Sarnen Dorfplatz und Dorfkern",
+   "mitte": [
+    46.8955,
+    8.2456
+   ],
+   "radius": 320,
+   "wand": [
+    "#f2f0ea",
+    "#ede6d6",
+    "#f0e4c4",
+    "#e8e2d8",
+    "#efe0cf",
+    "#e4d7bf",
+    "#dcd7cf"
+   ],
+   "holz": [
+    "#4e3a2c",
+    "#5c4433",
+    "#6a523f"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#3f5a3a",
+    "#8b2e24",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#7a4e3d",
+    "#8a5a47",
+    "#6a4e42",
+    "#5c4b44"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": "holz_dunkel",
+    "wohnblock": "putz_glatt",
+    "buero": [
+     "putz",
+     "altstadt"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "holz_dunkel"
+   },
+   "merkmale": [
+    "lockerer Flecken um Dorfplatz und Sarner Aa, kein geschlossenes Altstadtgeviert",
+    "barocke Herren- und Patrizierhäuser: weiss oder hell gelblich verputzt, grosse Walm- oder Mansarddächer, graue oder grüne Läden",
+    "dazwischen dunkle Holzhäuser (Blockbau) mit Lauben, z. B. Doppelhaus am Grund",
+    "Rathaus weiss mit rotem Dachreiter, Landenberg mit rot-weiss geflammten Läden"
+   ]
+  },
+  {
+   "id": "ow_sarnen",
+   "name": "Sarnen",
+   "mitte": [
+    46.8961,
+    8.246
+   ],
+   "radius": 1300,
+   "wand": [
+    "#f1efe9",
+    "#ece7dc",
+    "#f2e9d2",
+    "#e6e2da",
+    "#efe3c6",
+    "#ddd5c7",
+    "#e9dfcf"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#7a4e3d",
+    "#6a4e42",
+    "#8a5a47",
+    "#6e6c6a",
+    "#5c4b44"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": "putz",
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero"
+   },
+   "merkmale": [
+    "Kantonshauptort am Nordende des Sarnersees, Kirchhofen mit Pfarrkirche auf der Anhöhe",
+    "Wohnquartiere mit hellen Putzbauten, Wohnblöcken und neuen Flachdachbauten",
+    "Kollegium (Kantonsschule) und Frauenkloster als grosse helle Baukörper"
+   ]
+  },
+  {
+   "id": "ow_engelberg_kloster",
+   "name": "Kloster Engelberg",
+   "mitte": [
+    46.8206,
+    8.4095
+   ],
+   "radius": 160,
+   "wand": [
+    "#f2f1ec",
+    "#ebe8e0",
+    "#e4e1da",
+    "#efeae0"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#3f5a3a"
+   ],
+   "dach": [
+    "#5f5a57",
+    "#6e6c6a",
+    "#7a4e3d"
+   ],
+   "fassaden": {
+    "altstadt": "putz_glatt",
+    "altes_wohnhaus": "putz_glatt",
+    "buero": "putz_glatt",
+    "holzhaus": "holz_dunkel",
+    "scheune": "scheune",
+    "wohnblock": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "barocke Benediktinerabtei (Neubau nach Brand 1729), lange weisse Konventsflügel mit regelmässigen Fensterreihen",
+    "Klosterkirche weiss, Turm mit grünlicher Haube"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ow_engelberg",
+   "name": "Engelberg",
+   "mitte": [
+    46.8205,
+    8.4035
+   ],
+   "radius": 2200,
+   "wand": [
+    "#f1efe9",
+    "#ece6da",
+    "#efe2c4",
+    "#e5dfd4",
+    "#f0e8dc",
+    "#ded6c8"
+   ],
+   "holz": [
+    "#5c4433",
+    "#6e5440",
+    "#7f6449",
+    "#8c7355"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#5f5a57",
+    "#6e6c6a",
+    "#6a4e42",
+    "#7a4e3d",
+    "#4f4a47"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "hotel",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "wohnblock",
+     "chalet"
+    ],
+    "buero": [
+     "hotel",
+     "buero"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Klosterdorf und Wintersportort am Fuss des Titlis",
+    "Belle-Époque-Hotels hell verputzt (Titlis Palace/Europäischer Hof, Hotel Terrace über dem Dorf)",
+    "viele Chalets und Ferienhäuser mit Holzobergeschossen, Balkonen und flachen grauen Dächern",
+    "Ferienwohnblöcke der 1970er mit Holzbalkonen"
+   ]
+  },
+  {
+   "id": "ow_lungern_bruenig",
+   "name": "Lungern, Bürglen und Brünig",
+   "mitte": [
+    46.7845,
+    8.158
+   ],
+   "radius": 4500,
+   "wand": [
+    "#f1efe9",
+    "#ece6da",
+    "#e7e1d6",
+    "#efe4cc"
+   ],
+   "holz": [
+    "#4e3a2c",
+    "#5c4433",
+    "#6a523f",
+    "#7a6650"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6a4e42",
+    "#5c4b44",
+    "#7a4e3d",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "chalet"
+    ],
+    "altstadt": "putz",
+    "modernes_haus": [
+     "modern",
+     "chalet"
+    ]
+   },
+   "merkmale": [
+    "Holzhäuser (Blockbau) aus dunkel verwittertem Holz, oft mit weissen Fensterrahmen und Klebdächern",
+    "Übergang zum Berner Oberland: einzelne Chalets mit Zierfriesen",
+    "Pfarrkirche Lungern neugotisch, alter Kirchturm am Dorfeingang"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ow_melchtal_frutt",
+   "name": "Melchtal und Melchsee-Frutt",
+   "mitte": [
+    46.79,
+    8.285
+   ],
+   "radius": 7000,
+   "wand": [
+    "#ece6da",
+    "#f1efe9",
+    "#e2dbcf"
+   ],
+   "holz": [
+    "#4e3a2c",
+    "#5c4433",
+    "#6a523f"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#5f5a57",
+    "#6e6c6a",
+    "#5c4b44"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": "holz_dunkel",
+    "altstadt": "putz",
+    "modernes_haus": [
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "chalet",
+     "wohnblock"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bergtal mit verstreuten Holzhäusern und Alphütten",
+    "Melchsee-Frutt: Ferienchalets und Berghotels, graue Blechdächer"
+   ],
+   "sicherheit": "tief"
+  },
+  {
+   "id": "ow_flueeli_ranft",
+   "name": "Flüeli-Ranft",
+   "mitte": [
+    46.8712,
+    8.2685
+   ],
+   "radius": 450,
+   "wand": [
+    "#f1efe9",
+    "#ece6da",
+    "#efe4cc"
+   ],
+   "holz": [
+    "#4e3a2c",
+    "#5c4433",
+    "#6a523f"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6a4e42",
+    "#7a4e3d",
+    "#5c4b44"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": "holz_dunkel",
+    "altstadt": [
+     "holz_dunkel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Wallfahrtsort des Bruder Klaus: Geburts- und Wohnhaus als dunkle Blockbauten",
+    "weisse Kapelle auf dem Felsen, Pilgerhotels hell verputzt"
+   ],
+   "sicherheit": "mittel"
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": []
+}

@@ -1,0 +1,683 @@
+{
+ "id": "ar",
+ "name": "Appenzell Ausserrhoden",
+ "kanton": "AR",
+ "profil": {
+  "wand": [
+   "#f0ede5",
+   "#e9e4d6",
+   "#e2e0d8",
+   "#ebdfba",
+   "#d9ddd1",
+   "#c8cbb2",
+   "#d6dadb",
+   "#e8d8cb",
+   "#8a6a4c"
+  ],
+  "laeden": [
+   "#efece4",
+   "#4f6b45",
+   "#8a8f92",
+   "#6f7a4a"
+  ],
+  "dach": [
+   "#8a4f3a",
+   "#7d8286",
+   "#6a6c6e",
+   "#7a5444",
+   "#94604a"
+  ],
+  "holz": [
+   "#8a6a4c",
+   "#a08a6e",
+   "#7a5c42",
+   "#9c968a"
+  ],
+  "stein": [
+   "#cfc9ba",
+   "#bfb8a8"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "schindel",
+    "schindel",
+    "schindel",
+    "putz"
+   ],
+   "altstadt": [
+    "schindel",
+    "schindel",
+    "schindel",
+    "putz"
+   ],
+   "holzhaus": [
+    "schindel",
+    "schindel",
+    "schindel",
+    "holz_hell"
+   ],
+   "modernes_haus": [
+    "modern",
+    "modern",
+    "holz_hell"
+   ],
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Streusiedlung: Appenzeller Bauernhäuser, Wohnteil mit quer oder giebelseitig angebautem Stall",
+   "Holzbauten mit Schindelschirm oder Täfer, hell gestrichen (weiss, crème, hellgrau, blassgelb, blassgrün)",
+   "lange Fensterreihen (Fensterwagen) mit weissen Rahmen und Zugläden, Giebelfront zum Tal",
+   "Wetterseiten und Ställe mit silbergrau bis braun verwitterten Schindeln",
+   "reformierte Dörfer mit stattlichen Fabrikantenhäusern (geschweifte Giebel) um den Dorfplatz",
+   "gelegentlich salbeigrün, graugrün oder blassblau gestrichenes Täfer (Urnäsch, Herisau)"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ar_herisau_dorf",
+   "name": "Herisau Dorfkern (Platz, Obstmarkt, Oberdorf)",
+   "mitte": [
+    47.3858,
+    9.2789
+   ],
+   "radius": 330,
+   "wand": [
+    "#f0eee8",
+    "#e8e6df",
+    "#ece3cc",
+    "#e2e2dc",
+    "#efe6d2",
+    "#d9dcd4",
+    "#e8d6c6"
+   ],
+   "laeden": [
+    "#6f7a3c",
+    "#4f6b45",
+    "#7d8466",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40",
+    "#94604a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "schindel",
+     "putz"
+    ],
+    "holzhaus": "schindel",
+    "wohnblock": [
+     "putz_glatt",
+     "wohnblock"
+    ],
+    "buero": [
+     "altstadt",
+     "putz_glatt",
+     "buero"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "schindel"
+   },
+   "merkmale": [
+    "Dorfplatz mit spätgotischer Kirche, barocken Steinhäusern (Walsersches Doppelhaus, Wetterhaus)",
+    "weisser bis hellgrauer Verputz, graue Rokoko-Stuckrahmen, oliv- oder graugrüne Läden",
+    "geschweifte Giebel, Ecktürmchen mit Kupferhelm, Lauben im Erdgeschoss",
+    "dazwischen getäferte Holzhäuser mit Fensterreihen, braunrote Ziegeldächer"
+   ]
+  },
+  {
+   "id": "ar_herisau",
+   "name": "Herisau Ortsgebiet",
+   "mitte": [
+    47.3861,
+    9.2792
+   ],
+   "radius": 1700,
+   "wand": [
+    "#efece4",
+    "#e9e4d6",
+    "#e2e0d8",
+    "#ebdfba",
+    "#dcdfd6",
+    "#e6d8c8",
+    "#d6dadb"
+   ],
+   "laeden": [
+    "#4f6b45",
+    "#efece4",
+    "#8a8f92",
+    "#6f7a4a"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7d8286",
+    "#7a5444",
+    "#6a6c6e",
+    "#94604a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "putz",
+     "gruenderzeit"
+    ],
+    "altstadt": [
+     "putz",
+     "schindel",
+     "gruenderzeit"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_hell"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Textil- und Fabrikantendorf: Holzhäuser mit Schindeln neben verputzten Stadthäusern um 1900",
+    "Fabrikbauten der Textilveredelung (Cilander) im Tal, Kasernen und Zeughäuser",
+    "Wohnblöcke an den Hängen, Streuhöfe am Ortsrand"
+   ]
+  },
+  {
+   "id": "ar_trogen",
+   "name": "Trogen Landsgemeindeplatz",
+   "mitte": [
+    47.4079,
+    9.4649
+   ],
+   "radius": 230,
+   "wand": [
+    "#ecebe6",
+    "#e3dcc8",
+    "#cfcbb4",
+    "#e6dcc4",
+    "#efece4",
+    "#e8d9b4"
+   ],
+   "laeden": [
+    "#3f6e5e",
+    "#4a7a45",
+    "#8a8f92",
+    "#efece4"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#6e4c40",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "putz",
+     "schindel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz",
+     "schindel"
+    ],
+    "holzhaus": "schindel",
+    "wohnblock": "putz",
+    "buero": [
+     "altstadt",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "schindel"
+   },
+   "merkmale": [
+    "Landsgemeindeplatz mit den Steinpalästen der Kaufmannsfamilie Zellweger (18. Jh.)",
+    "lange Fassaden mit vielen Fensterachsen, Lisenen, Walm- und Mansarddächer mit Gauben",
+    "hellgrau, crème und sandgelb verputzt, grüne bis blaugrüne Läden",
+    "Grubenmann-Kirche, daneben getäferte Holzhäuser"
+   ]
+  },
+  {
+   "id": "ar_gais",
+   "name": "Gais Dorfplatz",
+   "mitte": [
+    47.3622,
+    9.454
+   ],
+   "radius": 200,
+   "wand": [
+    "#f2f0ea",
+    "#ece7da",
+    "#e6e3da",
+    "#efe5c8",
+    "#dfe2da"
+   ],
+   "laeden": [
+    "#efece4",
+    "#8a8f92",
+    "#4f6b45"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286",
+    "#6a6c6e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "bemalt"
+    ],
+    "holzhaus": "schindel",
+    "wohnblock": "putz",
+    "buero": [
+     "schindel",
+     "putz"
+    ],
+    "scheune": "schindel"
+   },
+   "merkmale": [
+    "geschlossene Reihe von Giebelhäusern mit geschweiften (barocken) Giebeln",
+    "weiss bis crème gestrichenes Täfer, Fensterreihen mit weissen Rahmen",
+    "Dorfplatz nach Brand 1780 neu gebaut, Kirche weiss mit Spitzhelm"
+   ]
+  },
+  {
+   "id": "ar_heiden",
+   "name": "Heiden Biedermeierdorf",
+   "mitte": [
+    47.443,
+    9.533
+   ],
+   "radius": 450,
+   "wand": [
+    "#f2f0ea",
+    "#ece7da",
+    "#efe5c8",
+    "#e4e4dc",
+    "#e9dcd0",
+    "#dfe3da"
+   ],
+   "laeden": [
+    "#3f6e5e",
+    "#4f6b45",
+    "#8a8f92",
+    "#efece4"
+   ],
+   "dach": [
+    "#9a5a40",
+    "#8a4f3a",
+    "#a86a4e",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "schindel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "putz"
+    ],
+    "buero": [
+     "buero",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "nach dem Dorfbrand 1838 klassizistisch neu gebaut (Biedermeier)",
+    "weisse oder hell gestrichene Häuser mit grünen Läden, Giebel- und Walmdächer",
+    "rote bis orangerote Ziegeldächer, Kurort mit Hotels und Kursaal"
+   ]
+  },
+  {
+   "id": "ar_teufen",
+   "name": "Teufen Dorf",
+   "mitte": [
+    47.3905,
+    9.3878
+   ],
+   "radius": 330,
+   "wand": [
+    "#f0eee8",
+    "#e6e3da",
+    "#ece5d2",
+    "#dfe2da",
+    "#e9dcc0"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#efece4",
+    "#4f6b45"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a4f3a",
+    "#6a6c6e",
+    "#7a5444"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "holzhaus": "schindel",
+    "buero": [
+     "putz",
+     "buero"
+    ]
+   },
+   "merkmale": [
+    "stattliche Kaufmanns- und Fabrikantenhäuser in Holz, weiss oder hellgrau getäfert, graue Läden",
+    "Grubenmann-Kirche mit hohem Turm, Appenzeller Bahn mitten durchs Dorf"
+   ]
+  },
+  {
+   "id": "ar_vorderland",
+   "name": "Vorderland um Heiden (Grub, Wolfhalden)",
+   "mitte": [
+    47.445,
+    9.53
+   ],
+   "radius": 2500,
+   "wand": [
+    "#f0ede5",
+    "#e9e4d6",
+    "#efe5c8",
+    "#e2e0d8",
+    "#e8d8cb",
+    "#d9ddd1",
+    "#8a6a4c"
+   ],
+   "laeden": [
+    "#4f6b45",
+    "#efece4",
+    "#3f6e5e",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#94604a",
+    "#8a4f3a",
+    "#7d8286",
+    "#9a5a40",
+    "#6a6c6e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Hügelland über dem Bodensee, mehr verputzte und hell gestrichene Häuser",
+    "orangerote Ziegeldächer häufiger als im Hinterland"
+   ],
+   "sicherheit": "tief"
+  },
+  {
+   "id": "ar_hinterland",
+   "name": "Hinterland (Urnäsch, Schwellbrunn, Waldstatt, Schönengrund)",
+   "mitte": [
+    47.34,
+    9.27
+   ],
+   "radius": 4200,
+   "wand": [
+    "#efece4",
+    "#e9e4d6",
+    "#c8cbb2",
+    "#e2e0d8",
+    "#8a6a4c",
+    "#ebdfba",
+    "#d6dadb",
+    "#9c7a56"
+   ],
+   "laeden": [
+    "#efece4",
+    "#8a8f92",
+    "#4f6b45",
+    "#7a3a2e"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6a6c6e",
+    "#8a4f3a",
+    "#6e5a4e",
+    "#7a5444"
+   ],
+   "holz": [
+    "#8a6a4c",
+    "#9c7a56",
+    "#7a5c42",
+    "#9c968a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "schindel",
+     "bemalt"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_hell",
+     "holz_dunkel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Streusiedlung am Fuss des Säntis, fast nur Holzbauten",
+    "Bauernhäuser mit Schindelschirm, teils hell gestrichen, teils naturbraun bis silbergrau verwittert",
+    "Dorfplätze (Urnäsch, Schwellbrunn) mit farbig gestrichenen Giebelhäusern, graue Eternit- und braune Ziegeldächer"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Reformierte Kirche St. Laurentius Herisau",
+   "lat": 47.385861,
+   "lon": 9.279317,
+   "kgs": 434,
+   "fassade": "kirche",
+   "wand": "#eeede8",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "spätgotisch, weiss verputzt, graue Eckquader und Masswerkfenster, Turm mit grünem Kupferspitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herisau_Platz_Reformierte_Kirche_Suedfassade_02.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Walsersches Doppelhaus (Ost)",
+   "lat": 47.386137,
+   "lon": 9.279,
+   "kgs": 445,
+   "fassade": "altstadt",
+   "wand": "#ecebe6",
+   "laeden": "#6f7a3c",
+   "dach": "#8a4a38",
+   "notiz": "barockes Steinhaus am Platz, hellgrau verputzt mit weissem Stuck, olivgrüne Läden, Ecktürmchen mit Kupferhelm, Ladengeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herisau-Walsersches-Doppelhaus.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Walsersches Doppelhaus (West)",
+   "lat": 47.386132,
+   "lon": 9.278839,
+   "kgs": 445,
+   "fassade": "altstadt",
+   "wand": "#ecebe6",
+   "laeden": "#6f7a3c",
+   "dach": "#8a4a38",
+   "notiz": "zweite, gleich gestaltete Hälfte des Doppelhauses",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herisau-Walsersches-Doppelhaus.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Wetterhaus",
+   "lat": 47.385669,
+   "lon": 9.27871,
+   "kgs": 432,
+   "fassade": "altstadt",
+   "wand": "#eeede8",
+   "laeden": "#7d8466",
+   "dach": "#6e4c40",
+   "notiz": "Rokoko-Steinhaus mit geschweiftem Mittelgiebel, graue Stuckrahmen um die Fenster, graugrüne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Wetterhaus%22,_Platz_12_in_Herisau.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Altes Rathaus (Museum Herisau)",
+   "lat": 47.385559,
+   "lon": 9.278885,
+   "fassade": "altstadt",
+   "wand": "#f0eee8",
+   "laeden": "#2f4a38",
+   "dach": "#7a5444",
+   "notiz": "weiss verputzt, dunkelgrüne Läden, zwei Rundbogen-Arkaden im Erdgeschoss, Dachreiter",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_(Museum)_in_Herisau.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Regierungsgebäude Appenzell Ausserrhoden",
+   "lat": 47.385344,
+   "lon": 9.27976,
+   "kgs": 435,
+   "fassade": "bemalt",
+   "wand": "#ede8dc",
+   "laeden": null,
+   "dach": "#6e4a3c",
+   "notiz": "Sitz von Regierung und Kantonsrat; hell verputzt, farbiger Figurenfries unter der Traufe, Mansarddach mit geschweiften Gauben und Dachreiter, keine Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herisau_Obstmarkt_3_5_Regierungsgebäude_Eckansicht_Nordost.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Gemeindehaus Herisau",
+   "lat": 47.385082,
+   "lon": 9.277852,
+   "fassade": "gruenderzeit",
+   "wand": "#e6e4de",
+   "laeden": "#3f6e45",
+   "dach": "#6e6a66",
+   "notiz": "klassizistischer Repräsentationsbau, Sockel und Gliederung aus grauem Sandstein, grüne Läden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_Herisau.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schwarzes Haus",
+   "lat": 47.385964,
+   "lon": 9.273524,
+   "kgs": 9037,
+   "fassade": "holz_dunkel",
+   "wand": "#5a4232",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "grosser dunkelbrauner Holzbau (ehem. Handelshaus, heute Cilander), lange Fensterreihen, mächtiges Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herisau_Schwarzes_Haus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zeughaus Ebnet",
+   "lat": 47.388326,
+   "lon": 9.280891,
+   "kgs": 9094,
+   "fassade": "putz",
+   "wand": "#ece6d4",
+   "laeden": "#3f6e45",
+   "dach": "#9a5a40",
+   "notiz": "Heimatstil, crème verputzt, Mittelgiebel mit grossem Rundbogen, Arkaden im Erdgeschoss, grüne Läden, rotes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zeughaus_Ebnet_(cropped).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bahnhof Herisau",
+   "lat": 47.389996,
+   "lon": 9.276522,
+   "fassade": "buero",
+   "wand": "#e8e8e4",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Knoten von SOB und Appenzeller Bahnen, modernes helles Aufnahmegebäude mit langen Perrondächern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Herisau.jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Herisau",
+  "https://de.wikipedia.org/wiki/Trogen_AR",
+  "https://de.wikipedia.org/wiki/Gais_AR",
+  "https://de.wikipedia.org/wiki/Heiden_AR",
+  "https://de.wikipedia.org/wiki/Urn%C3%A4sch",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00445_0007.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00432_0010.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00435_0012.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09037_0007.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00528_0008.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00529_0009.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00527_0001.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gais_AR_Dorfplatz_Panorama.jpg",
+  "https://commons.wikimedia.org/wiki/File:Heiden-Dorf.jpg",
+  "https://commons.wikimedia.org/wiki/File:Urn%C3%A4sch_alte_Apotheke_1.JPG",
+  "https://commons.wikimedia.org/wiki/File:Gais_Zwislenstrasse_1_Bauernhaus_KGS-Nr_11307_S%C3%BCdseite.jpg",
+  "https://commons.wikimedia.org/wiki/File:T%C3%A4tschdachhaus_Riesern_Gais.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorf_18_Teufen_P1031257.jpg",
+  "https://commons.wikimedia.org/wiki/File:Henry-Dunant-Museum_Heiden.jpg",
+  "https://commons.wikimedia.org/wiki/File:2011-Herisau.jpg"
+ ]
+}

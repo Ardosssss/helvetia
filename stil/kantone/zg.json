@@ -1,0 +1,625 @@
+{
+ "id": "zg",
+ "name": "Zug",
+ "kanton": "ZG",
+ "profil": {
+  "wand": [
+   "#f1efe9",
+   "#ece6d8",
+   "#efe4cc",
+   "#e4e0d6",
+   "#e9dcc0",
+   "#ddd6c8",
+   "#ebddd0",
+   "#e2e4dc"
+  ],
+  "holz": [
+   "#5a4231",
+   "#6b4e38",
+   "#4a3a2e",
+   "#7a5c42"
+  ],
+  "stein": [
+   "#d9d4c8",
+   "#c9c2b4",
+   "#bcb6aa"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#4f6b4a",
+   "#8b2e24",
+   "#8a8f92"
+  ],
+  "dach": [
+   "#8a4f3a",
+   "#7a5444",
+   "#6e4c40",
+   "#7d8286",
+   "#5e5a58"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
+   "altstadt": [
+    "putz",
+    "putz",
+    "altstadt"
+   ],
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "schindel",
+    "holz_hell"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Innerschweizer Bauernhaus: Blockbau aus dunkel verwittertem Holz auf weissem Sockel, steiles Giebeldach, Klebdächer über den Fensterreihen",
+   "Gasthäuser und Höfe im Blockbau mit weiss gestrichenen Fensterrahmen, Läden und Geranien (Oberägeri, Walchwil)",
+   "an der Wetterseite oft Schindelschirm (Ägerital, Menzingen, Walchwil)",
+   "vereinzelt rot gestrichene Holz- und Schindelhäuser (Gubel, Menzingen)",
+   "Dorfkerne (Baar, Cham, Steinhausen) mit weiss oder cremefarben verputzten Häusern, grüne oder graue Läden",
+   "sehr viel Neubau: moderne Wohnhäuser und Bürobauten in Zug, Baar, Cham, Rotkreuz",
+   "braunrote Ziegeldächer, neuere Dächer grau",
+   "Kirchen weiss oder grauer Sandstein, Türme mit Spitzhelm"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "zg_altstadt",
+   "name": "Altstadt Zug",
+   "mitte": [
+    47.1655,
+    8.5157
+   ],
+   "radius": 260,
+   "wand": [
+    "#efede6",
+    "#ebe4d4",
+    "#e6dcc4",
+    "#dcd2cc",
+    "#e9d9a8",
+    "#d9cfc3",
+    "#e4c9a8",
+    "#d7ddd0"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#7a8a96",
+    "#8b2e24",
+    "#6b7f73"
+   ],
+   "dach": [
+    "#7a5a4c",
+    "#8a5444",
+    "#6f5e55",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "kleine mittelalterliche Altstadt am See: Unter- und Ober-Altstadt, Kolinplatz, Fischmarkt",
+    "schmale 3- bis 5-geschossige Bürgerhäuser, meist weiss verputzt mit grauen Eckquadern, dazu Creme, Ocker, Altrosa",
+    "mehrere Treppengiebel (Rathaus, Hotel Ochsen), Fassadenmalerei an der Münz und am Kolinplatz",
+    "Häuserzeile der Unter-Altstadt direkt am Seeufer",
+    "Läden grün, grau-blau oder rot",
+    "Zytturm mit blau-weiss gemustertem Ziegeldach (Zuger Farben), Stadtmauer mit Rundtürmen"
+   ]
+  },
+  {
+   "id": "zg_stadt",
+   "name": "Zug Stadt (Vorstadt, Neustadt, Bahnhof)",
+   "mitte": [
+    47.1705,
+    8.5165
+   ],
+   "radius": 1100,
+   "wand": [
+    "#eeebe3",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#dcdcd6",
+    "#e6d2c4"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#7f9478"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a5a48",
+    "#6f5f5a",
+    "#5e5a58"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "putz"
+    ],
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "Neustadt um 1900 zwischen Postplatz und Bahnhof: Geschäftshäuser mit Gesimsen und Erkern",
+    "Villen am Hang (Rosenberg, St. Michael) hell verputzt",
+    "viele Bürobauten aus Glas und Naturstein (Firmensitze), Hochhäuser Park Tower und Uptown",
+    "Industrieareal Landis & Gyr nördlich des Bahnhofs"
+   ]
+  },
+  {
+   "id": "zg_baar",
+   "name": "Dorfkern Baar",
+   "mitte": [
+    47.1958,
+    8.5285
+   ],
+   "radius": 450,
+   "wand": [
+    "#f1efe9",
+    "#ece4d2",
+    "#efe4cc",
+    "#e4e0d6",
+    "#e8d8c4"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "riegel",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "Strassendorf um die Pfarrkirche St. Martin mit hohem Turm",
+    "weiss verputzte Gasthäuser und Bürgerhäuser; Rathaus mit dunklem Riegelwerk über Arkaden",
+    "Spinnerei an der Lorze (Industriedenkmal)"
+   ]
+  },
+  {
+   "id": "zg_ennetsee",
+   "name": "Ennetsee (Cham, Hünenberg, Risch, Steinhausen)",
+   "mitte": [
+    47.165,
+    8.445
+   ],
+   "radius": 6500,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#efe4cc",
+    "#e4e0d6",
+    "#e9dcc0",
+    "#ddd6c8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#9a6650",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_hell",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_dunkel",
+     "riegel"
+    ]
+   },
+   "merkmale": [
+    "flaches Land an Reuss und Zugersee, Bauernhäuser wie im Luzerner und Freiämter Mittelland",
+    "weiss verputzte Bauern- und Herrenhäuser, vereinzelt Riegel",
+    "Schloss St. Andreas und Papierfabrik in Cham",
+    "viel Neubau in Rotkreuz, Steinhausen, Hünenberg"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "zg_aegerital",
+   "name": "Ägerital (Unterägeri, Oberägeri, Morgarten)",
+   "mitte": [
+    47.125,
+    8.61
+   ],
+   "radius": 5000,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#e4e0d6",
+    "#5a4231",
+    "#6b4e38",
+    "#ddd6c8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5444",
+    "#6e4c40",
+    "#7d8286",
+    "#8a4f3a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Hochtal am Ägerisee, Bauernhäuser in dunklem Blockbau mit Klebdächern",
+    "Schindelschirme an den Wetterseiten",
+    "Dorfkerne mit weissen Kirchen, ehemaligen Kurhäusern und Spinnereien",
+    "Gasthaus Rössli und Zurlaubenhaus in Oberägeri: dunkler Blockbau mit Klebdächern bzw. weisser Putz mit grünen Läden"
+   ]
+  },
+  {
+   "id": "zg_berg",
+   "name": "Zuger Berggemeinden (Menzingen, Neuheim)",
+   "mitte": [
+    47.18,
+    8.595
+   ],
+   "radius": 4200,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#e4e0d6",
+    "#5a4231",
+    "#6b4e38"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3a",
+    "#6e4c40",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Moränenhügel mit Einzelhöfen, Bauernhäuser in Blockbau mit Klebdächern und Schindeln",
+    "Menzingen mit Pfarrkirche und dem grossen Institut der Schwestern vom Heiligen Kreuz",
+    "Wallfahrtskirche und Kloster Gubel auf der Anhöhe"
+   ],
+   "holz": [
+    "#5a4231",
+    "#6b4e38",
+    "#4a3a2e",
+    "#7e3a2e"
+   ]
+  },
+  {
+   "id": "zg_walchwil",
+   "name": "Walchwil und Zugerberg",
+   "mitte": [
+    47.11,
+    8.525
+   ],
+   "radius": 3200,
+   "wand": [
+    "#f1efe9",
+    "#ece6d8",
+    "#5a4231",
+    "#efe4cc",
+    "#6b4e38"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3a",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Seedorf am steilen Ostufer des Zugersees mit Rebbergen und Kastanienbäumen",
+    "alte Holzhäuser mit Schindeln, dazu viele Neubauten mit Seesicht",
+    "Gasthaus Engel: dunkler Blockbau mit roten Läden auf weissem Sockel"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Zytturm",
+   "lat": 47.166116,
+   "lon": 8.515144,
+   "kgs": 10414,
+   "fassade": "putz_glatt",
+   "wand": "#ebe8e1",
+   "laeden": null,
+   "dach": "#9aa8c4",
+   "notiz": "Torturm 13./16. Jh., weiss verputzt mit grauen Eckquadern, grosses Zifferblatt, Spitzhelm mit blau-weiss gemusterten Ziegeln",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zytturm_Ostseite_Zug.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Zug",
+   "lat": 47.166038,
+   "lon": 8.514778,
+   "fassade": "altstadt",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "spätgotisch 1505-1509, weiss verputzt, graue Eckquader, Treppengiebel, Reihen von Rundbogenfenstern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Zug_(erbaut_1505_-_1509).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Burg Zug (Museum)",
+   "lat": 47.165136,
+   "lon": 8.51674,
+   "kgs": 7325,
+   "fassade": "riegel",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#5e504a",
+   "notiz": "weiss verputzter Turm, Obergeschoss als Riegelbau mit rotbraunen Balken, Ringmauer mit Zinnen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Burg_Zug_6.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kirche St. Oswald",
+   "lat": 47.165215,
+   "lon": 8.515938,
+   "kgs": 7326,
+   "fassade": "kirche",
+   "wand": "#bdbcae",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "spätgotische Kirche aus grauem Sandstein, schlanker Turm mit Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Katholische_Kirche_St._Oswald_5.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kirche St. Michael",
+   "lat": 47.162728,
+   "lon": 8.517824,
+   "fassade": "kirche",
+   "wand": "#a89f8c",
+   "laeden": null,
+   "dach": "#8a4a3a",
+   "notiz": "Pfarrkirche 1902 am Hang, grauer Bruchstein, hoher Turm mit rotem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:St._Michael_(Zug).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Regierungsgebäude",
+   "lat": 47.167859,
+   "lon": 8.514716,
+   "fassade": "sandstein",
+   "wand": "#cfcbbd",
+   "laeden": null,
+   "dach": "#6f6a66",
+   "notiz": "Neorenaissance 1869-1873 am Postplatz, hellgrauer Sandstein, Rundbogenfenster, Attika",
+   "foto": "https://commons.wikimedia.org/wiki/File:Regierungsgebaeude_Zug_2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadthaus am Kolinplatz",
+   "lat": 47.165936,
+   "lon": 8.515887,
+   "fassade": "altstadt",
+   "wand": "#efede6",
+   "laeden": "#7a8a96",
+   "dach": "#7a5a4c",
+   "notiz": "weiss verputzt, ein Geschoss mit rotem Riegelwerk, gemaltes Wappenfeld, grau-blaue Läden, Kolinbrunnen davor",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stadthaus_Kolinbrunnen_Kolinplatz_Zug.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Herrensitz Münz",
+   "lat": 47.166728,
+   "lon": 8.516009,
+   "kgs": 7345,
+   "fassade": "bemalt",
+   "wand": "#e3d6b8",
+   "laeden": "#3f5a3a",
+   "dach": "#7a6a64",
+   "notiz": "barocker Herrensitz mit Fassadenmalerei, gemalte Eckquader, grüne Läden, Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Untere_Münz.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Theater Casino Zug",
+   "lat": 47.16423,
+   "lon": 8.513879,
+   "fassade": "hotel",
+   "wand": "#ece8dc",
+   "laeden": null,
+   "dach": "#8a4a3a",
+   "notiz": "Casino 1909 am See, hell cremefarben, Mittelrisalit mit Rundgiebel, rotes Mansarddach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Theater_Casino_Zug,_2023.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Liebfrauenkapelle",
+   "lat": 47.164972,
+   "lon": 8.514041,
+   "kgs": 10414,
+   "fassade": "kirche",
+   "wand": "#e9e7e2",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "Kapelle an der Stadtmauer, weiss verputzt, Turm mit grauen Eckquadern",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Liebfrauenkapelle.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Zurlaubenhof",
+   "lat": 47.162,
+   "lon": 8.516764,
+   "kgs": 7330,
+   "fassade": "putz",
+   "wand": "#ebe8dc",
+   "laeden": "#3f5a3a",
+   "dach": "#7a5444",
+   "notiz": "Herrenhaus 16./17. Jh. mit Kapelle und Park, hell verputzt, grüne Läden, steiles Dach mit Klebdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Zurlaubenhof_Hofstr_5.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bahnhof Zug",
+   "lat": 47.173989,
+   "lon": 8.515234,
+   "fassade": "buero",
+   "wand": "#a9b4bb",
+   "laeden": null,
+   "dach": "#6e7073",
+   "notiz": "Bahnhof 2003, Glaskubus, nachts mit farbiger Lichtinstallation von James Turrell",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zug_Railway_Station_(Ank_Kumar,_Infosys_Limited)_02.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Park Tower",
+   "lat": 47.174973,
+   "lon": 8.51405,
+   "fassade": "buero",
+   "wand": "#2e3a46",
+   "laeden": null,
+   "dach": "#6e7073",
+   "notiz": "Wohnhochhaus 2014, 81 m, Glasfassade fast schwarz-blau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Parktower_Zug.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Reformierte Kirche Zug",
+   "lat": 47.171805,
+   "lon": 8.513802,
+   "fassade": "kirche",
+   "wand": "#b5b2aa",
+   "laeden": null,
+   "dach": "#6a625c",
+   "notiz": "Kirche 1906 aus grauem Bossenquader-Stein, Rosettenfenster, Turm mit Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Reformierte_Kirche_Zug.JPG",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/Category:Zug",
+  "https://commons.wikimedia.org/wiki/File:Zytturm_Ostseite_Zug.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stadthaus_Kolinbrunnen_Kolinplatz_Zug.jpg",
+  "https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_14.JPG",
+  "https://commons.wikimedia.org/wiki/File:Zug_Ochsen.JPG",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Liste Zug, Koordinaten)",
+  "https://query.wikidata.org/ (Koordinaten der Bauten in Zug, Baar, Menzingen, Oberägeri)",
+  "https://de.wikipedia.org/wiki/Bahnhof_Zug",
+  "https://commons.wikimedia.org/wiki/File:Oberkreuzbuche.jpg",
+  "https://commons.wikimedia.org/wiki/File:Oberaegeri-Zurlaubenhaus.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gasthaus_-_Menzingen-Gubel_(cropped).jpg",
+  "https://commons.wikimedia.org/wiki/File:Rathaus-Baar.jpg",
+  "https://commons.wikimedia.org/wiki/File:Arth_Engel.JPG",
+  "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG"
+ ]
+}

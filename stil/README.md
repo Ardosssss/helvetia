@@ -7,7 +7,7 @@ passende Profil:
 
 1. **Wahrzeichen**: ein bestimmtes Gebäude (Koordinate liegt auf dem Gebäude) – zum Beispiel die Stiftskirche Beromünster
 2. **Bereich** in einer Ortsdatei (Kreis um eine Koordinate) – zum Beispiel die Altstadt von Biel
-3. **Bereich** in einer Kantonsdatei – zum Beispiel das Berner Oberland
+3. **Bereich** in einer Kantonsdatei – zum Beispiel das Berner Oberland (gilt nur innerhalb des eigenen Kantons, auch wenn der Kreis über die Grenze reicht)
 4. **Kanton** – alle übrigen Häuser im Kanton
 5. sonst die Grundeinstellung des Spiels
 

@@ -1,0 +1,604 @@
+{
+ "id": "ur",
+ "name": "Uri",
+ "kanton": "UR",
+ "profil": {
+  "wand": [
+   "#f1eee7",
+   "#ebe6db",
+   "#e6dfcf",
+   "#efe6cf",
+   "#dfd9cc",
+   "#e8ddd0",
+   "#d6d1c6"
+  ],
+  "holz": [
+   "#4f3a2c",
+   "#5d4433",
+   "#6a5040",
+   "#7a6450"
+  ],
+  "stein": [
+   "#c9c5bc",
+   "#b5b1a8",
+   "#a29e95"
+  ],
+  "laeden": [
+   "#3f5a3a",
+   "#8a8f92",
+   "#5d7a4e",
+   "#8b2e24"
+  ],
+  "dach": [
+   "#6e6c6a",
+   "#5d5650",
+   "#7a4f3e",
+   "#7d8286",
+   "#6b4f42"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
+   "altstadt": "putz",
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "holz_dunkel",
+    "schindel",
+    "putz"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Urner Haus: Blockbau (Strick) aus dunkelbraunem, sonnenverbranntem Holz auf gemauertem, weiss verputztem Sockel",
+   "Klebdächer über den Fensterreihen, Wetterseiten oft mit Holzschindeln verkleidet",
+   "in den Dörfern weiss verputzte Steinhäuser mit grünen, grauen oder roten Läden",
+   "Dächer meist grau (Eternit, Blech, Steinplatten), im Talboden auch rotbraune Ziegel",
+   "Kirchen und Kapellen weiss mit Spitz- oder Zwiebelhelm",
+   "Gaden (Ställe) aus dunklem Holz auf Steinsockel, an den Hängen verstreut"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ur_altdorf_kern",
+   "name": "Dorfkern Altdorf (Rathausplatz, Schmiedgasse, Herrengasse, Lehnplatz)",
+   "mitte": [
+    46.8818,
+    8.6425
+   ],
+   "radius": 400,
+   "wand": [
+    "#f0ece4",
+    "#ece4d0",
+    "#e9dcc2",
+    "#e7d6c6",
+    "#dcd8cf",
+    "#efe2b8",
+    "#d9cfbe"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#5d7a4e",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5446",
+    "#6f5e55",
+    "#8a5a48",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "holzhaus": "putz",
+    "wohnblock": "putz_glatt",
+    "buero": [
+     "putz_glatt",
+     "buero"
+    ],
+    "industrie": "putz_glatt",
+    "scheune": "putz",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "nach dem Dorfbrand von 1799 klassizistisch wiederaufgebauter Flecken",
+    "drei- bis viergeschossige, hell verputzte Häuser mit Ladengeschoss, Walm- und Satteldächer",
+    "Herrenhäuser des 16.-18. Jh. mit Gärten an der Herrengasse",
+    "Rathausplatz mit Telldenkmal und Türmli"
+   ]
+  },
+  {
+   "id": "ur_reussebene",
+   "name": "Urner Reussebene (Altdorf, Flüelen, Schattdorf, Bürglen, Seedorf, Attinghausen, Erstfeld)",
+   "mitte": [
+    46.865,
+    8.635
+   ],
+   "radius": 5500,
+   "wand": [
+    "#f1eee7",
+    "#ebe6db",
+    "#e6dfcf",
+    "#efe6cf",
+    "#dfd9cc",
+    "#e8ddd0"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#5d7a4e",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a4f3e",
+    "#6e6c6a",
+    "#6b4f42",
+    "#5d5650",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "breiter Talboden mit Einfamilienhäusern, Wohnblöcken und Industrie (Dätwyler, RUAG, Eyschachen)",
+    "ältere Häuser weiss verputzt, an den Talrändern dunkle Holzhäuser",
+    "Flüelen mit Seepromenade und Hotels um 1900"
+   ]
+  },
+  {
+   "id": "ur_andermatt_dorf",
+   "name": "Dorfkern Andermatt (Gotthardstrasse, Kirchplatz)",
+   "mitte": [
+    46.6337,
+    8.5958
+   ],
+   "radius": 330,
+   "wand": [
+    "#eeebe4",
+    "#e6e0d3",
+    "#ddd7cb",
+    "#efe6d0",
+    "#e5d8c8",
+    "#d1ccc2"
+   ],
+   "holz": [
+    "#4f4642",
+    "#5a4233",
+    "#736e66",
+    "#7d7465"
+   ],
+   "stein": [
+    "#bfbbb2",
+    "#a9a59d",
+    "#7d7a6e"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92",
+    "#5d7a4e"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#4f4c4a",
+    "#7d8286",
+    "#5d4c45"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "putz_glatt",
+    "buero": "putz_glatt",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Strassendorf an der Gotthardroute, dicht gereihte drei- bis viergeschossige Häuser",
+    "gemauertes Erdgeschoss, darüber Blockbau aus dunklem Holz oder weiss verputzt",
+    "Fassaden teils mit grau verwitterten Holzschindeln verkleidet",
+    "graue, flach geneigte Dächer (Blech, Eternit, Steinplatten), baumloses Hochtal",
+    "Rathaus Ursern weiss mit grünen Läden, Talmuseum mit Rokoko-Malerei, Kaserne mit roten Läden"
+   ]
+  },
+  {
+   "id": "ur_andermatt_reuss",
+   "name": "Andermatt Reuss (neues Quartier westlich des Bahnhofs)",
+   "mitte": [
+    46.6393,
+    8.5895
+   ],
+   "radius": 300,
+   "wand": [
+    "#e8e4dc",
+    "#d9d5cc",
+    "#c9c4ba",
+    "#bdb8ae",
+    "#f0ede6"
+   ],
+   "holz": [
+    "#4a372b",
+    "#5d4433",
+    "#6d5847"
+   ],
+   "stein": [
+    "#bdb8ae",
+    "#a9a59d",
+    "#8f8b84"
+   ],
+   "laeden": [
+    "#5d4433",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#4f4c4a",
+    "#6e6c6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "modern",
+    "altstadt": "modern",
+    "holzhaus": "holz_dunkel",
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "stein",
+     "holz_dunkel"
+    ],
+    "wohnblock": "modern",
+    "buero": "modern",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Ferienresort seit 2009: Apartmenthäuser und Hotels um die Piazza Gottardo",
+    "Sockel aus grauem Naturstein (Granit), darüber hell verputzt oder dunkles Holz",
+    "flach geneigte graue Dächer"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ur_urseren",
+   "name": "Urserental (Andermatt, Hospental, Realp)",
+   "mitte": [
+    46.625,
+    8.555
+   ],
+   "radius": 8000,
+   "wand": [
+    "#eeebe4",
+    "#e6e0d3",
+    "#ddd7cb",
+    "#d1ccc2",
+    "#efe6d0"
+   ],
+   "holz": [
+    "#4f4642",
+    "#5a4233",
+    "#6d5847",
+    "#736e66"
+   ],
+   "stein": [
+    "#bfbbb2",
+    "#a9a59d",
+    "#959189"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#5f5d5b",
+    "#6e6c6a",
+    "#4f4c4a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "holz_dunkel",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "stein"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "baumloses Hochtal auf 1450 m, Holzhäuser und Steinhäuser eng gereiht",
+    "dunkles, sonnenverbranntes Holz, graue Steinplatten- und Blechdächer",
+    "Hospental mit mittelalterlichem Turm, Realp am Furkafuss"
+   ]
+  },
+  {
+   "id": "ur_schaechental",
+   "name": "Schächental (Spiringen, Unterschächen)",
+   "mitte": [
+    46.87,
+    8.74
+   ],
+   "radius": 7000,
+   "holz": [
+    "#4f3a2c",
+    "#5d4433",
+    "#6a5040"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#5d5650",
+    "#7a4f3e",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Streusiedlung an steilen Hängen, Bauernhäuser in dunklem Blockbau",
+    "weiss verputzter Mauersockel, Klebdächer, Schindelschirm auf der Wetterseite",
+    "viele Gaden und Ställe aus dunklem Holz"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Pfarrkirche St. Martin Altdorf",
+   "lat": 46.883297,
+   "lon": 8.642049,
+   "kgs": 5778,
+   "fassade": "kirche",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#6e4c40",
+   "notiz": "klassizistischer Neubau 1801-1810 nach dem Dorfbrand, weiss verputzt mit Säulenportal, hoher Turm mit grüner Kupferhaube und Laterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Katholische_Kirche_St._Martin_2018.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Fremdenspital mit Kapelle",
+   "lat": 46.883006,
+   "lon": 8.641441,
+   "kgs": 5775,
+   "fassade": "putz",
+   "wand": "#efeeea",
+   "laeden": null,
+   "dach": "#6e4a3c",
+   "notiz": "weiss verputzt, zwei Treppengiebel, graue Eckquader und Fenstergewände, Josefsbrunnen davor",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf-Fremdenspital.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Altdorf",
+   "lat": 46.882061,
+   "lon": 8.644153,
+   "fassade": "putz",
+   "wand": "#ebe9e3",
+   "laeden": "#8c9688",
+   "dach": "#7a4a3a",
+   "notiz": "klassizistisch 1805-1808, weiss mit hellgrauen Pilastern und Sockel, graugrüne Läden, Balkon mit vergoldetem Urner Wappen, Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf_Rathaus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Türmli mit Telldenkmal",
+   "lat": 46.88176,
+   "lon": 8.64398,
+   "kgs": 5783,
+   "fassade": "bemalt",
+   "wand": "#c9a27e",
+   "laeden": null,
+   "dach": "#5f8a78",
+   "notiz": "mittelalterlicher Turm am Rathausplatz, Fassade mit farbigen Wandmalereien (Ocker, Rot), grüne Kupferhaube mit Spitze, davor Telldenkmal von Kissling (1895)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Telldenkmal_Türmli.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Suworow-Haus (Haus Jauch)",
+   "lat": 46.880643,
+   "lon": 8.646442,
+   "kgs": 5776,
+   "fassade": "putz",
+   "wand": "#f0efea",
+   "laeden": null,
+   "dach": "#7a4a3a",
+   "notiz": "weisses Herrenhaus mit Treppengiebel, Privatkapelle und Garten",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf-Haus-Jauch.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus im Eselmätteli",
+   "lat": 46.882625,
+   "lon": 8.640085,
+   "kgs": 5789,
+   "fassade": "putz",
+   "wand": "#ecebe3",
+   "laeden": "#4a686b",
+   "dach": "#6e4c40",
+   "notiz": "Herrenhaus an der Herrengasse, hell verputzt, blaugrüne Läden, Erker, Rundbogenportal",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05789_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kapuzinerkloster Altdorf",
+   "lat": 46.884318,
+   "lon": 8.643968,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a4f3e",
+   "notiz": "erstes Kapuzinerkloster nördlich der Alpen (1581), schlicht weiss verputzt, am Hang über dem Dorf",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altdorf_Kapuzinerkloster.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarrkirche St. Peter und Paul Andermatt",
+   "lat": 46.63385,
+   "lon": 8.594556,
+   "fassade": "kirche",
+   "wand": "#ecebe7",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "barock 1695-1696, hellgrau-weisse Fassade mit Pilastern und Figurennischen, Turm mit roter Haube",
+   "foto": "https://commons.wikimedia.org/wiki/File:00_0401_Pfarrkirche_St._Peter_und_Paul_in_Andermatt.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Ursern",
+   "lat": 46.633129,
+   "lon": 8.595319,
+   "fassade": "putz",
+   "wand": "#f1f0eb",
+   "laeden": "#3d5c45",
+   "dach": "#5f5d5b",
+   "notiz": "weiss verputzt, dunkelgrüne Läden, Schriftzug Rathaus Ursern, Dorfbrunnen mit Bärenfigur davor",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Rathaus.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Talmuseum Ursern",
+   "lat": 46.632746,
+   "lon": 8.595217,
+   "kgs": 9748,
+   "fassade": "bemalt",
+   "wand": "#ddd8c6",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "Wohnhaus 1786 mit Rokoko-Fassadenmalerei: heller Grund, rote und grüne Ornamente um die Fensterreihen, geschweifter Giebel, grauer Steinsockel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Talmuseum.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Babylon",
+   "lat": 46.632667,
+   "lon": 8.594267,
+   "fassade": "holz_dunkel",
+   "wand": "#4f4642",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "mächtiger Blockbau aus grau-braun verwittertem Holz, weiss verputztes Erdgeschoss, weisse Fensterrahmen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Babylon.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Nosenhaus",
+   "lat": 46.634089,
+   "lon": 8.597054,
+   "fassade": "schindel",
+   "wand": "#7a7266",
+   "laeden": null,
+   "dach": "#6e6c6a",
+   "notiz": "Fassaden mit grau verwitterten Holzschindeln, Fenster mit braunen Rahmen, Aussentreppe",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Nosenhaus.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alte Kirche St. Kolumban",
+   "lat": 46.640398,
+   "lon": 8.594128,
+   "fassade": "stein",
+   "wand": "#7d7a6e",
+   "laeden": null,
+   "dach": "#8f8f90",
+   "notiz": "romanische Kirche aus unverputztem Bruchstein, Steinplattendach, schlanker Turm mit Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Kolumbankirche.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "The Chedi Andermatt",
+   "lat": 46.636195,
+   "lon": 8.59416,
+   "fassade": "modern",
+   "wand": "#6f655d",
+   "laeden": null,
+   "dach": "#5f5d5b",
+   "notiz": "Luxushotel 2013: Obergeschosse mit dunklen Holzlatten, Sockel aus Naturstein und hellem Putz, graue Satteldächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Chedi.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kaserne Altkirch",
+   "lat": 46.639626,
+   "lon": 8.594594,
+   "fassade": "putz",
+   "wand": "#eeedea",
+   "laeden": "#b8262c",
+   "dach": "#6e6c6a",
+   "notiz": "grosse Kaserne des Waffenplatzes Andermatt, weiss verputzt mit leuchtend roten Fensterläden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_-_Kaserne_Altkirch_(9523452965).jpg",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Altdorf_UR",
+  "https://de.wikipedia.org/wiki/Andermatt",
+  "https://de.wikivoyage.org/wiki/Andermatt",
+  "https://www.myswitzerland.com/en-us/destinations/andermatt/",
+  "https://de.wikipedia.org/wiki/Wikipedia:WikiProjekt_Schweiz/Kulturg%C3%BCterschutzinventar/UR/Uri",
+  "https://commons.wikimedia.org/wiki/Category:Altdorf_UR",
+  "https://commons.wikimedia.org/wiki/Category:Andermatt",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, Fotos Nr. 5783, 5789, 9748)"
+ ]
+}

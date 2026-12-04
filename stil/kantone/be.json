@@ -1,0 +1,870 @@
+{
+ "id": "be",
+ "name": "Bern",
+ "kanton": "BE",
+ "profil": {
+  "wand": [
+   "#f1ede4",
+   "#ebe4d4",
+   "#e7dcc5",
+   "#efe6cf",
+   "#dcd6c8",
+   "#e8d6b4",
+   "#d5cdb9",
+   "#b8b39d"
+  ],
+  "holz": [
+   "#a07a52",
+   "#8c6a48",
+   "#b08a60",
+   "#7c6b5a"
+  ],
+  "stein": [
+   "#b8b39d",
+   "#aca891",
+   "#c3bca4"
+  ],
+  "laeden": [
+   "#3f5a3f",
+   "#4f6b4a",
+   "#8b2e24",
+   "#7d878a"
+  ],
+  "dach": [
+   "#8a5440",
+   "#7a4a38",
+   "#946048",
+   "#5f4a42",
+   "#7d8286"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "holz_hell"
+   ],
+   "altstadt": [
+    "putz",
+    "putz",
+    "holz_hell",
+    "altstadt"
+   ],
+   "holzhaus": [
+    "holz_hell",
+    "holz_hell",
+    "holz_hell",
+    "chalet",
+    "chalet"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Mittelland, Oberaargau, Gürbetal, Gantrisch: Berner Bauernhaus mit mächtigem Walm- oder Halbwalmdach und Ründi (gewölbte Giebelverschalung)",
+   "Holzfronten honig- bis graubraun, weisse Fensterrahmen, Geranien; daneben Stöckli und Speicher",
+   "Stöckli, Pfarrhäuser, Landsitze und Dorfhäuser weiss oder hell verputzt, Gewände aus grau-grünem Berner Sandstein",
+   "Fensterläden dunkelgrün, ochsenblutrot oder grau",
+   "um Thun und in den Vororten viele Holzchalets (Heimatstil um 1900-1940)",
+   "rotbraune bis dunkel verwitterte Ziegeldächer, an Neubauten graues Eternit"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "bern_altstadt",
+   "name": "Altstadt Bern (UNESCO-Welterbe)",
+   "mitte": [
+    46.9486,
+    7.4497
+   ],
+   "radius": 620,
+   "wand": [
+    "#e6dfcf",
+    "#d9d1bd",
+    "#e8d9b9",
+    "#cfc8b4",
+    "#e2d0bd",
+    "#c4bfac",
+    "#efeae0"
+   ],
+   "stein": [
+    "#b4b1a4",
+    "#aaa89b",
+    "#bfbdb1",
+    "#b3ac98",
+    "#b5b8ae"
+   ],
+   "laeden": [
+    "#5f6f5c",
+    "#3f5a3f",
+    "#8b2e24",
+    "#7d878a"
+   ],
+   "dach": [
+    "#8a5a44",
+    "#7b4c3a",
+    "#93644c",
+    "#6d4a3d",
+    "#5e4a42"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "laube",
+     "laube",
+     "laube",
+     "sandstein",
+     "altstadt"
+    ],
+    "altes_wohnhaus": [
+     "laube",
+     "sandstein",
+     "altstadt"
+    ],
+    "wohnblock": [
+     "laube",
+     "sandstein",
+     "altstadt"
+    ],
+    "buero": [
+     "laube",
+     "laube",
+     "sandstein"
+    ],
+    "modernes_haus": [
+     "sandstein",
+     "altstadt"
+    ],
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "rund 6 km Lauben (Arkaden) entlang Spital-, Markt-, Kram- und Gerechtigkeitsgasse",
+    "4- bis 5-geschossige Zeilenhäuser aus grau-grünem Berner Sandstein, einzelne Fassaden weiss, crème oder blassocker verputzt",
+    "braunrote Ziegeldächer mit Lukarnen und weiten Vordächern, Kellerhälse vor den Lauben, Figurenbrunnen",
+    "Matte und Altenberg am Aareufer: schlichtere verputzte Häuser"
+   ]
+  },
+  {
+   "id": "bern_stadt",
+   "name": "Stadt Bern (Quartiere um 1900)",
+   "mitte": [
+    46.95,
+    7.44
+   ],
+   "radius": 3200,
+   "wand": [
+    "#e8e2d4",
+    "#ddd5c2",
+    "#e6d8bc",
+    "#efebe3",
+    "#d4cbb6",
+    "#e3d2bf",
+    "#c7c2b0"
+   ],
+   "stein": [
+    "#b4b1a4",
+    "#aaa89b",
+    "#bfbdb1",
+    "#b3ac98",
+    "#b5b8ae"
+   ],
+   "laeden": [
+    "#5f6f5c",
+    "#3f5a3f",
+    "#7d878a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a44",
+    "#7b4c3a",
+    "#93644c",
+    "#6e6a66",
+    "#5e4a42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "sandstein"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "modernes_haus": "modern",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Länggasse, Lorraine, Breitenrain, Mattenhof: 4- bis 5-geschossige Mietshäuser um 1900, Sandsteinsockel, verputzte Obergeschosse, oft mit Holzläden",
+    "Kirchenfeld und Elfenau: Villen, Museen und Botschaften aus Sandstein, Chalet-Villen",
+    "Bundesbauten und Verwaltungsbauten aus grau-grünem Sandstein"
+   ]
+  },
+  {
+   "id": "thun_altstadt",
+   "name": "Altstadt Thun",
+   "mitte": [
+    46.7588,
+    7.6292
+   ],
+   "radius": 330,
+   "wand": [
+    "#ece6d8",
+    "#e3dcc8",
+    "#e9d9b0",
+    "#d5dccb",
+    "#e8d0c4",
+    "#d9d6cc",
+    "#e6cfa6"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#4f6b4a",
+    "#7d878a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5a34",
+    "#7d4c30",
+    "#94603e",
+    "#6f4a36"
+   ],
+   "fassaden": {
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "altstadt",
+     "laube"
+    ],
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "wohnblock": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "altstadt",
+     "altstadt",
+     "putz_glatt"
+    ],
+    "modernes_haus": [
+     "altstadt",
+     "modern"
+    ],
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt"
+   },
+   "merkmale": [
+    "Obere Hauptgasse mit Hochtrottoirs: Läden auf Strassenniveau, Gehweg auf deren Dächern",
+    "verputzte Bürgerhäuser in Pastelltönen: weiss, crème, blassgelb, hellgrün, rosa",
+    "dunkelgrüne Fensterläden, braunrote Ziegeldächer",
+    "Schloss mit weissem Donjon und vier Ecktürmen über der Stadt, Stadtkirche daneben",
+    "Rathausplatz: weisses Rathaus mit Bogenlaube im Erdgeschoss"
+   ]
+  },
+  {
+   "id": "oberland_west",
+   "name": "Saanenland, Simmental, Frutigland",
+   "mitte": [
+    46.565,
+    7.48
+   ],
+   "radius": 18500,
+   "wand": [
+    "#efebe3",
+    "#e6e0d4",
+    "#ddd6c8",
+    "#e9e1cc",
+    "#d6d0c4"
+   ],
+   "holz": [
+    "#6b4a36",
+    "#5a3d2c",
+    "#7a5640",
+    "#4e3628",
+    "#83604a"
+   ],
+   "stein": [
+    "#d9d5cb",
+    "#c9c4b6",
+    "#bdb8ab"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#6b4a36",
+    "#8b2e24",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#6e6f70",
+    "#5d5a57",
+    "#7b5546",
+    "#8a8d90",
+    "#6a5146"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "chalet",
+     "chalet",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "chalet",
+     "chalet",
+     "putz"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "chalet",
+     "wohnblock"
+    ],
+    "buero": [
+     "chalet",
+     "buero",
+     "hotel"
+    ],
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Simmentaler- und Saanenhaus: breite, flach geneigte Giebelfront aus dunkel gebräuntem Holz, Fensterbänder, geschnitzte und bemalte Friese, Hausinschriften",
+    "weiss gemauerter Sockel, Lauben unter weitem Vordach",
+    "Gstaad und Saanenland: auch Hotels und Neubauten im Chaletstil",
+    "graue Eternit-, Blech- oder Schindeldächer"
+   ]
+  },
+  {
+   "id": "oberland_ost",
+   "name": "Jungfrauregion, Brienz, Haslital",
+   "mitte": [
+    46.635,
+    8.07
+   ],
+   "radius": 17500,
+   "wand": [
+    "#ece8df",
+    "#e2dccf",
+    "#e8dcc4",
+    "#d8d2c6",
+    "#e6d2c6"
+   ],
+   "holz": [
+    "#5c3f2d",
+    "#6b4a35",
+    "#4b3427",
+    "#7a5640"
+   ],
+   "stein": [
+    "#c9c4b6",
+    "#b9b3a6",
+    "#d6d1c5"
+   ],
+   "laeden": [
+    "#3f5a3f",
+    "#5c3f2d",
+    "#8b2e24",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#6a6b6c",
+    "#5a5653",
+    "#7b5546",
+    "#8a8d90",
+    "#4e4a48"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "chalet",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "chalet",
+     "holz_dunkel",
+     "putz"
+    ],
+    "modernes_haus": [
+     "chalet",
+     "modern"
+    ],
+    "wohnblock": [
+     "chalet",
+     "wohnblock"
+    ],
+    "buero": [
+     "hotel",
+     "chalet",
+     "buero"
+    ],
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Chalets aus dunkelbraunem, sonnenverbranntem Holz mit Lauben und Schnitzereien (Brienzer Holzschnitzerei)",
+    "Grindelwald, Wengen, Mürren: Hotels der Belle Époque, hell oder lachsrosa verputzt, zwischen Chalets",
+    "Haslital: dunkle Holzhäuser; Meiringen nach den Dorfbränden 1879 und 1891 mit verputzten Steinhäusern",
+    "graue Schiefer-, Eternit- und Blechdächer"
+   ]
+  },
+  {
+   "id": "emmental",
+   "name": "Emmental",
+   "mitte": [
+    46.975,
+    7.765
+   ],
+   "radius": 13500,
+   "wand": [
+    "#f3efe6",
+    "#ece5d4",
+    "#e6dcc6",
+    "#ddd6c6",
+    "#efe3c8"
+   ],
+   "holz": [
+    "#a07a52",
+    "#8c6a48",
+    "#b08a60",
+    "#7c6b5a",
+    "#94704c"
+   ],
+   "laeden": [
+    "#2f4a33",
+    "#3f5a3f",
+    "#4f6b4a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6f5248",
+    "#5e4c45",
+    "#8a5440",
+    "#7b4a3a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "holz_hell",
+     "riegel"
+    ],
+    "altstadt": [
+     "holz_hell",
+     "riegel",
+     "putz"
+    ],
+    "scheune": "scheune",
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie"
+   },
+   "merkmale": [
+    "mächtige Einzelhöfe mit tief heruntergezogenem Walm- oder Halbwalmdach und Ründi",
+    "Holzfronten honig- bis graubraun verwittert, lange Fensterreihen mit weissen Rahmen und Geranien",
+    "Gasthöfe (Bären, Hirschen) mit weiss gefülltem Fachwerk und dunkelgrünen Läden",
+    "Stöckli und Speicher neben dem Hof, Streusiedlung in Hügeln und Gräben, dunkel verwitterte Ziegeldächer"
+   ]
+  },
+  {
+   "id": "berner_jura",
+   "name": "Jura bernois",
+   "mitte": [
+    47.175,
+    7.13
+   ],
+   "radius": 13000,
+   "wand": [
+    "#ece8de",
+    "#e5dfd0",
+    "#ddd5c2",
+    "#e9dfc6",
+    "#d8d1c2",
+    "#e4d6bd",
+    "#cfc6b2"
+   ],
+   "stein": [
+    "#d8cfba",
+    "#cdc3ac",
+    "#e0d7c2"
+   ],
+   "laeden": [
+    "#8e9392",
+    "#6f7a72",
+    "#5e6e55",
+    "#7b4a3a"
+   ],
+   "dach": [
+    "#8f5f40",
+    "#7a4e36",
+    "#9a6a4a",
+    "#7d7f80",
+    "#6a6c6e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "holzhaus": [
+     "romand",
+     "romand",
+     "kalkstein"
+    ],
+    "altstadt": [
+     "romand",
+     "altstadt",
+     "kalkstein"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "industrie",
+     "fabrik"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "französischsprachig: Jurahaus mit flachem, breitem Satteldach, dicken weiss verputzten Kalksteinmauern und Tenntor im Giebel",
+    "Uhrmacherorte Saint-Imier, Tramelan, Tavannes, Reconvilier: 3- bis 4-geschossige verputzte Häuser in Crème, Beige, Hellgrau; Fabriken mit Fensterbändern (Longines)",
+    "graue, grüne oder braune Läden, Gewände aus hellem Kalkstein",
+    "orange-braune Ziegel- und graue Eternitdächer"
+   ]
+  },
+  {
+   "id": "seeland",
+   "name": "Seeland und Bielersee",
+   "mitte": [
+    47.06,
+    7.215
+   ],
+   "radius": 11500,
+   "wand": [
+    "#efeae0",
+    "#e8dfcd",
+    "#e3d4b6",
+    "#dcd6c9",
+    "#e6dcc4",
+    "#d9c8a6",
+    "#cdbb97"
+   ],
+   "stein": [
+    "#d6c49c",
+    "#cbb68c",
+    "#ddd0b0"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#3f5a3f",
+    "#7d878a",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#8a5440",
+    "#6f4a3a",
+    "#946048",
+    "#5e4a40",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz",
+     "kalkstein"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndörfer im Grossen Moos: verputzte Bauernhäuser mit Halbwalmdach und Ründi, Gemüsebau",
+    "Städtchen Aarberg, Büren, Erlach: weisse und blassgelbe Häuserzeilen mit roten oder grünen Läden",
+    "Rebdörfer am Bielersee (Twann, Ligerz, La Neuveville): Winzerhäuser aus gelbem Jurakalk und Verputz, dichte braune Ziegeldächer"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Berner Münster",
+   "lat": 46.947241,
+   "lon": 7.451594,
+   "kgs": 643,
+   "fassade": "kirche",
+   "wand": "#b0a898",
+   "laeden": null,
+   "dach": "#6e5446",
+   "notiz": "spätgotisches Münster aus grau-grünem Berner Sandstein, höchster Kirchturm der Schweiz (100,6 m) mit achteckigem Aufsatz, Hauptportal mit Jüngstem Gericht",
+   "foto": "https://commons.wikimedia.org/wiki/File:Berner_Muenster2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Zytglogge",
+   "lat": 46.947954,
+   "lon": 7.447802,
+   "kgs": 665,
+   "fassade": "sandstein",
+   "wand": "#ad8a70",
+   "laeden": null,
+   "dach": "#7a4a36",
+   "notiz": "Zeitglockenturm (ehemaliges Westtor), Turmschaft warm ocker-rötlich mit hellen Eckquadern, grosses goldenes Zifferblatt, astronomische Uhr und Figurenspiel an der Ostseite, steiler Ziegelhelm mit grüner Spitze",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00665_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Rathaus Bern",
+   "lat": 46.948728,
+   "lon": 7.452383,
+   "kgs": 645,
+   "fassade": "sandstein",
+   "wand": "#acaa9e",
+   "laeden": null,
+   "dach": "#7a4c3a",
+   "notiz": "spätgotisches Rathaus (1406-1416), grau-grüner Sandstein, doppelläufige Freitreppe mit gedeckter Vorhalle, steiles Walmdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00645_0010.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bundeshaus",
+   "lat": 46.946496,
+   "lon": 7.444212,
+   "kgs": 615,
+   "fassade": "sandstein",
+   "wand": "#b3b1a6",
+   "laeden": null,
+   "dach": "#6a8f84",
+   "notiz": "Parlamentsgebäude 1894-1902 (Hans Auer), Neurenaissance aus Berner Sandstein, Mittelrisalit mit grüner Kupferkuppel über dem Bundesplatz",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bundeshaus_Bern_2009,_Flooffy.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Bern",
+   "lat": 46.94943,
+   "lon": 7.439719,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#7f8c92",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Hauptbahnhof (1957-1974): lange Glas-Metall-Fassade am Bahnhofplatz, davor gläserner Baldachin (2008)",
+   "foto": "https://commons.wikimedia.org/wiki/File:HBBern_7756.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Käfigturm",
+   "lat": 46.948149,
+   "lon": 7.443993,
+   "kgs": 629,
+   "fassade": "sandstein",
+   "wand": "#b39a7e",
+   "laeden": null,
+   "dach": "#8a4e3a",
+   "notiz": "Stadttor 1641-1644 aus warm ockerfarbenem Sandstein, Uhren mit dunkelroten Zifferblättern, abgestumpftes Zeltdach mit roten Ziegeln und schlankem Dachreiter",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00629_0004.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Heiliggeistkirche",
+   "lat": 46.948032,
+   "lon": 7.440733,
+   "kgs": 642,
+   "fassade": "kirche",
+   "wand": "#b5a78f",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "barocke reformierte Predigtkirche (1726-1729) am Bahnhofplatz, beiger Sandstein mit Giebelfront und hohen Rundbogenfenstern, Turm mit grünem Kupferhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00642_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kornhaus Bern",
+   "lat": 46.948821,
+   "lon": 7.44729,
+   "kgs": 632,
+   "fassade": "laube",
+   "wand": "#b0a99a",
+   "laeden": null,
+   "dach": "#7a4c3a",
+   "notiz": "barockes Kornhaus (1711-1718) am Kornhausplatz, grauer Sandstein, Erdgeschoss als Bogenhalle (Laube), Giebelfeld mit Relief, heute Kornhausforum und Restaurant",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00632_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Erlacherhof",
+   "lat": 46.947438,
+   "lon": 7.453721,
+   "kgs": 621,
+   "fassade": "sandstein",
+   "wand": "#bcbcb4",
+   "laeden": null,
+   "dach": "#6e5a54",
+   "notiz": "barockes Stadtpalais (1745-1752) an der Junkerngasse, hellgrauer Sandstein mit Giebelfeld, Sitz der Stadtregierung, Ehrenhof und Garten zur Aare",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00621_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Stadttheater Bern",
+   "lat": 46.949371,
+   "lon": 7.44722,
+   "kgs": 729,
+   "fassade": "sandstein",
+   "wand": "#b5bbb7",
+   "laeden": null,
+   "dach": "#6e6a66",
+   "notiz": "Stadttheater (1900-1903) am Kornhausplatz, neubarocker Bau aus grau-grünem Sandstein mit Säulen und reichem Bauschmuck",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00729_0006.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kirche St. Peter und Paul",
+   "lat": 46.948695,
+   "lon": 7.451603,
+   "kgs": 679,
+   "fassade": "kirche",
+   "wand": "#b9b29f",
+   "laeden": null,
+   "dach": "#6d5a4e",
+   "notiz": "neugotische Kirche (1858-1864) neben dem Rathaus, heute christkatholisch, hellgrauer Sandstein, Turm mit spitzem grauem Helm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bern_St_Peter_and_Paul.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Thun",
+   "lat": 46.760077,
+   "lon": 7.629858,
+   "kgs": 1264,
+   "fassade": "putz_glatt",
+   "wand": "#eeeae0",
+   "laeden": null,
+   "dach": "#8a4a30",
+   "notiz": "Donjon um 1200, weiss verputzt, vier runde Ecktürme mit spitzen Helmen aus roten Ziegeln, heute Schlossmuseum",
+   "foto": "https://commons.wikimedia.org/wiki/File:SchlossThun_0298.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Thun",
+   "lat": 46.759446,
+   "lon": 7.628244,
+   "kgs": 1262,
+   "fassade": "laube",
+   "wand": "#ece8de",
+   "laeden": null,
+   "dach": "#87582b",
+   "notiz": "Rathaus am Rathausplatz (1685), weiss verputzt, Erdgeschoss mit vier Rundbogen-Arkaden (Laube), Dachreiter mit Uhr, Lukarnen, braune Ziegel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01262_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadtkirche Thun",
+   "lat": 46.758795,
+   "lon": 7.631467,
+   "kgs": null,
+   "fassade": "kirche",
+   "wand": "#efebe2",
+   "laeden": null,
+   "dach": "#8a5034",
+   "notiz": "reformierte Stadtkirche auf dem Schlossberg, Schiff von 1738 weiss verputzt, mittelalterlicher Turm mit achteckigem Aufsatz",
+   "foto": "https://commons.wikimedia.org/wiki/File:Thun_2003_04.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Thunerhof",
+   "lat": 46.755933,
+   "lon": 7.633999,
+   "kgs": 1272,
+   "fassade": "hotel",
+   "wand": "#e2dfd8",
+   "laeden": null,
+   "dach": "#5f5f62",
+   "notiz": "ehemaliges Grandhotel Thunerhof (1875) am Aarequai, heute Kunstmuseum und Stadtverwaltung, heller Bau mit Mansarddach und Balkonen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01272_0009.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/File:CH_Bern_Kramgasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gerechtigkeitsbrunnen_und_Gerechtigskeitsgasse_in_Bern.jpg",
+  "https://commons.wikimedia.org/wiki/File:Postgasse_(Bern).jpg",
+  "https://commons.wikimedia.org/wiki/File:Berner_Muenster2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bern_luftaufnahme-2num.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bundeshaus_Bern_2009,_Flooffy.jpg",
+  "https://commons.wikimedia.org/wiki/File:HBBern_7756.jpg",
+  "https://commons.wikimedia.org/wiki/File:SchlossThun_0298.jpg",
+  "https://commons.wikimedia.org/wiki/File:Obere_Hauptgasse.jpg",
+  "https://commons.wikimedia.org/wiki/File:Trub_Bauernhaus_Schmittenhof_11.jpg",
+  "https://commons.wikimedia.org/wiki/File:Trubschachen,_B%C3%A4ren_(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:Trubschachen,_Heimatmuseum_(2).jpg",
+  "https://commons.wikimedia.org/wiki/File:Worb-01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Aarberg.jpg",
+  "https://commons.wikimedia.org/wiki/File:Burgdorf-02.jpg",
+  "https://commons.wikimedia.org/wiki/File:GstaadPanoramaVillage.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alte_Kastlanei_Spitalstrasse_6_Saanen.jpg",
+  "https://commons.wikimedia.org/wiki/File:00_0020_Grindelwald_-_Wetterhorn.jpg",
+  "https://commons.wikimedia.org/wiki/File:St._Imier_From_Mont_Soleil.jpg",
+  "https://commons.wikimedia.org/wiki/File:Tramelan_3078.jpg",
+  "https://commons.wikimedia.org/wiki/File:Twann-2009.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos Zytglogge, Rathaus Bern, Rathaus Thun; nur als Referenz angesehen)",
+  "https://de.wikipedia.org/wiki/Zytglogge",
+  "https://de.wikipedia.org/wiki/K%C3%A4figturm",
+  "https://query.wikidata.org/ (Koordinaten und Bilder der Bauten in Bern, Thun, Emmental, Saanenland, Jura bernois, Seeland)",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos Käfigturm, Heiliggeistkirche, Kornhaus, Erlacherhof, Stadttheater, Thunerhof; nur als Referenz angesehen)",
+  "https://commons.wikimedia.org/wiki/File:Bern_St_Peter_and_Paul.jpg"
+ ]
+}

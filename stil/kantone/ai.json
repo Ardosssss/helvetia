@@ -1,0 +1,530 @@
+{
+ "id": "ai",
+ "name": "Appenzell Innerrhoden",
+ "kanton": "AI",
+ "profil": {
+  "wand": [
+   "#ece6d6",
+   "#f1eee6",
+   "#e6dcc4",
+   "#d9d5ca",
+   "#e8d8b0",
+   "#d4d8cc",
+   "#7b5b4a",
+   "#73503d",
+   "#e8d4c8"
+  ],
+  "laeden": [
+   "#f0ede6",
+   "#5a7350",
+   "#8a8f92",
+   "#7a3a2e"
+  ],
+  "dach": [
+   "#8a4f3a",
+   "#7d8286",
+   "#6c6e70",
+   "#7a5444",
+   "#9a6650"
+  ],
+  "holz": [
+   "#7b5b4a",
+   "#73503d",
+   "#796654",
+   "#633f2b",
+   "#8c6c4e"
+  ],
+  "stein": [
+   "#cfc8b8",
+   "#bdb6a8"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "schindel",
+    "schindel",
+    "holz_dunkel",
+    "holz_dunkel",
+    "putz"
+   ],
+   "altstadt": [
+    "schindel",
+    "schindel",
+    "bemalt",
+    "putz"
+   ],
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "schindel"
+   ],
+   "modernes_haus": [
+    "modern",
+    "modern",
+    "holz_hell"
+   ],
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Streusiedlung: Appenzeller Bauernhäuser, Wohnhaus mit quer angebauter Stallscheune, Giebel zum Tal",
+   "Strickbau mit Täfer und Schindeln, oft naturbraun verwittert (Innerrhoden), sonst hell gestrichen (weiss, crème, hellgrau, blassgelb)",
+   "lange Fensterreihen mit weissen Rahmen und Zugläden, kaum Klappläden",
+   "niedriger gemauerter Sockel, steile Satteldächer mit Ziegeln oder Eternit",
+   "Dörfer klein, Kirchen weiss mit Spitzhelm"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ai_appenzell_kern",
+   "name": "Dorfkern Appenzell (Hauptgasse, Landsgemeindeplatz, Postplatz)",
+   "mitte": [
+    47.3308,
+    9.4085
+   ],
+   "radius": 260,
+   "wand": [
+    "#eeebe4",
+    "#c5cbcc",
+    "#e3d6a6",
+    "#f1ede4",
+    "#8fb0d8",
+    "#b5463a",
+    "#d6dfc6",
+    "#e8cbc2",
+    "#c98376"
+   ],
+   "laeden": [
+    "#f0ede6",
+    "#5a7350",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7a5444",
+    "#9a6650",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "bemalt",
+     "altstadt"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "bemalt",
+     "bemalt",
+     "altstadt"
+    ],
+    "holzhaus": "schindel",
+    "wohnblock": "altstadt",
+    "buero": [
+     "altstadt",
+     "bemalt"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "schindel"
+   },
+   "merkmale": [
+    "Hauptgasse mit giebelständigen Holzhäusern, Täfer hellgrau, weiss oder crème gestrichen, lange Fensterreihen, Ladengeschoss",
+    "Landsgemeindeplatz mit bunt bemalten Gasthäusern: rot (Hotel Säntis), hellblau, blau mit braunen Rahmen, Ornamentbänder",
+    "geschweifte Giebel und Erker, Rathaus rosarot mit Wandbild und Arkaden",
+    "Kirche weiss mit Steinturm, Kapellen weiss mit roten Türmchen"
+   ],
+   "holz": [
+    "#7b5b4a",
+    "#866650",
+    "#685146"
+   ]
+  },
+  {
+   "id": "ai_appenzell_dorf",
+   "name": "Appenzell Dorf (Quartiere um den Kern)",
+   "mitte": [
+    47.3305,
+    9.4085
+   ],
+   "radius": 1000,
+   "wand": [
+    "#f1eee6",
+    "#ece6d6",
+    "#e6dcc4",
+    "#d9d5ca",
+    "#e8d8b0",
+    "#d4d8cc",
+    "#e8d4c8",
+    "#7b5b4a"
+   ],
+   "laeden": [
+    "#f0ede6",
+    "#5a7350",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7d8286",
+    "#7a5444",
+    "#6c6e70"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "schindel",
+     "bemalt",
+     "putz"
+    ],
+    "holzhaus": [
+     "schindel",
+     "holz_dunkel"
+    ],
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "holz_hell"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "hell gestrichene Holzhäuser mit Schindeln und Fensterreihen",
+    "Kloster, Kollegium und Kirchen weiss verputzt",
+    "Gewerbe und Brauerei Locher im Osten, Kunstmuseum (Gigon/Guyer) beim Bahnhof"
+   ]
+  },
+  {
+   "id": "ai_gonten_dorf",
+   "name": "Dorf Gonten",
+   "mitte": [
+    47.3272,
+    9.3475
+   ],
+   "radius": 350,
+   "wand": [
+    "#f1eee6",
+    "#ece6d6",
+    "#e8d8b0",
+    "#d9d5ca",
+    "#e8cbc2",
+    "#7b5b4a"
+   ],
+   "laeden": [
+    "#f0ede6",
+    "#8b2e24",
+    "#5a7350"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7d8286",
+    "#7a5444"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "schindel",
+     "schindel",
+     "bemalt"
+    ],
+    "holzhaus": [
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Strassendorf mit Gasthäusern und Kirche St. Verena",
+    "bemalte und hell gestrichene Schindelfassaden"
+   ]
+  },
+  {
+   "id": "ai_oberegg",
+   "name": "Bezirk Oberegg (Oberegg, St. Anton, Büriswilen)",
+   "mitte": [
+    47.4245,
+    9.562
+   ],
+   "radius": 3000,
+   "wand": [
+    "#f1eee6",
+    "#ece6d6",
+    "#e6dcc4",
+    "#d9d5ca",
+    "#e8d8b0",
+    "#d4d8cc",
+    "#7b5b4a"
+   ],
+   "laeden": [
+    "#f0ede6",
+    "#5a7350",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a4f3a",
+    "#7d8286",
+    "#6c6e70",
+    "#7a5444"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "schindel",
+     "putz"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Exklave im Appenzeller Vorderland über dem Rheintal",
+    "Streusiedlung mit weiss und hell gestrichenen Holzhäusern, Fensterreihen",
+    "Textil- und Stickereihäuser des 19. Jahrhunderts"
+   ]
+  },
+  {
+   "id": "ai_alpstein",
+   "name": "Alpstein (Wasserauen, Seealpsee, Ebenalp, Meglisalp)",
+   "mitte": [
+    47.262,
+    9.4
+   ],
+   "radius": 4800,
+   "wand": [
+    "#7b5b4a",
+    "#73503d",
+    "#9c8f80",
+    "#633f2b",
+    "#d9d5ca",
+    "#ece6d6"
+   ],
+   "holz": [
+    "#73503d",
+    "#633f2b",
+    "#7b5b4a",
+    "#8a7a68"
+   ],
+   "stein": [
+    "#bdb7ab",
+    "#a8a196"
+   ],
+   "laeden": [
+    "#f0ede6",
+    "#8b2e24",
+    "#5a7350"
+   ],
+   "dach": [
+    "#6c6e70",
+    "#7d8286",
+    "#7a5444",
+    "#8a8f92"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "schindel"
+    ],
+    "holzhaus": "holz_dunkel",
+    "modernes_haus": [
+     "holz_dunkel",
+     "modern"
+    ],
+    "wohnblock": "holz_dunkel",
+    "buero": "holz_dunkel",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Berggasthäuser und Alphütten aus dunklem Holz mit Schindeln, Bruchsteinsockel",
+    "Aescher-Wildkirchli an der Felswand, Säntis-Gipfel an der Grenze"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Pfarrkirche St. Mauritius",
+   "lat": 47.33092,
+   "lon": 9.410423,
+   "kgs": 331,
+   "fassade": "kirche",
+   "wand": "#f0ede6",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Schiff 1823 weiss verputzt, hohe Rundbogenfenster; spätgotischer Turm aus grauem Bruchstein mit Mauritius-Wandbild, rotem Zifferblatt und Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pfarrkirche-Appenzell03.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Appenzell",
+   "lat": 47.330869,
+   "lon": 9.409645,
+   "kgs": 332,
+   "fassade": "bemalt",
+   "wand": "#c98376",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "1561-63, rosarot verputzt, grosses Wandbild über dem Erdgeschoss, zwei Rundbogen-Arkaden, Reihenfenster, Dachreiter",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Hauptgasse6.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Museum Appenzell (Haus Buherre Hanisefs)",
+   "lat": 47.330881,
+   "lon": 9.409801,
+   "fassade": "schindel",
+   "wand": "#e3d6a6",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Täferfassade crèmegelb mit grau-grünen Rahmen und Gesimsen, Fensterreihen, Erker, geschweifter Giebel, Tourismusbüro im Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Hauptgasse4.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Appenzell",
+   "lat": 47.32993,
+   "lon": 9.409625,
+   "kgs": 354,
+   "fassade": "putz",
+   "wand": "#eeece5",
+   "laeden": "#8b2e24",
+   "dach": "#8a4f3a",
+   "notiz": "1563-70, weiss verputzt, runder Treppenturm mit Haube, geschweifter Ziergiebel, rote Fensterläden",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Schloss sw.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kapuzinerinnenkloster Maria der Engel",
+   "lat": 47.329618,
+   "lon": 9.40982,
+   "kgs": 342,
+   "fassade": "kirche",
+   "wand": "#f1efe9",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Klosterkirche und Konvent weiss verputzt, schlanker Dachreiter mit rotem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Kapuzinerinnenkloster w.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bürgerhaus Dr. Sutter",
+   "lat": 47.330849,
+   "lon": 9.407859,
+   "kgs": 16463,
+   "fassade": "holz_hell",
+   "wand": "#866650",
+   "laeden": "#4f7a5a",
+   "dach": "#7a5444",
+   "notiz": "naturbraune Holzschindeln, Fensterreihen mit grünen Läden, verputztes Sockelgeschoss, Klebdächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_16463_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Heiligkreuzkapelle",
+   "lat": 47.331212,
+   "lon": 9.408007,
+   "fassade": "kirche",
+   "wand": "#f2f0ea",
+   "laeden": null,
+   "dach": "#7a4a3a",
+   "notiz": "kleine weisse Kapelle, Walmdach mit rotem Türmchen und grünem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kreuzkapelle Appenzell 20210528.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kapuzinerkloster Mariä Lichtmess",
+   "lat": 47.331601,
+   "lon": 9.405395,
+   "fassade": "kirche",
+   "wand": "#efede7",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Kirche und Konvent am Westende der Hauptgasse, weiss verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Appenzell Hauptgasse49.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gymnasium St. Antonius (Kollegium)",
+   "lat": 47.331408,
+   "lon": 9.404351,
+   "fassade": "putz_glatt",
+   "wand": "#e9e5dc",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "grosser Schulbau beim Kapuzinerkloster, hell verputzt",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Reformierte Kirche Appenzell",
+   "lat": 47.332665,
+   "lon": 9.409573,
+   "fassade": "kirche",
+   "wand": "#ebe7de",
+   "laeden": null,
+   "dach": "#8a4f3a",
+   "notiz": "Kirche nördlich des Dorfkerns, hell verputzt mit Turm",
+   "foto": "https://commons.wikimedia.org/wiki/File:ReformierteKirche-Appenzell.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kunstmuseum Appenzell (Museum Liner)",
+   "lat": 47.328178,
+   "lon": 9.41149,
+   "fassade": "modern",
+   "wand": "#b9bbb8",
+   "laeden": null,
+   "dach": "#a9aba9",
+   "notiz": "1998 von Gigon/Guyer, Reihe von Sheddächern, Wände und Dächer mit sandgestrahlten Chromstahlplatten verkleidet, silbergrau",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kunstmuseum Appenzell - Das Kunstmuseum Appenzell von Norden aus.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bahnhof Appenzell",
+   "lat": 47.328575,
+   "lon": 9.409523,
+   "fassade": "putz",
+   "wand": "#ece6d6",
+   "laeden": "#5a7350",
+   "dach": "#8a4f3a",
+   "notiz": "Aufnahmegebäude der Appenzeller Bahnen, Aussehen nicht geprüft",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof Appenzell (Juli 2017).jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS 331, 332, 342, 354, 356, 16463)",
+  "https://de.wikipedia.org/wiki/Appenzell_AI",
+  "https://de.wikipedia.org/wiki/Appenzeller_Haus",
+  "https://commons.wikimedia.org/wiki/File:Appenzell-hauptgasse01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Appenzell Landsgemeindeplatz 20210528.jpg",
+  "https://commons.wikimedia.org/wiki/File:Appenzell-landgemeindeplatz01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Maison peinte.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gonten AI.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gonten AI 02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Appenzell Hauptgasse4.JPG"
+ ]
+}

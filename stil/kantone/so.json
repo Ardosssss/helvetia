@@ -1,0 +1,528 @@
+{
+ "id": "so",
+ "name": "Solothurn",
+ "kanton": "SO",
+ "profil": {
+  "wand": [
+   "#f1eee6",
+   "#ebe4d2",
+   "#e9dcb8",
+   "#dfdbd1",
+   "#e8d8c9",
+   "#d9ccb0",
+   "#d6d2c6",
+   "#e3dcc0"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#8a8f92",
+   "#7a4b35",
+   "#8b2e24"
+  ],
+  "dach": [
+   "#8a4a35",
+   "#9c5c44",
+   "#7a5444",
+   "#6e4c40",
+   "#7d8286"
+  ],
+  "holz": [
+   "#8a6a4a",
+   "#7a5a3e",
+   "#6b5040"
+  ],
+  "stein": [
+   "#d9d5c9",
+   "#cdc8ba",
+   "#c4bca9"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+   "altstadt": ["putz", "putz", "altstadt"],
+   "holzhaus": ["holz_hell", "holz_hell", "putz", "putz", "riegel"],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Mittelland (Wasseramt, Lebern, Gäu, Niederamt): hell verputzte Bauernhäuser mit mächtigen Walm- und Halbwalmdächern aus Ziegel",
+   "Wasseramt und Bucheggberg: Holz-Ständerbauten nach Berner Art mit Ründi, daneben Riegelhäuser (z. B. Halten)",
+   "Jura (Thal, Schwarzbubenland): gemauerte Jurahäuser mit breiten, flachen Satteldächern, weisser oder grauer Putz",
+   "Solothurner Kalkstein (weiss-grau) bei Kirchen, Brunnen, Toren und Gewänden",
+   "Industrieorte: Von Roll (Gerlafingen, Klus), Bally (Schönenwerd), Uhrenstadt Grenchen"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "so_altstadt",
+   "name": "Altstadt Solothurn mit Vorstadt",
+   "mitte": [47.2075, 7.5378],
+   "radius": 400,
+   "wand": [
+    "#efe7d6",
+    "#e6cfc6",
+    "#dde0e2",
+    "#f0eee8",
+    "#ecdcb4",
+    "#d8d6ce",
+    "#dcc49a",
+    "#d3d9cb",
+    "#c9a596"
+   ],
+   "laeden": [
+    "#7d8794",
+    "#5a6658",
+    "#7a2e2a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#9a7462",
+    "#8a6a58",
+    "#a9826b",
+    "#76665a"
+   ],
+   "stein": [
+    "#dcd8cc",
+    "#d0cbbd",
+    "#c6c0b0"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": ["altstadt", "altstadt", "altstadt", "kalkstein"],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "barocke Ambassadorenstadt hinter Schanzen, Türmen und Toren aus weissem Solothurner Kalkstein",
+    "drei- bis viergeschossige Bürgerhäuser in Pastellputz (Creme, Rosa, Hellblau-Grau, Gelb), graue Kalkstein-Gewände",
+    "Läden oft grau-blau, auch bordeauxrot oder dunkelgrün, viele Häuser ganz ohne Läden",
+    "Kathedrale St. Ursen und Rathaus aus hellem Kalkstein, Turmhelme in grünem Kupfer",
+    "braune, gealterte Ziegeldächer mit Lukarnen"
+   ]
+  },
+  {
+   "id": "so_stadt",
+   "name": "Solothurn Stadtquartiere und Agglomeration",
+   "mitte": [47.2075, 7.533],
+   "radius": 2000,
+   "wand": [
+    "#efebe2",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d4c6",
+    "#d9d6cd"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#7d8794",
+    "#8a8f92",
+    "#7a4b35"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5a4c",
+    "#7d8286",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "gruenderzeit"],
+    "altstadt": ["gruenderzeit", "putz"],
+    "holzhaus": ["putz", "holz_hell"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Villen und Stadthäuser um 1900 (Westbahnhof, Hermesbühl), hell verputzt",
+    "Patrizier-Sommerhäuser und Höfe im Grünen (Vigier, Blumenstein, Steinbrugg)",
+    "Industrie in Zuchwil (Sulzer, Scintilla) und Langendorf (Uhren)",
+    "Wohnblöcke der 1960er und 70er Jahre am Stadtrand"
+   ]
+  },
+  {
+   "id": "ol_altstadt",
+   "name": "Altstadt Olten",
+   "mitte": [47.3498, 7.9033],
+   "radius": 180,
+   "wand": [
+    "#f3ead6",
+    "#efefec",
+    "#e6cfc6",
+    "#ecdcb4",
+    "#dcd8ce",
+    "#e2cf9e",
+    "#d8dccf"
+   ],
+   "laeden": [
+    "#9a3328",
+    "#4f6b4a",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#9a6a54",
+    "#7a5a4c",
+    "#6f5f58"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "kleine Altstadt am linken Aareufer, geschlossene Häuserzeile direkt über dem Fluss",
+    "schmale drei- bis viergeschossige Häuser, Weiss, Creme, Rosa, Gelb, Läden im Erdgeschoss",
+    "rote, grüne oder graue Fensterläden, Ziegeldächer mit Lukarnen",
+    "gedeckte Holzbrücke, Stadtturm und Hexenturm"
+   ]
+  },
+  {
+   "id": "ol_stadt",
+   "name": "Olten Stadtquartiere",
+   "mitte": [47.35, 7.905],
+   "radius": 1500,
+   "wand": [
+    "#eeeae1",
+    "#e7dfcb",
+    "#e0dbcf",
+    "#ebdfbe",
+    "#e4d2c4",
+    "#c8c6bc"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#9a3328",
+    "#7a4b35"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7d8286",
+    "#7a5a4c",
+    "#6e4c40"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz_glatt", "putz_glatt", "gruenderzeit"],
+    "altstadt": ["gruenderzeit", "putz_glatt"],
+    "holzhaus": ["putz", "holz_hell"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Eisenbahnerstadt: Bahnhofquartier und rechtes Aareufer mit Stadthäusern um 1900",
+    "SBB-Werkstätten und Gewerbe entlang der Gleise",
+    "viele Wohnblöcke der 1950er bis 70er Jahre, Stadthaus-Hochhaus von 1966"
+   ]
+  },
+  {
+   "id": "so_bucheggberg",
+   "name": "Bucheggberg",
+   "mitte": [47.135, 7.455],
+   "radius": 5500,
+   "wand": [
+    "#efebe2",
+    "#e9e1cc",
+    "#e3dac4",
+    "#dfdbd1"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#7a4b35",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#a5654c",
+    "#8a4a35",
+    "#7a5444",
+    "#7d8286"
+   ],
+   "holz": [
+    "#7a5a3e",
+    "#8f6e4c",
+    "#5e4a36"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "holz_hell"],
+    "altstadt": ["holz_hell", "putz"],
+    "holzhaus": ["holz_hell", "holz_hell", "holz_hell", "putz"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "reformierte Bauerndörfer nach Berner Art (Nennigkofen, Hessigkofen, Messen)",
+    "Holz-Ständerbauten mit riesigen, tief gezogenen Walmdächern aus orangeroten Ziegeln, Ründi und Laube",
+    "Speicher und Stöckli, Obstgärten"
+   ]
+  },
+  {
+   "id": "so_thal",
+   "name": "Solothurner Jura (Thal, Guldental, Passwang, Weissenstein)",
+   "mitte": [47.3, 7.62],
+   "radius": 8500,
+   "wand": [
+    "#eeece6",
+    "#e2ded4",
+    "#d9d5cb",
+    "#e8e0cc",
+    "#cfcbc0",
+    "#e6dcc6"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#4f6b4a",
+    "#7a4b35",
+    "#a39c8f"
+   ],
+   "dach": [
+    "#7a5444",
+    "#7d8286",
+    "#8a4a35",
+    "#686c70",
+    "#6e4c40"
+   ],
+   "stein": [
+    "#d6d2c6",
+    "#c9c3b4",
+    "#bdb7a8"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "stein"],
+    "altstadt": ["putz", "putz", "kalkstein"],
+    "holzhaus": ["putz", "putz", "stein"],
+    "scheune": ["scheune", "scheune", "putz"]
+   },
+   "merkmale": [
+    "Jurahäuser: gemauert, weiss oder grau verputzt, breite flache Satteldächer",
+    "Wohnteil, Tenn und Stall unter einem Dach, Kalkstein-Gewände",
+    "Sennhöfe und Bergwirtschaften auf den Juraweiden (Hinterweissenstein), Eternit- und Ziegeldächer",
+    "Burgruinen in der Klus (Neu-Falkenstein, Alt-Bechburg)"
+   ]
+  },
+  {
+   "id": "so_thierstein",
+   "name": "Schwarzbubenland (Thierstein)",
+   "mitte": [47.395, 7.565],
+   "radius": 4500,
+   "wand": [
+    "#efebe3",
+    "#e6dfcf",
+    "#ddd8cd",
+    "#e9dcbc",
+    "#d2cdc2"
+   ],
+   "laeden": [
+    "#8a8f92",
+    "#4f6b4a",
+    "#7a4b35"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#7a5444",
+    "#7d8286",
+    "#6e4c40"
+   ],
+   "stein": [
+    "#d6d2c6",
+    "#c9c3b4"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "stein"],
+    "altstadt": ["putz", "putz", "kalkstein"],
+    "holzhaus": ["putz", "putz", "riegel", "stein"],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "katholische Juradörfer nördlich des Passwangs, Richtung Basel orientiert",
+    "verputzte Steinhäuser, teils mit Riegel, Ziegeldächer",
+    "Burgruinen (Thierstein, Gilgenberg) und Kloster Mariastein"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "St.-Ursen-Kathedrale",
+   "lat": 47.208248,
+   "lon": 7.539237,
+   "kgs": 4692,
+   "fassade": "kirche",
+   "wand": "#e6dcc4",
+   "laeden": null,
+   "dach": "#7a5e4c",
+   "notiz": "frühklassizistische Kathedrale (1763-1773) aus hellem, warmweissem Solothurner Kalkstein, Freitreppe, Kuppel und Turmhelm in grünem Kupfer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04692_0012.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Solothurn",
+   "lat": 47.208444,
+   "lon": 7.537482,
+   "kgs": 4687,
+   "fassade": "kalkstein",
+   "wand": "#d5d3cb",
+   "laeden": null,
+   "dach": "#7e6656",
+   "notiz": "Renaissance-Ostfassade aus grauem Kalkstein mit drei Türmen und grünen Zwiebelhauben, langer Seitenflügel weiss verputzt mit grauen Gewänden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04687_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Jesuitenkirche mit Kollegium",
+   "lat": 47.208193,
+   "lon": 7.537826,
+   "kgs": 4684,
+   "fassade": "kirche",
+   "wand": "#eae8e0",
+   "laeden": null,
+   "dach": "#7a6252",
+   "notiz": "barocke Jesuitenkirche (1680-1689), hellgraue Schaufassade an der Hauptgasse; im Spiel ein zusammengefasster Block mit dem Kollegium",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04684_0005.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Altes Zeughaus",
+   "lat": 47.208977,
+   "lon": 7.538688,
+   "kgs": 4685,
+   "fassade": "altstadt",
+   "wand": "#a48e84",
+   "laeden": null,
+   "dach": "#7a5e50",
+   "notiz": "mächtiges Zeughaus (1609-1614), rötlich-braun verputzt, graue Fenstergewände, hohe Giebelfront, Rundbogentore im Erdgeschoss",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04685_0008.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Stadtkirche Olten",
+   "lat": 47.350386,
+   "lon": 7.90223,
+   "kgs": 4643,
+   "fassade": "kirche",
+   "wand": "#f2ede5",
+   "laeden": null,
+   "dach": "#6e5a4e",
+   "notiz": "klassizistische christkatholische Stadtkirche (1806-1813), weiss mit Giebelportal, zwei Chortürme mit grünen Kupferkuppeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04643_0007.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Martin",
+   "lat": 47.350934,
+   "lon": 7.898343,
+   "kgs": 4644,
+   "fassade": "kirche",
+   "wand": "#e2cea6",
+   "laeden": null,
+   "dach": "#4a4744",
+   "notiz": "neuromanische Basilika (1908-1910) mit Doppelturmfront aus gelblichem Kalkstein, Rosette, dunkle Spitzhelme",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04644_0005.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Alte Holzbrücke Olten",
+   "lat": 47.349508,
+   "lon": 7.905088,
+   "kgs": 4641,
+   "fassade": "holz_dunkel",
+   "wand": "#6a5646",
+   "laeden": null,
+   "dach": "#9a7464",
+   "notiz": "gedeckte Holzbrücke über die Aare (1803, Blasius Baltenschwiler), dunkle Bretterwände, rötlichbraunes Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04641_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadtturm Olten",
+   "lat": 47.349543,
+   "lon": 7.903822,
+   "fassade": "kirche",
+   "wand": "#e8e4da",
+   "laeden": null,
+   "dach": "#5f8a76",
+   "notiz": "Turm der 1844 abgebrochenen alten Stadtkirche, hell verputzt mit Uhr, grüne Kupferhaube mit Laterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olten-stadtturm.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kapuzinerkirche Olten",
+   "lat": 47.350835,
+   "lon": 7.903507,
+   "fassade": "kirche",
+   "wand": "#efece4",
+   "laeden": null,
+   "dach": "#7a5a48",
+   "notiz": "schlichte Kapuzinerkirche des 17. Jh., weiss verputzt, Ziegeldach mit Dachreiter, Klostergebäude daneben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olten_Kapuzinerkloster_Kirche.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Stadthaus Olten",
+   "lat": 47.350868,
+   "lon": 7.900916,
+   "fassade": "buero",
+   "wand": "#bdbab2",
+   "laeden": null,
+   "dach": "#6e6e6c",
+   "notiz": "Verwaltungshochhaus von 1966 mit 13 Geschossen, prägt die Silhouette über der Altstadt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stadthaus_Olten_1967_Egger_und_Peterhans.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhof Olten",
+   "lat": 47.352405,
+   "lon": 7.907599,
+   "kgs": 4642,
+   "fassade": "gruenderzeit",
+   "wand": "#ddd5c3",
+   "laeden": null,
+   "dach": "#6e6b67",
+   "notiz": "Inselbahnhof zwischen den Gleisen: langes Aufnahmegebäude des 19. Jh., Perronhallen aus Stahl und Glas",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04642_0004.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Goetheanum Dornach",
+   "lat": 47.486111,
+   "lon": 7.620278,
+   "fassade": "modern",
+   "wand": "#a8a59c",
+   "laeden": null,
+   "dach": "#66696b",
+   "notiz": "Sichtbeton-Skulpturbau nach Rudolf Steiner (1925-1928), grau, geschwungenes Schieferdach; Dornach noch kein Detailgebiet",
+   "foto": "https://commons.wikimedia.org/wiki/Category:Goetheanum",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Kanton_Solothurn",
+  "https://de.wikipedia.org/wiki/Solothurn",
+  "https://de.wikipedia.org/wiki/Olten",
+  "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
+  "https://commons.wikimedia.org/wiki/Category:Farmhouses_in_the_canton_of_Solothurn",
+  "https://commons.wikimedia.org/wiki/File:Solothurn_Hauptgasse_48.jpg",
+  "https://commons.wikimedia.org/wiki/File:Haus_Gurzelngasse_4.jpg",
+  "https://commons.wikimedia.org/wiki/File:Zytgloggeturm_und_Marktplatz_-_panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Wohnhaus_Marktgasse_35_Olten.jpg",
+  "https://commons.wikimedia.org/wiki/File:Olten-Taverne_zum_Kreuz.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Dorfstr._53_in_Nennigkofen_So.jpg",
+  "https://commons.wikimedia.org/wiki/File:Hessigkofen01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Halten_aug2012_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bergrestaurant_Hinterweissenstein_1.jpg",
+  "https://www.wikidata.org/wiki/Q659654"
+ ]
+}

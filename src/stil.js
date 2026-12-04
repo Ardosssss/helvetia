@@ -179,7 +179,7 @@ async function loadStil() {
     const d = g.getImageData(0, 0, im.width, im.height).data; KTRAS = new Uint8Array(im.width * im.height); for (let i = 0; i < KTRAS.length; i++) KTRAS[i] = d[i * 4];
     KTW = im.width; KTH = im.height; KTX0 = s.raster.x0; KTZ0 = s.raster.z0; KTS = s.raster.step;
     const kt = {}; for (const [code, p] of Object.entries(s.kantone)) kt[code] = compileProfile(p, STILDEF);
-    const be = s.bereiche.map(b => Object.assign(compileProfile(b, kt[b.kanton] || STILDEF), { x: b.x, z: b.z, r: b.r }));
+    const be = s.bereiche.map(b => Object.assign(compileProfile(b, kt[b.kanton] || STILDEF), { x: b.x, z: b.z, r: b.r, nk: b.nk ? b.kanton : null }));
     for (const b of be) for (let i = Math.floor((b.x - b.r) / 2000); i <= Math.floor((b.x + b.r) / 2000); i++) for (let j = Math.floor((b.z - b.r) / 2000); j <= Math.floor((b.z + b.r) / 2000); j++) { const k = i + ',' + j; let a = BEGRID.get(k); if (!a) BEGRID.set(k, a = []); a.push(b); }
     for (const a of BEGRID.values()) a.sort((p, q) => p.r - q.r);
     for (const l of s.wahrzeichen) { l.wc = l.wand ? C3(l.wand) : null; l.dc = l.dach ? C3(l.dach) : null; for (let i = Math.floor(l.x0 / 100); i <= Math.floor(l.x1 / 100); i++) for (let j = Math.floor(l.z0 / 100); j <= Math.floor(l.z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } }
@@ -188,9 +188,10 @@ async function loadStil() {
 }
 function styleAt(x, z) {
   if (!STIL) return STILDEF;
-  const a = BEGRID.get(Math.floor(x / 2000) + ',' + Math.floor(z / 2000)); if (a) for (const b of a) if ((x - b.x) ** 2 + (z - b.z) ** 2 < b.r * b.r) return b;
-  const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0;
-  return (id && STIL.kt[STIL.codes[id]]) || STILDEF;
+  const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0, code = id ? STIL.codes[id] : null;
+  // kleinster Kreis gewinnt; Regionen aus Kantonsdateien gelten nur im eigenen Kanton
+  const a = BEGRID.get(Math.floor(x / 2000) + ',' + Math.floor(z / 2000)); if (a) for (const b of a) if ((x - b.x) ** 2 + (z - b.z) ** 2 < b.r * b.r && (!b.nk || !code || b.nk === code)) return b;
+  return (code && STIL.kt[code]) || STILDEF;
 }
 // Wahrzeichen gehören genau zu einem Gebäude: gleiche Mitte und gleiche Ausdehnung wie in media/stil.json (aus denselben Daten berechnet)
 function landmarkAt(x, z, w, d) { const a = LMGRID.get(Math.floor(x / 100) + ',' + Math.floor(z / 100)); if (!a) return null;

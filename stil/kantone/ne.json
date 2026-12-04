@@ -1,0 +1,762 @@
+{
+ "id": "ne",
+ "name": "Neuenburg",
+ "kanton": "NE",
+ "profil": {
+  "wand": [
+   "#ece6d8",
+   "#e6d9bd",
+   "#e2cfa4",
+   "#d9c08c",
+   "#e8e4dc",
+   "#ddd5c4",
+   "#e6cdb4",
+   "#d3cbb8"
+  ],
+  "laeden": [
+   "#889096",
+   "#51716a",
+   "#6e4a3a",
+   "#6f8499"
+  ],
+  "dach": [
+   "#8a4a35",
+   "#7d5546",
+   "#7d8286",
+   "#9a5a42",
+   "#6e6b67"
+  ],
+  "holz": [
+   "#6e5a48",
+   "#7c6a58",
+   "#5e5046"
+  ],
+  "stein": [
+   "#d8bf8a",
+   "#d9d0bc",
+   "#cdb37e"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "romand",
+    "romand",
+    "putz",
+    "kalkstein"
+   ],
+   "altstadt": [
+    "romand",
+    "romand",
+    "kalkstein",
+    "altstadt"
+   ],
+   "holzhaus": [
+    "romand",
+    "romand",
+    "putz"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "französischsprachiger Jura und Seeufer: Häuser aus Jurakalk, hell beige, crème oder weiss verputzt",
+   "Gewände, Ecken und ganze Fassaden aus gelbem Neuenburger Kalkstein (pierre jaune d'Hauterive)",
+   "Läden grau, blaugrau, grün oder braunrot; Fenstergewände fast überall aus gelbem Kalkstein",
+   "Val-de-Ruz und Val-de-Travers: gemauerte Bauernhäuser (ferme neuchâteloise), Wohnteil, Tenn und Stall unter breitem Satteldach",
+   "braunrote Ziegeldächer im Tal, graue Blech- und Eternitdächer in der Höhe"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ne_neuchatel_vieille_ville",
+   "name": "Altstadt Neuenburg (Boucle, Château, Collégiale)",
+   "mitte": [
+    46.9917,
+    6.9285
+   ],
+   "radius": 420,
+   "wand": [
+    "#dcbd84",
+    "#e3c896",
+    "#e8dcc0",
+    "#d4b175",
+    "#e6d3a8",
+    "#dcd4c2",
+    "#e9d8c4",
+    "#cfa86a"
+   ],
+   "laeden": [
+    "#889096",
+    "#51716a",
+    "#6f8499",
+    "#6e4a3a"
+   ],
+   "dach": [
+    "#8a5a45",
+    "#7a5444",
+    "#6e5248",
+    "#7d6a5e"
+   ],
+   "stein": [
+    "#dcbd84",
+    "#d4b175",
+    "#cfa86a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": [
+     "kalkstein",
+     "altstadt"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "«ville taillée dans du beurre» (A. Dumas): Fassaden aus gelbem Hauterive-Kalkstein",
+    "schmale 3- bis 5-geschossige Bürgerhäuser, Läden im Erdgeschoss, Brunnen mit bemalten Figuren",
+    "Schlosshügel mit Château und Collégiale über der Stadt",
+    "braune Ziegeldächer mit Lukarnen"
+   ]
+  },
+  {
+   "id": "ne_neuchatel_ville",
+   "name": "Neuenburg Stadtquartiere (Beaux-Arts, Gare, La Côte, Serrières, Monruz)",
+   "mitte": [
+    46.995,
+    6.935
+   ],
+   "radius": 2600,
+   "wand": [
+    "#e3cc9c",
+    "#ebe3d2",
+    "#dcc08a",
+    "#e6d9bd",
+    "#e8e4dc",
+    "#ddd5c4",
+    "#e8d2bc"
+   ],
+   "laeden": [
+    "#7f878a",
+    "#5d6f55",
+    "#e8e4da",
+    "#6e4a3a"
+   ],
+   "dach": [
+    "#8a5a45",
+    "#7a5444",
+    "#7d8286",
+    "#6e6b67"
+   ],
+   "stein": [
+    "#dcc08a",
+    "#d4b175",
+    "#d9d0bc"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "gruenderzeit",
+     "kalkstein",
+     "putz"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "gruenderzeit",
+     "kalkstein"
+    ],
+    "holzhaus": [
+     "romand",
+     "putz"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Quartier des Beaux-Arts (19. Jh.) auf aufgeschüttetem Seeufer: Stadthäuser aus gelbem Kalkstein",
+    "Villen und Mietshäuser am Hang (La Côte, Les Parcs), hell verputzt mit Kalksteingewänden",
+    "Wohnblöcke und Universität/Industrie in Serrières und Monruz",
+    "Reben bis an den Stadtrand"
+   ]
+  },
+  {
+   "id": "ne_littoral_ouest",
+   "name": "Littoral ouest: Weinbaudörfer Auvernier, Colombier, Boudry, Cortaillod, Bevaix, Saint-Aubin",
+   "mitte": [
+    46.935,
+    6.83
+   ],
+   "radius": 8500,
+   "wand": [
+    "#e6d9bd",
+    "#dcc08a",
+    "#ece9e1",
+    "#d4b47c",
+    "#e8e4dc",
+    "#e6cdb4",
+    "#ddd5c4"
+   ],
+   "laeden": [
+    "#889096",
+    "#51716a",
+    "#6f8499",
+    "#6e4a3a"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#9a5a42",
+    "#7d5546",
+    "#7d8286"
+   ],
+   "stein": [
+    "#d8bf8a",
+    "#cdb37e",
+    "#d9d0bc"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "kalkstein",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "kalkstein",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "romand",
+     "kalkstein",
+     "putz"
+    ],
+    "scheune": [
+     "scheune",
+     "romand"
+    ]
+   },
+   "merkmale": [
+    "geschlossene Winzerdörfer (Auvernier) mit Kellertoren: Häuser aus gelbem Kalkstein oder weiss/beige verputzt mit gelben Gewänden",
+    "Rebhänge zwischen Jura und See, Schlösser Colombier und Boudry",
+    "braunrote Ziegeldächer"
+   ]
+  },
+  {
+   "id": "ne_littoral_est",
+   "name": "Littoral est: Hauterive, Saint-Blaise, Marin, Cressier, Le Landeron",
+   "mitte": [
+    47.033,
+    7.02
+   ],
+   "radius": 5000,
+   "wand": [
+    "#e6d9bd",
+    "#dcc08a",
+    "#ece9e1",
+    "#d4b47c",
+    "#e8e4dc",
+    "#e6cdb4",
+    "#ddd5c4"
+   ],
+   "laeden": [
+    "#889096",
+    "#51716a",
+    "#6f8499",
+    "#6e4a3a"
+   ],
+   "dach": [
+    "#8a4a35",
+    "#9a5a42",
+    "#7d5546",
+    "#7d8286"
+   ],
+   "stein": [
+    "#d8bf8a",
+    "#cdb37e",
+    "#d9d0bc"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "kalkstein",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "kalkstein",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "romand",
+     "kalkstein",
+     "putz"
+    ],
+    "scheune": [
+     "scheune",
+     "romand"
+    ]
+   },
+   "merkmale": [
+    "Hauterive: Steinbrüche des gelben Neuenburger Kalksteins",
+    "Saint-Blaise und Cressier: alte Winzerhäuser aus gelbem Stein, Brunnen, Torbögen",
+    "Industrie und Gewerbe in Marin und Cornaux"
+   ]
+  },
+  {
+   "id": "ne_le_landeron_bourg",
+   "name": "Bourg Le Landeron",
+   "mitte": [
+    47.0506,
+    7.0647
+   ],
+   "radius": 160,
+   "wand": [
+    "#d9bb84",
+    "#e3cc9c",
+    "#d4b47c",
+    "#ebe3d2",
+    "#e6d3a8",
+    "#dcd4c2"
+   ],
+   "laeden": [
+    "#b8743a",
+    "#889096",
+    "#51716a"
+   ],
+   "dach": [
+    "#8a5a45",
+    "#7a5444",
+    "#9a5a42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "kalkstein"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "kleines befestigtes Städtchen (14. Jh.): ein langer, baumbestandener Platz zwischen zwei Häuserzeilen",
+    "Tortürme an beiden Enden, Häuser aus gelbem Kalkstein und hell verputzt"
+   ]
+  },
+  {
+   "id": "ne_la_chaux_de_fonds",
+   "name": "La Chaux-de-Fonds (Uhrmacherstadt, UNESCO)",
+   "mitte": [
+    47.101,
+    6.83
+   ],
+   "radius": 2100,
+   "wand": [
+    "#e6dcc6",
+    "#e8d6a8",
+    "#c3c7cb",
+    "#e4c8b0",
+    "#ece6d8",
+    "#dccf9e",
+    "#d6ddcf",
+    "#e2c0a6",
+    "#cfc9bb"
+   ],
+   "laeden": [
+    "#b8392f",
+    "#6f8499",
+    "#51716a",
+    "#889096"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7d8286",
+    "#7a5444",
+    "#6e6b67",
+    "#9a5a42"
+   ],
+   "stein": [
+    "#d9d0bc",
+    "#cfc6b0",
+    "#c8c2b4"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "gruenderzeit",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": [
+     "buero",
+     "gruenderzeit"
+    ],
+    "industrie": [
+     "fabrik",
+     "industrie"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "schachbrettartiger Stadtplan nach dem Brand von 1794, parallele Häuserzeilen am Südhang",
+    "3- bis 5-geschossige Mietshäuser (19. Jh.) in Crème, Blassgelb, Graublau, Lachs; Gewände aus gelbem Kalkstein; Läden rot, blaugrau oder grün",
+    "Uhrenateliers mit breiten Fensterreihen, Jugendstil «Style sapin», Villen von Le Corbusier",
+    "Ziegel- und graue Blechdächer"
+   ]
+  },
+  {
+   "id": "ne_le_locle",
+   "name": "Le Locle (Uhrmacherstadt, UNESCO)",
+   "mitte": [
+    47.0575,
+    6.748
+   ],
+   "radius": 1300,
+   "wand": [
+    "#e6dcc6",
+    "#e8d6a8",
+    "#c3c7cb",
+    "#e4c8b0",
+    "#ece6d8",
+    "#dccf9e",
+    "#d6ddcf",
+    "#e2c0a6",
+    "#cfc9bb"
+   ],
+   "laeden": [
+    "#b8392f",
+    "#6f8499",
+    "#51716a",
+    "#889096"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7d8286",
+    "#7a5444",
+    "#6e6b67"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "gruenderzeit",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "romand"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": [
+     "buero",
+     "gruenderzeit"
+    ],
+    "industrie": [
+     "fabrik",
+     "industrie"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Uhrmacherstadt im Talboden, Häuserzeilen parallel zum Hang",
+    "verputzte Mietshäuser in hellen Farben, Uhrenfabriken mit Fensterbändern"
+   ]
+  },
+  {
+   "id": "ne_montagnes",
+   "name": "Montagnes neuchâteloises (La Brévine, La Sagne, Les Ponts-de-Martel, Les Brenets)",
+   "mitte": [
+    47.04,
+    6.73
+   ],
+   "radius": 12500,
+   "wand": [
+    "#ece9e1",
+    "#e2e0d8",
+    "#d6d2c8",
+    "#e4dccb",
+    "#ddd0b4",
+    "#cfc9bb"
+   ],
+   "laeden": [
+    "#7f878a",
+    "#5d6f55",
+    "#7a4a3a",
+    "#e8e4da"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a4a35",
+    "#8a8e90",
+    "#6e6b67",
+    "#7d5546"
+   ],
+   "holz": [
+    "#8a8378",
+    "#6e5a48",
+    "#7c6a58"
+   ],
+   "stein": [
+    "#d6d2c8",
+    "#cfc9bb",
+    "#ddd0b4"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "altstadt": [
+     "romand",
+     "putz"
+    ],
+    "holzhaus": [
+     "romand",
+     "romand",
+     "putz",
+     "schindel"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Hochtäler des Jura (1000 m): breite, niedrige Bauernhäuser (ferme neuchâteloise), weiss gekalkt",
+    "Giebel und Wetterseite oft mit grauen, verwitterten Brettern oder Schindeln verkleidet (Maison double La Brévine), Gewände aus gelbem Kalkstein",
+    "flache, weit heruntergezogene Dächer aus grauem Blech oder Eternit, seltener Ziegel"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Collégiale de Neuchâtel",
+   "lat": 46.992048,
+   "lon": 6.926271,
+   "kgs": 4060,
+   "fassade": "kirche",
+   "wand": "#cdb685",
+   "laeden": null,
+   "dach": "#6f6a52",
+   "notiz": "romanisch-gotische Stiftskirche aus gelbem Hauterive-Kalkstein, zwei Türme, Dächer mit farbig glasierten Ziegeln",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04060_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Château de Neuchâtel",
+   "lat": 46.992248,
+   "lon": 6.92686,
+   "kgs": 4059,
+   "fassade": "kalkstein",
+   "wand": "#e3dcc6",
+   "laeden": null,
+   "dach": "#7a6458",
+   "notiz": "Schloss auf dem Hügel über der Altstadt, Sitz der Kantonsregierung; helle Kalksteinmauern, Ecktürme mit Spitzhelmen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04059_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Tour des Prisons",
+   "lat": 46.991072,
+   "lon": 6.925778,
+   "kgs": 4108,
+   "fassade": "stein",
+   "wand": "#cdb795",
+   "laeden": null,
+   "dach": "#7a5a48",
+   "notiz": "mittelalterlicher Gefängnisturm mit ehemaligem Gefängnis, gelber Kalkstein, Holzaufsatz",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04108_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hôtel de Ville de Neuchâtel",
+   "lat": 46.991744,
+   "lon": 6.930744,
+   "kgs": 4061,
+   "fassade": "kalkstein",
+   "wand": "#c9b081",
+   "laeden": null,
+   "dach": "#7a6a5e",
+   "notiz": "klassizistisches Rathaus (P.-A. Pâris, 1790), gelber Kalkstein, Säulenportikus mit Giebel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04061_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Maison des Halles",
+   "lat": 46.991112,
+   "lon": 6.928482,
+   "kgs": 4063,
+   "fassade": "altstadt",
+   "wand": "#dccaa0",
+   "laeden": null,
+   "dach": "#4e4a44",
+   "notiz": "Renaissance-Markthalle (1570) an der Place des Halles, gelber Stein und hell verputzt, Erker und spitze Ecktürmchen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04063_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Temple du Bas",
+   "lat": 46.991105,
+   "lon": 6.930161,
+   "fassade": "kirche",
+   "wand": "#cdb685",
+   "laeden": null,
+   "dach": "#8a5a45",
+   "notiz": "reformierte Kirche (1696) aus gelbem Kalkstein, heute auch Konzertsaal",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Collège Latin",
+   "lat": 46.990094,
+   "lon": 6.931264,
+   "kgs": 4071,
+   "fassade": "kalkstein",
+   "wand": "#c9b17e",
+   "laeden": null,
+   "dach": "#7a6a5e",
+   "notiz": "klassizistisches Schulhaus (1835) am See, gelber Kalkstein, heute Bibliothek",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04071_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hôtel des Postes",
+   "lat": 46.991084,
+   "lon": 6.932404,
+   "kgs": 10118,
+   "fassade": "kalkstein",
+   "wand": "#b8955f",
+   "laeden": null,
+   "dach": "#6e6e6e",
+   "notiz": "Hauptpost (1896) im Stil der Neurenaissance, ockerbrauner Stein, Mittelturm mit Kuppel, Schieferdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10118_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Musée d'art et d'histoire",
+   "lat": 46.9914,
+   "lon": 6.9354,
+   "kgs": 4065,
+   "fassade": "kalkstein",
+   "wand": "#ddd3b4",
+   "laeden": null,
+   "dach": "#6f7568",
+   "notiz": "Museum (1885) am See, heller Kalkstein mit Uhrgiebel, graue Schieferdächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04065_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hôtel DuPeyrou",
+   "lat": 46.99395,
+   "lon": 6.93349,
+   "kgs": 4062,
+   "fassade": "kalkstein",
+   "wand": "#d8cba8",
+   "laeden": null,
+   "dach": "#8a7e70",
+   "notiz": "Barockpalais (1765-71) mit Garten, heller gelber Kalkstein, Mansarddach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04062_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Église Notre-Dame de l'Assomption (Église rouge)",
+   "lat": 46.994701,
+   "lon": 6.941434,
+   "kgs": 4075,
+   "fassade": "kirche",
+   "wand": "#a5513a",
+   "laeden": null,
+   "dach": "#6e6660",
+   "notiz": "neugotische Kirche (1906) aus rotem Kunststein, hoher roter Glockenturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04075_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Université de Neuchâtel",
+   "lat": 46.993889,
+   "lon": 6.938702,
+   "fassade": "kalkstein",
+   "wand": "#cdb88c",
+   "laeden": null,
+   "dach": "#5f5e5c",
+   "notiz": "Hauptgebäude der Universität (1886) an der Avenue du 1er-Mars, Neurenaissance aus gelbem Kalkstein",
+   "foto": "https://commons.wikimedia.org/wiki/File:Universite_neuchatel.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Gare de Neuchâtel",
+   "lat": 46.99644,
+   "lon": 6.936,
+   "fassade": "kalkstein",
+   "wand": "#d4c29a",
+   "laeden": null,
+   "dach": "#6e6b67",
+   "notiz": "Bahnhof über der Stadt, langgestrecktes Aufnahmegebäude",
+   "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_NE-20-68.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Tour de l'Office fédéral de la statistique",
+   "lat": 46.996963,
+   "lon": 6.937621,
+   "fassade": "buero",
+   "wand": "#5f7f8a",
+   "laeden": null,
+   "dach": "#6e7478",
+   "notiz": "Glasturm des Bundesamts für Statistik (2004) beim Bahnhof, grünblau verglast",
+   "foto": "https://commons.wikimedia.org/wiki/File:Turm_bfs.jpg",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://fr.wikipedia.org/wiki/Neuch%C3%A2tel",
+  "https://fr.wikipedia.org/wiki/Pierre_jaune_de_Neuch%C3%A2tel",
+  "https://fr.wikipedia.org/wiki/La_Chaux-de-Fonds_/_Le_Locle,_urbanisme_horloger",
+  "https://commons.wikimedia.org/wiki/File:Universite_neuchatel.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turm_bfs.jpg",
+  "https://www.kgs-inventar.ch (BABS, Kulturgüter Neuchâtel)",
+  "https://commons.wikimedia.org/wiki/File:Maison_de_La_B%C3%A2la_6_%C3%A0_Auvernier.jpg",
+  "https://commons.wikimedia.org/wiki/File:Cure_Auvernier.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03951_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03978_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03946_0001.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04025_0002.jpg"
+ ]
+}

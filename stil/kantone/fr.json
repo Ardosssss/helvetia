@@ -1,0 +1,737 @@
+{
+ "id": "fr",
+ "name": "Freiburg",
+ "kanton": "FR",
+ "profil": {
+  "wand": [
+   "#eeebe3",
+   "#e9e1cf",
+   "#e5d9bf",
+   "#ecdcb0",
+   "#dddad0",
+   "#e6d3c1",
+   "#c2bfa8",
+   "#d6c49c"
+  ],
+  "laeden": [
+   "#8c9190",
+   "#5d7350",
+   "#7f8a76",
+   "#7a3d30"
+  ],
+  "dach": [
+   "#8c5238",
+   "#7d543c",
+   "#93705f",
+   "#6e4c3e",
+   "#7d8286"
+  ],
+  "holz": [
+   "#8b6b4c",
+   "#6e5038",
+   "#4f3d2e"
+  ],
+  "stein": [
+   "#b4b09a",
+   "#a8a38c",
+   "#bfae86"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "romand",
+    "romand",
+    "putz"
+   ],
+   "altstadt": [
+    "romand",
+    "romand",
+    "altstadt",
+    "sandstein"
+   ],
+   "holzhaus": [
+    "holz_hell",
+    "holz_hell",
+    "romand",
+    "chalet"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Mittellanddörfer (Saane, Glane, Broye, See) mit grossen Bauernhäusern unter mächtigen Walm- und Krüppelwalmdächern",
+   "graugrüner bis gelblicher Molasse-Sandstein für Sockel, Fenstergewände, Kirchen und Altstädte",
+   "Wohnhäuser weiss, crème oder beige verputzt, Läden grau, grün oder rotbraun",
+   "braunrote Biberschwanzdächer, im Voralpengebiet graue Schindel- und Blechdächer",
+   "Voralpen (Greyerz, Jaun, Schwarzsee) mit Chalets, Deutschfreiburg (Sense) im Stil des Berner Mittellands"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "fr_altstadt",
+   "name": "Altstadt Freiburg (Burg, Au, Neustadt, Spitalquartier)",
+   "mitte": [
+    46.8053,
+    7.1612
+   ],
+   "radius": 650,
+   "wand": [
+    "#e6dcc6",
+    "#b3ae97",
+    "#d9c39a",
+    "#ece7dc",
+    "#a9a38c",
+    "#dcc0ab",
+    "#c4b38c",
+    "#cfcbbb"
+   ],
+   "stein": [
+    "#b3ae97",
+    "#a39f8a",
+    "#b8a57c",
+    "#bdb5a0"
+   ],
+   "laeden": [
+    "#7f8a76",
+    "#8c9190",
+    "#3f5340",
+    "#7a3d30"
+   ],
+   "dach": [
+    "#8c5238",
+    "#7d543c",
+    "#6e4c3e",
+    "#94705e",
+    "#5f5550"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "sandstein",
+     "altstadt"
+    ],
+    "altstadt": [
+     "sandstein",
+     "altstadt",
+     "sandstein",
+     "altstadt",
+     "altstadt"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "buero": [
+     "altstadt",
+     "sandstein"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "gotische Altstadt auf dem Felssporn über der Saane, Unterstadt (Au, Neustadt, Matte) am Fluss",
+    "Fassaden aus graugrüner bis gelblicher Molasse mit gotischen Reihenfenstern",
+    "andere Häuser beige, ocker oder rosa verputzt mit Sandsteingewänden",
+    "steile rotbraune Ziegeldächer, Kathedralturm über allem",
+    "gedeckte Holzbrücke (Bernbrücke), Brunnen, Stadtmauer mit Türmen"
+   ]
+  },
+  {
+   "id": "fr_stadt",
+   "name": "Freiburg Stadtquartiere (Pérolles, Gambach, Beauregard, Jura, Schönberg)",
+   "mitte": [
+    46.8015,
+    7.151
+   ],
+   "radius": 2300,
+   "wand": [
+    "#ebe6da",
+    "#e4dac6",
+    "#ddd6c6",
+    "#e8d9b8",
+    "#d8d3c6",
+    "#e2cfc0",
+    "#c2bfa8"
+   ],
+   "laeden": [
+    "#8c9190",
+    "#5d7350",
+    "#7f8a76",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5546",
+    "#6f5f5a",
+    "#7d8286",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "gruenderzeit",
+     "putz_glatt",
+     "romand",
+     "gruenderzeit"
+    ],
+    "altstadt": [
+     "gruenderzeit",
+     "sandstein",
+     "romand"
+    ],
+    "holzhaus": [
+     "romand",
+     "chalet",
+     "putz"
+    ],
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Boulevard de Pérolles mit Stadthäusern um 1900 und Universitätsbauten",
+    "Gambach und Beauregard mit Villen und Mietshäusern 1900-1950",
+    "Hochhäuser und Wohnblöcke im Schönberg und Jura",
+    "Industrieareale im Pérolles (Cardinal/Bluefactory, Villars)"
+   ]
+  },
+  {
+   "id": "fr_murten",
+   "name": "Altstadt Murten",
+   "mitte": [
+    46.9282,
+    7.117
+   ],
+   "radius": 260,
+   "wand": [
+    "#ece6d6",
+    "#e6dcc4",
+    "#d9c08a",
+    "#efebe2",
+    "#e2d2b8",
+    "#ddd7c9",
+    "#e7cfbd"
+   ],
+   "stein": [
+    "#d6be8a",
+    "#cbb27e",
+    "#c9c2ae"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#5d7350",
+    "#8c9190"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5040",
+    "#94705e",
+    "#6f5045"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "laube",
+     "altstadt"
+    ],
+    "altstadt": [
+     "laube",
+     "laube",
+     "altstadt",
+     "kalkstein"
+    ],
+    "buero": [
+     "laube",
+     "altstadt"
+    ],
+    "wohnblock": "altstadt",
+    "holzhaus": "altstadt",
+    "scheune": "altstadt",
+    "industrie": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Zähringerstädtchen mit begehbarer Ringmauer aus dem 13. Jh.",
+    "Hauptgasse mit Laubengängen, Häuser hell verputzt",
+    "gelber Neuenburger Kalkstein (Hauterive) an Lauben, Gewänden und einzelnen Fassaden",
+    "Berntor (barocker Uhrturm) im Osten, Schloss im Westen",
+    "dunkelgrüne und rote Fensterläden, braune Ziegeldächer"
+   ]
+  },
+  {
+   "id": "fr_greyerz",
+   "name": "Städtchen Greyerz (Gruyères)",
+   "mitte": [
+    46.5838,
+    7.082
+   ],
+   "radius": 200,
+   "wand": [
+    "#ece9e1",
+    "#e4dfd3",
+    "#d8d2c4",
+    "#c9c2b2",
+    "#e9dfc8",
+    "#e3d6c4"
+   ],
+   "laeden": [
+    "#7f8a76",
+    "#5d7350",
+    "#8c9190",
+    "#7a3d30"
+   ],
+   "dach": [
+    "#6f5045",
+    "#7b5444",
+    "#5f5550",
+    "#8a6a55"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "altstadt",
+     "stein"
+    ],
+    "altstadt": [
+     "romand",
+     "altstadt",
+     "altstadt",
+     "stein"
+    ],
+    "holzhaus": [
+     "chalet",
+     "romand"
+    ],
+    "buero": [
+     "altstadt",
+     "romand"
+    ],
+    "wohnblock": "romand",
+    "scheune": "scheune",
+    "industrie": "putz",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "mittelalterliches Burgstädtchen auf einem Hügel, eine autofreie Hauptgasse",
+    "weiss bis hellgrau verputzte Steinhäuser, teils mit Holzlauben",
+    "grau-grüne Läden, bemalte Fenstereinfassungen",
+    "Schloss mit Rundturm, braune Ziegeldächer"
+   ]
+  },
+  {
+   "id": "fr_voralpen",
+   "name": "Greyerzerland und Freiburger Voralpen (Intyamon, Jauntal, Charmey, Moléson)",
+   "mitte": [
+    46.57,
+    7.12
+   ],
+   "radius": 13500,
+   "wand": [
+    "#ece9e1",
+    "#e6e0d2",
+    "#ddd7c9",
+    "#e8dcc2",
+    "#d9d4c8"
+   ],
+   "holz": [
+    "#7a5a3e",
+    "#5f4632",
+    "#8b6b4c",
+    "#4d3d30"
+   ],
+   "laeden": [
+    "#5d7350",
+    "#7f8a76",
+    "#8c9190",
+    "#7a3d30"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6f5045",
+    "#8f877a",
+    "#8a5a48",
+    "#5f5a55"
+   ],
+   "fassaden": {
+    "modernes_haus": [
+     "modern",
+     "modern",
+     "chalet"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune",
+    "altes_wohnhaus": [
+     "putz",
+     "romand",
+     "chalet"
+    ],
+    "altstadt": [
+     "romand",
+     "romand",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Greyerzer Bauernhaus: weiss verputzter Steinbau, Obergeschoss und Laube aus Holz",
+    "Chalets mit Zierfriesen, Alphütten mit tief heruntergezogenen Schindeldächern (Tavillons)",
+    "Jauntal deutschsprachig, Holzhäuser wie im Simmental",
+    "Bulle als Marktort mit verputzten Häusern"
+   ]
+  },
+  {
+   "id": "fr_sense",
+   "name": "Sensebezirk (Deutschfreiburg)",
+   "mitte": [
+    46.82,
+    7.27
+   ],
+   "radius": 9500,
+   "wand": [
+    "#efebe3",
+    "#e9e1cf",
+    "#e6dac0",
+    "#dcd8cc",
+    "#ecdcb0",
+    "#e6d3c1"
+   ],
+   "holz": [
+    "#7a5a3e",
+    "#5f4632",
+    "#8b6b4c"
+   ],
+   "laeden": [
+    "#5d7350",
+    "#7a3d30",
+    "#8c9190",
+    "#3f5340"
+   ],
+   "dach": [
+    "#8a4f3b",
+    "#7b5444",
+    "#7d8286",
+    "#6f5045",
+    "#94705e"
+   ],
+   "fassaden": {
+    "modernes_haus": "modern",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "scheune": "scheune",
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "holz_dunkel",
+     "chalet"
+    ]
+   },
+   "merkmale": [
+    "deutschsprachig, Bauernhäuser im Stil des Berner Mittellands, oft mit Ründe",
+    "dunkelbraune Holzfassaden auf gemauertem Sockel, grosse Walmdächer",
+    "Dörfer hell verputzt mit grünen oder rotbraunen Läden",
+    "Pfarrkirchen mit Spitzhelm (Tafers, Düdingen)"
+   ]
+  },
+  {
+   "id": "fr_estavayer",
+   "name": "Altstadt Estavayer-le-Lac",
+   "mitte": [
+    46.8498,
+    6.847
+   ],
+   "radius": 250,
+   "wand": [
+    "#e9e3d6",
+    "#c9c3ae",
+    "#e4d6b8",
+    "#d6c49c",
+    "#efebe2",
+    "#dfcbb8"
+   ],
+   "stein": [
+    "#c9c3ae",
+    "#b8b29b",
+    "#d6c49c"
+   ],
+   "laeden": [
+    "#8c9190",
+    "#5d7350",
+    "#7a3d30",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5040",
+    "#94705e",
+    "#6f5045"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "romand",
+     "sandstein"
+    ],
+    "altstadt": [
+     "altstadt",
+     "sandstein",
+     "romand",
+     "altstadt"
+    ],
+    "holzhaus": "romand",
+    "buero": "altstadt",
+    "wohnblock": "altstadt",
+    "scheune": "romand",
+    "industrie": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Städtchen am Neuenburgersee mit Ringmauer und Tortürmen",
+    "Häuser aus grauer Molasse und gelbem Kalkstein, teils verputzt",
+    "Schloss Chenaux mit Türmen aus Backstein",
+    "Kollegiatskirche St. Laurentius"
+   ]
+  },
+  {
+   "id": "fr_romont",
+   "name": "Altstadt Romont",
+   "mitte": [
+    46.6963,
+    6.9183
+   ],
+   "radius": 250,
+   "wand": [
+    "#e9e3d6",
+    "#e4d9c2",
+    "#c4bfa8",
+    "#ebdcb4",
+    "#efebe2",
+    "#dccbb6"
+   ],
+   "laeden": [
+    "#8c9190",
+    "#5d7350",
+    "#7a3d30"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a5040",
+    "#94705e",
+    "#6f5045"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "romand",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "romand",
+     "sandstein"
+    ],
+    "holzhaus": "romand",
+    "buero": "altstadt",
+    "wohnblock": "putz_glatt",
+    "scheune": "romand",
+    "industrie": "putz_glatt",
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "savoyisches Städtchen auf einem Hügel über der Glane",
+    "Ringmauer mit Rundturm (Tour à Boyer), Schloss mit Vitromusée",
+    "gotische Kollegiatskirche aus Molasse",
+    "verputzte Bürgerhäuser an zwei Hauptgassen"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Kathedrale St. Nikolaus",
+   "lat": 46.806151,
+   "lon": 7.163149,
+   "kgs": 2067,
+   "fassade": "sandstein",
+   "wand": "#a69a78",
+   "laeden": null,
+   "dach": "#7a4a30",
+   "notiz": "gotische Kathedrale (1283-1490) aus Molasse, 74 m hoher Westturm mit Laternenkrone statt Spitzhelm, braunrote Ziegeldächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02067_0010.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus (Hôtel cantonal)",
+   "lat": 46.805367,
+   "lon": 7.161025,
+   "kgs": 2084,
+   "fassade": "sandstein",
+   "wand": "#a9a184",
+   "laeden": null,
+   "dach": "#80503a",
+   "notiz": "spätgotisches Rathaus (1501-1522) aus graugrüner Molasse, Uhrturm mit grünem Kupferhelm, gedeckte Doppeltreppe, steiles Walmdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02084_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Basilika Notre-Dame",
+   "lat": 46.806916,
+   "lon": 7.161647,
+   "kgs": 2117,
+   "fassade": "kirche",
+   "wand": "#ece8de",
+   "laeden": null,
+   "dach": "#8a5240",
+   "notiz": "älteste Kirche der Stadt, weiss verputztes Schiff, Turm aus Molasse mit rotem Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02117_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Franziskanerkirche (Cordeliers)",
+   "lat": 46.807265,
+   "lon": 7.16117,
+   "kgs": 2074,
+   "fassade": "sandstein",
+   "wand": "#a9a397",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "Kirche des Franziskanerklosters an der Murtengasse, barocke Fassade aus grauer Molasse; Gebäudezuordnung aus Höhe und Lage geschlossen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02074_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Museum für Kunst und Geschichte (Ratzéhof)",
+   "lat": 46.807769,
+   "lon": 7.159629,
+   "kgs": 2085,
+   "fassade": "sandstein",
+   "wand": "#b4b0a4",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Renaissance-Palais Ratzé (1581-1585), hellgraue Molasse, hohes Walmdach mit Türmchen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02085_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Jesuitenkirche St. Michael",
+   "lat": 46.806263,
+   "lon": 7.157792,
+   "kgs": 2072,
+   "fassade": "kirche",
+   "wand": "#eadbbd",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "Kirche des Kollegiums St. Michael, crèmefarben verputzt, Turm aus Molasse mit grauer Kuppelhaube",
+   "foto": "https://commons.wikimedia.org/wiki/File:Eglise_Saint_Michel_Fribourg_015-2.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Kollegium St. Michael",
+   "lat": 46.806642,
+   "lon": 7.158041,
+   "kgs": 2072,
+   "fassade": "sandstein",
+   "wand": "#b8ad8c",
+   "laeden": null,
+   "dach": "#6e5040",
+   "notiz": "Jesuitenkollegium (1585-1596) des Petrus Canisius, lange Molassebauten mit braunem Ziegeldach und Lukarnen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02072_0002.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Murtentor",
+   "lat": 46.811445,
+   "lon": 7.15774,
+   "kgs": 2098,
+   "fassade": "sandstein",
+   "wand": "#b49a6c",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "Torturm der Stadtbefestigung (15. Jh.) über der Murtenstrasse, gelblich-braune Molasse, Wehrgang oben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02098_0005.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Augustinerkirche St. Moritz",
+   "lat": 46.804522,
+   "lon": 7.166757,
+   "kgs": 2077,
+   "fassade": "sandstein",
+   "wand": "#a6a28f",
+   "laeden": null,
+   "dach": "#7a5a4a",
+   "notiz": "gotische Kirche des Augustinerklosters in der Au, grauer Molassegiebel, davor Fachwerkbau mit Arkaden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02077_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bürgerspital",
+   "lat": 46.805519,
+   "lon": 7.154402,
+   "kgs": 2131,
+   "fassade": "putz_glatt",
+   "wand": "#ebe6dc",
+   "laeden": null,
+   "dach": "#5f6166",
+   "notiz": "Bürgerspital (spätes 17. Jh.), langer weiss verputzter Bau mit grauen Gewänden, graues Dach, Spitalkirche mit grüner Kuppel",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_02131_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Universität Miséricorde",
+   "lat": 46.806222,
+   "lon": 7.151785,
+   "kgs": 2097,
+   "fassade": "modern",
+   "wand": "#cfc7ae",
+   "laeden": null,
+   "dach": "#8a8a86",
+   "notiz": "Universitätsbau 1938-1941 (Honegger/Dumas), hellbeige Betonfassaden mit Bandfenstern, Flachdächer",
+   "foto": "https://commons.wikimedia.org/wiki/File:University_Fribourg_004.JPG",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alter Bahnhof (Ancienne Gare)",
+   "lat": 46.802161,
+   "lon": 7.150356,
+   "kgs": null,
+   "fassade": "sandstein",
+   "wand": "#aeac9a",
+   "laeden": null,
+   "dach": "#6a6062",
+   "notiz": "früheres Empfangsgebäude des Bahnhofs, klassizistisch aus graugrüner Molasse, Uhr und Figurengruppe auf dem Mittelrisalit",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ancienne_gare_de_Fribourg.JPG",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Inventar, amtliche Fotos: 2067, 2072, 2074, 2077, 2084, 2085, 2098, 2117, 2131, 2149, 2076, 2249, 9499, 9989, 2192, 9477, 2184, 1981, 9980, 9997, 2031, 2035, 1965)",
+  "https://de.wikipedia.org/wiki/Freiburg_im_%C3%9Cechtland",
+  "https://de.wikipedia.org/wiki/Murten",
+  "https://de.wikipedia.org/wiki/Estavayer-le-Lac",
+  "https://commons.wikimedia.org/wiki/File:Eglise_Saint_Michel_Fribourg_015-2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Ancienne_gare_de_Fribourg.JPG",
+  "https://commons.wikimedia.org/wiki/File:University_Fribourg_004.JPG",
+  "https://www.wikidata.org (Koordinaten Jesuitenkirche St. Michael, Ehemaliger Bahnhof Freiburg)"
+ ]
+}

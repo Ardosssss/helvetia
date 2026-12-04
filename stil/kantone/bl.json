@@ -1,0 +1,223 @@
+{
+ "id": "bl",
+ "name": "Basel-Landschaft",
+ "kanton": "BL",
+ "profil": {
+  "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#ece2c4", "#dedbd2", "#e8d8c8", "#f2ead8", "#d8cfbb", "#e3d3b0"],
+  "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#7a5a44"],
+  "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248", "#7d8286"],
+  "holz": ["#7a5a3e", "#6b4e38", "#8b6b4c"],
+  "stein": ["#d2c9b4", "#c4baa2", "#bab3a4"],
+  "fassaden": {
+   "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+   "altstadt": ["putz", "putz", "putz", "riegel"],
+   "holzhaus": ["putz", "putz", "putz", "riegel"],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Baselbieter Vielzweckbauernhaus: Wohnteil, Tenn und Stall unter einem First, Bruchstein weiss oder hell verputzt",
+   "Fenster- und Torgewände aus grauem Jurakalk oder rotem Sandstein, steile Satteldächer mit braunroten Biberschwanzziegeln",
+   "Strassen- und Zeilendörfer im Tafeljura (Oberbaselbiet), Kirchen weiss mit Käsbissen- oder Spitzhelmturm",
+   "Läden grün, grau oder braun; Fachwerk selten, ausser im Leimental (Sundgau)",
+   "Unterbaselbiet: Agglomeration Basel mit Wohnblöcken, Einfamilienhäusern, Chemie (Schweizerhalle) und Rangierbahnhof Muttenz"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "bl_liestal_altstadt",
+   "name": "Altstadt Liestal (Stedtli, Rathausstrasse)",
+   "mitte": [47.4843, 7.7348],
+   "radius": 170,
+   "wand": ["#ece6d8", "#e8dcc0", "#efe9de", "#e6cfc0", "#dcdcd4", "#ead9a8", "#d9c2a5", "#cfd8d0"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#8b2e24", "#3f5a3a"],
+   "dach": ["#8a5a48", "#7a5444", "#6f5c54", "#94705e"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": ["altstadt", "altstadt", "putz_glatt"],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "rechteckiges Stedtli mit Rathausstrasse als Hauptgasse, Obertor im Süden",
+    "drei- bis viergeschossige Bürgerhäuser, Ladengeschosse, Pastellputz weiss, beige, hellgelb, rosa",
+    "Rathaus mit farbiger Fassadenmalerei, Stadtkirche, Olsbergerhof, Zeughaus"
+   ]
+  },
+  {
+   "id": "bl_liestal",
+   "name": "Liestal Stadt (Bahnhof, Gestadeck, Burg, Rosen)",
+   "mitte": [47.4855, 7.7345],
+   "radius": 1300,
+   "wand": ["#eeebe3", "#e8e0cc", "#e2dccf", "#ece0bc", "#e6d2c4", "#dcdcd6", "#d8d0c0"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#7a5a44"],
+   "dach": ["#8a5a48", "#7a6258", "#7d8286", "#94705e", "#6e5248"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "gruenderzeit"],
+    "altstadt": ["putz", "gruenderzeit", "putz_glatt"],
+    "holzhaus": ["putz", "putz", "putz_glatt"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Kantonshauptort: Vorstädte des 19. Jh., Villen am Hang, Verwaltungsbauten",
+    "Industrie im Ergolztal (Brauerei Ziegelhof, Spinnerei), neue Hochhäuser am Bahnhof"
+   ]
+  },
+  {
+   "id": "bl_laufen_stedtli",
+   "name": "Altstadt Laufen",
+   "mitte": [47.4219, 7.5003],
+   "radius": 180,
+   "wand": ["#ece6d8", "#e6d9bd", "#efe9de", "#e8d2c0", "#dddad0", "#e9dcae", "#d2c9b4"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#7a5a44", "#8b2e24"],
+   "dach": ["#8a5a48", "#7a5444", "#6f5c54", "#7d8286"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "holzhaus": "altstadt",
+    "wohnblock": ["altstadt", "putz_glatt"],
+    "buero": ["altstadt", "putz_glatt"],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "kleines Stedtli an der Birs mit Obertor und Rathaus, Hauptstrasse als Marktgasse",
+    "zwei- bis dreigeschossige Bürgerhäuser, Kalksteingewände, Pastellputz"
+   ]
+  },
+  {
+   "id": "bl_laufental",
+   "name": "Laufental (Laufen, Wahlen, Zwingen, Brislach, Dittingen)",
+   "mitte": [47.418, 7.505],
+   "radius": 2600,
+   "wand": ["#ece8de", "#e4dccb", "#d9d1bf", "#e8dfc5", "#dcdad2", "#e6d6c6", "#cfc5ae"],
+   "laeden": ["#8a8f92", "#4f6b4a", "#7a5a44", "#b8b2a6"],
+   "dach": ["#8a5a48", "#7a5444", "#7d8286", "#6e5248", "#94705e"],
+   "stein": ["#d6cdb6", "#c9bfa6", "#bdb5a2"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz", "kalkstein"],
+    "altstadt": ["putz", "putz", "kalkstein"],
+    "holzhaus": ["putz", "putz", "kalkstein"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": ["industrie", "industrie", "fabrik"],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "bis 1993 bernischer Jura: Jurahäuser aus Kalkstein, flachere Dächer, graue Läden",
+    "Industrie: Keramik Laufen, Ziegeleien, Ricola, Kalksteinbrüche"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "bl_allschwil_dorf",
+   "name": "Dorfkern Allschwil (Sundgauer Fachwerk)",
+   "mitte": [47.5512, 7.5375],
+   "radius": 380,
+   "wand": ["#efebe2", "#ebe3cf", "#e6dcc6", "#f2ecdc", "#e3d6c2", "#dedbd2"],
+   "laeden": ["#4f6b4a", "#7a5a44", "#8a8f92", "#8b2e24"],
+   "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248"],
+   "holz": ["#6b4a36", "#7a5a3e", "#5c4030", "#8a5a40"],
+   "fassaden": {
+    "altes_wohnhaus": ["riegel", "riegel", "riegel", "putz"],
+    "altstadt": ["riegel", "riegel", "putz"],
+    "holzhaus": "riegel",
+    "wohnblock": "wohnblock",
+    "buero": ["putz", "buero"],
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "scheune": ["riegel", "scheune"]
+   },
+   "merkmale": [
+    "geschlossenes Ensemble von Sundgauer Fachwerkhäusern (17.-19. Jh.), Ortsbild von nationaler Bedeutung",
+    "weisser oder hellbeiger Putz, dunkelbraunes bis rotbraunes Riegelwerk, giebelständige Häuser"
+   ]
+  },
+  {
+   "id": "bl_leimental",
+   "name": "Leimental (Oberwil, Therwil, Bottmingen, Biel-Benken)",
+   "mitte": [47.509, 7.555],
+   "radius": 2000,
+   "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#f2ead8", "#dedbd2", "#e8d8c8"],
+   "laeden": ["#4f6b4a", "#8a8f92", "#7a5a44", "#3f5a3a"],
+   "dach": ["#8a5040", "#7a5444", "#94604a", "#7d8286"],
+   "holz": ["#6b4a36", "#7a5a3e", "#5c4030"],
+   "fassaden": {
+    "altes_wohnhaus": ["putz", "putz", "putz_glatt", "riegel"],
+    "altstadt": ["putz", "putz", "riegel", "riegel"],
+    "holzhaus": ["riegel", "riegel", "putz"],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Sundgauer Einfluss: Fachwerkhäuser in den alten Dorfkernen",
+    "sonst Einfamilienhaus-Agglomeration von Basel, Weiherschloss Bottmingen"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "bl_arlesheim_domplatz",
+   "name": "Arlesheim Domplatz",
+   "mitte": [47.4926, 7.6203],
+   "radius": 170,
+   "wand": ["#efe8d4", "#ecdcae", "#f2ede2", "#e8d6b8", "#e6cfc0"],
+   "laeden": ["#8a8f92", "#4f6b4a", "#b8b2a6"],
+   "dach": ["#8a5a48", "#7a5444", "#94705e"],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "holzhaus": "putz",
+    "wohnblock": "putz_glatt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "putz"
+   },
+   "merkmale": [
+    "barockes Ensemble des Domkapitels (1680-1690): Dom und Domherrenhäuser um den Domplatz",
+    "Domherrenhäuser hell verputzt, Mansard- und Walmdächer"
+   ]
+  },
+  {
+   "id": "bl_muttenz_dorf",
+   "name": "Dorfkern Muttenz (St. Arbogast)",
+   "mitte": [47.5226, 7.6458],
+   "radius": 330,
+   "wand": ["#efece4", "#e9e2d2", "#e6dcc4", "#f2ead8", "#e3d3b0", "#dedbd2"],
+   "laeden": ["#4f6b4a", "#7a5a44", "#8a8f92", "#3f5a3a"],
+   "dach": ["#8a5040", "#7a5444", "#94604a", "#6e5248"],
+   "fassaden": {
+    "altes_wohnhaus": "putz",
+    "altstadt": "putz",
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": ["putz", "buero"],
+    "modernes_haus": "modern",
+    "industrie": "industrie",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Bauerndorf um die ummauerte Wehrkirche St. Arbogast, giebelständige Bauernhäuser mit Tenntoren",
+    "weiss verputzt, Gewände aus Sandstein, Läden grün oder braun"
+   ]
+  }
+ ],
+ "wahrzeichen": [],
+ "quellen": []
+}

@@ -14,11 +14,11 @@
    "#dfe0d6"
   ],
   "holz": [
-   "#8f6a48",
-   "#a37a52",
-   "#7a5a40",
-   "#b08a62",
-   "#8a7560"
+   "#7a5f48",
+   "#6b5444",
+   "#8a6d50",
+   "#7d6e5c",
+   "#9b7854"
   ],
   "stein": [
    "#bdb7a6",
@@ -39,9 +39,19 @@
    "#6f6d6b"
   ],
   "fassaden": {
-   "altes_wohnhaus": ["putz", "putz", "putz", "putz_glatt"],
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "putz_glatt"
+   ],
    "altstadt": "putz",
-   "holzhaus": ["holz_hell", "holz_hell", "holz_hell", "putz"],
+   "holzhaus": [
+    "holz_hell",
+    "holz_hell",
+    "holz_hell",
+    "putz"
+   ],
    "modernes_haus": "modern",
    "wohnblock": "wohnblock",
    "buero": "buero",
@@ -60,14 +70,45 @@
   {
    "id": "lu_sursee_altstadt",
    "name": "Altstadt Sursee",
-   "mitte": [47.1726, 8.1096],
-   "radius": 220,
-   "wand": ["#f0ece4", "#ead9b6", "#e6cdbb", "#e9e1cf", "#dcd9d0", "#d9c08e", "#e3b9a5", "#d2ddd3"],
-   "laeden": ["#3f5a3a", "#8a8f92", "#8b2e24", "#4f6b4a"],
-   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e4a3e"],
+   "mitte": [
+    47.1727,
+    8.1097
+   ],
+   "radius": 230,
+   "wand": [
+    "#efebe3",
+    "#ece6da",
+    "#e9dcc0",
+    "#e6d2cc",
+    "#e4e1d9",
+    "#d9d3c3",
+    "#ead7a6",
+    "#d5dde0",
+    "#d6dccd"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24",
+    "#4f6b4a"
+   ],
+   "dach": [
+    "#8a5644",
+    "#7a4a3b",
+    "#94604a",
+    "#6e4a3e"
+   ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "holzhaus": "altstadt",
@@ -76,22 +117,49 @@
     "scheune": "putz"
    },
    "merkmale": [
-    "ovale Altstadt mit zwei Hauptgassen, Untertor im Westen",
-    "barocke Bürgerhäuser, Giebel gegen die Gasse, farbiger Verputz",
-    "spätgotisches Rathaus mit Treppenturm, Stadtkirche St. Georg im Norden"
+    "ovale Altstadt mit zwei Hauptgassen, Untertor im Westen, Hexenturm im Süden",
+    "traufständige 3- bis 4-geschossige Bürgerhäuser, weiss, crème, blassrosa und hellgelb verputzt, viele mit Fensterläden, Lukarnen",
+    "spätgotisches Rathaus mit Treppengiebeln, Stadtkirche St. Georg im Norden"
    ]
   },
   {
    "id": "lu_willisau_altstadt",
    "name": "Altstadt Willisau",
-   "mitte": [47.1206, 7.9908],
+   "mitte": [
+    47.1205,
+    7.9909
+   ],
    "radius": 200,
-   "wand": ["#f0ece4", "#ebdcbc", "#e8d0c0", "#e6e2d8", "#d9d6ce", "#dcc58f", "#d5ddd2"],
-   "laeden": ["#3f5a3a", "#8a8f92", "#8b2e24"],
-   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e6b6a"],
+   "wand": [
+    "#f0ece4",
+    "#ebdcbc",
+    "#e8d0c0",
+    "#e6e2d8",
+    "#d9d6ce",
+    "#dcc58f",
+    "#d5ddd2"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5644",
+    "#7a4a3b",
+    "#94604a",
+    "#6e6b6a"
+   ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "altstadt",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
     "holzhaus": "altstadt",
@@ -108,61 +176,164 @@
   {
    "id": "lu_sempach_altstadt",
    "name": "Altstadt Sempach",
-   "mitte": [47.1358, 8.1917],
+   "mitte": [
+    47.1358,
+    8.1917
+   ],
    "radius": 170,
-   "wand": ["#f0ece4", "#ead8b4", "#e7cfc0", "#e4e0d6", "#d8d5cc", "#dcc28c"],
-   "laeden": ["#3f5a3a", "#8b2e24", "#8a8f92"],
-   "dach": ["#8a5644", "#7a4a3b", "#94604a", "#6e4a3e"],
+   "wand": [
+    "#f0ece4",
+    "#ead8b4",
+    "#e7cfc0",
+    "#e4e0d6",
+    "#d8d5cc",
+    "#dcc28c"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a5644",
+    "#7a4a3b",
+    "#94604a",
+    "#6e4a3e"
+   ],
    "fassaden": {
-    "altes_wohnhaus": "altstadt",
-    "altstadt": "altstadt",
+    "altes_wohnhaus": [
+     "altstadt",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "putz"
+    ],
     "wohnblock": "altstadt",
     "buero": "altstadt",
-    "holzhaus": "altstadt",
+    "holzhaus": [
+     "altstadt",
+     "riegel"
+    ],
     "modernes_haus": "modern",
     "industrie": "putz_glatt",
     "scheune": "putz"
    },
    "merkmale": [
-    "kleines Landstädtchen am Sempachersee, eine Hauptgasse (Stadtstrasse)",
-    "Rathaus als Riegelbau, Hexenturm, Stadtkirche St. Stephan"
+    "kleines Landstädtchen am Sempachersee, eine Durchgangsstrasse (Stadtstrasse) mit Unter-, Ober- und Gerbegasse",
+    "Luzerner Tor mit Turmuhr und Fresko im Süden, Hexenturm mit Zinnenkranz im Osten, Surseer Tor (Rekonstruktion 1985–87) im Norden",
+    "Rathaus mit rot gestrichener Fachwerkfassade, klassizistische Pfarrkirche St. Stefan"
    ]
   },
   {
    "id": "lu_entlebuch",
-   "name": "Entlebuch (Schüpfheim, Escholzmatt, Flühli, Hasle)",
-   "mitte": [46.925, 7.985],
-   "radius": 10000,
-   "wand": ["#f1eee8", "#ebe5d7", "#e3e0d9", "#9a8f80", "#efe6cc", "#d8d4ca", "#857a6c"],
-   "holz": ["#7a5a40", "#6b4f3a", "#8f6a48", "#8a7a68"],
-   "laeden": ["#4f6b4a", "#3f5a3a", "#8b2e24", "#6b4a32"],
-   "dach": ["#6e4c40", "#7a5444", "#5d5552", "#6f6d6b", "#8a4f3c"],
+   "name": "Entlebuch (Escholzmatt, Schüpfheim, Flühli, Hasle, Entlebuch)",
+   "mitte": [
+    46.925,
+    8.03
+   ],
+   "radius": 9000,
+   "wand": [
+    "#f1eee8",
+    "#ebe5d7",
+    "#e3e0d9",
+    "#efe6cc",
+    "#d8d4ca",
+    "#9a8f80",
+    "#857a6c"
+   ],
+   "holz": [
+    "#5e4634",
+    "#6b4f3a",
+    "#7a5a40",
+    "#8a6a4e"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#94604a",
+    "#8a4f3c",
+    "#6e4c40",
+    "#7a5444",
+    "#6f6d6b"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "schindel"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
     "altstadt": "putz",
-    "holzhaus": ["schindel", "holz_hell", "holz_dunkel"]
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "holz_dunkel",
+     "schindel"
+    ]
    },
    "merkmale": [
-    "Entlebucher Haus: Blockbau mit Schindelschirm (Holzschindeln, silbergrau verwittert oder hell gestrichen)",
-    "breite Klebdächer, Fensterreihen, flach geneigte bis steile Dächer",
-    "Streusiedlung mit Einzelhöfen, Dörfer hell verputzt"
+    "Entlebucher Bauernhaus: langgestreckter dunkelbrauner Holzbau mit weissen Fensterreihen, angebauter Stall, grosses rotbraunes Ziegeldach",
+    "teils Schindelschirm (silbergrau verwittert oder hell gestrichen), Klebdächer, Gerschild",
+    "Streusiedlung mit Einzelhöfen an grünen Hängen, Dorfkerne weiss verputzt, Kirchen mit hohem dunklem Spitzhelm"
    ]
   },
   {
    "id": "lu_soerenberg",
    "name": "Sörenberg",
-   "mitte": [46.826, 8.035],
+   "mitte": [
+    46.826,
+    8.035
+   ],
    "radius": 4000,
-   "wand": ["#f1eee8", "#ebe5d7", "#e3e0d9", "#9a8f80", "#d8d4ca"],
-   "holz": ["#6b4f3a", "#7a5a40", "#5e4634", "#8f6a48"],
-   "laeden": ["#4f6b4a", "#8b2e24", "#6b4a32"],
-   "dach": ["#5d5552", "#6f6d6b", "#6e4c40", "#7a5444"],
+   "wand": [
+    "#f1eee8",
+    "#ebe5d7",
+    "#e3e0d9",
+    "#9a8f80",
+    "#d8d4ca"
+   ],
+   "holz": [
+    "#6b4f3a",
+    "#7a5a40",
+    "#5e4634",
+    "#8f6a48"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#6b4a32"
+   ],
+   "dach": [
+    "#5d5552",
+    "#6f6d6b",
+    "#6e4c40",
+    "#7a5444"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["chalet", "putz"],
+    "altes_wohnhaus": [
+     "chalet",
+     "putz"
+    ],
     "altstadt": "putz",
-    "holzhaus": ["chalet", "chalet", "holz_dunkel", "schindel"],
-    "modernes_haus": ["modern", "chalet"],
-    "wohnblock": ["wohnblock", "chalet"]
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "holz_dunkel",
+     "schindel"
+    ],
+    "modernes_haus": [
+     "modern",
+     "chalet"
+    ],
+    "wohnblock": [
+     "wohnblock",
+     "chalet"
+    ]
    },
    "merkmale": [
     "Ferienort am Brienzer Rothorn: Chalets und Ferienhäuser aus Holz",
@@ -172,53 +343,156 @@
   {
    "id": "lu_seetal",
    "name": "Luzerner Seetal (Hochdorf, Baldegg, Hitzkirch)",
-   "mitte": [47.19, 8.285],
-   "radius": 7000,
-   "wand": ["#f1eee8", "#ebe5d7", "#efe6cc", "#e3e0d9", "#e7d3c3", "#ead9b8", "#d8d4ca"],
-   "laeden": ["#4f6b4a", "#3f5a3a", "#8a8f92", "#8b2e24"],
-   "dach": ["#8a4f3c", "#94604a", "#7a5444", "#6f6d6b"],
+   "mitte": [
+    47.2,
+    8.27
+   ],
+   "radius": 6000,
+   "wand": [
+    "#f1eee8",
+    "#ebe5d7",
+    "#efe6cc",
+    "#e3e0d9",
+    "#e7d3c3",
+    "#ead9b8",
+    "#d8d4ca"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a4f3c",
+    "#94604a",
+    "#7a5444",
+    "#6f6d6b"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "putz", "riegel"],
-    "holzhaus": ["holz_hell", "holz_hell", "putz", "riegel"]
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz",
+     "riegel"
+    ]
    },
    "merkmale": [
     "Bauerndörfer am Baldegger- und Hallwilersee, hell verputzt",
-    "gegen den Aargau hin einzelne Riegelbauten",
-    "Schloss Heidegg über Gelfingen"
+    "gegen den Aargau hin einzelne Riegelbauten (sicherheit tief)",
+    "Schloss Heidegg über Gelfingen: hoher hell verputzter Wohnturm mit Walmdach"
    ]
   },
   {
    "id": "lu_rigi_seite",
    "name": "Rigi-Seite (Weggis, Vitznau, Greppen)",
-   "mitte": [47.025, 8.45],
+   "mitte": [
+    47.025,
+    8.45
+   ],
    "radius": 4500,
-   "wand": ["#f1eee8", "#ece6d8", "#efe3c4", "#e8d6b8", "#e9d2c6", "#e3e0d9", "#dcc79a", "#d8d4ca"],
-   "holz": ["#7a5a40", "#8f6a48", "#6b4f3a", "#a37a52"],
-   "laeden": ["#4f6b4a", "#8a8f92", "#3f5a3a", "#8b2e24"],
-   "dach": ["#7a5444", "#8a4f3c", "#5d5c5e", "#6f6d6b", "#94604a"],
+   "wand": [
+    "#f1eee8",
+    "#ece6d8",
+    "#efe3c4",
+    "#e8d6b8",
+    "#e9d2c6",
+    "#e3e0d9",
+    "#dcc79a",
+    "#d8d4ca"
+   ],
+   "holz": [
+    "#7a5a40",
+    "#8f6a48",
+    "#6b4f3a",
+    "#a37a52"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5444",
+    "#8a4f3c",
+    "#5d5c5e",
+    "#6f6d6b",
+    "#94604a"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz", "chalet"],
-    "altstadt": ["hotel", "putz", "putz"],
-    "holzhaus": ["chalet", "chalet", "holz_hell"],
-    "buero": ["hotel", "buero"]
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "chalet"
+    ],
+    "altstadt": [
+     "hotel",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "chalet",
+     "chalet",
+     "holz_hell"
+    ],
+    "buero": [
+     "hotel",
+     "buero"
+    ]
    },
    "merkmale": [
-    "Ferienorte am Vierwaldstättersee: Seehotels der Belle Époque, Villen, Chalets",
+    "Ferienorte am Vierwaldstättersee: Seehotels der Belle Époque, Villen, weisse und crèmefarbene Häuser, Chalets",
+    "Pfarrkirche Weggis weiss mit rotbraunem Spitzhelm",
     "Hänge der Rigi mit Ferienhäusern und Holzchalets"
    ]
   },
   {
    "id": "lu_agglomeration",
    "name": "Agglomeration Luzern (Emmen, Kriens, Horw, Ebikon, Littau)",
-   "mitte": [47.055, 8.30],
+   "mitte": [
+    47.055,
+    8.3
+   ],
    "radius": 4500,
-   "wand": ["#ebe8e1", "#e2dccf", "#e6d9bf", "#d9d6ce", "#ead6c6", "#efe9dc", "#d6dad5", "#e3cfa6"],
-   "laeden": ["#4f6b55", "#8a9499", "#6b5a4a"],
-   "dach": ["#7b5446", "#6c6a6a", "#8a5a47", "#5d5c5e"],
+   "wand": [
+    "#ebe8e1",
+    "#e2dccf",
+    "#e6d9bf",
+    "#d9d6ce",
+    "#ead6c6",
+    "#efe9dc",
+    "#d6dad5",
+    "#e3cfa6"
+   ],
+   "laeden": [
+    "#4f6b55",
+    "#8a9499",
+    "#6b5a4a"
+   ],
+   "dach": [
+    "#7b5446",
+    "#6c6a6a",
+    "#8a5a47",
+    "#5d5c5e"
+   ],
    "fassaden": {
-    "altes_wohnhaus": ["putz", "putz_glatt"],
+    "altes_wohnhaus": [
+     "putz",
+     "putz_glatt"
+    ],
     "altstadt": "putz",
-    "holzhaus": ["putz", "putz", "holz_hell"]
+    "holzhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ]
    },
    "merkmale": [
     "Vororte mit Wohnblöcken, Arbeiterhäusern und Industrie (Emmenbrücke)",
@@ -226,10 +500,207 @@
    ]
   }
  ],
- "wahrzeichen": [],
+ "wahrzeichen": [
+  {
+   "name": "Rathaus Sursee",
+   "lat": 47.172745,
+   "lon": 8.10936,
+   "kgs": 3899,
+   "fassade": "altstadt",
+   "wand": "#dcd3c1",
+   "laeden": null,
+   "dach": "#7d4b3c",
+   "notiz": "spätgotisches Rathaus (16. Jh.) mit Treppengiebeln, hell beigegrau verputzt, Fenstergewände aus grauem Sandstein, Sonnenuhr, Treppenturm mit roter Zwiebelhaube",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Sursee_LU.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadtkirche St. Georg Sursee",
+   "lat": 47.173229,
+   "lon": 8.10922,
+   "fassade": "kirche",
+   "wand": "#eeebe3",
+   "laeden": null,
+   "dach": "#7a4a3b",
+   "notiz": "barocke Stadtkirche auf dem höchsten Punkt der Altstadt, weiss verputzt, Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_LU-20-24.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Untertor Sursee",
+   "lat": 47.17253,
+   "lon": 8.10799,
+   "fassade": "putz_glatt",
+   "wand": "#ece8df",
+   "laeden": null,
+   "dach": "#8a4f3c",
+   "notiz": "weiss verputzter Torturm mit steilem rotbraunem Spitzhelm, davor das Schützenhaus mit Riegelwerk, rot-weiss geflammten Läden und Bogenhalle",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Sursee-Schuetzenhaus-Untertor.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Landvogteischloss Willisau",
+   "lat": 47.119322,
+   "lon": 7.990539,
+   "kgs": 3920,
+   "fassade": "putz_glatt",
+   "wand": "#ede9df",
+   "laeden": null,
+   "dach": "#7a4a35",
+   "notiz": "barockes Landvogteischloss (Ende 17. Jh.), hoher weisser Baukörper mit Walmdach und Dachreiter mit rotem Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03920_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Peter und Paul Willisau",
+   "lat": 47.11995,
+   "lon": 7.989955,
+   "kgs": 3919,
+   "fassade": "kirche",
+   "wand": "#efece5",
+   "laeden": null,
+   "dach": "#8c5a42",
+   "notiz": "weisse klassizistische Kirche, heller Turm mit rotbrauner Haube, dahinter alter Glockenturm mit dunklem Obergeschoss und grünem Helm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03919_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Heiligblutkapelle Willisau",
+   "lat": 47.120336,
+   "lon": 7.988737,
+   "kgs": 3921,
+   "fassade": "kirche",
+   "wand": "#efece5",
+   "laeden": null,
+   "dach": "#8a5642",
+   "notiz": "barocke Wallfahrtskapelle beim Obertor, weiss, Dachreiter mit rotem Uhrgeschoss und Spitzhelm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03921_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Willisau",
+   "lat": 47.120536,
+   "lon": 7.991159,
+   "fassade": "altstadt",
+   "wand": "#ece4cf",
+   "laeden": null,
+   "dach": "#7d4b3c",
+   "notiz": "Rathaus an der Hauptgasse (heute auch Theater), hell verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_LU-25-37.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rathaus Sempach",
+   "lat": 47.135879,
+   "lon": 8.191195,
+   "kgs": 3896,
+   "fassade": "riegel",
+   "wand": "#9a3a2e",
+   "laeden": "#4f6b4a",
+   "dach": "#5e4a3e",
+   "notiz": "Rathaus (Ende 15./Anfang 16. Jh.), Fachwerkfassade (1. Stock 17. Jh., Obergeschoss mit Dacherker 19. Jh.) ochsenblutrot gestrichen, weisse Fensterrahmen, grüne Läden, Erdgeschoss aus Bruchstein",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03896_0002.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hexenturm Sempach",
+   "lat": 47.135305,
+   "lon": 8.193187,
+   "fassade": "stein",
+   "wand": "#b0a590",
+   "laeden": null,
+   "dach": "#9a9080",
+   "notiz": "quadratischer Eckturm der Stadtbefestigung (13./14. Jh.) aus grau-beigem Quader- und Bruchstein, Zinnenkranz, kein Dach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hexenturm_in_Sempach_IMG_4505.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stadtkirche St. Stephan Sempach",
+   "lat": 47.136994,
+   "lon": 8.191825,
+   "fassade": "kirche",
+   "wand": "#eeebe3",
+   "laeden": null,
+   "dach": "#7a5040",
+   "notiz": "klassizistische Pfarrkirche (1831, restauriert 2000), weiss verputzt, davor Kaplanei und Löwendenkmal",
+   "foto": "https://commons.wikimedia.org/wiki/File:Picswiss_LU-23-39.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Pfarrkirche St. Mauritius Ruswil",
+   "lat": 47.084976,
+   "lon": 8.126548,
+   "kgs": 3875,
+   "fassade": "kirche",
+   "wand": "#ece6d6",
+   "laeden": null,
+   "dach": "#7e5a3e",
+   "notiz": "spätbarocke Pfarrkirche, eine der grössten Landkirchen im Kanton, weiss mit hellen Pilastern, hoher Turm mit dunkler mehrfach geschweifter Zwiebelhaube",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03875_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Jakob Escholzmatt",
+   "lat": 46.913873,
+   "lon": 7.934992,
+   "fassade": "kirche",
+   "wand": "#ece9e3",
+   "laeden": null,
+   "dach": "#5d5f63",
+   "notiz": "grosse neugotische Pfarrkirche, hell verputzt mit Masswerkfenstern und Rosette, Frontturm mit schlankem dunklem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Escholzmatt-Preghejo_149.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche Schüpfheim",
+   "lat": 46.953078,
+   "lon": 8.019595,
+   "fassade": "kirche",
+   "wand": "#efebe3",
+   "laeden": null,
+   "dach": "#8a5040",
+   "notiz": "weisse klassizistische Pfarrkirche, Turm mit sehr hohem schwarzgrauem Spitzhelm, rotbraunes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:LU-Schuepfheim-Kath-Kirche.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Pfarrkirche St. Martin Hochdorf",
+   "lat": 47.167,
+   "lon": 8.292982,
+   "fassade": "kirche",
+   "wand": "#efebe3",
+   "laeden": null,
+   "dach": "#7a5a4a",
+   "notiz": "barocke Pfarrkirche auf dem Kirchhügel, weisse geschweifte Giebelfront, Turm mit dunklem Spitzhelm, daneben Bau mit Treppengiebel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pfarrkirche-St.-Martin_Hochdorf-LU.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schloss Schauensee Kriens",
+   "lat": 47.02742,
+   "lon": 8.28134,
+   "fassade": "putz",
+   "wand": "#f2ead6",
+   "laeden": "#55595c",
+   "dach": "#8a4f3c",
+   "notiz": "Schlössli über Kriens: Turm aus dem 13. Jh., Anlage von 1750, weiss verputzt mit gemalten Eckquadern, schwarz-gelb geflammte Läden, Turm mit rotem Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Schauensee_in_Kriens.jpg",
+   "sicherheit": "hoch"
+  }
+ ],
  "quellen": [
   "https://de.wikipedia.org/wiki/Sursee",
   "https://de.wikipedia.org/wiki/Willisau",
-  "https://de.wikipedia.org/wiki/Sempach"
+  "https://de.wikipedia.org/wiki/Sempach",
+  "https://de.wikipedia.org/wiki/Escholzmatt",
+  "https://de.wikipedia.org/wiki/Ruswil",
+  "https://de.wikipedia.org/wiki/Schloss_Schauensee",
+  "https://www.babs.admin.ch/de/kgs-inventar (KGS 3671, 3702, 3851, 3855, 3874, 3875, 3883, 3896, 3899-3901, 3919-3921)",
+  "https://commons.wikimedia.org/wiki/File:Rathaus_Sursee_LU.jpg",
+  "https://commons.wikimedia.org/wiki/File:B-Sursee-Schuetzenhaus-Untertor.jpg",
+  "https://commons.wikimedia.org/wiki/File:20100819_Sursee_016.jpg",
+  "https://commons.wikimedia.org/wiki/File:Weggis2002.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schuepfheim_entlebuch_02.JPG",
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Entlebuch_01.JPG"
  ]
 }

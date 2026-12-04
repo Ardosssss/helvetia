@@ -80,7 +80,9 @@ for f in files:
         w = f'{rel} bereiche[{i}] {b.get("id", "")}'
         m = b.get('mitte'); r = b.get('radius')
         if not (isinstance(m, list) and len(m) == 2 and 45.7 < m[0] < 47.9 and 5.9 < m[1] < 10.6 and isinstance(r, (int, float)) and 30 <= r <= 30000): warn.append(f'{w}: mitte/radius ungueltig'); continue
-        bereiche.append(profil(b, w) | {'kanton': kt, 'x': round(wx(m[1]), 1), 'z': round(wz(m[0]), 1), 'r': round(float(r), 1), 'quelle': rel})
+        e = profil(b, w) | {'kanton': kt, 'x': round(wx(m[1]), 1), 'z': round(wz(m[0]), 1), 'r': round(float(r), 1), 'quelle': rel}
+        if '/kantone/' in f.replace('\\', '/'): e['nk'] = 1          # Bereiche aus Kantonsdateien gelten nur im eigenen Kanton
+        bereiche.append(e)
     for i, l in enumerate(d.get('wahrzeichen') or []):
         w = f'{rel} wahrzeichen[{i}] {l.get("name", "")}'
         if not (isinstance(l.get('lat'), (int, float)) and isinstance(l.get('lon'), (int, float))): warn.append(f'{w}: Koordinate fehlt'); continue

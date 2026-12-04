@@ -1,0 +1,703 @@
+{
+ "id": "sg",
+ "name": "St. Gallen",
+ "kanton": "SG",
+ "profil": {
+  "wand": [
+   "#f1eee6",
+   "#ebe4d3",
+   "#e6dcc4",
+   "#dedbd2",
+   "#ede0bd",
+   "#e7d3c6",
+   "#a8786a",
+   "#d4cfc2",
+   "#c9c2b2"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#3f5a3a",
+   "#8b2e24",
+   "#7a8a96"
+  ],
+  "dach": [
+   "#8a4a35",
+   "#94604a",
+   "#7a5444",
+   "#7d8286",
+   "#6a5c56"
+  ],
+  "holz": [
+   "#8a6a4c",
+   "#7a4f42",
+   "#74573e",
+   "#9a7b58"
+  ],
+  "stein": [
+   "#cfc8b8",
+   "#bdb6a6",
+   "#c8c0ae"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "riegel",
+    "schindel"
+   ],
+   "altstadt": [
+    "putz",
+    "altstadt",
+    "riegel"
+   ],
+   "holzhaus": [
+    "riegel",
+    "schindel",
+    "schindel",
+    "holz_hell"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Fürstenland, Rheintal und Linthgebiet: viele Riegelbauten (weiss, rotbraune Balken) wie im Thurgau",
+   "Bauernhäuser mit Schindel- oder Täferschirm, hell gestrichen oder rotbraun, lange Fensterreihen",
+   "weiss bis cremefarben verputzte Häuser mit grünen oder roten Läden",
+   "steile Satteldächer, rote Biberschwanzziegel, im Berggebiet Eternit",
+   "Textilindustrie: Stickereifabriken des 19./20. Jh."
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "sg_altstadt",
+   "name": "Altstadt St. Gallen",
+   "mitte": [
+    47.4243,
+    9.3765
+   ],
+   "radius": 400,
+   "wand": [
+    "#efe9dc",
+    "#ead8b4",
+    "#e3c3ae",
+    "#dfe0d3",
+    "#e9d0a4",
+    "#d5dccd",
+    "#efe2c8",
+    "#c9d3d6",
+    "#e6bfa5"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8a5a46",
+    "#7a5a4c",
+    "#6f5f58",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "bemalt"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Erkerstadt: über 100 kunstvoll geschnitzte und bemalte Erker (Pelikan, Kamel, Greif)",
+    "schmale 4- bis 5-geschossige Bürgerhäuser mit Ladengeschoss in Gallusstrasse, Spisergasse, Multergasse",
+    "Pastellputz: weiss, ocker, rosa, hellgrün, hellblau",
+    "Stiftsbezirk (UNESCO) mit barocker Kathedrale"
+   ]
+  },
+  {
+   "id": "sg_stadt",
+   "name": "Stadt St. Gallen (Quartiere der Stickereiblüte)",
+   "mitte": [
+    47.428,
+    9.375
+   ],
+   "radius": 2000,
+   "wand": [
+    "#ebe6da",
+    "#e3dac6",
+    "#d9cfba",
+    "#e8dcc0",
+    "#d7d4cb",
+    "#e2cdb9",
+    "#cfc7b4"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#7a8a96",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7a5a4c",
+    "#8a5a46",
+    "#6f6b68",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "gruenderzeit",
+     "putz",
+     "putz"
+    ],
+    "altstadt": "gruenderzeit",
+    "holzhaus": [
+     "putz",
+     "schindel"
+    ],
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": [
+     "industrie",
+     "fabrik"
+    ],
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Stickereipaläste und Geschäftshäuser 1890-1914 rund um Bahnhof und St. Leonhard (Jugendstil, Sandstein)",
+    "Villen am Rosenberg, Mehrfamilienhäuser der Gründerzeit",
+    "Stadt in engem Hochtal, Quartiere an den Hängen"
+   ]
+  },
+  {
+   "id": "sg_wil_altstadt",
+   "name": "Altstadt Wil (Hofberg)",
+   "mitte": [
+    47.4669,
+    9.0492
+   ],
+   "radius": 220,
+   "wand": [
+    "#efe9dc",
+    "#e8d6b0",
+    "#e2c8b8",
+    "#dcdcd2",
+    "#ebdfc4",
+    "#d2d9c8"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8a5a46",
+    "#7a5a4c",
+    "#94705e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "altstadt",
+     "riegel"
+    ],
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "riegel"
+    ],
+    "holzhaus": "riegel",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "scheune": "riegel"
+   },
+   "merkmale": [
+    "äbtische Residenzstadt auf dem Hügel, Hof zu Wil",
+    "Marktgasse mit giebelständigen, farbig verputzten Häusern, einzelne Riegelbauten"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sg_rapperswil_altstadt",
+   "name": "Altstadt Rapperswil",
+   "mitte": [
+    47.2266,
+    8.8164
+   ],
+   "radius": 250,
+   "wand": [
+    "#efe9dc",
+    "#ead9b5",
+    "#e6c9b5",
+    "#d9dccf",
+    "#efe0c6",
+    "#cfd8d8",
+    "#e3c08f"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#6a5a52",
+    "#7a5a4c",
+    "#8a5a46",
+    "#5f5a56"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": [
+     "altstadt",
+     "altstadt",
+     "laube"
+    ],
+    "holzhaus": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Rosenstadt am Zürichsee unter dem Schloss",
+    "Hauptplatz und Marktgasse mit Arkaden, pastellfarbene Bürgerhäuser"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sg_obertoggenburg",
+   "name": "Obertoggenburg (Wildhaus, Unterwasser, Alt St. Johann, Nesslau)",
+   "mitte": [
+    47.215,
+    9.28
+   ],
+   "radius": 6500,
+   "wand": [
+    "#9a6a58",
+    "#a8786a",
+    "#e9e3d3",
+    "#8a5c4c",
+    "#f0ece2",
+    "#b4aea2",
+    "#6e4a3c"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#7d8286",
+    "#6e6a66",
+    "#8a5a46",
+    "#5f5a56"
+   ],
+   "holz": [
+    "#7a4f42",
+    "#6e4a3c",
+    "#5e4434"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz"
+    ],
+    "altstadt": [
+     "schindel",
+     "putz"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_dunkel",
+     "holz_hell"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Toggenburger Haus: Holzbau mit Schindel- oder Täferschirm, meist rotbraun, weisse Fenstereinfassungen",
+    "lange Fensterreihen mit Klebedächlein, Giebel talwärts",
+    "alte Blockbauten dunkel verwittert (Zwingli-Geburtshaus Wildhaus)",
+    "Streusiedlung mit Ställen, Eternit- und Blechdächer"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sg_toggenburg",
+   "name": "Mittel- und Neutoggenburg (Wattwil, Lichtensteig, Ebnat-Kappel, Bütschwil, Neckertal)",
+   "mitte": [
+    47.31,
+    9.1
+   ],
+   "radius": 7500,
+   "wand": [
+    "#e9e3d3",
+    "#9a6a58",
+    "#f0ece2",
+    "#a8786a",
+    "#d8d0bc",
+    "#b4aea2",
+    "#e6dcc4"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#3f5a3a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a5a46",
+    "#6e6a66",
+    "#94604a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "schindel",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "altstadt",
+     "schindel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "riegel",
+     "holz_hell"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Toggenburger Häuser mit Schindel- oder Täferschirm, rotbraun oder hell gestrichen, Fensterreihen",
+    "Textildörfer mit Fabrikantenvillen und Kosthäusern (Wattwil, Ebnat-Kappel)",
+    "Städtchen Lichtensteig mit Bürgerhäusern"
+   ],
+   "holz": [
+    "#7a4f42",
+    "#8a6a4c",
+    "#6e4a3c"
+   ]
+  },
+  {
+   "id": "sg_sarganserland",
+   "name": "Sarganserland und Walensee (Sargans, Mels, Flums, Walenstadt)",
+   "mitte": [
+    47.07,
+    9.38
+   ],
+   "radius": 8000,
+   "wand": [
+    "#efebe2",
+    "#e6dfcf",
+    "#dcd5c4",
+    "#cfc7b5",
+    "#ebe0c4",
+    "#6b5440"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#7d8286",
+    "#8a5a46",
+    "#6e6a66",
+    "#94705e"
+   ],
+   "holz": [
+    "#6b5440",
+    "#5e4634",
+    "#7a6048"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel",
+     "putz"
+    ],
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "weiss verputzte Steinhäuser mit Satteldach, Bündner Einfluss",
+    "Holzhäuser (Strickbau) dunkel verwittert, in Seitentälern",
+    "Burgen und Schlösser (Sargans) über den Dörfern"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "sg_werdenberg",
+   "name": "Städtchen Werdenberg",
+   "mitte": [
+    47.1681,
+    9.4627
+   ],
+   "radius": 110,
+   "wand": [
+    "#7b4a36",
+    "#ece8de",
+    "#6a4030",
+    "#e3dccb",
+    "#89684e"
+   ],
+   "laeden": [
+    "#8b2e24",
+    "#4f6b4a",
+    "#e9e7e0"
+   ],
+   "dach": [
+    "#7a5a4c",
+    "#6f5f58",
+    "#8a5a46"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "holzhaus": "holz_dunkel",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "kleinste Stadt der Schweiz: Holzhäuser des 16.-18. Jh. am Seeufer unter dem Schloss",
+    "rotbraune Holzobergeschosse über weiss gekalktem Mauersockel, Schlangenhaus mit weissen Rokoko-Ornamenten"
+   ],
+   "sicherheit": "mittel",
+   "holz": [
+    "#7b4a36",
+    "#6a4030",
+    "#5e4434"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Kathedrale St. Gallen",
+   "lat": 47.423128,
+   "lon": 9.376714,
+   "kgs": 8312,
+   "fassade": "kirche",
+   "wand": "#e6e1d6",
+   "laeden": null,
+   "dach": "#8a5a48",
+   "notiz": "spätbarocke Stiftskirche 1755-1767, Schiff und Rotunde weiss verputzt mit Sandsteinpilastern, rotbraunes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stiftskirche_St._Gallen_(April_2017).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kathedrale St. Gallen, Nordturm",
+   "lat": 47.423384,
+   "lon": 9.377305,
+   "fassade": "sandstein",
+   "wand": "#cbc1b0",
+   "laeden": null,
+   "dach": "#5e7466",
+   "notiz": "Doppelturmfassade aus grau-beigem Sandstein, Zifferblätter, grüne Kupferhauben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stiftskirche_St._Gallen_(April_2017).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kathedrale St. Gallen, Südturm",
+   "lat": 47.423197,
+   "lon": 9.377385,
+   "fassade": "sandstein",
+   "wand": "#cbc1b0",
+   "laeden": null,
+   "dach": "#5e7466",
+   "notiz": "Doppelturmfassade aus grau-beigem Sandstein, Zifferblätter, grüne Kupferhauben",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stiftskirche_St._Gallen_(April_2017).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Neue Pfalz (Regierungsgebäude)",
+   "lat": 47.423742,
+   "lon": 9.378443,
+   "fassade": "putz_glatt",
+   "wand": "#e6e4de",
+   "laeden": null,
+   "dach": "#a5634a",
+   "notiz": "barocker Palast der Fürstäbte, heute Regierungssitz: weiss, graue Lisenen, Mittelrisalit mit Dreieckgiebel, rotes Ziegeldach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Neue_Pfalz_St_Gallen.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Stiftsgebäude mit Stiftsbibliothek",
+   "lat": 47.422745,
+   "lon": 9.376455,
+   "fassade": "putz_glatt",
+   "wand": "#ebe8e0",
+   "laeden": null,
+   "dach": "#8f5d4a",
+   "notiz": "barocker Klosterflügel südlich der Kathedrale, weiss verputzt, Ziegeldach (genauer Flügel unsicher)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stiftskirche_St._Gallen_(April_2017).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Reformierte Kirche St. Laurenzen",
+   "lat": 47.42435,
+   "lon": 9.376851,
+   "kgs": 8303,
+   "fassade": "kirche",
+   "wand": "#e8e2d4",
+   "laeden": null,
+   "dach": "#6e7275",
+   "notiz": "neugotisch umgebaut 1850er, weiss mit grauen Sandsteinstreben und Masswerk, gemusterte glasierte Ziegel, hoher Spitzturm",
+   "foto": "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Kirche_StLaurenzen_img6.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Waaghaus",
+   "lat": 47.426277,
+   "lon": 9.377518,
+   "fassade": "putz",
+   "wand": "#efede7",
+   "laeden": "#6f7275",
+   "dach": "#7a5a4c",
+   "notiz": "1583, weiss verputzt mit hohem Treppengiebel und Zifferblatt, graue Läden, Sitz des Stadtparlaments",
+   "foto": "https://commons.wikimedia.org/wiki/File:Waaghaus_St._Gallen_20230602_0051.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus zur Kugel (Erker)",
+   "lat": 47.425288,
+   "lon": 9.377278,
+   "fassade": "bemalt",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": "#7a5a4c",
+   "notiz": "Bürgerhaus mit prächtigem, grau und golden gefasstem Holzerker mit Figurenschmuck",
+   "foto": "https://commons.wikimedia.org/wiki/File:St_Gallen_Kugelgasse_8_Zur_Kugel_Erker_01.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum Goldenen Apfel",
+   "lat": 47.424802,
+   "lon": 9.375661,
+   "kgs": 8322,
+   "fassade": "altstadt",
+   "wand": "#cfcbc3",
+   "laeden": null,
+   "dach": "#6f5a50",
+   "notiz": "barockes Bürgerhaus, hellgrauer Verputz, Sandsteinportal mit Wappenkartusche",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08322_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hauptbahnhof St. Gallen",
+   "lat": 47.423161,
+   "lon": 9.369915,
+   "kgs": 8296,
+   "fassade": "sandstein",
+   "wand": "#cdc6b6",
+   "laeden": null,
+   "dach": "#6e6560",
+   "notiz": "neubarockes Aufnahmegebäude 1913, grau-beiger Sandstein, dunkles Walmdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof,_St._Gallen_(1Y7A2279).jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Hauptpost",
+   "lat": 47.422661,
+   "lon": 9.369711,
+   "kgs": 8297,
+   "fassade": "sandstein",
+   "wand": "#bdb5a6",
+   "laeden": null,
+   "dach": "#6a6460",
+   "notiz": "1915, grauer Naturstein mit Rundbogenarkaden und hohem Uhrturm",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08297_0011.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Geschäftshaus Washington",
+   "lat": 47.425392,
+   "lon": 9.371547,
+   "kgs": 8355,
+   "fassade": "gruenderzeit",
+   "wand": "#d9d2c3",
+   "laeden": null,
+   "dach": "#5f646a",
+   "notiz": "Stickereipalast im Neubarock, heller Sandstein, Mansarddach mit Kuppel",
+   "foto": "https://commons.wikimedia.org/wiki/File:Washingtonhaus2.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Geschäftshaus Oceanic",
+   "lat": 47.423187,
+   "lon": 9.372129,
+   "kgs": 8354,
+   "fassade": "gruenderzeit",
+   "wand": "#cdc7bb",
+   "laeden": null,
+   "dach": "#6a6662",
+   "notiz": "Jugendstil-Stickereipalast, heller Sandstein mit Ornamenten, Ladengeschoss mit Bögen",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08354_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Theater St. Gallen",
+   "lat": 47.427082,
+   "lon": 9.380225,
+   "kgs": 8995,
+   "fassade": "modern",
+   "wand": "#cfd0c8",
+   "laeden": null,
+   "dach": "#8e8f8a",
+   "notiz": "1968 von Claude Paillard, kubischer Sichtbeton, flache Dächer",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08995_0006.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Universität St. Gallen HSG",
+   "lat": 47.43161,
+   "lon": 9.374703,
+   "kgs": 8331,
+   "fassade": "buero",
+   "wand": "#c4c2ba",
+   "laeden": null,
+   "dach": "#8e8d88",
+   "notiz": "1963 von Förderer/Otto/Zwimpfer, Sichtbeton auf Stützen, Fensterbänder, Flachdach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_08331_0006.jpg",
+   "sicherheit": "hoch"
+  }
+ ],
+ "quellen": [
+  "https://commons.wikimedia.org/wiki/File:Stiftskirche_St._Gallen_(April_2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Neue_Pfalz_St_Gallen.jpg",
+  "https://commons.wikimedia.org/wiki/File:StGallen_asv2022-10_Kirche_StLaurenzen_img6.jpg",
+  "https://commons.wikimedia.org/wiki/File:Waaghaus_St._Gallen_20230602_0051.jpg",
+  "https://commons.wikimedia.org/wiki/File:St_Gallen_Kugelgasse_8_Zur_Kugel_Erker_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Bahnhof,_St._Gallen_(1Y7A2279).jpg",
+  "https://commons.wikimedia.org/wiki/File:Washingtonhaus2.jpg",
+  "https://commons.wikimedia.org/wiki/Category:Toggenburger_Haus",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8297, 8322, 8331, 8354, 8995, nur als Referenz angesehen)",
+  "https://query.wikidata.org/ (Koordinaten der Bauten in St. Gallen, Wil, Rapperswil, Werdenberg)",
+  "https://commons.wikimedia.org/wiki/File:2011-08-04_10-05-46_Switzerland_Unterwasser.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 8422 Wildhaus, 8233 Rathaus Rapperswil, 8414 Hof zu Wil, 17248 Werdenberg)"
+ ]
+}

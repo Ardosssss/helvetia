@@ -1,0 +1,651 @@
+{
+ "id": "ag",
+ "name": "Aargau",
+ "kanton": "AG",
+ "profil": {
+  "wand": [
+   "#f1eee6",
+   "#ebe4d3",
+   "#e6dcc4",
+   "#ede2bf",
+   "#dfdbd2",
+   "#e8d8c6",
+   "#d8c8a4",
+   "#cfc9bc"
+  ],
+  "laeden": [
+   "#4f6b4a",
+   "#7a8a96",
+   "#6b5040",
+   "#8b2e24"
+  ],
+  "dach": [
+   "#8f5a44",
+   "#82503d",
+   "#74584a",
+   "#9a6650",
+   "#7d8286"
+  ],
+  "holz": [
+   "#8b6a48",
+   "#7a5a3e",
+   "#9a7a56",
+   "#655040"
+  ],
+  "stein": [
+   "#d8d0bc",
+   "#c9c1ad",
+   "#bdb7ab"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "riegel"
+   ],
+   "altstadt": [
+    "altstadt",
+    "putz",
+    "putz"
+   ],
+   "holzhaus": [
+    "riegel",
+    "holz_hell",
+    "putz"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Mittelland-Kanton: weiss bis cremefarben verputzte Bauern- und Dorfhäuser mit Ziegeldächern",
+   "Riegelbauten (weiss mit rotbraunen Balken) vor allem im Osten (Surbtal, Studenland, Reusstal)",
+   "Holz- und Hochstudhäuser, frueher Strohdach, im Suhren-, Wynen- und Seetal",
+   "verputzte Jurahäuser mit Steingiebeln im Fricktal und am Bözberg",
+   "viele kleine Altstädte (Aarau, Baden, Lenzburg, Zofingen, Bremgarten, Brugg, Rheinfelden)",
+   "grüne, graue oder braune Läden; viel Industrie und Agglomeration entlang Aare und Limmat"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "ag_aarau_altstadt",
+   "name": "Altstadt Aarau",
+   "mitte": [
+    47.3929,
+    8.0441
+   ],
+   "radius": 260,
+   "wand": [
+    "#efe9dc",
+    "#f2efe7",
+    "#ecdcb4",
+    "#e6c9a8",
+    "#c9d3d8",
+    "#dcc79a",
+    "#e3d2c8",
+    "#d9d6c8",
+    "#b85a4a"
+   ],
+   "laeden": [
+    "#7a8a96",
+    "#8a8f92",
+    "#4f6b4a",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8a5240",
+    "#7e5a4c",
+    "#6f5a50",
+    "#94604a",
+    "#5e5450"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Stadt der schönen Giebel: bemalte Dachuntersichten (Ründen) unter weit vorkragenden Dächern",
+    "schmale 3- bis 5-geschossige Gassenhäuser an Rathausgasse, Kronengasse, Pelzgasse",
+    "Verputz weiss, crème, ocker, lachs; graue Kalkstein-Fenstergewände",
+    "Halde: Häuserzeile über der Aare, Stadtkirche und Turm Rore am Westrand",
+    "rotbraune Biberschwanzdächer, Oberer Turm als Stadtzeichen",
+    "graue und grau-blaue Läden; einzelne bemalte Fassaden (Rathausgasse 22, rot mit weissem Dekor)",
+    "Haus zum Erker: Riegelgiebel rot unter bemalter Dachuntersicht"
+   ]
+  },
+  {
+   "id": "ag_aarau_stadt",
+   "name": "Aarau Vorstädte und Quartiere",
+   "mitte": [
+    47.391,
+    8.048
+   ],
+   "radius": 1600,
+   "wand": [
+    "#eeebe3",
+    "#e8e0cc",
+    "#e2dccf",
+    "#ece0bc",
+    "#e6d2c4",
+    "#dcdcd6",
+    "#d8d0bc"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#7f9478"
+   ],
+   "dach": [
+    "#8a5a48",
+    "#7a6258",
+    "#7d8286",
+    "#94705e",
+    "#6f5f5a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": "gruenderzeit",
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": "buero",
+    "industrie": "industrie",
+    "modernes_haus": "modern",
+    "scheune": "putz_glatt"
+   },
+   "merkmale": [
+    "klassizistische Reihenhäuser der Laurenzenvorstadt, Regierungsviertel am Aargauerplatz",
+    "Villen und Stadthäuser um 1900 an Bahnhofstrasse, Zelgli und Gönhard",
+    "Wohnhochhäuser der Telli (1970er) an der Aare",
+    "Bahnhof mit grosser Uhr, Bürobauten an der Bahnhofstrasse"
+   ]
+  },
+  {
+   "id": "ag_baden_altstadt",
+   "name": "Altstadt Baden",
+   "mitte": [
+    47.4737,
+    8.308
+   ],
+   "radius": 230,
+   "wand": [
+    "#efe9dc",
+    "#ecdcb4",
+    "#e6cbb0",
+    "#f2efe7",
+    "#d9d6c8",
+    "#e8d6c0",
+    "#d6c19a"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8a5240",
+    "#7e5a4c",
+    "#6f5a50",
+    "#94604a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": "altstadt",
+    "altstadt": "altstadt",
+    "wohnblock": "altstadt",
+    "buero": "altstadt",
+    "holzhaus": "altstadt",
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "altstadt"
+   },
+   "merkmale": [
+    "Altstadt am Limmatbogen mit Stadtturm, Holzbrücke und Landvogteischloss",
+    "farbige Gassenhäuser an Weite Gasse, Mittlere Gasse und Kirchplatz",
+    "Ruine Stein über der Stadt"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ag_ost_riegel",
+   "name": "Surbtal, Studenland und Zurzibiet",
+   "mitte": [
+    47.565,
+    8.3
+   ],
+   "radius": 9500,
+   "wand": [
+    "#f2efe7",
+    "#ebe4d3",
+    "#e8dcc4",
+    "#dedad0",
+    "#ecdfb5"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b5040",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8f5a44",
+    "#9a6650",
+    "#82503d",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "riegel",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "riegel",
+     "riegel",
+     "riegel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "viele Riegelhäuser: weisser Putz, rotbraune bis dunkelbraune Balken",
+    "Weinbaudörfer (Tegerfelden, Döttingen), Flecken Zurzach und Städtchen Kaiserstuhl",
+    "Judendörfer Endingen und Lengnau mit Synagogen"
+   ],
+   "holz": [
+    "#7a4a36",
+    "#6e4a3a",
+    "#5e4436"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ag_fricktal",
+   "name": "Fricktal",
+   "mitte": [
+    47.525,
+    7.93
+   ],
+   "radius": 14000,
+   "wand": [
+    "#f1eee6",
+    "#ece6d8",
+    "#e4dccb",
+    "#dedad0",
+    "#ebe0c6",
+    "#d8d0bc"
+   ],
+   "laeden": [
+    "#7a8a96",
+    "#4f6b4a",
+    "#6b5040",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#8f5a44",
+    "#82503d",
+    "#74584a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz"
+    ],
+    "holzhaus": [
+     "putz",
+     "putz",
+     "riegel"
+    ]
+   },
+   "merkmale": [
+    "Jura-Bauernhäuser: verputztes Mauerwerk, steiles Satteldach, kleine Fenster mit Steingewänden",
+    "ehemals vorderösterreichisch: barocke Kirchen und Pfarrhäuser",
+    "Rheinstädtchen Rheinfelden und Laufenburg mit farbigen Altstädten",
+    "Kirschbäume und Reben an den Jurahängen"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ag_freiamt",
+   "name": "Freiamt und Reusstal",
+   "mitte": [
+    47.31,
+    8.33
+   ],
+   "radius": 11000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#e6dcc4",
+    "#5e4636",
+    "#dfdbd2",
+    "#ede2bf"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b5040",
+    "#8b2e24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8f5a44",
+    "#82503d",
+    "#74584a",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_dunkel",
+     "riegel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "katholisches Freiamt: Kloster Muri, barocke Kirchen und Kapellen",
+    "Bauernhäuser verputzt oder aus dunkelbraunem Holz mit Klebdächern, Riegelgiebel (Villmergen), Riegelbauten im Reusstal",
+    "Altstadt Bremgarten an der Reussschlaufe, Strohindustrie in Wohlen"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ag_suhren_wynental",
+   "name": "Suhrental, Wynental und Seetal",
+   "mitte": [
+    47.29,
+    8.13
+   ],
+   "radius": 10000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#9a7a56",
+    "#8b6a48",
+    "#e6dcc4",
+    "#dfdbd2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b5040",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#8f5a44",
+    "#82503d",
+    "#74584a",
+    "#7d8286",
+    "#9a8a6a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz",
+     "riegel"
+    ]
+   },
+   "merkmale": [
+    "Hochstud- und Ständerbauten aus Holz, früher Strohdach (Muhen, Kölliken, Leimbach)",
+    "grosse Walmdächer mit tief heruntergezogenen Traufen",
+    "Schloss Hallwyl am Hallwilersee, Industriedörfer (Tabak, Stumpen) im Wynental",
+    "Holzwände teils ochsenblutrot gestrichen (Strohdachhaus Kölliken), sonst grau verwittert"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "ag_wiggertal",
+   "name": "Zofingen und Wiggertal",
+   "mitte": [
+    47.275,
+    7.93
+   ],
+   "radius": 8000,
+   "wand": [
+    "#f1eee6",
+    "#ebe4d3",
+    "#9a7a56",
+    "#e6dcc4",
+    "#8b6a48",
+    "#dfdbd2"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#6b5040",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#8f5a44",
+    "#82503d",
+    "#7d8286",
+    "#74584a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "bernisch geprägt (bis 1798 Berner Aargau): Bauernhäuser mit Ründi und Walmdach",
+    "barocke Altstadt Zofingen mit Thutplatz, Festung Aarburg über der Aare",
+    "Industrie und Logistik im Wiggertal (Oftringen, Rothrist)"
+   ],
+   "sicherheit": "mittel"
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Reformierte Stadtkirche Aarau",
+   "lat": 47.392645,
+   "lon": 8.042648,
+   "kgs": 23,
+   "fassade": "kirche",
+   "wand": "#eeece6",
+   "laeden": null,
+   "dach": "#6a5a50",
+   "notiz": "spätgotisch (1471-78), weiss verputzt mit hohen Masswerkfenstern, Turm mit Uhr und barockem Helm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stadtkirche_Aarau.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Aarau mit Turm Rore",
+   "lat": 47.393363,
+   "lon": 8.043052,
+   "fassade": "putz",
+   "wand": "#f2f0ec",
+   "laeden": "#6a7a92",
+   "dach": "#6e5a50",
+   "notiz": "weisser Bau mit grau-blauen Läden, geschweifter Stufengiebel mit Uhr; im Kern der mittelalterliche Turm Rore",
+   "foto": "https://commons.wikimedia.org/wiki/File:RathausAarau01.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Oberer Turm",
+   "lat": 47.391901,
+   "lon": 8.044453,
+   "fassade": "stein",
+   "wand": "#b5aea0",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "Torturm der Altstadt (13. Jh.), Kalksteinquader, grosses blau-goldenes Zifferblatt, hoher Spitzhelm",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_-_Fassaden_an_der_Rathausgasse_%26_Obererturm_(2017).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Schlössli Aarau (Stadtmuseum)",
+   "lat": 47.394393,
+   "lon": 8.045319,
+   "fassade": "stein",
+   "wand": "#8a877c",
+   "laeden": null,
+   "dach": "#6e5444",
+   "notiz": "Wohnturm um 1240 aus grob behauenen Findlingen und Kalkstein, Walmdach; Anbauten hell verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schl%C3%B6ssli_Aarau.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Regierungsgebäude",
+   "lat": 47.390145,
+   "lon": 8.045389,
+   "kgs": 5,
+   "fassade": "putz_glatt",
+   "wand": "#eeeeea",
+   "laeden": null,
+   "dach": "#6a5448",
+   "notiz": "barocker/klassizistischer Bau, weiss verputzt mit grauen Steingewänden, Mansarddach mit Lukarnen, Freitreppe",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00005_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Grossratsgebäude",
+   "lat": 47.389599,
+   "lon": 8.045631,
+   "kgs": 9386,
+   "fassade": "putz_glatt",
+   "wand": "#ece8dc",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "klassizistischer Bau 1826-28 mit Säulenportikus, hell verputzt",
+   "foto": null,
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Aargauer Kunsthaus",
+   "lat": 47.390015,
+   "lon": 8.044754,
+   "fassade": "buero",
+   "wand": "#a9b8b0",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Museumsbau 1959 mit Erweiterung von Herzog & de Meuron (2003), grünliche Glasfassade, Flachdach",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aargauer_Kunsthaus_1.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus mit Gewerbelokal (Rathausgasse 22)",
+   "lat": 47.392393,
+   "lon": 8.043902,
+   "kgs": 16059,
+   "fassade": "bemalt",
+   "wand": "#b85a4a",
+   "laeden": null,
+   "dach": "#7e5a4c",
+   "notiz": "Gassenhaus 1641, rote Fassade mit weisser Dekorationsmalerei um die Fensterreihen, bemalte Dachuntersicht",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_-_Fassaden_an_der_Rathausgasse_%26_Obererturm_(2017).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus zum Erker",
+   "lat": 47.392725,
+   "lon": 8.043432,
+   "kgs": 9115,
+   "fassade": "bemalt",
+   "wand": "#d6ccb6",
+   "laeden": null,
+   "dach": "#7e5a4c",
+   "notiz": "Bürgerhaus Rathausgasse 10: beige-grau verputzt, gelbe Sandsteingewände, Eckerker, Giebel mit rotem Riegelwerk und bemalter Dachuntersicht (Medaillons)",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09115_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Restaurant Zunftstube",
+   "lat": 47.392454,
+   "lon": 8.044865,
+   "kgs": 9387,
+   "fassade": "altstadt",
+   "wand": "#eeede8",
+   "laeden": null,
+   "dach": "#7e5a4c",
+   "notiz": "Altstadthaus Pelzgasse 19, weiss verputzt, 5 Geschosse, graue Fenstergewände mit Dreiecksgiebeln, ohne Läden; 1803-1819 Sitz der Stadtbehörden",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09387_0003.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Alte Kantonsschule (Albert-Einstein-Haus)",
+   "lat": 47.393387,
+   "lon": 8.053159,
+   "kgs": 7,
+   "fassade": "sandstein",
+   "wand": "#c8ae84",
+   "laeden": null,
+   "dach": "#8a4a35",
+   "notiz": "Neurenaissance-Bau (1890er) aus ockergelbem Sandstein mit Rundbogenfenstern und Uhrtürmchen, rotes Ziegeldach; Einsteins Schule 1895/96",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00007_0001.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Bahnhof Aarau",
+   "lat": 47.391384,
+   "lon": 8.05099,
+   "fassade": "buero",
+   "wand": "#d8d6d0",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Neubau (2010-14) mit heller Fassade und grosser Bahnhofuhr, Flachdach",
+   "foto": null,
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Katholische Kirche St. Peter und Paul",
+   "lat": 47.393297,
+   "lon": 8.050362,
+   "fassade": "kirche",
+   "wand": "#e6e0d4",
+   "laeden": null,
+   "dach": "#6e5a50",
+   "notiz": "katholische Stadtkirche an der Laurenzenvorstadt mit hohem Turm, hell verputzt",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_StPeterundPaul.jpg",
+   "sicherheit": "tief"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Aarau",
+  "https://de.wikipedia.org/wiki/Rathaus_Aarau",
+  "https://de.wikipedia.org/wiki/Schl%C3%B6ssli_Aarau",
+  "https://commons.wikimedia.org/wiki/File:Aarau_-_Fassaden_an_der_Rathausgasse_%26_Obererturm_(2017).jpg",
+  "https://commons.wikimedia.org/wiki/File:Stadtkirche_Aarau.jpg",
+  "https://commons.wikimedia.org/wiki/File:RathausAarau01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Schl%C3%B6ssli_Aarau.JPG",
+  "https://commons.wikimedia.org/wiki/File:Aarau_Altstadt_Kirche_8941.jpg",
+  "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos 5, 9864 Strohdachhaus Kölliken, 9900 Bauernhaus Villmergen, 591 Herrenbauernhaus Endingen, 16895 Bauernhaus Staffelbach, 120 Herznach, 9115 Haus zum Erker, 9387 Zunftstube, 7 Alte Kantonsschule; nur als Referenz angesehen)",
+  "https://query.wikidata.org/ (Koordinaten der Bauten in Aarau)"
+ ]
+}

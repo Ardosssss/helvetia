@@ -3,17 +3,59 @@
   "name": "Zürich",
   "kanton": "ZH",
   "profil": {
-    "wand": ["#f2efe7", "#ebe4d4", "#e6dac0", "#eee2bd", "#dcd9d1", "#e8d6c8", "#d7cbb0", "#e1e4d8"],
-    "laeden": ["#4f6b4a", "#3f5a3a", "#8b2e24", "#7a8a96"],
-    "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#6e4c40", "#7d8286"],
+    "wand": [
+      "#f2efe7",
+      "#ebe4d4",
+      "#e6dac0",
+      "#eee2bd",
+      "#dcd9d1",
+      "#e8d6c8",
+      "#d7cbb0",
+      "#e1e4d8"
+    ],
+    "laeden": [
+      "#4f6b4a",
+      "#3f5a3a",
+      "#8b2e24",
+      "#7a8a96"
+    ],
+    "dach": [
+      "#8a4f3a",
+      "#9a6650",
+      "#7a5444",
+      "#6e4c40",
+      "#7d8286"
+    ],
     "fassaden": {
-      "altes_wohnhaus": ["putz", "putz", "putz", "riegel", "riegel", "putz_glatt"],
-      "altstadt": ["riegel", "riegel", "putz", "putz", "altstadt"],
-      "holzhaus": ["riegel", "riegel", "riegel", "putz", "holz_hell"],
+      "altes_wohnhaus": [
+        "putz",
+        "putz",
+        "putz",
+        "riegel",
+        "putz_glatt"
+      ],
+      "altstadt": [
+        "riegel",
+        "riegel",
+        "putz",
+        "putz",
+        "altstadt"
+      ],
+      "holzhaus": [
+        "riegel",
+        "riegel",
+        "putz",
+        "holz_hell"
+      ],
       "modernes_haus": "modern",
       "wohnblock": "wohnblock",
       "buero": "buero",
-      "industrie": ["industrie", "industrie", "industrie", "fabrik"],
+      "industrie": [
+        "industrie",
+        "industrie",
+        "industrie",
+        "fabrik"
+      ],
       "scheune": "scheune"
     },
     "merkmale": [
@@ -29,17 +71,46 @@
     {
       "id": "zh_altstadt",
       "name": "Altstadt Zürich (Niederdorf, Lindenhof, Rennweg)",
-      "mitte": [47.3718, 8.5430],
-      "radius": 520,
-      "wand": ["#efebe2", "#ebdfc6", "#ecd9a8", "#e4c2b0", "#d9d6cf", "#dcb680", "#d2d9c8", "#c9d3d8", "#e9d2b8"],
-      "laeden": ["#4f6b4a", "#3f5a3a", "#8a8f92", "#8b2e24"],
-      "dach": ["#7e5e50", "#8a6252", "#6f5a52", "#957060", "#6e6b67"],
+      "mitte": [
+        47.3721,
+        8.5432
+      ],
+      "radius": 560,
+      "wand": [
+        "#ece7dc",
+        "#e6d8c2",
+        "#ede0b8",
+        "#e5c8b8",
+        "#d8d5cd",
+        "#dcb88a",
+        "#d6c0b8",
+        "#d2d9c8",
+        "#c98f7e",
+        "#c9d1d6"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#3f5a3a",
+        "#8a8f92",
+        "#8b2e24"
+      ],
+      "dach": [
+        "#7e5e50",
+        "#8a6252",
+        "#6f5a52",
+        "#957060",
+        "#6e6b67"
+      ],
       "fassaden": {
         "altes_wohnhaus": "altstadt",
         "altstadt": "altstadt",
         "holzhaus": "altstadt",
         "wohnblock": "altstadt",
-        "buero": ["altstadt", "altstadt", "gruenderzeit"],
+        "buero": [
+          "altstadt",
+          "altstadt",
+          "gruenderzeit"
+        ],
         "modernes_haus": "modern",
         "industrie": "putz_glatt",
         "scheune": "altstadt"
@@ -54,19 +125,64 @@
     {
       "id": "zh_stadt",
       "name": "Stadt Zürich (Quartiere um die Altstadt)",
-      "mitte": [47.3780, 8.5300],
+      "mitte": [
+        47.378,
+        8.53
+      ],
       "radius": 3500,
-      "wand": ["#e7e0d0", "#d9d1bf", "#ece6d8", "#e2d3ae", "#d6d4cd", "#e3c9b6", "#cfcab9", "#d3d8c8"],
-      "laeden": ["#4f6b4a", "#7a8a96", "#3f5a3a"],
-      "dach": ["#7d5a4a", "#8a5a45", "#6f6762", "#7d8286", "#94705e"],
+      "wand": [
+        "#e7e0d0",
+        "#d9d1bf",
+        "#ece6d8",
+        "#e2d3ae",
+        "#d6d4cd",
+        "#e3c9b6",
+        "#cfcab9",
+        "#d3d8c8"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#7a8a96",
+        "#3f5a3a"
+      ],
+      "dach": [
+        "#7d5a4a",
+        "#8a5a45",
+        "#6f6762",
+        "#7d8286",
+        "#94705e"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "putz_glatt", "putz_glatt", "putz"],
-        "altstadt": ["altstadt", "putz", "riegel"],
-        "holzhaus": ["putz", "putz", "riegel"],
+        "altes_wohnhaus": [
+          "gruenderzeit",
+          "gruenderzeit",
+          "putz_glatt",
+          "putz_glatt",
+          "putz"
+        ],
+        "altstadt": [
+          "altstadt",
+          "putz",
+          "riegel"
+        ],
+        "holzhaus": [
+          "putz",
+          "putz",
+          "riegel"
+        ],
         "modernes_haus": "modern",
         "wohnblock": "wohnblock",
-        "buero": ["buero", "buero", "gruenderzeit"],
-        "industrie": ["industrie", "industrie", "backstein", "fabrik"],
+        "buero": [
+          "buero",
+          "buero",
+          "gruenderzeit"
+        ],
+        "industrie": [
+          "industrie",
+          "industrie",
+          "backstein",
+          "fabrik"
+        ],
         "scheune": "scheune"
       },
       "merkmale": [
@@ -79,17 +195,44 @@
     {
       "id": "wi_altstadt",
       "name": "Altstadt Winterthur",
-      "mitte": [47.4997, 8.7298],
+      "mitte": [
+        47.4997,
+        8.7298
+      ],
       "radius": 330,
-      "wand": ["#efebe2", "#ebdcbc", "#e8cdb8", "#e2d6b2", "#d8d6cf", "#dcbf8f", "#d6dccb", "#e6c9a8"],
-      "laeden": ["#4f6b4a", "#8b2e24", "#3f5a3a", "#8a8f92"],
-      "dach": ["#8a5a45", "#7e5e50", "#957060", "#6f5a52"],
+      "wand": [
+        "#ece7dc",
+        "#e8d7bb",
+        "#e6cbbd",
+        "#e1d4b0",
+        "#d8d5cd",
+        "#d9b48c",
+        "#d3dcc5",
+        "#c8d4dc",
+        "#c98a7e"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#8b2e24",
+        "#3f5a3a",
+        "#8a8f92"
+      ],
+      "dach": [
+        "#8a5a45",
+        "#7e5e50",
+        "#957060",
+        "#6f5a52"
+      ],
       "fassaden": {
         "altes_wohnhaus": "altstadt",
         "altstadt": "altstadt",
         "holzhaus": "altstadt",
         "wohnblock": "altstadt",
-        "buero": ["altstadt", "altstadt", "gruenderzeit"],
+        "buero": [
+          "altstadt",
+          "altstadt",
+          "gruenderzeit"
+        ],
         "modernes_haus": "modern",
         "industrie": "putz_glatt",
         "scheune": "altstadt"
@@ -103,16 +246,53 @@
     {
       "id": "wi_stadt",
       "name": "Stadt Winterthur (Gartenstadt und Industrie)",
-      "mitte": [47.5000, 8.7300],
+      "mitte": [
+        47.5,
+        8.73
+      ],
       "radius": 3000,
-      "wand": ["#efebe2", "#e9e0cc", "#e4d6b4", "#dcd9d1", "#e6d1c2", "#d6cbb2"],
-      "laeden": ["#4f6b4a", "#8b2e24", "#7a8a96"],
-      "dach": ["#8a4f3a", "#7a5444", "#9a6650", "#7d8286"],
+      "wand": [
+        "#efebe2",
+        "#e9e0cc",
+        "#e4d6b4",
+        "#dcd9d1",
+        "#e6d1c2",
+        "#d6cbb2"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#8b2e24",
+        "#7a8a96"
+      ],
+      "dach": [
+        "#8a4f3a",
+        "#7a5444",
+        "#9a6650",
+        "#7d8286"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["putz", "putz", "putz_glatt", "gruenderzeit", "riegel"],
-        "altstadt": ["riegel", "putz", "altstadt"],
-        "holzhaus": ["putz", "riegel"],
-        "industrie": ["backstein", "backstein", "fabrik", "industrie"]
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "putz_glatt",
+          "gruenderzeit",
+          "riegel"
+        ],
+        "altstadt": [
+          "riegel",
+          "putz",
+          "altstadt"
+        ],
+        "holzhaus": [
+          "putz",
+          "riegel"
+        ],
+        "industrie": [
+          "backstein",
+          "backstein",
+          "fabrik",
+          "industrie"
+        ]
       },
       "merkmale": [
         "Gartenstadt: Arbeiter- und Einfamilienhäuser mit Satteldach und Garten",
@@ -123,14 +303,44 @@
     {
       "id": "zh_weinland",
       "name": "Zürcher Weinland",
-      "mitte": [47.6050, 8.7000],
+      "mitte": [
+        47.605,
+        8.7
+      ],
       "radius": 9000,
-      "wand": ["#f3f0e8", "#ece5d6", "#e6dac0", "#ede0bb", "#dedbd3", "#e8d6c8"],
-      "laeden": ["#4f6b4a", "#8b2e24", "#3f5a3a", "#7a8a96"],
-      "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#6e4c40"],
+      "wand": [
+        "#f3f0e8",
+        "#ece5d6",
+        "#e6dac0",
+        "#ede0bb",
+        "#dedbd3",
+        "#e8d6c8"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#8b2e24",
+        "#3f5a3a",
+        "#7a8a96"
+      ],
+      "dach": [
+        "#8a4f3a",
+        "#9a6650",
+        "#7a5444",
+        "#6e4c40"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["riegel", "riegel", "putz", "putz"],
-        "altstadt": ["riegel", "riegel", "riegel", "putz"],
+        "altes_wohnhaus": [
+          "riegel",
+          "riegel",
+          "putz",
+          "putz"
+        ],
+        "altstadt": [
+          "riegel",
+          "riegel",
+          "riegel",
+          "putz"
+        ],
         "holzhaus": "riegel",
         "scheune": "scheune"
       },
@@ -143,15 +353,49 @@
     {
       "id": "zh_see",
       "name": "Zürichsee (Goldküste und linkes Ufer)",
-      "mitte": [47.2680, 8.6450],
+      "mitte": [
+        47.268,
+        8.645
+      ],
       "radius": 8000,
-      "wand": ["#f3f0e8", "#ede6d6", "#eee2bd", "#e8d6c8", "#dedbd3", "#e3dcc8"],
-      "laeden": ["#4f6b4a", "#3f5a3a", "#7a8a96", "#8b2e24"],
-      "dach": ["#8a4f3a", "#9a6650", "#7a5444", "#7d8286"],
+      "wand": [
+        "#f3f0e8",
+        "#ede6d6",
+        "#eee2bd",
+        "#e8d6c8",
+        "#dedbd3",
+        "#e3dcc8"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#3f5a3a",
+        "#7a8a96",
+        "#8b2e24"
+      ],
+      "dach": [
+        "#8a4f3a",
+        "#9a6650",
+        "#7a5444",
+        "#7d8286"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["putz", "putz", "putz", "riegel"],
-        "altstadt": ["putz", "putz", "riegel", "altstadt"],
-        "holzhaus": ["riegel", "putz", "riegel"]
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "putz",
+          "riegel"
+        ],
+        "altstadt": [
+          "putz",
+          "putz",
+          "riegel",
+          "altstadt"
+        ],
+        "holzhaus": [
+          "riegel",
+          "putz",
+          "riegel"
+        ]
       },
       "merkmale": [
         "Zürichseehäuser: hohe weisse Weinbauern- und Landhäuser mit grünen Läden und Klebdächern",
@@ -161,16 +405,55 @@
     {
       "id": "zh_oberland",
       "name": "Zürcher Oberland (Tösstal, Bachtel)",
-      "mitte": [47.3300, 8.8800],
+      "mitte": [
+        47.33,
+        8.88
+      ],
       "radius": 8000,
-      "wand": ["#f0ede6", "#e6e1d6", "#d9d5cb", "#e8dcc2", "#bfb7a8", "#a39a8c"],
-      "laeden": ["#4f6b4a", "#7a8a96", "#3f5a3a", "#8b2e24"],
-      "dach": ["#7a5444", "#8a4f3a", "#6e6b67", "#7d8286", "#5f4a40"],
+      "wand": [
+        "#f0ede6",
+        "#e6e1d6",
+        "#d9d5cb",
+        "#e8dcc2",
+        "#bfb7a8",
+        "#a39a8c"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#7a8a96",
+        "#3f5a3a",
+        "#8b2e24"
+      ],
+      "dach": [
+        "#7a5444",
+        "#8a4f3a",
+        "#6e6b67",
+        "#7d8286",
+        "#5f4a40"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["putz", "putz", "riegel", "schindel"],
-        "altstadt": ["riegel", "putz", "schindel"],
-        "holzhaus": ["schindel", "schindel", "holz_hell", "riegel"],
-        "industrie": ["fabrik", "industrie", "industrie"],
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "riegel",
+          "schindel"
+        ],
+        "altstadt": [
+          "riegel",
+          "putz",
+          "schindel"
+        ],
+        "holzhaus": [
+          "schindel",
+          "schindel",
+          "holz_hell",
+          "riegel"
+        ],
+        "industrie": [
+          "fabrik",
+          "industrie",
+          "industrie"
+        ],
         "scheune": "scheune"
       },
       "merkmale": [
@@ -180,6 +463,215 @@
       ]
     }
   ],
-  "wahrzeichen": [],
-  "quellen": []
+  "wahrzeichen": [
+    {
+      "name": "Grossmünster",
+      "lat": 47.370103,
+      "lon": 8.543981,
+      "kgs": 7864,
+      "fassade": "kirche",
+      "wand": "#c9b99f",
+      "laeden": null,
+      "dach": "#6f5a50",
+      "notiz": "romanisches Münster aus hellem Sandstein, Doppeltürme mit achteckigen Kuppelhelmen, Wahrzeichen Zürichs",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07864_0006.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Fraumünster",
+      "lat": 47.36971,
+      "lon": 8.541199,
+      "kgs": 7863,
+      "fassade": "kirche",
+      "wand": "#d3cbbb",
+      "laeden": null,
+      "dach": "#7a5444",
+      "notiz": "grau-beiger Sandstein und Verputz, schlanker Turm mit grünem Kupferhelm, braunrotes Ziegeldach, Chagall-Fenster",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07863_0004.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Kirchturm St. Peter",
+      "lat": 47.371126,
+      "lon": 8.54097,
+      "kgs": 7866,
+      "fassade": "kirche",
+      "wand": "#e6e2d8",
+      "laeden": null,
+      "dach": "#5e8a78",
+      "notiz": "hell verputzter Turm mit dem grössten Kirchenzifferblatt Europas (schwarz-gold), grüner Spitzhelm",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07866_0003.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Rathaus Zürich",
+      "lat": 47.371514,
+      "lon": 8.542673,
+      "kgs": 7871,
+      "fassade": "sandstein",
+      "wand": "#c2bab2",
+      "laeden": null,
+      "dach": "#7a5a4a",
+      "notiz": "barockes Rathaus über der Limmat, grauer Sandstein mit reichem Fensterschmuck",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07871_0003.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Wasserkirche",
+      "lat": 47.36963,
+      "lon": 8.543202,
+      "kgs": 7868,
+      "fassade": "kirche",
+      "wand": "#d6cfc0",
+      "laeden": null,
+      "dach": "#7a5a4a",
+      "notiz": "spätgotische Kirche an der Limmat, heller Sandstein, Dachreiter; nördlich angebaut das Helmhaus",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07868_0004.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Predigerkirche",
+      "lat": 47.373856,
+      "lon": 8.545358,
+      "kgs": 7867,
+      "fassade": "kirche",
+      "wand": "#ebe7df",
+      "laeden": null,
+      "dach": "#7a5a4a",
+      "notiz": "weiss verputzt, sehr schlanker neugotischer Turm mit grünem Kupferhelm",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07867_0011.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hauptbahnhof Zürich",
+      "lat": 47.37786,
+      "lon": 8.540216,
+      "kgs": 7852,
+      "fassade": "sandstein",
+      "wand": "#c4baa5",
+      "laeden": null,
+      "dach": "#6f7276",
+      "notiz": "Neurenaissance-Bau mit Triumphbogen-Portal aus grau-beigem Sandstein, grosse Halle mit grauem Dach",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07852_0009.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Landesmuseum",
+      "lat": 47.37917,
+      "lon": 8.540149,
+      "kgs": 7873,
+      "fassade": "sandstein",
+      "wand": "#bdb6a8",
+      "laeden": null,
+      "dach": "#56514e",
+      "notiz": "schlossartiger Historismusbau aus grau-beigem Tuff- und Kalkstein, Türme mit dunklen Spitzhelmen",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07873_0009.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "ETH Hauptgebäude",
+      "lat": 47.376426,
+      "lon": 8.547824,
+      "kgs": 7850,
+      "fassade": "gruenderzeit",
+      "wand": "#c9c4b8",
+      "laeden": null,
+      "dach": "#6e7270",
+      "notiz": "Semperbau, hellgrauer Sandstein mit rustiziertem Sockel und Sgraffito, Kuppel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07850_0009.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Universität Zürich",
+      "lat": 47.374787,
+      "lon": 8.548344,
+      "kgs": 9026,
+      "fassade": "gruenderzeit",
+      "wand": "#c3bdb0",
+      "laeden": null,
+      "dach": "#5f5652",
+      "notiz": "grauer Steinbau von Karl Moser, Turm mit grüner Kupferkuppel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09026_0001.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Opernhaus",
+      "lat": 47.364945,
+      "lon": 8.546851,
+      "kgs": 7862,
+      "fassade": "gruenderzeit",
+      "wand": "#dcc6a6",
+      "laeden": null,
+      "dach": "#4f4b4a",
+      "notiz": "neubarockes Theater, crèmefarbene Sandsteinfassade mit Säulen und Figuren, dunkles Schieferdach mit Kuppel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07862_0010.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Stadtkirche Winterthur",
+      "lat": 47.498976,
+      "lon": 8.728701,
+      "kgs": 7764,
+      "fassade": "kirche",
+      "wand": "#d8d2c5",
+      "laeden": null,
+      "dach": "#8f4535",
+      "notiz": "Doppelturmfassade, hell, rote Turmhelme und blaue Zifferblätter",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07764_0010.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Rathaus Winterthur",
+      "lat": 47.50004,
+      "lon": 8.729897,
+      "kgs": 7765,
+      "fassade": "sandstein",
+      "wand": "#bdbab2",
+      "laeden": null,
+      "dach": "#6f6a66",
+      "notiz": "grau gefasste Fassade an der Marktgasse mit Ornamenten, Rathausdurchgang",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07765_0002.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Waaghaus Winterthur",
+      "lat": 47.499544,
+      "lon": 8.729074,
+      "kgs": 7772,
+      "fassade": "altstadt",
+      "wand": "#c4604f",
+      "laeden": null,
+      "dach": "#7e5e50",
+      "notiz": "leuchtend rote Fassade mit gotischen Bögen im Erdgeschoss, weisse Fenster (Marktgasse)",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07772_0001.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Stadthaus Winterthur",
+      "lat": 47.500997,
+      "lon": 8.731396,
+      "kgs": 7768,
+      "fassade": "sandstein",
+      "wand": "#d2cabb",
+      "laeden": null,
+      "dach": "#6e6b67",
+      "notiz": "Semperbau mit Säulenportikus und Freitreppe, heller Sandstein",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_07768_0005.jpg",
+      "sicherheit": "hoch"
+    }
+  ],
+  "quellen": [
+    "https://data.geo.admin.ch/ch.babs.kulturgueter/ (KGS-Fotos der Objekte in Zürich, Winterthur und im Kanton, nur als Referenz angesehen)",
+    "https://commons.wikimedia.org/wiki/File:Niederdorfstrasse_Z%C3%BCrich_2022-09-24_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schipfe_-_Limmatquai_2015-02-26_12-41-58.JPG",
+    "https://commons.wikimedia.org/wiki/File:Augustinergasse_2011-07-05_18-59-40_ShiftN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sankt_Peterstrasse_Z%C3%BCrich_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_Z%C3%BCrich_-_panoramio_3_.jpg",
+    "https://commons.wikimedia.org/wiki/File:Predigerkirche_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Winterthur_-_Steinberggasse_IMG_4250_ShiftN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altstadth%C3%A4user_in_der_Steinberggasse_in_Winterthur_(2016).jpg",
+    "https://commons.wikimedia.org/wiki/File:Marktgasse_mit_Haus_%22zur_Geduld%22_und_Rathaus_Winterthur_(2016).jpg",
+    "https://de.wikipedia.org/wiki/Flarzhaus (Zürcher Oberland)",
+    "https://de.wikipedia.org/wiki/Zürcher_Weinland (Riegeldörfer)"
+  ]
 }

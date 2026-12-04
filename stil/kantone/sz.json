@@ -1,0 +1,613 @@
+{
+ "id": "sz",
+ "name": "Schwyz",
+ "kanton": "SZ",
+ "profil": {
+  "wand": [
+   "#f2f0ea",
+   "#ede8dc",
+   "#f1e8d2",
+   "#e7e3da",
+   "#eee2c6",
+   "#ddd6c8",
+   "#f0ebe1",
+   "#e6dccb"
+  ],
+  "holz": [
+   "#4a382c",
+   "#5c4433",
+   "#6b5040",
+   "#7a5f46"
+  ],
+  "stein": [
+   "#e2ddd3",
+   "#d6d0c4",
+   "#c9c3b6"
+  ],
+  "laeden": [
+   "#4f7d6b",
+   "#3f5a3a",
+   "#8b2e24",
+   "#8a8f92"
+  ],
+  "dach": [
+   "#6b5244",
+   "#7a5a48",
+   "#5d4c45",
+   "#8a5a46",
+   "#6e6c6a",
+   "#7d8286"
+  ],
+  "fassaden": {
+   "altes_wohnhaus": [
+    "putz",
+    "putz",
+    "putz",
+    "holz_dunkel"
+   ],
+   "altstadt": "putz",
+   "holzhaus": [
+    "holz_dunkel",
+    "holz_dunkel",
+    "holz_dunkel",
+    "schindel"
+   ],
+   "modernes_haus": "modern",
+   "wohnblock": "wohnblock",
+   "buero": "buero",
+   "industrie": "industrie",
+   "scheune": "scheune"
+  },
+  "merkmale": [
+   "Dörfer: weiss oder hell cremefarben verputzte Häuser, Fensterläden meist grün (auch graugrün), dazu rot-weiss geflammte oder graue",
+   "Schwyzer Bauernhaus: Blockbau aus dunkel verwittertem Holz auf weissem Mauersockel, steiles Giebeldach, Klebdächer über den Fensterreihen",
+   "an der Wetterseite oft Schindelschirm (Ybrig, Einsiedeln, Sihltal)",
+   "Herrenhäuser im Talkessel Schwyz: weiss verputzt, hohe geknickte Dächer, Ecklisenen",
+   "braune und rotbraune Ziegeldächer, neuere Dächer grau (Eternit)",
+   "Kirchen weiss mit Ziegeldach, Türme mit Spitzhelm oder Zwiebelhaube"
+  ]
+ },
+ "bereiche": [
+  {
+   "id": "sz_schwyz_hauptplatz",
+   "name": "Schwyz Hauptplatz und Dorfkern",
+   "mitte": [
+    47.0209,
+    8.6535
+   ],
+   "radius": 260,
+   "wand": [
+    "#f1efea",
+    "#e8e5df",
+    "#efe6d0",
+    "#f0e2c4",
+    "#e6ddd0",
+    "#ece4d8",
+    "#dcd6cb"
+   ],
+   "laeden": [
+    "#4f7d6b",
+    "#7d9a8c",
+    "#8b2e24",
+    "#8a8f92"
+   ],
+   "dach": [
+    "#6b5244",
+    "#5d4c45",
+    "#7a5a48",
+    "#6a4c3e"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "putz"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "putz"
+    ],
+    "wohnblock": "putz_glatt",
+    "buero": [
+     "altstadt",
+     "putz_glatt"
+    ],
+    "modernes_haus": "modern",
+    "industrie": "putz_glatt",
+    "scheune": "scheune"
+   },
+   "merkmale": [
+    "Hauptplatz mit Pfarrkirche St. Martin und bemaltem Rathaus",
+    "freistehende Herren- und Bürgerhäuser statt geschlossener Gassen",
+    "weiss und cremefarben verputzt, grüne oder rot-weisse Läden, braune Ziegeldächer"
+   ]
+  },
+  {
+   "id": "sz_schwyz",
+   "name": "Talkessel Schwyz (Schwyz, Ibach, Seewen, Rickenbach)",
+   "mitte": [
+    47.0215,
+    8.652
+   ],
+   "radius": 2300,
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Herrenhäuser (Hofstatten) mit hohen geknickten Dächern zwischen Wiesen und Gärten",
+    "älteste Holzhäuser Europas (Haus Bethlehem, Nideröst) in dunklem Blockbau",
+    "Bauernhäuser mit Klebdächern am Hang, Neubauquartiere in Ibach und Seewen"
+   ]
+  },
+  {
+   "id": "sz_einsiedeln",
+   "name": "Einsiedeln Klosterdorf",
+   "mitte": [
+    47.1275,
+    8.7495
+   ],
+   "radius": 800,
+   "wand": [
+    "#f1eee6",
+    "#ece5d4",
+    "#efe0c0",
+    "#e5e0d6",
+    "#e9d9c4",
+    "#dcd5c7"
+   ],
+   "laeden": [
+    "#3f5a3a",
+    "#8a8f92",
+    "#8b2e24"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7a4f3e",
+    "#5d4c45",
+    "#7d8286"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "schindel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": [
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Pilgerdorf: Gasthäuser und Hotels mit hell verputzten Fassaden um den Klosterplatz",
+    "viele Häuser mit Schindelschirm, graue Dächer (Hochtal, viel Schnee)"
+   ]
+  },
+  {
+   "id": "sz_muotatal",
+   "name": "Muotatal und Bisisthal",
+   "mitte": [
+    46.968,
+    8.79
+   ],
+   "radius": 9000,
+   "wand": [
+    "#f1eee7",
+    "#e9e4da",
+    "#ece3cf",
+    "#ddd7cb"
+   ],
+   "holz": [
+    "#4f3a2c",
+    "#5c4433",
+    "#6b5040",
+    "#7a5f46"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#5d4c45",
+    "#7d8286",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "holz_dunkel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "holz_dunkel",
+     "holz_dunkel",
+     "schindel"
+    ]
+   },
+   "merkmale": [
+    "Bergtal: Blockbauten aus fast schwarzbraun verwittertem Holz auf weissem Sockel",
+    "Klebdächer, graue Blech- und Eternitdächer, verstreute Ställe"
+   ]
+  },
+  {
+   "id": "sz_ybrig_sihltal",
+   "name": "Ybrig, Alpthal und Sihltal",
+   "mitte": [
+    47.06,
+    8.79
+   ],
+   "radius": 7500,
+   "holz": [
+    "#5c4433",
+    "#6b5040",
+    "#7a5f46"
+   ],
+   "dach": [
+    "#6e6c6a",
+    "#7d8286",
+    "#5d4c45",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "schindel",
+     "holz_dunkel",
+     "putz"
+    ],
+    "altstadt": [
+     "putz",
+     "schindel"
+    ],
+    "holzhaus": [
+     "schindel",
+     "schindel",
+     "holz_dunkel"
+    ]
+   },
+   "merkmale": [
+    "Voralpendörfer mit Schindelschirmen und Holzhäusern",
+    "Ferienchalets am Hoch-Ybrig, graue Dächer"
+   ]
+  },
+  {
+   "id": "sz_hoefe",
+   "name": "Höfe am Zürichsee (Pfäffikon, Freienbach, Bäch)",
+   "mitte": [
+    47.195,
+    8.76
+   ],
+   "radius": 2200,
+   "wand": [
+    "#f2f0ea",
+    "#ebe6dc",
+    "#f0e6cf",
+    "#e4e1da",
+    "#ecdcc2",
+    "#d9d5cc"
+   ],
+   "dach": [
+    "#8a5a46",
+    "#7a4f3e",
+    "#6e6c6a",
+    "#7d8286",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "riegel",
+     "putz"
+    ],
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Zürichsee-Ufer: viele Villen und Neubauten, hell verputzt",
+    "alte Dorfkerne verputzt, vereinzelt Riegelhäuser",
+    "Kreis bewusst klein, damit er nicht über die Kantonsgrenze (Richterswil, Rapperswil) reicht"
+   ]
+  },
+  {
+   "id": "sz_march",
+   "name": "March (Lachen, Altendorf, Galgenen, Siebnen)",
+   "mitte": [
+    47.18,
+    8.875
+   ],
+   "radius": 3500,
+   "wand": [
+    "#f2f0ea",
+    "#ebe6dc",
+    "#f0e6cf",
+    "#e4e1da",
+    "#ecdcc2",
+    "#d9d5cc"
+   ],
+   "dach": [
+    "#8a5a46",
+    "#7a4f3e",
+    "#6e6c6a",
+    "#7d8286",
+    "#6b4f42"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "riegel",
+     "putz"
+    ],
+    "modernes_haus": "modern"
+   },
+   "merkmale": [
+    "Lachen: Barockkirche mit Doppeltürmen, verputzte Bürgerhäuser am Seeufer",
+    "Dörfer der Linthebene verputzt, vereinzelt Riegelhäuser, Gewerbe in Siebnen und Galgenen"
+   ]
+  },
+  {
+   "id": "sz_kuessnacht",
+   "name": "Küssnacht am Rigi Dorfkern",
+   "mitte": [
+    47.0855,
+    8.4415
+   ],
+   "radius": 350,
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "altstadt"
+    ],
+    "altstadt": [
+     "altstadt",
+     "putz",
+     "riegel"
+    ],
+    "holzhaus": [
+     "holz_dunkel",
+     "putz"
+    ]
+   },
+   "merkmale": [
+    "alter Marktflecken am Vierwaldstättersee: verputzte Bürgerhäuser und Gasthäuser",
+    "Gasthaus Engel als Riegelbau mit Malereien"
+   ]
+  }
+ ],
+ "wahrzeichen": [
+  {
+   "name": "Pfarrkirche St. Martin, Schwyz",
+   "lat": 47.021378,
+   "lon": 8.653525,
+   "kgs": 4853,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#6e5446",
+   "notiz": "Spätbarocke Pfarrkirche (1769–74) am Hauptplatz, weiss mit hellgrauen Pilastern und geschwungener Giebelfront, braunes Ziegeldach; weisser Turm mit roten Zifferblättern und spitzem, grünlich-dunklem Helm. Koordinate auf Gebäudemitte (ref.py gebaeude).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Exterior_of_St._Martin_(Schwyz)_01.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathaus Schwyz",
+   "lat": 47.020736,
+   "lon": 8.653872,
+   "kgs": 4855,
+   "fassade": "bemalt",
+   "wand": "#c9a47e",
+   "laeden": null,
+   "dach": "#6b5a4e",
+   "notiz": "Rathaus (1642–45) am Hauptplatz, ringsum bemalt (Fassadenmalerei 1891, u. a. Schlacht am Morgarten) auf warmem Ocker-Sandton, graue Steinsockel und Freitreppe, braungraues Walmdach mit Lukarnen, grüne Kupferhaube als Dachreiter.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Schwyz_12.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Archivturm (Schatzturm), Schwyz",
+   "lat": 47.02037,
+   "lon": 8.653807,
+   "fassade": "stein",
+   "wand": "#a59d88",
+   "laeden": "#3f5a3a",
+   "dach": "#3a3634",
+   "notiz": "Mittelalterlicher Wohnturm hinter dem Rathaus, Bruchsteinmauerwerk grau-beige, grüne Läden, steiles dunkles Zeltdach; einst Archiv des Bundesbriefs.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schwyz_Schatzturm.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Heiligkreuzkapelle (Kerchel), Schwyz",
+   "lat": 47.021662,
+   "lon": 8.653934,
+   "kgs": 4853,
+   "fassade": "kirche",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#6b5244",
+   "notiz": "Kleine Beinhauskapelle neben der Pfarrkirche, weiss verputzt, braunes Ziegeldach, roter Dachreiter mit Spitzhelm.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schwyz_Heiligkreizkapelle.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Bethlehem, Schwyz",
+   "lat": 47.021175,
+   "lon": 8.655017,
+   "kgs": 9750,
+   "fassade": "holz_dunkel",
+   "wand": "#4a382c",
+   "laeden": null,
+   "dach": "#5a5856",
+   "notiz": "Blockbau von 1287, eines der ältesten Holzhäuser Europas: fast schwarzbraunes Holz auf weissem Mauersockel, flaches graues Schindel-/Brettdach (Tätschdach).",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_09750_0001.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ital-Reding-Haus (Hofstatt), Schwyz",
+   "lat": 47.021661,
+   "lon": 8.655892,
+   "kgs": 4852,
+   "fassade": "putz",
+   "wand": "#ebe7db",
+   "laeden": "#8b2e24",
+   "dach": "#5d4c45",
+   "notiz": "Herrenhaus 1609: weiss verputzt, mehrere Geschosse mit dunklen Holz-Klebdächern und Giebelfeldern, hohes Dach mit zwei roten Zwiebeltürmchen; Läden-Farbe unsicher.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04852_0009.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Reding-Haus an der Schmiedgasse, Schwyz",
+   "lat": 47.020431,
+   "lon": 8.652176,
+   "kgs": 4876,
+   "fassade": "putz",
+   "wand": "#eeede8",
+   "laeden": "#7d9a8c",
+   "dach": "#5d4c45",
+   "notiz": "Barockes Herrenhaus mit geschweiften Quergiebeln, weiss verputzt, graugrüne Läden, dunkelbraunes Dach.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04876_0008.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Bundesbriefmuseum, Schwyz",
+   "lat": 47.022117,
+   "lon": 8.648562,
+   "kgs": 4850,
+   "fassade": "putz_glatt",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": "#5d4c45",
+   "notiz": "Archivbau 1936: glatte weisse Wände, Bogenhalle (Arkaden) im Erdgeschoss, grosses farbiges Wandbild (Rütlischwur, Danioth) an der Giebelfront, dunkles Satteldach.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schwyz_Bundesbriefmuseum_1.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Forum Schweizer Geschichte (Zeughaus), Schwyz",
+   "lat": 47.021348,
+   "lon": 8.651612,
+   "fassade": "putz",
+   "wand": "#ebebe7",
+   "laeden": "#8b2e24",
+   "dach": "#6a4c3e",
+   "notiz": "Langer ehemaliger Kornspeicher/Zeughaus: weiss verputzt, kleine Fenster mit rot-weiss geflammten Läden, mächtiges braunes Ziegeldach mit Gauben, gemalte Krieger an der Fassade.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Forum_Schweizer_Geschichte_Schwyz_04.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kantonsschule Kollegium, Schwyz",
+   "lat": 47.024449,
+   "lon": 8.653729,
+   "fassade": "gruenderzeit",
+   "wand": "#d6bf8c",
+   "laeden": null,
+   "dach": "#5d5654",
+   "notiz": "Grosser neubarocker Schulbau (nach Brand 1910): ockergelb-sandfarben verputzt, viele Fensterachsen, Mansarddächer, Turm mit grüner Kupferkuppel und Laterne.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kantonsschule_Kollegium_in_Schwyz_(2022).jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Haus Grosshus, Schwyz",
+   "lat": 47.020057,
+   "lon": 8.655169,
+   "kgs": 4860,
+   "fassade": "putz",
+   "wand": "#e6e2da",
+   "laeden": "#8a8f92",
+   "dach": "#6b5244",
+   "notiz": "Herrenhaus an der Stehlgasse: hellgrau-weiss verputzt, graue Läden, steiles braunes Walmdach mit hölzernem Giebel-Lukarne.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stehlgasse_12_(Grosshus)_in_Schwyz.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Dominikanerinnenkloster St. Peter am Bach, Schwyz",
+   "lat": 47.019922,
+   "lon": 8.656438,
+   "kgs": 4858,
+   "fassade": "putz",
+   "wand": "#f0eee9",
+   "laeden": "#3f5a3a",
+   "dach": "#6b5244",
+   "notiz": "Klosteranlage, weiss verputzt, dunkelgrüne Läden, braune Ziegeldächer, Kirche mit Säulenvorhalle.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dominikanerinnenkloster_St._Peter_2.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Hettlingerhäuser, Schwyz",
+   "lat": 47.022112,
+   "lon": 8.657028,
+   "kgs": 4866,
+   "fassade": "putz",
+   "wand": "#f1efea",
+   "laeden": "#4f7d6b",
+   "dach": "#5d4c45",
+   "notiz": "Zwei Herrenhäuser, weiss verputzt mit grünen Läden, hohe Mansard-/Walmdächer, Holzgiebel.",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_04866_0003.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Haus Ceberg im Feldli, Schwyz",
+   "lat": 47.024576,
+   "lon": 8.655493,
+   "kgs": 4862,
+   "fassade": "putz",
+   "wand": "#eeedea",
+   "laeden": "#4f7d6b",
+   "dach": "#7a5f4c",
+   "notiz": "Herrenhaus mit Ummauerung, weiss verputzt, rotbraunes Walmdach; Läden-Farbe unsicher.",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Ceberg_Schwyz_www.f64.ch-3.jpg",
+   "sicherheit": "mittel"
+  }
+ ],
+ "quellen": [
+  "https://de.wikipedia.org/wiki/Schwyz",
+  "https://de.wikipedia.org/wiki/Liste_der_Kulturgüter_in_Schwyz",
+  "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
+  "https://commons.wikimedia.org/wiki/Category:Schwyz",
+  "https://commons.wikimedia.org/wiki/File:Haus_Wil_37_DSC5420.JPG",
+  "https://commons.wikimedia.org/wiki/File:Muotatal_1.jpg",
+  "https://commons.wikimedia.org/wiki/File:Sunnenberg.1563.jpg",
+  "https://commons.wikimedia.org/wiki/File:20140223_K%C3%BCssnacht_2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Lachen_vilagheniro_(venante_de_Altendorf)_196.JPG"
+ ]
+}

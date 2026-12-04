@@ -3,15 +3,58 @@
   "name": "Waadt",
   "kanton": "VD",
   "profil": {
-    "wand": ["#ece6d8", "#e6dcc6", "#e9d9b4", "#dedbd2", "#e8d2c0", "#d9c7a0", "#f2efe8", "#e2d3b8"],
-    "laeden": ["#6b7f5e", "#8c9190", "#a8aca4", "#7a3d30"],
-    "dach": ["#8c5a45", "#7a5040", "#9a6a52", "#6d6a66", "#7d8286"],
-    "holz": ["#7a5a3e", "#6b4a32", "#8b6b4c"],
-    "stein": ["#c2bca4", "#b3b09a", "#d6caa6", "#cfc9bb"],
+    "wand": [
+      "#ece6d8",
+      "#eae1d1",
+      "#e6dcc6",
+      "#e9d9b4",
+      "#dedbd2",
+      "#e8d2c0",
+      "#d9c7a0",
+      "#f2efe8"
+    ],
+    "laeden": [
+      "#5d7350",
+      "#8c9190",
+      "#a8aca4",
+      "#7a3d30"
+    ],
+    "dach": [
+      "#8c5a45",
+      "#94705e",
+      "#7a5040",
+      "#9a6a52",
+      "#6d6a66",
+      "#7d8286"
+    ],
+    "holz": [
+      "#7a5a3e",
+      "#6b4a32",
+      "#8b6b4c"
+    ],
+    "stein": [
+      "#c2bca4",
+      "#b3b09a",
+      "#d6caa6",
+      "#cfc9bb"
+    ],
     "fassaden": {
-      "altes_wohnhaus": ["romand", "romand", "putz"],
-      "altstadt": ["romand", "romand", "altstadt"],
-      "holzhaus": ["romand", "romand", "holz_hell", "chalet"],
+      "altes_wohnhaus": [
+        "romand",
+        "romand",
+        "putz"
+      ],
+      "altstadt": [
+        "romand",
+        "romand",
+        "altstadt"
+      ],
+      "holzhaus": [
+        "romand",
+        "romand",
+        "holz_hell",
+        "chalet"
+      ],
       "modernes_haus": "modern",
       "wohnblock": "wohnblock",
       "buero": "buero",
@@ -28,17 +71,56 @@
   },
   "bereiche": [
     {
-      "id": "vd_lausanne_altstadt", "name": "Altstadt Lausanne (Cité, Palud, Saint-François)",
-      "mitte": [46.5218, 6.6338], "radius": 520,
-      "wand": ["#e9e0cc", "#e5d6b4", "#ddd6c8", "#e8cfbe", "#d9c08e", "#efe9de", "#d8d3c2", "#c8c3ad"],
-      "laeden": ["#7d8a7c", "#8c9190", "#5d7350", "#7a3d30"],
-      "dach": ["#7e5646", "#6f5248", "#8c624e", "#6a6763"],
-      "stein": ["#b8b49c", "#a9a68f", "#c4bea6"],
+      "id": "vd_lausanne_altstadt",
+      "name": "Altstadt Lausanne (Cité, Palud, Saint-François)",
+      "mitte": [
+        46.5218,
+        6.6338
+      ],
+      "radius": 520,
+      "wand": [
+        "#e9e0cc",
+        "#e5d6b4",
+        "#ddd6c8",
+        "#e8cfbe",
+        "#d9c08e",
+        "#efe9de",
+        "#d8d3c2",
+        "#c8c3ad"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#8b2e24",
+        "#7d8a7c",
+        "#5d7350"
+      ],
+      "dach": [
+        "#7e5646",
+        "#6f5248",
+        "#8c624e",
+        "#6a6763"
+      ],
+      "stein": [
+        "#b1a78f",
+        "#a39f8a",
+        "#c4bea6"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["altstadt", "altstadt", "gruenderzeit"],
-        "altstadt": ["altstadt", "altstadt", "sandstein"],
+        "altes_wohnhaus": [
+          "altstadt",
+          "altstadt",
+          "gruenderzeit"
+        ],
+        "altstadt": [
+          "altstadt",
+          "altstadt",
+          "sandstein"
+        ],
         "holzhaus": "altstadt",
-        "wohnblock": ["wohnblock", "buero"],
+        "wohnblock": [
+          "wohnblock",
+          "buero"
+        ],
         "buero": "buero",
         "modernes_haus": "modern",
         "industrie": "putz_glatt",
@@ -52,16 +134,54 @@
       ]
     },
     {
-      "id": "vd_lausanne", "name": "Stadt Lausanne",
-      "mitte": [46.522, 6.630], "radius": 3000,
-      "wand": ["#e8dfcc", "#e3d5b8", "#dcd8ce", "#e7cfbf", "#d6c69e", "#efeae0", "#c9c3ae"],
-      "laeden": ["#8c9190", "#6b7f5e", "#a8aca4", "#7a3d30"],
-      "dach": ["#7e5646", "#8c5a45", "#6d6a66", "#7d8286"],
-      "stein": ["#c2bca4", "#b3b09a", "#d6cdb4"],
+      "id": "vd_lausanne",
+      "name": "Stadt Lausanne",
+      "mitte": [
+        46.522,
+        6.63
+      ],
+      "radius": 3000,
+      "wand": [
+        "#e8dfcc",
+        "#e3d5b8",
+        "#dcd8ce",
+        "#e7cfbf",
+        "#d6c69e",
+        "#efeae0",
+        "#c9c3ae"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#6b7f5e",
+        "#a8aca4",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#7e5646",
+        "#8c5a45",
+        "#6d6a66",
+        "#7d8286"
+      ],
+      "stein": [
+        "#c2bca4",
+        "#b3b09a",
+        "#d6cdb4"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "putz_glatt", "romand"],
-        "altstadt": ["gruenderzeit", "altstadt"],
-        "holzhaus": ["romand", "chalet"],
+        "altes_wohnhaus": [
+          "gruenderzeit",
+          "gruenderzeit",
+          "putz_glatt",
+          "romand"
+        ],
+        "altstadt": [
+          "gruenderzeit",
+          "altstadt"
+        ],
+        "holzhaus": [
+          "romand",
+          "chalet"
+        ],
         "wohnblock": "wohnblock",
         "buero": "buero",
         "modernes_haus": "modern",
@@ -74,16 +194,53 @@
       ]
     },
     {
-      "id": "vd_montreux", "name": "Montreux Zentrum",
-      "mitte": [46.4335, 6.910], "radius": 1500,
-      "wand": ["#efe7d4", "#ead9ad", "#f1ede4", "#e6cdb8", "#dfd3bc", "#d9c08e"],
-      "laeden": ["#6f8064", "#8c9190", "#a8aca4"],
-      "dach": ["#7a5a4c", "#6a6460", "#8a6050", "#7d8286"],
+      "id": "vd_montreux",
+      "name": "Montreux Zentrum",
+      "mitte": [
+        46.4335,
+        6.91
+      ],
+      "radius": 1500,
+      "wand": [
+        "#efe7d4",
+        "#ead9ad",
+        "#f1ede4",
+        "#e6cdb8",
+        "#dfd3bc",
+        "#d9c08e"
+      ],
+      "laeden": [
+        "#6f8064",
+        "#8c9190",
+        "#a8aca4"
+      ],
+      "dach": [
+        "#7a5a4c",
+        "#6a6460",
+        "#8a6050",
+        "#7d8286"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["gruenderzeit", "gruenderzeit", "romand"],
-        "altstadt": ["hotel", "gruenderzeit", "gruenderzeit", "romand"],
-        "holzhaus": ["romand", "chalet"],
-        "buero": ["hotel", "buero", "gruenderzeit"],
+        "altes_wohnhaus": [
+          "gruenderzeit",
+          "gruenderzeit",
+          "romand"
+        ],
+        "altstadt": [
+          "hotel",
+          "gruenderzeit",
+          "gruenderzeit",
+          "romand"
+        ],
+        "holzhaus": [
+          "romand",
+          "chalet"
+        ],
+        "buero": [
+          "hotel",
+          "buero",
+          "gruenderzeit"
+        ],
         "wohnblock": "wohnblock",
         "modernes_haus": "modern"
       },
@@ -94,16 +251,53 @@
       ]
     },
     {
-      "id": "vd_riviera", "name": "Riviera (Vevey bis Chillon)",
-      "mitte": [46.447, 6.878], "radius": 5500,
-      "wand": ["#ece4d2", "#e8d6ad", "#f0ebe2", "#e6ccb9", "#ddd4c0", "#d9c08e"],
-      "laeden": ["#6b7f5e", "#8c9190", "#a8aca4", "#7a3d30"],
-      "dach": ["#8a5a48", "#7a5444", "#6a6460", "#7d8286"],
+      "id": "vd_riviera",
+      "name": "Riviera (Vevey bis Chillon)",
+      "mitte": [
+        46.447,
+        6.878
+      ],
+      "radius": 5500,
+      "wand": [
+        "#ece4d2",
+        "#e8d6ad",
+        "#f0ebe2",
+        "#e6ccb9",
+        "#ddd4c0",
+        "#d9c08e"
+      ],
+      "laeden": [
+        "#6b7f5e",
+        "#8c9190",
+        "#a8aca4",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#8a5a48",
+        "#7a5444",
+        "#6a6460",
+        "#7d8286"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["romand", "gruenderzeit", "putz"],
-        "altstadt": ["altstadt", "gruenderzeit", "romand"],
-        "holzhaus": ["romand", "chalet"],
-        "buero": ["buero", "buero", "hotel"]
+        "altes_wohnhaus": [
+          "romand",
+          "gruenderzeit",
+          "putz"
+        ],
+        "altstadt": [
+          "altstadt",
+          "gruenderzeit",
+          "romand"
+        ],
+        "holzhaus": [
+          "romand",
+          "chalet"
+        ],
+        "buero": [
+          "buero",
+          "buero",
+          "hotel"
+        ]
       },
       "merkmale": [
         "Riviera vaudoise: Vevey und Montreux am See, Grandhotels und Villen der Belle Époque",
@@ -112,17 +306,57 @@
       ]
     },
     {
-      "id": "vd_lavaux", "name": "Lavaux",
-      "mitte": [46.488, 6.745], "radius": 5000,
-      "wand": ["#e8dcc0", "#e3cfa6", "#ddd3be", "#e6cbb6", "#d4c4a2", "#efe8da"],
-      "laeden": ["#5d7350", "#8c9190", "#7a3d30", "#a8aca4"],
-      "dach": ["#8a5a45", "#7a5444", "#9a6650", "#6e5a50"],
-      "stein": ["#b9ab90", "#a89a80", "#c8bca2"],
+      "id": "vd_lavaux",
+      "name": "Lavaux",
+      "mitte": [
+        46.488,
+        6.745
+      ],
+      "radius": 5000,
+      "wand": [
+        "#e8dcc0",
+        "#e3cfa6",
+        "#ddd3be",
+        "#e6cbb6",
+        "#d4c4a2",
+        "#efe8da"
+      ],
+      "laeden": [
+        "#5d7350",
+        "#8c9190",
+        "#7a3d30",
+        "#a8aca4"
+      ],
+      "dach": [
+        "#8a5a45",
+        "#7a5444",
+        "#9a6650",
+        "#6e5a50"
+      ],
+      "stein": [
+        "#a89c88",
+        "#b9ab90",
+        "#968a78"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["romand", "romand", "stein"],
-        "altstadt": ["romand", "stein", "altstadt"],
-        "holzhaus": ["romand", "stein"],
-        "scheune": ["stein", "scheune"]
+        "altes_wohnhaus": [
+          "romand",
+          "romand",
+          "stein"
+        ],
+        "altstadt": [
+          "romand",
+          "stein",
+          "altstadt"
+        ],
+        "holzhaus": [
+          "romand",
+          "stein"
+        ],
+        "scheune": [
+          "stein",
+          "scheune"
+        ]
       },
       "merkmale": [
         "UNESCO-Welterbe: Terrassenweinberge mit Trockenmauern über dem Genfersee",
@@ -131,19 +365,63 @@
       ]
     },
     {
-      "id": "vd_alpes", "name": "Pays-d'Enhaut und Waadtländer Alpen",
-      "mitte": [46.38, 7.12], "radius": 13000,
-      "wand": ["#ebe5d8", "#e2dacb", "#d9d4c8", "#e6d9bd"],
-      "laeden": ["#4f6b4a", "#7a3d30", "#8c9190"],
-      "dach": ["#6a625a", "#5e5a55", "#7d8286", "#7a5444"],
-      "holz": ["#6b4a32", "#5c4130", "#7a5a3e"],
+      "id": "vd_alpes",
+      "name": "Pays-d'Enhaut und Waadtländer Alpen",
+      "mitte": [
+        46.38,
+        7.12
+      ],
+      "radius": 13000,
+      "wand": [
+        "#e8e6e2",
+        "#e2dacb",
+        "#d9d4c8",
+        "#e6d9bd"
+      ],
+      "laeden": [
+        "#4f6b4a",
+        "#7a3d30",
+        "#8c9190"
+      ],
+      "dach": [
+        "#4f4743",
+        "#5e5a55",
+        "#6a625a",
+        "#7d8286"
+      ],
+      "holz": [
+        "#5e4c40",
+        "#6b5444",
+        "#5a4636",
+        "#7a5a3e"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["chalet", "chalet", "romand"],
-        "holzhaus": ["chalet", "chalet", "holz_dunkel"],
-        "altstadt": ["chalet", "romand"],
-        "modernes_haus": ["chalet", "modern"],
-        "wohnblock": ["wohnblock", "chalet"],
-        "buero": ["buero", "chalet"],
+        "altes_wohnhaus": [
+          "chalet",
+          "chalet",
+          "romand"
+        ],
+        "holzhaus": [
+          "chalet",
+          "chalet",
+          "holz_dunkel"
+        ],
+        "altstadt": [
+          "chalet",
+          "romand"
+        ],
+        "modernes_haus": [
+          "chalet",
+          "modern"
+        ],
+        "wohnblock": [
+          "wohnblock",
+          "chalet"
+        ],
+        "buero": [
+          "buero",
+          "chalet"
+        ],
         "scheune": "scheune"
       },
       "merkmale": [
@@ -153,16 +431,52 @@
       ]
     },
     {
-      "id": "vd_jura", "name": "Vallée de Joux und Vallorbe",
-      "mitte": [46.64, 6.29], "radius": 11000,
-      "wand": ["#e9e6de", "#dedbd3", "#d3d0c6", "#e6dfcf", "#c9c6bd"],
-      "laeden": ["#8c9190", "#5d7350", "#a8aca4", "#7a3d30"],
-      "dach": ["#7d8286", "#6e6e6c", "#8a8d8e", "#6a5a50"],
-      "holz": ["#8a7b68", "#6f6455", "#9b8a72"],
+      "id": "vd_jura",
+      "name": "Vallée de Joux und Vallorbe",
+      "mitte": [
+        46.64,
+        6.29
+      ],
+      "radius": 11000,
+      "wand": [
+        "#e9e6de",
+        "#dedbd3",
+        "#d3d0c6",
+        "#e6dfcf",
+        "#c9c6bd"
+      ],
+      "laeden": [
+        "#8c9190",
+        "#5d7350",
+        "#a8aca4",
+        "#7a3d30"
+      ],
+      "dach": [
+        "#7d8286",
+        "#6e6e6c",
+        "#8a8d8e",
+        "#6a5a50"
+      ],
+      "holz": [
+        "#8a7b68",
+        "#6f6455",
+        "#9b8a72"
+      ],
       "fassaden": {
-        "altes_wohnhaus": ["putz", "putz", "romand"],
-        "holzhaus": ["putz", "schindel", "holz_hell"],
-        "altstadt": ["putz", "romand"],
+        "altes_wohnhaus": [
+          "putz",
+          "putz",
+          "romand"
+        ],
+        "holzhaus": [
+          "putz",
+          "schindel",
+          "holz_hell"
+        ],
+        "altstadt": [
+          "putz",
+          "romand"
+        ],
         "scheune": "scheune"
       },
       "merkmale": [
@@ -172,10 +486,204 @@
       ]
     }
   ],
-  "wahrzeichen": [],
+  "wahrzeichen": [
+    {
+      "name": "Cathédrale Notre-Dame",
+      "lat": 46.522611,
+      "lon": 6.635374,
+      "kgs": 6123,
+      "fassade": "sandstein",
+      "wand": "#b1a78f",
+      "laeden": null,
+      "dach": "#7a5a44",
+      "notiz": "gotische Kathedrale (13. Jh.) auf der Cité, graugrüne Molasse, Westmassiv, Laternenturm und Glockenturm mit Spitzhelm, braune Ziegeldächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06123_0021.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Hôtel de Ville Lausanne",
+      "lat": 46.521797,
+      "lon": 6.632909,
+      "kgs": 6127,
+      "fassade": "laube",
+      "wand": "#a9a79c",
+      "laeden": "#a8342b",
+      "dach": "#6f5a4e",
+      "notiz": "Rathaus 1672-75 an der Place de la Palud, grauer Molassestein, Erdgeschoss mit Arkaden, rot-weiss geflammte Läden, Dachreiter mit Uhr; im Spiel Teil eines grossen Häuserblocks",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06127_0002.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Château Saint-Maire",
+      "lat": 46.524788,
+      "lon": 6.635678,
+      "kgs": 6124,
+      "fassade": "backstein",
+      "wand": "#8a5e4a",
+      "laeden": null,
+      "dach": "#7a5e4c",
+      "notiz": "Bischofsschloss um 1400, Sockel aus grauer Molasse, Obergeschosse aus rotbraunem Backstein mit Pechnasenkranz und Ecktürmchen, Sitz der Waadtländer Regierung",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06124_0010.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Palais de Rumine",
+      "lat": 46.523539,
+      "lon": 6.633866,
+      "kgs": 6132,
+      "fassade": "sandstein",
+      "wand": "#c9b48a",
+      "laeden": null,
+      "dach": "#8a4a32",
+      "notiz": "Neorenaissance-Palast 1898-1906 (Museen, Bibliothek) an der Riponne, gelblich-beiger Haustein, Loggientürmchen, rote Ziegeldächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06132_0009.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Église Saint-François",
+      "lat": 46.519684,
+      "lon": 6.633356,
+      "kgs": 6136,
+      "fassade": "sandstein",
+      "wand": "#a39f8a",
+      "laeden": null,
+      "dach": "#765746",
+      "notiz": "gotische Franziskanerkirche aus grauer Molasse mitten auf der Place Saint-François, Glockenturm mit grünem Spitzhelm",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06136_0001.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Église Saint-Laurent",
+      "lat": 46.522265,
+      "lon": 6.630861,
+      "kgs": 6203,
+      "fassade": "sandstein",
+      "wand": "#b0a483",
+      "laeden": null,
+      "dach": "#6f5a4e",
+      "notiz": "reformierte Kirche, barock-klassizistische Hauptfassade (1763) aus gelblich-grauer Molasse mit Giebel und Uhrtürmchen",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06203_0001.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Tour Bel-Air",
+      "lat": 46.522018,
+      "lon": 6.628914,
+      "kgs": 6204,
+      "fassade": "putz_glatt",
+      "wand": "#c4b99c",
+      "laeden": null,
+      "dach": "#6d6a66",
+      "notiz": "Hochhaus von 1932 (50 m), eines der ersten der Schweiz, beige Fassade mit regelmässigen Fensterreihen über dem Geschäftshaus Bel-Air Métropole",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06204_0008.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Gare de Lausanne",
+      "lat": 46.517092,
+      "lon": 6.629206,
+      "kgs": 6126,
+      "fassade": "kalkstein",
+      "wand": "#cbbf9f",
+      "laeden": null,
+      "dach": "#746050",
+      "notiz": "Bahnhofgebäude 1911-16, langer heller Steinbau mit grossem Bogenfenster der Schalterhalle, braune Walmdächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06126_0001.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Palais de Montbenon",
+      "lat": 46.52055,
+      "lon": 6.626843,
+      "kgs": 6117,
+      "fassade": "sandstein",
+      "wand": "#b3ab92",
+      "laeden": null,
+      "dach": "#5f6062",
+      "notiz": "ehemaliges Bundesgericht von 1886 (heute Gerichtsgebäude), Neorenaissance aus grauer Molasse, hohe Schiefer-Mansarddächer",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06117_0003.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Casino de Montbenon",
+      "lat": 46.520423,
+      "lon": 6.62491,
+      "kgs": 6122,
+      "fassade": "hotel",
+      "wand": "#e4d9c2",
+      "laeden": null,
+      "dach": "#8a5a45",
+      "notiz": "Belle-Époque-Casino 1908, cremefarben mit grauem Steinsockel, Veranda, italienische Türmchen und Kupferkuppel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06122_0002.jpg",
+      "sicherheit": "mittel"
+    },
+    {
+      "name": "Tribunal fédéral",
+      "lat": 46.519679,
+      "lon": 6.64422,
+      "kgs": 6137,
+      "fassade": "kalkstein",
+      "wand": "#dcdad2",
+      "laeden": null,
+      "dach": "#6b6e6c",
+      "notiz": "Bundesgericht 1927 im Park Mon-Repos, monumentaler klassizistischer Bau aus hellem Kalkstein mit Säulenportikus und Giebel",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06137_0004.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Beau-Rivage Palace",
+      "lat": 46.507818,
+      "lon": 6.630202,
+      "kgs": 6190,
+      "fassade": "hotel",
+      "wand": "#ece4d0",
+      "laeden": null,
+      "dach": "#6f7272",
+      "notiz": "Grandhotel in Ouchy (1861, Palace-Flügel 1908), cremeweisse Fassaden mit Balkonen und gelben Markisen, graue Mansarddächer mit Kuppeln",
+      "foto": "https://commons.wikimedia.org/wiki/File:Hotel_beau_rivage_palace.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Montreux Palace",
+      "lat": 46.438397,
+      "lon": 6.90709,
+      "kgs": 6243,
+      "fassade": "hotel",
+      "wand": "#e3d29c",
+      "laeden": null,
+      "dach": "#7a807c",
+      "notiz": "Belle-Époque-Palast 1906, lange cremegelbe Fassade mit gelben Markisen, graues Mansarddach mit Kuppeln und Schriftzug",
+      "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06243_0001.jpg",
+      "sicherheit": "hoch"
+    },
+    {
+      "name": "Ancien Grand-Hôtel Territet",
+      "lat": 46.425396,
+      "lon": 6.924104,
+      "kgs": 6244,
+      "fassade": "hotel",
+      "wand": "#ece6d6",
+      "laeden": null,
+      "dach": "#6f7272",
+      "notiz": "ehemaliges Grand-Hôtel und Hôtel des Alpes (ab 1888) am Seeufer von Territet, weisse Belle-Époque-Fassaden mit Balkonen, heute Wohnungen",
+      "foto": "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg",
+      "sicherheit": "mittel"
+    }
+  ],
   "quellen": [
     "https://de.wikipedia.org/wiki/Kanton_Waadt",
-    "https://fr.wikipedia.org/wiki/Ferme_vaudoise",
-    "https://whc.unesco.org/en/list/1243"
+    "https://whc.unesco.org/en/list/1243",
+    "https://map.geo.admin.ch/?layers=ch.babs.kulturgueter",
+    "https://commons.wikimedia.org/wiki/File:Bettens_-_village.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bournens_-_Ferme.JPG",
+    "https://commons.wikimedia.org/wiki/File:Reformierte_Kirche_Saint-Saphorin_(Lavaux).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rossini%C3%A8re_-_Maison_de_la_place.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rossini%C3%A8re_-_Planachaux.jpg",
+    "https://commons.wikimedia.org/wiki/File:Escaliers_du_March%C3%A9_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Vevey_-_Grenette_-_2022-06-20_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Castle_of_Chillon_N.jpg",
+    "https://commons.wikimedia.org/wiki/File:L%27Orient_-_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hotel_beau_rivage_palace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg"
   ]
 }

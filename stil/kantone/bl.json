@@ -17,7 +17,7 @@
   "laeden": [
    "#4f6b4a",
    "#8a8f92",
-   "#3f5a3a",
+   "#6f3a2e",
    "#7a5a44"
   ],
   "dach": [
@@ -49,6 +49,7 @@
     "putz",
     "putz",
     "putz",
+    "putz",
     "riegel"
    ],
    "holzhaus": [
@@ -68,14 +69,20 @@
     "industrie",
     "fabrik"
    ],
-   "scheune": "scheune"
+   "scheune": [
+    "scheune",
+    "scheune",
+    "stein"
+   ]
   },
   "merkmale": [
    "Baselbieter Vielzweckbauernhaus: Wohnteil, Tenn und Stall unter einem First, Bruchstein weiss oder hell verputzt",
    "Fenster- und Torgewände aus grauem Jurakalk oder rotem Sandstein, steile Satteldächer mit braunroten Biberschwanzziegeln",
+   "Fenstergewände oft ochsenblutrot gefasst (Liestal, Maisprach, Sissach); Läden grün, grau oder rotbraun (Oltingen, Muttenz)",
+   "Ökonomieteil der Bauernhäuser gemauert mit grossem Rundbogen-Tenntor, Giebel mit Brettern verschalt",
    "Strassen- und Zeilendörfer im Tafeljura (Oberbaselbiet), Kirchen weiss mit Käsbissen- oder Spitzhelmturm",
    "Posamenterhäuser des 19. Jh. mit langen Fensterreihen für die Seidenbandweberei; Uhren- und Bandfabriken im Waldenburgertal",
-   "Läden grün, grau oder braun; Fachwerk selten, ausser im Leimental (Sundgau)",
+   "Fachwerk selten, ausser im Leimental und in Allschwil (Sundgau)",
    "Unterbaselbiet: Agglomeration Basel mit Wohnblöcken, Einfamilienhäusern, Chemie (Schweizerhalle) und Rangierbahnhof Muttenz"
   ]
  },
@@ -183,7 +190,7 @@
      "putz",
      "putz",
      "putz_glatt",
-     "holz_hell"
+     "riegel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -215,12 +222,13 @@
     "#e8d2c0",
     "#dddad0",
     "#e9dcae",
-    "#d2c9b4"
+    "#d2c9b4",
+    "#dde2e3"
    ],
    "laeden": [
-    "#8e3a30",
     "#8a8f92",
-    "#4f6b4a",
+    "#5f6f55",
+    "#8e3a30",
     "#7a5a44"
    ],
    "dach": [
@@ -248,17 +256,18 @@
    "merkmale": [
     "Stedtli an der Birs (gegründet 1295) mit Obertor (Zeitturm mit grosser Uhr), Untertor und Wassertor, Hauptstrasse als Marktgasse",
     "zwei- bis dreigeschossige Bürgerhäuser, Kalksteingewände, Verputz weiss bis pastellfarben (ocker, grün, lachs)",
-    "Läden oft rot-weiss geflammt (fürstbischöfliche Tradition, Stadthaus 1672), sonst grau oder grün"
+    "Läden meist grau oder olivgrün; rot-weiss bzw. schwarz-weiss geflammte Läden an Stadthaus und Bauten beim Obertor",
+    "drei Tortürme weiss verputzt: Obertor (Zeitturm mit grosser Uhr), Untertor (Wandbild), Wassertor"
    ]
   },
   {
    "id": "bl_laufental",
-   "name": "Laufental (Laufen, Zwingen, Wahlen, Brislach, Röschenz, Dittingen, Liesberg, Blauen)",
+   "name": "Laufental (Laufen, Zwingen, Wahlen, Brislach, Röschenz, Dittingen, Liesberg, Blauen, Nenzlingen, Burg, Roggenburg, Grellingen, Duggingen)",
    "mitte": [
-    47.425,
-    7.47
+    47.435,
+    7.475
    ],
-   "radius": 7000,
+   "radius": 10500,
    "wand": [
     "#ece8de",
     "#e4dccb",
@@ -291,9 +300,12 @@
      "putz",
      "putz",
      "putz",
+     "putz",
+     "putz",
      "kalkstein"
     ],
     "altstadt": [
+     "putz",
      "putz",
      "putz",
      "kalkstein"
@@ -301,7 +313,8 @@
     "holzhaus": [
      "putz",
      "putz",
-     "kalkstein"
+     "putz",
+     "putz_glatt"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -311,10 +324,14 @@
      "fabrik"
     ],
     "modernes_haus": "modern",
-    "scheune": "scheune"
+    "scheune": [
+     "scheune",
+     "scheune",
+     "stein"
+    ]
    },
    "merkmale": [
-    "bis 1993 bernischer Jura: Jurahäuser aus Kalkstein, flachere Dächer, graue Läden",
+    "bis 1993 bernischer Jura (Fürstbistum Basel): verputzte Jurahäuser mit Kalksteingewänden, flachere Dächer, graue Läden; blanker Kalkstein vor allem an Scheunen und Kirchen",
     "Industrie: Keramik Laufen, Ziegeleien, Ricola, Kalksteinbrüche"
    ],
    "sicherheit": "mittel"
@@ -385,12 +402,12 @@
   },
   {
    "id": "bl_leimental",
-   "name": "Leimental (Oberwil, Therwil, Ettingen, Biel-Benken, Bottmingen)",
+   "name": "Leimental (Oberwil, Therwil, Ettingen, Biel-Benken, Bottmingen, Schönenbuch)",
    "mitte": [
-    47.51,
-    7.545
+    47.512,
+    7.53
    ],
-   "radius": 3500,
+   "radius": 4000,
    "wand": [
     "#efece4",
     "#e9e2d2",
@@ -421,6 +438,7 @@
     "altes_wohnhaus": [
      "putz",
      "putz",
+     "putz",
      "putz_glatt",
      "riegel"
     ],
@@ -431,9 +449,10 @@
      "riegel"
     ],
     "holzhaus": [
-     "riegel",
-     "riegel",
-     "putz"
+     "putz",
+     "putz",
+     "putz",
+     "riegel"
     ],
     "wohnblock": "wohnblock",
     "buero": "buero",
@@ -442,7 +461,7 @@
     "scheune": "scheune"
    },
    "merkmale": [
-    "Sundgauer Einfluss: Fachwerkhäuser in den alten Dorfkernen",
+    "Sundgauer Einfluss: Fachwerkhäuser (Riegel dunkelbraun oder blaugrau, Gefache weiss) in den alten Dorfkernen, z. B. Dorfmuseum Therwil",
     "sonst Einfamilienhaus-Agglomeration von Basel, Weiherschloss Bottmingen"
    ],
    "sicherheit": "mittel"
@@ -516,9 +535,9 @@
    ],
    "laeden": [
     "#4f6b4a",
-    "#7a5a44",
+    "#7a3e30",
     "#8a8f92",
-    "#3f5a3a"
+    "#7a5a44"
    ],
    "dach": [
     "#8a5040",
@@ -541,7 +560,7 @@
    },
    "merkmale": [
     "Bauerndorf um die ummauerte Wehrkirche St. Arbogast, giebelständige Bauernhäuser mit Tenntoren",
-    "weiss verputzt, Gewände aus Sandstein, Läden grün oder braun"
+    "weiss, cremefarben oder hellgelb verputzt, Gewände aus Sandstein, Läden grün, rotbraun oder braun"
    ]
   },
   {
@@ -553,11 +572,11 @@
    ],
    "radius": 170,
    "wand": [
-    "#e2b886",
-    "#dcae7e",
-    "#e8c69a",
-    "#d9a874",
-    "#e4c091"
+    "#e4c596",
+    "#dfbb88",
+    "#e9cfa6",
+    "#d9b27f",
+    "#e6c99c"
    ],
    "laeden": [
     "#6a4a30",
@@ -586,12 +605,12 @@
   },
   {
    "id": "bl_unterbaselbiet",
-   "name": "Agglomeration Basel (Binningen, Bottmingen, Birsfelden, Muttenz, Münchenstein, Reinach, Arlesheim)",
+   "name": "Agglomeration Basel (Allschwil, Binningen, Birsfelden, Muttenz, Münchenstein, Reinach, Arlesheim, Aesch, Pratteln)",
    "mitte": [
-    47.525,
+    47.522,
     7.605
    ],
-   "radius": 4000,
+   "radius": 7000,
    "wand": [
     "#eeebe3",
     "#e8e0cc",
@@ -648,7 +667,7 @@
    },
    "merkmale": [
     "Vororte von Basel: Einfamilienhäuser und Reihenhäuser 1900-1950, Wohnblöcke der Hochkonjunktur, Gewerbe an Birs und Rhein",
-    "alte Dorfkerne (Muttenz, Münchenstein, Binningen) mit Bauernhäusern, im Westen Fachwerk (Sundgau)"
+    "alte Dorfkerne (Muttenz, Münchenstein, Binningen, Pratteln, Aesch) mit Bauernhäusern, im Westen Fachwerk (Sundgau); Chemie Schweizerhalle, Rangierbahnhof Muttenz"
    ],
    "sicherheit": "mittel"
   },
@@ -656,10 +675,10 @@
    "id": "bl_waldenburg",
    "name": "Stedtli Waldenburg",
    "mitte": [
-    47.3826,
-    7.7478
+    47.383,
+    7.748
    ],
-   "radius": 160,
+   "radius": 175,
    "wand": [
     "#ece6d8",
     "#e6dcc4",
@@ -711,6 +730,71 @@
     "Kleinstadt der Frohburger am Oberen Hauenstein: eine lange Gasse zwischen Obertor (Süden) und Talausgang, darüber Burgruine",
     "zwei- bis dreigeschossige verputzte Häuser, vereinzelt Fachwerk (Untere Wacht), braune Ziegeldächer",
     "Uhrenindustrie (Revue Thommen) im Tal"
+   ],
+   "sicherheit": "mittel"
+  },
+  {
+   "id": "bl_sissach",
+   "name": "Dorfkern Sissach (Hauptstrasse, Kirche St. Jakob)",
+   "mitte": [
+    47.4648,
+    7.81
+   ],
+   "radius": 300,
+   "wand": [
+    "#efece4",
+    "#f2ede2",
+    "#e9e2d2",
+    "#e6dcc4",
+    "#ece2c4",
+    "#dedbd2",
+    "#e8d8c8"
+   ],
+   "laeden": [
+    "#4f6b4a",
+    "#8a8f92",
+    "#6f3a2e",
+    "#7a5a44"
+   ],
+   "dach": [
+    "#8a5040",
+    "#7a5444",
+    "#6e5248",
+    "#94604a"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "putz_glatt"
+    ],
+    "altstadt": [
+     "putz",
+     "putz",
+     "putz",
+     "altstadt"
+    ],
+    "holzhaus": "putz",
+    "wohnblock": "wohnblock",
+    "buero": [
+     "buero",
+     "putz_glatt"
+    ],
+    "modernes_haus": "modern",
+    "industrie": [
+     "fabrik",
+     "industrie"
+    ],
+    "scheune": [
+     "scheune",
+     "stein"
+    ]
+   },
+   "merkmale": [
+    "Bezirkshauptort des Oberbaselbiets: Hauptstrasse (Begegnungszone) mit hohen, weiss verputzten Bauernhäusern, Gasthöfen und Läden",
+    "steile Giebel, Sandstein-Fenstergewände, grüne oder graue Läden; Pfarrhaus und Kirche St. Jakob weiss",
+    "Posamenter- und Fabrikbauten an der Ergolz (Obere Fabrik)"
    ],
    "sicherheit": "mittel"
   }
@@ -813,11 +897,11 @@
    "lon": 7.620832,
    "kgs": 1383,
    "fassade": "kirche",
-   "wand": "#e6d4b8",
+   "wand": "#e5cca6",
    "laeden": null,
    "dach": "#8a5040",
-   "notiz": "barocke Domkirche 1679-1681: Doppelturmfassade, heller rosa-ockerfarbener Verputz mit weissen Pilastern, grüne Kupferhauben",
-   "foto": "https://commons.wikimedia.org/wiki/File:Arlesheim-Dom-HF.jpg",
+   "notiz": "barocke Domkirche 1679-1681: Doppelturmfassade, hell ockerfarbener Verputz mit weissen Pilastern und Stuck, Uhr im geschweiften Giebel, grüne Kupferhauben",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01383_0018.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -861,14 +945,14 @@
   },
   {
    "name": "Schloss Angenstein",
-   "lat": 47.463442,
-   "lon": 7.604896,
+   "lat": 47.463579,
+   "lon": 7.60477,
    "kgs": 1420,
    "fassade": "stein",
    "wand": "#c3b9a5",
    "laeden": null,
    "dach": "#8a5040",
-   "notiz": "Burg auf Felsen über der Birs: Wohnturm aus Kalkbruchstein mit rot gefassten Fenstern, verputzter Rundturm",
+   "notiz": "Burg auf dem Felsen über der Birs (Bahntunnel darunter): mächtiger zinnenbekrönter Wohnturm aus Kalkbruchstein mit rot gefassten Fenstern, weiss verputzter Rundturm; Punkt auf dem Wohnturm, der KGS-Punkt liegt 10 m daneben auf keinem Gebäude",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01420_0007.jpg",
    "sicherheit": "mittel"
   },
@@ -917,11 +1001,11 @@
    "lon": 7.734442,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#dfe1de",
-   "laeden": "#6f8299",
+   "wand": "#eeede8",
+   "laeden": null,
    "dach": "#7a5444",
-   "notiz": "Bürgerhaus 1571 (Rathausstrasse 28), 1674 vom Kloster Olsberg erworben: hellgrau verputzt, blaugraue Läden",
-   "foto": "https://commons.wikimedia.org/wiki/File:Olsbergerhof-1571-Liestal-01.jpg",
+   "notiz": "spätgotisches Bürgerhaus 1571 (Rathausstrasse 28): weiss verputzt, Staffelfenster mit ochsenblutrot gefassten Gewänden, rote Arkadenbögen im Erdgeschoss, Lukarnen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Olsbergerhof-1571-Liestal-02.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -930,12 +1014,12 @@
    "lon": 7.734502,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#eef0ec",
-   "laeden": null,
-   "dach": "#7a5444",
-   "notiz": "Rathausstrasse 30: weiss verputzt, Fenstergewände dunkelrot gefasst, Bogen im Erdgeschoss",
+   "wand": "#dfe1de",
+   "laeden": "#6f8299",
+   "dach": "#6f5c54",
+   "notiz": "Rathausstrasse 30, südlich neben dem Olsbergerhof: hellgrau verputzt, blaugraue Läden, Ladengeschoss mit Rundbogen",
    "foto": "https://commons.wikimedia.org/wiki/File:Olsbergerhof-1571-Liestal-02.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Römisch-katholische Kirche Bruder Klaus",
@@ -1079,6 +1163,32 @@
    "notiz": "klassizistische Villa 1866 von Johann Jakob Stehlin d. J. (Rheinstrasse 24): hell verputzt, graue Steingewände, flaches Walmdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa-Gauss-1866-Johann-Jakob-Stehlin-der-J%C3%BCngere-Liestal-01.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Untertor Laufen",
+   "lat": 47.423144,
+   "lon": 7.500463,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": "#7a5444",
+   "notiz": "nördliches Stadttor: weiss verputzter Torturm mit Spitzbogendurchfahrt, grosses Wandbild (Fürstbischof verleiht das Marktrecht), Uhr, Zeltdach mit Laterne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Untertor_Laufen_-_Aussen.JPG",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Ständerhaus Buus",
+   "lat": 47.504331,
+   "lon": 7.864586,
+   "kgs": 1418,
+   "fassade": "stein",
+   "wand": "#c9bca8",
+   "laeden": null,
+   "dach": "#6a5446",
+   "notiz": "spätmittelalterliches Bauernhaus (Rickenbacherstrasse 16): grob verputzte Bruchsteinmauern in warmem Grau, kleine Fenster, mächtiges steiles Ziegeldach",
+   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01418_0002.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -1093,6 +1203,18 @@
   "https://www.baselland.ch/politik-und-behorden/direktionen/bau-und-umweltschutzdirektion/raumplanung/denkmalpflege/inventare/kantonales-inventar-der-geschuetzten-kulturdenkmaeler/arlesheim/dom-domplatz-16",
   "https://www.babs.admin.ch/de/kgs-inventar (KGS-Inventar mit Fotos, Objekte 1383, 1384, 1401, 1403, 1418, 1420, 1447, 1483, 1484, 1494, 1523, 1524, 8469)",
   "https://www.wikidata.org (Koordinaten der Liestaler, Laufner und Arlesheimer Bauten)",
-  "Gebäude- und Wohnungsregister GWR (BFS): Adressen, Baujahre und Gebäudepunkte in Liestal, Laufen, Waldenburg, Arlesheim, Muttenz, Sissach, Pratteln"
+  "Gebäude- und Wohnungsregister GWR (BFS): Adressen, Baujahre und Gebäudepunkte in Liestal, Laufen, Waldenburg, Arlesheim, Muttenz, Sissach, Pratteln",
+  "https://commons.wikimedia.org/wiki/File:Untertor_Laufen_-_Aussen.JPG",
+  "https://commons.wikimedia.org/wiki/File:Innenstadt_von_Laufen_Blick_auf_Untertor.JPG",
+  "https://commons.wikimedia.org/wiki/File:Stadtplatz_Laufen.JPG",
+  "https://commons.wikimedia.org/wiki/File:Bauernhaus_Hauptstrasse_61_Sissach.jpg",
+  "https://commons.wikimedia.org/wiki/File:Pfarrhaus_Sissach.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfplatz_Gelterkinden.jpg",
+  "https://commons.wikimedia.org/wiki/File:Oltingen-Centro_754.jpg",
+  "https://commons.wikimedia.org/wiki/File:Dorfmuseum_Therwil.jpg",
+  "https://commons.wikimedia.org/wiki/File:Museum_im_B%C3%BCrgerhaus_Pratteln.jpg",
+  "https://www.museums.ch/de/museumsbesuch/museen/museen/distl-n-dichterinnen-und-stadtmuseum-liestal-2122.html (DISTL Rathausstrasse 30)",
+  "https://www.babs.admin.ch/de/kgs-inventar (zusätzlich Objekte 1418, 1452, 1473, 9130, 9730, 16381)",
+  "OpenStreetMap (Gebäudeumrisse zur Prüfung der Wahrzeichen-Koordinaten ausserhalb der Detailgebiete)"
  ]
 }

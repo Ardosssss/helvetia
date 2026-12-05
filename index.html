@@ -513,7 +513,8 @@ const VARIANT = {
   wohnblock: { mat: 'putz', gm: 'putz', photo: 1 }, buero: { mat: 'putz', gm: 'putz', photo: 2 }, industrie: { mat: 'putz', gm: 'putz', photo: 3 },
   modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
   backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' },
-  riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' }
+  riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' },
+  altstadt_laeden: { mat: 'putz', gm: 'putz', sh: true }
 };
 const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c', '#43666b'];
 const SHUT3 = SHUT.map(C3);
@@ -522,7 +523,7 @@ function shutQ(hex) { if (!hex) return SHUT[0]; const c = C3(hex); let best = 0,
 /* ---------- Zeichnen: Farbbild g, Maske m (weiss = Wandfarbe des Hauses, schwarz = eigene Farbe), Nachtfenster e */
 function drawFacade(v0, shut, ground) {
   // Spielarten: gleiche Zeichnung wie die Grundart, andere Balken- bzw. Materialfarbe
-  const v = v0 === 'riegel_dunkel' ? 'riegel' : v0 === 'schindel_holz' ? 'schindel' : v0, BEAM = v0 === 'riegel_dunkel' ? '#2e2620' : '#6a3528';
+  const v = v0 === 'riegel_dunkel' ? 'riegel' : v0 === 'schindel_holz' ? 'schindel' : v0 === 'altstadt_laeden' ? 'altstadt' : v0, BEAM = v0 === 'riegel_dunkel' ? '#2e2620' : '#6a3528', LAD = v0 === 'altstadt_laeden';
   const W = 256, H = ground ? 128 : 256, mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const cg = mk(), cm = mk(), ce = mk(), g = cg.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d');
   m.fillStyle = '#fff'; m.fillRect(0, 0, W, H); e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
@@ -605,7 +606,7 @@ function drawFacade(v0, shut, ground) {
       for (const fy of floors) { R(0, fy + 120, W, v === 'gruenderzeit' || v === 'hotel' ? 8 : 5, v === 'bemalt' ? '#b9853b' : 'rgba(90,84,72,.35)', v === 'bemalt'); }
       if (v === 'bemalt') { for (const fy of floors) for (let x = 3; x < W; x += 14) { R(x, fy + 121, 7, 3, '#7c2d22'); } R(0, 0, 10, H, '#c9a24a'); R(5, 0, 2, H, '#7c2d22'); }
       per((ax, fy, k) => { const w = v === 'hotel' ? 46 : 36, h = v === 'hotel' ? 74 : 70, x = ax + (128 - w) / 2, y = fy + 22;
-        win(x, y, w, h, { surround: v === 'bemalt' ? ['#a8413a', '#3f6a5a', '#c48a2f', '#4b5f8a'][k] : v === 'gruenderzeit' ? '#d9d2c2' : '#cbc4b2', sw: v === 'bemalt' ? 7 : 5, sill: '#bdb5a3', frame: '#f7f6f1', mull: 'cross', trans: .35, lit: litK(k), arch: v === 'hotel' && fy === 0 });
+        win(x, y, w, h, { surround: v === 'bemalt' ? ['#a8413a', '#3f6a5a', '#c48a2f', '#4b5f8a'][k] : v === 'gruenderzeit' ? '#d9d2c2' : '#cbc4b2', sw: v === 'bemalt' ? 7 : 5, sill: '#bdb5a3', frame: '#f7f6f1', mull: 'cross', trans: .35, lit: litK(k), arch: v === 'hotel' && fy === 0, shut: LAD ? SH : null, shutW: 17 });
         if (v === 'gruenderzeit') P(c => { c.moveTo(x - 10, y - 8); c.lineTo(x + w / 2, y - 22); c.lineTo(x + w + 10, y - 8); c.closePath(); }, '#d2cab8');
         if (v === 'hotel' || (v === 'gruenderzeit' && fy === 128)) { R(x - 14, y + h + 2, w + 28, 4, '#55595c'); for (let q = x - 14; q <= x + w + 14; q += 6) R(q, y + h - 14, 1.6, 16, '#55595c'); R(x - 14, y + h - 16, w + 28, 2, '#55595c'); }
         if (v === 'bemalt' && (k === 1 || k === 2)) { R(ax + 6, fy + 98, 22, 20, '#6d8a5c'); R(ax + 100, fy + 98, 22, 20, '#c06a3a'); } }); }
@@ -683,7 +684,7 @@ async function loadStil() {
     const be = s.bereiche.map(b => Object.assign(compileProfile(b, kt[b.kanton] || STILDEF), { x: b.x, z: b.z, r: b.r, nk: b.nk ? b.kanton : null }));
     for (const b of be) for (let i = Math.floor((b.x - b.r) / 2000); i <= Math.floor((b.x + b.r) / 2000); i++) for (let j = Math.floor((b.z - b.r) / 2000); j <= Math.floor((b.z + b.r) / 2000); j++) { const k = i + ',' + j; let a = BEGRID.get(k); if (!a) BEGRID.set(k, a = []); a.push(b); }
     for (const a of BEGRID.values()) a.sort((p, q) => p.r - q.r);
-    for (const l of s.wahrzeichen) { l.wc = l.wand ? C3(l.wand) : null; l.dc = l.dach ? C3(l.dach) : null; for (let i = Math.floor(l.x0 / 100); i <= Math.floor(l.x1 / 100); i++) for (let j = Math.floor(l.z0 / 100); j <= Math.floor(l.z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } }
+    for (const l of s.wahrzeichen) { l.wc = l.wand ? C3(l.wand) : null; l.dc = l.dach ? C3(l.dach) : null; l.gc = l.sockel ? C3(l.sockel) : null; for (let i = Math.floor(l.x0 / 100); i <= Math.floor(l.x1 / 100); i++) for (let j = Math.floor(l.z0 / 100); j <= Math.floor(l.z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } }
     STIL = { kt, codes: s.codes, n: s.wahrzeichen.length };
   } catch (e) { STIL = null; }
 }
@@ -710,7 +711,8 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   const pick = (pal, s) => pal && pal.length ? pal[Math.min(pal.length - 1, Math.pow(s, 1.5) * pal.length | 0)] : null;
   const shut = lm && lm.laeden ? lm.laeden : pick(st.laeden, seed2);
   const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : mat === 'ziegel' ? C3(V.col) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
-  const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
+  // Erdgeschoss: eigene Farbe des Wahrzeichens ("sockel"), sonst wie die Obergeschosse bzw. das Material der Fassadenart
+  const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.gc ? lm.gc : lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
   _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; return _stOut;
 }
 /* ============================================================ Fassaden, Daecher, Materialien */

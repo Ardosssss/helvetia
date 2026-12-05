@@ -20,7 +20,7 @@
       "name": "Dorfkirche",
       "lat": 47.2059, "lon": 8.1902,
       "kgs": null,
-      "fassade": "kirche", "wand": "#f1eee7", "laeden": null, "dach": "#7a4a3a",
+      "fassade": "kirche", "wand": "#f1eee7", "laeden": null, "dach": "#7a4a3a", "sockel": null,
       "notiz": "weiss verputzt, Spitzhelm",
       "foto": "",
       "sicherheit": "mittel"

@@ -95,7 +95,7 @@ def cmd_laden(url, path): os.makedirs(os.path.dirname(os.path.abspath(path)), ex
 
 TYN = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune']
 VARIANTEN = ['putz', 'putz_glatt', 'altstadt', 'bemalt', 'laube', 'sandstein', 'kalkstein', 'riegel', 'chalet', 'holz_hell', 'holz_dunkel', 'schindel', 'engadin',
-             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz']
+             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz', 'altstadt_laeden']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def _buildings(ix, iz):
     import zlib, struct
@@ -151,8 +151,10 @@ def cmd_pruefe(path):
     for i, l in enumerate(d.get('wahrzeichen') or []):
         w = f'wahrzeichen[{i}] {l.get("name")}'
         if not (isinstance(l.get('lat'), (int, float)) and isinstance(l.get('lon'), (int, float)) and 45.7 < l['lat'] < 47.9 and 5.9 < l['lon'] < 10.6): errs.append(f'{w}: lat/lon fehlt oder ausserhalb der Schweiz')
-        if l.get('fassade') not in VARIANTEN: errs.append(f'{w}: unbekannte Fassadenart "{l.get("fassade")}"')
-        for k in ('wand', 'laeden', 'dach'):
+        if l.get('fassade') is None and 'fassade' in l:        # null = nur Name in der Ortsanzeige, Aussehen bleibt beim Ortsprofil
+            if not l.get('name'): errs.append(f'{w}: ein Wahrzeichen ohne Fassadenart ("fassade": null) braucht einen Namen')
+        elif l.get('fassade') not in VARIANTEN: errs.append(f'{w}: unbekannte Fassadenart "{l.get("fassade")}"')
+        for k in ('wand', 'laeden', 'dach', 'sockel'):
             if l.get(k) is not None and not HEX.match(str(l[k])): errs.append(f'{w}.{k}: "{l[k]}" ist keine Farbe #rrggbb')
         if l.get('sicherheit') not in ('hoch', 'mittel', 'tief'): errs.append(f'{w}: "sicherheit" muss hoch, mittel oder tief sein')
     print('OK' if not errs else '\n'.join(errs)); sys.exit(1 if errs else 0)

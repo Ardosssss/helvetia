@@ -4,7 +4,9 @@ Wandfarben werden nach Material sortiert: helle/farbige -> Verputz, dunkle Braun
 (ausdruecklich angegebene Listen "holz" und "stein" haben Vorrang). Reihenfolge = Haeufigkeit: das Spiel waehlt vordere Farben oefter.
 "fassaden" darf je Gebaeudeart eine Liste sein (Mischung im Ort).
   python3 stil.py            alles pruefen und schreiben
-  python3 stil.py --streng   bei Fehlern abbrechen statt die fehlerhaften Eintraege auszulassen"""
+  python3 stil.py --probe    nur pruefen und mit dem bisherigen Ergebnis vergleichen, nichts schreiben
+  python3 stil.py --streng   bei Fehlern abbrechen statt die fehlerhaften Eintraege auszulassen
+Fehlen die Gebaeudedaten (Ordner r/), so dass bisherige Wahrzeichen wegfielen, wird nichts ueberschrieben (ausser mit --erzwingen)."""
 import colorsys, glob, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ref import TYN, VARIANTEN, _buildings
@@ -86,14 +88,16 @@ for f in files:
     for i, l in enumerate(d.get('wahrzeichen') or []):
         w = f'{rel} wahrzeichen[{i}] {l.get("name", "")}'
         if not (isinstance(l.get('lat'), (int, float)) and isinstance(l.get('lon'), (int, float))): warn.append(f'{w}: Koordinate fehlt'); continue
-        if l.get('fassade') not in VARIANTEN: warn.append(f'{w}: unbekannte Fassadenart "{l.get("fassade")}"'); continue
+        fas = l.get('fassade')        # "fassade": null = nur Name in der Ortsanzeige, das Aussehen bleibt beim Ortsprofil (braucht einen Namen)
+        if not ((fas is None and 'fassade' in l and l.get('name')) or fas in VARIANTEN): warn.append(f'{w}: unbekannte Fassadenart "{fas}"'); continue
         b, why = gebaeude_bei(l['lat'], l['lon'])
         if not b:
             if why != 'kein Detailgebiet': warn.append(f'{w}: {why}')
             else: aussen.append(l.get('name', ''))
             continue
-        e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': l['fassade']}
-        for k in ('wand', 'laeden', 'dach'):
+        e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': fas}
+        if fas is None: del e['fassade']
+        for k in ('wand', 'laeden', 'dach', 'sockel'):      # sockel = eigene Farbe des Erdgeschosses
             if l.get(k) is not None:
                 if hexok(l[k]): e[k] = l[k]
                 else: warn.append(f'{w}: ungueltige Farbe "{k}"')
@@ -112,8 +116,29 @@ if os.path.exists(kf):
         wahr.append({'name': k.get('name', ''), 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'fassade': 'kirche', 'wand': '#eeeae1'}); auto += 1
 bereiche.sort(key=lambda b: b['r'])
 out = dict(codes=CODES, raster=dict(x0=-180000, z0=-118000, step=500), kantone=kantone, bereiche=bereiche, wahrzeichen=wahr)
-json.dump(out, open(os.path.join(ROOT, 'media', 'stil.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(os.path.join(ROOT, "media", "stil.json")) // 1024} KB)')
+# Vergleich mit dem bisherigen Ergebnis. Schutz: fehlen hier die Gebaeudedaten (Ordner r/, liegt nicht im Repository), fielen alle Wahrzeichen
+# dieser Regionen stillschweigend weg - dann wird media/stil.json NICHT ueberschrieben.
+ziel = os.path.join(ROOT, 'media', 'stil.json'); probe = '--probe' in sys.argv; alt = None
+if os.path.exists(ziel):
+    try: alt = json.load(open(ziel, encoding='utf-8')).get('wahrzeichen', [])
+    except Exception: alt = None
+if alt is not None:
+    rk = lambda e: (e['x0'], e['z0'], e['x1'], e['z1']); A, N = {}, {}
+    for e in alt: A.setdefault(rk(e), []).append(json.dumps(e, sort_keys=True, ensure_ascii=False))
+    for e in wahr: N.setdefault(rk(e), []).append(json.dumps(e, sort_keys=True, ensure_ascii=False))
+    weg = [k for k in A if k not in N]; neu = [k for k in N if k not in A]; anders = [k for k in A if k in N and sorted(A[k]) != sorted(N[k])]
+    nm = lambda D, ks: ', '.join(json.loads(D[k][0]).get('name') or '(ohne Name)' for k in ks[:8]) + (' ...' if len(ks) > 8 else '')
+    print(f'Gegenueber dem bisherigen media/stil.json: {len(neu)} neu, {len(anders)} geaendert, {len(weg)} entfallen')
+    if neu: print('  neu:', nm(N, neu))
+    if anders: print('  geaendert:', nm(N, anders))
+    if weg: print('  entfallen:', nm(A, weg))
+    ohne = [k for k in weg if not os.path.exists(os.path.join(ROOT, 'r', f'{math.floor((k[0] + k[2]) / 2 / 8000)}_{math.floor((k[1] + k[3]) / 2 / 8000)}.json'))]
+    if ohne and '--erzwingen' not in sys.argv:
+        print(f'ABBRUCH: {len(ohne)} Wahrzeichen entfielen nur, weil hier die Gebaeudedaten (Ordner r/) fehlen. media/stil.json bleibt unveraendert (mit --erzwingen trotzdem schreiben).'); sys.exit(2)
+if probe: print(f'Probelauf, nichts geschrieben: {len(files)} Dateien, {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden')
+else:
+    json.dump(out, open(ziel, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(ziel) // 1024} KB)')
 if auto: print(f'{auto} Kirchen automatisch erkannt (stil/auto/kirchen.json)')
 if aussen: print(f'{len(aussen)} Wahrzeichen liegen ausserhalb der Ortschaften mit Gebaeudedaten (werden aktiv, sobald dort Gebaeude geladen sind)')
 if warn:

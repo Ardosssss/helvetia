@@ -64,6 +64,7 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `putz` | verputztes Wohnhaus mit hölzernen Fensterläden |
 | `putz_glatt` | verputzt, ohne Läden, einfache Fenster (städtisch, 1920–1970) |
 | `altstadt` | schmales Altstadthaus, viele Fenster mit Steingewänden, farbiger Verputz, Laden im Erdgeschoss |
+| `altstadt_laeden` | wie `altstadt` (Laden im Erdgeschoss, Fenster mit Steingewänden), zusätzlich mit Fensterläden in der Farbe `laeden` – für Häuserzeilen wie den Fläcke Beromünster |
 | `bemalt` | Altstadthaus mit Fassadenmalerei, Ornamentbändern und Erkern (Luzern, Schaffhausen, Stein am Rhein) |
 | `laube` | Laubengänge (Arkaden) im Erdgeschoss, darüber Sandstein oder Verputz (Bern, Thun, Burgdorf, Freiburg, Murten) |
 | `sandstein` | Sandstein-Quader, grau-grün bis gelblich (Bern, Freiburg) |
@@ -96,6 +97,7 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 { "name": "Stiftskirche St. Michael", "lat": 47.20592, "lon": 8.19018,   // Punkt AUF dem Gebäude
   "kgs": 3637,                          // Nummer im Kulturgüterinventar, falls vorhanden
   "fassade": "kirche", "wand": "#f1eee7", "laeden": null, "dach": "#7a4a3a",
+  "sockel": null,                       // freiwillig: eigene Farbe des Erdgeschosses, z. B. "#b0afaa" für einen grauen Ladensockel
   "notiz": "weiss verputzt, Turm mit rotem Spitzhelm",
   "foto": "https://commons.wikimedia.org/wiki/File:...",   // Referenzbild
   "sicherheit": "hoch" }               // hoch | mittel | tief: wie sicher die Angaben sind
@@ -104,11 +106,24 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 Die Koordinate muss auf dem Dach des gemeinten Gebäudes liegen. `stil.py` sucht im Umkreis von 25 m das passende
 Gebäude und meldet Wahrzeichen, die auf keinem Gebäude liegen.
 
+Was die Felder im Spiel bewirken:
+
+- `wand` färbt die Obergeschosse und – ohne `sockel` – auch das Erdgeschoss. `sockel` gibt dem Erdgeschoss (die untersten gut 3 m)
+  eine eigene Farbe; Schaufenster und Türen behalten ihre Farbe. Aus grosser Entfernung zeigt das Spiel nur die Wandfarbe.
+- `laeden` ist nur bei Fassadenarten mit Fensterläden sichtbar: `putz`, `altstadt_laeden`, `riegel`, `riegel_dunkel`, `chalet`,
+  `holz_hell`, `stein`, `kalkstein`, `mediterran`, `romand`. Die Farbe wird auf eine von 13 festen Ladenfarben gerundet.
+- `dach` wirkt nur bei Gebäuden ohne gemessene Dachfarbe und ohne Luftbild – in den Orten also praktisch nie: dort zeigen
+  die Dächer das echte Luftbild. Ein Gebäude hat genau eine Dachfarbe; Turm und Schiff einer Kirche lassen sich nicht getrennt färben.
+- `"fassade": null` (mit `name`) trägt nur den Namen in die Ortsanzeige ein; das Aussehen bleibt beim Ortsprofil. Das ist für Gebäude
+  gedacht, deren Adresse belegt ist, deren Aussehen aber nicht (z. B. Lindengarage Gunzwil). Nicht auf oder direkt neben Kirchen
+  verwenden: im Umkreis von 12 m um ein Wahrzeichen entfällt die automatische Kirchenerkennung.
+
 ## Werkzeuge
 
 | Befehl | Zweck |
 |---|---|
-| `python3 pipeline/stil.py` | alle Dateien prüfen, Wahrzeichen auf Spielgebäude setzen, `media/stil.json` schreiben |
+| `python3 pipeline/stil.py` | alle Dateien prüfen, Wahrzeichen auf Spielgebäude setzen, `media/stil.json` schreiben. Zeigt, was sich gegenüber dem bisherigen Ergebnis ändert. Fehlen die Gebäudedaten (Ordner `r/`), so dass Wahrzeichen wegfielen, wird nichts überschrieben |
+| `python3 pipeline/stil.py --probe` | dasselbe als Probelauf: nur vergleichen, nichts schreiben |
 | `python3 pipeline/ref.py gebaeude <lat> <lon>` | welches Spielgebäude liegt an einer Koordinate (Grösse, Höhe, Art) |
 | `python3 pipeline/ref.py pruefe <datei>` | eine einzelne Datei prüfen |
 | `python3 pipeline/ref.py kgs <Gemeinde>` | Kulturgüter des Bundes mit Koordinaten (Kandidaten für Wahrzeichen) |

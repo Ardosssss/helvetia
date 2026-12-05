@@ -130,7 +130,7 @@
       "lat": 47.176562, "lon": 8.20999,
       "kgs": null,
       "fassade": "kirche", "wand": "#eeeeea", "laeden": null, "dach": "#70564f",
-      "notiz": "2. Hälfte 17. Jh.; weiss, grau gemalte Eckquader, Turm mit roter Zwiebelhaube (#9a3f3a) und Uhr, gemalte Sonnenuhr",
+      "notiz": "2. Hälfte 17. Jh.; weiss, grau gemalte Eckquader, Turm mit roter Zwiebelhaube (#9a3f3a) und Uhr, gemalte Sonnenuhr. Nach der Turmrenovation (Foto vom 1.12.2025, michelnews.ch): weisser Turm mit grauen Eckquadern, grossem Zifferblatt und roter Turmhaube; das lange Schiff hat ein braunes Ziegeldach. Turm und Schiff sind im Spiel EIN Gebäude und die Dachflächen zeigen das Luftbild: die rote Haube lässt sich nicht getrennt darstellen – «dach» deshalb nicht auf Rot setzen (sonst würde bei einer späteren Änderung das ganze Kirchendach rot)",
       "foto": "https://commons.wikimedia.org/wiki/File:Katholische_Kirche_St._Agatha,_Neudorf_LU_20250402-jag9889.jpg",
       "sicherheit": "hoch"
     },
@@ -414,22 +414,31 @@
       "sicherheit": "tief"
     },
     {
-      "name": "Restaurant Kreuz Gunzwil",
+      "name": "Ehemaliges Restaurant Kreuz (Hauptstrasse 19)",
       "lat": 47.211659, "lon": 8.177232,
       "kgs": null,
       "fassade": "putz", "wand": "#f2efe7", "laeden": "#4b7a5c", "dach": "#6a4638",
-      "notiz": "Hauptstrasse 19 (GWR «Restaurant Kreuz», vor 1919), langgestreckter Bau im Dorfkern; kein Foto, Farben angenommen",
+      "notiz": "Hauptstrasse 19 (Gebäuderegister «Restaurant Kreuz», vor 1919): langgestreckter Bau im Dorfkern. Der Name ist historisch belegt (älterer Restaurantführer; Erdgeschoss laut Gemeinde 2022 umgenutzt), ein heutiges Wirtshausschild ist nicht belegt. Kein Aussenfoto: Fassadenfarbe und Läden bleiben angenommen",
       "foto": "",
       "sicherheit": "tief"
     },
     {
-      "name": "Mühle Gunzwil",
+      "name": "Mühle Gunzwil (Hauptstrasse 17)",
       "lat": 47.211493, "lon": 8.177402,
       "kgs": null,
       "fassade": "putz", "wand": "#ece4cf", "laeden": "#5b3921", "dach": "#6a4638",
-      "notiz": "Hauptstrasse 17 (GWR «Mühle», vor 1919) am Moosbach neben dem Restaurant Kreuz; kein Foto, Farben angenommen",
+      "notiz": "Hauptstrasse 17 (Gebäuderegister «Mühle», vor 1919; Pfarreiblatt März 2022) am Moosbach neben dem ehemaligen Restaurant Kreuz. Kein Aussenfoto: Fassadenfarbe und Läden bleiben angenommen",
       "foto": "",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Lindengarage (Hauptstrasse 100)",
+      "lat": 47.209384, "lon": 8.183691,
+      "kgs": null,
+      "fassade": null, "wand": null, "laeden": null, "dach": null,
+      "notiz": "Hauptstrasse 100 (Gebäuderegister «Linden Garage»; das Impressum der Lindengarage nennt Nr. 100, nicht 10): nur der Name in der Ortsanzeige. Aussenansicht nicht belegt, deshalb keine eigene Fassadenart und keine Farbe (das Aussehen bleibt beim Ortsprofil)",
+      "foto": "",
+      "sicherheit": "hoch"
     },
     {
       "name": "Gemeindehaus Gunzwil (Xundheitszentrum)",
@@ -489,6 +498,12 @@
     "Gemeinde Beromünster: Planungsbericht Teilrevision «Haslimann Aufzüge AG, Gunzwil» (2019)",
     "Eidg. Gebäude- und Wohnungsregister GWR (gwr_lu.zip): Käserei Luzernerstrasse 13, Landgasthof Gormund, Restaurant Kreuz, Mühle, Restaurant Chommle, Restaurant Moos 3, Kapellen Wili und Luzernerstrasse 1.3, Adressen Adiswil",
     "OpenStreetMap-Mitwirkende (data/ch.osm.pbf): Flüüger, Dorfmühle, St. Niklausenchäppeli, Restaurant Chommle",
-    "Fotos Jag9889 (Commons, 2025): Schulhausstrasse-, Rossweid-, Lindenweg- und Luzernerstrasse-Übergang über die Wyna, Neudorf"
+    "Fotos Jag9889 (Commons, 2025): Schulhausstrasse-, Rossweid-, Lindenweg- und Luzernerstrasse-Übergang über die Wyna, Neudorf",
+    "https://michelnews.ch/news/der-kirchturm-erstrahlt-im-neuen-glanz",
+    "https://lindengarage.ch/impressum.php",
+    "https://www.o-io.ch/wp-content/uploads/RestaurantsBerom%C3%BCnsterGunzwil.pdf",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2022/04-Beromuenster-aktuell-August-2022.pdf",
+    "https://de.readkong.com/page/pfarreiblatt-03-2022-1-marz-bis-31-marz-pastoralraum-2909098",
+    "Gebäuderegister des Bundes (GWR): Hauptstrasse 17 «Mühle», 19 «Restaurant Kreuz», 100 «Linden Garage» in Gunzwil"
   ]
 }

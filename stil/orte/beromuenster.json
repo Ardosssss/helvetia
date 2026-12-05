@@ -877,16 +877,17 @@
   },
   {
    "name": "Luzerner Kantonalbank",
-   "lat": 47.206239,
-   "lon": 8.19197,
+   "lat": 47.206277,
+   "lon": 8.191957,
    "kgs": null,
-   "fassade": "altstadt",
-   "wand": "#e4e2dc",
-   "laeden": "#7a8a96",
+   "fassade": "altstadt_laeden",
+   "wand": "#9db0ac",
+   "laeden": "#3f5a3a",
+   "sockel": "#b0afaa",
    "dach": "#7a4636",
-   "notiz": "Fläcke 15 (1864): hellgrau-weiss",
-   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
-   "sicherheit": "tief"
+   "notiz": "Fläcke 15 (1864, Bankgebäude; Adresse laut LUKB und Gebäuderegister): gedämpft grünlich-blaugrauer Oberbau, dunkelgrüne bis blaugrüne Fensterläden, graues Erdgeschoss. Beleg: gesichtetes Strassenfoto vom Brunnen (LUKB rechts neben Fischer), Aufnahmedatum offen; Farbwerte sind Näherungen nach Beschreibung, nicht gemessen",
+   "foto": "https://gemeinde-schweiz.ch/kanton-luzern/beromuenster/",
+   "sicherheit": "mittel"
   },
   {
    "name": "Haus zum Dolder",
@@ -1023,13 +1024,14 @@
    "lat": 47.206308,
    "lon": 8.192075,
    "kgs": null,
-   "fassade": "altstadt",
+   "fassade": "altstadt_laeden",
    "wand": "#b0583e",
-   "laeden": "#e4e0d6",
+   "laeden": "#6f8796",
+   "sockel": "#b0afaa",
    "dach": "#7a4636",
-   "notiz": "Südseite, Konditorei (OSM): schmales rostrotes Haus mit hellen Läden (Schrägansicht 2004, Zuordnung unsicher)",
-   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
-   "sicherheit": "tief"
+   "notiz": "Fläcke 13 (Gebäuderegister und OSM bestätigen das Haus): ziegelrote Obergeschosse, graublaue Fensterläden, graues Erdgeschoss mit Laden. Beleg: gesichtetes Strassenfoto vom Brunnen (Schriftzug Fischer), Aufnahmedatum offen; Farbwerte sind Näherungen nach Beschreibung, nicht gemessen",
+   "foto": "https://gemeinde-schweiz.ch/kanton-luzern/beromuenster/",
+   "sicherheit": "mittel"
   },
   {
    "name": "Ehemaliger Bahnhof Beromünster",
@@ -1140,6 +1142,8 @@
   "https://www.beromuenster.ch/schule/standorte/ (Fotos Primarschule, St. Michael 1, 3 und 4)",
   "Gemeinde Beromünster, Bildergalerie Ortsbild (EA100915-H-18, -H-21, EA100923-LM3, -L-67: Fläcke von Westen und aus der Luft)",
   "Eidg. Gebäude- und Wohnungsregister GWR (gwr_lu.zip): Hausnummern Fläcke, Schuelgass, Bahnhofstrasse, Aargauerstrasse auf Spielgebäude abgebildet",
-  "OpenStreetMap-Mitwirkende: Bahnhofstrasse 10 (ehem. Bahnhof), Conditorei Fischer Fläcke 13, Restaurant Eintracht"
+  "OpenStreetMap-Mitwirkende: Bahnhofstrasse 10 (ehem. Bahnhof), Conditorei Fischer Fläcke 13, Restaurant Eintracht",
+  "https://gemeinde-schweiz.ch/kanton-luzern/beromuenster/",
+  "https://www.lukb.ch/ueber-uns/kontakt/standorte/beromuenster"
  ]
 }

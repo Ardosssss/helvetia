@@ -69,7 +69,7 @@
     "#d7bda2",
     "#deb891",
     "#dddad2",
-    "#dba984",
+    "#e2b48f",
     "#cfded6",
     "#ebc779",
     "#ab5f3f"
@@ -99,14 +99,74 @@
    "merkmale": [
     "breiter Marktgassen-Platz, nach dem Fleckenbrand 1764 einheitlich neu gebaut (Ortsbild von nationaler Bedeutung)",
     "geschlossene Zeilen drei- bis viergeschossiger traufständiger Bürgerhäuser mit Quergiebeln und Lukarnen",
-    "Ostteil weiss/crème mit grünen Läden; Mitte farbig: ochsenblutrot (Nr. 22), ockergelb (Sonne), blassgrün (Ochsen), apricot, rosa; gelbes Haus zum Dolder",
-    "Läden, Cafés und Gasthäuser im Erdgeschoss, Markisen, Geranien",
+    "Nordseite von Westen: Nr. 24/26 weiss mit dunkelgrünen Läden, 22 ochsenblutrot, 20 Sonne ockergelb, 18 Ochsen blassgrün, 16 apricot, 12/14 hell graublau, 2–10 weiss mit grünen Läden, Gemeindehaus Nr. 1 crèmeweiss mit grünen Läden",
+    "Südseite (im Schatten, nur Schrägansichten): FläckeKafi weiss mit roten Läden, graubeige, gelb, hellgrau, rostrot (Konditorei), Bank hellgrau, Haus zum Dolder leuchtend gelb, gegen Westen gelb, crème und weiss",
+    "Läden, Cafés und Gasthäuser im Erdgeschoss, Markisen, Geranien, Bäume in Töpfen; Scholbrunnen mit Michaelsfigur am Westende",
     "Westabschluss: gelbe Schol mit Arkaden vor der Stiftskirche, lachsrosa Hotel Hirschen mit Treppengiebeln",
-    "Nebengassen (Ryn, Gärbigass, Badgass): weiss mit grünen Läden, mintgrün, rostrot, leuchtend gelb, sandbeige mit roten Läden; dunkle Holzschöpfe"
+    "Nebengassen (Badgass, Gärbigass, Under Brugg): weiss mit grünen Läden, mintgrün, sandbeige mit roten Läden; dunkle Holzschöpfe"
    ],
    "holz": [
     "#5a4033",
     "#44312b"
+   ]
+  },
+  {
+   "id": "beromuenster_ryn",
+   "name": "Ryn und Gärbigass an der Wyna",
+   "mitte": [
+    47.20545,
+    8.1922
+   ],
+   "radius": 60,
+   "wand": [
+    "#f0eee6",
+    "#e9e2cf",
+    "#cfe3d8",
+    "#a5503c",
+    "#e2b94a",
+    "#d9bf95",
+    "#e4e0d6",
+    "#5e4434"
+   ],
+   "laeden": [
+    "#3f6650",
+    "#8f2f24",
+    "#7a8a96"
+   ],
+   "dach": [
+    "#7f5a4a",
+    "#8a4a35",
+    "#6b4a3d",
+    "#5f5854"
+   ],
+   "fassaden": {
+    "altes_wohnhaus": [
+     "putz",
+     "putz",
+     "putz",
+     "holz_hell"
+    ],
+    "altstadt": "putz",
+    "holzhaus": [
+     "holz_hell",
+     "holz_hell",
+     "putz"
+    ],
+    "buero": "putz",
+    "wohnblock": "putz_glatt",
+    "industrie": "scheune",
+    "modernes_haus": "modern",
+    "scheune": "scheune"
+   },
+   "holz": [
+    "#5e4434",
+    "#6b4a35",
+    "#54443a"
+   ],
+   "merkmale": [
+    "kleine Handwerkerhäuser an der Wyna südlich des Fläcke, Gerbergasse (Gärbigass) und Ryn",
+    "weiss mit grünen Läden, mintgrün, rostrot, leuchtend gelb, sandbeige; dazwischen dunkelbraune Holzschöpfe und die Löffelburg (Ryn 24)",
+    "Wynakanal 2025 saniert, Betonmauern, Stege und Brücken (Ryn-Brücke, Gärbi-Steg)"
    ]
   },
   {
@@ -305,7 +365,7 @@
    "laeden": "#3f6650",
    "dach": "#7e5a4c",
    "notiz": "Westzeile: weisses Doppelhaus (Stift 7/8) mit dunkel graugrünen Läden und Lukarnen, südlich des rosa Hartmann-Chorhofs",
-   "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_3.jpg",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -318,7 +378,7 @@
    "laeden": "#3f6650",
    "dach": "#7e5a4c",
    "notiz": "Westzeile: weisses Doppelhaus (Stift 7/8) mit dunkel graugrünen Läden und Lukarnen, südlich des rosa Hartmann-Chorhofs",
-   "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_3.jpg",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
    "sicherheit": "mittel"
   },
   {
@@ -327,12 +387,12 @@
    "lon": 8.189315,
    "kgs": 3636,
    "fassade": "putz",
-   "wand": "#d8a290",
+   "wand": "#cf8e80",
    "laeden": "#3f6650",
    "dach": "#7e5a4c",
-   "notiz": "Westzeile: lachsrosa mit grünen Läden zwischen weissen Nachbarn",
-   "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_3.jpg",
-   "sicherheit": "mittel"
+   "notiz": "Westzeile: lachsrot mit grünen Läden zwischen dem weissen Doppelhaus Stift 7/8 und dem hellgrauen Fleckenstein-Chorhof (Fotos IMG_4703, KGS 3636)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Fleckenstein-Chorhof",
@@ -340,12 +400,12 @@
    "lon": 8.189298,
    "kgs": 3636,
    "fassade": "putz",
-   "wand": "#dcd8cf",
-   "laeden": "#5f6466",
+   "wand": "#e0dad6",
+   "laeden": "#4f6b5a",
    "dach": "#7e5a4c",
-   "notiz": "Westzeile: hellgrau verputzt",
-   "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_3.jpg",
-   "sicherheit": "tief"
+   "notiz": "Westzeile: hell graubeige, grüne Läden, nördlich des lachsroten Hartmann-Chorhofs (Foto IMG_4703)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
+   "sicherheit": "mittel"
   },
   {
    "name": "Hertensteiner Chorhof",
@@ -354,11 +414,11 @@
    "kgs": 3636,
    "fassade": "putz",
    "wand": "#eae5df",
-   "laeden": "#8aa2b2",
+   "laeden": "#6f97aa",
    "dach": "#6e5049",
-   "notiz": "Stift 13, ältester Chorhof (1408): weiss, grau gemalte Eckquader und Gewände, hell graublaue Läden, steiles Satteldach mit Lukarne, gemalte Sonnenuhr am Südgiebel",
+   "notiz": "Stift 13, ältester Chorhof (1408): weiss, grau gemalte Eckquader, blaue Läden, steiles Satteldach mit Lukarne, gemalte Sonnenuhr am Südgiebel (Foto IMG_4702)",
    "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_2.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "hoch"
   },
   {
    "name": "St. Katharinapfrund",
@@ -367,9 +427,9 @@
    "kgs": 3636,
    "fassade": "putz",
    "wand": "#ebe8e1",
-   "laeden": "#6f8a9c",
+   "laeden": "#34495c",
    "dach": "#7e5a4c",
-   "notiz": "Nordzeile: weiss mit graublauen Läden",
+   "notiz": "Nordzeile: weiss mit dunkel schieferblauen Läden, Lukarnen mit roten Rahmen, zwischen Hertensteiner Chorhof und der terrakottaroten Sekretarie (Foto IMG_4702)",
    "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_2.jpg",
    "sicherheit": "mittel"
   },
@@ -380,9 +440,9 @@
    "kgs": 3636,
    "fassade": "putz",
    "wand": "#ebe8e1",
-   "laeden": "#6f8a9c",
+   "laeden": "#34495c",
    "dach": "#7e5a4c",
-   "notiz": "Nordzeile: weiss mit graublauen Läden",
+   "notiz": "Nordzeile: weiss mit dunkel schieferblauen Läden, Lukarnen mit roten Rahmen, zwischen Hertensteiner Chorhof und der terrakottaroten Sekretarie (Foto IMG_4702)",
    "foto": "https://commons.wikimedia.org/wiki/File:KGS_3636_Chorherren-_und_Pfrundhäuser_Nordgruppe_2.jpg",
    "sicherheit": "mittel"
   },
@@ -743,38 +803,25 @@
    "lon": 8.191701,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#deb891",
-   "laeden": "#5e5a52",
+   "wand": "#e2b48f",
+   "laeden": "#9a8c7f",
    "dach": "#7a4636",
-   "notiz": "apricot/lachsfarben mit geschweiftem Quergiebel",
+   "notiz": "apricot, oben lachsrosa, geschweifter Quergiebel, graubraune Läden (Panorama Nordseite)",
    "foto": "https://www.beromuenster.ch/wAssets/img/startseite/weblication/wThumbnails/9bb6a08cfa93016g666b602ee14ded43.jpg",
    "sicherheit": "mittel"
   },
   {
-   "name": "Fläcke 14",
+   "name": "Fläcke 12/14",
    "lat": 47.206579,
    "lon": 8.191838,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#dba984",
-   "laeden": "#6b7175",
+   "wand": "#d6dde3",
+   "laeden": "#c9cfd2",
    "dach": "#7a4636",
-   "notiz": "rosa verputzt",
+   "notiz": "Fläcke 12 und 14 sind im Spiel ein Gebäude: hell graublau verputzt, helle Läden, zwischen dem apricotfarbenen Haus Nr. 16 und den weissen Häusern Nr. 2–10 (Panorama Nordseite der Gemeinde)",
    "foto": "https://www.beromuenster.ch/wAssets/img/startseite/weblication/wThumbnails/9bb6a08cfa93016g666b602ee14ded43.jpg",
-   "sicherheit": "tief"
-  },
-  {
-   "name": "Fläcke 12",
-   "lat": 47.206669,
-   "lon": 8.191923,
-   "kgs": null,
-   "fassade": "altstadt",
-   "wand": "#e9e9e4",
-   "laeden": "#7a8a96",
-   "dach": "#7a4636",
-   "notiz": "weiss bis hellgrau",
-   "foto": "https://www.beromuenster.ch/wAssets/img/startseite/weblication/wThumbnails/9bb6a08cfa93016g666b602ee14ded43.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Geburtshaus Theodor Stauffer",
@@ -807,13 +854,13 @@
    "lat": 47.206602,
    "lon": 8.193115,
    "kgs": null,
-   "fassade": "altstadt",
-   "wand": "#f0eee8",
-   "laeden": null,
+   "fassade": "putz",
+   "wand": "#ebe6d8",
+   "laeden": "#5f8268",
    "dach": "#8a4a35",
-   "notiz": "Fläcke 1: weiss, graue Fenstergewände, Troxler-Büste vor dem Haus",
-   "foto": "https://commons.wikimedia.org/wiki/File:Ignaz_Paul_Vital_Troxler_Bust_in_Beromünster_(1).jpg",
-   "sicherheit": "mittel"
+   "notiz": "Fläcke 1: crèmeweiss, grüne Läden, grau gestrichenes Erdgeschoss; Troxler-Büste vor dem Haus (Foto von der Luzernerstrasse-Brücke 2020)",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzernerstrasse-Br%C3%BCcke_%C3%BCber_die_Wyna,_Berom%C3%BCnster_LU_20200602-jag9889.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "FläckeKafi (ehem. Restaurant Rosengarten)",
@@ -821,12 +868,12 @@
    "lon": 8.1927,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#ece6d8",
-   "laeden": "#7a2f2c",
+   "wand": "#efece6",
+   "laeden": "#8e2f2a",
    "dach": "#7a4636",
-   "notiz": "Fläcke 3: Giebelhaus am Ostende, hell verputzt (2004 sandfarben) mit roten Läden, Rundbogenfenster im Erdgeschoss",
-   "foto": "https://commons.wikimedia.org/wiki/File:Luzernerstrasse-Brücke_über_die_Wyna,_Beromünster_LU_20200602-jag9889.jpg",
-   "sicherheit": "mittel"
+   "notiz": "Fläcke 3: Giebelhaus am Ostende, heute weiss mit dunkelroten Läden und Schriftzug «Rosengarten» (2004 noch sandgelb), Rundbogenfenster im steinfarbenen Erdgeschoss",
+   "foto": "https://commons.wikimedia.org/wiki/File:Luzernerstrasse-Br%C3%BCcke_%C3%BCber_die_Wyna,_Berom%C3%BCnster_LU_20200602-jag9889.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Luzerner Kantonalbank",
@@ -850,7 +897,7 @@
    "wand": "#e5cf8a",
    "laeden": "#a9b4b6",
    "dach": "#8a4a35",
-   "notiz": "Fläcke 17, Museum: leuchtend gelb, graue Fenstergewände und Läden, Dreieckgiebel mit Halbrundfenster",
+   "notiz": "Fläcke 17 (Südseite), Museum: leuchtend gelb, graue Fenstergewände und Läden, Dreieckgiebel mit Halbrundfenster",
    "foto": "https://www.beromuenster.ch/wAssets/img/Bilder-Sehenwuerdigkeiten/weblication/wThumbnails/HauszumDolder-1f7c11ed1b0189fg1e05fc0076e3e839.jpg",
    "sicherheit": "hoch"
   },
@@ -894,56 +941,17 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wallfahrtskirche Gormund",
-   "lat": 47.159655,
-   "lon": 8.21994,
-   "kgs": 3847,
-   "fassade": "kirche",
-   "wand": "#f1ebdd",
-   "laeden": null,
-   "dach": "#8a5a40",
-   "notiz": "1509 geweiht; weiss verputzte spätgotische Kirche auf Moränenhügel, steiles rotbraunes Ziegeldach, Dachreiter mit rotem Spitzhelm",
-   "foto": "https://commons.wikimedia.org/wiki/File:Gormund_%E2%80%93_Kirche_%E2%80%93_Luzernerstrasse.jpg",
-   "sicherheit": "hoch"
-  },
-  {
-   "name": "Kaplanei Gormund",
-   "lat": 47.159452,
-   "lon": 8.219833,
-   "kgs": 3847,
-   "fassade": "holz_dunkel",
-   "wand": "#5e4636",
-   "laeden": null,
-   "dach": "#704a33",
-   "notiz": "Pfrundhaus Gormund 7 (GWR, KGS 3847): dunkles Holzhaus über gemauertem Erdgeschoss, Fensterreihen, Klebdächer",
-   "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03847_0004.jpg",
-   "sicherheit": "mittel"
-  },
-  {
-   "name": "Landessender Beromünster (ehem. KKLB)",
-   "lat": 47.201091,
-   "lon": 8.169309,
-   "kgs": 10093,
-   "fassade": "putz_glatt",
-   "wand": "#6e5444",
-   "laeden": null,
-   "dach": "#7d8286",
-   "notiz": "ehemaliges Sendegebäude (Landessender 1, 1931), später Kunst und Kultur im Landessender (KKLB); dunkel braunroter Bau mit gelben Partien und Schriftzug",
-   "foto": "https://www.beromuenster.ch/wAssets/img/Bilder-Tourismus/weblication/wThumbnails/KKLB-adb89b63669d24bg200eb7b990758e61.jpg",
-   "sicherheit": "mittel"
-  },
-  {
    "name": "Mooskapelle",
    "lat": 47.204187,
    "lon": 8.200547,
    "kgs": null,
    "fassade": "kirche",
-   "wand": "#efece4",
+   "wand": "#eeefec",
    "laeden": null,
-   "dach": "#8a4a35",
-   "notiz": "Kapelle im Moos an der Luzernerstrasse (GWR), weiss verputzt angenommen",
-   "foto": "",
-   "sicherheit": "tief"
+   "dach": "#6e4a3a",
+   "notiz": "Kapelle im Moos an der Luzernerstrasse: weiss, Rundbogenfenster, rotbraunes Ziegeldach, Dachreiter mit rotem Spitzhelm (#a83c32), offene Vorhalle auf Säulen",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mooskapelle.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Kapelle Maria Hilf",
@@ -951,12 +959,168 @@
    "lon": 8.19192,
    "kgs": null,
    "fassade": "kirche",
-   "wand": "#efece4",
+   "wand": "#f4f4f2",
    "laeden": null,
-   "dach": "#8a4a35",
-   "notiz": "kleine Wegkapelle von 1677 an der Aargauerstrasse (GWR), weiss verputzt angenommen",
+   "dach": "#7a5444",
+   "notiz": "kleine Wegkapelle von 1677 an der Aargauerstrasse 20: weiss, Giebel und Bogenrahmen graugrün gestrichen (#718572), vergittertes Rundbogenfenster",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maria_Hilf_Kapelle_1999.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Fläcke 24/26",
+   "lat": 47.206408,
+   "lon": 8.190877,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#ecebe5",
+   "laeden": "#2f4f3f",
+   "dach": "#7a4636",
+   "notiz": "Westende der Nordseite, Nr. 24 und 26 sind im Spiel ein Gebäude: Eckhaus Nr. 26 weiss mit dunkelgrünen Läden und grossem Giebel, Nr. 24 mit hellblaugrauem Giebelfeld, Geschäft im Erdgeschoss (Fotos vom Scholbrunnen nach Osten)",
+   "foto": "https://www.beromuenster.ch/wAssets/img/Bildergalerien/Flaecke/weblication/wThumbnails/EA100915-H-21-1a169da237bb4b4g90f508c731e87370.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Fläcke 5/7",
+   "lat": 47.206412,
+   "lon": 8.192567,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#cfc6b0",
+   "laeden": "#6b4a35",
+   "dach": "#7a4636",
+   "notiz": "Südseite, westlich des FläckeKafi (Nr. 5 und 7 sind im Spiel ein Gebäude): graubeige, braune Läden, Blumenkästen, Laden mit Markise; Reihenfolge aus Schrägansicht 2004, Zuordnung unsicher",
+   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Fläcke 9",
+   "lat": 47.206348,
+   "lon": 8.19229,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#e0c873",
+   "laeden": "#8e9a9c",
+   "dach": "#7a4636",
+   "notiz": "Südseite: kräftig gelb, graue Läden (Schrägansicht 2004 vom Ostende, Zuordnung unsicher)",
+   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Fläcke 11",
+   "lat": 47.206334,
+   "lon": 8.192187,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#dcdad4",
+   "laeden": "#7a8a96",
+   "dach": "#7a4636",
+   "notiz": "Südseite: hellgrau, graue Läden (Schrägansicht 2004, Zuordnung unsicher)",
+   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Conditorei Fischer (Fläcke 13)",
+   "lat": 47.206308,
+   "lon": 8.192075,
+   "kgs": null,
+   "fassade": "altstadt",
+   "wand": "#b0583e",
+   "laeden": "#e4e0d6",
+   "dach": "#7a4636",
+   "notiz": "Südseite, Konditorei (OSM): schmales rostrotes Haus mit hellen Läden (Schrägansicht 2004, Zuordnung unsicher)",
+   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Ehemaliger Bahnhof Beromünster",
+   "lat": 47.208038,
+   "lon": 8.189725,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#e3c3a6",
+   "laeden": null,
+   "dach": "#5e5656",
+   "notiz": "Bahnhofstrasse 10, Endstation der Seetalbahn-Zweiglinie bis 1992, heute Polizeiposten beim Busbahnhof «Beromünster, Post»: apricot-rosa verputzt, graue Fenstergewände und Sockel, Quergiebel mit Zierbrettern, angebauter Holzschuppen",
+   "foto": "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_122_00101_003_-_Beromuenster_Stationsgebaeude_Strassenseite.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Primarschulhaus Beromünster",
+   "lat": 47.206912,
+   "lon": 8.189186,
+   "kgs": null,
+   "fassade": "putz_glatt",
+   "wand": "#efeedf",
+   "laeden": null,
+   "dach": "#5b4a44",
+   "notiz": "Schuelgass 2: dreigeschossig, hell crème, rote Fensterrahmen, verglaster Treppenturm mit roten Sprossen, Walmdach",
+   "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Primarschule-Beromuenster-mit-Schaukel-671d8cd91c171b1g84e4419ba1d30546.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Oberstufenschulhaus St. Michael 1",
+   "lat": 47.206764,
+   "lon": 8.187716,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#d3d5cf",
+   "laeden": null,
+   "dach": "#5a5456",
+   "notiz": "Schuelgass 1 (1979): hellgrauer Rauputz, Fensterbänder mit lachsroten Brüstungen, flaches Satteldach",
+   "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/MI-zwischen-Baeumen-07017ca7da5d856g486ebeff7dad8d63.jpg",
+   "sicherheit": "mittel"
+  },
+  {
+   "name": "Oberstufenschulhaus St. Michael 3",
+   "lat": 47.206419,
+   "lon": 8.187959,
+   "kgs": null,
+   "fassade": "modern",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": "#7d8286",
+   "notiz": "Schuelgass 1.1 (1999): weiss verputzt, verglaste Eingangshalle unter weit auskragendem Betondach",
+   "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/St.-Michael-3-Frontal-be1866a6a91b4degb2ef41ba093320af.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Unterstufenschulhaus St. Michael 4",
+   "lat": 47.206915,
+   "lon": 8.186963,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#d7bda3",
+   "laeden": null,
+   "dach": "#6b6b6b",
+   "notiz": "Corneliweg 4 (2018): heller Betonraster mit sandfarbenen Paneelen und grossen Fenstern, Flachdach",
+   "foto": "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/MIV-mit-Baum-uebereck-7deb4292fd0ac12gbb9940990634799a.jpg",
+   "sicherheit": "hoch"
+  },
+  {
+   "name": "Kantonsschule Beromünster",
+   "lat": 47.20938,
+   "lon": 8.193128,
+   "kgs": null,
+   "fassade": "buero",
+   "wand": "#cfcdc6",
+   "laeden": null,
+   "dach": "#5a5a5c",
+   "notiz": "Am Sandhübel 12 (1972), Schulbau der 1970er-Jahre; kein Foto, Farben angenommen",
    "foto": "",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Alte Zangenfabrik Willimann",
+   "lat": 47.210558,
+   "lon": 8.191739,
+   "kgs": null,
+   "fassade": "holz_hell",
+   "wand": "#c99a52",
+   "laeden": null,
+   "dach": "#916453",
+   "notiz": "Aargauerstrasse 20 neben der Kapelle Maria Hilf (GWR: Schlosserei-Werkstatt): ockergelb gestrichene Holzverschalung mit ziegelroten Bändern, viele weisse Sprossenfenster, Betonsockel, rotes Ziegeldach mit Lukarne",
+   "foto": "https://commons.wikimedia.org/wiki/File:Alte_Zangenfabrik.jpg",
+   "sicherheit": "mittel"
   }
  ],
  "quellen": [
@@ -969,6 +1133,13 @@
   "https://commons.wikimedia.org/wiki/Category:Cultural_properties_of_national_significance_in_Beromünster",
   "Commons-Fotos des Nutzers (data/neu/fotos/Beromunster, u. a. ArmAg, Jag9889, Arkelin)",
   "Eidg. Gebäude- und Wohnungsregister GWR (housing-stat.ch), Kanton Luzern: Gebäudenamen und Adressen von Stift und Fläcke",
-  "OpenStreetMap-Mitwirkende: Namen und Adressen (Hotel Ochsen Fläcke 18, Restaurant Sonne Fläcke 20, Schol, Stiftstheater, Löffelburg)"
+  "OpenStreetMap-Mitwirkende: Namen und Adressen (Hotel Ochsen Fläcke 18, Restaurant Sonne Fläcke 20, Schol, Stiftstheater, Löffelburg)",
+  "https://commons.wikimedia.org/wiki/Category:Beromünster_railway_station (SBB Historic, Picswiss LU-18-13)",
+  "https://commons.wikimedia.org/wiki/Category:Alte_Zangenfabrik_Beromünster",
+  "https://commons.wikimedia.org/wiki/Category:Mooskapelle_(Beromünster), Category:Maria-Hilf-Kapelle_Beromünster",
+  "https://www.beromuenster.ch/schule/standorte/ (Fotos Primarschule, St. Michael 1, 3 und 4)",
+  "Gemeinde Beromünster, Bildergalerie Ortsbild (EA100915-H-18, -H-21, EA100923-LM3, -L-67: Fläcke von Westen und aus der Luft)",
+  "Eidg. Gebäude- und Wohnungsregister GWR (gwr_lu.zip): Hausnummern Fläcke, Schuelgass, Bahnhofstrasse, Aargauerstrasse auf Spielgebäude abgebildet",
+  "OpenStreetMap-Mitwirkende: Bahnhofstrasse 10 (ehem. Bahnhof), Conditorei Fischer Fläcke 13, Restaurant Eintracht"
  ]
 }

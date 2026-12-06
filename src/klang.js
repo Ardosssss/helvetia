@@ -26,7 +26,9 @@ function klangStart() {
     () => { const h = ac.createConvolver(), g = ac.createGain(); h.buffer = klHallBuf(); g.gain.value = .9; h.connect(g); g.connect(KL.amb); KL.hall = h; },
     () => { KL.buf.brunnen = klBrunnenBuf(); }, () => { KL.buf.grillen = klGrillenBuf(); }, () => { KL.buf.heu = klHeuBuf(); }, () => { KL.buf.frosch = klFroschBuf(); },
     () => { KL.buf.glocke = klGlockeBuf(); }, () => { KL.buf.kuhG = klKuhBuf(0); }, () => { KL.buf.kuhT = klKuhBuf(1); }, klBetten);
-  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound) ac.resume(); });
+  const wecken = () => { if (ac && sound && ac.state === 'suspended' && !document.hidden) ac.resume(); };     // Browser ohne Nutzergeste: beim ersten Tippen/Klick starten
+  for (const e of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(e, wecken, { passive: true });
 }
 
 /* ---------- Klangpuffer (einmal berechnet, dann in Schleife oder als Einzelschlag abgespielt) */
@@ -36,8 +38,9 @@ function klPuffer(kan, sek, sr, fill, peak) {
   for (let c = 0; c < kan; c++) { const a = new Float32Array(L + F); fill(a, sr, c); klNaht(a, L, F); let pk = 1e-9; if (peak) for (let i = 0; i < L; i++) pk = Math.max(pk, Math.abs(a[i]));
     const d = b.getChannelData(c), s = peak ? peak / pk : 1; for (let i = 0; i < L; i++) d[i] = a[i] * s; }
   return b; }
+const klSR = hz => Math.min(ac.sampleRate, hz);           // Abtastrate für berechnete Klänge (Hintergrund braucht keine 48 kHz)
 function klRausch(art, sek, kan) {
-  return klPuffer(kan, sek, ac.sampleRate, a => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
+  return klPuffer(kan, sek, klSR(art === 'weiss' ? 32000 : 22050), a => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
     for (let i = 0; i < a.length; i++) { const w = Math.random() * 2 - 1;
       if (art === 'weiss') a[i] = w * .5;
       else if (art === 'rosa') { b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898; a[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362) * .12; b6 = w * .115926; }
@@ -49,22 +52,22 @@ function klHallBuf() { const sr = ac.sampleRate, L = Math.floor(2.4 * sr), b = a
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < L; i++) { const t = i / sr, k = .9 - .75 * Math.min(1, t / 1.4); l += k * ((Math.random() * 2 - 1) - l); d[i] = l * Math.exp(-t * 3.4) * (t < .015 ? t / .015 : 1) * .45; } }
   return b; }
 function klBrunnenBuf() {                            // Plätschern: Rauschen im Band 0.5–5 kHz mit Schwankung plus Tropfen (kurze, nach oben gleitende Töne)
-  return klPuffer(1, 6, ac.sampleRate, (a, sr) => { let l1 = 0, l2 = 0, m = .7, mz = .7;
+  return klPuffer(1, 6, klSR(32000), (a, sr) => { let l1 = 0, l2 = 0, m = .7, mz = .7;
     for (let i = 0; i < a.length; i++) { if (i % 700 === 0) mz = .45 + Math.random() * .55; m += (mz - m) * .004; const w = Math.random() * 2 - 1; l1 += .5 * (w - l1); l2 += .065 * (l1 - l2); a[i] = (l1 - l2) * .5 * m; }
     for (let k = 0; k < 6 * 42; k++) { const s0 = Math.random() * (a.length - .05 * sr) | 0, f0 = 450 + Math.random() * 1700, st = 1.4 + Math.random() * 2.4, n = (.007 + Math.random() * .026) * sr | 0, v = .06 + Math.random() * .34; let ph = 0;
       for (let i = 0; i < n; i++) { const u = i / n; ph += 2 * Math.PI * f0 * Math.pow(st, u) / sr; a[s0 + i] += Math.sin(ph) * v * (1 - u) * (1 - u) * Math.min(1, i / (.0015 * sr)); } } }, .8); }
 function klGrillenBuf() {                            // Feldgrillen: je Tier 3–4 Silben bei 4.3–5 kHz, Zirpen alle 0.3–0.6 s; nahe und entfernte Tiere
-  return klPuffer(2, 8, ac.sampleRate, (a, sr) => { for (let k = 0; k < 7; k++) { const f = 4300 + Math.random() * 700, per = .3 + Math.random() * .3, pu = 3 + (Math.random() * 2 | 0), v = k < 2 ? .5 + Math.random() * .4 : .07 + Math.random() * .18, syl = .017 + Math.random() * .007, lu = .013 + Math.random() * .007, w = 2 * Math.PI * f / sr;
+  return klPuffer(2, 8, klSR(32000), (a, sr) => { for (let k = 0; k < 7; k++) { const f = 4300 + Math.random() * 700, per = .3 + Math.random() * .3, pu = 3 + (Math.random() * 2 | 0), v = k < 2 ? .5 + Math.random() * .4 : .07 + Math.random() * .18, syl = .017 + Math.random() * .007, lu = .013 + Math.random() * .007, w = 2 * Math.PI * f / sr;
     for (let t0 = Math.random() * per; t0 < a.length / sr - .2; t0 += per * (.96 + Math.random() * .08)) { if (Math.random() < .05) continue;
       for (let p = 0; p < pu; p++) { const s0 = (t0 + p * (syl + lu)) * sr | 0, n = syl * sr | 0; for (let i = 0; i < n; i++) { const u = Math.sin(Math.PI * i / n); a[s0 + i] += Math.sin(w * (s0 + i)) * v * u * u; } } } } }, .7); }
 function klHeuBuf() {                                // Heuschrecken (Grashüpfer): Strophen aus schnellen, kratzenden Rauschsilben im Band 4–14 kHz, dazwischen Pausen
-  return klPuffer(2, 9, ac.sampleRate, (a, sr) => { for (let k = 0; k < 6; k++) { const v = k < 2 ? .45 + Math.random() * .4 : .1 + Math.random() * .2, rate = 7 + Math.random() * 24, duty = .3 + Math.random() * .3;
+  return klPuffer(2, 9, klSR(32000), (a, sr) => { for (let k = 0; k < 6; k++) { const v = k < 2 ? .45 + Math.random() * .4 : .1 + Math.random() * .2, rate = 7 + Math.random() * 24, duty = .3 + Math.random() * .3;
     for (let t = Math.random() * 3; t < a.length / sr - 2.6; ) { const dur = .7 + Math.random() * 1.8, n = Math.floor(dur * rate);
       for (let s = 0; s < n; s++) { const s0 = (t + s / rate) * sr | 0, m = duty / rate * sr | 0, e0 = .5 + .5 * s / n; let l1 = 0, l2 = 0;
         for (let i = 0; i < m; i++) { const w = Math.random() * 2 - 1; l1 += .82 * (w - l1); l2 += .38 * (l1 - l2); a[s0 + i] += (l1 - l2) * v * e0 * Math.pow(Math.sin(Math.PI * i / m), 1.5); } }
       t += dur + 1.2 + Math.random() * 4.5; } } }, .6); }
 function klFroschBuf() {                             // Wasserfrösche: gepulste Rufe (20–38 Pulse/s) mit Resonanzen um 1 und 2.3 kHz
-  return klPuffer(2, 8, ac.sampleRate, (a, sr) => { for (let k = 0; k < 5; k++) { const f1 = 750 + Math.random() * 600, f2 = 2000 + Math.random() * 600, rate = 20 + Math.random() * 18, v = k < 2 ? .5 + Math.random() * .4 : .12 + Math.random() * .2;
+  return klPuffer(2, 8, klSR(22050), (a, sr) => { for (let k = 0; k < 5; k++) { const f1 = 750 + Math.random() * 600, f2 = 2000 + Math.random() * 600, rate = 20 + Math.random() * 18, v = k < 2 ? .5 + Math.random() * .4 : .12 + Math.random() * .2;
     for (let t = Math.random() * 2; t < a.length / sr - 1.5; ) { const dur = .25 + Math.random() * .9, n = Math.floor(dur * rate);
       for (let p = 0; p < n; p++) { const s0 = (t + p / rate) * sr | 0, m = .022 * sr | 0, e0 = Math.sqrt(Math.sin(Math.PI * (p + .5) / n)); for (let i = 0; i < m; i++) { const e = Math.exp(-i / (.0055 * sr)); a[s0 + i] += (Math.sin(2 * Math.PI * f1 * i / sr) * .7 + Math.sin(2 * Math.PI * f2 * i / sr) * .3) * e * v * e0; } }
       t += dur + (Math.random() < .4 ? .2 + Math.random() * .3 : 1.4 + Math.random() * 3.5); } } }, .7); }
@@ -186,6 +189,10 @@ const KL_ARTEN = {
   murmeltier: { w: (U, Z) => U.alpin * U.wiese * Z.tag * sstep(1700, 1900, U.alt) * (1 - sstep(2700, 2900, U.alt)), d: [60, 250], h: [0, 1], ref: 35, pause: [20, 60],
     lied(i, z, t) { let u = t; const n = 1 + Math.random() * 4 | 0, f = (2700 + Math.random() * 400) * i.p; for (let k = 0; k < n; k++) { klTon(z, u, [f * 1.08, f], .16, .55); klTon(z, u, [f * 2.1, f * 2], .16, .05); u += .6 + Math.random() * .5; } return u - t; } } };
 
+function klFeld(i, j) {                                   // Gebäudezahl im 400-m-Feld (i, j) in Weltkoordinaten, aus der zugehörigen Region
+  const R = regions.get(RK(Math.floor(i * 400 / REG), Math.floor(j * 400 / REG))); if (!R || R.state !== 'ready' || !R.b3) return 0;
+  if (!R.klB) { R.klB = new Map(); for (const C of R.b3.ch) R.klB.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n); }
+  return R.klB.get(i + ',' + j) || 0; }
 /* ---------- Umfeld des Spielers (2x pro Sekunde) */
 function klUmfeld(x, z, y) {
   const U = { alt: H(x, z), wald: 0, baeume: 0, siedlung: 0, stadt: 0, wiese: 0, alpin: 0, see: 0, fluss: 0, bach: 0, wx: x, wz: z, auto: 1e4, ax: x, az: z, strasse: 1e4, flug: 0, region: false };
@@ -195,9 +202,8 @@ function klUmfeld(x, z, y) {
     if (x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) U.region = true;
     if (R.tr) for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 60 || x > cx + 460 || z < cz - 60 || z > cz + 460) continue; const T = R.tr.U;
       for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 3600) nB++; } }
-    if (R.b3 && x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) {           // Gebäude je 400-m-Feld, zwischen den Feldmitten weich verteilt
-      if (!R.klB) { R.klB = new Map(); for (const C of R.b3.ch) R.klB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
-      const fx = (x - R.x0) / 400 - .5, fz = (z - R.z0) / 400 - .5, i0 = Math.floor(fx), j0 = Math.floor(fz), u = fx - i0, v = fz - j0, g = (i, j) => R.klB.get(i + ',' + j) || 0;
+    if (R.b3 && x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) {           // Gebäude je 400-m-Feld, zwischen den Feldmitten weich verteilt (auch über die Regionsgrenze)
+      const fx = x / 400 - .5, fz = z / 400 - .5, i0 = Math.floor(fx), j0 = Math.floor(fz), u = fx - i0, v = fz - j0, g = klFeld;
       dichte = g(i0, j0) * (1 - u) * (1 - v) + g(i0 + 1, j0) * u * (1 - v) + g(i0, j0 + 1) * (1 - u) * v + g(i0 + 1, j0 + 1) * u * v; } }
   U.nB = nB; U.dichte = Math.round(dichte);
   if (U.region) { U.wald = sstep(22, 110, nB); U.baeume = sstep(2, 22, nB); U.siedlung = sstep(12, 80, dichte); U.stadt = sstep(110, 260, dichte); }
@@ -278,7 +284,7 @@ function klWeideOk(x, z) { if (waterLevel(x, z) > -1e8) return false; let n = 0;
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;
     for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 40 || x > cx + 440 || z < cz - 40 || z > cz + 440) continue; const T = R.tr.U;
       for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 1600 && ++n > 4) return false; } }
-    if (R.klB && (R.klB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0) > 60) return false; }
+    if (klFeld(Math.floor(x / 400), Math.floor(z / 400)) > 60) return false; }
   return true; }
 function klHerden(U, Z, dt) {
   const t = ac.currentTime, h = Z.h, hoehe = U.alt < 450 ? .45 : U.alt < 900 ? .8 : U.alt < 2400 ? 1 : 0, zeit = sstep(5.5, 7, h) * (1 - sstep(20.5, 22, h)) * .85 + .15,
@@ -309,6 +315,7 @@ function klKirchen() {
     c.gl = R0.slice(0, n).map(r => f0 * r); c.versatz = hsh * 6; c.spiel = 0; }
   L.sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)); KL.kirchen = L; }
 function klStunde(h) {
+  if (ac.state !== 'running') return; if (KL.laeuten.length > 1500) KL.laeuten.length = 0;
   const t = ac.currentTime, zahl = h % 12 || 12, laeut = h === 6 || h === 11 || h === 19;
   for (const c of KL.kirchen.slice(0, 3)) { if (Math.hypot(c.x - KL.lx, c.z - KL.lz) > 2200) continue; const s = t + .5 + c.versatz, f = c.gl[Math.min(1, c.gl.length - 1)];
     for (let k = 0; k < zahl; k++) KL.laeuten.push({ c, f, t: s + k * 1.9, v: .95 });
@@ -342,6 +349,9 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   if (!KL.an || !ac) return;
   if (KL.q.length) { const f = KL.q.shift(); try { f(); } catch (e) { console.warn('Klang', e); } return; }
   if (!KL.b) return;
+  if (!sound) { if (ac.state === 'running') ac.suspend(); return; }                       // Ton aus: alles anhalten, nichts mehr erzeugen
+  if (ac.state === 'suspended' && !document.hidden && !KL.weckt) { KL.weckt = true; ac.resume().finally(() => { KL.weckt = false; }); }
+  if (ac.state !== 'running') return;
   const t = ac.currentTime, dt = clamp(t - (KL.tl || t), 0, .5), a = camYaw; KL.tl = t;           // Zeitgeber nach der Audiouhr (unabhängig von der Bildrate)
   KL.lx = px; KL.lz = pz; KL.fx = Math.sin(a); KL.fz = Math.cos(a); KL.rx = -Math.cos(a); KL.rz = Math.sin(a);
   KL.out.gain.setTargetAtTime(sound && started && !busy ? .85 : 0, t, busy ? .05 : .6);

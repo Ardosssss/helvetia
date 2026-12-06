@@ -16,7 +16,7 @@ function wiInit() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
   const wind = m => { m.onBeforeCompile = sh => { sh.uniforms.wTime = waterTime; sh.vertexShader = 'uniform float wTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
-      vec2 wp = instanceMatrix[3].xz;
+      vec2 wp = mod((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz, 1024.0);
       #else
       vec2 wp = vec2(0.0);
       #endif
@@ -29,8 +29,8 @@ function wiInit() {
 }
 function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) an einer Stelle; scharfe Ortskacheln werden dafür einmal verkleinert ausgelesen
   if (!im || x < im.x0 || x > im.x1 || z < im.z0 || z > im.z1) im = imgAt(x, z); if (!im) return null; let px = im.px, pw = im.pw;
-  if (!px) { let s = WI.smp.get(im); if (!s) { if (!im.el) return null; const c = document.createElement('canvas'), n = im.pr >= 4 ? 512 : 1024; c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true });
-      try { g.drawImage(im.el, 0, 0, n, n); s = { px: g.getImageData(0, 0, n, n).data, pw: n }; } catch (e) { s = { px: null, pw: 0 }; } WI.smp.set(im, s); if (WI.smp.size > 12) WI.smp.delete(WI.smp.keys().next().value); }
+  if (!px) { let s = WI.smp.get(im); if (!s) { if (!im.el || im.state !== 'ready') return null; const c = document.createElement('canvas'), n = 512; c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true });
+      try { g.drawImage(im.el, 0, 0, n, n); s = { px: g.getImageData(0, 0, n, n).data, pw: n }; } catch (e) { s = { px: null, pw: 0 }; } WI.smp.set(im, s); if (WI.smp.size > 6) WI.smp.delete(WI.smp.keys().next().value); }
     px = s.px; pw = s.pw; if (!px) return null; }
   const i = (clamp((z - im.z0) / (im.z1 - im.z0) * pw | 0, 0, pw - 1) * pw + clamp((x - im.x0) / (im.x1 - im.x0) * pw | 0, 0, pw - 1)) * 4; return [px[i], px[i + 1], px[i + 2], im.pr]; }
 function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), xi = x - Math.floor(x), zi = z - Math.floor(z), u = xi * xi * (3 - 2 * xi), v = zi * zi * (3 - 2 * zi);
@@ -40,7 +40,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null;   // im Dorf: Baumkronen im Luftbild sind kein Rasen
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
-    if (!(Gc >= R * (dichte > 150 ? 1.06 : .98) && Gc >= Bc * 1.06 && L > 52 && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt strenger
+    if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 7); if (nr && nr.d < nr.rd.w / 2 + .9) continue; const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;
@@ -48,7 +48,8 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     G.push(x, y - .02, z, r() * TAU, sx, hh, sat(R), sat(Gc), sat(Bc) * .9);
     if (hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, c[0], c[1], c[2]); } }
-  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1 }; }
+  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2) }; }
+function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); return !R ? 'keine' : R.state; }   // 'ready' = Höhen, Strassen, Bäume geladen
 function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
     if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
     return R.wiB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0; } return 0; }
@@ -69,11 +70,17 @@ function updWiese(px, pz, py, fz) {
   const flug = py - H(px, pz) > 30 || (fz && fz.t.heli), R = fz ? Math.min(WI.R, 26) : WI.R; WI.gras.visible = WI.blumen.visible = !flug; if (flug) return;
   const C = WI.C, i0 = Math.floor((px - R) / C), i1 = Math.floor((px + R) / C), j0 = Math.floor((pz - R) / C), j1 = Math.floor((pz + R) / C), t0 = performance.now(); let neu = 0, fehlt = 0;
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i + ',' + j; if (WI.zellen.has(k)) continue; if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R) continue;
-    if (performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } WI.zellen.set(k, wiZelle(i, j)); neu++; }
+    if (busy || performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } const rz = wiRegion(i * C + C / 2, j * C + C / 2);
+    if (rz !== 'ready' && rz !== 'keine') { fehlt++; continue; }                     // Region lädt noch: Höhen und Strassen fehlen, später bauen
+    WI.zellen.set(k, wiZelle(i, j)); neu++; }
   const jetzt = performance.now();
-  if (jetzt - (WI.pt || 0) > 1500) { WI.pt = jetzt;                  // schärferes Luftbild inzwischen geladen? Dann die Zellen neu bauen (auch wenn man still steht)
-    for (const [k, Z] of WI.zellen) { if (Z.pr >= 4) continue; const [i, j] = k.split(',').map(Number), b = imgAt(i * C + C / 2, j * C + C / 2); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
-  if (neu || Math.hypot(px - WI.cx, pz - WI.cz) > 3) { WI.cx = px; WI.cz = pz; const L = [];
+  if (jetzt - (WI.pt || 0) > 1500) { WI.pt = jetzt; const bild = new Map();      // schärferes Luftbild inzwischen geladen? Dann die Zellen neu bauen (auch wenn man still steht)
+    for (const [im] of WI.smp) if (im.state !== 'ready' || !im.el) WI.smp.delete(im);   // Auszüge freigegebener Luftbilder nicht festhalten
+    for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number);
+      if (Z.reg !== 'ready' && wiRegion(i * C + C / 2, j * C + C / 2) === 'ready') { WI.zellen.delete(k); WI.cx = 1e9; continue; }   // inzwischen ist die Region da: genauer neu bauen
+      if (Z.pr >= 4) continue; const q = Math.floor(i * C / 800) + ',' + Math.floor(j * C / 800);
+      if (!bild.has(q)) bild.set(q, imgAt(i * C + C / 2, j * C + C / 2)); const b = bild.get(q); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
+  if ((neu || Math.hypot(px - WI.cx, pz - WI.cz) > (fz ? 7 : 3)) && jetzt - (WI.ft || 0) > 120) { WI.cx = px; WI.cz = pz; WI.ft = jetzt; const L = [];
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { WI.zellen.delete(k); continue; }
       L.push(Z); }
     const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }

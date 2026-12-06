@@ -29,7 +29,7 @@ function objTeile(o, rnd) {
   const Sp = (r, x, y, z, c) => T.push([new THREE.SphereGeometry(r, 8, 6), c, M(x, y, z)]);
   const Ic = (r, x, y, z, c, sx, sy, sz, ry) => T.push([new THREE.IcosahedronGeometry(r, 0), c, M(x, y, z, 0, ry, 0, sx, sy, sz)]);
   const stein = objFarbe(o, '#a7a398'), t = o.t, h = +o.h || 0;
-  let hoehe = 1, fuss = 0;                     // Höhe (für Kollision) und halbe Grundfläche (0 = keine Kollision)
+  let hoehe = 1, fuss = 0, box = null, kreis = 0;  // Höhe (für Kollision); Grundfläche: fuss = halbe Seite eines Quadrats, box = [u0, u1, v0, v1], kreis = Radius (Achteck); 0 = keine Kollision
   if (t === 'brunnen') {
     const form = brunnenForm(o), c2 = objHex(o.c2), holz = objMaterial(o) === 'wood' || objMaterial(o) === 'holz';
     if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
@@ -47,7 +47,7 @@ function objTeile(o, rnd) {
         if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16, k = o.fig ? clamp(hs / 2.6, 1, 1.7) : 1;      // Figur auf dem Stock, bei hohen Säulen lebensgross
           Cy(.13 * k, .19 * k, .75 * k, 8, 0, y + .375 * k, 0, fc); B(.42 * k, .1 * k, .16 * k, 0, y + .7 * k, 0, fc); Sp(.11 * k, 0, y + .86 * k, 0, objHex(o.c6) || fc); hoehe = y + k; } else hoehe = hs + .2; }
       else hoehe = y0 + hb;
-      fuss = R;
+      kreis = R + (+o.stufe > 0 ? .7 : 0);
     } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
     else {                                              // klassischer Schweizer Dorfbrunnen: rechteckiger Trog, Brunnenstock mit Röhre an der Schmalseite
       const L = +o.l || 3.0, W = +o.b || 1.3, Ht = .8, d = holz ? .12 : .17, tc = holz ? objFarbe(o, '#6f5238') : stein, sc = c2 || (holz ? '#6f5238' : stein), hs = h || 1.75;
@@ -56,7 +56,7 @@ function objTeile(o, rnd) {
       const sx = -L / 2 - .19; B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc);
       if (o.fig) { const fc = c2 || '#c9a35a'; Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }
       const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
-      fuss = L / 2 + .4;
+      box = [sx - .2, L / 2, -W / 2, W / 2];
     }
   } else if (t === 'trinkbrunnen') { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
   else if (t === 'skulptur') { const hh = h || 2.2, c = objFarbe(o, '#7c7064'); B(.9, .45, .9, 0, .225, 0, '#9c9890'); B(.5, hh * .45, .34, 0, .45 + hh * .225, 0, c, .35); B(.42, hh * .35, .3, .1, .45 + hh * .62, 0, c, 1.1, 0, .18); Ic(.28, 0, .45 + hh * .9, 0, c, 1, 1.2, 1, rnd() * 3); hoehe = .45 + hh; fuss = .45; }
@@ -101,7 +101,7 @@ function objTeile(o, rnd) {
     for (let k = 0; k < 2; k++) B(L, .1, .03, 0, .64 + k * .16, -.25 - k * .025, holz, 0, -.15);
     hoehe = .95; }
   else return null;
-  return { T, hoehe, fuss };
+  return { T, hoehe, fuss, box, kreis };
 }
 // Ausrichtung: Brunnen längs der nächsten Strasse, Kreuze und Bildstöcke mit der Vorderseite zur Strasse, gepflegte Richtung (Grad, 0 = Längsachse nach Osten) hat Vorrang
 function objWinkel(o, X, Z, rnd) {
@@ -111,9 +111,11 @@ function objWinkel(o, X, Z, rnd) {
   if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele' || o.t === 'bank') return Math.atan2(hit.x - X, hit.z - Z);
   return Math.atan2(-hit.tz, hit.tx);
 }
-function buildObjekte(R, list) {
-  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
+async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
+  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
+  let t0 = performance.now(), n = 0;
   for (const o of list) {
+    if ((++n & 31) === 0 && performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.4;
@@ -126,11 +128,14 @@ function buildObjekte(R, list) {
     const y = H(X, Z) - .03, a = objWinkel(o, X, Z, rnd), ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
     const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
-    if (m.fuss) { const s = m.fuss, top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], q = [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];   // Kollision: Grundfläche als Quadrat
-      for (let i = 0; i < 4; i++) { const p0 = q[i], p1 = q[(i + 1) % 4]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
+    if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper
+      const q = b ? [P(b[0], b[2]), P(b[1], b[2]), P(b[1], b[3]), P(b[0], b[3])] : m.kreis ? Array.from({ length: 8 }, (_, k) => P(Math.cos(k * Math.PI / 4) * m.kreis, Math.sin(k * Math.PI / 4) * m.kreis)) : [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];
+      for (let i = 0; i < q.length; i++) { const p0 = q[i], p1 = q[(i + 1) % q.length]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
   }
   for (const f of felder.values()) { if (!f.T.length) continue; const g = merge(f.T); for (const p of f.T) p[0].dispose(); g.computeBoundingSphere();
-    const ms = new THREE.Mesh(g, zPropMat); ms.castShadow = ms.receiveShadow = true; ms.userData.c = { x: f.x, z: f.z }; R.g.add(ms); R.objMs.push(ms); }
+    for (const k in g.attributes) g.attributes[k].onUpload(drop);               // nach dem Hochladen auf die Grafikkarte die Kopie im Hauptspeicher freigeben
+    const ms = new THREE.Mesh(g, zPropMat); ms.castShadow = ms.receiveShadow = true; ms.userData.c = { x: f.x, z: f.z }; R.g.add(ms); R.objMs.push(ms);
+    if (performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; } }
 }
 // nächstes benanntes Objekt (für die Ortsanzeige) und nächster Brunnen (für das Plätschern)
 function objektNear(x, z, r) { let best = null, bd = r; for (const R of regions.values()) { if (R.state !== 'ready' || !R.objN || x < R.x0 - r || x > R.x0 + REG + r || z < R.z0 - r || z > R.z0 + REG + r) continue;

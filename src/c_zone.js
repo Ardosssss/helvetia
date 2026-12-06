@@ -247,7 +247,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   for (let k = 0; k < want * 4 && R.parked.length < want && cand.length; k++) { const rd = cand[r() * cand.length | 0], s = 8 + r() * (rd.len - 16); roadPos(rd, s, t); const side = r() < .5 ? 1 : -1, off = rd.w / 2 - 1.15, x = t.x - t.tz * off * side, z = t.z + t.tx * off * side;
     if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .5 ? 'sedan' : q < .74 ? 'suv' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
   /* Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine ... (src/objekte.js) */
-  if (ob && ob.o && ob.o.length) { try { buildObjekte(R, ob.o); } catch (e) { console.warn('Objekte', e); } }
+  if (ob && ob.o && ob.o.length) { try { await buildObjekte(R, ob.o); } catch (e) { console.warn('Objekte', e); } if (R.dead) return; }
   scene.add(R.g); R.state = 'ready'; dirtyRect(x0 - 30, z0 - 30, x0 + REG + 30, z0 + REG + 30, 1);
 }
 /* ---------- echte Dachformen (swisstopo swissBUILDINGS3D): Dach aus Messdaten, Waende von den Dachkanten bis zum Boden.

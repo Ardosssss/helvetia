@@ -964,7 +964,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   for (let k = 0; k < want * 4 && R.parked.length < want && cand.length; k++) { const rd = cand[r() * cand.length | 0], s = 8 + r() * (rd.len - 16); roadPos(rd, s, t); const side = r() < .5 ? 1 : -1, off = rd.w / 2 - 1.15, x = t.x - t.tz * off * side, z = t.z + t.tx * off * side;
     if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .5 ? 'sedan' : q < .74 ? 'suv' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
   /* Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine ... (src/objekte.js) */
-  if (ob && ob.o && ob.o.length) { try { buildObjekte(R, ob.o); } catch (e) { console.warn('Objekte', e); } }
+  if (ob && ob.o && ob.o.length) { try { await buildObjekte(R, ob.o); } catch (e) { console.warn('Objekte', e); } if (R.dead) return; }
   scene.add(R.g); R.state = 'ready'; dirtyRect(x0 - 30, z0 - 30, x0 + REG + 30, z0 + REG + 30, 1);
 }
 /* ---------- echte Dachformen (swisstopo swissBUILDINGS3D): Dach aus Messdaten, Waende von den Dachkanten bis zum Boden.
@@ -1127,7 +1127,7 @@ function objTeile(o, rnd) {
   const Sp = (r, x, y, z, c) => T.push([new THREE.SphereGeometry(r, 8, 6), c, M(x, y, z)]);
   const Ic = (r, x, y, z, c, sx, sy, sz, ry) => T.push([new THREE.IcosahedronGeometry(r, 0), c, M(x, y, z, 0, ry, 0, sx, sy, sz)]);
   const stein = objFarbe(o, '#a7a398'), t = o.t, h = +o.h || 0;
-  let hoehe = 1, fuss = 0;                     // Höhe (für Kollision) und halbe Grundfläche (0 = keine Kollision)
+  let hoehe = 1, fuss = 0, box = null, kreis = 0;  // Höhe (für Kollision); Grundfläche: fuss = halbe Seite eines Quadrats, box = [u0, u1, v0, v1], kreis = Radius (Achteck); 0 = keine Kollision
   if (t === 'brunnen') {
     const form = brunnenForm(o), c2 = objHex(o.c2), holz = objMaterial(o) === 'wood' || objMaterial(o) === 'holz';
     if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
@@ -1145,7 +1145,7 @@ function objTeile(o, rnd) {
         if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16, k = o.fig ? clamp(hs / 2.6, 1, 1.7) : 1;      // Figur auf dem Stock, bei hohen Säulen lebensgross
           Cy(.13 * k, .19 * k, .75 * k, 8, 0, y + .375 * k, 0, fc); B(.42 * k, .1 * k, .16 * k, 0, y + .7 * k, 0, fc); Sp(.11 * k, 0, y + .86 * k, 0, objHex(o.c6) || fc); hoehe = y + k; } else hoehe = hs + .2; }
       else hoehe = y0 + hb;
-      fuss = R;
+      kreis = R + (+o.stufe > 0 ? .7 : 0);
     } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
     else {                                              // klassischer Schweizer Dorfbrunnen: rechteckiger Trog, Brunnenstock mit Röhre an der Schmalseite
       const L = +o.l || 3.0, W = +o.b || 1.3, Ht = .8, d = holz ? .12 : .17, tc = holz ? objFarbe(o, '#6f5238') : stein, sc = c2 || (holz ? '#6f5238' : stein), hs = h || 1.75;
@@ -1154,7 +1154,7 @@ function objTeile(o, rnd) {
       const sx = -L / 2 - .19; B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc);
       if (o.fig) { const fc = c2 || '#c9a35a'; Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }
       const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
-      fuss = L / 2 + .4;
+      box = [sx - .2, L / 2, -W / 2, W / 2];
     }
   } else if (t === 'trinkbrunnen') { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
   else if (t === 'skulptur') { const hh = h || 2.2, c = objFarbe(o, '#7c7064'); B(.9, .45, .9, 0, .225, 0, '#9c9890'); B(.5, hh * .45, .34, 0, .45 + hh * .225, 0, c, .35); B(.42, hh * .35, .3, .1, .45 + hh * .62, 0, c, 1.1, 0, .18); Ic(.28, 0, .45 + hh * .9, 0, c, 1, 1.2, 1, rnd() * 3); hoehe = .45 + hh; fuss = .45; }
@@ -1199,7 +1199,7 @@ function objTeile(o, rnd) {
     for (let k = 0; k < 2; k++) B(L, .1, .03, 0, .64 + k * .16, -.25 - k * .025, holz, 0, -.15);
     hoehe = .95; }
   else return null;
-  return { T, hoehe, fuss };
+  return { T, hoehe, fuss, box, kreis };
 }
 // Ausrichtung: Brunnen längs der nächsten Strasse, Kreuze und Bildstöcke mit der Vorderseite zur Strasse, gepflegte Richtung (Grad, 0 = Längsachse nach Osten) hat Vorrang
 function objWinkel(o, X, Z, rnd) {
@@ -1209,9 +1209,11 @@ function objWinkel(o, X, Z, rnd) {
   if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele' || o.t === 'bank') return Math.atan2(hit.x - X, hit.z - Z);
   return Math.atan2(-hit.tz, hit.tx);
 }
-function buildObjekte(R, list) {
-  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
+async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
+  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
+  let t0 = performance.now(), n = 0;
   for (const o of list) {
+    if ((++n & 31) === 0 && performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.4;
@@ -1224,11 +1226,14 @@ function buildObjekte(R, list) {
     const y = H(X, Z) - .03, a = objWinkel(o, X, Z, rnd), ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
     const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
-    if (m.fuss) { const s = m.fuss, top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], q = [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];   // Kollision: Grundfläche als Quadrat
-      for (let i = 0; i < 4; i++) { const p0 = q[i], p1 = q[(i + 1) % 4]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
+    if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper
+      const q = b ? [P(b[0], b[2]), P(b[1], b[2]), P(b[1], b[3]), P(b[0], b[3])] : m.kreis ? Array.from({ length: 8 }, (_, k) => P(Math.cos(k * Math.PI / 4) * m.kreis, Math.sin(k * Math.PI / 4) * m.kreis)) : [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];
+      for (let i = 0; i < q.length; i++) { const p0 = q[i], p1 = q[(i + 1) % q.length]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
   }
   for (const f of felder.values()) { if (!f.T.length) continue; const g = merge(f.T); for (const p of f.T) p[0].dispose(); g.computeBoundingSphere();
-    const ms = new THREE.Mesh(g, zPropMat); ms.castShadow = ms.receiveShadow = true; ms.userData.c = { x: f.x, z: f.z }; R.g.add(ms); R.objMs.push(ms); }
+    for (const k in g.attributes) g.attributes[k].onUpload(drop);               // nach dem Hochladen auf die Grafikkarte die Kopie im Hauptspeicher freigeben
+    const ms = new THREE.Mesh(g, zPropMat); ms.castShadow = ms.receiveShadow = true; ms.userData.c = { x: f.x, z: f.z }; R.g.add(ms); R.objMs.push(ms);
+    if (performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; } }
 }
 // nächstes benanntes Objekt (für die Ortsanzeige) und nächster Brunnen (für das Plätschern)
 function objektNear(x, z, r) { let best = null, bd = r; for (const R of regions.values()) { if (R.state !== 'ready' || !R.objN || x < R.x0 - r || x > R.x0 + REG + r || z < R.z0 - r || z > R.z0 + REG + r) continue;
@@ -1739,7 +1744,9 @@ function klangStart() {
     () => { const h = ac.createConvolver(), g = ac.createGain(); h.buffer = klHallBuf(); g.gain.value = .9; h.connect(g); g.connect(KL.amb); KL.hall = h; },
     () => { KL.buf.brunnen = klBrunnenBuf(); }, () => { KL.buf.grillen = klGrillenBuf(); }, () => { KL.buf.heu = klHeuBuf(); }, () => { KL.buf.frosch = klFroschBuf(); },
     () => { KL.buf.glocke = klGlockeBuf(); }, () => { KL.buf.kuhG = klKuhBuf(0); }, () => { KL.buf.kuhT = klKuhBuf(1); }, klBetten);
-  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound) ac.resume(); });
+  const wecken = () => { if (ac && sound && ac.state === 'suspended' && !document.hidden) ac.resume(); };     // Browser ohne Nutzergeste: beim ersten Tippen/Klick starten
+  for (const e of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(e, wecken, { passive: true });
 }
 
 /* ---------- Klangpuffer (einmal berechnet, dann in Schleife oder als Einzelschlag abgespielt) */
@@ -1749,8 +1756,9 @@ function klPuffer(kan, sek, sr, fill, peak) {
   for (let c = 0; c < kan; c++) { const a = new Float32Array(L + F); fill(a, sr, c); klNaht(a, L, F); let pk = 1e-9; if (peak) for (let i = 0; i < L; i++) pk = Math.max(pk, Math.abs(a[i]));
     const d = b.getChannelData(c), s = peak ? peak / pk : 1; for (let i = 0; i < L; i++) d[i] = a[i] * s; }
   return b; }
+const klSR = hz => Math.min(ac.sampleRate, hz);           // Abtastrate für berechnete Klänge (Hintergrund braucht keine 48 kHz)
 function klRausch(art, sek, kan) {
-  return klPuffer(kan, sek, ac.sampleRate, a => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
+  return klPuffer(kan, sek, klSR(art === 'weiss' ? 32000 : 22050), a => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
     for (let i = 0; i < a.length; i++) { const w = Math.random() * 2 - 1;
       if (art === 'weiss') a[i] = w * .5;
       else if (art === 'rosa') { b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898; a[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362) * .12; b6 = w * .115926; }
@@ -1762,22 +1770,22 @@ function klHallBuf() { const sr = ac.sampleRate, L = Math.floor(2.4 * sr), b = a
   for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < L; i++) { const t = i / sr, k = .9 - .75 * Math.min(1, t / 1.4); l += k * ((Math.random() * 2 - 1) - l); d[i] = l * Math.exp(-t * 3.4) * (t < .015 ? t / .015 : 1) * .45; } }
   return b; }
 function klBrunnenBuf() {                            // Plätschern: Rauschen im Band 0.5–5 kHz mit Schwankung plus Tropfen (kurze, nach oben gleitende Töne)
-  return klPuffer(1, 6, ac.sampleRate, (a, sr) => { let l1 = 0, l2 = 0, m = .7, mz = .7;
+  return klPuffer(1, 6, klSR(32000), (a, sr) => { let l1 = 0, l2 = 0, m = .7, mz = .7;
     for (let i = 0; i < a.length; i++) { if (i % 700 === 0) mz = .45 + Math.random() * .55; m += (mz - m) * .004; const w = Math.random() * 2 - 1; l1 += .5 * (w - l1); l2 += .065 * (l1 - l2); a[i] = (l1 - l2) * .5 * m; }
     for (let k = 0; k < 6 * 42; k++) { const s0 = Math.random() * (a.length - .05 * sr) | 0, f0 = 450 + Math.random() * 1700, st = 1.4 + Math.random() * 2.4, n = (.007 + Math.random() * .026) * sr | 0, v = .06 + Math.random() * .34; let ph = 0;
       for (let i = 0; i < n; i++) { const u = i / n; ph += 2 * Math.PI * f0 * Math.pow(st, u) / sr; a[s0 + i] += Math.sin(ph) * v * (1 - u) * (1 - u) * Math.min(1, i / (.0015 * sr)); } } }, .8); }
 function klGrillenBuf() {                            // Feldgrillen: je Tier 3–4 Silben bei 4.3–5 kHz, Zirpen alle 0.3–0.6 s; nahe und entfernte Tiere
-  return klPuffer(2, 8, ac.sampleRate, (a, sr) => { for (let k = 0; k < 7; k++) { const f = 4300 + Math.random() * 700, per = .3 + Math.random() * .3, pu = 3 + (Math.random() * 2 | 0), v = k < 2 ? .5 + Math.random() * .4 : .07 + Math.random() * .18, syl = .017 + Math.random() * .007, lu = .013 + Math.random() * .007, w = 2 * Math.PI * f / sr;
+  return klPuffer(2, 8, klSR(32000), (a, sr) => { for (let k = 0; k < 7; k++) { const f = 4300 + Math.random() * 700, per = .3 + Math.random() * .3, pu = 3 + (Math.random() * 2 | 0), v = k < 2 ? .5 + Math.random() * .4 : .07 + Math.random() * .18, syl = .017 + Math.random() * .007, lu = .013 + Math.random() * .007, w = 2 * Math.PI * f / sr;
     for (let t0 = Math.random() * per; t0 < a.length / sr - .2; t0 += per * (.96 + Math.random() * .08)) { if (Math.random() < .05) continue;
       for (let p = 0; p < pu; p++) { const s0 = (t0 + p * (syl + lu)) * sr | 0, n = syl * sr | 0; for (let i = 0; i < n; i++) { const u = Math.sin(Math.PI * i / n); a[s0 + i] += Math.sin(w * (s0 + i)) * v * u * u; } } } } }, .7); }
 function klHeuBuf() {                                // Heuschrecken (Grashüpfer): Strophen aus schnellen, kratzenden Rauschsilben im Band 4–14 kHz, dazwischen Pausen
-  return klPuffer(2, 9, ac.sampleRate, (a, sr) => { for (let k = 0; k < 6; k++) { const v = k < 2 ? .45 + Math.random() * .4 : .1 + Math.random() * .2, rate = 7 + Math.random() * 24, duty = .3 + Math.random() * .3;
+  return klPuffer(2, 9, klSR(32000), (a, sr) => { for (let k = 0; k < 6; k++) { const v = k < 2 ? .45 + Math.random() * .4 : .1 + Math.random() * .2, rate = 7 + Math.random() * 24, duty = .3 + Math.random() * .3;
     for (let t = Math.random() * 3; t < a.length / sr - 2.6; ) { const dur = .7 + Math.random() * 1.8, n = Math.floor(dur * rate);
       for (let s = 0; s < n; s++) { const s0 = (t + s / rate) * sr | 0, m = duty / rate * sr | 0, e0 = .5 + .5 * s / n; let l1 = 0, l2 = 0;
         for (let i = 0; i < m; i++) { const w = Math.random() * 2 - 1; l1 += .82 * (w - l1); l2 += .38 * (l1 - l2); a[s0 + i] += (l1 - l2) * v * e0 * Math.pow(Math.sin(Math.PI * i / m), 1.5); } }
       t += dur + 1.2 + Math.random() * 4.5; } } }, .6); }
 function klFroschBuf() {                             // Wasserfrösche: gepulste Rufe (20–38 Pulse/s) mit Resonanzen um 1 und 2.3 kHz
-  return klPuffer(2, 8, ac.sampleRate, (a, sr) => { for (let k = 0; k < 5; k++) { const f1 = 750 + Math.random() * 600, f2 = 2000 + Math.random() * 600, rate = 20 + Math.random() * 18, v = k < 2 ? .5 + Math.random() * .4 : .12 + Math.random() * .2;
+  return klPuffer(2, 8, klSR(22050), (a, sr) => { for (let k = 0; k < 5; k++) { const f1 = 750 + Math.random() * 600, f2 = 2000 + Math.random() * 600, rate = 20 + Math.random() * 18, v = k < 2 ? .5 + Math.random() * .4 : .12 + Math.random() * .2;
     for (let t = Math.random() * 2; t < a.length / sr - 1.5; ) { const dur = .25 + Math.random() * .9, n = Math.floor(dur * rate);
       for (let p = 0; p < n; p++) { const s0 = (t + p / rate) * sr | 0, m = .022 * sr | 0, e0 = Math.sqrt(Math.sin(Math.PI * (p + .5) / n)); for (let i = 0; i < m; i++) { const e = Math.exp(-i / (.0055 * sr)); a[s0 + i] += (Math.sin(2 * Math.PI * f1 * i / sr) * .7 + Math.sin(2 * Math.PI * f2 * i / sr) * .3) * e * v * e0; } }
       t += dur + (Math.random() < .4 ? .2 + Math.random() * .3 : 1.4 + Math.random() * 3.5); } } }, .7); }
@@ -1899,6 +1907,10 @@ const KL_ARTEN = {
   murmeltier: { w: (U, Z) => U.alpin * U.wiese * Z.tag * sstep(1700, 1900, U.alt) * (1 - sstep(2700, 2900, U.alt)), d: [60, 250], h: [0, 1], ref: 35, pause: [20, 60],
     lied(i, z, t) { let u = t; const n = 1 + Math.random() * 4 | 0, f = (2700 + Math.random() * 400) * i.p; for (let k = 0; k < n; k++) { klTon(z, u, [f * 1.08, f], .16, .55); klTon(z, u, [f * 2.1, f * 2], .16, .05); u += .6 + Math.random() * .5; } return u - t; } } };
 
+function klFeld(i, j) {                                   // Gebäudezahl im 400-m-Feld (i, j) in Weltkoordinaten, aus der zugehörigen Region
+  const R = regions.get(RK(Math.floor(i * 400 / REG), Math.floor(j * 400 / REG))); if (!R || R.state !== 'ready' || !R.b3) return 0;
+  if (!R.klB) { R.klB = new Map(); for (const C of R.b3.ch) R.klB.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n); }
+  return R.klB.get(i + ',' + j) || 0; }
 /* ---------- Umfeld des Spielers (2x pro Sekunde) */
 function klUmfeld(x, z, y) {
   const U = { alt: H(x, z), wald: 0, baeume: 0, siedlung: 0, stadt: 0, wiese: 0, alpin: 0, see: 0, fluss: 0, bach: 0, wx: x, wz: z, auto: 1e4, ax: x, az: z, strasse: 1e4, flug: 0, region: false };
@@ -1908,9 +1920,8 @@ function klUmfeld(x, z, y) {
     if (x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) U.region = true;
     if (R.tr) for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 60 || x > cx + 460 || z < cz - 60 || z > cz + 460) continue; const T = R.tr.U;
       for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 3600) nB++; } }
-    if (R.b3 && x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) {           // Gebäude je 400-m-Feld, zwischen den Feldmitten weich verteilt
-      if (!R.klB) { R.klB = new Map(); for (const C of R.b3.ch) R.klB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
-      const fx = (x - R.x0) / 400 - .5, fz = (z - R.z0) / 400 - .5, i0 = Math.floor(fx), j0 = Math.floor(fz), u = fx - i0, v = fz - j0, g = (i, j) => R.klB.get(i + ',' + j) || 0;
+    if (R.b3 && x >= R.x0 && x < R.x0 + REG && z >= R.z0 && z < R.z0 + REG) {           // Gebäude je 400-m-Feld, zwischen den Feldmitten weich verteilt (auch über die Regionsgrenze)
+      const fx = x / 400 - .5, fz = z / 400 - .5, i0 = Math.floor(fx), j0 = Math.floor(fz), u = fx - i0, v = fz - j0, g = klFeld;
       dichte = g(i0, j0) * (1 - u) * (1 - v) + g(i0 + 1, j0) * u * (1 - v) + g(i0, j0 + 1) * (1 - u) * v + g(i0 + 1, j0 + 1) * u * v; } }
   U.nB = nB; U.dichte = Math.round(dichte);
   if (U.region) { U.wald = sstep(22, 110, nB); U.baeume = sstep(2, 22, nB); U.siedlung = sstep(12, 80, dichte); U.stadt = sstep(110, 260, dichte); }
@@ -1991,7 +2002,7 @@ function klWeideOk(x, z) { if (waterLevel(x, z) > -1e8) return false; let n = 0;
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;
     for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 40 || x > cx + 440 || z < cz - 40 || z > cz + 440) continue; const T = R.tr.U;
       for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 1600 && ++n > 4) return false; } }
-    if (R.klB && (R.klB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0) > 60) return false; }
+    if (klFeld(Math.floor(x / 400), Math.floor(z / 400)) > 60) return false; }
   return true; }
 function klHerden(U, Z, dt) {
   const t = ac.currentTime, h = Z.h, hoehe = U.alt < 450 ? .45 : U.alt < 900 ? .8 : U.alt < 2400 ? 1 : 0, zeit = sstep(5.5, 7, h) * (1 - sstep(20.5, 22, h)) * .85 + .15,
@@ -2022,6 +2033,7 @@ function klKirchen() {
     c.gl = R0.slice(0, n).map(r => f0 * r); c.versatz = hsh * 6; c.spiel = 0; }
   L.sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)); KL.kirchen = L; }
 function klStunde(h) {
+  if (ac.state !== 'running') return; if (KL.laeuten.length > 1500) KL.laeuten.length = 0;
   const t = ac.currentTime, zahl = h % 12 || 12, laeut = h === 6 || h === 11 || h === 19;
   for (const c of KL.kirchen.slice(0, 3)) { if (Math.hypot(c.x - KL.lx, c.z - KL.lz) > 2200) continue; const s = t + .5 + c.versatz, f = c.gl[Math.min(1, c.gl.length - 1)];
     for (let k = 0; k < zahl; k++) KL.laeuten.push({ c, f, t: s + k * 1.9, v: .95 });
@@ -2055,6 +2067,9 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   if (!KL.an || !ac) return;
   if (KL.q.length) { const f = KL.q.shift(); try { f(); } catch (e) { console.warn('Klang', e); } return; }
   if (!KL.b) return;
+  if (!sound) { if (ac.state === 'running') ac.suspend(); return; }                       // Ton aus: alles anhalten, nichts mehr erzeugen
+  if (ac.state === 'suspended' && !document.hidden && !KL.weckt) { KL.weckt = true; ac.resume().finally(() => { KL.weckt = false; }); }
+  if (ac.state !== 'running') return;
   const t = ac.currentTime, dt = clamp(t - (KL.tl || t), 0, .5), a = camYaw; KL.tl = t;           // Zeitgeber nach der Audiouhr (unabhängig von der Bildrate)
   KL.lx = px; KL.lz = pz; KL.fx = Math.sin(a); KL.fz = Math.cos(a); KL.rx = -Math.cos(a); KL.rz = Math.sin(a);
   KL.out.gain.setTargetAtTime(sound && started && !busy ? .85 : 0, t, busy ? .05 : .6);
@@ -2085,7 +2100,7 @@ function wiInit() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
   const wind = m => { m.onBeforeCompile = sh => { sh.uniforms.wTime = waterTime; sh.vertexShader = 'uniform float wTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
-      vec2 wp = instanceMatrix[3].xz;
+      vec2 wp = mod((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz, 1024.0);
       #else
       vec2 wp = vec2(0.0);
       #endif
@@ -2098,8 +2113,8 @@ function wiInit() {
 }
 function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) an einer Stelle; scharfe Ortskacheln werden dafür einmal verkleinert ausgelesen
   if (!im || x < im.x0 || x > im.x1 || z < im.z0 || z > im.z1) im = imgAt(x, z); if (!im) return null; let px = im.px, pw = im.pw;
-  if (!px) { let s = WI.smp.get(im); if (!s) { if (!im.el) return null; const c = document.createElement('canvas'), n = im.pr >= 4 ? 512 : 1024; c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true });
-      try { g.drawImage(im.el, 0, 0, n, n); s = { px: g.getImageData(0, 0, n, n).data, pw: n }; } catch (e) { s = { px: null, pw: 0 }; } WI.smp.set(im, s); if (WI.smp.size > 12) WI.smp.delete(WI.smp.keys().next().value); }
+  if (!px) { let s = WI.smp.get(im); if (!s) { if (!im.el || im.state !== 'ready') return null; const c = document.createElement('canvas'), n = 512; c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true });
+      try { g.drawImage(im.el, 0, 0, n, n); s = { px: g.getImageData(0, 0, n, n).data, pw: n }; } catch (e) { s = { px: null, pw: 0 }; } WI.smp.set(im, s); if (WI.smp.size > 6) WI.smp.delete(WI.smp.keys().next().value); }
     px = s.px; pw = s.pw; if (!px) return null; }
   const i = (clamp((z - im.z0) / (im.z1 - im.z0) * pw | 0, 0, pw - 1) * pw + clamp((x - im.x0) / (im.x1 - im.x0) * pw | 0, 0, pw - 1)) * 4; return [px[i], px[i + 1], px[i + 2], im.pr]; }
 function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), xi = x - Math.floor(x), zi = z - Math.floor(z), u = xi * xi * (3 - 2 * xi), v = zi * zi * (3 - 2 * zi);
@@ -2109,7 +2124,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null;   // im Dorf: Baumkronen im Luftbild sind kein Rasen
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
-    if (!(Gc >= R * (dichte > 150 ? 1.06 : .98) && Gc >= Bc * 1.06 && L > 52 && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt strenger
+    if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 7); if (nr && nr.d < nr.rd.w / 2 + .9) continue; const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;
@@ -2117,7 +2132,8 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     G.push(x, y - .02, z, r() * TAU, sx, hh, sat(R), sat(Gc), sat(Bc) * .9);
     if (hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, c[0], c[1], c[2]); } }
-  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1 }; }
+  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2) }; }
+function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); return !R ? 'keine' : R.state; }   // 'ready' = Höhen, Strassen, Bäume geladen
 function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
     if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
     return R.wiB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0; } return 0; }
@@ -2138,11 +2154,17 @@ function updWiese(px, pz, py, fz) {
   const flug = py - H(px, pz) > 30 || (fz && fz.t.heli), R = fz ? Math.min(WI.R, 26) : WI.R; WI.gras.visible = WI.blumen.visible = !flug; if (flug) return;
   const C = WI.C, i0 = Math.floor((px - R) / C), i1 = Math.floor((px + R) / C), j0 = Math.floor((pz - R) / C), j1 = Math.floor((pz + R) / C), t0 = performance.now(); let neu = 0, fehlt = 0;
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i + ',' + j; if (WI.zellen.has(k)) continue; if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R) continue;
-    if (performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } WI.zellen.set(k, wiZelle(i, j)); neu++; }
+    if (busy || performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } const rz = wiRegion(i * C + C / 2, j * C + C / 2);
+    if (rz !== 'ready' && rz !== 'keine') { fehlt++; continue; }                     // Region lädt noch: Höhen und Strassen fehlen, später bauen
+    WI.zellen.set(k, wiZelle(i, j)); neu++; }
   const jetzt = performance.now();
-  if (jetzt - (WI.pt || 0) > 1500) { WI.pt = jetzt;                  // schärferes Luftbild inzwischen geladen? Dann die Zellen neu bauen (auch wenn man still steht)
-    for (const [k, Z] of WI.zellen) { if (Z.pr >= 4) continue; const [i, j] = k.split(',').map(Number), b = imgAt(i * C + C / 2, j * C + C / 2); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
-  if (neu || Math.hypot(px - WI.cx, pz - WI.cz) > 3) { WI.cx = px; WI.cz = pz; const L = [];
+  if (jetzt - (WI.pt || 0) > 1500) { WI.pt = jetzt; const bild = new Map();      // schärferes Luftbild inzwischen geladen? Dann die Zellen neu bauen (auch wenn man still steht)
+    for (const [im] of WI.smp) if (im.state !== 'ready' || !im.el) WI.smp.delete(im);   // Auszüge freigegebener Luftbilder nicht festhalten
+    for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number);
+      if (Z.reg !== 'ready' && wiRegion(i * C + C / 2, j * C + C / 2) === 'ready') { WI.zellen.delete(k); WI.cx = 1e9; continue; }   // inzwischen ist die Region da: genauer neu bauen
+      if (Z.pr >= 4) continue; const q = Math.floor(i * C / 800) + ',' + Math.floor(j * C / 800);
+      if (!bild.has(q)) bild.set(q, imgAt(i * C + C / 2, j * C + C / 2)); const b = bild.get(q); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
+  if ((neu || Math.hypot(px - WI.cx, pz - WI.cz) > (fz ? 7 : 3)) && jetzt - (WI.ft || 0) > 120) { WI.cx = px; WI.cz = pz; WI.ft = jetzt; const L = [];
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { WI.zellen.delete(k); continue; }
       L.push(Z); }
     const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }

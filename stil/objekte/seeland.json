@@ -19,7 +19,8 @@
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (de.wikipedia, Lohngasse N.N.2)",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
    "beschreibung": "zwei lange Kalksteintröge mit gerundeten Enden, hintereinander gestuft (Haupttrog höher, Nebentrog tiefer anschliessend); am Ende des Haupttrogs quadratischer Pfeilerstock mit Steinkugel und Röhre / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / sehr hell, fast weiss (2020 frisch gereinigt wirkend)"
   },
@@ -42,9 +43,11 @@
    "lage_quelle": "Bauinventar-Liste (de.wikipedia); Commons-Kamera 47.118128/7.244331",
    "herkunft": [
     "gem_seeland",
+    "zei_seeland",
     "sm_seeland"
    ],
-   "beschreibung": "grosse runde, flache Bodenschale (ebenerdiges Rundbecken), darin eine erhöhte runde Kelchschale auf Fuss; dahinter ein vierkantiger Pfeiler mit Röhre und spitzem, pyramidenförmigem Aufsatz (obeliskartig) / heller Kalkstein, mit Flechten / hellgrau bis weisslich, fleckig verwittert"
+   "beschreibung": "grosse runde, flache Bodenschale (ebenerdiges Rundbecken), darin eine erhöhte runde Kelchschale auf Fuss; dahinter ein vierkantiger Pfeiler mit Röhre und spitzem, pyramidenförmigem Aufsatz (obeliskartig) / heller Kalkstein, mit Flechten / hellgrau bis weisslich, fleckig verwittert",
+   "farbe": "#c3bcb3"
   },
   {
    "typ": "brunnen",
@@ -59,16 +62,35 @@
    "quellen": [
     "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
     "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-Brunnen.jpg",
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf",
     "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-2.jpg"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.5); OSM-Knoten deckungsgleich",
    "herkunft": [
     "gem_seeland",
+    "zei_seeland",
     "sm_seeland"
    ],
-   "beschreibung": "längliches, ovales Becken mit leicht geschwungenen Seiten und profiliertem Rand, niedrig; in der Mitte ein barocker Brunnenstock mit Voluten (Schnecken) und Röhre, obenauf eine Vase mit Knauf / heller Kalkstein / hellgrau, verwittert",
+   "beschreibung": "barocker Trog mit geschwungenem Vierpass-Grundriss (eingezogene Seiten); in der Mitte Stock mit Voluten und Röhren, darüber Urne mit Kugel-/Knaufaufsatz / Solothurner Kalkstein (1795 «Trog und Stock» in Solothurn bestellt) / hellgrau mit dunklen Wasserflecken; helle Partien gemessen #bdbfba (bedeckt, nur hier vermerkt)",
    "form": "trog_rund"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Jubiläumsbrunnen Weidteile (1988, Felice Bottinelli)",
+   "lat": 47.125001,
+   "lon": 7.246456,
+   "osm": "n8422656972",
+   "material": "kalkstein",
+   "quellen": [
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OSM-Brunnen mit start_date 1988 an genau der beschriebenen Stelle (südlich Schulanlage Weidteile)",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "Brunnenanlage (Form nicht beschrieben, kein Foto gefunden) / Laufener Jurakalkstein / vermutlich hell beige-grau (Laufener Kalk), nicht gesehen"
   },
   {
    "typ": "brunnen",
@@ -83,14 +105,16 @@
    "laenge": 5.5,
    "quellen": [
     "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
-    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Brunnen-Mittelstrasse.jpg"
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Brunnen-Mittelstrasse.jpg",
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (Mittelstrasse N.N.); OSM-Knoten deckungsgleich",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
-   "beschreibung": "dreiteiliger Trog: vorgewölbter Mitteltrog mit Jahreszahl, beidseits niedrigere Nebentröge mit gerundeten Enden; quadratischer Pfeilerstock mit Pinienzapfen-Aufsatz und runder Röhre / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / grau / 1890 (vorne am Mitteltrog)"
+   "beschreibung": "langer dreiteiliger Trog: Mittelteil nach vorn ausgebaucht, seitlich je ein gerader Abschnitt; vierkantiger Pfeilerstock mit Messingröhre und Kugel-/Zapfenaufsatz an der Rückseite / Kalkstein, geliefert von der Firma Bargetzi, Solothurn / hellgrau, verwittert; helle Partien gemessen #a2a2a3 (bedeckt, Februar) / Jahreszahl «1890» vorn in der Trogmitte"
   },
   {
    "typ": "brunnen",
@@ -105,14 +129,16 @@
    "laenge": 4.0,
    "quellen": [
     "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
-    "https://commons.wikimedia.org/wiki/File:2014-7-Nidau-6.jpg"
+    "https://commons.wikimedia.org/wiki/File:2014-7-Nidau-6.jpg",
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.4); OSM-Knoten deckungsgleich",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
-   "beschreibung": "rundes Becken mit gerippter (godronierter) Aussenwand auf runder Steininsel mit Randstein; in der Mitte schlanke Rundsäule auf quadratischem Sockel mit Kapitell und Zapfen-/Urnenaufsatz; Blumenkästen am Stock / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / hellgrau"
+   "beschreibung": "aus Teilen verschiedener Epochen zusammengesetzt: gerippter (gewellter) barocker Trog auf Kugeln (1781, Solothurn), spätgotischer Brunnenstock um 1600, darüber hohe klassizistische Säule mit Kapitell und kleinem Aufsatz; runder/ovaler Trog mit Blumenkisten auf dem Rand / Kalkstein (Solothurner Stein), restauriert 1988 von Gebr. Bottinelli und H. Brogni / hellgrau bis weisslich, Säule fast weiss; h"
   },
   {
    "typ": "brunnen",
@@ -127,14 +153,16 @@
    "laenge": 6.0,
    "quellen": [
     "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
-    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Stadthausbrunnen.jpg"
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Stadthausbrunnen.jpg",
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.3); OSM-Knoten deckungsgleich",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
-   "beschreibung": "dreiteiliges Becken: rechteckiger Mitteltrog mit beidseits angesetzten ovalen Schalen auf Füssen, auf niedriger Pflasterinsel; an der Rückseite quadratischer Pfeilerstock mit hohem Vasen-/Pinienzapfen-Aufsatz und zwei Röhren / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / hellgrau, im Schatten mittelgrau, verwittert"
+   "beschreibung": "lang gestreckter ovaler Trog mit gerundeten Enden auf einer Grundplatte mit Hohlkehle; in der Mitte des Trogs ein Sockel/Stock mit Röhren, darauf Urne mit Pinienzapfen-Aufsatz; auf kleinem Pflasterfeld / Solothurner Kalkstein (1801 in Solothurn bestellt; 1989/90 Grundplatte mit neuen Vierungen aus Solothurner Kalk ergänzt, Atelier Brogni) / hellgrau, fleckig; helle Partien bei bedecktem Himmel gem"
   },
   {
    "typ": "brunnen",
@@ -147,12 +175,14 @@
    "figur": "Bär mit Berner Fahne",
    "quellen": [
     "https://www.flickr.com/photos/40826712@N00/17761892841/",
-    "https://www.flickr.com/photos/40826712@N00/17761930141/"
+    "https://www.flickr.com/photos/40826712@N00/17761930141/",
+    "https://www.nidau.ch/wAssets/docs/portraet-stadt-nidau/geschichte/chlouserbletter/Nidauer-Chlouserbletter-Nr01-1990.pdf"
    ],
-   "sicherheit": "mittel",
+   "sicherheit": "hoch",
    "lage_quelle": "Bildtitel Hurni («im Schloss Nidau»); der einzige OSM-Brunnen am Schloss ist n10698093416 – Zuordnung wahrscheinlich, nicht gesichert (kein Geotag)",
    "herkunft": [
-    "sm_seeland"
+    "sm_seeland",
+    "zei_seeland"
    ],
    "beschreibung": "Wandbrunnen: zwei Steintröge hintereinander (vorne ein Trog mit gerundetem Ende, dahinter ein rechteckiger Trog), dahinter ein vierkantiger Brunnenstock an der Mauer mit eiserner Röhre und geschmiedeter Spiralstütze; auf dem Stock eine kleine aufrecht stehende Bärenfigur mit Fahne / heller Kalkstein (Tröge, Stock), Röhre und Stütze aus Eisen, Bär vermutlich Stein oder Metall, farbig / Tröge hellgr"
   },
@@ -344,8 +374,7 @@
     "zei_seeland",
     "sm_seeland"
    ],
-   "beschreibung": "runde, flache Schale mit profiliertem Rand auf rundem Sockel; in der Mitte schlanker quadratischer Säulenstock mit kleinem Aufsatz und Röhren; auf runder, dunkler gepflästerter Fläche / Kalkstein / hell- bis mittelgrau, verwittert",
-   "farbe": "#bab9b7"
+   "beschreibung": "grosse runde, flache Steinschale auf kurzem Fuss, in der Mitte runde Säule als Brunnenstock mit Röhre und Knaufabschluss; steht auf einem runden Pflasterfeld / heller Kalkstein / hellgrau; bei diffusem Winterlicht (bedeckt) gemessen #bab9b7, deshalb nicht als Messwert eingetragen"
   },
   {
    "typ": "brunnen",
@@ -617,12 +646,14 @@
    "laenge": 1.5,
    "quellen": [
     "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
-    "https://commons.wikimedia.org/wiki/File:Juragewaesserkorrektion_Denkmal_Nidau_01_08.jpg"
+    "https://commons.wikimedia.org/wiki/File:Juragewaesserkorrektion_Denkmal_Nidau_01_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Juragewaesserkorrektion_Denkmal_Nidau_02_08.jpg"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (de.wikipedia, Hauptstrasse N.N.1); Commons-Kamera 47.127083/7.240156",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
    "beschreibung": "hohe, sich nach oben verjüngende Stele (obeliskartig) aus hellem Kalkstein auf zweistufigem Sockel; davor Postament mit Bronzebüste (Dr. J. R. Schneider) und darunter Bronzemedaillon (R. La Nicca); seitlich und am Fuss Reliefs mit Schilf und Sumpfblumen / heller Stein (vermutlich Kalkstein, nicht belegt), Bronze / Stein hell beige-grau, unten verwittert bräunlich; Bronze dunkel grün-schwarz / DEN "
   },
@@ -720,12 +751,14 @@
    "farbe": "#0b32a3",
    "quellen": [
     "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_162.pdf",
-    "https://api3.geo.admin.ch/rest/services/api/MapServer/identify (Layer ch.vbs.armee-kriegsdenkmaeler)"
+    "https://api3.geo.admin.ch/rest/services/api/MapServer/identify (Layer ch.vbs.armee-kriegsdenkmaeler)",
+    "https://commons.wikimedia.org/wiki/File:Erinnerungstafel_Ulrich_Ochsenbein_01_11.jpg"
    ],
    "sicherheit": "hoch",
    "lage_quelle": "Bundesinventar der Armee- und Kriegsdenkmäler BE 162 (LV95 2584953/1219454, 431 m; WGS84 aus api3.geo.admin.ch)",
    "herkunft": [
-    "sm_seeland"
+    "sm_seeland",
+    "zei_seeland"
    ],
    "beschreibung": "rechteckige Metall-/Emailtafel im Querformat, flach an die Wand geschraubt / Metall, emailliert oder lackiert / kräftiges Königsblau mit weisser Schrift; Wand dahinter heller, gelblich-beiger Stein / Ulrich Ochsenbein 1811 – 1890. Advokat, Präsident der Einwohnergemeinde Nidau und der Burgergemeinde Nidau, Grossrat und Regierungspräsident des Kantons Bern, Tagsatzungspräsident, Nationalratspräside"
   },
@@ -762,6 +795,23 @@
     "gem_seeland"
    ],
    "beschreibung": "Gedenktafel bei einem Baum (Aussehen der Tafel nicht gesehen) / Gemeinsam für den Frieden - Ensemble pour la Paix / Arbre de la Paix - Friedensbaum / offert par la ville de Biel/Bienne anlässlich des Festivals / Les chemins de la non-violence - Frieden schaffen ohne Gewalt / gewidmet - dédié à Mahatma Gandhi, Martin Luther King, Daisaku Ikeda ..."
+  },
+  {
+   "typ": "meilenstein",
+   "name": "Distanzstein «IV Stund von Bern» (Strasse nach Hindelbank)",
+   "lat": 47.062947,
+   "lon": 7.559536,
+   "material": "kalkstein",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Distanzstein_%C2%ABIV_Stunden_von_Bern%C2%BB_nach_Hindelbank_%2801%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Distanzstein_%C2%ABIV_Stunden_von_Bern%C2%BB_nach_Hindelbank_%2805%29.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort (Foto aus 1–2 m Abstand); Punkt liegt laut swissBOUNDARIES3D (api3.geo.admin.ch) in der Gemeinde Lyssach",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "hoher vierkantiger Stein mit giebelförmig zugespitztem Kopf auf leicht vorspringendem Sockel / grauer Kalkstein (Bernische Stundensteine des 19. Jh.) / grau mit Flechten; helle Partien gemessen #c4c4c0 (Spätnachmittag, diffuses Licht, nur hier vermerkt) / «IV / STUND / VON BERN» (Inschrift auch auf der Rückseite)"
   },
   {
    "typ": "meilenstein",
@@ -821,9 +871,10 @@
    "sicherheit": "hoch",
    "lage_quelle": "Bauinventar-Liste (de.wikipedia); Commons-Kamera 47.117519/7.242972",
    "herkunft": [
-    "gem_seeland"
+    "gem_seeland",
+    "zei_seeland"
    ],
-   "beschreibung": "schlanker Steinobelisk auf profiliertem Sockel / Stein (hellgrau) / hellgrau / Grabmal Ulrich Ochsenbein und Frau (Text nicht gelesen)"
+   "beschreibung": "schlanker Obelisk auf gestuftem Sockel / hellgrauer Stein / hellgrau (Messung unsicher, Himmel im Messfeld) / Grabinschrift Ochsenbein (nicht gelesen)"
   },
   {
    "typ": "skulptur",
@@ -889,6 +940,23 @@
   },
   {
    "typ": "skulptur",
+   "name": "Jura (Ueli Berger), Kunst am Bau Gymnasium Strandboden",
+   "lat": 47.132998,
+   "lon": 7.235219,
+   "osm": "w1276210869",
+   "material": "stein",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Kunst_und_Bau_Gymnasium_Biel.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OSM-Fläche «Jura» (stone, Ueli Berger)",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "Reihe von sechs flachen, scharfkantigen Bergsilhouetten («Jurakette»), von klein bis gross ansteigend, schräg im Rasen gestaffelt / Stein bzw. Beton (OSM: stone) / weiss bis hellgrau"
+  },
+  {
+   "typ": "skulptur",
    "name": "Vertschaupet (Schang Hutter, 1980)",
    "lat": 47.133291,
    "lon": 7.243184,
@@ -913,21 +981,60 @@
   },
   {
    "typ": "skulptur",
-   "name": "Consolation (André Ramseyer, 1954)",
+   "name": "Kyra – Grosse Liegende (Max Weiss, 1962)",
+   "lat": 47.134834,
+   "lon": 7.248333,
+   "osm": "n6442434717",
+   "material": "bronze",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Congress_Center%2C_Biel-37.jpg",
+    "https://commons.wikimedia.org/wiki/File:Congress_Center%2C_Biel-39.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OSM-Knoten «Kyra - Grosse Liegende»; Fotos zeigen die Figur vor dem Kongresshaus",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "liegende, stark abstrahierte Figur auf niedrigem, quaderförmigem Betonsockel / Bronze, Sockel Beton / Bronze dunkelbraun mit goldglänzenden Kanten, Sockel hellgrau"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Consolation / Le Cri (André Ramseyer, 1954)",
    "lat": 47.141594,
    "lon": 7.25545,
    "osm": "n11516633843",
    "material": "bronze",
-   "hoehe": 1.5,
    "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Consolation_%28Ramseyer_1954%29-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Consolation_%28Ramseyer_1954%29-1.jpg",
     "https://commons.wikimedia.org/wiki/File:Consolation_(Ramseyer_1954)-1.jpg"
    ],
-   "sicherheit": "mittel",
-   "lage_quelle": "OSM-Knoten \"Consolation/Le Cri\" (Commons-Datei ohne GPS)",
+   "sicherheit": "hoch",
+   "lage_quelle": "OSM-Knoten «Consolation/Le Cri» (artist André Ramseyer, 1954)",
    "herkunft": [
+    "zei_seeland",
     "gem_seeland"
    ],
-   "beschreibung": "Bronzefigur (kauernde Gestalt) auf kleinem Sockel am Ende eines langen, flachen Rechteckbeckens aus Beton / Bronze; Becken Beton / Bronze grünlich-grau patiniert; Becken hellgrau"
+   "beschreibung": "abstrakte, geschwungene Figurengruppe aus ineinander verschlungenen, röhrenartigen Formen auf hellem Sockel; steht laut Bildbeschreibung in einem Brunnen / Bronze (OSM: metal) / Bronze grünlich-grau patiniert, Sockel hellgrau",
+   "hoehe": 1.5
+  },
+  {
+   "typ": "statue",
+   "name": "Bronzebüste Ulrich Ochsenbein (2011)",
+   "lat": 47.1275278,
+   "lon": 7.24035,
+   "material": "bronze",
+   "figur": "Büste Ulrich Ochsenbein (Bundesrat 1848–1854)",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Ulrich_Ochsenbein%2C_Bueste_Schloss_Nidau_02_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eduard_Will%2C_Bueste_Schloss_Nidau_01_11.jpg"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Commons-Objektkoordinate (landmark) der Fotos",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "Bronzebüste auf hellem Steinsockel vor Mauer aus hellen Kalksteinquadern; links davon eingelassene helle Steintafel mit Inschrift / Bronze, Sockel und Tafel heller Stein / Bronze dunkel braun-grün, Mauer und Sockel hell beige-grau / Steintafel neben der Büste (Text auf dem Foto nicht sicher lesbar)"
   },
   {
    "typ": "statue",
@@ -954,18 +1061,22 @@
   },
   {
    "typ": "stele",
-   "name": "Gedenkstele Léon Reich (Hannah Külling)",
-   "lat": 47.1236,
-   "lon": 7.2371,
+   "name": "Gedenkstele für Léon Reich (Hannah Külling)",
+   "lat": 47.12319,
+   "lon": 7.23705,
+   "material": "metall",
    "quellen": [
-    "https://www.nidau.ch/de/portraet-stadt-nidau/geschichte/memorial-l-on-reich/"
+    "https://www.nidau.ch/de/portraet-stadt-nidau/geschichte/memorial-l-on-reich/",
+    "https://commons.wikimedia.org/wiki/File:L%C3%A9on_Reich_Gedenkmal.jpg",
+    "https://latele.ch/articles/monument-a-nidau-be-a-la-memoire-d-un-survivant-de-la-shoah"
    ],
-   "sicherheit": "mittel",
-   "lage_quelle": "Adresse von nidau.ch; Koordinate aus GWR-Adresspunkten Oberer Kanalweg 2 und Dr.-Schneider-Strasse 101/103 abgeleitet (ca. +-30 m)",
+   "sicherheit": "hoch",
+   "lage_quelle": "Lage laut Stadt Nidau; Koordinate = Commons-Kamerastandort (Foto direkt vor der Stele)",
    "herkunft": [
+    "zei_seeland",
     "gem_seeland"
    ],
-   "beschreibung": "dreieckiger Sockel, darauf ein zweiter dreieckiger Körper, gegeneinander verdreht, so dass die zwei gleichseitigen Dreieckprismen die Form des Davidsterns bilden; Bruchlinie auf Augenhöhe / Travertin / Travertin (hell beige; Farbe nicht im Foto gesehen)"
+   "beschreibung": "dreieckiger Sockel, darauf ein hoher dreieckiger Körper, gegen den Sockel verdreht, so dass beide gleichseitigen Dreiecke einen Davidstern bilden; Bruchlinie auf Augenhöhe / Travertin (Sockel mit Metallteilen) / hell beige-weisser Travertin / Gedenkstele für Léon Reich (1925–2014), Holocaust-Überlebender und Nidauer Unternehmer"
   },
   {
    "typ": "stele",

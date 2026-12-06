@@ -111,26 +111,36 @@ function objWinkel(o, X, Z, rnd) {
   if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele' || o.t === 'bank') return Math.atan2(hit.x - X, hit.z - Z);
   return Math.atan2(-hit.tz, hit.tx);
 }
-function objImHaus(R, x, z, rand) {   // (x, z) unter einem Dach aus swissBUILDINGS3D oder näher als rand an einer Aussenwand? (Die Wände sind beim Bau der Objekte noch nicht als Kollision registriert.)
-  if (!R.b3) return false; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0;
+function objHaus(R, x, z, rand) {   // geschlossenes Haus aus swissBUILDINGS3D bei (x, z): unter seinem Dach, innerhalb seiner Aussenwände oder näher als rand an einer?
+  // Antwort { innen, dach, d, kn } oder null: d = Abstand zur nächsten Aussenwand, kn = Wände bis 3.5 m, nächste zuerst: [Abstand, Fusspunkt x, z, Normale nach aussen x, z].
+  // Offene Bauten (Flugdach, Markthalle, gedeckte Brücke) zählen nicht. Die Wände sind beim Bau der Objekte noch nicht als Kollision registriert.
+  if (!R.b3) return null; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let best = null;
   for (const C of R.b3.ch) { if (Math.abs(C.x - x) > 260 || Math.abs(C.z - z) > 260) continue; let p = C.off;
-    for (let bi = 0; bi < C.n; bi++) { const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; p = e0 + nE * 2 + nI * 2;
+    for (let bi = 0; bi < C.n; bi++) { const fl = U[p] >> 8, nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; p = e0 + nE * 2 + nI * 2;
+      if (fl & 1) continue;
       const X = i => bx + U[v0 + i * 3] / 10, Z = i => bz + U[v0 + i * 3 + 2] / 10; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
       for (let i = 0; i < nV; i++) { const vx = X(i), vz = Z(i); if (vx < xa) xa = vx; if (vx > xb) xb = vx; if (vz < za) za = vz; if (vz > zb) zb = vz; }
       if (lx < xa - rand || lx > xb + rand || lz < za - rand || lz > zb + rand) continue;
-      for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], ax = X(a), az = Z(a), qx = X(b), qz = Z(b), cx = X(c), cz = Z(c);
+      let dach = false, innen = false, d = 1e9; const kn = [];
+      for (let i = 0; i < nT && !dach; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], ax = X(a), az = Z(a), qx = X(b), qz = Z(b), cx = X(c), cz = Z(c);
         if (Math.abs((qx - ax) * (cz - az) - (cx - ax) * (qz - az)) < 1e-6) continue;
         const d1 = (lx - qx) * (az - qz) - (ax - qx) * (lz - qz), d2 = (lx - cx) * (qz - cz) - (qx - cx) * (lz - cz), d3 = (lx - ax) * (cz - az) - (cx - ax) * (lz - az);
-        if (!((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))) return true; }
-      for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], ax = X(a), az = Z(a), dx = X(U[e0 + i * 2 + 1]) - ax, dz = Z(U[e0 + i * 2 + 1]) - az, t = clamp(((lx - ax) * dx + (lz - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
-        if (Math.hypot(lx - ax - dx * t, lz - az - dz * t) < rand) return true; } } }
-  return false; }
+        if (!((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))) dach = true; }
+      for (let i = 0; i < nE; i++) { const ia = U[e0 + i * 2], ib = U[e0 + i * 2 + 1], ax = X(ia), az = Z(ia), dx = X(ib) - ax, dz = Z(ib) - az, L2 = dx * dx + dz * dz;
+        if ((az > lz) !== (az + dz > lz) && lx < ax + (lz - az) * dx / dz) innen = !innen;          // Strahltest: innerhalb der Aussenwände (Innenhöfe liegen aussen)
+        if (L2 < 1e-6) continue; const t = clamp(((lx - ax) * dx + (lz - az) * dz) / L2, 0, 1), ex = ax + dx * t, ez = az + dz * t, e = Math.hypot(lx - ex, lz - ez);
+        if (e < d) d = e; if (e < 3.5) { const L = Math.sqrt(L2); kn.push([e, ex + R.x0, ez + R.z0, -dz / L, dx / L]); } }   // die Kanten sind so gerichtet, dass (-dz, dx) nach aussen zeigt
+      if (d > 1e8 || !(dach || innen || d < rand)) continue;
+      if (!best || (innen && !best.innen) || (innen === best.innen && (dach && !best.dach || dach === best.dach && d < best.d))) best = { innen, dach, d, kn }; } }
+  if (best) best.kn.sort((a, b) => a[0] - b[0]);
+  return best; }
+const objImHaus = (R, x, z, rand) => !!objHaus(R, x, z, rand);
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);
   const dicht = (x, z) => feld.get(Math.floor(x / 400) + ',' + Math.floor(z / 400)) || 0; R.objF = [];          // objF: Grundflächen [x, z, r] (kein Gras darin)
   for (const o of list) {
-    if ((++n & 31) === 0 && performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }
+    if (performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }       // Zeit nach jedem Objekt prüfen: die Hausprüfung kann in Altstädten einige ms kosten
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
@@ -140,12 +150,20 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
         const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8, nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
         if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
-    if (!o.ivs && o.q !== 1 && objImHaus(R, X, Z, 0)) continue;       // OSM-Punkt unter einem Dach: Innenraum (Schule, Bahnhof, Museum) oder Fassadenfigur, ohne Innenräume nicht sichtbar
+    let wand = null;                                   // OSM-Punkt unter dem Dach eines Hauses: tief drin = Innenraum, nahe der Wand = Wandbrunnen, Fassadenfigur, Uhr, Relief
+    if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs && hs.dach) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar
     if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
+    const wasser = o.t === 'brunnen' || o.t === 'trinkbrunnen';
+    if (wand && !wasser) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }     // an der Fassade: Name in der Ortsanzeige, kein freistehender Körper
+    const m = objTeile(o, rnd); let aw = null;
+    if (wand) { const tf = ((m && (m.box ? Math.max(-m.box[2], m.box[3]) : m.kreis || m.fuss)) || .3) + .05;   // Wandbrunnen: mit dem Rücken an die Hauswand, die Längsseite ihr entlang
+      for (const [, fx, fz, nx, nz] of wand.kn) { for (const sg of [1, -1]) { const nX = fx + sg * nx * tf, nZ = fz + sg * nz * tf, h2 = objHaus(R, nX, nZ, 0);   // nächste Wand zuerst; an einer Brandmauer steht das Nachbarhaus
+          if (h2 && h2.innen) continue; X = nX; Z = nZ; aw = Math.atan2(sg * nx, sg * nz); break; } if (aw != null) break; }
+      if (aw == null) continue; }
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
-    if (o.t === 'brunnen' || o.t === 'trinkbrunnen') R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
-    const m = objTeile(o, rnd); if (!m) continue;
-    const y = H(X, Z) - .03, a = objWinkel(o, X, Z, rnd), ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
+    if (wasser) R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
+    if (!m) continue;
+    const y = H(X, Z) - .03, a0 = objWinkel(o, X, Z, rnd), a = aw == null ? a0 : aw, ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
     const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
     if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper

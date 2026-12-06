@@ -1,5 +1,5 @@
 """Kleinobjekte im Ortsbild: Brunnen, Skulpturen, Statuen, Denkmäler, Gedenksteine, Wegkreuze, Bildstöcke, Grenz- und Meilensteine,
-Findlinge, Gipfel- und Feldkreuze, Fahnenmasten, Uhren - aus OpenStreetMap (../data/ch.osm.pbf) für alle Detailgebiete.
+Findlinge, Gipfel- und Feldkreuze, Fahnenmasten, Uhren, dazu Kirchen und Kapellen (nur als Glockenstandort für die Geräusche) - aus OpenStreetMap (../data/ch.osm.pbf) für alle Detailgebiete.
 Ergänzt bzw. überschrieben durch von Menschen gepflegte Angaben in ../stil/objekte/*.json (Aussehen, Masse, Farben, Name, zusätzliche Objekte).
 Ergebnis: ../o/{ix}_{iz}.json je Region (vom Spiel mit der Region geladen, im R2-Bucket unter o/).
   python3 objekte.py            alles neu erzeugen
@@ -15,12 +15,13 @@ probe = '--probe' in sys.argv
 regs = set(map(tuple, json.load(open(os.path.join(ROOT, 'data', 'regions.json')))))
 cov = prep(pickle.load(open(os.path.join(ROOT, 'data', 'coverage.pkl'), 'rb'))['cov'].buffer(150))
 TYPEN = ['brunnen', 'trinkbrunnen', 'skulptur', 'statue', 'denkmal', 'gedenkstein', 'gedenktafel', 'wegkreuz', 'bildstock', 'grenzstein',
-         'meilenstein', 'findling', 'kreuz', 'fahnenmast', 'uhr', 'obelisk', 'saeule', 'stele', 'wasserrad', 'bank']
+         'meilenstein', 'findling', 'kreuz', 'fahnenmast', 'uhr', 'obelisk', 'saeule', 'stele', 'wasserrad', 'bank', 'kirche']
 def num(s):
     try: return float(re.sub(r'[^0-9.]', '', (s or '').replace(',', '.')) or 'x')
     except ValueError: return None
 def typ_von(t):
     a = t.get('amenity'); h = t.get('historic'); mm = t.get('man_made'); tour = t.get('tourism'); nat = t.get('natural')
+    if t.get('building') in ('church', 'chapel', 'cathedral') or a == 'place_of_worship' and t.get('religion') == 'christian': return 'kirche'
     if a == 'fountain' or h == 'fountain' or mm == 'water_well' and t.get('pump') != 'powered': return 'brunnen'
     if a == 'drinking_water' or mm == 'water_tap': return 'trinkbrunnen'
     if h == 'wayside_cross': return 'wegkreuz'
@@ -54,7 +55,7 @@ out = {}; seen = set(); n = 0
 def add(k, o):
     global n
     out.setdefault(k, []).append(o); n += 1
-def eintrag(t, lon, lat, oid):
+def eintrag(t, lon, lat, oid, g=None):
     ty = typ_von(t)
     if not ty: return
     x, z = wx(lon), wz(lat); k = (math.floor(x / REG), math.floor(z / REG))
@@ -70,6 +71,10 @@ def eintrag(t, lon, lat, oid):
         if v and 0.2 <= v <= 60: o[f] = round(v, 1)
     for tag in ('material', 'colour', 'fountain', 'artwork_type', 'memorial', 'artist_name', 'start_date', 'water', 'drinking_water'):
         if t.get(tag): o[tag[:12]] = t[tag][:60]
+    if ty == 'kirche':                                            # Glockenstandort: Grösse (m) und Bauart bestimmen Tonhöhe und Zahl der Glocken
+        o = {'t': ty, 'x': o['x'], 'z': o['z'], 'id': oid, **({'n': o['n']} if 'n' in o else {})}
+        if g: o['g'] = round(g)
+        o['bau'] = t.get('building') if t.get('building') in ('church', 'chapel', 'cathedral') else 'pow'
     add(k, o)
 class H(osmium.SimpleHandler):
     def node(self, o):
@@ -84,11 +89,24 @@ class H(osmium.SimpleHandler):
                 if len(pts) < 3: continue
                 lon = sum(p[0] for p in pts) / len(pts); lat = sum(p[1] for p in pts) / len(pts)
                 xs = [wx(p[0]) for p in pts]; zs = [wz(p[1]) for p in pts]
-                if max(xs) - min(xs) > 40 or max(zs) - min(zs) > 40: continue          # grosse Wasserflächen/Anlagen: keine Kleinobjekte
-                eintrag(t, lon, lat, ('w' if o.from_way() else 'r') + str(o.orig_id())); break
+                g = max(max(xs) - min(xs), max(zs) - min(zs))
+                if g > (160 if typ_von(t) == 'kirche' else 40): continue          # grosse Wasserflächen/Anlagen: keine Kleinobjekte
+                eintrag(t, lon, lat, ('w' if o.from_way() else 'r') + str(o.orig_id()), g); break
         except RuntimeError: pass
 H().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True, idx='flex_mem')
 osm_n = n
+# Kirchen: Gebäude und Kirchenpunkt (amenity=place_of_worship) liegen oft doppelt vor -> je 45 m nur einen Glockenstandort behalten
+dopp = 0
+for k, L in out.items():
+    K = sorted((o for o in L if o['t'] == 'kirche'), key=lambda o: (-o.get('g', 0), 'n' not in o))
+    behalten = []
+    for o in K:
+        q = next((b for b in behalten if math.hypot(b['x'] - o['x'], b['z'] - o['z']) < 45), None)
+        if q is None: behalten.append(o); continue
+        if 'n' in o and 'n' not in q: q['n'] = o['n']
+        o['weg'] = 1; dopp += 1
+    if dopp: out[k] = [o for o in L if not o.get('weg')]
+osm_n -= dopp
 # ---- von Menschen gepflegte Angaben (stil/objekte/*.json): Objekte anhand der OSM-Kennung oder der Lage (<= 6 m, gleicher Typ) ergänzen, sonst hinzufügen
 pflege = 0; neu = 0; hinweise = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'stil', 'objekte', '*.json'))):
@@ -110,7 +128,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'stil', 'objekte', '*.json'))):
         ziel['t'] = e['typ']
         if e.get('lage_genau'): ziel['x'], ziel['z'] = round(x, 1), round(z, 1)
         for src, dst in (('name', 'n'), ('form', 'form'), ('material', 'material'), ('farbe', 'c'), ('farbe2', 'c2'), ('hoehe', 'h'), ('breite', 'b'),
-                         ('laenge', 'l'), ('richtung', 'r'), ('figur', 'fig')):
+                         ('laenge', 'l'), ('richtung', 'r'), ('figur', 'fig'), ('glocken', 'gl'), ('schlagton', 'ton')):
             if e.get(src) is not None: ziel[dst] = e[src]
         ziel['q'] = 1                                             # gepflegt (Quelle in stil/objekte)
 tot = sum(len(v) for v in out.values())

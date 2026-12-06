@@ -118,6 +118,49 @@ Was die Felder im Spiel bewirken:
   gedacht, deren Adresse belegt ist, deren Aussehen aber nicht (z. B. Lindengarage Gunzwil). Nicht auf oder direkt neben Kirchen
   verwenden: im Umkreis von 12 m um ein Wahrzeichen entfällt die automatische Kirchenerkennung.
 
+## Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine (`stil/objekte/*.json`)
+
+Brunnen, Trinkbrunnen, Skulpturen, Statuen, Denkmäler, Gedenksteine, Findlinge, Wegkreuze, Bildstöcke, Grenz- und Meilensteine,
+Gipfelkreuze, Fahnenmasten, Uhren, Obelisken, Säulen, Stelen und Wasserräder kommen zuerst aus OpenStreetMap
+(`python3 pipeline/objekte.py`, Ergebnis `o/{ix}_{iz}.json` je Detailregion). Im Spiel wird jedes Objekt aus einfachen
+Körpern gebaut. Brunnen plätschern, und benannte Objekte erscheinen in der Ortsanzeige.
+
+Was in OpenStreetMap fehlt oder ungenau ist, wird in `stil/objekte/<gebiet>.json` gepflegt:
+
+```json
+{ "objekte": [
+  { "typ": "brunnen", "name": "Scholbrunnen", "lat": 47.206201, "lon": 8.190903, "osm": "n2870556762",
+    "form": "trog_achteck", "material": "stein", "farbe": "#b9ad96", "farbe2": "#5e5136", "hoehe": 2.4, "laenge": 3.2, "breite": 1.4,
+    "richtung": 30, "figur": "statue", "lage_genau": true,
+    "quellen": ["https://…"], "sicherheit": "mittel" } ] }
+```
+
+- Zuordnung: über `osm` (Kennung wie `n123`, `w456`) oder, wenn diese fehlt, über die Lage (gleicher Typ im Umkreis von 6 m).
+  Ohne Treffer wird das Objekt neu hinzugefügt. `lage_genau: true` verschiebt ein OSM-Objekt auf die gepflegte Koordinate.
+- `typ`: brunnen, trinkbrunnen, skulptur, statue, denkmal, gedenkstein, gedenktafel (nur Name, kein Körper), wegkreuz, bildstock,
+  grenzstein, meilenstein, findling, kreuz, fahnenmast, uhr, obelisk, saeule, stele, wasserrad, kirche (nur Glockenstandort).
+- `form` (Brunnen): `trog_rechteck` (Standard), `trog_achteck`, `trog_rund`, `schale`, `stein_block`, `trinkbrunnen`, `modern`.
+- `figur` (Brunnen mit Figur auf dem Stock, Statue): beliebiger Text; bei Statuen ergibt `buste` eine Büste statt einer stehenden Figur.
+- Masse in Metern: `hoehe` (Brunnenstock oder Gesamthöhe), `laenge`/`breite` (Trog). `richtung` in Grad, sonst nach der nächsten Strasse.
+- `farbe` ist die Hauptfarbe (Stein, Holz, Metall), `farbe2` die Figur (Brunnen) bzw. der Sockel (Statue); ohne Farbe gilt `material`.
+- Kirchen (`typ: kirche`) haben keinen Körper; mit `glocken` (Anzahl) und `schlagton` (Hz der grössten Glocke) lässt sich
+  das Geläut für die Geräusche festlegen. Ohne Angabe richtet es sich nach Grösse und Art des Gebäudes.
+- Wie bei den Fassaden gilt: nur belegte Angaben eintragen und die Fundstelle in `quellen` nennen.
+
+## Geräusche
+
+Die Klanglandschaft (`src/klang.js`) wird vollständig im Browser erzeugt, ohne Tondateien. Was zu hören ist, folgt dem Ort:
+- Höhe über Meer: Alpen mit Wind, Alpendohlen, Murmeltieren und Kuhglocken.
+- Echte Bäume: Wald mit Buchfink, Zaunkönig, Specht und nachts dem Waldkauz.
+- Gebäudedichte: Dorf und Stadt mit Spatzen, Amseln, Hausrotschwanz und Mauerseglern.
+- Wasser: Wellen am See, Fluss, Bach, Frösche.
+- Autobahnen und die Autos des Spielverkehrs.
+- Brunnen aus `o/`.
+- Kirchen aus `o/` und den Wahrzeichen: Stundenschlag zur vollen Spielstunde, Läuten um 6, 11 und 19 Uhr.
+- Tageszeit: Morgenchor, Heuschrecken am Tag, Grillen am Abend.
+
+Die Taste TON schaltet alles ab.
+
 ## Werkzeuge
 
 | Befehl | Zweck |

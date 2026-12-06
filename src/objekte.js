@@ -55,8 +55,16 @@ function objTeile(o, rnd) {
     }
   } else if (t === 'trinkbrunnen') { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
   else if (t === 'skulptur') { const hh = h || 2.2, c = objFarbe(o, '#7c7064'); B(.9, .45, .9, 0, .225, 0, '#9c9890'); B(.5, hh * .45, .34, 0, .45 + hh * .225, 0, c, .35); B(.42, hh * .35, .3, .1, .45 + hh * .62, 0, c, 1.1, 0, .18); Ic(.28, 0, .45 + hh * .9, 0, c, 1, 1.2, 1, rnd() * 3); hoehe = .45 + hh; fuss = .45; }
-  else if (t === 'statue') { const tot = h || 2.7, ph = Math.min(1.25, tot * .42), fh = tot - ph, c = objFarbe(o, '#5e5136'); B(.95, ph, .95, 0, ph / 2, 0, '#a7a398'); B(1.1, .12, 1.1, 0, ph - .06, 0, '#a7a398');
-    Cy(.16, .23, fh * .7, 8, 0, ph + fh * .35, 0, c); B(.52, .14, .26, 0, ph + fh * .72, 0, c); Sp(.12, 0, ph + fh * .86, 0, c); hoehe = tot; fuss = .5; }
+  else if (t === 'statue') { const tot = h || 2.7, ph = Math.min(1.25, tot * .42), fh = tot - ph, c = objFarbe(o, '#5e5136'), so = objHex(o.c2) || '#a7a398', y0 = ph + .06,
+      buste = o.fig === 'buste' || /bust/i.test(String(o.artwork_type || '') + String(o.memorial || ''));
+    B(.95, ph, .95, 0, ph / 2, 0, so); B(1.1, .12, 1.1, 0, ph - .06, 0, so); B(.8, .06, .8, 0, ph + .03, 0, so);            // Sockel mit Gesims und Plinthe
+    if (buste) { const s = Math.min(1.2, fh / 1.0); Cy(.2 * s, .27 * s, .45 * s, 10, 0, y0 + .22 * s, 0, c); B(.56 * s, .2 * s, .3 * s, 0, y0 + .52 * s, 0, c); Cy(.05 * s, .06 * s, .12 * s, 6, 0, y0 + .66 * s, 0, c); Sp(.15 * s, 0, y0 + .82 * s, 0, c); }
+    else { const s = fh / 1.75;                    // stehende Figur: Beine, Mantel, Schultern, ein hängender und ein angewinkelter Arm, Kopf
+      Cy(.075 * s, .085 * s, .8 * s, 7, -.1 * s, y0 + .4 * s, 0, c); Cy(.075 * s, .085 * s, .8 * s, 7, .1 * s, y0 + .4 * s, .03 * s, c);
+      Cy(.17 * s, .26 * s, .66 * s, 10, 0, y0 + 1.03 * s, 0, c); B(.46 * s, .12 * s, .22 * s, 0, y0 + 1.36 * s, 0, c);
+      Cy(.05 * s, .055 * s, .62 * s, 6, -.26 * s, y0 + 1.07 * s, 0, c, 0, .12); Cy(.05 * s, .055 * s, .55 * s, 6, .25 * s, y0 + 1.2 * s, .12 * s, c, -.9, -.1);
+      Cy(.045 * s, .05 * s, .1 * s, 6, 0, y0 + 1.46 * s, 0, c); Sp(.12 * s, 0, y0 + 1.6 * s, 0, c); }
+    hoehe = tot; fuss = .5; }
   else if (t === 'denkmal') { const hh = h || 2.2; B(1.7, .3, 1.7, 0, .15, 0, stein); B(1.1, hh - .45, .6, 0, .3 + (hh - .45) / 2, 0, stein); B(1.22, .15, .72, 0, hh - .075, 0, stein); B(.6, .4, .02, 0, 1.1, .31, '#5e5136'); hoehe = hh; fuss = .85; }
   else if (t === 'gedenkstein' || t === 'findling') { const s = (h || (t === 'findling' ? 1.4 : 1.1)) / 1.4; Ic(s, 0, s * .55, 0, objFarbe(o, '#9a968c'), 1.25, .9, 1, rnd() * 6);
     if (t === 'gedenkstein') B(.5 * s, .34 * s, .03, 0, s * .6, s * .88, '#5e5136'); hoehe = s * 1.3; fuss = s; }
@@ -92,9 +100,10 @@ function objWinkel(o, X, Z, rnd) {
   return Math.atan2(-hit.tz, hit.tx);
 }
 function buildObjekte(R, list) {
-  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = [];
+  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   for (const o of list) {
     const X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
+    if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
     if (o.t === 'brunnen' || o.t === 'trinkbrunnen') R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });

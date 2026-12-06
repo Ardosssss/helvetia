@@ -274,7 +274,9 @@ function frame(now) {
   const cx = camT.x + sx * dist, cz = camT.z + sz * dist; let cy = camT.y + sy * dist;
   cy = Math.max(cy, Math.max(H(cx, cz), waterLevel(cx, cz)) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
   updEnv(camT);
+  if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } }
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }
+  if (ac && started) { try { updKlang(dt, px, pz, py, v); } catch (e) { console.warn('Klang', e); } }
   if (started && now - hudT > .12) { hudT = now; updHud(); if (!fotoOpen && FOTOS.length) { const c = chars[active], v = c.veh; updFotoNear(v ? v.x : c.x, v ? v.z : c.z); } }
   if (run && now - saveT > 8) { saveT = now; save(); }
   bgCam.position.copy(camera.position); bgCam.quaternion.copy(camera.quaternion); bgCam.fov = camera.fov; bgCam.updateProjectionMatrix(); sky.position.copy(camera.position);
@@ -282,7 +284,7 @@ function frame(now) {
 }
 
 /* ============================================================ Start */
-function begin() { if (started || busy) return; started = true; active = pick; startT = performance.now() / 1000; setTimeout(() => { $('keys').hidden = true; }, 40000); initAudio(); $('start').hidden = true; $('hud').hidden = false; if (coarse) touchUI(); const ch = chars[active]; camYaw = ch.a; camPitch = .28; camSnap = true; cv.focus(); const p = placeAt(ch.x, ch.z); toast('Willkommen in ' + (p ? p.name : 'der Schweiz') + '. Fahrzeuge findest du in der Garage.'); }
+function begin() { if (started || busy) return; started = true; active = pick; startT = performance.now() / 1000; setTimeout(() => { $('keys').hidden = true; }, 40000); initAudio(); try { klangStart(); } catch (e) { console.warn('Klang', e); } $('start').hidden = true; $('hud').hidden = false; if (coarse) touchUI(); const ch = chars[active]; camYaw = ch.a; camPitch = .28; camSnap = true; cv.focus(); const p = placeAt(ch.x, ch.z); toast('Willkommen in ' + (p ? p.name : 'der Schweiz') + '. Fahrzeuge findest du in der Garage.'); }
 for (const i of [0, 1]) $('p' + i).addEventListener('click', async () => { if (busy || started || pick === i) return; busy = true; pick = i; $('p0').setAttribute('aria-pressed', i === 0); $('p1').setAttribute('aria-pressed', i === 1); $('go').disabled = true; $('load').hidden = false; $('load').textContent = 'Lade Umgebung …'; const c = chars[i]; camX = c.x; camZ = c.z; resetNPC(); await ensureRegions(c.x, c.z); settle(c, false); updTerrain(true); camSnap = true; $('load').hidden = true; $('go').disabled = false; busy = false; });
 $('go').addEventListener('click', begin);
 async function boot(hot) {

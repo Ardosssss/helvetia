@@ -347,8 +347,10 @@ function klAutos(dt) {
 /* ---------- Hauptschleife (aus frame) */
 function updKlang(dtSpiel, px, pz, py, fz) {
   if (!KL.an || !ac) return;
-  if (KL.q.length) { const f = KL.q.shift(); try { f(); } catch (e) { console.warn('Klang', e); } return; }
+  if (KL.q.length) { const jetzt = performance.now(); if (jetzt - (KL.qt || 0) < 150) return; KL.qt = jetzt;      // Klangpuffer verteilt aufbauen (ein Puffer je 150 ms)
+    const f = KL.q.shift(); try { f(); } catch (e) { console.warn('Klang', e); } return; }
   if (!KL.b) return;
+  if (!sound || ac.state !== 'running') KL.stunde = Math.floor(state.time);               // Stunde mitführen, damit beim Einschalten nicht verspätet geschlagen wird
   if (!sound) { if (ac.state === 'running') ac.suspend(); return; }                       // Ton aus: alles anhalten, nichts mehr erzeugen
   if (ac.state === 'suspended' && !document.hidden && !KL.weckt) { KL.weckt = true; ac.resume().finally(() => { KL.weckt = false; }); }
   if (ac.state !== 'running') return;

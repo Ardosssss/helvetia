@@ -37,12 +37,15 @@ function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), 
   return lerp(lerp(f(x, z), f(x + 1, z), u), lerp(f(x, z + 1), f(x + 1, z + 1), u), v); }
 function wiZelle(ci, cj) {                            // Büschel und Blumen einer 8-m-Zelle, fest an die Welt gebunden (kein Flimmern beim Gehen)
   const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2),
-    dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null;   // im Dorf: Baumkronen im Luftbild sind kein Rasen
+    dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
+    flaechen = wiFlaechen(ci * C, cj * C, C);
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
-    if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 7); if (nr && nr.d < nr.rd.w / 2 + .9) continue; const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
+    if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (dichte > 12 && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
+    const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;
     const sat = c => clamp((L + (c - L) * 1.3) / 255 * k, 0, 1);                              // etwas satter als das (dunstige) Luftbild
     G.push(x, y - .02, z, r() * TAU, sx, hh, sat(R), sat(Gc), sat(Bc) * .9);
@@ -53,6 +56,10 @@ function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.flo
 function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
     if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
     return R.wiB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0; } return 0; }
+function wiFlaechen(x0, z0, C) { const out = [];          // Grundflächen der Kleinobjekte (Brunnen, Denkmäler …), die die Zelle berühren
+  for (const R of regions.values()) { if (R.state !== 'ready' || !R.objF || x0 + C < R.x0 - 20 || x0 > R.x0 + REG + 20 || z0 + C < R.z0 - 20 || z0 > R.z0 + REG + 20) continue;
+    for (const f of R.objF) if (f[0] > x0 - f[2] && f[0] < x0 + C + f[2] && f[1] > z0 - f[2] && f[1] < z0 + C + f[2]) out.push(f); }
+  return out.length ? out : null; }
 function wiKronen(x0, z0, C) { const out = [];                                       // echte Bäume mit Krone über der Zelle: [x, z, r²]
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x0 + C < R.x0 - 10 || x0 > R.x0 + REG + 10 || z0 + C < R.z0 - 10 || z0 > R.z0 + REG + 10) continue; const T = R.tr.U;
     for (const Ch of R.tr.ch) { const cx = Ch.x0 + R.x0, cz = Ch.z0 + R.z0; if (x0 + C < cx - 10 || x0 > cx + 410 || z0 + C < cz - 10 || z0 > cz + 410) continue;

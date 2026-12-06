@@ -113,14 +113,19 @@ function objWinkel(o, X, Z, rnd) {
 }
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
-  let t0 = performance.now(), n = 0;
+  let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);
+  const dicht = (x, z) => feld.get(Math.floor(x / 400) + ',' + Math.floor(z / 400)) || 0; R.objF = [];          // objF: Grundflächen [x, z, r] (kein Gras darin)
   for (const o of list) {
     if ((++n & 31) === 0 && performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
-      const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.4;
+      if (dicht(X, Z) > 80) continue;                    // dichter Ort: Häuser stehen direkt am Weg, die Lage ist zu unsicher
+      const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
+        ab = hit.rd.w / 2 + (hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4);       // im Ort hinter Trottoir und Fussgängerspur
       X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || (R.wm && regWater(R, X, Z))) continue; }
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
+    if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
+        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8; X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; } }
     if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
     if (o.t === 'brunnen' || o.t === 'trinkbrunnen') R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
@@ -130,7 +135,9 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
     if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper
       const q = b ? [P(b[0], b[2]), P(b[1], b[2]), P(b[1], b[3]), P(b[0], b[3])] : m.kreis ? Array.from({ length: 8 }, (_, k) => P(Math.cos(k * Math.PI / 4) * m.kreis, Math.sin(k * Math.PI / 4) * m.kreis)) : [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];
-      for (let i = 0; i < q.length; i++) { const p0 = q[i], p1 = q[(i + 1) % q.length]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
+      q.reverse();                                          // Umlaufsinn wie bei den Gebäuden: aussen bleibt aussen
+      for (let i = 0; i < q.length; i++) { const p0 = q[i], p1 = q[(i + 1) % q.length]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); }
+      const rr = b ? Math.max(Math.abs(b[0]), Math.abs(b[1]), Math.abs(b[2]), Math.abs(b[3])) : m.kreis || s; R.objF.push([X, Z, rr + .4]); }
   }
   for (const f of felder.values()) { if (!f.T.length) continue; const g = merge(f.T); for (const p of f.T) p[0].dispose(); g.computeBoundingSphere();
     for (const k in g.attributes) g.attributes[k].onUpload(drop);               // nach dem Hochladen auf die Grafikkarte die Kopie im Hauptspeicher freigeben

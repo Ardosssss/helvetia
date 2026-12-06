@@ -111,6 +111,20 @@ function objWinkel(o, X, Z, rnd) {
   if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele' || o.t === 'bank') return Math.atan2(hit.x - X, hit.z - Z);
   return Math.atan2(-hit.tz, hit.tx);
 }
+function objImHaus(R, x, z, rand) {   // (x, z) unter einem Dach aus swissBUILDINGS3D oder näher als rand an einer Aussenwand? (Die Wände sind beim Bau der Objekte noch nicht als Kollision registriert.)
+  if (!R.b3) return false; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0;
+  for (const C of R.b3.ch) { if (Math.abs(C.x - x) > 260 || Math.abs(C.z - z) > 260) continue; let p = C.off;
+    for (let bi = 0; bi < C.n; bi++) { const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; p = e0 + nE * 2 + nI * 2;
+      const X = i => bx + U[v0 + i * 3] / 10, Z = i => bz + U[v0 + i * 3 + 2] / 10; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
+      for (let i = 0; i < nV; i++) { const vx = X(i), vz = Z(i); if (vx < xa) xa = vx; if (vx > xb) xb = vx; if (vz < za) za = vz; if (vz > zb) zb = vz; }
+      if (lx < xa - rand || lx > xb + rand || lz < za - rand || lz > zb + rand) continue;
+      for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], ax = X(a), az = Z(a), qx = X(b), qz = Z(b), cx = X(c), cz = Z(c);
+        if (Math.abs((qx - ax) * (cz - az) - (cx - ax) * (qz - az)) < 1e-6) continue;
+        const d1 = (lx - qx) * (az - qz) - (ax - qx) * (lz - qz), d2 = (lx - cx) * (qz - cz) - (qx - cx) * (lz - cz), d3 = (lx - ax) * (cz - az) - (cx - ax) * (lz - az);
+        if (!((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))) return true; }
+      for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], ax = X(a), az = Z(a), dx = X(U[e0 + i * 2 + 1]) - ax, dz = Z(U[e0 + i * 2 + 1]) - az, t = clamp(((lx - ax) * dx + (lz - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+        if (Math.hypot(lx - ax - dx * t, lz - az - dz * t) < rand) return true; } } }
+  return false; }
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);
@@ -119,13 +133,14 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     if ((++n & 31) === 0 && performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
-      if (dicht(X, Z) > 80) continue;                    // dichter Ort: Häuser stehen direkt am Weg, die Lage ist zu unsicher
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
         ab = hit.rd.w / 2 + (hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4);       // im Ort hinter Trottoir und Fussgängerspur
-      X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || (R.wm && regWater(R, X, Z))) continue; }
+      X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || objImHaus(R, X, Z, .6) || (R.wm && regWater(R, X, Z))) continue; }
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
-        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8; X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; } }
+        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8, nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
+        if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
+    if (!o.ivs && o.q !== 1 && objImHaus(R, X, Z, 0)) continue;       // OSM-Punkt unter einem Dach: Innenraum (Schule, Bahnhof, Museum) oder Fassadenfigur, ohne Innenräume nicht sichtbar
     if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
     if (o.t === 'brunnen' || o.t === 'trinkbrunnen') R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });

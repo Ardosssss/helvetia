@@ -152,7 +152,7 @@ const KL_ARTEN = {
   hausrotschwanz: { w: (U, Z) => (.6 * U.siedlung + .5 * U.alpin * (U.siedlung + .3)) * (.3 * Z.tag + 1.1 * Z.morgen + .4 * Z.abend), d: [15, 80], h: [6, 14], ref: 11, pause: [5, 9],
     lied(i, z, t) { let u = t; klTon(z, u, [3400 * i.p, 3000 * i.p], .18, .4); u += .24; const n = 4 + Math.random() * 4 | 0; for (let k = 0; k < n; k++) { klTon(z, u, [4200 * i.p, 3600 * i.p], .04, .32); u += .065; }
       u += .5 + Math.random() * .4; klRauschTon(z, u, .45, 5200 * i.p, 2.5, .4, 0, 55); u += .5; klTon(z, u, [3800 * i.p, 3300 * i.p], .1, .3); u += .15; klTon(z, u, [3600 * i.p, 3200 * i.p], .1, .28); return u + .12 - t; } },
-  feldlerche: { w: (U, Z) => U.wiese * (1 - U.baeume) * (1 - U.siedlung) * (.9 * Z.tag + .8 * Z.morgen) * (1 - sstep(2100, 2400, U.alt)) * (.3 + .7 * sstep(700, 1100, U.alt)),     // im Mittelland selten geworden d: [30, 140], h: [35, 70], ref: 16, pause: [0, .12], leben: [40, 100],
+  feldlerche: { w: (U, Z) => U.wiese * (1 - U.baeume) * (1 - U.siedlung) * (.9 * Z.tag + .8 * Z.morgen) * (1 - sstep(2100, 2400, U.alt)) * (.3 + .7 * sstep(700, 1100, U.alt)), d: [30, 140], h: [35, 70], ref: 16, pause: [0, .12], leben: [40, 100],
     lied(i, z, t) { let u = t; while (u - t < 2) { const r = Math.random(), f = (2200 + Math.random() * 2800) * i.p;
       if (r < .2) { const d = .15 + Math.random() * .3; klTriller(z, u, f, f * (.8 + Math.random() * .5), d, 25 + Math.random() * 25, .3, f * .18); u += d; }
       else if (r < .3) u += .05 + Math.random() * .08; else { const d = .035 + Math.random() * .09; klTon(z, u, [f, f * (.6 + Math.random() * .9)], d, .22 + Math.random() * .2); u += d + .008; } } return u - t; } },

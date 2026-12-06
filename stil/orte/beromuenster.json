@@ -323,11 +323,11 @@
    "kgs": 10095,
    "fassade": "putz",
    "wand": "#e3cf8c",
-   "laeden": "#7d98a4",
+   "laeden": "#3f4e4d",
    "dach": "#96604e",
-   "notiz": "barock, gelb mit grau-grünen Pilastern, graublaue Läden, geschweiftes Mansarddach mit Ochsenauge",
+   "notiz": "Stift 3: gelb verputzt, Läden dunkel graugrün statt graublau (gemessen #3f4e4d im Foto von 2008, durch die Lamellenschatten eher zu dunkel; Foto vom 11.9.2026 zeigt ebenfalls graugrün), Pilaster olivgrau",
    "foto": "https://commons.wikimedia.org/wiki/File:Kustorei_Stift_Beromünster_2008.jpg",
-   "sicherheit": "hoch"
+   "sicherheit": "mittel"
   },
   {
    "name": "St. Ursulapfrund",
@@ -362,11 +362,11 @@
    "kgs": 3636,
    "fassade": "putz",
    "wand": "#ebe8e1",
-   "laeden": "#3f6650",
+   "laeden": "#5b7b97",
    "dach": "#7e5a4c",
-   "notiz": "Westzeile: weisses Doppelhaus (Stift 7/8) mit dunkel graugrünen Läden und Lukarnen, südlich des rosa Hartmann-Chorhofs",
-   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
-   "sicherheit": "mittel"
+   "notiz": "Doppelhaus Stift 7/8 (St. Johannes- und St. Magdalenapfrund): weiss verputzt, deutlich blaue Läden (gemessen #5b7b97) nach Fotos vom 9.2.2025 und 11.9.2026 (Flickr, Zuordnung über Kamerastandort und Blickrichtung); am Südgiebel eine gemalte Tafel, vermutlich Sonnenuhr",
+   "foto": "https://www.flickr.com/photos/ugeiser/55590180011/",
+   "sicherheit": "hoch"
   },
   {
    "name": "St. Magdalenapfrund",
@@ -375,11 +375,11 @@
    "kgs": 3636,
    "fassade": "putz",
    "wand": "#ebe8e1",
-   "laeden": "#3f6650",
+   "laeden": "#5b7b97",
    "dach": "#7e5a4c",
-   "notiz": "Westzeile: weisses Doppelhaus (Stift 7/8) mit dunkel graugrünen Läden und Lukarnen, südlich des rosa Hartmann-Chorhofs",
-   "foto": "https://commons.wikimedia.org/wiki/File:Chorherren_und_Prundh%C3%A4user_Nordgruppe_IMG_4703.jpg",
-   "sicherheit": "mittel"
+   "notiz": "Doppelhaus Stift 7/8 (St. Johannes- und St. Magdalenapfrund): weiss verputzt, deutlich blaue Läden (gemessen #5b7b97) nach Fotos vom 9.2.2025 und 11.9.2026 (Flickr, Zuordnung über Kamerastandort und Blickrichtung); am Südgiebel eine gemalte Tafel, vermutlich Sonnenuhr",
+   "foto": "https://www.flickr.com/photos/ugeiser/55590180011/",
+   "sicherheit": "hoch"
   },
   {
    "name": "Hartmann-Chorhof",
@@ -568,13 +568,13 @@
    "lat": 47.206185,
    "lon": 8.190718,
    "kgs": null,
-   "fassade": "putz",
-   "wand": "#dfcf8f",
-   "laeden": "#8e9a9c",
+   "fassade": "altstadt",
+   "wand": "#e0b970",
+   "laeden": null,
    "dach": "#8a4a35",
-   "notiz": "am Westende des Fläcke: gelb verputzt, graue Gewände, Erdgeschoss mit drei Rundbogenarkaden",
-   "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
-   "sicherheit": "mittel"
+   "notiz": "Fläcke 29, am Westende des Fläcke: kräftig gelb verputzt (gemessen #e0b970 an sonniger Wand, Foto 16.4.2021), ohne Fensterläden, graue Gewände, Erdgeschoss mit drei Rundbogenarkaden",
+   "foto": "https://www.flickr.com/photos/71144572@N00/51168215530/",
+   "sicherheit": "hoch"
   },
   {
    "name": "Stiftstheater",
@@ -777,11 +777,12 @@
    "lon": 8.191194,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#cf9f55",
+   "wand": "#c7a975",
    "laeden": "#7d2c32",
+   "sockel": "#d4d6d1",
    "dach": "#7a4636",
-   "notiz": "Fläcke 20: ockergelber Rauputz, weinrote Läden, Trattoria im Erdgeschoss",
-   "foto": "https://www.beromuenster.ch/wAssets/img/startseite/weblication/wThumbnails/9bb6a08cfa93016g666b602ee14ded43.jpg",
+   "notiz": "Fläcke 20: ockergelber Rauputz, weinrote Läden, Trattoria im Erdgeschoss Gemessen (Michel News, 4.4.2025, sonnig): Obergeschosse ockergelber Rauputz #c7a975, Erdgeschoss glatt hellgrau #d4d6d1.",
+   "foto": "https://michelnews.ch/news/im-flecken-wird-herausgeputzt",
    "sicherheit": "hoch"
   },
   {
@@ -881,13 +882,13 @@
    "lon": 8.191957,
    "kgs": null,
    "fassade": "altstadt_laeden",
-   "wand": "#9db0ac",
-   "laeden": "#3f5a3a",
-   "sockel": "#b0afaa",
+   "wand": "#afb7a8",
+   "laeden": "#1a332f",
+   "sockel": "#a8a28d",
    "dach": "#7a4636",
-   "notiz": "Fläcke 15 (1864, Bankgebäude; Adresse laut LUKB und Gebäuderegister): gedämpft grünlich-blaugrauer Oberbau, dunkelgrüne bis blaugrüne Fensterläden, graues Erdgeschoss. Beleg: gesichtetes Strassenfoto vom Brunnen (LUKB rechts neben Fischer), Aufnahmedatum offen; Farbwerte sind Näherungen nach Beschreibung, nicht gemessen",
-   "foto": "https://gemeinde-schweiz.ch/kanton-luzern/beromuenster/",
-   "sicherheit": "mittel"
+   "notiz": "Fläcke 15 (Hausnummer am Eingang sichtbar): blass salbeigrüne Obergeschosse mit weissen Gesimsen, sehr dunkle flaschengrüne Jalousieläden, Erdgeschoss mit olivgrauer Bandrustika. Farben gemessen im datierten Foto fotodok SM181101_266_1721 (1.11.2018, diffuses Licht)",
+   "foto": "https://www.fotodok.swiss/wiki/Datei:SM181101_266_1721.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Haus zum Dolder",
@@ -897,8 +898,9 @@
    "fassade": "altstadt",
    "wand": "#e5cf8a",
    "laeden": "#a9b4b6",
+   "sockel": "#b6b8b8",
    "dach": "#8a4a35",
-   "notiz": "Fläcke 17 (Südseite), Museum: leuchtend gelb, graue Fenstergewände und Läden, Dreieckgiebel mit Halbrundfenster",
+   "notiz": "Fläcke 17 (Südseite), Museum: leuchtend gelb, graue Fenstergewände und Läden, Dreieckgiebel mit Halbrundfenster Erdgeschoss am Eingang hellgrau gebändert (gemessen #b6b8b8, Foto Michel News 9/2024).",
    "foto": "https://www.beromuenster.ch/wAssets/img/Bilder-Sehenwuerdigkeiten/weblication/wThumbnails/HauszumDolder-1f7c11ed1b0189fg1e05fc0076e3e839.jpg",
    "sicherheit": "hoch"
   },
@@ -999,12 +1001,12 @@
    "lon": 8.19229,
    "kgs": null,
    "fassade": "altstadt",
-   "wand": "#e0c873",
+   "wand": "#f6dea4",
    "laeden": "#8e9a9c",
    "dach": "#7a4636",
-   "notiz": "Südseite: kräftig gelb, graue Läden (Schrägansicht 2004 vom Ostende, Zuordnung unsicher)",
+   "notiz": "Südseite: kräftig gelb, graue Läden (Schrägansicht 2004 vom Ostende, Zuordnung unsicher) Datiertes Foto (fotodok SM181010_266_1719, 10.10.2018): hell- bis kräftig gelb, grob gemessen #f6dea4 (Schrägansicht, diffuses Licht).",
    "foto": "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
-   "sicherheit": "tief"
+   "sicherheit": "mittel"
   },
   {
    "name": "Fläcke 11",
@@ -1025,13 +1027,13 @@
    "lon": 8.192075,
    "kgs": null,
    "fassade": "altstadt_laeden",
-   "wand": "#b0583e",
-   "laeden": "#6f8796",
-   "sockel": "#b0afaa",
+   "wand": "#933f35",
+   "laeden": "#868f96",
+   "sockel": "#c6cbce",
    "dach": "#7a4636",
-   "notiz": "Fläcke 13 (Gebäuderegister und OSM bestätigen das Haus): ziegelrote Obergeschosse, graublaue Fensterläden, graues Erdgeschoss mit Laden. Beleg: gesichtetes Strassenfoto vom Brunnen (Schriftzug Fischer), Aufnahmedatum offen; Farbwerte sind Näherungen nach Beschreibung, nicht gemessen",
-   "foto": "https://gemeinde-schweiz.ch/kanton-luzern/beromuenster/",
-   "sicherheit": "mittel"
+   "notiz": "Fläcke 13 (Gebäuderegister und OSM bestätigen das Haus): ochsenblutrote Obergeschosse, taubenblaue Jalousieläden, hell blaugraues Erdgeschoss mit Laden. Farben gemessen im datierten Foto fotodok SM181101_266_1721 (1.11.2018, diffuses Licht, Weissabgleich unbekannt); deckt sich mit dem Strassenfoto vom Brunnen (gemeinde-schweiz.ch)",
+   "foto": "https://www.fotodok.swiss/wiki/Datei:SM181101_266_1721.jpg",
+   "sicherheit": "hoch"
   },
   {
    "name": "Ehemaliger Bahnhof Beromünster",

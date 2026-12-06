@@ -1,0 +1,808 @@
+{
+ "gebiet": "gunzwil_neudorf",
+ "hinweis": "aus der Recherche zusammengeführt (pipeline/recherche_objekte.py), Farben nur gemessen; Quellen je Objekt",
+ "objekte": [
+  {
+   "typ": "bank",
+   "name": "Holzbank bei der Wendelinskapelle oberhalb Witwil",
+   "lat": 47.212639,
+   "lon": 8.211121,
+   "material": "holz",
+   "laenge": 2.0,
+   "quellen": [
+    "https://michelnews.ch/news/wendepunkt-bei-sankt-wendelin-aufbruch-in-beromnster",
+    "https://michelnews.ch/import/news/6831/images/auffahrt-beromunster-witwil-2024-kw20-8.jpg",
+    "https://michelnews.ch/import/news/6831/images/auffahrt-beromunster-witwil-2024-kw20-39.jpg"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Kapelle St. Wendelin laut stil/orte/gunzwil_neudorf.json; liegt 350 m nördlich von Witwil (swisstopo-Ort Witwil 47.209511/8.210266) = «oberhalb Witwil»; Bank we",
+   "herkunft": [
+    "zei_michelnews"
+   ],
+   "beschreibung": "einfache Holzbank (mit Lehne) an der Kapellenwand bzw. frei im Gras / Holz / braun"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation XIV (steinerner Bildstock beim Aufgang zur Wallfahrtskirche)",
+   "lat": 47.160076,
+   "lon": 8.219514,
+   "osm": "n14097508801",
+   "material": "stein",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://www.openstreetmap.org/node/14097508801",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "steinerner Bildstock (laut IVS); Details nicht belegt / Stein / Stationsnummer XIV (OSM name=«XIV.», ref=14)"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation am Kreuzweg nach Gormund",
+   "lat": 47.162092,
+   "lon": 8.222128,
+   "osm": "n14097508803",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://www.openstreetmap.org/node/14097508803"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Bildstock (Kreuzwegstation); genaue Form nicht belegt"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation am Kreuzweg nach Gormund",
+   "lat": 47.162914,
+   "lon": 8.224106,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Bildstock (Kreuzwegstation); genaue Form nicht belegt"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation am Kreuzweg nach Gormund",
+   "lat": 47.163503,
+   "lon": 8.226211,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Bildstock (Kreuzwegstation); genaue Form nicht belegt"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation am Kreuzweg nach Gormund",
+   "lat": 47.163596,
+   "lon": 8.228482,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Bildstock (Kreuzwegstation); genaue Form nicht belegt"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Kreuzwegstation am Kreuzweg nach Gormund",
+   "lat": 47.163839,
+   "lon": 8.229644,
+   "osm": "n14097508804",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://www.openstreetmap.org/node/14097508804"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Bildstock (Kreuzwegstation); genaue Form nicht belegt"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock St. Wendelin (Neudorf-Unterdorf)",
+   "lat": 47.18382,
+   "lon": 8.208733,
+   "material": "holz",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Bildstock_Sankt_Wendelin_Luzernerstrasse_Neudorf_(Berom%C3%BCnster,_Kanton_Luzern).jpg",
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "sm_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "gemauerter, weiss verputzter Pfeilerbildstock auf grauem Sockel; oben rundbogige Nische mit Heiligenfigur; kleines Satteldach mit vorstehenden, rotbraun gestrichenen Holz-Ortbrettern, kleinen dunkelbraunen Ziegeln und terrakottafarbenen Firstziegeln; schmiedeeisernes Radkreuz auf dem First; davor Blumentopf / Mauerwerk verputzt, Holz (Dachbretter), Tonziegel, Schmiedeeisen / Pfeiler weiss (leicht ",
+   "farbe": "#e3ded6",
+   "hoehe": 2.6,
+   "breite": 0.7
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock am Blosenberg",
+   "lat": 47.187287,
+   "lon": 8.182658,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Bildstock oder kleine Wegkapelle (Form nicht beschrieben); kein Spielgebäude an der Stelle"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock bei Wili",
+   "lat": 47.192147,
+   "lon": 8.187834,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Bildstock oder kleine Wegkapelle (Form nicht beschrieben); kein Spielgebäude an der Stelle"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock/Wegkapelle bei Chommle",
+   "lat": 47.193343,
+   "lon": 8.158675,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 53569 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Bildstock oder kleine Wegkapelle (Form nicht beschrieben); kein Spielgebäude an der Stelle"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock am Erlosenwald",
+   "lat": 47.215252,
+   "lon": 8.219154,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Bildstock oder kleine Wegkapelle (Form nicht beschrieben); kein Spielgebäude an der Stelle"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen auf dem Pausenplatz der Schulanlage Neudorf",
+   "lat": 47.175657,
+   "lon": 8.2107,
+   "osm": "w390490976",
+   "quellen": [
+    "https://www.openstreetmap.org/way/390490976",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)"
+   ],
+   "sicherheit": "tief",
+   "lage_quelle": "OpenStreetMap w390490976 (Fläche, als Brunnen erfasst); Mitte der Fläche",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Luftbild: fünfeckige helle Einfassung von etwa 4 m mit dunkler Mitte auf dem gepflasterten Pausenplatz / Einfassung hell grau (Luftbild)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen an der Luzernerstrasse (bei der alten Post, Korporation)",
+   "lat": 47.17829,
+   "lon": 8.209415,
+   "osm": "n6644530116",
+   "form": "trog_rund",
+   "material": "stein",
+   "quellen": [
+    "https://www.openstreetmap.org/node/6644530116",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OpenStreetMap n6644530116 (amenity=fountain); im Luftbild bestätigt",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Luftbild: heller rechteckiger Trog etwa 2.1 × 0.9 m, längs zur Strasse (Nord–Süd), mit kleinem angesetztem Nebenbecken (etwa 1.0 × 0.7 m) an der Ostseite; daneben ein ovales Pflanzbeet / heller Stein oder Beton (aus Luftbild) / Trogrand hell grauweiss (Luftbild)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Dorfbrunnen Schwarzenbach",
+   "lat": 47.232055,
+   "lon": 8.211676,
+   "osm": "n9212357268",
+   "form": "schale",
+   "material": "stein",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://www.openstreetmap.org/node/9212357268",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)",
+    "https://commons.wikimedia.org/wiki/File:SchwarznbchPPKirche.jpg",
+    "https://commons.wikimedia.org/wiki/File:SchwarznbchPano.jpg",
+    "https://michelnews.ch/news/pfarrei-schwarzenbach-von-der-idee-ber-die-umsetzung-zum-wunderbaren-ergebnis",
+    "https://michelnews.ch/import/news/1387/images/img_1938.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv",
+    "sm_gunzwil_neudorf",
+    "zei_michelnews"
+   ],
+   "beschreibung": "moderner Brunnen: halbrunder bzw. ovaler Trog zwischen zwei quadratischen Pfeilern, an jedem Pfeiler ein Metallrohr als Auslauf; am rechten Pfeiler kleine Tafel mit Wappen; daneben zwei schlichte Sitzbänke aus Betonplatten / Sichtbeton hell, Röhren Metall, Platz mit grauen Natursteinplatten / Beton hellgrau, in den Trog eingeritzte Linienzeichnungen (Fische/Wellen), Tafel blau / kleine Tafel am Pf",
+   "farbe": "#b8b8ac",
+   "hoehe": 1.2,
+   "laenge": 2.0
+  },
+  {
+   "typ": "findling",
+   "name": "Steinblock auf dem Golfplatz Gormund (n9272640701)",
+   "lat": 47.1589491,
+   "lon": 8.2169788,
+   "osm": "n9272640701",
+   "material": "stein",
+   "quellen": [
+    "https://www.openstreetmap.org/node/9272640701",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OpenStreetMap n9272640701 (natural=stone); im Luftbild als grauer Steinblock sichtbar",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "einzelner grauer Steinblock, etwa 1–2 m gross (Luftbild, inkl. Schatten geschätzt) / Stein / grau (Luftbild)"
+  },
+  {
+   "typ": "findling",
+   "name": "Steinblock auf dem Golfplatz Gormund (n9272640700)",
+   "lat": 47.1591479,
+   "lon": 8.217068,
+   "osm": "n9272640700",
+   "material": "stein",
+   "quellen": [
+    "https://www.openstreetmap.org/node/9272640700",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)",
+    "https://www.flickr.com/photos/konileu/51016415188/"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap n9272640700 (natural=stone); im Luftbild als grauer Steinblock sichtbar",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "sm_gunzwil_neudorf"
+   ],
+   "beschreibung": "einzelner grauer Steinblock, etwa 1–2 m gross (Luftbild, inkl. Schatten geschätzt) / Stein / grau (Luftbild)",
+   "hoehe": 0.6,
+   "laenge": 1.3
+  },
+  {
+   "typ": "findling",
+   "name": "Findling vor dem Schulhaus Büel",
+   "lat": 47.17661,
+   "lon": 8.166752,
+   "material": "stein",
+   "quellen": [
+    "https://www.beromuenster.ch/schule-wAssets/img/Standorte/weblication/wThumbnails/Schulhaus-Bueel-6c5a46d72fc750bg1714517f8a9e75fd.jpg",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "aus dem Luftbild bestimmt (grauer Steinblock auf dem Rasen), Abgleich mit dem Schulfoto der Gemeinde",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "einzelner, flacher, liegender Felsblock auf dem Rasen am Weg / Naturstein / grau (Foto und Luftbild)"
+  },
+  {
+   "typ": "gedenkstein",
+   "name": "Gedenkstein für vier Flugunfälle (1965, 1966, 1972) beim Flugplatz Beromünster",
+   "lat": 47.19101,
+   "lon": 8.20597,
+   "material": "stein",
+   "farbe": "#8c8487",
+   "hoehe": 1.7,
+   "breite": 1.3,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Denkmal_f%C3%BCr_vier_Flugunf%C3%A4lle_in_den_Jahren_1965,_1966_und_1972_%E2%80%93_Flugplatz_Berom%C3%BCnster.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort 47.191031/8.20598 (Arkelin), Stein 2–3 m vor der Kamera; swissTLM3D: Radweg 2.8 m und Luzernerstrasse 8.4 m östlich der Kamera; ±5 m",
+   "herkunft": [
+    "sm_gunzwil_neudorf"
+   ],
+   "beschreibung": "grosser, unbehauener Findling (aufrecht, oben abgerundet) mit vier rechteckigen, dunklen Bronzetafeln auf der Vorderseite (zwei übereinander links, eine rechts, eine unten links) / Naturstein (Kalk/Granit, Flechten), Bronzetafeln / Stein grau mit gelben und weissen Flechtenflecken, Tafeln dunkelgrau-grünlich mit hellen Buchstaben / Tafel 1: «Gebrüder Gottfried Ineichen-Schaffhauser geb. 19.11.35, "
+  },
+  {
+   "typ": "grenzstein",
+   "name": "Grenzstein an der Kantonsgrenze LU/AG (IVS «Anderer Stein» Nr. 41530)",
+   "lat": 47.222594,
+   "lon": 8.180129,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 41530 (LV03 656161.0/230450.3), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Stein an der Kantonsgrenze (Grenz-/Marchstein); Form, Wappen und Datum nicht beschrieben"
+  },
+  {
+   "typ": "grenzstein",
+   "name": "Grenzstein an der Kantonsgrenze LU/AG (IVS «Anderer Stein» Nr. 41529)",
+   "lat": 47.224585,
+   "lon": 8.191396,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 41529 (LV03 657012.3/230679.7), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Stein an der Kantonsgrenze (Grenz-/Marchstein); Form, Wappen und Datum nicht beschrieben"
+  },
+  {
+   "typ": "grenzstein",
+   "name": "Grenzstein von 1767 am Strässchen nach Maihusen",
+   "lat": 47.226255,
+   "lon": 8.197698,
+   "material": "stein",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00240200.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "aufrechter Grenzstein mit rundbogigem Abschluss, Wappenrelief auf der Vorderseite / Stein / Schwarzweissfoto 1991: hellgrau, verwittert / 1767"
+  },
+  {
+   "typ": "grenzstein",
+   "name": "Grenzstein bei Lüsch",
+   "lat": 47.2461919,
+   "lon": 8.2078967,
+   "osm": "n7499221314",
+   "material": "stein",
+   "quellen": [
+    "https://www.openstreetmap.org/node/7499221314",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap n7499221314 (historic=boundary_stone); IVS «Anderer Stein» 41365 12 m daneben",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Stein an der Kantonsgrenze (Grenz-/Marchstein); Form, Wappen und Datum nicht beschrieben"
+  },
+  {
+   "typ": "grenzstein",
+   "name": "Grenzstein an der Kantonsgrenze LU/AG (IVS «Anderer Stein» Nr. 41366)",
+   "lat": 47.251721,
+   "lon": 8.217903,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 41366 (LV03 658989.8/233716.1), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Stein an der Kantonsgrenze (Grenz-/Marchstein); Form, Wappen und Datum nicht beschrieben"
+  },
+  {
+   "typ": "kreuz",
+   "name": "Kreuz am Hofacherrain (Bäch)",
+   "lat": 47.17117,
+   "lon": 8.168599,
+   "osm": "n4453879262",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://www.openstreetmap.org/node/4453879262"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Kreuz"
+  },
+  {
+   "typ": "meilenstein",
+   "name": "Distanzstein der Kunststrasse (südöstlich Gormund)",
+   "lat": 47.15627,
+   "lon": 8.222276,
+   "material": "stein",
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 27832 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "hoher, schlanker vierkantiger Steinpfosten mit abgeschrägtem Kopf, am Wiesenrand neben kleiner Betonkante / Stein (auf Schwarzweissfoto nicht bestimmbar) / Schwarzweissfoto: hellgrau / Kilometerangabe ab Luzern zu erwarten (Distanzsteine 10/15/20 km), auf dem Foto nicht lesbar"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Flugzeug-Silhouette als Wegweiser an der Flugplatz-Zufahrt (Restaurant Flüüger)",
+   "lat": 47.19156,
+   "lon": 8.20578,
+   "material": "stahl",
+   "hoehe": 4.5,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Flugplatz_Luzern-Berom%C3%BCnster_%E2%80%93_Zufahrtstrasse.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort 47.191528/8.20582 (Arkelin) auf dem Radweg, Zufahrt Moos 3.6 m nördlich (swissTLM3D); Objekt rund 4–6 m nordwestlich der Kamera, ±6 m",
+   "herkunft": [
+    "sm_gunzwil_neudorf"
+   ],
+   "beschreibung": "weisse, flache Flugzeug-Silhouette (Düsenflugzeug von oben, blau umrandet) schräg nach oben auf einem schwarzen Stahlmast; daneben Reklametafel «Restaurant Flüüger – Mittagsmenu Montag bis Freitag – Flugplatz-Terrasse» (blau gerahmt, auf zwei Pfosten mit Betonfüssen) und ovales gelbes Eichhof-Schild an Ausleger; Kundenstopper / Blech/Kunststoff auf Stahlmast / Flugzeug weiss mit blauem Rand, Mast "
+  },
+  {
+   "typ": "trinkbrunnen",
+   "name": "Trinkwasserstelle bei Büel/Blosenberg",
+   "lat": 47.1790051,
+   "lon": 8.1819564,
+   "osm": "n1234026723",
+   "quellen": [
+    "https://www.openstreetmap.org/node/1234026723"
+   ],
+   "sicherheit": "tief",
+   "lage_quelle": "OpenStreetMap n1234026723",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": ""
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Holzkreuz beim Aufgang zur Wallfahrtskirche Gormund",
+   "lat": 47.1607,
+   "lon": 8.220366,
+   "material": "holz",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Holzkreuz (Form nicht beschrieben) / Holz"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Holzkreuz von 2025 an der Luzernerstrasse (Weierhus, vor Neudorf)",
+   "lat": 47.168196,
+   "lon": 8.217166,
+   "material": "holz",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Wegkreuz_aus_Holz_von_2025_bei_Neudorf.jpg",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 27836 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "sm_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "schlichtes, neues lateinisches Kreuz aus Kantholz, ohne Korpus und ohne Dächlein, auf niedrigem grauem Beton- oder Steinsockel (etwa 0.9 × 0.6 m, 0.3 m hoch) / Holz (naturbelassen, honigbraun), Sockel Beton/Stein / Holz honigbraun, Sockel grau / Jahrzahl «20 25» eingeschnitzt im Querbalken (links «20», rechts «25»)",
+   "farbe": "#996b41",
+   "hoehe": 2.8,
+   "breite": 1.4
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz Gstell südlich von Bäch",
+   "lat": 47.175956,
+   "lon": 8.169786,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 28086 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz Underlehn",
+   "lat": 47.176059,
+   "lon": 8.153462,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 53566 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Wegkreuz"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Holzkreuz «1718» an der Luzernerstrasse beim Flugplatz",
+   "lat": 47.19264,
+   "lon": 8.20547,
+   "material": "holz",
+   "farbe": "#665c50",
+   "hoehe": 4.0,
+   "breite": 1.2,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Wegkreuz_aus_Holz_1718_bei_Berom%C3%BCnster_(02)_an_der_Luzernerstrasse.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wegkreuz_aus_Holz_1718_bei_Berom%C3%BCnster_(01).jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort 47.192731/8.205439 (Arkelin); swissTLM3D: Kamera zwischen Radweg (2 m westlich) und Luzernerstrasse (Achse 5 m östlich), Blick nach SSO (",
+   "herkunft": [
+    "sm_gunzwil_neudorf"
+   ],
+   "beschreibung": "hohes, schlankes Holzkreuz mit kräftigem Querbalken, dessen Enden profiliert/gelappt ausgeschnitten sind, kurzer Kopfteil über dem Balken; steht auf hellem quaderförmigem Betonsockel (ca. 0.7 × 0.5 m) / Holz (stark verwittert), Sockel Beton / Holz silbergrau bis graubraun verwittert, Sockel hell beigegrau (gemessen #b4a490) / eingeschnitzte Jahrzahl im Querbalken, vom Fotografen als «1718» gelesen"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz mit Bank bei Waldi",
+   "lat": 47.193055,
+   "lon": 8.171313,
+   "osm": "n4208983094",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Sued.pdf",
+    "https://www.openstreetmap.org/node/4208983094",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip",
+    "https://www.flickr.com/photos/nullnullminus/15081766474/"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "sm_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "hohes Holzkreuz mit kleinem, dunklem Satteldächlein über dem Kreuzbalken, darunter INRI-Täfelchen; geschnitzter, hell bemalter Korpus (Christusfigur); daneben ein grosser Laubbaum, laut OSM auch eine Sitzbank / Holz (Kreuz, Dächlein), Korpus geschnitzt/gegossen und bemalt / Kreuz und Dächlein dunkelbraun bis schwarz verwittert, Korpus weiss bis hautfarben",
+   "material": "holz"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz beim ehemaligen Landessender",
+   "lat": 47.201937,
+   "lon": 8.169819,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 28085 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Mooskapelle (IVS Nr. 27814)",
+   "lat": 47.20442,
+   "lon": 8.213114,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27814 (LV03 658679.2/228454.0), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz südwestlich Kagiswil",
+   "lat": 47.211948,
+   "lon": 8.161008,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz in Kagiswil",
+   "lat": 47.213978,
+   "lon": 8.164033,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz in Adiswil",
+   "lat": 47.214891,
+   "lon": 8.203545,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz nördlich Adiswil",
+   "lat": 47.217586,
+   "lon": 8.206844,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Wetzwil (IVS Nr. 41531)",
+   "lat": 47.223551,
+   "lon": 8.204891,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 41531 (LV03 658035.4/230574.7), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Grosses Steinkreuz von 1783 bei Maihusen",
+   "lat": 47.22628,
+   "lon": 8.194029,
+   "material": "stein",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00240100.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "grosses Steinkreuz auf gestuftem Sockel mit Reliefs; steht am Wegrand vor dem Waldrand neben einem Holzschopf / Stein / Farbfoto 1993 (Schnee): grau / datiert 1783"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz im Oberdorf Schwarzenbach",
+   "lat": 47.230407,
+   "lon": 8.210464,
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz nördlich des Dorfes beim Reservoir",
+   "lat": 47.235196,
+   "lon": 8.212248,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 41362 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz Lüsch",
+   "lat": 47.241953,
+   "lon": 8.208185,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 41363 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  }
+ ]
+}

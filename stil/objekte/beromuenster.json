@@ -1,0 +1,497 @@
+{
+ "gebiet": "beromuenster",
+ "hinweis": "aus der Recherche zusammengeführt (pipeline/recherche_objekte.py), Farben nur gemessen; Quellen je Objekt",
+ "objekte": [
+  {
+   "typ": "bank",
+   "name": "Aussichtsbank unter grossem Baum südlich von Grasweg (beim Holzkreuz)",
+   "lat": 47.20198,
+   "lon": 8.184194,
+   "material": "holz",
+   "quellen": [
+    "https://www.flickr.com/photos/bourquin/53484585811/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Flickr-Geotag der Kamera (Genauigkeit 16), Bank wenige Meter davor; ±10 m",
+   "herkunft": [
+    "sm_gunzwil_neudorf"
+   ],
+   "beschreibung": "Holzbank mit Rückenlehne auf zwei Metallfüssen, quer zum Hang, Baumstamm direkt rechts daneben, dahinter Holzzaun (Weide) / Holz, Metall / rotbraun lasiertes Holz"
+  },
+  {
+   "typ": "bildstock",
+   "name": "Bildstock bei Schlössliwald (Waldkathedrale) (IVS Nr. 27819)",
+   "lat": 47.203791,
+   "lon": 8.184017,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27819 (LV03 656475.4/228362.7), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Bildstock oder kleine Wegkapelle (Form nicht beschrieben); kein Spielgebäude an der Stelle"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Marienbrunnen",
+   "lat": 47.205422,
+   "lon": 8.190731,
+   "osm": "n2870556761",
+   "material": "sandstein",
+   "figur": "Madonna (Maria Immaculata) mit Sternenkranz",
+   "quellen": [
+    "https://www.fotodok.swiss/wiki/Marienbrunnen",
+    "https://www.fotodok.swiss/wiki/Datei:SM181101_266_1905.jpg",
+    "https://michelnews.ch/news/schirm-und-schutz-fr-die-maria",
+    "https://michelnews.ch/import/news/4791/images/marienbrunnen-beromunster-renovation-2024-2-kopie.jpg",
+    "https://michelnews.ch/import/news/4791/images/marienbrunnen-beromunster-renovation-2024-1.jpg",
+    "https://michelnews.ch/import/news/4791/images/marienbrunnen-beromunster-renovation-2024-3.jpg",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch (SWISSIMAGE z18, lokaler Kachel-Cache des Spiels data/tiles/18)",
+    "https://commons.wikimedia.org/wiki/File:Piazza_innevata_di_Beromünster_con_fontana.jpg",
+    "https://www.flickr.com/photos/25101853@N00/2488308874/",
+    "https://www.flickr.com/photos/25101853@N00/2487493159/"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "nur OSM-Punkt (47.205422, 8.190731); fotodok nennt «beim Hirschenplatz» (lat/lon = OSM-Punkt n2870556761)",
+   "herkunft": [
+    "zei_luzern_archiv",
+    "zei_michelnews",
+    "gem_beromuenster",
+    "sm_beromuenster"
+   ],
+   "beschreibung": "fast quadratisches Steinbecken mit profiliertem Rand, auf jeder Seite ein vertieftes Feld mit barocker Bandelwerk-Kartusche, auf grosser flacher Steinplatte (eine Stufe); Brunnenstock in der Beckenmitte oder am hinteren Beckenrand (Fotoperspektive lässt es offen): quadratischer Fuss mit Maskenröhre, darüber schlanke Säule mit Kapitell und stehender Marienfigur (Immaculata) mit Sternenkranz-Nimbus ",
+   "form": "trog_rechteck",
+   "breite": 1.3,
+   "laenge": 2.5
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen im Freiet",
+   "lat": 47.206085,
+   "lon": 8.189931,
+   "osm": "n2870556763",
+   "form": "trog_achteck",
+   "material": "sandstein",
+   "quellen": [
+    "https://www.fotodok.swiss/wiki/Brunnen_im_Freiet",
+    "https://www.fotodok.swiss/wiki/Datei:SM181101_266_1906.JPG",
+    "https://www.fotodok.swiss/wiki/Datei:Com_M10-0292-0004.jpg",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch (SWISSIMAGE z18, lokaler Kachel-Cache des Spiels data/tiles/18)",
+    "https://michelnews.ch/news/beromnster-osterbrunnen-begeisterten-das-michelsamt",
+    "https://michelnews.ch/import/news/1171/images/img_2659.jpg",
+    "https://michelnews.ch/import/news/1171/images/img_2668.jpg",
+    "https://michelnews.ch/import/news/1171/images/img_2662.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "fotodok.swiss (LV95 2656921 / 1228622 aus der Inventartabelle), umgerechnet; deckt sich mit OSM",
+   "herkunft": [
+    "zei_luzern_archiv",
+    "gem_beromuenster",
+    "zei_michelnews"
+   ],
+   "beschreibung": "achteckiges Steinbecken mit vertieften Feldern auf jeder Seite, an der Schauseite Wappenkartusche im Relief, auf einstufigem achteckigem Sockel; in der Mitte quadratischer Brunnenstock-Block mit zwei Eisenröhren (je mit Stützstrebe) nach zwei Seiten, darauf schlanke runde Säule mit Blattkapitell und Steinkugel als Abschluss / grauer Sandstein, Röhren Eisen / Stein mittel- bis dunkelgrau, verwitter",
+   "breite": 5.4,
+   "laenge": 5.4,
+   "figur": "Säulenbekrönung nicht sichtbar"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Scholbrunnen",
+   "lat": 47.206201,
+   "lon": 8.190903,
+   "osm": "n2870556762",
+   "form": "trog_achteck",
+   "material": "stein",
+   "hoehe": 4.5,
+   "breite": 6.0,
+   "laenge": 6.0,
+   "figur": "Erzengel Michael (Flügel, erhobene Waffe), dunkel",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/img/Bildergalerien/Flaecke/weblication/wThumbnails/EA100915-H-18-cc4d5939b3a86bcg580981517d921c8e.jpg",
+    "https://www.beromuenster.ch/wAssets/img/Bildergalerien/Flaecke/weblication/wThumbnails/EA100915-H-21-1a169da237bb4b4g90f508c731e87370.jpg",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch (SWISSIMAGE z18, lokaler Kachel-Cache des Spiels data/tiles/18)",
+    "https://www.guidle.com/de/erlebnisse/alle/beromuenster/theaterfuehrung-us-em-naeihchaeschtli_AeDxxEx",
+    "https://www.flickr.com/photos/71144572@N00/51168215530/",
+    "https://www.flickr.com/photos/71144572@N00/51394990209/",
+    "https://www.flickr.com/photos/71144572@N00/51395267835/",
+    "https://www.flickr.com/photos/103670234@N02/30726987473/",
+    "https://api.isos.bak.admin.ch/ob/2457/doc/ISOS_2457.pdf",
+    "https://www.fotodok.swiss/wiki/Datei:Scholbrunnen_mit_Schol_und_R%C3%B6ssli_Kopp-Weber_Peter.jpg",
+    "https://www.fotodok.swiss/wiki/Schol-Brunnen",
+    "https://www.fotodok.swiss/wiki/Schol_(Berom%C3%BCnster)",
+    "https://michelnews.ch/news/gautschete-bei-der-wallimann-medien-und-kommunikation-ag-packt-an-und-in-den-scholbrunnen-mit-ihr",
+    "https://michelnews.ch/import/news/6127/images/img_4357.jpg",
+    "https://michelnews.ch/import/news/6127/images/img_2617.jpg",
+    "https://michelnews.ch/import/news/6831/images/auffahrt-beromunster-witwil-2024-kw20-40.jpg",
+    "https://michelnews.ch/news/im-flecken-wird-herausgeputzt",
+    "https://michelnews.ch/news/apfelwhentag-beim-schol-brunnen-mit-viel-charme-400-feinste-apfelwhen-verkauft"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap-Knoten (Name Scholbrunnen); Bildstandort der Gemeindefotos bestätigt Westende des Fläcke mit Blick nach Osten",
+   "herkunft": [
+    "gem_beromuenster",
+    "sm_beromuenster",
+    "zei_luzern_archiv",
+    "zei_michelnews"
+   ],
+   "beschreibung": "achteckiges Steinbecken auf einer umlaufenden, ebenfalls achteckigen Stufe; in der Mitte ein Brunnenstock mit Röhren und darüber eine runde Balustersäule mit vasenförmigem Blattkapitell; auf dem Kapitell eine Figur des Erzengels Michael mit Flügeln und erhobenem Schwert/Lanze / Naturstein (Becken, Stufe, Säule); Figur dunkel, Material in den Quellen nicht genannt / Stein mittel- bis dunkelgrau, ve",
+   "farbe": "#a3a198"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Mittlerer Fläckenbrunnen (Josefsbrunnen)",
+   "lat": 47.206386,
+   "lon": 8.191982,
+   "osm": "n2870556764",
+   "form": "trog_rechteck",
+   "material": "sandstein",
+   "quellen": [
+    "https://www.fotodok.swiss/wiki/Mittlerer_Fleckenbrunnen",
+    "https://www.fotodok.swiss/wiki/Datei:SM181101_266_1721.jpg",
+    "https://www.fotodok.swiss/wiki/Datei:Com_M10-0292-0002.jpg",
+    "https://www.fotodok.swiss/wiki/Datei:Mittlerer_Fleckenbrunnen_1web.jpg",
+    "https://michelnews.ch/news/update-kathrine-mrt-im-flecken-immer-wieder-stimmungsvoll-und-abwechslungsreich-mit-grosser-bildergalerie",
+    "https://michelnews.ch/import/news/9771/images/img_1013.jpg",
+    "https://michelnews.ch/news/making-of-der-aktion-osterbrunnen-im-michelsamt-bitte-die-genussproduzenten-nicht-fttern",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Kantonales Denkmal- und Bauinventar Luzern, LV95 2657076 / 1228657 (zitiert auf fotodok.swiss), umgerechnet; passt auf 1.7 m zum OSM-Punkt",
+   "herkunft": [
+    "zei_luzern_archiv",
+    "zei_michelnews",
+    "gem_beromuenster"
+   ],
+   "beschreibung": "langer rechteckiger Haupttrog auf niedrigem Stufensockel (2 flache Stufen), Längsseite zur Strasse mit vertieftem Rechteckfeld und eingehauener Jahrzahl; östlich angesetzt (vor Fischer, im Foto links) ein kleinerer, niedrigerer Nebentrog (ehemalige Tränke); am Westende (vor der Hausgrenze 13/15, im Foto rechts) freistehender quadratischer Brunnenstock (Pfeiler mit Basis, Gesims-Kapitell und Deckel"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Dorfbrunnen Gunzwil",
+   "lat": 47.212016,
+   "lon": 8.179236,
+   "osm": "n9263780181",
+   "form": "stein_block",
+   "material": "stein",
+   "quellen": [
+    "https://www.openstreetmap.org/node/9263780181",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap n9263780181; im Luftbild bestätigt",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "rechteckiger Steintrog (OSM fountain=stone_block), im Luftbild etwa 2.5 × 1.2 m, schräg zur Strassenecke, zwischen Sträuchern / Stein (heller Steinblock laut OSM und Luftbild) / hellgrau (Luftbild)"
+  },
+  {
+   "typ": "denkmal",
+   "name": "Troxler-Denkmal (Brunnen mit Bronzebüste)",
+   "lat": 47.206634,
+   "lon": 8.192933,
+   "osm": "n12083288302",
+   "material": "granit",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Bronzeb%C3%BCste_Ignaz_Paul_Vital_Troxler_(Alfred_Sternmann_1948_%E2%80%93_Guss_1966_durch_H._R%C3%BCetschi).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ignaz_Paul_Vital_Troxler_Bust_in_Berom%C3%BCnster_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ignaz_paul_troxler.jpg",
+    "https://de.wikipedia.org/wiki/Ignaz_Paul_Vital_Troxler",
+    "https://commons.wikimedia.org/wiki/File:Ignaz_Paul_Vital_Troxler_Bust_in_Berom%C3%BCnster_(2).jpg",
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.03.20.pdf",
+    "https://commons.wikimedia.org/wiki/File:2004_beromuenster_flecken.jpg",
+    "https://michelnews.ch/news/projekt-osterbrunnen-bunt-dekorierte-frhlingsbotschafter",
+    "https://michelnews.ch/news/making-of-der-aktion-osterbrunnen-im-michelsamt-bitte-die-genussproduzenten-nicht-fttern",
+    "https://michelnews.ch/import/news/1467/images/processed-56744a3a-9e2e-4ebc-aeef-625756317e11.jpeg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OSM-Trinkbrunnen n12083288302 vor dem Gemeindehaus; Wikipedia: Denkmal besteht aus Brunnen und Büste; Commons-Kamerastandort 47.206628/8.192939 (Nahaufnahme) li",
+   "herkunft": [
+    "zei_luzern_archiv",
+    "gem_beromuenster",
+    "zei_michelnews"
+   ],
+   "beschreibung": "hoher quadratischer Steinpfeiler mit eingehauener Inschrift, darauf kleiner Zwischensockel und Bronzebüste (Kopf mit Halsansatz); zum Denkmal gehört ein Brunnen (Wasserteil auf den Fotos nicht deutlich) / Pfeiler hellgrauer, gesprenkelter Granit (Ansicht), Büste Bronze / Pfeiler hellgrau, Büste fast schwarz-dunkelgrün patiniert / IGNAZ PAUL VITAL TROXLER 1780–1866 PHILOSOPH POLITIKER ARZT",
+   "hoehe": 0.8,
+   "form": "trog_rechteck"
+  },
+  {
+   "typ": "gedenktafel",
+   "name": "Infotafel «Haus zum Dolder» mit Erzähl-Ponkt",
+   "lat": 47.206208,
+   "lon": 8.191818,
+   "material": "metall",
+   "quellen": [
+    "https://michelnews.ch/news/erzhl-ponkt-mitten-im-flecken-eingeweiht",
+    "https://michelnews.ch/import/news/4983/images/img_6932.png"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Haus zum Dolder laut stil/orte/beromuenster.json (Fläcke 17)",
+   "herkunft": [
+    "zei_michelnews"
+   ],
+   "beschreibung": "rechteckige Wandtafel (ca. 0.6 x 0.45 m geschätzt) / Metall/Kunststoff / schwarz mit weisser Schrift und gelbem Kreis / «Haus zum Dolder / Sammlung Dr. Edmund Müller / Beromünster», «Erzähl-Ponkt», QR-Code"
+  },
+  {
+   "typ": "kreuz",
+   "name": "Kreuz beim Schlössli (südlich, bei der Waldkathedrale)",
+   "lat": 47.202319,
+   "lon": 8.183909,
+   "osm": "n8255620676",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://www.openstreetmap.org/node/8255620676"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Kreuz"
+  },
+  {
+   "typ": "kreuz",
+   "name": "Wegkreuz auf der Schanz (unter der Linde), eingesegnet 2024",
+   "lat": 47.210571,
+   "lon": 8.187853,
+   "material": "holz",
+   "hoehe": 3.5,
+   "breite": 1.5,
+   "quellen": [
+    "https://michelnews.ch/news/zusammengehrigkeit-um-feuer-wald-wurst-und-kohle",
+    "https://michelnews.ch/import/news/4767/images/korporation-beromunster-schanz-schol-schmitte-beeli-2024-kw38-7.jpg",
+    "https://michelnews.ch/import/news/4767/images/korporation-beromunster-schanz-2024-kw38.png"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "swisstopo-Flurname «Schanz» (Beromünster) über api3.geo.admin.ch; das Kreuz steht unter der Linde auf dieser Kuppe (genauer Punkt nicht belegt – markante Einzel",
+   "herkunft": [
+    "zei_michelnews"
+   ],
+   "beschreibung": "lateinisches Holzkreuz mit gerundeten, leicht verbreiterten (kleeblattartigen) Balkenenden, ohne Christusfigur, auf rechteckigem grauem Betonblock (ca. 1 m breit, 0.7 m hoch geschätzt) / Holz (hell, neu), Sockel Beton/Stein / Holz hell- bis mittelbraun, Kopf etwas dunkler; Sockel grau – Schätzwerte: Holz etwa #9c7a55 (geschätzt, Regenlicht)"
+  },
+  {
+   "typ": "meilenstein",
+   "name": "Distanzstein der Kunststrasse Luzern–Beromünster (Höhe Industriestrasse)",
+   "lat": 47.198579,
+   "lon": 8.2037,
+   "material": "stein",
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00230300.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "IVS-Inventarkarte 2016, Wegbegleiter-Punkt 27816 (Kartensymbol, aus LV03 umgerechnet; nicht vermessen, Abweichung von einigen Metern bis wenigen Dutzend Metern ",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Distanzstein der Kunststrasse 1830-1847 (Form nicht beschrieben) / Stein / Kilometerangabe ab Luzern (abgeleitet: 20)"
+  },
+  {
+   "typ": "saeule",
+   "name": "Säule mit vergoldeter Figur vor der Stiftskirche",
+   "lat": 47.20571,
+   "lon": 8.189478,
+   "osm": "n2882385075",
+   "material": "stein",
+   "hoehe": 7.0,
+   "figur": "vergoldete Figur mit Kreuz (Identität in den Quellen nicht genannt)",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/img/galleries/gallery_717627/weblication/wThumbnails/EA100915-H-01-6adba175eabee27g46e11d6d3950f0a2.jpg",
+    "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03637_0022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Picswiss_LU-18-05.jpg",
+    "https://wmts.geo.admin.ch (SWISSIMAGE z18, lokaler Kachel-Cache des Spiels data/tiles/18)",
+    "https://www.flickr.com/photos/ugeiser/55590180011/",
+    "https://www.flickr.com/photos/21292846@N03/2486941035/",
+    "https://www.flickr.com/photos/in-to/51134872495/",
+    "https://www.flickr.com/photos/13000054@N03/5998565817/",
+    "https://www.flickr.com/photos/buesche/54317441281/",
+    "https://www.flickr.com/photos/gali_367/5022432195/",
+    "https://commons.wikimedia.org/wiki/File:KGS_3637_Stiftskirche_Berom%C3%BCnster_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:KGS_3637_Stiftskirche_Berom%C3%BCnster_1.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap-Knoten (artwork_type=statue, ohne Name); passt zur Säule vor der Westfassade auf den amtlichen Fotos",
+   "herkunft": [
+    "gem_beromuenster",
+    "sm_beromuenster",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "hohe kannelierte Säule mit schlichtem Kapitell auf quadratischem Sockel mit vertiefter Inschrifttafel und zwei Sockelstufen; obenauf vergoldete Figur / grauer Stein, Figur vergoldet / Säule mittelgrau, Sockel grau, Figur leuchtend gold / vergoldete Kapitalen auf grauen Sockeltafeln: Kirchenseite «JESVS CHRISTVS SALVATOR ...» (3 Zeilen sicher lesbar), Kustoreiseite beginnt mit «EGO ...» (Rest nicht",
+   "farbe": "#8d8c88"
+  },
+  {
+   "typ": "trinkbrunnen",
+   "name": "Rynbrunnen (Brunnen auf dem Rynplatz)",
+   "lat": 47.205374,
+   "lon": 8.191666,
+   "osm": "n9238071966",
+   "quellen": [
+    "https://www.beromuenster.ch/de/Beromuenster-aktuell/Archiv/2025/Beromuenster-aktuell-2025.09.18.pdf",
+    "https://www.fotodok.swiss/wiki/Ryn-Brunnen",
+    "https://www.fotodok.swiss/wiki/Datei:SM171126_266_951.jpg",
+    "https://www.fotodok.swiss/wiki/Datei:SM170820_266_913.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap-Knoten (Name Rynbrunnen, Trinkwasser)",
+   "herkunft": [
+    "gem_beromuenster",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "rechteckiger Steintrog mit quadratischem Brunnenstock an der Schmalseite, Stock mit kleinem Deckstein (Pyramiden-/Kappenabschluss) und Röhre; im Sommer mit Geranien geschmückt / Stein (Kunst- oder Naturstein, grau) / Trog und Stock hellgrau / Rückseite des Brunnenstocks: zwei Hochwassermarken 1867 und 1996",
+   "form": "trog_rechteck",
+   "material": "stein"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Wili (IVS Nr. 27820)",
+   "lat": 47.195188,
+   "lon": 8.187642,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27820 (LV03 656759.1/227408.9), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)",
+   "osm": "n8255742642"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Schlössliwald (Waldkathedrale) (IVS Nr. 27818)",
+   "lat": 47.203071,
+   "lon": 8.184032,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27818 (LV03 656477.2/228282.7), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Fläcke (IVS Nr. 27811)",
+   "lat": 47.203967,
+   "lon": 8.192319,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27811 (LV03 657104.1/228388.4), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz beim Schlössli (unter Denkmalschutz)",
+   "lat": 47.203968,
+   "lon": 8.184488,
+   "osm": "n8255620683",
+   "quellen": [
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://www.openstreetmap.org/node/8255620683",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Punktsymbol im «Zonenplan mit orientierenden Inhalten» der Gemeinde (vektoriell ausgelesen und über Gebäude auf LV95 eingepasst, Median-Abweichung 0",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Wegkreuz bei Mooskapelle (IVS Nr. 27809)",
+   "lat": 47.207949,
+   "lon": 8.198134,
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 27809 (LV03 657540.4/228835.3), Lagegenauigkeit etwa ±20 m (Vergleich mit OSM/Fotos: 10-20 m)",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Seeble-Kreuz",
+   "lat": 47.2151557,
+   "lon": 8.1835042,
+   "osm": "n14358982674",
+   "material": "holz",
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip",
+    "https://www.openstreetmap.org/node/14358982674"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap n14358982674; IVS-Punkt 28050 11 m daneben",
+   "herkunft": [
+    "gem_gunzwil_neudorf",
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Wegkreuz (Material und Form im Inventar nicht beschrieben)"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Zweites Steinkreuz bei der Winenmühle (undatiert, wohl 1933)",
+   "lat": 47.215665,
+   "lon": 8.196106,
+   "material": "stein",
+   "quellen": [
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00240201.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip"
+   ],
+   "sicherheit": "tief",
+   "lage_quelle": "IVS-Wegbegleiter Nr. 28054 (zweites Kreuzsymbol bei der Mühle); welches der beiden IVS-Symbole (28053/28054) welches Kreuz ist, ist nicht belegt",
+   "herkunft": [
+    "zei_luzern_archiv"
+   ],
+   "beschreibung": "Steinkreuz (Form im Text nicht beschrieben) / Stein"
+  },
+  {
+   "typ": "wegkreuz",
+   "name": "Steinernes Wegkreuz bei der Winenmüli",
+   "lat": 47.216029,
+   "lon": 8.19695,
+   "osm": "n10968076890",
+   "material": "sandstein",
+   "hoehe": 3.0,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Wegkreuz_bei_der_Winenmüli.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Cultural_properties_in_Beromünster",
+    "https://commons.wikimedia.org/wiki/File:Wegkreuz_bei_der_Winenm%C3%BCli.jpg",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00240201.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip",
+    "https://www.beromuenster.ch/wAssets/docs/Dokumente-Gemeinde/AAAA-Ortsplanungsrevision-2.-Etappe/orientierend/Zonenplan-mit-orientierenden-Inhalten-Teil-Nord.pdf",
+    "https://data.geo.admin.ch/ch.astra.ivs-nat/PDF/LU00240000.pdf",
+    "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg (SWISSIMAGE, Zoom 20, etwa 0.1 m/Pixel)",
+    "https://www.openstreetmap.org/node/10968076890"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OpenStreetMap-Knoten (wayside_cross, material=stone); Commons-Kamera 47.215937/8.196610 rund 27 m westlich",
+   "herkunft": [
+    "gem_beromuenster",
+    "sm_gunzwil_neudorf",
+    "zei_luzern_archiv",
+    "gem_gunzwil_neudorf"
+   ],
+   "beschreibung": "Steinkreuz mit kleeblattartig gerundeten Balkenenden auf würfelförmigem Sockel; Reliefs: INRI-Tafel mit Stern oben, Hände mit Nagelwunden an den Balkenenden, Antlitz Christi im Kreuzungspunkt, Herz und Füsse mit Nagel am Schaft, darunter Wappen mit Kreuz (Müller Herzog) und Jahrzahl, langes ovales Feld; beidseits je eine schmale dunkelgrüne Säuleneibe / Stein (grau, nach Ansicht Sandstein; flechte",
+   "farbe": "#a09283",
+   "breite": 1.1
+  }
+ ]
+}

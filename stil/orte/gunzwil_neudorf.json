@@ -208,9 +208,14 @@
     },
     {
       "name": "Kaplanei Gormund",
-      "lat": 47.159452, "lon": 8.219833,
+      "lat": 47.159452,
+      "lon": 8.219833,
       "kgs": 3847,
-      "fassade": "holz_dunkel", "wand": "#5e4636", "laeden": null, "dach": "#704a33",
+      "fassade": "holz_dunkel",
+      "wand": "#5e4636",
+      "laeden": null,
+      "sockel": "#eae3d7",
+      "dach": "#704a33",
       "notiz": "Gormund 7, GWR «Pfrundhaus» (KGS 3847): dunkles Holzhaus mit Fensterreihen und Klebdächern über weiss gemauertem Erdgeschoss mit Bogendurchgang",
       "foto": "https://commons.wikimedia.org/wiki/File:Gormund_%E2%80%93_Wallfahrtskirche_auf_dem_Mor%C3%A4nenh%C3%BCgel_%E2%80%93_Kaplanei.jpg",
       "sicherheit": "mittel"

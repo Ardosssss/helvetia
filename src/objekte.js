@@ -1,0 +1,116 @@
+/* ============================================================ Kleinobjekte im Ortsbild: Brunnen, Skulpturen, Statuen, Denkmäler, Gedenksteine, Findlinge,
+   Wegkreuze, Bildstöcke, Grenz- und Meilensteine, Fahnenmasten, Uhren, Obelisken, Säulen, Stelen, Wasserräder.
+   Daten: o/{ix}_{iz}.json, erzeugt von pipeline/objekte.py aus OpenStreetMap und ergänzt durch stil/objekte/*.json (Form, Masse, Farben, Namen).
+   Jedes Objekt wird aus wenigen Grundkörpern mit Vertexfarben gebaut und je 400-m-Feld zu einem Mesh zusammengefasst (Sichtweite OBJ_SICHT).
+   Namen erscheinen in der Ortsanzeige, Brunnen plätschern (Geräusche in e_game.js). */
+const OBJ_SICHT = 650;
+const OBJ_FARBE = { stein: '#a7a398', stone: '#a7a398', granite: '#9b9993', granit: '#9b9993', sandstone: '#b9a47e', sandstein: '#b9a47e', limestone: '#d3ccb9', kalkstein: '#d3ccb9',
+  concrete: '#b3b1ab', beton: '#b3b1ab', wood: '#6f5238', holz: '#6f5238', metal: '#55595d', metall: '#55595d', steel: '#8e959b', stahl: '#8e959b', iron: '#3c3e40', eisen: '#3c3e40',
+  bronze: '#5e5136', marble: '#e7e4dd', marmor: '#e7e4dd', brick: '#9a5a44', backstein: '#9a5a44', plastic: '#d9d6cf', glass: '#a9c4cc', copper: '#5f8a76', kupfer: '#5f8a76' };
+const OBJ_WASSER = '#56717c', OBJ_STRAHL = '#a9c2cb';
+const objHex = s => typeof s === 'string' && /^#[0-9a-f]{6}$/i.test(s) ? s : null;
+function objFarbe(o, def) { const c = objHex(o.c); if (c) return c; const m = String(o.material || '').toLowerCase().split(/[;,]/)[0].trim(); return OBJ_FARBE[m] || def; }
+function objMaterial(o) { return String(o.material || '').toLowerCase().split(/[;,]/)[0].trim(); }
+// Brunnenform: gepflegte Angabe (form) oder OSM-Merkmal fountain=*
+function brunnenForm(o) {
+  if (o.form) return o.form;
+  const f = String(o.fountain || '').toLowerCase();
+  if (f === 'stone_block') return 'stein_block';
+  if (f === 'bubbler' || f === 'drinking') return 'trinkbrunnen';
+  if (f === 'decorative' || f === 'nozzle' || f === 'splash_pad' || f === 'water_feature') return 'trog_rund';
+  return 'trog_rechteck';
+}
+// Teile eines Objekts in seinem eigenen Koordinatensystem (Ursprung am Boden in der Mitte, +x = Längsachse, +z = Vorderseite)
+function objTeile(o, rnd) {
+  const T = [], M = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => TM(x, y, z, sx, sy, sz, rx, ry, rz);
+  const B = (w, h, d, x, y, z, c, ry = 0, rx = 0, rz = 0) => T.push([new THREE.BoxGeometry(w, h, d), c, M(x, y, z, rx, ry, rz)]);
+  const Cy = (rt, rb, h, seg, x, y, z, c, rx = 0, rz = 0, offen = false) => T.push([new THREE.CylinderGeometry(rt, rb, h, seg, 1, offen), c, M(x, y, z, rx, 0, rz)]);
+  const Sp = (r, x, y, z, c) => T.push([new THREE.SphereGeometry(r, 8, 6), c, M(x, y, z)]);
+  const Ic = (r, x, y, z, c, sx, sy, sz, ry) => T.push([new THREE.IcosahedronGeometry(r, 0), c, M(x, y, z, 0, ry, 0, sx, sy, sz)]);
+  const stein = objFarbe(o, '#a7a398'), t = o.t, h = +o.h || 0;
+  let hoehe = 1, fuss = 0;                     // Höhe (für Kollision) und halbe Grundfläche (0 = keine Kollision)
+  if (t === 'brunnen') {
+    const form = brunnenForm(o), c2 = objHex(o.c2), holz = objMaterial(o) === 'wood' || objMaterial(o) === 'holz';
+    if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
+    else if (form === 'stein_block') { const L = +o.l || 1.1, W = +o.b || .8; B(L, .7, W, 0, .35, 0, stein); B(.3, 1.25, .3, -L / 2 + .15, .62, 0, stein); B(L - .3, .03, W - .2, .12, .66, 0, OBJ_WASSER); Cy(.025, .025, .3, 6, -L / 2 + .42, .95, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1.25; fuss = Math.max(L, W) / 2; }
+    else if (form === 'trog_achteck' || form === 'trog_rund' || form === 'schale') {
+      const rund = form !== 'trog_achteck', seg = rund ? 18 : 8, R = (+o.b || (rund ? 2.4 : 3.4)) / 2, hb = form === 'schale' ? .5 : .78, y0 = form === 'schale' ? .55 : 0;
+      if (form === 'schale') Cy(.25, .35, .55, 10, 0, .275, 0, stein);
+      Cy(R, R * (form === 'schale' ? .55 : 1), hb, seg, 0, y0 + hb / 2, 0, stein, 0, 0, true); Cy(R - .12, R - .12, .04, seg, 0, y0 + hb - .14, 0, OBJ_WASSER);
+      Cy(R + .04, R + .04, .08, seg, 0, y0 + hb, 0, stein, 0, 0, true);
+      if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2); Cy(.2, .27, hs, 8, 0, hs / 2, 0, c2 && form === 'trog_achteck' && !o.fig ? c2 : stein); Cy(.34, .26, .16, 8, 0, hs + .08, 0, stein);
+        for (const s of [1, -1]) { Cy(.02, .02, .4, 6, s * .38, Math.min(hs, 1.1), 0, '#5b5f63', 0, Math.PI / 2); Cy(.015, .015, Math.min(hs, 1.1) - (hb - .14), 5, s * .6, (Math.min(hs, 1.1) + hb - .14) / 2, 0, OBJ_STRAHL); }
+        if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16; Cy(.13, .19, .75, 8, 0, y + .375, 0, fc); B(.42, .1, .16, 0, y + .7, 0, fc); Sp(.11, 0, y + .86, 0, fc); hoehe = y + 1; } else hoehe = hs + .2; }
+      else hoehe = y0 + hb;
+      fuss = R;
+    } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
+    else {                                              // klassischer Schweizer Dorfbrunnen: rechteckiger Trog, Brunnenstock mit Röhre an der Schmalseite
+      const L = +o.l || 3.0, W = +o.b || 1.3, Ht = .8, d = holz ? .12 : .17, tc = holz ? objFarbe(o, '#6f5238') : stein, sc = c2 || (holz ? '#6f5238' : stein), hs = h || 1.75;
+      B(L, Ht, d, 0, Ht / 2, W / 2 - d / 2, tc); B(L, Ht, d, 0, Ht / 2, -W / 2 + d / 2, tc); B(d, Ht, W - 2 * d, L / 2 - d / 2, Ht / 2, 0, tc); B(d, Ht, W - 2 * d, -L / 2 + d / 2, Ht / 2, 0, tc);
+      B(L - 2 * d, .2, W - 2 * d, 0, .1, 0, tc); B(L - 2 * d, .03, W - 2 * d, 0, Ht - .13, 0, OBJ_WASSER);
+      const sx = -L / 2 - .19; B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc);
+      if (o.fig) { const fc = c2 || '#c9a35a'; Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }
+      const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
+      fuss = L / 2 + .4;
+    }
+  } else if (t === 'trinkbrunnen') { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
+  else if (t === 'skulptur') { const hh = h || 2.2, c = objFarbe(o, '#7c7064'); B(.9, .45, .9, 0, .225, 0, '#9c9890'); B(.5, hh * .45, .34, 0, .45 + hh * .225, 0, c, .35); B(.42, hh * .35, .3, .1, .45 + hh * .62, 0, c, 1.1, 0, .18); Ic(.28, 0, .45 + hh * .9, 0, c, 1, 1.2, 1, rnd() * 3); hoehe = .45 + hh; fuss = .45; }
+  else if (t === 'statue') { const tot = h || 2.7, ph = Math.min(1.25, tot * .42), fh = tot - ph, c = objFarbe(o, '#5e5136'); B(.95, ph, .95, 0, ph / 2, 0, '#a7a398'); B(1.1, .12, 1.1, 0, ph - .06, 0, '#a7a398');
+    Cy(.16, .23, fh * .7, 8, 0, ph + fh * .35, 0, c); B(.52, .14, .26, 0, ph + fh * .72, 0, c); Sp(.12, 0, ph + fh * .86, 0, c); hoehe = tot; fuss = .5; }
+  else if (t === 'denkmal') { const hh = h || 2.2; B(1.7, .3, 1.7, 0, .15, 0, stein); B(1.1, hh - .45, .6, 0, .3 + (hh - .45) / 2, 0, stein); B(1.22, .15, .72, 0, hh - .075, 0, stein); B(.6, .4, .02, 0, 1.1, .31, '#5e5136'); hoehe = hh; fuss = .85; }
+  else if (t === 'gedenkstein' || t === 'findling') { const s = (h || (t === 'findling' ? 1.4 : 1.1)) / 1.4; Ic(s, 0, s * .55, 0, objFarbe(o, '#9a968c'), 1.25, .9, 1, rnd() * 6);
+    if (t === 'gedenkstein') B(.5 * s, .34 * s, .03, 0, s * .6, s * .88, '#5e5136'); hoehe = s * 1.3; fuss = s; }
+  else if (t === 'gedenktafel') return null;                   // hängt an einer Wand: kein eigener Körper (Name in der Ortsanzeige)
+  else if (t === 'wegkreuz') { const m = objMaterial(o), w = objFarbe(o, '#5f4430');
+    if (m === 'stone' || m === 'stein' || m === 'granite' || m === 'sandstone') { B(.7, .5, .5, 0, .25, 0, w); B(.18, 1.9, .16, 0, 1.45, 0, w); B(.8, .16, .16, 0, 1.95, 0, w); hoehe = 2.4; }
+    else if (m === 'metal' || m === 'iron' || m === 'steel' || m === 'metall' || m === 'eisen') { B(.6, .5, .5, 0, .25, 0, '#9c9890'); B(.06, 2.0, .06, 0, 1.5, 0, w === '#5f4430' ? '#3c3e40' : w); B(.7, .06, .06, 0, 2.1, 0, w === '#5f4430' ? '#3c3e40' : w); hoehe = 2.5; }
+    else { B(.5, .3, .4, 0, .15, 0, '#9c9890'); B(.15, 2.9, .13, 0, 1.45, 0, w); B(1.1, .13, .13, 0, 2.25, 0, w);
+      for (const s of [1, -1]) B(.78, .03, .44, 0, 3.0 - .06, s * .18, '#4e3526', 0, s * .62);          // Dächlein
+      Cy(.055, .045, .55, 6, 0, 2.02, .1, '#c9b48a'); B(.52, .045, .045, 0, 2.24, .1, '#c9b48a'); hoehe = 3.1; }
+    fuss = .25; }
+  else if (t === 'kreuz') { const hh = h || 5, m = objMaterial(o), c = objFarbe(o, m === 'metal' || m === 'steel' || m === 'iron' ? '#3c3e40' : '#5f4430'); B(.2, hh, .18, 0, hh / 2, 0, c); B(hh * .38, .18, .18, 0, hh * .74, 0, c); hoehe = hh; fuss = .12; }
+  else if (t === 'bildstock') { const c = objFarbe(o, '#ece8df'); B(.62, 1.55, .52, 0, .775, 0, c); B(.38, .44, .05, 0, 1.18, .25, '#3a332e'); B(.2, .26, .02, 0, 1.18, .28, '#a87a4a');
+    for (const s of [1, -1]) B(.82, .04, .44, 0, 1.72, s * .15, '#8a4a35', 0, s * .6); hoehe = 1.9; fuss = .35; }
+  else if (t === 'grenzstein') { B(.26, .55, .2, 0, .27, 0, objFarbe(o, '#aaa59a')); hoehe = .55; }
+  else if (t === 'meilenstein') { const c = objFarbe(o, '#b2ad9f'); B(.46, .85, .3, 0, .425, 0, c); Cy(.23, .23, .3, 10, 0, .85, 0, c, Math.PI / 2); hoehe = 1.1; fuss = .25; }
+  else if (t === 'fahnenmast') { const hh = h || 9; Cy(.055, .08, hh, 8, 0, hh / 2, 0, '#e9e9e5'); Sp(.09, 0, hh + .07, 0, '#c9a35a');
+    const fy = hh - .85; B(1.5, 1.5, .02, .8, fy, 0, '#d52b1e'); B(.94, .28, .035, .8, fy, 0, '#ffffff'); B(.28, .94, .035, .8, fy, 0, '#ffffff'); hoehe = hh; }
+  else if (t === 'uhr') { const hh = h || 3.3; Cy(.07, .09, hh, 8, 0, hh / 2, 0, '#2f3b35'); Cy(.38, .38, .1, 18, 0, hh + .3, 0, '#2a2c2c', Math.PI / 2); Cy(.34, .34, .13, 18, 0, hh + .3, 0, '#f2f0e8', Math.PI / 2); hoehe = hh + .7; }
+  else if (t === 'obelisk') { const hh = h || 4, c = objFarbe(o, '#b4ae9f'); B(1.3, .45, 1.3, 0, .225, 0, c); T.push([taperBox(.7, hh, .7, .55, .55), c, M(0, .45 + hh / 2, 0)]); T.push([new THREE.ConeGeometry(.28, .4, 4), c, M(0, .45 + hh + .2, 0, 0, Math.PI / 4)]); hoehe = hh + .9; fuss = .65; }
+  else if (t === 'saeule') { const hh = h || 3.5, c = objFarbe(o, '#c9c3b5'); B(.9, .35, .9, 0, .175, 0, c); Cy(.27, .31, hh, 12, 0, .35 + hh / 2, 0, c); B(.7, .2, .7, 0, .45 + hh, 0, c); hoehe = hh + .6; fuss = .45; }
+  else if (t === 'stele') { const hh = h || 1.8, c = objFarbe(o, '#a9a499'); B(.9, .2, .5, 0, .1, 0, c); B(.7, hh, .24, 0, .2 + hh / 2, 0, c); hoehe = hh + .2; fuss = .45; }
+  else if (t === 'wasserrad') { const R = (h || 3.2) / 2; Cy(R, R, .5, 14, 0, R + .1, 0, '#4a3a2a', 0, Math.PI / 2, true); Cy(.15, .15, .7, 8, 0, R + .1, 0, '#3c3e40', 0, Math.PI / 2); for (let k = 0; k < 4; k++) B(R * 2, .1, .08, 0, R + .1, 0, '#4a3a2a', 0, 0, k * Math.PI / 4); hoehe = 2 * R; fuss = .3; }
+  else return null;
+  return { T, hoehe, fuss };
+}
+// Ausrichtung: Brunnen längs der nächsten Strasse, Kreuze und Bildstöcke mit der Vorderseite zur Strasse, gepflegte Richtung (Grad, 0 = Längsachse nach Osten) hat Vorrang
+function objWinkel(o, X, Z, rnd) {
+  if (typeof o.r === 'number') return o.r * Math.PI / 180;
+  const hit = nearRoad(X, Z, 9, 30);
+  if (!hit) return rnd() * Math.PI;
+  if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele') return Math.atan2(hit.x - X, hit.z - Z);
+  return Math.atan2(-hit.tz, hit.tx);
+}
+function buildObjekte(R, list) {
+  const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = [];
+  for (const o of list) {
+    const X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
+    if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
+    if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
+    if (o.t === 'brunnen' || o.t === 'trinkbrunnen') R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
+    const m = objTeile(o, rnd); if (!m) continue;
+    const y = H(X, Z) - .03, a = objWinkel(o, X, Z, rnd), ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
+    const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
+    for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
+    if (m.fuss) { const s = m.fuss, top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], q = [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];   // Kollision: Grundfläche als Quadrat
+      for (let i = 0; i < 4; i++) { const p0 = q[i], p1 = q[(i + 1) % 4]; regSeg(R, p0[0], p0[1], p1[0], p1[1], top); } }
+  }
+  for (const f of felder.values()) { if (!f.T.length) continue; const g = merge(f.T); for (const p of f.T) p[0].dispose(); g.computeBoundingSphere();
+    const ms = new THREE.Mesh(g, zPropMat); ms.castShadow = ms.receiveShadow = true; ms.userData.c = { x: f.x, z: f.z }; R.g.add(ms); R.objMs.push(ms); }
+}
+// nächstes benanntes Objekt (für die Ortsanzeige) und nächster Brunnen (für das Plätschern)
+function objektNear(x, z, r) { let best = null, bd = r; for (const R of regions.values()) { if (R.state !== 'ready' || !R.objN || x < R.x0 - r || x > R.x0 + REG + r || z < R.z0 - r || z > R.z0 + REG + r) continue;
+    for (const o of R.objN) { const d = Math.hypot(o.x - x, o.z - z); if (d < bd) { bd = d; best = o; } } } return best; }
+function brunnenNear(x, z, r) { let best = null, bd = r; for (const R of regions.values()) { if (R.state !== 'ready' || !R.objW || x < R.x0 - r || x > R.x0 + REG + r || z < R.z0 - r || z > R.z0 + REG + r) continue;
+    for (const o of R.objW) { const d = Math.hypot(o.x - x, o.z - z) * (o.gross ? 1 : 1.8); if (d < bd) { bd = d; best = o; } } } return best ? { o: best, d: bd } : null; }
+function objVisible(px, pz) { for (const R of regions.values()) if (R.state === 'ready' && R.objMs) for (const m of R.objMs) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < OBJ_SICHT + 300; } }

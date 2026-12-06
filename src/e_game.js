@@ -208,7 +208,8 @@ function updHud() {
   if (h && h.rd.name) { nm = h.rd.name; cls = here ? 'city' : h.rd.cls === 0 ? 'pass' : ''; if (here) sub = here.name + ' · ' + sub; }
   else if (here) { nm = here.name; cls = 'city'; }
   else { const np = nearestPlace(x, z, true), d = Math.hypot(np.x - x, np.z - z); nm = np.name + ' ' + Math.max(1, Math.round(d / 1000)) + ' km'; }
-  const lmn = landmarkNear(x, z, 35); if (lmn) sub = lmn.name + ' · ' + sub;   // erkanntes Wahrzeichen in der Nähe
+  const obn = objektNear(x, z, 14), lmn = obn ? null : landmarkNear(x, z, 35);   // benanntes Kleinobjekt (Brunnen, Denkmal ...) ganz nah, sonst Wahrzeichen in der Nähe
+  if (obn) sub = obn.n + ' · ' + sub; else if (lmn) sub = lmn.name + ' · ' + sub;
   $('place').textContent = nm; $('sign').className = cls; $('alt').textContent = sub;
   const hh = Math.floor(state.time), mm = Math.floor((state.time - hh) * 60); $('clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   $('money').textContent = chf(state.money); $('found').textContent = PLACES.filter(p => p.found).length + '/' + PLACES.length;
@@ -240,6 +241,7 @@ function stream(px, pz, py) {
   updB3(px, pz, Math.min(lim, VIEW + 1500));
   updTrees(px, pz, lim);
   for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
+  objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }
   for (const v of vehicles) v.g.visible = Math.hypot(v.x - px, v.z - pz) < lim;
   for (const c of chars) c.P.g.visible = !c.veh && Math.hypot(c.x - px, c.z - pz) < lim;

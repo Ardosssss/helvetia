@@ -708,11 +708,11 @@
       "kgs": null,
       "fassade": "putz",
       "wand": "#d3cdc2",
-      "laeden": "#7a2e28",
+      "laeden": "#e53329",
       "dach": "#7a5a4a",
-      "notiz": "langer Ostflügel an der Hauptstrasse (Hauptstrasse 2, KGS-Punkt): grau verputztes Bruchsteinmauerwerk, dunkelrote Läden, Rundbogentor mit Holztor, breites Walmdach; am Südende schlanker Rundturm mit hohem Spitzhelm",
+      "notiz": "langer Ostflügel an der Hauptstrasse (Hauptstrasse 2, KGS-Punkt): grau verputztes Bruchsteinmauerwerk, Läden und Tor rot (gemessen #e53329) mit dunklen Diagonalstreifen, Rundbogentor, breites Walmdach; am Südende schlanker Rundturm mit hohem Spitzhelm",
       "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Nidau_total.jpg",
-      "sicherheit": "mittel"
+      "sicherheit": "hoch"
     },
     {
       "name": "Schloss Nidau, Rundturm",

@@ -37,7 +37,7 @@ def material_von(t):                                  # zuerst genanntes Materia
         i = t.find(k)
         if i >= 0 and (best is None or i < best[0]): best = (i, v)
     return best[1] if best else None
-def ort_passt(o): s = ((o.get('ort') or '') + ' ' + (o.get('lage') or '')).lower(); return any(x in s for x in orte)
+def ort_passt(o): s = ((o.get('ort') or '') + ' ' + (o.get('lage') or '')).lower(); return any(re.search(r'(?<![a-zäöüé])' + re.escape(x) + r'(?![a-zäöüé])', s) for x in orte)   # ganze Wörter ("port" nicht in "Portal")
 roh = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'stil', 'recherche2', '*.json'))):
     try: d = json.load(open(f, encoding='utf-8'))
@@ -48,6 +48,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'stil', 'recherche2', '*.js
         e = {'typ': o['typ'], 'name': (o.get('name') or '').strip()[:80], 'lat': round(o['lat'], 7), 'lon': round(o['lon'], 7), 'x': wx(o['lon']), 'z': wz(o['lat'])}
         if isinstance(o.get('osm'), str) and re.fullmatch(r'[nwr]\d+', o['osm']): e['osm'] = o['osm']
         fm = form_von(text(a.get('form')), o['typ']); mt = material_von(text(a.get('material')))
+        b_, l_ = zahl(a.get('breite_m'), .2, 15), zahl(a.get('laenge_m'), .2, 25)
+        if fm in ('trog_rund', 'schale', 'trog_achteck') and b_ and l_ and l_ >= 1.8 * b_: fm = 'trog_rechteck'     # langer Trog, auch wenn die Enden gerundet sind
+        if fm == 'schale' and b_ and b_ > 5: fm = 'trog_rund'                                                     # grosses Becken am Boden statt Schale auf Fuss
         if fm: e['form'] = fm
         if mt: e['material'] = mt
         fg = a.get('farbe_gemessen')
@@ -55,6 +58,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'stil', 'recherche2', '*.js
         for src, dst, lo, hi in (('hoehe_m', 'hoehe', .2, 30), ('breite_m', 'breite', .2, 15), ('laenge_m', 'laenge', .2, 25)):
             v = zahl(a.get(src), lo, hi)
             if v: e[dst] = v
+        if e['typ'] == 'brunnen' and text(a.get('figur')) and e.get('hoehe', 0) > 3.2: e['hoehe'] = round(e['hoehe'] - 1.6, 1)   # Gesamthöhe -> Höhe des Brunnenstocks (Figur kommt obendrauf)
         fi = text(a.get('figur'))
         if fi and re.search(r'keine figur|ohne figur|^kugel|in der nähe', fi, re.I): fi = None              # keine Figur auf dem Stock
         if fi and o['typ'] in ('brunnen', 'statue', 'saeule'): e['figur'] = fi[:80]
@@ -99,7 +103,7 @@ print(zweifel, 'Objekte weggelassen (laut einer Quelle nicht mehr da oder ungewi
 osm = {}
 for f in glob.glob(os.path.join(ROOT, 'o', '*.json')):
     for o in json.load(open(f, encoding='utf-8'))['o']:
-        if o.get('id', '').startswith(('n', 'w', 'r')) and o.get('q') != 1: osm.setdefault((math.floor(o['x'] / REG), math.floor(o['z'] / REG)), []).append(o)
+        if o.get('id', '').startswith(('n', 'w', 'r')): osm.setdefault((math.floor(o['x'] / REG), math.floor(o['z'] / REG)), []).append(o)
 FAM = {'wegkreuz': 'K', 'kreuz': 'K', 'bildstock': 'K', 'brunnen': 'B', 'trinkbrunnen': 'B', 'grenzstein': 'S', 'meilenstein': 'S', 'gedenkstein': 'D', 'denkmal': 'D', 'statue': 'D', 'saeule': 'D', 'skulptur': 'D'}
 neu = erg = 0
 for h in aus:

@@ -95,6 +95,24 @@ class H(osmium.SimpleHandler):
         except RuntimeError: pass
 H().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True, idx='flex_mem')
 osm_n = n
+# ---- IVS-Wegbegleiter (ASTRA, Inventar historischer Verkehrswege, Inventarkarte 2016; Geodaten des Bundes, frei nutzbar mit Quellenangabe):
+#      Wegkreuze, Bildstöcke, Distanz- und Grenzsteine entlang historischer Wege. ../data/ivs_wegbegleiter_ch.json ist der Export der ASTRA-Datei
+#      https://data.geo.admin.ch/ch.astra.ivs-nat_wegbegleiter/ivs-nat_wegbegleiter/ivs-nat_wegbegleiter_21781.mdb.zip (Felder id, typ, lat, lon).
+#      Lage auf einige Meter genau: das Spiel rückt diese Objekte an den Rand des nächsten Wegs. Liegt ein OSM-Objekt derselben Familie < 35 m, gilt OSM.
+IVS_TYP = {'wegkreuz': 'wegkreuz', 'bildstock': 'bildstock', 'meilenstein': 'meilenstein', 'stein (meist Grenz-/Marchstein)': 'grenzstein'}
+FAM = {'wegkreuz': 'K', 'kreuz': 'K', 'bildstock': 'K', 'meilenstein': 'S', 'grenzstein': 'S', 'gedenkstein': 'S', 'findling': 'S'}
+ivs_n = 0; ivs_datei = os.path.join(ROOT, 'data', 'ivs_wegbegleiter_ch.json')
+if os.path.exists(ivs_datei):
+    for p in json.load(open(ivs_datei, encoding='utf-8'))['punkte']:
+        ty = IVS_TYP.get(p.get('typ'))
+        if not ty: continue
+        x, z = wx(p['lon']), wz(p['lat']); k = (math.floor(x / REG), math.floor(z / REG))
+        if k not in regs: continue
+        L = out.get(k, [])
+        if any(FAM.get(o['t']) == FAM[ty] and math.hypot(o['x'] - x, o['z'] - z) < 35 for o in L): continue
+        out.setdefault(k, []).append({'t': ty, 'x': round(x, 1), 'z': round(z, 1), 'id': 'ivs%d' % p['id'], 'ivs': 1}); ivs_n += 1
+    print(ivs_n, 'Wegbegleiter aus dem IVS (ASTRA) hinzugefügt')
+else: print('IVS-Datei fehlt (data/ivs_wegbegleiter_ch.json): ohne Wegbegleiter weiter')
 # Kirchen: Gebäude und Kirchenpunkt (amenity=place_of_worship) liegen oft doppelt vor -> je 45 m nur einen Glockenstandort behalten
 dopp = 0
 for k, L in out.items():
@@ -126,9 +144,10 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'stil', 'objekte', '*.json'))):
         if ziel is None: ziel = {'t': e['typ'], 'x': round(x, 1), 'z': round(z, 1), 'id': 'stil'}; L.append(ziel); neu += 1
         else: pflege += 1
         ziel['t'] = e['typ']
-        if e.get('lage_genau'): ziel['x'], ziel['z'] = round(x, 1), round(z, 1)
+        if e.get('lage_genau') or ziel.pop('ivs', None): ziel['x'], ziel['z'] = round(x, 1), round(z, 1)     # gepflegte Lage ist genauer als das IVS-Kartensymbol
         for src, dst in (('name', 'n'), ('form', 'form'), ('material', 'material'), ('farbe', 'c'), ('farbe2', 'c2'), ('hoehe', 'h'), ('breite', 'b'),
-                         ('laenge', 'l'), ('richtung', 'r'), ('figur', 'fig'), ('glocken', 'gl'), ('schlagton', 'ton')):
+                         ('laenge', 'l'), ('richtung', 'r'), ('figur', 'fig'), ('glocken', 'gl'), ('schlagton', 'ton'),
+                         ('farbe_stock', 'c3'), ('farbe_kapitell', 'c4'), ('farbe_stufe', 'c5'), ('farbe_kopf', 'c6'), ('stufe', 'stufe')):
             if e.get(src) is not None: ziel[dst] = e[src]
         ziel['q'] = 1                                             # gepflegt (Quelle in stil/objekte)
 tot = sum(len(v) for v in out.values())

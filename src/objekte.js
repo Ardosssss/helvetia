@@ -35,13 +35,17 @@ function objTeile(o, rnd) {
     if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
     else if (form === 'stein_block') { const L = +o.l || 1.1, W = +o.b || .8; B(L, .7, W, 0, .35, 0, stein); B(.3, 1.25, .3, -L / 2 + .15, .62, 0, stein); B(L - .3, .03, W - .2, .12, .66, 0, OBJ_WASSER); Cy(.025, .025, .3, 6, -L / 2 + .42, .95, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1.25; fuss = Math.max(L, W) / 2; }
     else if (form === 'trog_achteck' || form === 'trog_rund' || form === 'schale') {
-      const rund = form !== 'trog_achteck', seg = rund ? 18 : 8, R = (+o.b || (rund ? 2.4 : 3.4)) / 2, hb = form === 'schale' ? .5 : .78, y0 = form === 'schale' ? .55 : 0;
+      const rund = form !== 'trog_achteck', seg = rund ? 18 : 8, R = (+o.b || (rund ? 2.4 : 3.4)) / 2, hb = form === 'schale' ? .5 : .78, y0 = form === 'schale' ? .55 : 0,
+        c3 = objHex(o.c3), c4 = objHex(o.c4);                                  // c3: farbig gefasste Säule, c4: Kapitell/Vergoldung
       if (form === 'schale') Cy(.25, .35, .55, 10, 0, .275, 0, stein);
+      if (+o.stufe > 0) Cy(R + .7, R + .75, +o.stufe, seg, 0, +o.stufe / 2 - .02, 0, objHex(o.c5) || stein);     // flache Plattform (Stufe) unter dem Trog
       Cy(R, R * (form === 'schale' ? .55 : 1), hb, seg, 0, y0 + hb / 2, 0, stein, 0, 0, true); Cy(R - .12, R - .12, .04, seg, 0, y0 + hb - .14, 0, OBJ_WASSER);
       Cy(R + .04, R + .04, .08, seg, 0, y0 + hb, 0, stein, 0, 0, true);
-      if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2); Cy(.2, .27, hs, 8, 0, hs / 2, 0, c2 && form === 'trog_achteck' && !o.fig ? c2 : stein); Cy(.34, .26, .16, 8, 0, hs + .08, 0, stein);
+      if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2); Cy(.2, .27, hs, 8, 0, hs / 2, 0, c3 || (c2 && form === 'trog_achteck' && !o.fig ? c2 : stein)); Cy(.34, .26, .16, 8, 0, hs + .08, 0, c4 || stein);
+        if (c4) for (const f of [.3, .55, .8]) Cy(.23, .23, .07, 8, 0, hs * f, 0, c4);                      // goldene Ringe an der Säule
         for (const s of [1, -1]) { Cy(.02, .02, .4, 6, s * .38, Math.min(hs, 1.1), 0, '#5b5f63', 0, Math.PI / 2); Cy(.015, .015, Math.min(hs, 1.1) - (hb - .14), 5, s * .6, (Math.min(hs, 1.1) + hb - .14) / 2, 0, OBJ_STRAHL); }
-        if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16; Cy(.13, .19, .75, 8, 0, y + .375, 0, fc); B(.42, .1, .16, 0, y + .7, 0, fc); Sp(.11, 0, y + .86, 0, fc); hoehe = y + 1; } else hoehe = hs + .2; }
+        if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16, k = o.fig ? clamp(hs / 2.6, 1, 1.7) : 1;      // Figur auf dem Stock, bei hohen Säulen lebensgross
+          Cy(.13 * k, .19 * k, .75 * k, 8, 0, y + .375 * k, 0, fc); B(.42 * k, .1 * k, .16 * k, 0, y + .7 * k, 0, fc); Sp(.11 * k, 0, y + .86 * k, 0, objHex(o.c6) || fc); hoehe = y + k; } else hoehe = hs + .2; }
       else hoehe = y0 + hb;
       fuss = R;
     } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
@@ -110,7 +114,10 @@ function objWinkel(o, X, Z, rnd) {
 function buildObjekte(R, list) {
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(); R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   for (const o of list) {
-    const X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
+    let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
+    if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
+      const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.4;
+      X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || (R.wm && regWater(R, X, Z))) continue; }
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });

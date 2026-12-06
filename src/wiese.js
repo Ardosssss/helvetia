@@ -36,10 +36,12 @@ function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) 
 function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), xi = x - Math.floor(x), zi = z - Math.floor(z), u = xi * xi * (3 - 2 * xi), v = zi * zi * (3 - 2 * zi);
   return lerp(lerp(f(x, z), f(x + 1, z), u), lerp(f(x, z + 1), f(x + 1, z + 1), u), v); }
 function wiZelle(ci, cj) {                            // Büschel und Blumen einer 8-m-Zelle, fest an die Welt gebunden (kein Flimmern beim Gehen)
-  const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2);
+  const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2),
+    dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null;   // im Dorf: Baumkronen im Luftbild sind kein Rasen
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
-    if (!(Gc >= R * .98 && Gc >= Bc * 1.06 && L > 52 && L < 200)) continue;                  // grün und weder Wald (sehr dunkel) noch Acker/Strasse
+    if (!(Gc >= R * (dichte > 150 ? 1.06 : .98) && Gc >= Bc * 1.06 && L > 52 && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt strenger
+    if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 7); if (nr && nr.d < nr.rd.w / 2 + .9) continue; const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;
     const sat = c => clamp((L + (c - L) * 1.3) / 255 * k, 0, 1);                              // etwas satter als das (dunstige) Luftbild
@@ -47,6 +49,15 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, c[0], c[1], c[2]); } }
   return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1 }; }
+function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
+    if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
+    return R.wiB.get(Math.floor((x - R.x0) / 400) + ',' + Math.floor((z - R.z0) / 400)) || 0; } return 0; }
+function wiKronen(x0, z0, C) { const out = [];                                       // echte Bäume mit Krone über der Zelle: [x, z, r²]
+  for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x0 + C < R.x0 - 10 || x0 > R.x0 + REG + 10 || z0 + C < R.z0 - 10 || z0 > R.z0 + REG + 10) continue; const T = R.tr.U;
+    for (const Ch of R.tr.ch) { const cx = Ch.x0 + R.x0, cz = Ch.z0 + R.z0; if (x0 + C < cx - 10 || x0 > cx + 410 || z0 + C < cz - 10 || z0 > cz + 410) continue;
+      for (let i = 0; i < Ch.n; i++) { const p = Ch.off + i * 3, tx = cx + T[p] / 4, tz = cz + T[p + 1] / 4, rr = (T[p + 2] >> 8 & 63) / 4 * .9;
+        if (tx > x0 - rr && tx < x0 + C + rr && tz > z0 - rr && tz < z0 + C + rr) out.push([tx, tz, rr * rr]); } } }
+  return out; }
 const _wm = new THREE.Matrix4(), _wq = new THREE.Quaternion(), _wv = new THREE.Vector3(), _ws = new THREE.Vector3(), _wc = new THREE.Color(), _wy = new THREE.Vector3(0, 1, 0);
 function wiFuellen(ms, liste, feld, ox, oz, px, pz, R) { let n = 0; const cap = ms.instanceMatrix.count;
   for (const Z of liste) { const A = Z[feld]; for (let i = 0; i < A.length && n < cap; i += 9) { const d = Math.hypot(A[i] - px, A[i + 2] - pz); if (d > R) continue; const s = 1 - sstep(R * .72, R, d);
@@ -59,9 +70,11 @@ function updWiese(px, pz, py, fz) {
   const C = WI.C, i0 = Math.floor((px - R) / C), i1 = Math.floor((px + R) / C), j0 = Math.floor((pz - R) / C), j1 = Math.floor((pz + R) / C), t0 = performance.now(); let neu = 0, fehlt = 0;
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i + ',' + j; if (WI.zellen.has(k)) continue; if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R) continue;
     if (performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } WI.zellen.set(k, wiZelle(i, j)); neu++; }
+  const jetzt = performance.now();
+  if (jetzt - (WI.pt || 0) > 1500) { WI.pt = jetzt;                  // schärferes Luftbild inzwischen geladen? Dann die Zellen neu bauen (auch wenn man still steht)
+    for (const [k, Z] of WI.zellen) { if (Z.pr >= 4) continue; const [i, j] = k.split(',').map(Number), b = imgAt(i * C + C / 2, j * C + C / 2); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
   if (neu || Math.hypot(px - WI.cx, pz - WI.cz) > 3) { WI.cx = px; WI.cz = pz; const L = [];
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { WI.zellen.delete(k); continue; }
-      if (Z.pr < 3 && !neu) { const b = imgAt(i * C + C / 2, j * C + C / 2); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; continue; } }      // inzwischen schärferes Luftbild da: Zelle neu bauen
       L.push(Z); }
     const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter

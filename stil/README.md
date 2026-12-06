@@ -142,10 +142,20 @@ Was in OpenStreetMap fehlt oder ungenau ist, wird in `stil/objekte/<gebiet>.json
 - `form` (Brunnen): `trog_rechteck` (Standard), `trog_achteck`, `trog_rund`, `schale`, `stein_block`, `trinkbrunnen`, `modern`.
 - `figur` (Brunnen mit Figur auf dem Stock, Statue): beliebiger Text; bei Statuen ergibt `buste` eine Büste statt einer stehenden Figur.
 - Masse in Metern: `hoehe` (Brunnenstock oder Gesamthöhe), `laenge`/`breite` (Trog). `richtung` in Grad, sonst nach der nächsten Strasse.
-- `farbe` ist die Hauptfarbe (Stein, Holz, Metall), `farbe2` die Figur (Brunnen) bzw. der Sockel (Statue); ohne Farbe gilt `material`.
+- `farbe` ist die Hauptfarbe (Stein, Holz, Metall), `farbe2` die Figur (Brunnen, Säule) bzw. der Sockel (Statue); ohne Farbe gilt `material`.
+- Figurenbrunnen (achteckig/rund): `farbe_stock` färbt die Säule (z. B. weinrot), `farbe_kapitell` Kapitell und Ringe (Vergoldung),
+  `stufe` (Höhe in m) legt eine flache Plattform unter das Becken (`farbe_stufe`), `farbe_kopf` den Kopf der Figur.
+  Farben, die nur nach übereinstimmender Beschreibung genähert sind, tragen `"naeherung": true`.
 - Kirchen (`typ: kirche`) haben keinen Körper; mit `glocken` (Anzahl) und `schlagton` (Hz der grössten Glocke) lässt sich
   das Geläut für die Geräusche festlegen. Ohne Angabe richtet es sich nach Grösse und Art des Gebäudes.
 - Wie bei den Fassaden gilt: nur belegte Angaben eintragen und die Fundstelle in `quellen` nennen.
+
+Zusätzlich übernimmt `objekte.py` die Wegbegleiter des Bundesinventars der historischen Verkehrswege (IVS, ASTRA, Inventarkarte 2016;
+Geodaten des Bundes, frei nutzbar mit Quellenangabe) aus `data/ivs_wegbegleiter_ch.json`: Wegkreuze, Bildstöcke, Distanz- und
+Grenzsteine. Ihre Lage ist nur auf einige Meter genau; das Spiel stellt sie deshalb an den Rand des nächsten Wegs. Liegt ein
+OSM-Objekt derselben Art näher als 35 m, gilt OSM; ein gepflegter Eintrag in `stil/objekte` ersetzt die IVS-Lage.
+Rechercheergebnisse werden mit `python3 pipeline/recherche_objekte.py <gebiet> <orte> [--teilen=…]` zu `stil/objekte/<gebiet>.json`
+zusammengeführt (Doppelte zusammengefasst, OSM-Abgleich, nicht mehr vorhandene Objekte weggelassen).
 
 ## Geräusche
 

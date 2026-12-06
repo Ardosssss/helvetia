@@ -1,0 +1,1004 @@
+{
+ "gebiet": "seeland",
+ "hinweis": "aus der Recherche zusammengeführt (pipeline/recherche_objekte.py), Farben nur gemessen; Quellen je Objekt",
+ "objekte": [
+  {
+   "typ": "brunnen",
+   "name": "Spittelbrunnen (1786)",
+   "lat": 47.11702,
+   "lon": 7.25591,
+   "form": "trog_rechteck",
+   "material": "stein",
+   "hoehe": 2.0,
+   "breite": 1.2,
+   "laenge": 7.0,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Port",
+    "https://commons.wikimedia.org/wiki/File:2020-Port-Spittelbrunnen.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (de.wikipedia, Lohngasse N.N.2)",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "zwei lange Kalksteintröge mit gerundeten Enden, hintereinander gestuft (Haupttrog höher, Nebentrog tiefer anschliessend); am Ende des Haupttrogs quadratischer Pfeilerstock mit Steinkugel und Röhre / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / sehr hell, fast weiss (2020 frisch gereinigt wirkend)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Bellevuegut-Brunnen (frühes 19. Jh.)",
+   "lat": 47.11807,
+   "lon": 7.24456,
+   "form": "schale",
+   "material": "stein",
+   "hoehe": 2.5,
+   "breite": 1.2,
+   "laenge": 1.2,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Port",
+    "https://commons.wikimedia.org/wiki/File:Ochsenbein-Gut_Brunnen_01_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ochsenbein-Gut_Brunnen_02_09.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (de.wikipedia); Commons-Kamera 47.118128/7.244331",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "grosse runde, flache Bodenschale (ebenerdiges Rundbecken), darin eine erhöhte runde Kelchschale auf Fuss; dahinter ein vierkantiger Pfeiler mit Röhre und spitzem, pyramidenförmigem Aufsatz (obeliskartig) / heller Kalkstein, mit Flechten / hellgrau bis weisslich, fleckig verwittert"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1795) am Südende des Stedtli",
+   "lat": 47.12478,
+   "lon": 7.24073,
+   "osm": "n3463397107",
+   "material": "stein",
+   "hoehe": 3.0,
+   "breite": 3.0,
+   "laenge": 4.5,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-Brunnen.jpg",
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse-2.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.5); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "längliches, ovales Becken mit leicht geschwungenen Seiten und profiliertem Rand, niedrig; in der Mitte ein barocker Brunnenstock mit Voluten (Schnecken) und Röhre, obenauf eine Vase mit Knauf / heller Kalkstein / hellgrau, verwittert",
+   "form": "trog_rund"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1890), Mittelstrasse",
+   "lat": 47.12525,
+   "lon": 7.23947,
+   "osm": "n3465739362",
+   "form": "trog_rechteck",
+   "material": "stein",
+   "hoehe": 2.2,
+   "breite": 1.6,
+   "laenge": 5.5,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Brunnen-Mittelstrasse.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (Mittelstrasse N.N.); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "dreiteiliger Trog: vorgewölbter Mitteltrog mit Jahreszahl, beidseits niedrigere Nebentröge mit gerundeten Enden; quadratischer Pfeilerstock mit Pinienzapfen-Aufsatz und runder Röhre / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / grau / 1890 (vorne am Mitteltrog)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Mittlerer Brunnen (17. Jh.)",
+   "lat": 47.12532,
+   "lon": 7.24051,
+   "osm": "n3463397303",
+   "form": "trog_rund",
+   "material": "stein",
+   "hoehe": 4.5,
+   "breite": 4.0,
+   "laenge": 4.0,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
+    "https://commons.wikimedia.org/wiki/File:2014-7-Nidau-6.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.4); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "rundes Becken mit gerippter (godronierter) Aussenwand auf runder Steininsel mit Randstein; in der Mitte schlanke Rundsäule auf quadratischem Sockel mit Kapitell und Zapfen-/Urnenaufsatz; Blumenkästen am Stock / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / hellgrau"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Stadthaus-Brunnen (1801)",
+   "lat": 47.12609,
+   "lon": 7.24019,
+   "osm": "n3463507422",
+   "form": "trog_rechteck",
+   "material": "stein",
+   "hoehe": 3.0,
+   "breite": 2.5,
+   "laenge": 6.0,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
+    "https://commons.wikimedia.org/wiki/File:2020-Nidau-Stadthausbrunnen.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (Hauptstrasse N.N.3); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "dreiteiliges Becken: rechteckiger Mitteltrog mit beidseits angesetzten ovalen Schalen auf Füssen, auf niedriger Pflasterinsel; an der Rückseite quadratischer Pfeilerstock mit hohem Vasen-/Pinienzapfen-Aufsatz und zwei Röhren / heller Stein (vermutlich Kalkstein, in den Quellen nicht genannt) / hellgrau, im Schatten mittelgrau, verwittert"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Schlossbrunnen mit Bärenfigur",
+   "lat": 47.127654,
+   "lon": 7.240398,
+   "osm": "n10698093416",
+   "form": "trog_rund",
+   "material": "kalkstein",
+   "figur": "Bär mit Berner Fahne",
+   "quellen": [
+    "https://www.flickr.com/photos/40826712@N00/17761892841/",
+    "https://www.flickr.com/photos/40826712@N00/17761930141/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Bildtitel Hurni («im Schloss Nidau»); der einzige OSM-Brunnen am Schloss ist n10698093416 – Zuordnung wahrscheinlich, nicht gesichert (kein Geotag)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "Wandbrunnen: zwei Steintröge hintereinander (vorne ein Trog mit gerundetem Ende, dahinter ein rechteckiger Trog), dahinter ein vierkantiger Brunnenstock an der Mauer mit eiserner Röhre und geschmiedeter Spiralstütze; auf dem Stock eine kleine aufrecht stehende Bärenfigur mit Fahne / heller Kalkstein (Tröge, Stock), Röhre und Stütze aus Eisen, Bär vermutlich Stein oder Metall, farbig / Tröge hellgr"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen Seevorstadt 6 (Ecke Seefelsweg)",
+   "lat": 47.13573,
+   "lon": 7.23547,
+   "osm": "w1273188603",
+   "form": "trog_achteck",
+   "material": "kalkstein",
+   "farbe": "#a49e92",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Fontaine-Faubourg_du_Lac_6.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Koordinate der Datei (MHM55, 2025-04-28) = OSM-Brunnen w1273188603 (47.135731/7.235473, Trinkwasser ja); daneben OSM-Trinkbrunnen n11822936732",
+   "herkunft": [
+    "sm_seeland",
+    "zei_seeland",
+    "gem_seeland"
+   ],
+   "beschreibung": "achteckiger Steintrog mit vertieften Feldern auf einer flachen achteckigen Steinplatte; vierkantiger Brunnenstock mit Gesims und Steinkugel obenauf, eiserne Röhre / hellgrauer bis beiger Kalkstein, Röhre aus Eisen / Trog hell graubeige (sonnige Vorderseite gemessen), Platte etwas wärmer beige",
+   "hoehe": 2.3,
+   "breite": 3.0,
+   "laenge": 3.0
+  },
+  {
+   "typ": "brunnen",
+   "name": "Zentralplatzbrunnen (Brunnen auf der Schüssbrücke, 1876)",
+   "lat": 47.1368,
+   "lon": 7.24697,
+   "osm": "n2372450881",
+   "form": "schale",
+   "material": "stein",
+   "hoehe": 3.9,
+   "breite": 5.0,
+   "laenge": 5.0,
+   "figur": "zwei dunkle Kinderfiguren (Putten) am Säulenfuss",
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q29651781",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_(Neustadt)",
+    "https://commons.wikimedia.org/wiki/File:Biel_-_Brunnen_auf_der_Sch%C3%BCssbr%C3%BCcke.JPG",
+    "https://commons.wikimedia.org/wiki/File:Brunnen_Zentralplatz_Biel.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Neustadt%29"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q29651781 / KGS-Liste; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "Historismus-Brunnen: bauchiges rundes Hauptbecken mit seitlichen Nebenschalen auf runder Stufe; quadratischer Sockel mit Löwenkopf-Röhren, darauf kannelierte helle Säule mit dunklem urnen-/laternenfoermigem Aufsatz; am Säulenfuss zwei dunkle sitzende Figuren (Putten, eine mit Fisch/Delphin) / heller Stein (Material in den Quellen nicht genannt), Aufsatz und Figuren dunkles Metall / Stein weiss bis",
+   "farbe": "#c6c3c5"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1868), Stöckliweg",
+   "lat": 47.136989,
+   "lon": 7.240175,
+   "osm": "n13247977527",
+   "form": "trog_rechteck",
+   "material": "kalkstein",
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q136882060",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Neustadt%29"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q136882060 (Bauinventar); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "schlichter Brunnen: rechteckiges Becken und Stock mit Messingröhre / Kalkstein / nicht gesehen (Kalkstein, vermutlich hellgrau)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Merkurbrunnen am Brunnenplatz",
+   "lat": 47.13886,
+   "lon": 7.2443,
+   "osm": "n2372454572",
+   "form": "trog_achteck",
+   "material": "kalkstein",
+   "figur": "Merkur (Hermes) als Standfigur auf dem Pfeiler",
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Neustadt%29",
+    "https://www.biel-bienne.ch/public/upload/assets/27613/Aberli%E2%80%93Wyss_Personenstrassennamen_2024.pdf?fp=1",
+    "https://commons.wikimedia.org/wiki/File:Brunnenplatz%2C_Biel%2C_Juni_2022.jpg",
+    "https://www.wikidata.org/wiki/Q123263405",
+    "https://commons.wikimedia.org/wiki/File:Brunnenplatz,_Biel,_Juni_2022.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Koordinate «Brunnenplatz (1857)» in der Wikipedia-Liste; OSM-Brunnen 2 m daneben",
+   "herkunft": [
+    "zei_seeland",
+    "gem_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "achteckiges Steinbecken auf flachem achteckigem Sockel, mit Blumenkisten; hoher, schlanker vierkantiger Pfeiler (obeliskartig) mit Röhre, obenauf kleine dunkle Merkurfigur / grauer Kalkstein, Figur dunkel (Bronze oder Zinkguss, nicht belegt) / Stein hellgrau, Figur dunkel bronze; Foto am Abend im Schatten (gemessen #9d9899, nicht als Messwert übernommen)",
+   "hoehe": 4.4,
+   "breite": 4.0,
+   "laenge": 4.0
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1860), Marktgasse",
+   "lat": 47.14028,
+   "lon": 7.24706,
+   "osm": "n470530797",
+   "form": "trog_rechteck",
+   "material": "kalkstein",
+   "hoehe": 2.5,
+   "breite": 1.6,
+   "laenge": 4.5,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q123272074",
+    "https://commons.wikimedia.org/wiki/File:Marktgasse-Brunnen.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29",
+    "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Marktgasse%2020%20Biel&type=locations&sr=4326"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q123272074; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "langer Trog mit leicht ausgebauchten Längsseiten und gerundeten Enden; an einer Längsseite hoher Pfeilerstock mit Röhre und flachem Abschluss / Kalkstein / hellgrau-beige, stark verwittert; Foto bei Novemberlicht (gemessen #978f80, zu dunkel für einen Messwert)"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Spielbrunnen im Stadtpark",
+   "lat": 47.140855,
+   "lon": 7.254326,
+   "osm": "n11082430723",
+   "form": "trog_rund",
+   "material": "beton",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Parc_municipal_-_place_de_jeux_-_fontaine.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort, deckungsgleich mit dem OSM-Knoten «Spielbrunnen / Place de jeux : fontaine»",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "zwei rechteckige Betontröge als Kaskade (oberer Trog läuft in den unteren), umgeben von runden Bollensteinen und Plattenbelag / Beton / betongrau mit Algenspuren"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Wandbrunnen südsüdwestlich der Stadtkirche (Name unbekannt)",
+   "lat": 47.141001,
+   "lon": 7.24633,
+   "osm": "n2379858651",
+   "form": "trog_rechteck",
+   "material": "kalkstein",
+   "farbe": "#b9aca3",
+   "quellen": [
+    "https://www.flickr.com/photos/wkratz/51948105144/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Flickr-Kamerastandort Kratz 47.141088/7.246233 (2022-03-06), rund 12 m vom unbenannten OSM-Brunnen n2379858651 – Zuordnung wahrscheinlich, nicht gesichert",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "rechteckiger Steintrog mit vertieften Feldern, an die Quadermauer gestellt; dahinter an der Wand ein vierkantiger Brunnenstock (Pfeiler mit Gesims); eiserne Röhre mit eiserner Stütze / heller Kalkstein (Trog, Stock, Mauer), Röhre aus Eisen / Trog und Stock hell graubeige, Mauer hell beige; Röhre schwarz"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Schalenbrunnen mit Säulenstock (1872), Kanalgasse",
+   "lat": 47.14118,
+   "lon": 7.2475,
+   "osm": "n2376828769",
+   "form": "schale",
+   "material": "kalkstein",
+   "hoehe": 3.0,
+   "breite": 4.0,
+   "laenge": 4.0,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q123263519",
+    "https://commons.wikimedia.org/wiki/File:Kanalgasse-Brunnen.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29",
+    "https://freizeitmonster.de/blog/cafes-biel-bienne",
+    "https://api3.geo.admin.ch/rest/services/api/SearchServer?searchText=Gerbergasse%201%20Biel&type=locations&sr=4326"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q123263519 (Bauinventar); OSM-Knoten 2 m daneben",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "runde, flache Schale mit profiliertem Rand auf rundem Sockel; in der Mitte schlanker quadratischer Säulenstock mit kleinem Aufsatz und Röhren; auf runder, dunkler gepflästerter Fläche / Kalkstein / hell- bis mittelgrau, verwittert",
+   "farbe": "#bab9b7"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Gerechtigkeitsbrunnen (Fontaine de la Justice)",
+   "lat": 47.14124,
+   "lon": 7.24562,
+   "osm": "n404735144",
+   "form": "trog_achteck",
+   "material": "stein",
+   "hoehe": 3.9,
+   "breite": 4.5,
+   "laenge": 4.5,
+   "figur": "Justitia (Gerechtigkeit) mit verbundenen Augen, Schwert in der Rechten, Waage in",
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q29651792",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_(Altstadt)",
+    "https://commons.wikimedia.org/wiki/File:B-Biel-Gerechtigkeitsbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/File:2014-05-22_Biel.jpg",
+    "https://commons.wikimedia.org/wiki/File:2005-Biel-Burgplatz.jpg",
+    "https://www.flickr.com/photos/lotharheller/53261755887/",
+    "https://www.flickr.com/photos/wkratz/48150043312/",
+    "https://www.flickr.com/photos/kongos/52206071276/",
+    "https://www.flickr.com/photos/alfesto/10089305893/",
+    "https://www.flickr.com/photos/wkratz/5132167936/",
+    "https://www.flickr.com/photos/46114257@N00/55460898572/",
+    "https://de.wikipedia.org/wiki/Gerechtigkeitsbrunnen_%28Biel%29",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29",
+    "https://commons.wikimedia.org/wiki/File:Lady_Justice%2C_Biel.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gerechtigkeitsbrunnen_Biel_Bienne_-_Detail.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q29651792 / KGS-Liste; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "achteckiges Steinbecken auf breiter achteckiger Stufe; seitlich kleines Rechteckbecken angefügt; in der Mitte kannelierter, farbig gefasster Brunnenstock (1650) mit vier Messingröhren und zierlichem goldenem Kapitell; darauf Justitia / grauer Stein (Material in den Quellen nicht genannt; Becken 1846 erneuert), Stock und Figur farbig gefasst / Becken grau; Säule dunkelrot mit goldenen Kanneluren un",
+   "farbe": "#cac0ab"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Hauptbrunnen im Stadtpark (Etagenbrunnen)",
+   "lat": 47.14133,
+   "lon": 7.25374,
+   "osm": "n2404936509",
+   "form": "trog_rund",
+   "material": "stein",
+   "hoehe": 4.0,
+   "breite": 14.0,
+   "laenge": 14.0,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Parc_municipal_-_fontaine-01.jpg",
+    "https://www.flickr.com/photos/46114257@N00/53332283412/",
+    "https://www.flickr.com/photos/46114257@N00/53332283942/",
+    "https://www.flickr.com/photos/46114257@N00/53333622830/",
+    "https://commons.wikimedia.org/wiki/File:Parc_municipal_-_fontaine-03.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamera-GPS identisch mit OSM-Knoten",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "runder Weiher mit niedrigem Steinrand; in der Mitte eine hohe schlanke Säule aus etwa 7–8 übereinandergestapelten trichterförmigen Schalen (unten schmal, oben weit), das Wasser tropft von Schale zu Schale / Beton (Schalen), Weiherrand Stein/Beton / Schalen hellgrau, oben dicht mit leuchtend grünem Moos bewachsen, Wasser grünlich",
+   "figur": "mehrstufige Schalenplastik in der Mitte"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Vennerbrunnen (Fontaine du Banneret)",
+   "lat": 47.141652,
+   "lon": 7.24653,
+   "osm": "n2372078244",
+   "form": "trog_achteck",
+   "material": "kalkstein",
+   "hoehe": 3.9,
+   "breite": 4.0,
+   "laenge": 4.5,
+   "figur": "Venner (Bannerträger) in Plattenrüstung mit Helm und Schwert, hält die rote Biel",
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q113635825",
+    "https://commons.wikimedia.org/wiki/File:Biel_Venner-Brunnen_01.png",
+    "https://commons.wikimedia.org/wiki/File:I09_325_Vennerbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/File:2014-05-18_Biel.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_(Altstadt)",
+    "https://www.flickr.com/photos/wkratz/5131575713/",
+    "https://www.flickr.com/photos/ugeiser/54599541604/",
+    "https://www.flickr.com/photos/m_strasser/16957738420/",
+    "https://www.flickr.com/photos/m_strasser/17175953791/",
+    "https://www.flickr.com/photos/46114257@N00/53326892992/",
+    "https://www.flickr.com/photos/alessiacross/52204405019/",
+    "https://www.flickr.com/photos/40826712@N00/8357584522/",
+    "https://de.wikipedia.org/wiki/Vennerbrunnen_%28Biel%29",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29",
+    "https://commons.wikimedia.org/wiki/File:Ring_Pfau.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q113635825 (Koordinate aus Bauinventar-Liste); OSM-Knoten liegt 1 m daneben",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "achteckiges Steinbecken auf flacher, unregelmässig achteckiger Plattform aus hellen Kalksteinplatten; Beckenwände mit vertieften Rechteckfeldern (Füllungen), oben dunkles Metallband als Randabschluss; links ein kleiner angesetzter Rechtecktrog; in der Mitte quadratischer, dunkelgrüner Brunnenstock mit vier Röhren und goldenen Sirenen-/Frauenbuesten an den Seiten, darüber rote Gesimsplatte, spiralf"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1846), Jakob-Rosius-Strasse (Rosius-Brunnen)",
+   "lat": 47.14176,
+   "lon": 7.24539,
+   "osm": "n2382458505",
+   "material": "kalkstein",
+   "hoehe": 2.3,
+   "breite": 1.5,
+   "laenge": 3.0,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q123263402",
+    "https://commons.wikimedia.org/wiki/File:Brunnen-Rosius.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q123263402; OSM-Knoten 2 m daneben",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "länglicher polygonaler Steintrog mit abgeschrägten Ecken; dahinter pfeilerförmiger Brunnenstock mit Röhre und Vasen-/Urnenaufsatz / heller Kalkstein / hellgrau, fleckig verwittert; sonnig gemessen #c4c0c0",
+   "farbe": "#c4c0c0"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen (1854), Untergasse",
+   "lat": 47.141844,
+   "lon": 7.247146,
+   "osm": "n2372576205",
+   "form": "trog_rechteck",
+   "material": "kalkstein",
+   "hoehe": 3.5,
+   "breite": 2.5,
+   "laenge": 4.5,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q136703708",
+    "https://commons.wikimedia.org/wiki/File:Biel_Untergassse_N.N.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q136703708; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "grosses, elegant geformtes ovales Becken (flache Schale) auf niedrigem Fuss; in der Mitte hoher quadratischer Pfeilerstock mit Urne als Aufsatz / Kalkstein / grau, verwittert"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Engelsbrunnen / Schutzengelbrunnen (Fontaine de l'Ange)",
+   "lat": 47.14217,
+   "lon": 7.24647,
+   "osm": "n404735143",
+   "form": "trog_achteck",
+   "material": "stein",
+   "hoehe": 3.4,
+   "breite": 4.0,
+   "laenge": 4.0,
+   "figur": "Schutzengel, der ein vom Teufel bedrohtes Lamm schützend im Arm hält; grüner Teu",
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q29651827",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_(Altstadt)",
+    "https://commons.wikimedia.org/wiki/File:T00_170_Engelsbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Engelsbrunnen_-_Biel_Bienne.jpg",
+    "https://commons.wikimedia.org/wiki/File:B-Biel-Schutzengelbrunnen.jpg",
+    "https://www.flickr.com/photos/wkratz/51941380062/",
+    "https://www.flickr.com/photos/190343412@N03/50942408903/",
+    "https://www.flickr.com/photos/schaefer-gerald/5180886929/",
+    "https://www.flickr.com/photos/jimsawthat/53317586712/",
+    "https://www.flickr.com/photos/40826712@N00/12853247404/",
+    "https://de.wikipedia.org/wiki/Engelsbrunnen_%28Biel%29",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Altstadt%29",
+    "https://commons.wikimedia.org/wiki/File:Biel%2C_Engelbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Engelsbrunnen_in_Biel-Bienne.20210812_114143.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q29651827 / KGS-Liste; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "polygonales (achteckiges) Steinbecken (1827) auf niedriger heller Plattform, oberer Rand mit braunem Abschluss (vermutlich Metallabdeckung); Renaissance-Brunnenstock als Säule mit Röhren, goldenes korinthisches Kapitell, darauf Engel mit Lamm und Teufel / heller Stein (Material in den Quellen nicht genannt), Stock und Figur farbig gefasst (Bemalung 1564 Jakob Herold) / Becken hellgrau bis weisslic",
+   "farbe": "#d4d7d8"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Wildermeth-Brunnen (1959)",
+   "lat": 47.14268,
+   "lon": 7.24896,
+   "osm": "n2372467500",
+   "form": "schale",
+   "material": "kalkstein",
+   "hoehe": 2.0,
+   "breite": 4.0,
+   "laenge": 4.0,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q123263444",
+    "https://commons.wikimedia.org/wiki/File:Wildermeth-Brunnen.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Neustadt%29",
+    "https://commons.wikimedia.org/wiki/File:Bienne%2C_Suisse_Nov_29%2C_2026_04-01-26_PM.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Bienne,_Suisse_Nov_29,_2026_04-06-20_PM.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Bienne,_Suisse_Nov_29,_2026_04-01-26_PM.jpeg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q123263444; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland",
+    "sm_seeland"
+   ],
+   "beschreibung": "flache runde Steinschale auf kurzem Fuss mitten in einer runden, mit Granitsteinen gepflästerten Insel mit Randstein; quadratischer Pfeilerstock mit Röhre; umlaufende Inschrift am Schalenrand / Kalkstein (Becken), Bruchstein (Wikidata) / hellgrau; Pflaster grau / umlaufend am Schalenrand, teilweise lesbar: \"... VON BIEL 1801-1883 DEM STIFTER DES KIND...\" (Gedenken an Sigmund Heinrich von Wildermet"
+  },
+  {
+   "typ": "brunnen",
+   "name": "Brunnen beim Gasthof Bellevue (1861)",
+   "lat": 47.14543,
+   "lon": 7.2517,
+   "osm": "n2459487418",
+   "form": "trog_rund",
+   "material": "kalkstein",
+   "hoehe": 2.3,
+   "breite": 1.3,
+   "laenge": 2.2,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q123263404",
+    "https://commons.wikimedia.org/wiki/File:Brunnen-Bellevueplatz.jpg",
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Biel/Bienne_%28Neustadt%29"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q123263404; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "ovale, bauchige Steinschale, an einen vierkantigen Pfeilerstock mit Kugelaufsatz angelehnt; Messingröhre / heller Kalkstein / hellgrau-weisslich / Feld am Pfeiler (Inhalt auf dem Foto nicht lesbar)"
+  },
+  {
+   "typ": "denkmal",
+   "name": "Denkmal für die alliierten Soldaten und Schweizer Freiwilligen 1914–1918 / 1939–",
+   "lat": 47.126847,
+   "lon": 7.264347,
+   "material": "stein",
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_22.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar BE 22 (LV95 2586776/1219555, 449 m)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "hoher, schlanker spitzer Steinpfeiler (Obelisk) auf gestuftem Sockel mit Namenstafeln; davor eine Bronzefigur (Frau mit erhobenem Arm) / heller Naturstein, Bronze / Stein hellgrau, Figur dunkel patiniert; davor rot-weisses Blumenbeet / A la mémoire des soldats alliés et volontaires suisses morts pendant la guerre 1914–1918 / 1939–1945; Namen (Français, Souvenir Français, Volontaires suisses, Itali"
+  },
+  {
+   "typ": "denkmal",
+   "name": "Denkmal der Juragewässerkorrektion (1908)",
+   "lat": 47.12697,
+   "lon": 7.24048,
+   "material": "stein",
+   "hoehe": 5.0,
+   "breite": 2.2,
+   "laenge": 1.5,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Nidau",
+    "https://commons.wikimedia.org/wiki/File:Juragewaesserkorrektion_Denkmal_Nidau_01_08.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (de.wikipedia, Hauptstrasse N.N.1); Commons-Kamera 47.127083/7.240156",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "hohe, sich nach oben verjüngende Stele (obeliskartig) aus hellem Kalkstein auf zweistufigem Sockel; davor Postament mit Bronzebüste (Dr. J. R. Schneider) und darunter Bronzemedaillon (R. La Nicca); seitlich und am Fuss Reliefs mit Schilf und Sumpfblumen / heller Stein (vermutlich Kalkstein, nicht belegt), Bronze / Stein hell beige-grau, unten verwittert bräunlich; Bronze dunkel grün-schwarz / DEN "
+  },
+  {
+   "typ": "denkmal",
+   "name": "Modell der Apollo-Mondlandefähre bei Omega",
+   "lat": 47.143892,
+   "lon": 7.260535,
+   "osm": "w1279963251",
+   "material": "metall",
+   "quellen": [
+    "https://www.flickr.com/photos/awe63/52021683364/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OSM-Weg w1279963251 «Apollo Lunar Module» (denkmal); Flickr-Foto ohne Geotag, Titel «Lunar Module Model, Omega Biel»",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "Nachbildung der Mondlandefähre: kantige Unterstufe auf vier schrägen Landebeinen mit Tellerfüssen und Leiter, darauf die vieleckige Oberstufe mit Antennen und Parabolschüssel / Metall (Modell), Verkleidung folienartig / Unterstufe orange-gold, Oberstufe silbrig-grau mit dunklen Flächen, Leiter und Füsse gelb"
+  },
+  {
+   "typ": "findling",
+   "name": "Fritz-Haag-Findling",
+   "lat": 47.135734,
+   "lon": 7.224477,
+   "material": "granit",
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Fritz-Haag-Findling_%28Biel%29.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Commons-Kamerastandort (wenige Meter vom Stein entfernt)",
+   "herkunft": [
+    "zei_seeland"
+   ],
+   "beschreibung": "grosser gerundeter Findling mit eingehauener Inschrift auf der flachen Seite / Granit (Findling) / hellgrau mit grünem Moos/Flechten / FRITZ HAAG / 1881–1954 / OBERFÖRSTER / 1928–1950"
+  },
+  {
+   "typ": "findling",
+   "name": "Grauer Stein (Gaustein, Kindlistein)",
+   "lat": 47.142658,
+   "lon": 7.240128,
+   "material": "granit",
+   "hoehe": 4.0,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q83882525",
+    "https://commons.wikimedia.org/wiki/File:Grauer_Stein_(Biel)_01.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q83882525; Commons-Kamera-GPS 47.142673/7.240186 (wenige Meter daneben)",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "grosser, schräg liegender Findling, flechten- und moosbewachsen, mit Eintiefungen / Montblanc-Granit (Wikidata) / grau mit grünlichen Flechten"
+  },
+  {
+   "typ": "findling",
+   "name": "Zwölfistein (Sagenstein)",
+   "lat": 47.142881,
+   "lon": 7.243856,
+   "material": "granit",
+   "hoehe": 3.0,
+   "breite": 4.0,
+   "laenge": 8.6,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q83887583"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Wikidata Q83887583",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "erratischer Granitblock mit angeblich ost-west-orientierten Kanten / Granit / grau (nicht gesehen)"
+  },
+  {
+   "typ": "gedenkstein",
+   "name": "Relief des Luftschutzbataillons Biel (Bözingen)",
+   "lat": 47.15816,
+   "lon": 7.272143,
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_149.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar BE 149 (LV95 2587375/1223035, 494 m)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "in den Felsen gehauenes Relief: Inschrift und Figur eines Soldaten mit Helm, Mantel und Karabiner / Kalkfels / grau mit viel grünem Moos, Inschrift kaum lesbar / LS. BAT. BIEL / BAT. PA. BIENNE / 1939 – 1941"
+  },
+  {
+   "typ": "gedenktafel",
+   "name": "Gedenktafel für Bundesrat Ulrich Ochsenbein",
+   "lat": 47.125899,
+   "lon": 7.240324,
+   "material": "metall",
+   "farbe": "#0b32a3",
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_162.pdf",
+    "https://api3.geo.admin.ch/rest/services/api/MapServer/identify (Layer ch.vbs.armee-kriegsdenkmaeler)"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar der Armee- und Kriegsdenkmäler BE 162 (LV95 2584953/1219454, 431 m; WGS84 aus api3.geo.admin.ch)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "rechteckige Metall-/Emailtafel im Querformat, flach an die Wand geschraubt / Metall, emailliert oder lackiert / kräftiges Königsblau mit weisser Schrift; Wand dahinter heller, gelblich-beiger Stein / Ulrich Ochsenbein 1811 – 1890. Advokat, Präsident der Einwohnergemeinde Nidau und der Burgergemeinde Nidau, Grossrat und Regierungspräsident des Kantons Bern, Tagsatzungspräsident, Nationalratspräside"
+  },
+  {
+   "typ": "gedenktafel",
+   "name": "Büste und Gedenktafel für Oberst Eduard Will",
+   "lat": 47.127608,
+   "lon": 7.240397,
+   "material": "marmor",
+   "farbe": "#848e98",
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_163.pdf",
+    "https://api3.geo.admin.ch/rest/services/api/MapServer/identify (Layer ch.vbs.armee-kriegsdenkmaeler)"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar der Armee- und Kriegsdenkmäler BE 163 (LV95 2584959/1219644, 433 m)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "querformatige Steintafel mit eingemeisselter Inschrift in einer Quadermauer; davor auf einem hellen Steinsockel eine Bronzebüste (Mann mit Schnurrbart in Anzug) / Marmor/Kalkstein (Tafel), Bronze (Büste), Stein (Sockel) / Tafel blaugrau, Büste dunkelgrün-braun patiniert, Sockel hellgrau / OBERST EDUARD WILL 1854–1927 · GRÜNDER DER BERNISCHEN KRAFTWERKE"
+  },
+  {
+   "typ": "gedenktafel",
+   "name": "Friedensbaum / Arbre de la paix (2004)",
+   "lat": 47.13724,
+   "lon": 7.24693,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q106697414",
+    "https://commons.wikimedia.org/wiki/File:Arbre_de_la_paix-Friendensbaum-(Biel)-01.jpg"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Wikidata Q106697414",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "Gedenktafel bei einem Baum (Aussehen der Tafel nicht gesehen) / Gemeinsam für den Frieden - Ensemble pour la Paix / Arbre de la Paix - Friedensbaum / offert par la ville de Biel/Bienne anlässlich des Festivals / Les chemins de la non-violence - Frieden schaffen ohne Gewalt / gewidmet - dédié à Mahatma Gandhi, Martin Luther King, Daisaku Ikeda ..."
+  },
+  {
+   "typ": "meilenstein",
+   "name": "Stundenstein \"VI Stunden von Bern\"",
+   "lat": 47.112629,
+   "lon": 7.244155,
+   "osm": "n13313234872",
+   "material": "kalkstein",
+   "hoehe": 1.2,
+   "breite": 0.45,
+   "laenge": 0.3,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q131535387",
+    "https://commons.wikimedia.org/wiki/File:Distanzstein_%C2%ABVI_Stunden_von_Bern%C2%BB_nach_Bellmund_(03).jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q131535387 (kant. Steininventar Nr. 114614106); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "Kalksteinpfeiler mit abgeschrägtem Kopf und eingemeisselter Inschrift, auf kleiner Pflasterfläche, flankiert von zwei kegelstumpfförmigen Prellsteinen; dahinter ein heller Kalkblock / Kalkstein (OSM-Tag material=limestone) / hell beige-grau, flechtenfleckig / VI / STUNDEN / VON / BERN"
+  },
+  {
+   "typ": "meilenstein",
+   "name": "Stundenstein \"VII Stunden von Bern\"",
+   "lat": 47.148533,
+   "lon": 7.258962,
+   "osm": "n13313290169",
+   "material": "kalkstein",
+   "hoehe": 1.2,
+   "breite": 0.4,
+   "laenge": 0.25,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q131535372",
+    "https://commons.wikimedia.org/wiki/File:Distanzstein_%C2%ABVII_Stunden_von_Bern%C2%BB_in_Biel_(06).jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q131535372 (kant. Steininventar Nr. 112634107); OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "Kalksteinpfeiler mit gerundetem Kopf und eingemeisselter Inschrift / Kalkstein (OSM-Tag material=limestone) / grau / VII / STUNDEN / VON / BERN"
+  },
+  {
+   "typ": "obelisk",
+   "name": "Grabmal-Obelisk Bundesrat Ulrich Ochsenbein (1895)",
+   "lat": 47.11774,
+   "lon": 7.2431,
+   "material": "stein",
+   "hoehe": 3.0,
+   "breite": 0.8,
+   "laenge": 0.8,
+   "quellen": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kulturg%C3%BCter_in_Port",
+    "https://commons.wikimedia.org/wiki/File:Ulrich_Ochsenbein_Grab_Nidau_01_09.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bauinventar-Liste (de.wikipedia); Commons-Kamera 47.117519/7.242972",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "schlanker Steinobelisk auf profiliertem Sockel / Stein (hellgrau) / hellgrau / Grabmal Ulrich Ochsenbein und Frau (Text nicht gelesen)"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Kurt (Bernhard Luginbühl)",
+   "lat": 47.127987,
+   "lon": 7.239746,
+   "osm": "n3465954600",
+   "material": "eisen",
+   "quellen": [
+    "https://www.flickr.com/photos/ctmnet/20658122003/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OSM-Knoten n3465954600 «Kurt», Künstler Bernhard Luginbühl, Material Metall. Flickr-Kamerastandort Mulchi 47.128069/7.239761 (2015-08-30) liegt rund 10 m danebe",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "hohe Eisenplastik aus zusammengesetzten Teilen: Gestell auf einer flachen Bodenplatte, daraus ein langer, nach einer Seite gebogener Arm (kranähnlich), am Ende eine Kugel bzw. runde Scheibe / Eisen/Stahl / dunkel, schwarzbraun bis rostig (Gegenlicht am Abend)"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Gruppe von Rost-Stahl-Figuren südlich des Bahnhofs (Titel unbekannt)",
+   "lat": 47.131054,
+   "lon": 7.2414,
+   "osm": "n5072195523",
+   "material": "stahl",
+   "hoehe": 1.8,
+   "quellen": [
+    "https://www.flickr.com/photos/wkratz/51960969127/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Flickr-Kamerastandort Kratz 47.131044/7.241538 (2022-03-06), 10 m vom unbenannten OSM-Kunstwerk n5072195523 – Zuordnung wahrscheinlich",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "mehrere lebensgrosse, flache, ausgeschnittene Menschenfiguren (Silhouetten, z. B. Frau im langen Mantel), einzeln auf niedrigen quaderförmigen Sockeln verteilt / Rost-Stahl (Cortenstahl), Sockel ebenfalls Stahl / rostbraun bis dunkelbraun"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Lebensflamme (Joss Walter Uhlmann, 2012) - Denkmal Nicolas G. Hayek",
+   "lat": 47.1322,
+   "lon": 7.23383,
+   "osm": "n4988995058",
+   "material": "bronze",
+   "hoehe": 3.0,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q138315814",
+    "https://commons.wikimedia.org/wiki/File:Lebensflamme_(Joss_Walter_Uhlmann_2012)_01.jpg",
+    "https://www.flickr.com/photos/olfoto/50297525886/",
+    "https://www.bsa-fas.ch/media/filer/2018/bsa_baukunst_151027.pdf",
+    "https://www.bsa-fas.ch/media/filer/2019/bsa_bt_architektur_190907.pdf",
+    "https://omeka.unibe.ch/v4/s/ttm2025/item/10164",
+    "https://commons.wikimedia.org/wiki/File:Lebensflamme_%28Joss_Walter_Uhlmann_2012%29_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plastik_Hayek_Biel_Tafel.jpeg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q138315814; OSM-Knoten deckungsgleich",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "gewundene, flammenartig aufsteigende Bandform mit offener Schale, auf einem mittelhohen, grob behauenen Steinblock mit kleiner Tafel / Bronze (polierte und patinierte Flächen), Sockel heller Kalkstein / Bronze glänzend golden-silbrig bis dunkel, Sockel weiss-grau / Tafel am Sockel (Text im Foto nicht lesbar)"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Vertschaupet (Schang Hutter, 1980)",
+   "lat": 47.133291,
+   "lon": 7.243184,
+   "osm": "w520613417",
+   "material": "bronze",
+   "hoehe": 2.5,
+   "quellen": [
+    "https://www.wikidata.org/wiki/Q115864703",
+    "https://commons.wikimedia.org/wiki/File:Vertschaupet_(Schang_Hutter_1980)_-_2025_(01).jpg",
+    "https://www.flickr.com/photos/rasmus99/53512696961/",
+    "https://www.flickr.com/photos/68282140@N04/53499974512/",
+    "https://commons.wikimedia.org/wiki/File:Vertschaupet_%28Schang_Hutter_1980%29_-_2025_%2801%29.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Wikidata Q115864703; OSM-Fläche deckungsgleich (h=1.6)",
+   "herkunft": [
+    "gem_seeland",
+    "sm_seeland",
+    "zei_seeland"
+   ],
+   "beschreibung": "niedrige, ungefähr quadratische Bodenplatte aus Stahlblechen, verbogen und leicht schräg wie zertreten; darauf mehrere dünne, lang gezogene, verzerrte Menschenfiguren aus Stahl (stehend, gebückt, liegend) / Stahl, rostig / rostbraun bis dunkelbraun, Platte etwas heller graubraun"
+  },
+  {
+   "typ": "skulptur",
+   "name": "Consolation (André Ramseyer, 1954)",
+   "lat": 47.141594,
+   "lon": 7.25545,
+   "osm": "n11516633843",
+   "material": "bronze",
+   "hoehe": 1.5,
+   "quellen": [
+    "https://commons.wikimedia.org/wiki/File:Consolation_(Ramseyer_1954)-1.jpg"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "OSM-Knoten \"Consolation/Le Cri\" (Commons-Datei ohne GPS)",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "Bronzefigur (kauernde Gestalt) auf kleinem Sockel am Ende eines langen, flachen Rechteckbeckens aus Beton / Bronze; Becken Beton / Bronze grünlich-grau patiniert; Becken hellgrau"
+  },
+  {
+   "typ": "statue",
+   "name": "Stehendes Mädchen (Max Pfänder)",
+   "lat": 47.141586,
+   "lon": 7.253785,
+   "osm": "n11516778473",
+   "material": "bronze",
+   "figur": "stehendes Mädchen",
+   "quellen": [
+    "https://www.flickr.com/photos/46114257@N00/53332283267/",
+    "https://www.flickr.com/photos/46114257@N00/48583915012/",
+    "https://commons.wikimedia.org/wiki/File:Stehendes_M%C3%A4dchen-01.jpg"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "OSM-Knoten n11516778473 «Stehendes Mädchen», Künstler Max Pfänder; Flickr-Kamerastandort Wyss 47.141613/7.25383 liegt 4 m daneben",
+   "herkunft": [
+    "sm_seeland",
+    "zei_seeland",
+    "gem_seeland"
+   ],
+   "beschreibung": "lebensgrosse Bronzefigur eines stehenden nackten Mädchens mit erhobenen Armen am Kopf, auf Sockel aus gestapelten Steinquadern / Bronze (Guss Karl Herzig, Ligerz), Steinsockel / Bronze grün-grau patiniert; Sockel hellgrau",
+   "hoehe": 2.4
+  },
+  {
+   "typ": "stele",
+   "name": "Gedenkstele Léon Reich (Hannah Külling)",
+   "lat": 47.1236,
+   "lon": 7.2371,
+   "quellen": [
+    "https://www.nidau.ch/de/portraet-stadt-nidau/geschichte/memorial-l-on-reich/"
+   ],
+   "sicherheit": "mittel",
+   "lage_quelle": "Adresse von nidau.ch; Koordinate aus GWR-Adresspunkten Oberer Kanalweg 2 und Dr.-Schneider-Strasse 101/103 abgeleitet (ca. +-30 m)",
+   "herkunft": [
+    "gem_seeland"
+   ],
+   "beschreibung": "dreieckiger Sockel, darauf ein zweiter dreieckiger Körper, gegeneinander verdreht, so dass die zwei gleichseitigen Dreieckprismen die Form des Davidsterns bilden; Bruchlinie auf Augenhöhe / Travertin / Travertin (hell beige; Farbe nicht im Foto gesehen)"
+  },
+  {
+   "typ": "stele",
+   "name": "Stele für polnische Soldaten (Friedhof Madretsch, 2024)",
+   "lat": 47.125845,
+   "lon": 7.261925,
+   "material": "granit",
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_150.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar BE 150 (LV95 2586592/1219444, 449 m)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "Stele mit gerundetem Kopf, oben ein Bronze-Adler, vorne eine Bronzetafel / hellgrauer Granit, Bronze / hellgrau gesprenkelt, Bronze dunkel; davor rot-weisses Blumenbeet / Inschrift polnisch; «Zu Ehren der Verstorbenen der 2. polnischen Schützendivision»; Namen"
+  },
+  {
+   "typ": "stele",
+   "name": "Stele für sechs Soldaten der Bourbaki-Armee (Friedhof Madretsch, 1899)",
+   "lat": 47.126847,
+   "lon": 7.264347,
+   "material": "stein",
+   "quellen": [
+    "https://api3.geo.admin.ch/featureattachments/ch.vbs.armee-kriegsdenkmaeler/objekte/BE_23.pdf"
+   ],
+   "sicherheit": "hoch",
+   "lage_quelle": "Bundesinventar BE 23 (gleiche Koordinate wie BE 22; Text: «à côté du monument»)",
+   "herkunft": [
+    "sm_seeland"
+   ],
+   "beschreibung": "schmale Steinstele mit gerundetem Kopf auf Sockel, obenauf ein Steinkreuz, umschlungen von einem Seil mit Anker / grauer Naturstein / grau, verwittert / A LA MEMOIRE de six soldats français débris infortunés de l'Armée de l'Est décédés à Bienne … Février 1871 … 1899 Société française de Prévoyance de Bienne et le Souvenir Français",
+   "osm": "n9288244771"
+  }
+ ]
+}

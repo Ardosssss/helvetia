@@ -176,7 +176,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   for (const w of d.water) { const mk = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new THREE.Vector2(a[i] / 10, a[i + 1] / 10)); return o; }, con = mk(w.o), holes = (w.h || []).map(mk).filter(h => h.length > 2); if (con.length < 3) continue; wpolys.push([con, holes]);
     mg.beginPath(); for (const ring of [con, ...holes]) { ring.forEach((q, i) => { i ? mg.lineTo(q.x * sc, q.y * sc) : mg.moveTo(q.x * sc, q.y * sc); }); mg.closePath(); } mg.fill('evenodd'); }
   const hc = new Float32Array(R.dem);
-  if (wpolys.length) { const id = mg.getImageData(0, 0, M, M).data, wm = new Uint8Array(M * M); for (let i = 0; i < M * M; i++) wm[i] = id[i * 4 + 3] > 127 ? 1 : 0; R.wm = wm; R.wmN = M; R.wsc = sc;
+  if (wpolys.length) { const id = mg.getImageData(0, 0, M, M).data, wm = new Uint8Array(M * M); for (let i = 0; i < M * M; i++) wm[i] = id[i * 4 + 3] > 127 ? 1 : 0; R.wm = wm; R.wmN = M; R.wsc = sc; R.wpolys = wpolys;     /* genaue Umrisse: Kleinobjekte am Ufer (src/objekte.js) */
     for (let j = 0; j < NL; j++) for (let i = 0; i < NL; i++) { const u = Math.min(M - 1, i * LATT * sc | 0), v = Math.min(M - 1, j * LATT * sc | 0); if (wm[v * M + u]) hc[j * NL + i] -= 2.4; } }
   R.hc = hc; _lr = null; await tick();
   /* Strassen */

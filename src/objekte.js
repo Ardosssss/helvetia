@@ -22,7 +22,7 @@ function brunnenForm(o) {
   return 'trog_rechteck';
 }
 // Teile eines Objekts in seinem eigenen Koordinatensystem (Ursprung am Boden in der Mitte, +x = Längsachse, +z = Vorderseite)
-function objTeile(o, rnd) {
+function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter einem offenen Dach (Perrondach, Flugdach)
   const T = [], M = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => TM(x, y, z, sx, sy, sz, rx, ry, rz);
   const B = (w, h, d, x, y, z, c, ry = 0, rx = 0, rz = 0) => T.push([new THREE.BoxGeometry(w, h, d), c, M(x, y, z, rx, ry, rz)]);
   const Cy = (rt, rb, h, seg, x, y, z, c, rx = 0, rz = 0, offen = false) => T.push([new THREE.CylinderGeometry(rt, rb, h, seg, 1, offen), c, M(x, y, z, rx, 0, rz)]);
@@ -88,7 +88,10 @@ function objTeile(o, rnd) {
   else if (t === 'meilenstein') { const c = objFarbe(o, '#b2ad9f'); B(.46, .85, .3, 0, .425, 0, c); Cy(.23, .23, .3, 10, 0, .85, 0, c, Math.PI / 2); hoehe = 1.1; fuss = .25; }
   else if (t === 'fahnenmast') { const hh = h || 9; Cy(.055, .08, hh, 8, 0, hh / 2, 0, '#e9e9e5'); Sp(.09, 0, hh + .07, 0, '#c9a35a');
     const fy = hh - .85; B(1.5, 1.5, .02, .8, fy, 0, '#d52b1e'); B(.94, .28, .035, .8, fy, 0, '#ffffff'); B(.28, .94, .035, .8, fy, 0, '#ffffff'); hoehe = hh; }
-  else if (t === 'uhr') { const hh = h || 3.3; Cy(.07, .09, hh, 8, 0, hh / 2, 0, '#2f3b35'); Cy(.38, .38, .1, 18, 0, hh + .3, 0, '#2a2c2c', Math.PI / 2); Cy(.34, .34, .13, 18, 0, hh + .3, 0, '#f2f0e8', Math.PI / 2); hoehe = hh + .7; }
+  else if (t === 'uhr') { const hh = h || 3.3;
+    if (li < hh + .8 && li >= 2.4) { const r = clamp((li - 2.2) / 2, .2, .38), yc = li - .25 - r;          // unter dem Perrondach: hängt am Dach (unter niedrigen Dächern kleiner, Unterkante um 2 m)
+      Cy(.025, .025, .3, 6, 0, li - .15, 0, '#2f3b35'); Cy(r, r, .1, 18, 0, yc, 0, '#2a2c2c', Math.PI / 2); Cy(r - .04, r - .04, .13, 18, 0, yc, 0, '#f2f0e8', Math.PI / 2); hoehe = li - .15; }
+    else { Cy(.07, .09, hh, 8, 0, hh / 2, 0, '#2f3b35'); Cy(.38, .38, .1, 18, 0, hh + .3, 0, '#2a2c2c', Math.PI / 2); Cy(.34, .34, .13, 18, 0, hh + .3, 0, '#f2f0e8', Math.PI / 2); hoehe = hh + .7; } }
   else if (t === 'obelisk') { const hh = h || 4, c = objFarbe(o, '#b4ae9f'); B(1.3, .45, 1.3, 0, .225, 0, c); T.push([taperBox(.7, hh, .7, .55, .55), c, M(0, .45 + hh / 2, 0)]); T.push([new THREE.ConeGeometry(.28, .4, 4), c, M(0, .45 + hh + .2, 0, 0, Math.PI / 4)]); hoehe = hh + .9; fuss = .65; }
   else if (t === 'saeule') { const hh = h || 3.5, c = objFarbe(o, '#c9c3b5'); B(.9, .35, .9, 0, .175, 0, c); Cy(.27, .31, hh, 12, 0, .35 + hh / 2, 0, c); B(.7, .2, .7, 0, .45 + hh, 0, c); hoehe = hh + .6; fuss = .45;
     if (o.fig) { const g = objHex(o.c2) || (/vergold|gold/i.test(o.fig) ? '#b8953f' : '#5e5136'), y0 = .55 + hh, s = .55;      // Figur auf der Säule
@@ -111,34 +114,112 @@ function objWinkel(o, X, Z, rnd) {
   if (o.t === 'wegkreuz' || o.t === 'bildstock' || o.t === 'denkmal' || o.t === 'gedenkstein' || o.t === 'statue' || o.t === 'stele' || o.t === 'bank') return Math.atan2(hit.x - X, hit.z - Z);
   return Math.atan2(-hit.tz, hit.tx);
 }
-function objHaus(R, x, z, rand) {   // geschlossenes Haus aus swissBUILDINGS3D bei (x, z): unter seinem Dach, innerhalb seiner Aussenwände oder näher als rand an einer?
-  // Antwort { innen, dach, d, kn } oder null: d = Abstand zur nächsten Aussenwand, kn = Wände bis 3.5 m, nächste zuerst: [Abstand, Fusspunkt x, z, Normale nach aussen x, z].
-  // Offene Bauten (Flugdach, Markthalle, gedeckte Brücke) zählen nicht. Die Wände sind beim Bau der Objekte noch nicht als Kollision registriert.
-  if (!R.b3) return null; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let best = null;
-  for (const C of R.b3.ch) { if (Math.abs(C.x - x) > 260 || Math.abs(C.z - z) > 260) continue; let p = C.off;
-    for (let bi = 0; bi < C.n; bi++) { const fl = U[p] >> 8, nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; p = e0 + nE * 2 + nI * 2;
-      if (fl & 1) continue;
-      const X = i => bx + U[v0 + i * 3] / 10, Z = i => bz + U[v0 + i * 3 + 2] / 10; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
-      for (let i = 0; i < nV; i++) { const vx = X(i), vz = Z(i); if (vx < xa) xa = vx; if (vx > xb) xb = vx; if (vz < za) za = vz; if (vz > zb) zb = vz; }
-      if (lx < xa - rand || lx > xb + rand || lz < za - rand || lz > zb + rand) continue;
-      let dach = false, innen = false, d = 1e9; const kn = [];
-      for (let i = 0; i < nT && !dach; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], ax = X(a), az = Z(a), qx = X(b), qz = Z(b), cx = X(c), cz = Z(c);
-        if (Math.abs((qx - ax) * (cz - az) - (cx - ax) * (qz - az)) < 1e-6) continue;
-        const d1 = (lx - qx) * (az - qz) - (ax - qx) * (lz - qz), d2 = (lx - cx) * (qz - cz) - (qx - cx) * (lz - cz), d3 = (lx - ax) * (cz - az) - (cx - ax) * (lz - az);
-        if (!((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))) dach = true; }
-      for (let i = 0; i < nE; i++) { const ia = U[e0 + i * 2], ib = U[e0 + i * 2 + 1], ax = X(ia), az = Z(ia), dx = X(ib) - ax, dz = Z(ib) - az, L2 = dx * dx + dz * dz;
-        if ((az > lz) !== (az + dz > lz) && lx < ax + (lz - az) * dx / dz) innen = !innen;          // Strahltest: innerhalb der Aussenwände (Innenhöfe liegen aussen)
-        if (L2 < 1e-6) continue; const t = clamp(((lx - ax) * dx + (lz - az) * dz) / L2, 0, 1), ex = ax + dx * t, ez = az + dz * t, e = Math.hypot(lx - ex, lz - ez);
-        if (e < d) d = e; if (e < 3.5) { const L = Math.sqrt(L2); kn.push([e, ex + R.x0, ez + R.z0, -dz / L, dx / L]); } }   // die Kanten sind so gerichtet, dass (-dz, dx) nach aussen zeigt
-      if (d > 1e8 || !(dach || innen || d < rand)) continue;
-      if (!best || (innen && !best.innen) || (innen === best.innen && (dach && !best.dach || dach === best.dach && d < best.d))) best = { innen, dach, d, kn }; } }
-  if (best) best.kn.sort((a, b) => a[0] - b[0]);
+// ---------- Häuser beim Platzieren (swissBUILDINGS3D): Die Dachflächen sind verlässlich (lückenlos, mit Vordach bis 0.5 m über die Wand). Die Aussenwand-Kanten
+// bilden dagegen oft keine geschlossenen Ringe (offene Ketten, einzelne Kanten im Haus, selten verkehrte Normale). Darum entscheidet das Dach,
+// die Wände liefern nur Abstände und Wandlinien. Offene Bauten (Flugdach, Perrondach, Markthalle, gedeckte Brücke) zählen nicht als Haus.
+function objIdx(R, ms) {             // Verzeichnis der Häuser einer Region: Lage im Datenblock, Hüllrechteck (lokal), 50-m-Raster; grosse Hallen stehen in jedem berührten Feld
+  const B3 = R.b3; let I = B3.ix; if (I && I.fertig) return I;               // mit ms: höchstens so viele Millisekunden bauen, sonst null (weiter beim nächsten Aufruf)
+  if (!I) I = B3.ix = { P: [], Q: [], g: new Map(), st: null, n: 0, c: 0, b: 0, p: -1, fertig: false, sh: new Map() };
+  const U = B3.U, t0 = performance.now();
+  while (I.c < B3.ch.length) { const C = B3.ch[I.c]; if (I.p < 0) I.p = C.off;
+    while (I.b < C.n) { const p = I.p, nV = U[p + 2], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12; let xa = 65535, xb = 0, za = 65535, zb = 0;
+      for (let i = 0; i < nV; i++) { const vx = U[v0 + i * 3], vz = U[v0 + i * 3 + 2]; if (vx < xa) xa = vx; if (vx > xb) xb = vx; if (vz < za) za = vz; if (vz > zb) zb = vz; }
+      const k = I.P.length, x1 = bx + xa / 10, x2 = bx + xb / 10, z1 = bz + za / 10, z2 = bz + zb / 10; I.P.push(p); I.Q.push(x1, x2, z1, z2);
+      for (let i = Math.floor(x1 / 50); i <= Math.floor(x2 / 50); i++) for (let j = Math.floor(z1 / 50); j <= Math.floor(z2 / 50); j++) { const key = (i + 64) * 4096 + j + 64; let a = I.g.get(key); if (!a) I.g.set(key, a = []); a.push(k); }
+      I.p = v0 + nV * 3 + U[p + 3] * 3 + U[p + 4] * 2 + U[p + 5] * 2; I.b++;
+      if (ms && (I.P.length & 63) === 0 && performance.now() - t0 > ms) return null; }
+    I.c++; I.b = 0; I.p = -1; }
+  I.P = Int32Array.from(I.P); I.Q = Float32Array.from(I.Q); I.st = new Uint32Array(I.P.length); I.fertig = true; return I; }
+function objUm(R, lx, lz, m, f) {    // f(p) für jedes Haus, dessen Hüllrechteck (plus m) den Punkt enthält (lokale Koordinaten); f gibt false zurück = genug
+  const I = objIdx(R), s = ++I.n, Q = I.Q, i1 = Math.floor((lx + m) / 50), j0 = Math.floor((lz - m) / 50), j1 = Math.floor((lz + m) / 50);
+  for (let i = Math.floor((lx - m) / 50); i <= i1; i++) for (let j = j0; j <= j1; j++) { const a = I.g.get((i + 64) * 4096 + j + 64); if (!a) continue;
+    for (const k of a) { if (I.st[k] === s) continue; I.st[k] = s; const q = k * 4; if (lx < Q[q] - m || lx > Q[q + 1] + m || lz < Q[q + 2] - m || lz > Q[q + 3] + m) continue; if (f(I.P[k]) === false) return; } } }
+function objDach(U, p, lx, lz) {     // liegt (lx, lz) im Grundriss einer Dachfläche dieses Hauses (Vordach eingeschlossen)? Gerechnet in Dezimetern ab dem Hausursprung
+  const nV = U[p + 2], nT = U[p + 3], v0 = p + 12, t0 = v0 + nV * 3, x = (lx - (U[p + 6] + U[p + 7] * 65536 - 100000) / 10) * 10, z = (lz - (U[p + 8] + U[p + 9] * 65536 - 100000) / 10) * 10;
+  for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3, ax = U[a], az = U[a + 2], qx = U[b], qz = U[b + 2], cx = U[c], cz = U[c + 2];
+    if ((qx - ax) * (cz - az) === (cx - ax) * (qz - az)) continue;             // senkrechte Fläche
+    const d1 = (x - qx) * (az - qz) - (ax - qx) * (z - qz), d2 = (x - cx) * (qz - cz) - (qx - cx) * (z - cz), d3 = (x - ax) * (cz - az) - (cx - ax) * (z - az);
+    if (!((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))) return true; }
+  return false; }
+function objWandAb(U, p, lx, lz) {   // Abstand (m) zur nächsten Aussenwand-Kante dieses Hauses
+  const nV = U[p + 2], nE = U[p + 4], v0 = p + 12, e0 = v0 + nV * 3 + U[p + 3] * 3, x = (lx - (U[p + 6] + U[p + 7] * 65536 - 100000) / 10) * 10, z = (lz - (U[p + 8] + U[p + 9] * 65536 - 100000) / 10) * 10; let d2 = 1e18;
+  for (let i = 0; i < nE; i++) { const a = v0 + U[e0 + i * 2] * 3, b = v0 + U[e0 + i * 2 + 1] * 3, ax = U[a], az = U[a + 2], dx = U[b] - ax, dz = U[b + 2] - az, L2 = dx * dx + dz * dz; if (!L2) continue;
+    const t = clamp(((x - ax) * dx + (z - az) * dz) / L2, 0, 1), ex = ax + dx * t - x, ez = az + dz * t - z, e = ex * ex + ez * ez; if (e < d2) d2 = e; }
+  return Math.sqrt(d2) / 10; }
+function objInnen(U, p, lx, lz, ie = -1, sgn = 1) {   // innerhalb der Aussenwände dieses Hauses? 16 Strahlen, jeder zählt die erste getroffene Wand: von innen (die Normale zeigt mit
+  // dem Strahl) oder von aussen. Offene Wandketten lassen Strahlen durch (zählen nicht), einzelne verkehrt gerichtete Kanten werden überstimmt. ie/sgn: Kante ie mit Richtung sgn werten.
+  const nV = U[p + 2], nE = U[p + 4], v0 = p + 12, e0 = v0 + nV * 3 + U[p + 3] * 3, x = (lx - (U[p + 6] + U[p + 7] * 65536 - 100000) / 10) * 10, z = (lz - (U[p + 8] + U[p + 9] * 65536 - 100000) / 10) * 10; let vin = 0, vout = 0;
+  for (let k = 0; k < 16; k++) { const w = (k + .5) * Math.PI / 8, rx = Math.cos(w), rz = Math.sin(w); let bt = 1e9, bs = 0;
+    for (let i = 0; i < nE; i++) { const a = v0 + U[e0 + i * 2] * 3, b = v0 + U[e0 + i * 2 + 1] * 3, ax = U[a] - x, az = U[a + 2] - z, dx = U[b] - U[a], dz = U[b + 2] - U[a + 2], den = rx * dz - rz * dx; if (!den) continue;
+      const t = (ax * dz - az * dx) / den; if (t <= 0 || t >= bt) continue; const q = (ax * rz - az * rx) / den; if (q < 0 || q > 1) continue; bt = t; bs = (rz * dx - rx * dz) * (i === ie ? sgn : 1); }
+    if (bt < 1e9) { if (bs > 0) vin++; else vout++; } }
+  return vin > vout; }
+function objImInnern(R, x, z, pe = -1, ie = -1, sgn = 1) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false;      // unter dem Dach und innerhalb der Wände eines geschlossenen Hauses?
+  objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1) && objDach(U, p, lx, lz) && objInnen(U, p, lx, lz, p === pe ? ie : -1, sgn)) { ja = true; return false; } }); return ja; }
+function objGrundFrei(R, m, X, Z, a, pe, ie, sgn) {   // Grundfläche (Ecken, Kantenmitten, Mitte; beim Rund 8 Randpunkte) ausserhalb aller geschlossenen Häuser?
+  const ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => !objImInnern(R, X + u * ca + v * sa, Z - u * sa + v * ca, pe, ie, sgn), b = m.box, r = m.kreis || m.fuss || .3;
+  if (!b && m.kreis) { if (!P(0, 0)) return false; for (let k = 0; k < 8; k++) if (!P(Math.cos(k * Math.PI / 4) * r, Math.sin(k * Math.PI / 4) * r)) return false; return true; }
+  const u0 = b ? b[0] : -r, u1 = b ? b[1] : r, v0 = b ? b[2] : -r, v1 = b ? b[3] : r;
+  for (const u of [u0 + .03, (u0 + u1) / 2, u1 - .03]) for (const v of [v0 + .03, (v0 + v1) / 2, v1 - .03]) if (!P(u, v)) return false;
+  return true; }
+function objHaus(R, x, z, rand) {    // geschlossenes Haus bei (x, z)? { dach, d } oder null
+  // dach: unter dem Dach eines geschlossenen Hauses; d: Abstand zur nächsten Aussenwand der Häuser, deren Dach den Punkt deckt (ohne Dach: aller Häuser bis rand).
+  // null, wenn kein Dach den Punkt deckt und keine Aussenwand näher als rand ist.
+  if (!R.b3) return null; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let dach = false, d = 1e9, dr = 1e9;
+  objUm(R, lx, lz, rand, p => { if (U[p] >> 8 & 1) return; const w = objWandAb(U, p, lx, lz); if (objDach(U, p, lx, lz)) { dach = true; if (w < d) d = w; } else if (w < dr) dr = w; });
+  return dach ? { dach, d } : dr < rand ? { dach, d: dr } : null; }
+const objImHaus = (R, x, z, rand) => !!objHaus(R, x, z, rand);        // unter einem geschlossenen Dach oder näher als rand an einer Aussenwand
+function objUnterDach(R, x, z) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false; objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1) && objDach(U, p, lx, lz)) { ja = true; return false; } }); return ja; }
+function objWaende(R, x, z, r) {     // Aussenwände geschlossener Häuser näher als r: [Abstand, Fusspunkt x, z, Richtung x, z, Haus, Kante, Länge], nächste zuerst
+  const U = R.b3.U, lx = x - R.x0, lz = z - R.z0, W = [];
+  objUm(R, lx, lz, r, p => { if (U[p] >> 8 & 1) return; const nV = U[p + 2], nE = U[p + 4], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, v0 = p + 12, e0 = v0 + nV * 3 + U[p + 3] * 3;
+    for (let i = 0; i < nE; i++) { const a = v0 + U[e0 + i * 2] * 3, b = v0 + U[e0 + i * 2 + 1] * 3, ax = bx + U[a] / 10, az = bz + U[a + 2] / 10, dx = (U[b] - U[a]) / 10, dz = (U[b + 2] - U[a + 2]) / 10, L = Math.hypot(dx, dz); if (L < .05) continue;
+      const ux = dx / L, uz = dz / L, s = clamp((lx - ax) * ux + (lz - az) * uz, 0, L), fx = ax + ux * s, fz = az + uz * s, e = Math.hypot(lx - fx, lz - fz); if (e < r) W.push([e, fx + R.x0, fz + R.z0, ux, uz, p, i, L]); } });
+  return W.sort((a, b) => a[0] - b[0]); }
+function objAnWand(R, x, z, m) {     // Wandbrunnen: mit dem Rücken an eine Hauswand bis 3.5 m vom Punkt, die Längsseite ihr entlang. Bedingungen:
+  // hinter dem Trog steht ein Haus (0.6 m hinter der Wandlinie liegt Dach); vor der Wand ist der Platz frei (weiter als das Vordach, 0.55 m, von der Wand kein geschlossenes Dach);
+  // kein Punkt der Grundfläche liegt innerhalb der Wände eines Hauses (Strahlprüfung, die eigene Wand zählt mit der gewählten Seite).
+  // Beide Seiten jeder Wand werden versucht (die gespeicherte Richtung ist selten verkehrt), dazu Verschiebungen der Wand entlang bis 2 m: so ragt der Trog nicht ins Nachbarhaus
+  // und steht nicht über eine Hausecke hinaus. Brandmauern (Dach auf beiden Seiten), zu enge Gassen und Kanten unter 0.8 m (Treppenstufen schräger Grundrisse) fallen weg.
+  // Antwort { x, z, a } oder null.
+  const b = m && m.box, r = (m && (m.kreis || m.fuss)) || .3, u0 = b ? b[0] : -r, u1 = b ? b[1] : r, v0 = b ? b[2] : -r, v1 = b ? b[3] : r, tf = -v0 + .05;
+  const us = [u0 + .05, u0 + (u1 - u0) * .25, (u0 + u1) / 2, u0 + (u1 - u0) * .75, u1 - .05], vs = [(v0 + v1) / 2, v1 + .2].filter(v => tf + v > .55), ur = [u0 + Math.min(.3, (u1 - u0) / 4), (u0 + u1) / 2, u1 - Math.min(.3, (u1 - u0) / 4)];
+  for (const [, fx, fz, ux, uz, pw, iw] of objWaende(R, x, z, 3.5).filter(w => w[7] >= .8).slice(0, 8)) for (const sg of [1, -1]) { const ax = -uz * sg, az = ux * sg, lx = ux * sg, lz = uz * sg;   // vorne (von der Wand weg), Längsachse
+    for (const dv of [0, -.25, .25, -.5, .5, -.75, .75, -1, 1, -1.25, 1.25, -1.5, 1.5, -1.75, 1.75, -2, 2]) { const cx = fx + ux * dv + ax * tf, cz = fz + uz * dv + az * tf; let ok = true;
+      for (const u of ur) if (!objUnterDach(R, cx + lx * u - ax * (tf + .6), cz + lz * u - az * (tf + .6))) { ok = false; break; }           // Rückwand
+      for (let i = 0; ok && i < us.length; i++) for (const v of vs) if (objUnterDach(R, cx + lx * us[i] + ax * v, cz + lz * us[i] + az * v)) { ok = false; break; }   // vorne frei
+      if (ok && objGrundFrei(R, m || {}, cx, cz, Math.atan2(ax, az), pw, iw, sg)) return { x: cx, z: cz, a: Math.atan2(ax, az) }; } }
+  return null; }
+function objLichte(R, x, z) {        // lichte Höhe unter einem offenen Bau (Flugdach, Perrondach, Markthalle) bei (x, z), sonst Infinity. Dachhöhe wie in b3Build gesetzt.
+  if (!R.b3) return Infinity; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let best = Infinity;
+  objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1)) return;
+    const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10,
+      v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, px = (lx - bx) * 10, pz = (lz - bz) * 10; let y = Infinity;
+    for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3, ax = U[a], az = U[a + 2], qx = U[b] - ax, qz = U[b + 2] - az, cx = U[c] - ax, cz = U[c + 2] - az, det = qx * cz - cx * qz;
+      if (!det) continue; const l1 = ((px - ax) * cz - cx * (pz - az)) / det, l2 = (qx * (pz - az) - (px - ax) * qz) / det; if (l1 < -1e-9 || l2 < -1e-9 || l1 + l2 > 1 + 1e-9) continue;
+      const yy = U[a + 1] + (U[b + 1] - U[a + 1]) * l1 + (U[c + 1] - U[a + 1]) * l2; if (yy < y) y = yy; }
+    if (y === Infinity) return;
+    const SH = objIdx(R).sh; let sh = SH.get(p);                                    // Höhenverschiebung des Baus wie in b3Build, je Bau einmal
+    if (sh === undefined) { let ym = 65535, xa = 65535, xb = 0, za = 65535, zb = 0, gmin = 1e9;
+      for (let i = 0; i < nV; i++) { const q = v0 + i * 3; if (U[q + 1] < ym) ym = U[q + 1]; if (U[q] < xa) xa = U[q]; if (U[q] > xb) xb = U[q]; if (U[q + 2] < za) za = U[q + 2]; if (U[q + 2] > zb) zb = U[q + 2]; }
+      for (let i = 0; i < nE; i += nE > 10 ? 2 : 1) { const a = v0 + U[e0 + i * 2] * 3, g = H(bx + U[a] / 10 + R.x0, bz + U[a + 2] / 10 + R.z0); if (g < gmin) gmin = g; }
+      if (gmin > 1e8) gmin = H(bx + (xa + xb) / 20 + R.x0, bz + (za + zb) / 20 + R.z0);
+      sh = gr ? clamp(gmin - gr, -5, 5) : 0; if (by + ym / 10 + sh < gmin + 2.1) sh = gmin + 2.1 - by - ym / 10; SH.set(p, sh); }
+    const li = by + y / 10 + sh - H(x, z); if (li < best) best = li; });
   return best; }
-const objImHaus = (R, x, z, rand) => !!objHaus(R, x, z, rand);
+function objUfer(R, x, z) {          // wie weit (m) liegt (x, z) in einem Gewässer, nach den genauen Umrissen (die Wassermaske hat 3.9-m-Zellen)? 0 = an Land
+  const P = R.wpolys; if (!P) return 0; const lx = x - R.x0, lz = z - R.z0; let best = 0;
+  if (!R.wbb) R.wbb = P.map(([con]) => { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (const q of con) { if (q.x < xa) xa = q.x; if (q.x > xb) xb = q.x; if (q.y < za) za = q.y; if (q.y > zb) zb = q.y; } return [xa, xb, za, zb]; });
+  for (let k = 0; k < P.length; k++) { const b = R.wbb[k]; if (lx < b[0] || lx > b[1] || lz < b[2] || lz > b[3]) continue; let inn = false, d = 1e9;
+    for (const r of [P[k][0], ...P[k][1]]) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], c = r[i], dx = c.x - a.x, dz = c.y - a.y, L2 = dx * dx + dz * dz || 1, t = clamp(((lx - a.x) * dx + (lz - a.y) * dz) / L2, 0, 1);
+      if ((c.y > lz) !== (a.y > lz) && lx < a.x + (lz - a.y) * dx / dz) inn = !inn; const e = Math.hypot(lx - a.x - dx * t, lz - a.y - dz * t); if (e < d) d = e; }
+    if (inn && d > best) best = d; }
+  return best; }
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);
   const dicht = (x, z) => feld.get(Math.floor(x / 400) + ',' + Math.floor(z / 400)) || 0; R.objF = [];          // objF: Grundflächen [x, z, r] (kein Gras darin)
+  if (R.b3) while (!objIdx(R, 6)) { await tick(); t0 = performance.now(); if (R.dead) return; }                   // Hausverzeichnis für die Dachprüfungen, auch in Häppchen
   for (const o of list) {
     if (performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }       // Zeit nach jedem Objekt prüfen: die Hausprüfung kann in Altstädten einige ms kosten
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
@@ -151,19 +232,26 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
         const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8, nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
         if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
     let wand = null;                                   // OSM-Punkt unter dem Dach eines Hauses: tief drin = Innenraum, nahe der Wand = Wandbrunnen, Fassadenfigur, Uhr, Relief
-    if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs && hs.dach) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar
-    if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen') continue;
+    if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar
+    if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen' && objUfer(R, X, Z) > 2) continue;     // im Wasser; bis 2 m vom Ufer bleibt es (Figuren am Graben, Steine am See)
     const wasser = o.t === 'brunnen' || o.t === 'trinkbrunnen';
     if (wand && !wasser) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }     // an der Fassade: Name in der Ortsanzeige, kein freistehender Körper
-    const m = objTeile(o, rnd); let aw = null;
-    if (wand) { const tf = ((m && (m.box ? Math.max(-m.box[2], m.box[3]) : m.kreis || m.fuss)) || .3) + .05;   // Wandbrunnen: mit dem Rücken an die Hauswand, die Längsseite ihr entlang
-      for (const [, fx, fz, nx, nz] of wand.kn) { for (const sg of [1, -1]) { const nX = fx + sg * nx * tf, nZ = fz + sg * nz * tf, h2 = objHaus(R, nX, nZ, 0);   // nächste Wand zuerst; an einer Brandmauer steht das Nachbarhaus
-          if (h2 && h2.innen) continue; X = nX; Z = nZ; aw = Math.atan2(sg * nx, sg * nz); break; } if (aw != null) break; }
-      if (aw == null) continue; }
+    const li = wand ? Infinity : objLichte(R, X, Z), m = objTeile(o, rnd, li); let aw = null, neu = false;      // neu: Platz verlegt (an die Wand, von der Wand weg)
+    if (wand) { const w = objAnWand(R, X, Z, m); if (!w) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; } X = w.x; Z = w.z; aw = w.a; neu = true; }   // Wandbrunnen: Rücken an die Hauswand, Längsseite ihr entlang; kein Platz: nur der Name
+    if (m && m.hoehe > li - .1) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // passt nicht unter das offene Dach (Relief, Mastfigur): nur der Name
+    let a1 = null;
+    if (!wand && m && (m.box || m.kreis || m.fuss) && R.b3 && !objGrundFrei(R, m, X, Z, a1 = objWinkel(o, X, Z, rnd))) {   // Punkt knapp vor einer Hauswand, der Körper ragt hinein:
+      const w = wasser && !o.ivs && o.q !== 1 ? objAnWand(R, X, Z, m) : null;                  // Brunnen an die Wand; sonst von der Wand weg rücken (bis 1 m), dann drehen
+      if (w) { X = w.x; Z = w.z; aw = w.a; neu = true; }
+      else { let ok = false; const W = objWaende(R, X, Z, 4)[0];
+        if (W) { const ex = X - W[1], ez = Z - W[2], el = Math.hypot(ex, ez) || 1; for (let d = .1; d <= 1.001 && !ok; d += .1) if (objGrundFrei(R, m, X + ex / el * d, Z + ez / el * d, a1)) { X += ex / el * d; Z += ez / el * d; ok = neu = true; } }
+        for (let k = 1; k < 12 && !ok; k++) { const b = a1 + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12; if (objGrundFrei(R, m, X, Z, b)) { a1 = b; ok = true; } }
+        if (!ok) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; } } }       // steckt im Haus (Wandrelief, Nische): nur der Name
+    if (neu && m && m.hoehe > objLichte(R, X, Z) - .1) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // verlegter Platz unter einem niedrigen Vordach: nur der Name
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
     if (wasser) R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
     if (!m) continue;
-    const y = H(X, Z) - .03, a0 = objWinkel(o, X, Z, rnd), a = aw == null ? a0 : aw, ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);
+    const y = (R.wm && regWater(R, X, Z) && objUfer(R, X, Z) > 0 ? Math.max(H(X, Z), rawH(R, X, Z) + .13) : H(X, Z)) - .03, a0 = a1 != null ? a1 : objWinkel(o, X, Z, rnd), a = aw == null ? a0 : aw, ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);   // im Wasser: auf dem Wasserspiegel, nicht am abgesenkten Grund
     const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
     if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper

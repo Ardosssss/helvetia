@@ -1,0 +1,19 @@
+{
+ "gebiet": "gunzwil_neudorf_hand",
+ "hinweis": "Von Hand gepflegte Korrekturen zu gunzwil_neudorf.json (aus der Recherche erzeugt, wird vorher gelesen). Lagen genähert, wo vermerkt.",
+ "objekte": [
+  {
+   "typ": "bank",
+   "name": "Holzbank bei der Wendelinskapelle oberhalb Witwil",
+   "lat": 47.212612,
+   "lon": 8.211149,
+   "lage_genau": true,
+   "naeherung": true,
+   "sicherheit": "mittel",
+   "notiz": "Die Lage aus der Recherche (47.212639/8.211121) lag im Grundriss der Kapelle (swissBUILDINGS3D). Hier 1.5 m vor das Südende der Kapelle gelegt, wie beschrieben «an der Kapellenwand bzw. frei im Gras», «im Windschutz südlich der Kapelle». Lage genähert.",
+   "quellen": [
+    "https://michelnews.ch/news/wendepunkt-bei-sankt-wendelin-aufbruch-in-beromnster"
+   ]
+  }
+ ]
+}

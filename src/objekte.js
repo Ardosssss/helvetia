@@ -19,6 +19,7 @@ function brunnenForm(o) {
   if (f === 'stone_block') return 'stein_block';
   if (f === 'bubbler' || f === 'drinking') return 'trinkbrunnen';
   if (f === 'decorative' || f === 'nozzle' || f === 'splash_pad' || f === 'water_feature') return 'trog_rund';
+  if (f === 'jet_water') return 'fontaene';               // Wasserstrahl: height ist die Strahlhöhe, nicht die eines Brunnenstocks
   return 'trog_rechteck';
 }
 // Teile eines Objekts in seinem eigenen Koordinatensystem (Ursprung am Boden in der Mitte, +x = Längsachse, +z = Vorderseite)
@@ -29,11 +30,15 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
   const Sp = (r, x, y, z, c) => T.push([new THREE.SphereGeometry(r, 8, 6), c, M(x, y, z)]);
   const Ic = (r, x, y, z, c, sx, sy, sz, ry) => T.push([new THREE.IcosahedronGeometry(r, 0), c, M(x, y, z, 0, ry, 0, sx, sy, sz)]);
   const stein = objFarbe(o, '#a7a398'), t = o.t, h = +o.h || 0;
-  let hoehe = 1, fuss = 0, box = null, kreis = 0;  // Höhe (für Kollision); Grundfläche: fuss = halbe Seite eines Quadrats, box = [u0, u1, v0, v1], kreis = Radius (Achteck); 0 = keine Kollision
+  let hoehe = 1, fuss = 0, box = null, kreis = 0, strahl = 0;  // Höhe (für Kollision); strahl: Höhe eines Wasserstrahls (eigenes, durchscheinendes Netz); Grundfläche: fuss = halbe Seite eines Quadrats, box = [u0, u1, v0, v1], kreis = Radius (Achteck); 0 = keine Kollision
   if (t === 'brunnen') {
     const form = brunnenForm(o), c2 = objHex(o.c2), holz = objMaterial(o) === 'wood' || objMaterial(o) === 'holz';
     if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
     else if (form === 'stein_block') { const L = +o.l || 1.1, W = +o.b || .8; B(L, .7, W, 0, .35, 0, stein); B(.3, 1.25, .3, -L / 2 + .15, .62, 0, stein); B(L - .3, .03, W - .2, .12, .66, 0, OBJ_WASSER); Cy(.025, .025, .3, 6, -L / 2 + .42, .95, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1.25; fuss = Math.max(L, W) / 2; }
+    else if (form === 'fontaene') {                  // rundes Becken, darin ein Wasserstrahl (objFontaene); Strahlhöhe nach OSM height (höchstens 12 m), sonst 2.5 m genähert. Im See: nur der Strahl
+      const R = (+o.b || 3) / 2, hb = .5, hj = clamp(h || 2.5, .5, 12);
+      Cy(R, R, hb, 18, 0, hb / 2, 0, stein, 0, 0, true); Cy(R - .1, R - .1, .04, 18, 0, hb - .12, 0, OBJ_WASSER); Cy(R + .04, R + .04, .08, 18, 0, hb, 0, stein, 0, 0, true);
+      hoehe = hb + hj; kreis = R + .04; strahl = hj; }
     else if (form === 'trog_achteck' || form === 'trog_rund' || form === 'schale') {
       const rund = form !== 'trog_achteck', seg = rund ? 18 : 8, R = (+o.b || (rund ? 2.4 : 3.4)) / 2, hb = form === 'schale' ? .5 : .78, y0 = form === 'schale' ? .55 : 0,
         c3 = objHex(o.c3), c4 = objHex(o.c4);                                  // c3: farbig gefasste Säule, c4: Kapitell/Vergoldung
@@ -104,7 +109,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
     for (let k = 0; k < 2; k++) B(L, .1, .03, 0, .64 + k * .16, -.25 - k * .025, holz, 0, -.15);
     hoehe = .95; }
   else return null;
-  return { T, hoehe, fuss, box, kreis };
+  return { T, hoehe, fuss, box, kreis, strahl };
 }
 // Ausrichtung: Brunnen längs der nächsten Strasse, Kreuze und Bildstöcke mit der Vorderseite zur Strasse, gepflegte Richtung (Grad, 0 = Längsachse nach Osten) hat Vorrang
 function objWinkel(o, X, Z, rnd) {
@@ -156,11 +161,28 @@ function objInnen(U, p, lx, lz, ie = -1, sgn = 1) {   // innerhalb der Aussenwä
   return vin > vout; }
 function objImInnern(R, x, z, pe = -1, ie = -1, sgn = 1) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false;      // unter dem Dach und innerhalb der Wände eines geschlossenen Hauses?
   objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1) && objDach(U, p, lx, lz) && objInnen(U, p, lx, lz, p === pe ? ie : -1, sgn)) { ja = true; return false; } }); return ja; }
-function objGrundFrei(R, m, X, Z, a, pe, ie, sgn) {   // Grundfläche (Ecken, Kantenmitten, Mitte; beim Rund 8 Randpunkte) ausserhalb aller geschlossenen Häuser?
-  const ca = Math.cos(a), sa = Math.sin(a), P = (u, v) => !objImInnern(R, X + u * ca + v * sa, Z - u * sa + v * ca, pe, ie, sgn), b = m.box, r = m.kreis || m.fuss || .3;
-  if (!b && m.kreis) { if (!P(0, 0)) return false; for (let k = 0; k < 8; k++) if (!P(Math.cos(k * Math.PI / 4) * r, Math.sin(k * Math.PI / 4) * r)) return false; return true; }
-  const u0 = b ? b[0] : -r, u1 = b ? b[1] : r, v0 = b ? b[2] : -r, v1 = b ? b[3] : r;
-  for (const u of [u0 + .03, (u0 + u1) / 2, u1 - .03]) for (const v of [v0 + .03, (v0 + v1) / 2, v1 - .03]) if (!P(u, v)) return false;
+function objGrundFrei(R, m, X, Z, a, pe, ie, sgn) {   // Grundfläche (um 3 cm eingezogen) ausserhalb aller geschlossenen Häuser? Zwei Prüfungen:
+  // 1) keine Aussenwand schneidet die Grundfläche auf mehr als 5 cm (Hausecken, dünne Mauern zwischen den Rasterpunkten);
+  // 2) kein Punkt eines Rasters von höchstens 0.3 m (beim Rund Mitte und Ringe) liegt im Haus (Dach + Strahlen, für Wandringe mit Lücken; die eigene Wand pe/ie zählt mit der gewählten Seite).
+  const ca = Math.cos(a), sa = Math.sin(a), b = m.box, r = m.kreis || m.fuss || .3, kr = !b && !!m.kreis, S = .3, e = .03, rr = r - e,
+    u0 = (b ? b[0] : -r) + e, u1 = (b ? b[1] : r) - e, v0 = (b ? b[2] : -r) + e, v1 = (b ? b[3] : r) - e,
+    U = R.b3.U, lx = X - R.x0, lz = Z - R.z0, ext = kr ? r : Math.max(Math.hypot(u0, v0), Math.hypot(u1, v0), Math.hypot(u0, v1), Math.hypot(u1, v1));
+  let quer = false;
+  objUm(R, lx, lz, ext, p => { if (U[p] >> 8 & 1) return; const nV = U[p + 2], nE = U[p + 4], q0 = p + 12, e0 = q0 + nV * 3 + U[p + 3] * 3,
+      bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 - lx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 - lz;
+    for (let i = 0; i < nE; i++) { const pa = q0 + U[e0 + i * 2] * 3, pb = q0 + U[e0 + i * 2 + 1] * 3, wx = bx + U[pa] / 10, wz = bz + U[pa + 2] / 10, dx = (U[pb] - U[pa]) / 10, dz = (U[pb + 2] - U[pa + 2]) / 10,
+        au = wx * ca - wz * sa, av = wx * sa + wz * ca, du = dx * ca - dz * sa, dv = dx * sa + dz * ca, L = Math.hypot(du, dv); if (L < .01) continue;   // Kante in Objektkoordinaten
+      let t0 = 0, t1 = 1;
+      if (kr) { const A = L * L, B = au * du + av * dv, D = B * B - A * (au * au + av * av - rr * rr); if (D <= 0) continue; const s = Math.sqrt(D); t0 = Math.max(0, (-B - s) / A); t1 = Math.min(1, (-B + s) / A); }
+      else for (const [q, w] of [[-du, au - u0], [du, u1 - au], [-dv, av - v0], [dv, v1 - av]]) { if (!q) { if (w < 0) { t1 = -1; break; } continue; } const t = w / q; if (q < 0) { if (t > t0) t0 = t; } else if (t < t1) t1 = t; }
+      if ((t1 - t0) * L > .05) { quer = true; return false; } } });
+  if (quer) return false;
+  const P = (u, v) => !objImInnern(R, X + u * ca + v * sa, Z - u * sa + v * ca, pe, ie, sgn);
+  if (kr) { if (!P(0, 0)) return false; const nr = Math.max(1, Math.ceil(rr / S));
+    for (let i = nr; i >= 1; i--) { const q = rr * i / nr, n = Math.max(8, Math.ceil(2 * Math.PI * q / S)); for (let k = 0; k < n; k++) if (!P(Math.cos(k * 2 * Math.PI / n) * q, Math.sin(k * 2 * Math.PI / n) * q)) return false; }
+    return true; }
+  const nu = Math.max(2, Math.ceil((u1 - u0) / S)), nv = Math.max(2, Math.ceil((v1 - v0) / S));
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) if (!P(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv)) return false;
   return true; }
 function objHaus(R, x, z, rand) {    // geschlossenes Haus bei (x, z)? { dach, d } oder null
   // dach: unter dem Dach eines geschlossenen Hauses; d: Abstand zur nächsten Aussenwand der Häuser, deren Dach den Punkt deckt (ohne Dach: aller Häuser bis rand).
@@ -177,7 +199,7 @@ function objWaende(R, x, z, r) {     // Aussenwände geschlossener Häuser nähe
       const ux = dx / L, uz = dz / L, s = clamp((lx - ax) * ux + (lz - az) * uz, 0, L), fx = ax + ux * s, fz = az + uz * s, e = Math.hypot(lx - fx, lz - fz); if (e < r) W.push([e, fx + R.x0, fz + R.z0, ux, uz, p, i, L]); } });
   return W.sort((a, b) => a[0] - b[0]); }
 function objAnWand(R, x, z, m) {     // Wandbrunnen: mit dem Rücken an eine Hauswand bis 3.5 m vom Punkt, die Längsseite ihr entlang. Bedingungen:
-  // hinter dem Trog steht ein Haus (0.6 m hinter der Wandlinie liegt Dach); vor der Wand ist der Platz frei (weiter als das Vordach, 0.55 m, von der Wand kein geschlossenes Dach);
+  // hinter dem Trog steht ein Haus (0.6 m hinter der Wandlinie liegt Dach, bei einer dünnen Mauer 0.25 m); vor der Wand ist der Platz frei (weiter als das Vordach, 0.55 m, von der Wand kein geschlossenes Dach);
   // kein Punkt der Grundfläche liegt innerhalb der Wände eines Hauses (Strahlprüfung, die eigene Wand zählt mit der gewählten Seite).
   // Beide Seiten jeder Wand werden versucht (die gespeicherte Richtung ist selten verkehrt), dazu Verschiebungen der Wand entlang bis 2 m: so ragt der Trog nicht ins Nachbarhaus
   // und steht nicht über eine Hausecke hinaus. Brandmauern (Dach auf beiden Seiten), zu enge Gassen und Kanten unter 0.8 m (Treppenstufen schräger Grundrisse) fallen weg.
@@ -186,7 +208,7 @@ function objAnWand(R, x, z, m) {     // Wandbrunnen: mit dem Rücken an eine Hau
   const us = [u0 + .05, u0 + (u1 - u0) * .25, (u0 + u1) / 2, u0 + (u1 - u0) * .75, u1 - .05], vs = [(v0 + v1) / 2, v1 + .2].filter(v => tf + v > .55), ur = [u0 + Math.min(.3, (u1 - u0) / 4), (u0 + u1) / 2, u1 - Math.min(.3, (u1 - u0) / 4)];
   for (const [, fx, fz, ux, uz, pw, iw] of objWaende(R, x, z, 3.5).filter(w => w[7] >= .8).slice(0, 8)) for (const sg of [1, -1]) { const ax = -uz * sg, az = ux * sg, lx = ux * sg, lz = uz * sg;   // vorne (von der Wand weg), Längsachse
     for (const dv of [0, -.25, .25, -.5, .5, -.75, .75, -1, 1, -1.25, 1.25, -1.5, 1.5, -1.75, 1.75, -2, 2]) { const cx = fx + ux * dv + ax * tf, cz = fz + uz * dv + az * tf; let ok = true;
-      for (const u of ur) if (!objUnterDach(R, cx + lx * u - ax * (tf + .6), cz + lz * u - az * (tf + .6))) { ok = false; break; }           // Rückwand
+      for (const u of ur) if (!objUnterDach(R, cx + lx * u - ax * (tf + .6), cz + lz * u - az * (tf + .6)) && !objUnterDach(R, cx + lx * u - ax * (tf + .25), cz + lz * u - az * (tf + .25))) { ok = false; break; }   // Rückwand (dünne Mauer: Dach nur 0.25 m tief)
       for (let i = 0; ok && i < us.length; i++) for (const v of vs) if (objUnterDach(R, cx + lx * us[i] + ax * v, cz + lz * us[i] + az * v)) { ok = false; break; }   // vorne frei
       if (ok && objGrundFrei(R, m || {}, cx, cz, Math.atan2(ax, az), pw, iw, sg)) return { x: cx, z: cz, a: Math.atan2(ax, az) }; } }
   return null; }
@@ -215,11 +237,30 @@ function objUfer(R, x, z) {          // wie weit (m) liegt (x, z) in einem Gewä
       if ((c.y > lz) !== (a.y > lz) && lx < a.x + (lz - a.y) * dx / dz) inn = !inn; const e = Math.hypot(lx - a.x - dx * t, lz - a.y - dz * t); if (e < d) d = e; }
     if (inn && d > best) best = d; }
   return best; }
+function objWasserY(R, x, z) {       // Höhe der gezeichneten Wasserfläche bei (x, z) (Dreiecke aus c_zone.js, Ecken auf rawH + .08, linear dazwischen), null = keine
+  const T = R.wtri, P = R.wpolys; if (!T || !P) return null; if (!R.wbb) objUfer(R, x, z); const A = T.p, I = T.i, lx = x - R.x0, lz = z - R.z0; let y = null;
+  for (let k = 0; k < P.length; k++) { const b = R.wbb[k]; if (lx < b[0] || lx > b[1] || lz < b[2] || lz > b[3]) continue;
+    for (let t = T.k[k * 2]; t < T.k[k * 2 + 1]; t += 3) { const a = I[t] * 3, q = I[t + 1] * 3, c = I[t + 2] * 3, ax = A[a], az = A[a + 2], qx = A[q] - ax, qz = A[q + 2] - az, cx = A[c] - ax, cz = A[c + 2] - az, det = qx * cz - cx * qz;
+      if (!det) continue; const l1 = ((lx - ax) * cz - cx * (lz - az)) / det, l2 = (qx * (lz - az) - (lx - ax) * qz) / det; if (l1 < -1e-6 || l2 < -1e-6 || l1 + l2 > 1 + 1e-6) continue;
+      const yy = A[a + 1] + (A[q + 1] - A[a + 1]) * l1 + (A[c + 1] - A[a + 1]) * l2; if (y === null || yy > y) y = yy; } }
+  return y; }
+function objWasserA(R, x, z) {       // Fläche (m²) des Gewässers, in dem (x, z) liegt (grösstes, ohne Inseln); 0 = keines
+  const P = R.wpolys; if (!P) return 0; if (!R.wbb) objUfer(R, x, z); const lx = x - R.x0, lz = z - R.z0, F = r => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j].x - r[i].x) * (r[j].y + r[i].y); return Math.abs(s / 2); }; let best = 0;
+  for (let k = 0; k < P.length; k++) { const b = R.wbb[k]; if (lx < b[0] || lx > b[1] || lz < b[2] || lz > b[3]) continue; let inn = false;
+    for (const r of [P[k][0], ...P[k][1]]) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], c = r[i]; if ((c.y > lz) !== (a.y > lz) && lx < a.x + (lz - a.y) * (c.x - a.x) / (c.y - a.y)) inn = !inn; }
+    if (inn) best = Math.max(best, P[k][1].reduce((s, h) => s - F(h), F(P[k][0]))); }
+  return best; }
+let objStrahlMat = null;
+function objFontaene(R, x, y, z, h) {  // Fontäne im See oder Teich: durchscheinender Wasserstrahl ab der Wasserfläche (eigenes Netz, kein Trog, keine Kollision)
+  if (!objStrahlMat) objStrahlMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .8, emissive: 0x667788 });
+  const r = h > 40 ? 4 : clamp(h * .08, .3, 1.5), ms = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10).translate(0, h / 2, 0), objStrahlMat);
+  ms.position.set(x - R.x0, y, z - R.z0); R.g.add(ms); }
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);
   const dicht = (x, z) => feld.get(Math.floor(x / 400) + ',' + Math.floor(z / 400)) || 0; R.objF = [];          // objF: Grundflächen [x, z, r] (kein Gras darin)
   if (R.b3) while (!objIdx(R, 6)) { await tick(); t0 = performance.now(); if (R.dead) return; }                   // Hausverzeichnis für die Dachprüfungen, auch in Häppchen
+  const ufer = (x, z) => R.wm && R.wpolys && [0, 4, -4].some(dx => [0, 4, -4].some(dz => regWater(R, x + dx, z + dz))) ? objUfer(R, x, z) : 0;   // wie weit im Wasser (genaue Umrisse; nur nahe der Wassermaske)
   for (const o of list) {
     if (performance.now() - t0 > 8) { await tick(); t0 = performance.now(); if (R.dead) return; }       // Zeit nach jedem Objekt prüfen: die Hausprüfung kann in Altstädten einige ms kosten
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
@@ -233,10 +274,14 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
         if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
     let wand = null;                                   // OSM-Punkt unter dem Dach eines Hauses: tief drin = Innenraum, nahe der Wand = Wandbrunnen, Fassadenfigur, Uhr, Relief
     if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar
-    if (R.wm && regWater(R, X, Z) && o.t !== 'brunnen' && objUfer(R, X, Z) > 2) continue;     // im Wasser; bis 2 m vom Ufer bleibt es (Figuren am Graben, Steine am See)
+    let uf = ufer(X, Z);
+    if (uf > 2 && o.t !== 'brunnen') continue;                                          // im Wasser; bis 2 m vom Ufer bleibt es (Figuren am Graben, Steine am See)
     const wasser = o.t === 'brunnen' || o.t === 'trinkbrunnen';
-    if (wand && !wasser) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }     // an der Fassade: Name in der Ortsanzeige, kein freistehender Körper
-    const li = wand ? Infinity : objLichte(R, X, Z), m = objTeile(o, rnd, li); let aw = null, neu = false;      // neu: Platz verlegt (an die Wand, von der Wand weg)
+    if (wand && (!wasser || uf > 2)) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }     // an der Fassade: Name in der Ortsanzeige, kein freistehender Körper
+    if (uf > 2) { const fl = objWasserA(R, X, Z);                                       // Brunnen im Gewässer: im See oder Teich (über 1000 m²) und als Wasserstrahl nur die Fontäne, kein Trog
+      if (fl > 1000 || brunnenForm(o) === 'fontaene') { const wy = objWasserY(R, X, Z); if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); R.objW.push({ x: X, z: Z, gross: true });
+        objFontaene(R, X, wy != null ? wy : H(X, Z), Z, +o.h || (fl > 1000 ? 6 : 2.5)); continue; } }      // Strahlhöhe nach OSM height bzw. gepflegter Angabe, sonst genähert
+    const li = wand ? Infinity : objLichte(R, X, Z), m = objTeile(uf > 2 && !o.form ? Object.assign({}, o, { form: 'trog_rund' }) : o, rnd, li); let aw = null, neu = false;   // im Becken (als Wasserfläche gezeichnet): runder Mittelteil; neu: Platz verlegt
     if (wand) { const w = objAnWand(R, X, Z, m); if (!w) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; } X = w.x; Z = w.z; aw = w.a; neu = true; }   // Wandbrunnen: Rücken an die Hauswand, Längsseite ihr entlang; kein Platz: nur der Name
     if (m && m.hoehe > li - .1) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // passt nicht unter das offene Dach (Relief, Mastfigur): nur der Name
     let a1 = null;
@@ -245,19 +290,24 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
       if (typeof o.r !== 'number' && /^(statue|denkmal|gedenkstein|stele|bank|wegkreuz|bildstock)$/.test(o.t) && [vr, vr + .5, vr + 1.25].some(d => objUnterDach(R, X + Math.sin(a1) * d, Z + Math.cos(a1) * d))) {
         const W = objWaende(R, X, Z, 4)[0]; if (W && Math.hypot(X - W[1], Z - W[2]) > .01) a1 = Math.atan2(X - W[1], Z - W[2]); } }        // (die Strasse liegt hinter dem Haus): von der Wand weg
     if (!wand && m && (m.box || m.kreis || m.fuss) && R.b3 && !objGrundFrei(R, m, X, Z, a1)) {   // Punkt knapp vor einer Hauswand, der Körper ragt hinein:
-      const w = wasser && !o.ivs && o.q !== 1 ? objAnWand(R, X, Z, m) : null;                  // Brunnen an die Wand; sonst von der Wand weg rücken (bis 1 m), dann drehen
+      const w = wasser && !o.ivs && o.q !== 1 && uf <= 2 ? objAnWand(R, X, Z, m) : null;       // Brunnen an die Wand; sonst von der Wand weg rücken (bis 1 m), dann drehen
       if (w) { X = w.x; Z = w.z; aw = w.a; neu = true; }
       else { let ok = false; const W = objWaende(R, X, Z, 4)[0];
         if (W) { const ex = X - W[1], ez = Z - W[2], el = Math.hypot(ex, ez) || 1; for (let d = .1; d <= 1.001 && !ok; d += .1) if (objGrundFrei(R, m, X + ex / el * d, Z + ez / el * d, a1)) { X += ex / el * d; Z += ez / el * d; ok = neu = true; } }
         for (let k = 1; k < 12 && !ok; k++) { const b = a1 + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12; if (objGrundFrei(R, m, X, Z, b)) { a1 = b; ok = true; } }
         if (!ok) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; } } }       // steckt im Haus (Wandrelief, Nische): nur der Name
+    if (!wand && m && !(m.box || m.kreis || m.fuss) && R.b3 && objImInnern(R, X, Z)) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // Körper ohne Grundfläche (gepflegte Bank) mitten im Haus: nur der Name
     if (neu && m && m.hoehe > objLichte(R, X, Z) - .1) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // verlegter Platz unter einem niedrigen Vordach: nur der Name
+    if (neu) uf = ufer(X, Z);
+    const wy = uf > 0 ? objWasserY(R, X, Z) : null;                                     // gezeichnete Wasserfläche an der endgültigen Stelle (Ufer: Figuren am Graben, Brunnen im Becken)
+    if (m && wy != null && wy > H(X, Z) && wy - rawH(R, X, Z) > 1.5) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // Wasserfläche hier weit über dem Gelände gezeichnet (Weiher am Fels): Körper versunken oder schwebend, nur der Name
     if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t });
     if (wasser) R.objW.push({ x: X, z: Z, gross: o.t === 'brunnen' && brunnenForm(o) !== 'trinkbrunnen' });
     if (!m) continue;
-    const y = (R.wm && regWater(R, X, Z) && objUfer(R, X, Z) > 0 ? Math.max(H(X, Z), rawH(R, X, Z) + .13) : H(X, Z)) - .03, a0 = a1 != null ? a1 : objWinkel(o, X, Z, rnd), a = aw == null ? a0 : aw, ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);   // im Wasser: auf dem Wasserspiegel, nicht am abgesenkten Grund
+    const y = (wy != null ? Math.max(H(X, Z), wy + .02) : H(X, Z)) - .03, a0 = a1 != null ? a1 : objWinkel(o, X, Z, rnd), a = aw == null ? a0 : aw, ca = Math.cos(a), sa = Math.sin(a), W0 = TM(X - x0, y, Z - z0, 1, 1, 1, 0, a, 0);   // im Wasser: auf der gezeichneten Wasserfläche, nicht am abgesenkten Grund
     const k = Math.floor((X - x0) / 400) + ',' + Math.floor((Z - z0) / 400); let f = felder.get(k); if (!f) felder.set(k, f = { T: [], x: (Math.floor((X - x0) / 400) + .5) * 400 + x0, z: (Math.floor((Z - z0) / 400) + .5) * 400 + z0 });
     for (const p of m.T) { p[2] = W0.clone().multiply(p[2]); f.T.push(p); }
+    if (m.strahl) objFontaene(R, X, y + .38, Z, m.strahl);                              // Wasserstrahl aus dem Becken (Wasserspiegel .38 über dem Boden)
     if (m.fuss || m.box || m.kreis) { const top = y + m.hoehe, P = (u, v) => [X + u * ca + v * sa, Z - u * sa + v * ca], s = m.fuss, b = m.box;      // Kollision: Grundfläche wie der Körper
       const q = b ? [P(b[0], b[2]), P(b[1], b[2]), P(b[1], b[3]), P(b[0], b[3])] : m.kreis ? Array.from({ length: 8 }, (_, k) => P(Math.cos(k * Math.PI / 4) * m.kreis, Math.sin(k * Math.PI / 4) * m.kreis)) : [P(-s, -s), P(s, -s), P(s, s), P(-s, s)];
       q.reverse();                                          // Umlaufsinn wie bei den Gebäuden: aussen bleibt aussen

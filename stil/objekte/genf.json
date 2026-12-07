@@ -1,0 +1,21 @@
+{
+ "gebiet": "genf",
+ "hinweis": "Von Hand gepflegt: Masse von Wahrzeichen, die in OpenStreetMap fehlen.",
+ "objekte": [
+  {
+   "typ": "brunnen",
+   "name": "Jet d'eau",
+   "osm": "n60018172",
+   "lat": 46.20738,
+   "lon": 6.155889,
+   "form": "fontaene",
+   "hoehe": 140,
+   "sicherheit": "hoch",
+   "notiz": "Wasserstrahl 140 m hoch (seit 1951) an der Spitze der Jetée des Eaux-Vives; im Spiel ein durchscheinender Kegel, seine Breite ist genähert",
+   "quellen": [
+    "https://www.aboutswitzerland.eda.admin.ch/en/the-story-of-genevas-jet-deau",
+    "https://www.geneve.ch/jet-eau-geneve"
+   ]
+  }
+ ]
+}

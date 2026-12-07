@@ -149,6 +149,8 @@
    "lon": 8.191982,
    "osm": "n2870556764",
    "form": "trog_rechteck",
+   "richtung": 18,
+   "richtung_quelle": "Pilot Fläcke: Brunnenstock am Westende vor der Hausgrenze 13/15 (Foto fotodok SM181101_266_1721), Trog parallel zur Hausflucht (swissBUILDINGS3D, 18 Grad gegen Osten)",
    "material": "sandstein",
    "quellen": [
     "https://www.fotodok.swiss/wiki/Mittlerer_Fleckenbrunnen",

@@ -827,24 +827,26 @@ function latticeTower(x, y, z, hh) {
 const roadSets = new Set(), GK = (cx, cz) => (cx + 8192) * 16384 + cz + 8192;
 const RC = [C3(0x50545a), C3(0x50545a), C3(0x53575c), C3(0x565a5f), C3(0x5b5f63), C3(0x65686b), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x98968f), WHITE = C3(0xf2f2ec);
 function roadPos(rd, s, out) { const c = rd.cum; let lo = 0, hi = rd.n - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (c[m] <= s) lo = m; else hi = m - 1; } const P = rd.pts, t = clamp((s - c[lo]) / ((c[lo + 1] - c[lo]) || 1), 0, 1); out.x = P[lo * 2] + (P[lo * 2 + 2] - P[lo * 2]) * t; out.z = P[lo * 2 + 1] + (P[lo * 2 + 3] - P[lo * 2 + 1]) * t; out.tx = P[lo * 2 + 2] - P[lo * 2]; out.tz = P[lo * 2 + 3] - P[lo * 2 + 1]; const l = Math.hypot(out.tx, out.tz) || 1; out.tx /= l; out.tz /= l; return out; }
-function makeRoadSet(list, names, ox, oz, urbanAt) {
+function makeRoadSet(list, names, ox, oz, urbanAt, dorf) {                // dorf: Merkmale der Dorfstrassen je Stück (src/strassen.js), sonst null
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);
-  for (const a of list) { const n = (a.length - 6) / 2; if (n < 2) continue; const pts = new Float64Array(n * 2), cum = new Float32Array(n);
+  for (let qa = 0; qa < list.length; qa++) { const a = list[qa], n = (a.length - 6) / 2; if (n < 2) continue; const pts = new Float64Array(n * 2), cum = new Float32Array(n);
     for (let i = 0; i < n; i++) { const x = pts[i * 2] = ox + a[6 + i * 2] / 10, z = pts[i * 2 + 1] = oz + a[7 + i * 2] / 10; cum[i] = i ? cum[i - 1] + Math.hypot(x - pts[i * 2 - 2], z - pts[i * 2 - 1]) : 0; if (x < S.x0) S.x0 = x; if (x > S.x1) S.x1 = x; if (z < S.z0) S.z0 = z; if (z > S.z1) S.z1 = z; }
-    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; S.roads.push(rd);
+    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; if (dorf) dorfMerkmale(rd, dorf.get(qa)); S.roads.push(rd);
     for (const [k, end] of [[rd.k0, 0], [rd.k1, 1]]) { let l = S.nodes.get(k); if (!l) S.nodes.set(k, l = []); l.push({ rd, end }); }
     for (let i = 0; i < n - 1; i++) { const a0 = Math.floor(Math.min(pts[i * 2], pts[i * 2 + 2]) / 40), a1 = Math.floor(Math.max(pts[i * 2], pts[i * 2 + 2]) / 40), b0 = Math.floor(Math.min(pts[i * 2 + 1], pts[i * 2 + 3]) / 40), b1 = Math.floor(Math.max(pts[i * 2 + 1], pts[i * 2 + 3]) / 40); for (let x = a0; x <= a1; x++) for (let z = b0; z <= b1; z++) { const k = GK(x, z); let l = S.rgrid.get(k); if (!l) S.rgrid.set(k, l = []); l.push(rd.ix, i); if (rd.fl & 1) { let q = S.bgrid.get(k); if (!q) S.bgrid.set(k, q = []); q.push(rd.ix, i); } } } }
+  if (dorf) dorfSchnitte(S);
   // Baender: dem Gelaende folgend, Bruecken als gerade Fahrbahn zwischen den Widerlagern
   const chunks = new Map(), layer = k => { let c = chunks.get(k); if (!c) chunks.set(k, c = [0, 1, 2].map(() => ({ pos: [], nor: [], col: [], uv: [], idx: [] }))); return c; }, props = [], t = {};
   const PQ = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, col) => { props.push(ax - ox, ay, az - oz, bx - ox, by, bz - oz, cx - ox, cy, cz - oz, ax - ox, ay, az - oz, cx - ox, cy, cz - oz, dx - ox, dy, dz - oz, col); };
-  for (const rd of S.roads) { const br = rd.fl & 1, Lc = layer(Math.floor(rd.pts[0] / 1000) + ',' + Math.floor(rd.pts[1] / 1000)), ns = Math.max(1, Math.ceil(rd.len / 8)), ext = rd.cls <= 5 && !br ? rd.w * .45 : 0;
+  for (const rd of S.roads) { const br = rd.fl & 1, Lc = layer(Math.floor(rd.pts[0] / 1000) + ',' + Math.floor(rd.pts[1] / 1000)), ns = Math.max(1, Math.ceil(rd.len / (rd.dorf ? 2.5 : 8))), ext = rd.cls <= 5 && !br ? rd.w * .45 : 0;
     const strip = (o, w, lift, c, ex) => { const hw = w / 2, base = o.pos.length / 3; let k = 0;
       for (let q = -1; q <= ns + 1; q++) { if ((q === -1 || q === ns + 1) && !ex) continue; let s = clamp(q, 0, ns) / ns * rd.len; roadPos(rd, clamp(s, .01, rd.len - .01), t); let x = t.x, z = t.z; if (q === -1) { x -= t.tx * ex; z -= t.tz * ex; } if (q === ns + 1) { x += t.tx * ex; z += t.tz * ex; }
         const lx = x - t.tz * hw, lz = z + t.tx * hw, rx = x + t.tz * hw, rz = z - t.tx * hw; let yl, yr; if (br) yl = yr = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + lift + .05; else { yl = H(lx, lz) + lift; yr = H(rx, rz) + lift; }
         o.pos.push(lx - ox, yl, lz - oz, rx - ox, yr, rz - oz); o.nor.push(0, 1, 0, 0, 1, 0); o.col.push(c[0], c[1], c[2], c[0], c[1], c[2]); o.uv.push(lx / 4, lz / 4, rx / 4, rz / 4); if (k) { const b = base + (k - 1) * 2; o.idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } k++; } };
-    if (urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) strip(Lc[0], rd.w + 3.6, .09, SWC, rd.w * .3);
+    if (!rd.dorf && urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) strip(Lc[0], rd.w + 3.6, .09, SWC, rd.w * .3);
     strip(Lc[1], rd.w, .17 - rd.cls * .004, RC[rd.cls], ext);
-    if (rd.cls >= 1 && rd.cls <= 3 && !(rd.fl & 2) && rd.len > 24) { const o = Lc[2]; for (let s = 6; s < rd.len - 6; s += 10) { roadPos(rd, s, t); const k = o.pos.length / 3, hx = t.tx * 1.6, hz = t.tz * 1.6, nx = -t.tz * .09, nz = t.tx * .09, y = (br ? rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .05 : H(t.x, t.z)) + .22; o.pos.push(t.x - hx + nx - ox, y, t.z - hz + nz - oz, t.x - hx - nx - ox, y, t.z - hz - nz - oz, t.x + hx + nx - ox, y, t.z + hz + nz - oz, t.x + hx - nx - ox, y, t.z + hz - nz - oz); for (let q = 0; q < 4; q++) { o.nor.push(0, 1, 0); o.col.push(WHITE[0], WHITE[1], WHITE[2]); o.uv.push(0, 0); } o.idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    if (rd.dorf) dorfZeichnen(rd, Lc, ox, oz);                        // Dorfstrassen: belegte Trottoirs und Markierungen statt der allgemeinen
+    else if (rd.cls >= 1 && rd.cls <= 3 && !(rd.fl & 2) && rd.len > 24) { const o = Lc[2]; for (let s = 6; s < rd.len - 6; s += 10) { roadPos(rd, s, t); const k = o.pos.length / 3, hx = t.tx * 1.6, hz = t.tz * 1.6, nx = -t.tz * .09, nz = t.tx * .09, y = (br ? rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .05 : H(t.x, t.z)) + .22; o.pos.push(t.x - hx + nx - ox, y, t.z - hz + nz - oz, t.x - hx - nx - ox, y, t.z - hz - nz - oz, t.x + hx + nx - ox, y, t.z + hz + nz - oz, t.x + hx - nx - ox, y, t.z + hz - nz - oz); for (let q = 0; q < 4; q++) { o.nor.push(0, 1, 0); o.col.push(WHITE[0], WHITE[1], WHITE[2]); o.uv.push(0, 0); } o.idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
     if (br && rd.len > 6) { const hw = rd.w / 2 + .15, cov = rd.fl & 4 && rd.cls >= 6;      // Gelaender, Fahrbahnplatte, Pfeiler; gedeckte Holzbruecke mit Dach
       for (let q = 0; q < ns; q++) { const s0 = q / ns * rd.len, s1 = (q + 1) / ns * rd.len; roadPos(rd, s0 + .01, t); const x1 = t.x, z1 = t.z, nx = -t.tz * hw, nz = t.tx * hw; roadPos(rd, s1 - .01, t); const x2 = t.x, z2 = t.z, ya = rd.y0 + (rd.y1 - rd.y0) * s0 / rd.len + .2, yb = rd.y0 + (rd.y1 - rd.y0) * s1 / rd.len + .2, pc = cov ? 0x7a5636 : 0x9a9c9a;
         for (const sg of [1, -1]) { const wx = nx * sg, wz = nz * sg; PQ(x1 + wx, ya - .7, z1 + wz, x2 + wx, yb - .7, z2 + wz, x2 + wx, yb + 1.05, z2 + wz, x1 + wx, ya + 1.05, z1 + wz, pc);
@@ -887,7 +889,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
 const obucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = { pos: [], nor: [], uv: [], col: [], idx: [] }); return o; };
 async function buildRegion(R, d, b3, tr, ob) {
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
-  R.dem = decodeDem(d.dem); if (tr) trInit(R, tr);
+  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr) trInit(R, tr);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
   const M = coarse ? 1024 : 2048, sc = M / REG, mc = document.createElement('canvas'); mc.width = mc.height = M; const mg = mc.getContext('2d', { willReadFrequently: true }); mg.fillStyle = '#f00'; const wpolys = [];
   for (const w of d.water) { const mk = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new THREE.Vector2(a[i] / 10, a[i + 1] / 10)); return o; }, con = mk(w.o), holes = (w.h || []).map(mk).filter(h => h.length > 2); if (con.length < 3) continue; wpolys.push([con, holes]);
@@ -898,7 +900,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   R.hc = hc; _lr = null; await tick();
   /* Strassen */
   const towns = PLACES.filter(p => p.kind !== 'village' && p.x > x0 - 2500 && p.x < x0 + REG + 2500 && p.z > z0 - 2500 && p.z < z0 + REG + 2500);
-  R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null); R.far.push(...R.set.far); await tick();
+  R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null, dorfStrassen(R)); R.far.push(...R.set.far); dorfZusaetze(R); await tick();
   /* Gebaeude */
   const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); if (b3) b3Init(R, b3);
   const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
@@ -961,7 +963,7 @@ async function buildRegion(R, d, b3, tr, ob) {
     R.wtri = { p: g.attributes.position.array, i: g.index.array, k: wk }; }    /* gezeichnete Wasserfläche (Dreiecke je Umriss k: i[k*2]..i[k*2+1]): Kleinobjekte am Ufer stehen auf ihr (src/objekte.js) */
   /* Der Jet d'eau kommt aus den Kleinobjekten (o/, OSM-Punkt im See, src/objekte.js): der frühere Kegel hier stand an der Haltestelle «Petit Train Jet d'Eau», 226 m daneben an Land */
   /* parkierte Fahrzeuge */
-  const cand = R.set.roads.filter(rd => rd.cls === 4 && !(rd.fl & 1) && rd.len > 34), want = clamp(cand.length / 28 | 0, 4, coarse ? 30 : 70), t = {};
+  const cand = R.set.roads.filter(rd => rd.cls === 4 && !(rd.fl & 1) && rd.len > 34 && !(rd.dorf && rd.w < 5)), want = clamp(cand.length / 28 | 0, 4, coarse ? 30 : 70), t = {};      // schmale Dorfstrassen (unter 5 m): niemand parkiert darauf
   for (let k = 0; k < want * 4 && R.parked.length < want && cand.length; k++) { const rd = cand[r() * cand.length | 0], s = 8 + r() * (rd.len - 16); roadPos(rd, s, t); const side = r() < .5 ? 1 : -1, off = rd.w / 2 - 1.15, x = t.x - t.tz * off * side, z = t.z + t.tx * off * side;
     if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .5 ? 'sedan' : q < .74 ? 'suv' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
   /* Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine ... (src/objekte.js) */
@@ -1097,6 +1099,62 @@ function initPortals(list) { PORTALS = []; for (const t of list) { const a = { x
   const g = merge([box(11, 7, 1.2, 0, 3.5, -.6, 0x6f7275), box(8.4, 5.4, .4, 0, 2.7, .12, 0x0b0d0f)]); for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(g, zPropMat); m.visible = false; scene.add(m); portalMeshes.push(m); } }
 function portalsNear(x, z, r) { const out = []; for (let cx = Math.floor((x - r) / 500); cx <= Math.floor((x + r) / 500); cx++) for (let cz = Math.floor((z - r) / 500); cz <= Math.floor((z + r) / 500); cz++) { const l = portalGrid.get(GK(cx, cz)); if (l) for (const p of l) if (Math.hypot(p.x - x, p.z - z) < r) out.push(p); } return out; }
 function updPortalMeshes(px, pz) { const near = portalsNear(px, pz, 1500).sort((a, b) => Math.hypot(a.x - px, a.z - pz) - Math.hypot(b.x - px, b.z - pz)); portalMeshes.forEach((m, i) => { const p = near[i]; m.visible = !!p; if (p) { m.position.set(p.x - Math.sin(p.out) * 3, H(p.x, p.z) - .3, p.z - Math.cos(p.out) * 3); m.rotation.y = p.out; } }); }
+/* ============================================================ Dorfstrassen Beromünster, Gunzwil, Neudorf, Hildisrieden (Kanton Luzern)
+   Belegte Angaben aus strassen/dorf.json (pipeline/strassen_dorf.py; Quellen OpenStreetMap, swissTLM3D, swissALTI3D, SWISSIMAGE – strassen/QUELLEN.md):
+   Breite je Strassenstück, Trottoirs je Seite mit Randstein, Mittel-, Rand- und Velostreifen, gelbe Fussgängerstreifen, getrennt erfasste Trottoirs,
+   der befestigte Strassenraum der Fläcke und das Gelände an den Strassen (25-m-Gitter an swissALTI3D angeglichen).
+   Fehlt die Datei (z. B. im Artifact), bleibt alles wie bisher. Die Regionsdaten r/*.json werden nicht verändert. */
+let DORF = null;
+const dorfBereit = (typeof fetch === 'function' ? fetch('strassen/dorf.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { DORF = d && d.v === 1 ? d : null; return DORF; });
+const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x9c9a94), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x63676c);
+// Gelände: Gitterpunkte (global i, j) um dh anheben/absenken, bevor R.hc entsteht; Randpunkte gehören zwei Regionen und werden in beiden gesetzt
+function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
+  for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }
+  return n; }
+// Merkmale der Strassenstücke einer Region: Stück q -> [q, k0, k1, Breite, Trottoir l, r, Mitte, Rand, Velo l, r, Fläcke]
+function dorfStrassen(R) { const L = DORF && DORF.roads[R.ix + '_' + R.iz]; return L ? new Map(L.map(a => [a[0], a])) : null; }
+function dorfMerkmale(rd, a) { if (!a || a[1] !== rd.k0 || a[2] !== rd.k1) return;                     // nur wenn das Stück noch dasselbe ist
+  rd.w = a[3]; rd.sw = [a[4], a[5]]; rd.mitte = a[6]; rd.rand = a[7]; rd.velo = [a[8], a[9]]; rd.flaecke = a[10]; rd.dorf = true; }
+// Trottoirs und Linien enden vor Kreuzungen: um die halbe Breite der anderen Strassen plus Rundung
+function dorfSchnitte(S) { for (const l of S.nodes.values()) { if (l.length < 3) continue; for (const e of l) { let m = 0; for (const o of l) if (o.rd !== e.rd) m = Math.max(m, o.rd.w / 2 + Math.max(o.rd.sw ? Math.max(o.rd.sw[0], o.rd.sw[1]) : 0, 0)); e.rd['cut' + e.end] = m + 1.2; } } }
+// Band zwischen den Querabständen a..b (positiv = rechte Seite in Fahrrichtung), entlang s0..s1, dem Gelände folgend
+function dorfBand(o, rd, a, b, lift, c, s0, s1, ox, oz, t) { if (s1 - s0 < .3) return; const n = Math.max(1, Math.ceil((s1 - s0) / 2.5)), base = o.pos.length / 3;
+  for (let k = 0; k <= n; k++) { const s = s0 + (s1 - s0) * k / n; roadPos(rd, clamp(s, .01, rd.len - .01), t); const nx = -t.tz, nz = t.tx;
+    for (const q of [b, a]) { const x = t.x + nx * q, z = t.z + nz * q; o.pos.push(x - ox, H(x, z) + lift, z - oz); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); }
+    if (k) { const p = base + (k - 1) * 2; o.idx.push(p, p + 2, p + 1, p + 1, p + 2, p + 3); } } }
+// Randstein: senkrechte Fläche bei Querabstand q von der Fahrbahn bis zur Trottoirhöhe
+function dorfKante(o, rd, q, y0, y1, c, s0, s1, ox, oz, t) { if (s1 - s0 < .3) return; const n = Math.max(1, Math.ceil((s1 - s0) / 2.5)), base = o.pos.length / 3, sg = q > 0 ? -1 : 1;
+  for (let k = 0; k <= n; k++) { const s = s0 + (s1 - s0) * k / n; roadPos(rd, clamp(s, .01, rd.len - .01), t); const x = t.x - t.tz * q, z = t.z + t.tx * q, h = H(x, z);
+    o.pos.push(x - ox, h + y0, z - oz, x - ox, h + y1, z - oz); for (let i = 0; i < 2; i++) { o.nor.push(-t.tz * sg, 0, t.tx * sg); o.col.push(c[0], c[1], c[2]); o.uv.push(s / 4, i * .1); }
+    if (k) { const p = base + (k - 1) * 2; o.idx.push(p, p + 1, p + 2, p + 1, p + 3, p + 2, p, p + 2, p + 1, p + 1, p + 2, p + 3); } } }   // beidseitig sichtbar
+// Strich-Markierung (weiss oder gelb) bei Querabstand q: Strich d, Lücke g, Breite b
+function dorfStriche(o, rd, q, d, g, b, c, s0, s1, ox, oz, t) { for (let s = s0; s + d <= s1; s += d + g) dorfBand(o, rd, q - b / 2, q + b / 2, .2 - rd.cls * .004 + .04, c, s, s + d, ox, oz, t); }
+// alles, was ein Dorfstrassenstück zusätzlich zur Fahrbahn zeichnet (Lc: Schichten der Region: 0 Trottoir/Platz, 1 Fahrbahn, 2 Markierung)
+function dorfZeichnen(rd, Lc, ox, oz) { const t = {}, w = rd.w, hw = w / 2, lift = .17 - rd.cls * .004, c0 = rd.cut0 || 0, c1 = rd.len - (rd.cut1 || 0);
+  for (const [i, sg] of [[0, -1], [1, 1]]) { const sw = rd.sw[i]; if (!(sw > 0) || rd.fl & 1) continue;       // Trottoir (links = negative Querabstände), Randstein zur Fahrbahn
+    dorfBand(Lc[0], rd, sg > 0 ? hw : -hw - sw, sg > 0 ? hw + sw : -hw, lift + DORF_KERB, DORF_TROTT, c0, c1, ox, oz, t); dorfKante(Lc[0], rd, sg * hw, lift - .05, lift + DORF_KERB, DORF_STEIN, c0, c1, ox, oz, t); }
+  if (rd.mitte && !(rd.fl & 2) && !(rd.fl & 1)) dorfStriche(Lc[2], rd, 0, 3, 6, .12, WHITE, c0 + 1.5, c1 - 1.5, ox, oz, t);   // Leitlinie 3 m / 6 m (Orthofoto)
+  if (rd.rand) for (const sg of [-1, 1]) dorfBand(Lc[2], rd, sg * (hw - .3) - .06, sg * (hw - .3) + .06, lift + .045, WHITE, c0, c1, ox, oz, t);   // Randlinien ausserorts
+  for (const [i, sg] of [[0, -1], [1, 1]]) if (rd.velo[i] && w > 4.5) dorfStriche(Lc[2], rd, sg * (hw - 1.4), 3, 3, .12, DORF_GELB, c0 + 1, c1 - 1, ox, oz, t);   // Velostreifen gelb
+  if (rd.flaecke) for (const sg of [-1, 1]) dorfStriche(Lc[2], rd, sg * (hw - .1), 1.5, 1.5, .12, WHITE, c0, c1, ox, oz, t); }   // Fläcke: unterbrochene Fahrbahnränder (Orthofoto)
+// Zusätze einer Region: Fussgängerstreifen, getrennte Trottoirs, Strassenraum der Fläcke (jeweils der Region, in der ihr erster Punkt liegt)
+function dorfZusaetze(R) { if (!DORF) return; const x0 = R.x0, z0 = R.z0, inR = (x, z) => x >= x0 && x < x0 + REG && z >= z0 && z < z0 + REG;
+  const L = [0, 1].map(() => ({ pos: [], nor: [], col: [], uv: [], idx: [] })), V = (o, x, y, z, c) => { o.pos.push(x - x0, y, z - z0); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); return o.pos.length / 3 - 1; };
+  for (const [x, z, dx, dz, w] of DORF.zebra) { if (!inR(x, z)) continue; const nx = -dz, nz = dx;                  // gelbe Balken 0.5 m, Abstand 0.5 m, 4 m lang (genähert)
+    for (let q = -w / 2 + .45; q <= w / 2 - .45 + 1e-6; q += 1) { const a = [], cx = x + nx * q, cz = z + nz * q;
+      for (const [u, v] of [[-2, -.25], [2, -.25], [2, .25], [-2, .25]]) { const px = cx + dx * u + nx * v, pz = cz + dz * u + nz * v; a.push(V(L[1], px, H(px, pz) + .215, pz, DORF_GELB)); }
+      L[1].idx.push(a[0], a[2], a[1], a[0], a[3], a[2]); } }
+  for (const T of DORF.trottoir) { if (!inR(T[2], T[3])) continue; const w = T[0] / 2, n = (T.length - 2) / 2, P = k => [T[2 + k * 2], T[3 + k * 2]];
+    for (let k = 0; k < n - 1; k++) { const [ax, az] = P(k), [bx, bz] = P(k + 1), l = Math.hypot(bx - ax, bz - az); if (l < .05) continue; const ux = (bx - ax) / l, uz = (bz - az) / l, m = Math.ceil(l / 4), base = L[0].pos.length / 3;
+      for (let i = 0; i <= m; i++) { const x = ax + (bx - ax) * i / m, z = az + (bz - az) * i / m; V(L[0], x - uz * w, H(x - uz * w, z + ux * w) + .14, z + ux * w, DORF_TROTT); V(L[0], x + uz * w, H(x + uz * w, z - ux * w) + .14, z - ux * w, DORF_TROTT);
+        if (i) { const p = base + (i - 1) * 2; L[0].idx.push(p, p + 2, p + 1, p + 1, p + 2, p + 3); } } } }
+  for (const F of DORF.flaechen) { if (!inR(F[0], F[1])) continue; const con = []; for (let k = 0; k < F.length; k += 2) con.push(new THREE.Vector2(F[k], F[k + 1]));
+    let tris; try { tris = THREE.ShapeUtils.triangulateShape(con, []); } catch (e) { continue; }
+    const fein = (a, b, c, d) => { const l = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1]));     // auf <= 3 m teilen, damit die Fläche dem Gelände folgt
+      if (l <= 3 || d > 7) { const ids = [a, b, c].map(p => V(L[0], p[0], H(p[0], p[1]) + .1, p[1], DORF_PLATZ)); const cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (cr < 0) L[0].idx.push(ids[0], ids[1], ids[2]); else L[0].idx.push(ids[0], ids[2], ids[1]); return; }
+      const ab = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], bc = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], ca = [(c[0] + a[0]) / 2, (c[1] + a[1]) / 2]; fein(a, ab, ca, d + 1); fein(ab, b, bc, d + 1); fein(ca, bc, c, d + 1); fein(ab, bc, ca, d + 1); };
+    for (const t of tris) fein([con[t[0]].x, con[t[0]].y], [con[t[1]].x, con[t[1]].y], [con[t[2]].x, con[t[2]].y], 0); }
+  L.forEach((o, i) => { if (!o.idx.length) return; const m = new THREE.Mesh(geo({ position: o.pos, normal: o.nor, color: o.col, uv: o.uv }, o.idx), zRoadMat[i ? 2 : 0]); m.receiveShadow = true; m.frustumCulled = false; R.g.add(m); }); }
 /* ============================================================ Kleinobjekte im Ortsbild: Brunnen, Skulpturen, Statuen, Denkmäler, Gedenksteine, Findlinge,
    Wegkreuze, Bildstöcke, Grenz- und Meilensteine, Fahnenmasten, Uhren, Obelisken, Säulen, Stelen, Wasserräder.
    Daten: o/{ix}_{iz}.json, erzeugt von pipeline/objekte.py aus OpenStreetMap und ergänzt durch stil/objekte/*.json (Form, Masse, Farben, Namen).
@@ -1365,11 +1423,11 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
-        ab = hit.rd.w / 2 + (hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4);       // im Ort hinter Trottoir und Fussgängerspur
+        ab = hit.rd.w / 2 + Math.max(hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0);       // im Ort hinter Trottoir und Fussgängerspur (Dorfstrassen: belegtes Trottoir)
       X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || objImHaus(R, X, Z, .6) || (R.wm && regWater(R, X, Z))) continue; }
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
-        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8, nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
+        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + Math.max(1.8, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0), nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
         if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
     let wand = null;                                   // OSM-Punkt unter dem Dach eines Hauses: tief drin = Innenraum, nahe der Wand = Wandbrunnen, Fassadenfigur, Uhr, Relief
     if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar
@@ -2312,7 +2370,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
-    if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + ((ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;

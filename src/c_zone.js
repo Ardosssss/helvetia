@@ -110,24 +110,26 @@ function latticeTower(x, y, z, hh) {
 const roadSets = new Set(), GK = (cx, cz) => (cx + 8192) * 16384 + cz + 8192;
 const RC = [C3(0x50545a), C3(0x50545a), C3(0x53575c), C3(0x565a5f), C3(0x5b5f63), C3(0x65686b), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x98968f), WHITE = C3(0xf2f2ec);
 function roadPos(rd, s, out) { const c = rd.cum; let lo = 0, hi = rd.n - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (c[m] <= s) lo = m; else hi = m - 1; } const P = rd.pts, t = clamp((s - c[lo]) / ((c[lo + 1] - c[lo]) || 1), 0, 1); out.x = P[lo * 2] + (P[lo * 2 + 2] - P[lo * 2]) * t; out.z = P[lo * 2 + 1] + (P[lo * 2 + 3] - P[lo * 2 + 1]) * t; out.tx = P[lo * 2 + 2] - P[lo * 2]; out.tz = P[lo * 2 + 3] - P[lo * 2 + 1]; const l = Math.hypot(out.tx, out.tz) || 1; out.tx /= l; out.tz /= l; return out; }
-function makeRoadSet(list, names, ox, oz, urbanAt) {
+function makeRoadSet(list, names, ox, oz, urbanAt, dorf) {                // dorf: Merkmale der Dorfstrassen je Stück (src/strassen.js), sonst null
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);
-  for (const a of list) { const n = (a.length - 6) / 2; if (n < 2) continue; const pts = new Float64Array(n * 2), cum = new Float32Array(n);
+  for (let qa = 0; qa < list.length; qa++) { const a = list[qa], n = (a.length - 6) / 2; if (n < 2) continue; const pts = new Float64Array(n * 2), cum = new Float32Array(n);
     for (let i = 0; i < n; i++) { const x = pts[i * 2] = ox + a[6 + i * 2] / 10, z = pts[i * 2 + 1] = oz + a[7 + i * 2] / 10; cum[i] = i ? cum[i - 1] + Math.hypot(x - pts[i * 2 - 2], z - pts[i * 2 - 1]) : 0; if (x < S.x0) S.x0 = x; if (x > S.x1) S.x1 = x; if (z < S.z0) S.z0 = z; if (z > S.z1) S.z1 = z; }
-    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; S.roads.push(rd);
+    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; if (dorf) dorfMerkmale(rd, dorf.get(qa)); S.roads.push(rd);
     for (const [k, end] of [[rd.k0, 0], [rd.k1, 1]]) { let l = S.nodes.get(k); if (!l) S.nodes.set(k, l = []); l.push({ rd, end }); }
     for (let i = 0; i < n - 1; i++) { const a0 = Math.floor(Math.min(pts[i * 2], pts[i * 2 + 2]) / 40), a1 = Math.floor(Math.max(pts[i * 2], pts[i * 2 + 2]) / 40), b0 = Math.floor(Math.min(pts[i * 2 + 1], pts[i * 2 + 3]) / 40), b1 = Math.floor(Math.max(pts[i * 2 + 1], pts[i * 2 + 3]) / 40); for (let x = a0; x <= a1; x++) for (let z = b0; z <= b1; z++) { const k = GK(x, z); let l = S.rgrid.get(k); if (!l) S.rgrid.set(k, l = []); l.push(rd.ix, i); if (rd.fl & 1) { let q = S.bgrid.get(k); if (!q) S.bgrid.set(k, q = []); q.push(rd.ix, i); } } } }
+  if (dorf) dorfSchnitte(S);
   // Baender: dem Gelaende folgend, Bruecken als gerade Fahrbahn zwischen den Widerlagern
   const chunks = new Map(), layer = k => { let c = chunks.get(k); if (!c) chunks.set(k, c = [0, 1, 2].map(() => ({ pos: [], nor: [], col: [], uv: [], idx: [] }))); return c; }, props = [], t = {};
   const PQ = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, col) => { props.push(ax - ox, ay, az - oz, bx - ox, by, bz - oz, cx - ox, cy, cz - oz, ax - ox, ay, az - oz, cx - ox, cy, cz - oz, dx - ox, dy, dz - oz, col); };
-  for (const rd of S.roads) { const br = rd.fl & 1, Lc = layer(Math.floor(rd.pts[0] / 1000) + ',' + Math.floor(rd.pts[1] / 1000)), ns = Math.max(1, Math.ceil(rd.len / 8)), ext = rd.cls <= 5 && !br ? rd.w * .45 : 0;
+  for (const rd of S.roads) { const br = rd.fl & 1, Lc = layer(Math.floor(rd.pts[0] / 1000) + ',' + Math.floor(rd.pts[1] / 1000)), ns = Math.max(1, Math.ceil(rd.len / (rd.dorf ? 2.5 : 8))), ext = rd.cls <= 5 && !br ? rd.w * .45 : 0;
     const strip = (o, w, lift, c, ex) => { const hw = w / 2, base = o.pos.length / 3; let k = 0;
       for (let q = -1; q <= ns + 1; q++) { if ((q === -1 || q === ns + 1) && !ex) continue; let s = clamp(q, 0, ns) / ns * rd.len; roadPos(rd, clamp(s, .01, rd.len - .01), t); let x = t.x, z = t.z; if (q === -1) { x -= t.tx * ex; z -= t.tz * ex; } if (q === ns + 1) { x += t.tx * ex; z += t.tz * ex; }
         const lx = x - t.tz * hw, lz = z + t.tx * hw, rx = x + t.tz * hw, rz = z - t.tx * hw; let yl, yr; if (br) yl = yr = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + lift + .05; else { yl = H(lx, lz) + lift; yr = H(rx, rz) + lift; }
         o.pos.push(lx - ox, yl, lz - oz, rx - ox, yr, rz - oz); o.nor.push(0, 1, 0, 0, 1, 0); o.col.push(c[0], c[1], c[2], c[0], c[1], c[2]); o.uv.push(lx / 4, lz / 4, rx / 4, rz / 4); if (k) { const b = base + (k - 1) * 2; o.idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } k++; } };
-    if (urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) strip(Lc[0], rd.w + 3.6, .09, SWC, rd.w * .3);
+    if (!rd.dorf && urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) strip(Lc[0], rd.w + 3.6, .09, SWC, rd.w * .3);
     strip(Lc[1], rd.w, .17 - rd.cls * .004, RC[rd.cls], ext);
-    if (rd.cls >= 1 && rd.cls <= 3 && !(rd.fl & 2) && rd.len > 24) { const o = Lc[2]; for (let s = 6; s < rd.len - 6; s += 10) { roadPos(rd, s, t); const k = o.pos.length / 3, hx = t.tx * 1.6, hz = t.tz * 1.6, nx = -t.tz * .09, nz = t.tx * .09, y = (br ? rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .05 : H(t.x, t.z)) + .22; o.pos.push(t.x - hx + nx - ox, y, t.z - hz + nz - oz, t.x - hx - nx - ox, y, t.z - hz - nz - oz, t.x + hx + nx - ox, y, t.z + hz + nz - oz, t.x + hx - nx - ox, y, t.z + hz - nz - oz); for (let q = 0; q < 4; q++) { o.nor.push(0, 1, 0); o.col.push(WHITE[0], WHITE[1], WHITE[2]); o.uv.push(0, 0); } o.idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+    if (rd.dorf) dorfZeichnen(rd, Lc, ox, oz);                        // Dorfstrassen: belegte Trottoirs und Markierungen statt der allgemeinen
+    else if (rd.cls >= 1 && rd.cls <= 3 && !(rd.fl & 2) && rd.len > 24) { const o = Lc[2]; for (let s = 6; s < rd.len - 6; s += 10) { roadPos(rd, s, t); const k = o.pos.length / 3, hx = t.tx * 1.6, hz = t.tz * 1.6, nx = -t.tz * .09, nz = t.tx * .09, y = (br ? rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .05 : H(t.x, t.z)) + .22; o.pos.push(t.x - hx + nx - ox, y, t.z - hz + nz - oz, t.x - hx - nx - ox, y, t.z - hz - nz - oz, t.x + hx + nx - ox, y, t.z + hz + nz - oz, t.x + hx - nx - ox, y, t.z + hz - nz - oz); for (let q = 0; q < 4; q++) { o.nor.push(0, 1, 0); o.col.push(WHITE[0], WHITE[1], WHITE[2]); o.uv.push(0, 0); } o.idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
     if (br && rd.len > 6) { const hw = rd.w / 2 + .15, cov = rd.fl & 4 && rd.cls >= 6;      // Gelaender, Fahrbahnplatte, Pfeiler; gedeckte Holzbruecke mit Dach
       for (let q = 0; q < ns; q++) { const s0 = q / ns * rd.len, s1 = (q + 1) / ns * rd.len; roadPos(rd, s0 + .01, t); const x1 = t.x, z1 = t.z, nx = -t.tz * hw, nz = t.tx * hw; roadPos(rd, s1 - .01, t); const x2 = t.x, z2 = t.z, ya = rd.y0 + (rd.y1 - rd.y0) * s0 / rd.len + .2, yb = rd.y0 + (rd.y1 - rd.y0) * s1 / rd.len + .2, pc = cov ? 0x7a5636 : 0x9a9c9a;
         for (const sg of [1, -1]) { const wx = nx * sg, wz = nz * sg; PQ(x1 + wx, ya - .7, z1 + wz, x2 + wx, yb - .7, z2 + wz, x2 + wx, yb + 1.05, z2 + wz, x1 + wx, ya + 1.05, z1 + wz, pc);
@@ -170,7 +172,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
 const obucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = { pos: [], nor: [], uv: [], col: [], idx: [] }); return o; };
 async function buildRegion(R, d, b3, tr, ob) {
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
-  R.dem = decodeDem(d.dem); if (tr) trInit(R, tr);
+  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr) trInit(R, tr);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
   const M = coarse ? 1024 : 2048, sc = M / REG, mc = document.createElement('canvas'); mc.width = mc.height = M; const mg = mc.getContext('2d', { willReadFrequently: true }); mg.fillStyle = '#f00'; const wpolys = [];
   for (const w of d.water) { const mk = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new THREE.Vector2(a[i] / 10, a[i + 1] / 10)); return o; }, con = mk(w.o), holes = (w.h || []).map(mk).filter(h => h.length > 2); if (con.length < 3) continue; wpolys.push([con, holes]);
@@ -181,7 +183,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   R.hc = hc; _lr = null; await tick();
   /* Strassen */
   const towns = PLACES.filter(p => p.kind !== 'village' && p.x > x0 - 2500 && p.x < x0 + REG + 2500 && p.z > z0 - 2500 && p.z < z0 + REG + 2500);
-  R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null); R.far.push(...R.set.far); await tick();
+  R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null, dorfStrassen(R)); R.far.push(...R.set.far); dorfZusaetze(R); await tick();
   /* Gebaeude */
   const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); if (b3) b3Init(R, b3);
   const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
@@ -244,7 +246,7 @@ async function buildRegion(R, d, b3, tr, ob) {
     R.wtri = { p: g.attributes.position.array, i: g.index.array, k: wk }; }    /* gezeichnete Wasserfläche (Dreiecke je Umriss k: i[k*2]..i[k*2+1]): Kleinobjekte am Ufer stehen auf ihr (src/objekte.js) */
   /* Der Jet d'eau kommt aus den Kleinobjekten (o/, OSM-Punkt im See, src/objekte.js): der frühere Kegel hier stand an der Haltestelle «Petit Train Jet d'Eau», 226 m daneben an Land */
   /* parkierte Fahrzeuge */
-  const cand = R.set.roads.filter(rd => rd.cls === 4 && !(rd.fl & 1) && rd.len > 34), want = clamp(cand.length / 28 | 0, 4, coarse ? 30 : 70), t = {};
+  const cand = R.set.roads.filter(rd => rd.cls === 4 && !(rd.fl & 1) && rd.len > 34 && !(rd.dorf && rd.w < 5)), want = clamp(cand.length / 28 | 0, 4, coarse ? 30 : 70), t = {};      // schmale Dorfstrassen (unter 5 m): niemand parkiert darauf
   for (let k = 0; k < want * 4 && R.parked.length < want && cand.length; k++) { const rd = cand[r() * cand.length | 0], s = 8 + r() * (rd.len - 16); roadPos(rd, s, t); const side = r() < .5 ? 1 : -1, off = rd.w / 2 - 1.15, x = t.x - t.tz * off * side, z = t.z + t.tx * off * side;
     if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .5 ? 'sedan' : q < .74 ? 'suv' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
   /* Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine ... (src/objekte.js) */

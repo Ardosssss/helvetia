@@ -266,11 +266,11 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     let X = o.x, Z = o.z; if (X < x0 - 50 || X > x0 + REG + 50 || Z < z0 - 50 || Z > z0 + REG + 50) continue;
     if (o.ivs) {                                       // IVS-Wegbegleiter (Lage auf einige Meter genau): an den Rand des nächsten Wegs rücken, nie auf die Fahrbahn oder in ein Haus
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
-        ab = hit.rd.w / 2 + (hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4);       // im Ort hinter Trottoir und Fussgängerspur
+        ab = hit.rd.w / 2 + Math.max(hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0);       // im Ort hinter Trottoir und Fussgängerspur (Dorfstrassen: belegtes Trottoir)
       X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || objImHaus(R, X, Z, .6) || (R.wm && regWater(R, X, Z))) continue; }
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
-        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + 1.8, nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
+        const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + Math.max(1.8, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0), nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
         if (!objImHaus(R, nX, nZ, .5)) { X = nX; Z = nZ; } } }                       // nur verschieben, wenn dort kein Haus steht
     let wand = null;                                   // OSM-Punkt unter dem Dach eines Hauses: tief drin = Innenraum, nahe der Wand = Wandbrunnen, Fassadenfigur, Uhr, Relief
     if (!o.ivs && o.q !== 1 && o.t !== 'gedenktafel') { const hs = objHaus(R, X, Z, 0); if (hs) { if (hs.d > 3) continue; wand = hs; } }   // Innenraum (Schulhaus, Halle, Museum): ohne Innenräume nicht sichtbar

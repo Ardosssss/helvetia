@@ -13,7 +13,7 @@ Gebiet: Kreise von 1000 m um die vier Dorfkerne und die kürzesten Verbindungen 
 import json, math, os, sys, glob, heapq, base64, collections, subprocess, time
 import numpy as np, tifffile
 from pyproj import Transformer
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from scipy.sparse import lil_matrix
@@ -99,15 +99,20 @@ for wi, w in enumerate(O['ways']):
 def osmweg(r):
     a = tuple(int(v) for v in r['k0'].split(',')); b = tuple(int(v) for v in r['k1'].split(','))
     def near(k): return [e for dx in (-1, 0, 1) for dz in (-1, 0, 1) for e in nidx.get((k[0] + dx, k[1] + dz), [])]
-    A, B = near(a), near(b); best = None
+    A, B = near(a), near(b); best = None; stueck = LineString(r['pts'])
     for wa, pa in A:
         for wb, pb in B:
             if wa != wb or pa == pb: continue
-            t = O['ways'][wa]['tags']; hw = t.get('highway')
+            W = O['ways'][wa]; t = W['tags']; hw = t.get('highway')
             if hw in ('footway', 'path', 'cycleway', 'steps', 'track', 'platform'): continue
-            if best is None or abs(pb - pa) < abs(best[2] - best[1]): best = (wa, pa, pb)
+            nd = W['nd']; zu = len(nd) > 3 and nd[0][0] == nd[-1][0]; n = len(nd) - 1 if zu else len(nd)
+            wege = [(list(range(pa, pb + 1)) if pb > pa else list(range(pa, pb - 1, -1)), 1 if pb > pa else -1)]
+            if zu: wege.append(([k % n for k in (range(pa, pb + n + 1) if pb < pa else range(pa + n, pb - 1, -1))], -1 if pb > pa else 1))   # geschlossener Weg: auch über den Anfang
+            for idx, d in wege:
+                ab = LineString([(wx(nd[k][1]), wz(nd[k][2])) for k in idx]); hd = ab.hausdorff_distance(stueck)   # der Abschnitt muss das Stück sein, nicht eine Schlaufe derselben Strasse
+                if hd < 3 and (best is None or hd < best[0]): best = (hd, wa, d)
     if best is None: return None, 1
-    return O['ways'][best[0]], (1 if best[2] > best[1] else -1)
+    return O['ways'][best[1]], best[2]
 
 # ------------------------------------------------------------------ swissTLM3D (api3.geo.admin.ch, 1-km-Kacheln, zwischengespeichert)
 def lv(x, z): return T2056.transform(lon_of(x), lat_of(z))
@@ -134,11 +139,19 @@ for f in TL.values():
         TLL.append((f['properties']['objektart'], [(wx(a), wz(b)) for a, b in zip(lo, la)]))
 tl_ls = [LineString(p) for _, p in TLL]; tl_tree = STRtree(tl_ls)
 print('swissTLM3D', len(TL), 'Objekte', flush=True)
+def richtung(ls, d):
+    a, b = ls.interpolate(max(0, d - 1)), ls.interpolate(min(ls.length, d + 1)); L = math.hypot(b.x - a.x, b.y - a.y) or 1
+    return (b.x - a.x) / L, (b.y - a.y) / L
 def tlmklasse(r):
     ls = LineString(r['pts']); cnt = collections.Counter()
     for k in range(0, int(r['len'] / 4) + 1):
-        pt = ls.interpolate(min(r['len'], k * 4)); c = tl_tree.query(pt.buffer(6)); best = min(c, key=lambda j: tl_ls[j].distance(pt), default=None)
-        cnt[TLL[best][0] if best is not None and tl_ls[best].distance(pt) < 6 else None] += 1
+        d = min(r['len'], k * 4); pt = ls.interpolate(d); tx, tz = richtung(ls, d); best, bd = None, 6
+        for j in tl_tree.query(pt.buffer(6)):                                         # nur ungefähr parallele TLM-Linien: an Kreuzungen zählt die Querstrasse nicht
+            dj = tl_ls[j].distance(pt)
+            if dj >= bd: continue
+            ux, uz = richtung(tl_ls[j], tl_ls[j].project(pt))
+            if abs(tx * ux + tz * uz) > .8: best, bd = j, dj
+        cnt[TLL[best][0] if best is not None else None] += 1
     art, n = cnt.most_common(1)[0]; return art, n / sum(cnt.values())
 
 # ------------------------------------------------------------------ Merkmale je Spielstück
@@ -166,8 +179,8 @@ for i in STUD:
         w = TLM_W[art]; quelle = f'TLM {TLM_ART[art]}'
         if num(t.get('lanes')) and num(t.get('lanes')) >= 2: w = max(w, 5.5)            # zweispurig markiert: nie schmaler als 5.5 m
     sw = seiten(t, 'sidewalk'); cy = seiten(t, 'cycleway')
-    if dirn < 0: sw = sw[::-1]; cy = cy[::-1]
-    swl = [(num(t.get(f'sidewalk:{s}:width')) or num(t.get('sidewalk:both:width')) or SW_W) if v in ('yes', 'both') else 0 for s, v in zip(('left', 'right'), sw)]
+    swl = [(num(t.get(f'sidewalk:{s}:width')) or num(t.get('sidewalk:both:width')) or SW_W) if v in ('yes', 'both') else 0 for s, v in zip(('left', 'right'), sw)]   # je OSM-Seite
+    if dirn < 0: sw = sw[::-1]; cy = cy[::-1]; swl = swl[::-1]
     velo = [1 if v in ('lane',) else 0 for v in cy]
     lm = t.get('lane_markings'); aus = ausserorts(t); oneway = r['fl'] & 2
     if lm == 'no': mitte = 0
@@ -190,8 +203,10 @@ seg_ls = [LineString([R[i]['pts'][a], R[i]['pts'][a + 1]]) for i, a in segs]; se
 ZEBRA = []
 for n in O['nodes']:
     t = n['tags']; mk = str(t.get('crossing:markings', '')); cr = t.get('crossing', '')
-    if not ('zebra' in mk or cr in ('zebra', 'marked', 'uncontrolled') or (cr == 'traffic_signals' and mk not in ('', 'no'))): continue
-    if mk == 'no' or cr == 'unmarked': continue
+    STREIFEN = ('zebra', 'ladder', 'ladder:skewed', 'ladder:paired', 'yes')           # gemalte Balken; 'surface' (nur farbiger Belag), 'dots', 'lines', 'no' zählen nicht
+    if mk: ok = mk in STREIFEN
+    else: ok = cr in ('zebra', 'marked', 'uncontrolled')
+    if not ok or cr == 'unmarked': continue
     p = Point(wx(n['lon']), wz(n['lat'])); c = seg_tree.query(p.buffer(1.5)); best = min(c, key=lambda j: seg_ls[j].distance(p), default=None)
     if best is None or seg_ls[best].distance(p) > 1.0: continue
     i, a = segs[best]; r = R[i]
@@ -209,7 +224,39 @@ for w in O['ways']:
     if not imdorf(pts) and not any(LineString(pts).distance(LineString(R[i]['pts'])) < 15 for i in amweg if R[i]['len'] > 0): continue
     if t.get('tunnel') not in (None, 'no') or t.get('bridge') not in (None, 'no') or t.get('layer', '0') not in ('0',): continue
     TROT.append([num(t.get('width')) or SW_W, w['id']] + [v for p in pts for v in p])
-print('getrennte Trottoirs', len(TROT), round(sum(LineString([(t[2 + k * 2], t[3 + k * 2]) for k in range((len(t) - 2) // 2)]).length for t in TROT)), 'm', flush=True)
+def tlinie(T): return LineString([(T[2 + k * 2], T[3 + k * 2]) for k in range((len(T) - 2) // 2)])
+lang0 = sum(tlinie(T).length for T in TROT)
+# mit den Spielstrassen abgleichen: (1) parallel zu nah an der Achse -> nach aussen neben die Fahrbahn schieben (die Breite ist gemessen, die OSM-Lage des Trottoirs ungenau);
+# (2) wo die Strasse selbst ein Trottoir auf dieser Seite hat (sidewalk=yes), nicht doppelt zeichnen; (3) über Fahrbahnen hinweg unterbrechen
+alle = [i for i, r in enumerate(R) if r['cls'] <= 5 and not r['fl'] & 1 and r['len'] > 0]
+a_ls = [LineString(R[i]['pts']) for i in alle]; a_tree = STRtree(a_ls); bw = lambda i: ATTR[i]['w'] if i in ATTR else R[i]['w']
+def seitenzone(i, k):                                                                   # Fläche des eigenen Trottoirs der Strasse i auf Seite k (0 links, 1 rechts in Stückrichtung)
+    P = R[i]['pts']; hw = ATTR[i]['w'] / 2; sw = ATTR[i]['sw'][k]; sg = -1 if k == 0 else 1; L = []
+    for (x1, z1), (x2, z2) in zip(P, P[1:]):
+        l = math.hypot(x2 - x1, z2 - z1) or 1; nx, nz = -(z2 - z1) / l * sg, (x2 - x1) / l * sg   # (-tz, tx) = rechts
+        L.append(Polygon([(x1, z1), (x2, z2), (x2 + nx * (hw + sw + 1), z2 + nz * (hw + sw + 1)), (x1 + nx * (hw + sw + 1), z1 + nz * (hw + sw + 1))]).buffer(.01))
+    return unary_union(L)
+zonen = unary_union([seitenzone(i, k) for i in ATTR for k in (0, 1) if ATTR[i]['sw'][k] > 0 and not R[i]['fl'] & 1])
+fahrb = unary_union([a_ls[j].buffer(bw(i) / 2, cap_style=2) for j, i in enumerate(alle)])
+NEU = []; geschoben = 0
+for T in TROT:
+    ls = tlinie(T); b = T[0] / 2; n = max(2, int(ls.length / 2) + 1); pts = []
+    for k in range(n):
+        d = ls.length * k / (n - 1); p = ls.interpolate(d); ux, uz = richtung(ls, d); best = None
+        for j in a_tree.query(p.buffer(12)):
+            dj = a_ls[j].distance(p)
+            if best is None or dj < best[0]: best = (dj, j)
+        x, z = p.x, p.y
+        if best is not None:
+            dj, j = best; i = alle[j]; ll = a_ls[j]; pr = ll.project(p); tx, tz = richtung(ll, pr); soll = bw(i) / 2 + b + .05
+            if abs(ux * tx + uz * tz) > .85 and .3 < dj < soll:                          # parallel und zu nah: senkrecht zur Achse nach aussen
+                q = ll.interpolate(pr); x, z = q.x + (p.x - q.x) / dj * soll, q.y + (p.y - q.y) / dj * soll; geschoben += 1
+        pts.append((x, z))
+    rest = LineString(pts).difference(zonen).difference(fahrb)
+    for g in getattr(rest, 'geoms', [rest]):
+        if g.geom_type == 'LineString' and g.length >= 2: NEU.append([T[0], T[1]] + [round(v, 2) for c in g.simplify(.15).coords for v in c])
+print('getrennte Trottoirs', len(TROT), 'Wege', round(lang0), 'm → nach Abgleich', len(NEU), 'Stücke', round(sum(tlinie(T).length for T in NEU)), 'm;', geschoben, 'Punkte nach aussen geschoben', flush=True)
+TROT = NEU
 
 # ------------------------------------------------------------------ Fläcke Beromünster: ganzer Strassenraum zwischen den Hausfluchten befestigt (Orthofoto)
 FL = [i for i in STUD if R[i]['name'] == 'Fläcke']
@@ -217,6 +264,25 @@ bl = [Polygon([(wx(lo), wz(la)) for _, lo, la in b['nd']]) for b in O['blds'] if
 bl = [p if p.is_valid else p.buffer(0) for p in bl]
 achse = unary_union([LineString(R[i]['pts']) for i in FL])
 raum = achse.buffer(12.5, cap_style=2).difference(unary_union([p.buffer(-.3) for p in bl if p.distance(achse) < 30]))
+# Grünflächen (Garten, Beete) ausnehmen: Luftbild des Spiels (z/h_*.jpg, SWISSIMAGE), 1-m-Zellen, deutlich grün = g > r+8 und g > b+8, kleine Flecken (< 6 m²) bleiben
+from PIL import Image
+from scipy import ndimage
+x0_, z0_, x1_, z1_ = [int(math.floor(v)) for v in raum.bounds[:2]] + [int(math.ceil(v)) for v in raum.bounds[2:]]
+gr_ = np.zeros((z1_ - z0_, x1_ - x0_), bool); BILD = {}
+for zz in range(z0_, z1_):
+    for xx in range(x0_, x1_):
+        i_, j_ = math.floor(xx / 800), math.floor(zz / 800); f_ = os.path.join(ROOT, 'z', f'h_{i_}_{j_}.jpg')
+        if (i_, j_) not in BILD: BILD[(i_, j_)] = np.asarray(Image.open(f_).convert('RGB')).astype(int) if os.path.exists(f_) else None
+        im = BILD[(i_, j_)]
+        if im is None: continue
+        px = im.shape[1] / 800; u0, v0 = int((xx - i_ * 800) * px), int((zz - j_ * 800) * px); blk = im[v0:v0 + max(1, int(px)), u0:u0 + max(1, int(px))].reshape(-1, 3).mean(0)
+        gr_[zz - z0_, xx - x0_] = blk[1] > blk[0] + 8 and blk[1] > blk[2] + 8
+gr_ = ndimage.binary_opening(gr_, np.ones((2, 2))); lab, nlab = ndimage.label(gr_); gruen = []
+for k in range(1, nlab + 1):
+    zs_, xs_ = np.nonzero(lab == k)
+    if len(zs_) >= 6: gruen += [box(x0_ + a, z0_ + b, x0_ + a + 1, z0_ + b + 1) for a, b in zip(xs_, zs_)]
+gruen = unary_union(gruen).buffer(.3).difference(achse.buffer(4)) if gruen else None          # die Fahrbahn bleibt
+if gruen is not None: print('Fläcke: Grün im Luftbild', round(gruen.intersection(raum).area), 'm² ausgenommen', flush=True); raum = raum.difference(gruen)
 if raum.geom_type == 'MultiPolygon': raum = max(raum.geoms, key=lambda g: g.intersection(achse.buffer(4)).area)
 raum = raum.simplify(.3)
 FLAECHEN = [[round(v, 2) for p in list(raum.exterior.coords)[:-1] for v in p]] if not raum.is_empty else []
@@ -299,7 +365,7 @@ HAUS = [hs for ix, iz in REGS for hs in b3haeuser(ix, iz)]
 stud_ls = unary_union([LineString(R[i]['pts']) for i in STUD if R[i]['cls'] <= 4]); stud_buf = stud_ls.buffer(40)
 from shapely.prepared import prep
 pbuf = prep(stud_buf); HAUS = [hs for hs in HAUS if pbuf.contains(Point(hs[1][0]))]
-W_HAUS = float(os.environ.get('W_HAUS', '.6'))                   # Hausecken 0.6 gegen Strassenachse 1: alle Kennzahlen mindestens so gut wie vorher (QUELLEN.md)
+W_HAUS = float(os.environ.get('W_HAUS', '.6'))                   # Hausecken 0.6 gegen Strassenachse 1: Strassenhöhe, Steigung und Gelände an den Hausecken mindestens so gut wie vorher; der Abstand Hausboden–GELAENDEPUNKT wird etwas grösser (QUELLEN.md)
 hsamp = []
 for gr, ecken in HAUS:
     for x, z in ecken:
@@ -312,7 +378,7 @@ for gr, ecken in HAUS:
         hsamp.append((tr, h, g, -1))
 print('Hausecken nahe den Strassen', len(hsamp), 'aus', len(HAUS), 'Gebäuden', flush=True)
 fest = set()                                                                          # Gitterpunkte bei Brücken bleiben (Widerlager: Deckhöhe ist fest, keine Stufe)
-for n in {n for tr, _, _, _ in samp for n, _ in tr}:
+for n in {n for tr, _, _, _ in samp + hsamp for n, _ in tr}:
     p = Point(n[0] * LAT, n[1] * LAT)
     if any(brk[j].distance(p) < 35 for j in br_tree.query(p.buffer(35))): fest.add(n)
 nodes = sorted({n for tr, _, _, _ in samp + hsamp for n, _ in tr} - fest); col = {n: k for k, n in enumerate(nodes)}
@@ -341,6 +407,25 @@ print(f'Gelände an den Strassen ({len(samp)} Proben, {len(nodes)} Gitterpunkte,
 def hb(fn): return np.array([abs(min(fn(x, z) for x, z in ecken) - gr) for gr, ecken in HAUS if gr > 0])
 b0 = hb(lambda x, z: sum(hv(*n) * b for n, b in tri(x, z))); b1 = hb(H2)
 print(f'Gebäude nahe den Strassen ({len(b0)}): |Boden Spiel − echt| Median {np.median(b0):.2f} → {np.median(b1):.2f} m, 90% {np.percentile(b0, 90):.2f} → {np.percentile(b1, 90):.2f} m; besser {int((b1 < b0 - .05).sum())}, schlechter {int((b1 > b0 + .05).sum())}', flush=True)
+# Haus gegenüber der nächsten Strasse (das sieht man im Spiel: das Haus sitzt auf dem Spielgelände, b3Build)
+H0 = lambda x, z: sum(hv(*n) * b for n, b in tri(x, z))
+nah_ls = [LineString(R[i]['pts']) for i in STUD if R[i]['cls'] <= 4 and not R[i]['fl'] & 1]; nah_tree = STRtree(nah_ls)
+def hrel(fn):
+    out = []
+    for gr, ecken in HAUS:
+        if gr <= 0: continue
+        x, z = min(ecken, key=lambda e: fn(*e)); p = Point(x, z); j = nah_tree.nearest(p); q = nah_ls[j].interpolate(nah_ls[j].project(p)); ar = alti(q.x, q.y)
+        if ar is None: continue
+        out.append((fn(x, z) - fn(q.x, q.y)) - (gr - ar))
+    return np.abs(np.array(out))
+r0_, r1_ = hrel(H0), hrel(H2)
+print(f'Gebäude gegenüber der nächsten Strasse ({len(r0_)}): |Abw| Median {np.median(r0_):.2f} → {np.median(r1_):.2f} m, 90% {np.percentile(r0_, 90):.2f} → {np.percentile(r1_, 90):.2f} m; besser {int((r1_ < r0_ - .05).sum())}, schlechter {int((r1_ > r0_ + .05).sum())}', flush=True)
+# Gitterpunkte selbst gegen swissALTI3D (auch neben der Strasse, wo keine Probe liegt)
+gk = [(abs(hv(*n) - a), abs(hv(*n) + dmap[n] - a)) for n in nodes for a in [alti(n[0] * LAT, n[1] * LAT)] if a is not None]; gk = np.array(gk)
+print(f'Gitterpunkte gegen swissALTI3D ({len(gk)}): Median {np.median(gk[:, 0]):.2f} → {np.median(gk[:, 1]):.2f} m, 90% {np.percentile(gk[:, 0], 90):.2f} → {np.percentile(gk[:, 1], 90):.2f} m; mehr als 1 m schlechter: {int((gk[:, 1] > gk[:, 0] + 1).sum())}', flush=True)
+# Brückenenden: Gelände unverändert (sonst Stufe am Widerlager)
+bmax = max(abs(H2(x, z) - H0(x, z)) for b in brk for (x, z) in (b.coords[0], b.coords[-1]))
+print(f'Brückenenden: Geländeänderung max {bmax:.3f} m', flush=True); assert bmax < .02, 'Gelände an einem Brückenende verändert'
 GEL = [[n[0], n[1], round(dv, 2)] for n, dv in dmap.items() if abs(dv) >= .05]
 
 # Steigung über 30 m entlang der Verbindungen: vorher/nachher gegen swissALTI3D

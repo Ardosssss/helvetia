@@ -108,7 +108,10 @@ function natSD(x, z) { let fx = clamp((x - NDX0) / NDS, 0, NDW - 1.001), fz = cl
 const natC = (x, z) => { const sd = natSD(x, z); return natH(x, z) - (sd < 0 ? Math.min(6, -sd * .08) : 0); };
 let _lr = null;
 function regAt(x, z) { const ix = Math.floor(x / REG), iz = Math.floor(z / REG); if (_lr && _lr.ix === ix && _lr.iz === iz) return _lr.hc ? _lr : null; const R = regions.get(RK(ix, iz)); if (R) _lr = R; return R && R.hc ? R : null; }
-function hv(i, j) { const rx = Math.floor(i / 320), rz = Math.floor(j / 320); let R = _lr; if (!R || R.ix !== rx || R.iz !== rz) { R = regions.get(RK(rx, rz)); if (R) _lr = R; } return R && R.hc ? R.hc[(j - rz * 320) * NL + i - rx * 320] : natC(i * LATT, j * LATT); }
+function hv(i, j) { const rx = Math.floor(i / 320), rz = Math.floor(j / 320); let R = _lr; if (!R || R.ix !== rx || R.iz !== rz) { R = regions.get(RK(rx, rz)); if (R) _lr = R; } if (R && R.hc) return R.hc[(j - rz * 320) * NL + i - rx * 320];
+  const li = i - rx * 320, lj = j - rz * 320;            // Gitterpunkt auf der Grenze: steht doppelt auch in der Region links/oben (gleicher Wert) – fehlt die eigene, deren Kopie statt des groben Landesmodells
+  if (li === 0 || lj === 0) for (const [ax, az] of [[1, 0], [0, 1], [1, 1]]) { if ((ax && li) || (az && lj)) continue; const Q = regions.get(RK(rx - ax, rz - az)); if (Q && Q.hc) return Q.hc[(lj + az * 320) * NL + li + ax * 320]; }
+  return natC(i * LATT, j * LATT); }
 // Gelaendehoehe exakt wie das gezeichnete Dreiecksnetz
 function H(x, z) { const fx = x / LATT, fz = z / LATT, i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, b = hv(i + 1, j), c = hv(i, j + 1); if (u + v <= 1) { const a = hv(i, j); return a + (b - a) * u + (c - a) * v; } const d = hv(i + 1, j + 1); return d + (c - d) * (1 - u) + (b - d) * (1 - v); }
 function rawH(R, x, z) { let fx = clamp((x - R.x0) / LATT, 0, NL - 1.001), fz = clamp((z - R.z0) / LATT, 0, NL - 1.001); const i = fx | 0, j = fz | 0; fx -= i; fz -= j; const o = j * NL + i, d = R.dem; return d[o] * (1 - fx) * (1 - fz) + d[o + 1] * fx * (1 - fz) + d[o + NL] * (1 - fx) * fz + d[o + NL + 1] * fx * fz; }

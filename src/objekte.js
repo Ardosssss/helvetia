@@ -240,7 +240,11 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
     if (wand) { const w = objAnWand(R, X, Z, m); if (!w) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; } X = w.x; Z = w.z; aw = w.a; neu = true; }   // Wandbrunnen: Rücken an die Hauswand, Längsseite ihr entlang; kein Platz: nur der Name
     if (m && m.hoehe > li - .1) { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }   // passt nicht unter das offene Dach (Relief, Mastfigur): nur der Name
     let a1 = null;
-    if (!wand && m && (m.box || m.kreis || m.fuss) && R.b3 && !objGrundFrei(R, m, X, Z, a1 = objWinkel(o, X, Z, rnd))) {   // Punkt knapp vor einer Hauswand, der Körper ragt hinein:
+    if (!wand && m && R.b3) { a1 = objWinkel(o, X, Z, rnd);
+      const vr = (m.fuss || .3) + .25;                                                    // Vorderseite nicht gegen eine Hauswand (auch dünne Mauern): Proben vor der Grundfläche
+      if (typeof o.r !== 'number' && /^(statue|denkmal|gedenkstein|stele|bank|wegkreuz|bildstock)$/.test(o.t) && [vr, vr + .5, vr + 1.25].some(d => objUnterDach(R, X + Math.sin(a1) * d, Z + Math.cos(a1) * d))) {
+        const W = objWaende(R, X, Z, 4)[0]; if (W && Math.hypot(X - W[1], Z - W[2]) > .01) a1 = Math.atan2(X - W[1], Z - W[2]); } }        // (die Strasse liegt hinter dem Haus): von der Wand weg
+    if (!wand && m && (m.box || m.kreis || m.fuss) && R.b3 && !objGrundFrei(R, m, X, Z, a1)) {   // Punkt knapp vor einer Hauswand, der Körper ragt hinein:
       const w = wasser && !o.ivs && o.q !== 1 ? objAnWand(R, X, Z, m) : null;                  // Brunnen an die Wand; sonst von der Wand weg rücken (bis 1 m), dann drehen
       if (w) { X = w.x; Z = w.z; aw = w.a; neu = true; }
       else { let ok = false; const W = objWaende(R, X, Z, 4)[0];

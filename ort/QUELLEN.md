@@ -216,6 +216,20 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
 - Breite genähert: 1,05 m, bei OSM-Hecken 0,85 m.
 - Freistehende Sträucher bleiben Kugeln.
 
+## Trampoline in allen Ortsteilen (SWISSIMAGE 10 cm, Sichtprüfung)
+
+- **Vorher:** 5 Trampoline, gefunden von einer Suche nach blauem Randpolster. Sie übersah die meisten, allein an der Chappelhofstrasse 14.
+- **Suche:** `pipeline/trampolin_suche.py` und `trampolin_kacheln.py`, über alle 22 Kacheln mit Gebäuden der vier Ortsteile. Gesucht wird eine dunkle Matte (schwarz bis blaugrau, nicht grünlich), die in mindestens 13 von 16 Richtungen beim gleichen Radius endet (1,0-2,5 m). Dazu Garten rundum, nicht auf Häusern und höchstens 40 m vom nächsten Haus.
+  - Abgestimmt an den 14 von Hand eingepassten Trampolinen der Chappelhofstrasse: 13 von 14 gefunden, bei 70 Kandidaten statt vorher 1865.
+- **Sichtprüfung:** Alle 903 Kandidaten wurden auf 12-m-Ausschnitten von Auge geprüft (`pipeline/trampoline_sichtung.json`).
+  - 49 sind bestätigt, davon 9 mit von Auge geschätztem Versatz, weil das Trampolin neben der Ausschnittmitte lag.
+  - Unsichere Fälle sind gestrichen: blaue Aufstellpools, runde Tische, Feuerstellen, halb verdeckte Objekte.
+- **Übernahme:** `pipeline/trampolin_uebernehmen.py` schreibt `pipeline/trampoline_geprueft.json` und das Feld `trampoline` in `ort/umgebung.json`. `umgebung.py` übernimmt die Liste bei jedem Lauf.
+  - Im Spiel stehen jetzt 51 Trampoline (vorher 5), dazu die 14 der Chappelhofstrasse.
+  - Doppelte entfallen: Alle 13 Funde im Chappelhof-Gebiet liegen weniger als 3 m neben den dort eingepassten Trampolinen.
+- **Polsterfarbe:** bei 18 gemessen (blau, türkis, rot), sonst ein grauer Rahmen, genähert.
+- **Grenzen:** Versteckte Trampoline (unter Bäumen, im Schatten) und solche ohne dunkle Matte fehlen weiterhin.
+
 ## Fokus Chappelhofstrasse (Umkreis 200 m)
 
 Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,7, z −43 857,5).

@@ -201,6 +201,32 @@ Google Maps und Street View werden nicht verwendet, weder angesehen noch herunte
 
 **Bildrate:** Sie fehlt als Messwert. Gemessen wurde nur in Chromium mit Software-Grafik: Desktop 2,9 und Handy 11,8 Bilder pro Sekunde. Das sagt nichts über echte Geräte aus. Eine Messung auf echter Grafikkarte oder einem echten Handy fehlt.
 
+### Tests mit Umgebung (8.12.2026)
+
+**Prüfung** (`ort/test/pruefung.js`):
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Kollisionen | 0 | 0 |
+| grösste Abweichung von der Fahrbahnachse | 1,69 m | 0,8 m |
+| Seitenfehler | 0 | 0 |
+
+- **Gehprobe:** Die Figur bleibt an allen 9 Wänden 0,42 m davor stehen.
+- **Doppelte Geometrie:** keine.
+
+**Zeichenaufwand** (Dreiecke, ohne → mit Umgebung):
+
+| Ort | Desktop | Handy |
+|---|---|---|
+| Fläcke | 382 000 → 463 000 (+21 %) | 201 000 → 233 000 (+16 %) |
+| Wohnquartier Gunzwil | 327 000 → 423 000 (+29 %) | 191 000 → 254 000 (+33 %) |
+| Neudorf | 286 000 → 411 000 (+44 %) | 137 000 → 238 000 (+74 %) |
+
+- Die Zahl der Zeichenaufrufe bleibt etwa gleich.
+- Auf dem Handy reichen Sträucher, Pools und Spielgeräte nur 260 m weit, auf dem Desktop 380 m.
+- Die Bildrate auf echten Geräten ist weiterhin nicht gemessen.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

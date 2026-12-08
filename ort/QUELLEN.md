@@ -145,13 +145,15 @@ Google Maps und Street View werden nicht verwendet, weder angesehen noch herunte
 
 **Abdeckung (8.12.2026):**
 
-| Ortsteil | Pools | Spielplätze (Geräte) | Sträucher und Heckenteile | Bänke | Obstgärten | Balkone (genähert) |
+| Ortsteil | Pools | Spielplätze (Geräte; Sandflächen und Hüpfspiel aus dem Luftbild) | Sträucher und Heckenteile | Bänke | Obstgärten | Balkone (genähert) |
 |---|---|---|---|---|---|---|
-| Beromünster | 16 | 5 (18) | 7332 | 19 | 5 | 174 |
-| Gunzwil | 16 | 1 (2) | 7535 | 20 | 5 | 100 |
-| Neudorf | 19 | 5 (19) | 6466 | 12 | 0 | 101 |
-| Schwarzenbach | 2 | 1 (7) | 1348 | 5 | 8 | 11 |
+| Beromünster | 19 | 5 (17; 3 Sandflächen, 1 Hüpfspiel) | 7332 | 19 | 5 | 174 |
+| Gunzwil | 21 | 1 (1) | 7535 | 20 | 5 | 100 |
+| Neudorf | 20 | 5 (15) | 6466 | 12 | 0 | 101 |
+| Schwarzenbach | 2 | 1 (2; 1 Hüpfspiel) | 1348 | 5 | 8 | 11 |
 | Weiler | 5 | 0 | 1754 | 2 | 0 | 9 |
+
+Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klein und hat Belag, deshalb steht dort nur ein Sandkasten.
 
 **Prüfung der Luftbild-Pools:** Ich habe alle Treffer auf einem Übersichtsbild angesehen.
 
@@ -160,9 +162,27 @@ Google Maps und Street View werden nicht verwendet, weder angesehen noch herunte
 - Abgedeckte Pools sind nicht erkennbar.
 - Ein Pool, der laut OSM existiert, war im Luftbild grünlich. Er wird trotzdem gezeichnet (Freibad, OSM).
 
+**Zweiter Durchgang für Pools mit dunklem oder grünlichem Wasser:**
+- Er ergab 34 Kandidaten. Nach Sichtprüfung im Luftbild waren davon 9 eindeutig Pools. Der Rest waren Planen, Solaranlagen, Folientunnel und Fahrzeuge.
+- Die geprüfte Liste steht in `pipeline/umgebung_geprueft.json`. Der Lauf übernimmt aus dem zweiten Durchgang nur diese Treffer.
+- Insgesamt sind es 67 Pools.
+
+**Spielplatz-Untergrund aus dem Luftbild:**
+- Je Spielplatz misst die Pipeline die Anteile von Sand oder Kies, Belag und Wiese.
+- Sandflächen ab 4 m² werden als Fläche gezeichnet, die Geräte stehen darauf.
+- Auf Pausenplätzen mit mehr als 50 % Belag ist ein Hüpfspiel aufgemalt. Geräte gibt es dort nur so viele, wie die übrige Fläche zulässt.
+
+**Kronenbreite:**
+- Für 111 696 Bäume misst die Pipeline sie im Höhenmodell: in 8 Richtungen bis die Höhe unter 35 % der Baumhöhe fällt, davon der Median.
+- Vorher war sie aus der Höhe geschätzt. Schmale Pappeln und breite Linden unterscheiden sich jetzt wie im Gelände.
+
+**Blumenbeete:** Im Luftbild (0,39 m/px) sind sie praktisch nicht zu erkennen. Mit gelockerten Regeln fand die Prüfung in einer ganzen Kachel nur 0 bis 3 farbige Flecken im Grün. Erfundene Beete gibt es keine.
+
+**Bildrate auf echten Geräten:** Die Adresse des Spiels um `?fps` ergänzen (oder in der Vorschau `#fps`). Oben in der Mitte stehen dann Bilder pro Sekunde, Median und 95-%-Wert der Bildzeit sowie die gezeichneten Dreiecke. Hier in der Umgebung gibt es keine echte Grafikkarte und kein echtes Handy; die Werte mit Software-Grafik sagen über Geräte nichts aus.
+
 **Fehlt oder nur genähert:**
 - **Spielgeräte:** Typ, Zahl und Farbe sind überall genähert.
-- **Gunzwil:** In OSM ist nur ein kleiner Spielplatz erfasst, der Pausenplatz beim Schulhaus Linden fehlt.
+- **Gunzwil:** In OSM ist nur der kleine Spielplatz beim Schulhaus (Grasweg 10) erfasst. Weitere öffentliche Spielplätze in Gunzwil sind weder in OSM noch auf der Gemeindewebsite verzeichnet.
 - **Fotos:** Für echte Geräte bräuchte es eigene oder freigegebene Fotos der Spielplätze.
 - **Balkone:** Ob ein Haus Balkone hat, wie viele und mit welchen Möbeln, ist nicht belegt.
 - **Gartenpflanzen unter 0,7 m:** Blumenbeete und Rabatten sind nicht erfasst.

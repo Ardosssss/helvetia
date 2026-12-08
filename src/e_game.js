@@ -247,8 +247,14 @@ function stream(px, pz, py) {
   for (const v of vehicles) v.g.visible = Math.hypot(v.x - px, v.z - pz) < lim;
   for (const c of chars) c.P.g.visible = !c.veh && Math.hypot(c.x - px, c.z - pz) < lim;
 }
+// Bildrate zum Messen auf echten Geräten: Adresse mit ?fps oder #fps (oben in der Mitte: Bilder/s, Median und 95-%-Wert der Bildzeit, Dreiecke)
+const FPS_AN = /(^|[?#&])fps\b/.test(location.search + location.hash); let _fpsN = 0, _fpsT = 0, _fpsD = [], _fpsEl = null;
+function fpsMess(d) { _fpsN++; _fpsT += d; _fpsD.push(d); if (_fpsT < 1) return;
+  if (!_fpsEl) { _fpsEl = document.createElement('div'); _fpsEl.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:99;background:rgba(0,0,0,.62);color:#fff;font:12px monospace;padding:3px 8px;border-radius:6px;pointer-events:none;white-space:nowrap'; document.body.appendChild(_fpsEl); }
+  _fpsD.sort((a, b) => a - b); const i = renderer.info.render; _fpsEl.textContent = `${Math.round(_fpsN / _fpsT)} Bilder/s · ${(_fpsD[_fpsD.length >> 1] * 1000).toFixed(0)} ms · 95 %: ${(_fpsD[Math.floor(_fpsD.length * .95)] * 1000).toFixed(0)} ms · ${Math.round(i.triangles / 1000)}k Dreiecke`; _fpsN = 0; _fpsT = 0; _fpsD = []; }
 function frame(now) {
   requestAnimationFrame(frame); now /= 1000; const raw = now - last || .016, dt = Math.min(.05, raw); last = now;
+  if (FPS_AN) fpsMess(raw);
   if (started && !busy && raw < .5) { slowAcc += raw; slowN++; if (slowN >= 120) { if (slowAcc / slowN > .034 && regBusy === 0) { if (sun.castShadow) { shadowsOK = false; setShadows(false); } else if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); resize(); } } slowAcc = slowN = 0; } }
   if (cv.clientWidth !== lastW || cv.clientHeight !== lastH) { lastW = cv.clientWidth; lastH = cv.clientHeight; resize(); }
   const ch = chars[started ? active : pick], run = started && !busy, inp = run && !uiOpen() ? readInput() : null;

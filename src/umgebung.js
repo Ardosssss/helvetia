@@ -14,10 +14,10 @@ const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then
   UMG = { F, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
   for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
   return UMG; });
-function umgBaumFarbe(R, idx) {         // Kronenfarbe dieses Baums aus dem Luftbild (Faktor zur mittleren Kronenfarbe der Gemeinde) oder null
+function umgBaumFarbe(R, idx) {         // { c: Kronenfarbe aus dem Luftbild (Faktor zur mittleren Kronenfarbe der Gemeinde), r: Kronenradius aus dem Höhenmodell } oder null
   if (!UMG) return null; const k = R.ix + '_' + R.iz; let m = UMG.bf.get(k);
-  if (!m) { m = new Map(); UMG.bf.set(k, m); const b = UMG.bf64[k]; if (b) { const s = atob(b); for (let i = 0; i + 4 < s.length; i += 5) { const n = s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16, v = s.charCodeAt(i + 3) | s.charCodeAt(i + 4) << 8;
-      m.set(n, new THREE.Color(.55 + (v & 31) / 31 * 1.05, .55 + (v >> 5 & 31) / 31 * 1.05, .55 + (v >> 10 & 31) / 31 * 1.05)); } } }
+  if (!m) { m = new Map(); UMG.bf.set(k, m); const b = UMG.bf64[k]; if (b) { const s = atob(b); for (let i = 0; i + 5 < s.length; i += 6) { const n = s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16, v = s.charCodeAt(i + 3) | s.charCodeAt(i + 4) << 8;
+      m.set(n, { c: new THREE.Color(.55 + (v & 31) / 31 * 1.05, .55 + (v >> 5 & 31) / 31 * 1.05, .55 + (v >> 10 & 31) / 31 * 1.05), r: s.charCodeAt(i + 5) / 4 }); } } }   // r: gemessener Kronenradius (m), 0 = unbekannt
   return m.get(idx) || null; }
 function umgObst(x, z) {                // liegt (x, z) in einem Obstgarten (OSM)?
   if (!UMG) return false;
@@ -71,6 +71,11 @@ function umgPool(out, wasser, p, cx, cz) {
   umgTeile(wasser, X, y, Z, a)(new THREE.PlaneGeometry(L, B), f, 0, .1, 0, -Math.PI / 2, 0, 0); }
 function umgZelle(c) { const out = [], wasser = [], ms = [];
   for (const p of c.pools) umgPool(out, wasser, p, c.x, c.z);
+  for (const s of c.spiel) {                                                                                   // Sand-/Kiesflächen aus dem Luftbild, Hüpfspiel auf dem Pausenplatz
+    for (const P of s.sand || []) { if (P.length < 4) continue; let mx = 0, mz = 0; for (const [x, z] of P) { mx += x; mz += z; } mx /= P.length; mz /= P.length;
+      const sh = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x - c.x, -(z - c.z)))); out.push([new THREE.ShapeGeometry(sh), '#d6c38f', TM(0, H(mx, mz) + .04, 0, 1, 1, 1, -Math.PI / 2, 0, 0)]); }
+    for (const [x, z, a] of s.markierung || []) { const t = umgTeile(out, x - c.x, H(x, z) + .015, z - c.z, a);
+      [[0, 0], [0, 1], [-.5, 2], [.5, 2], [0, 3], [-.5, 4], [.5, 4], [0, 5]].forEach(([u, v], k) => t(UB(.46, .02, .46), k % 2 ? '#f2f0e6' : '#e8c84a', u, 0, (v - 2.5) * .5)); } }
   for (const s of c.spiel) (s.geraete || []).forEach(([name, x, z, a], k) => umgGeraet(out, name, x - c.x, H(x, z), z - c.z, a || 0, (h2(Math.round(x), Math.round(z)) * 97 | 0) + k));
   for (const [x, z, tisch] of c.bank) { const h = nearRoad(x, z, 9, 25); const a = h ? Math.atan2(h.z - z, h.x - x) - Math.PI / 2 : h2(Math.round(x * 3), Math.round(z * 3)) * TAU; umgBank(out, x - c.x, H(x, z), z - c.z, -a + Math.PI, tisch); }
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }

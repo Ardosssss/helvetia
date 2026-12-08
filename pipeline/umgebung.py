@@ -140,6 +140,47 @@ for (i, j) in sorted(tiles):
         rund = fill < .86 and abs(L - B) < .25 * L
         POOLS.append({'q': 'luftbild', 'x': round(px, 2), 'z': round(pz, 2), 'l': round(L, 2), 'b': round(B, 2), 'a': round(ang, 3), 'rund': rund, 'p': None, 'f': '#%02x%02x%02x' % tuple(mc)})
 print('Pools: OSM', n_osm, '| Luftbild zusätzlich', len(POOLS) - n_osm)
+n1_pools = len(POOLS)
+GEPRUEFT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'umgebung_geprueft.json')))['pools_dunkel'] if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'umgebung_geprueft.json')) else []
+for (i, j) in sorted(tiles):                                                # zweiter Durchgang: dunkleres oder grünliches Wasser, dafür streng rechteckig
+    a = htile(i, j)
+    if a is None: continue
+    r, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]; mx = np.maximum(np.maximum(r, g_), b_)
+    m = (g_ > r + 12) & (b_ > r + 18) & (b_ >= g_ - 22) & (mx > 75)
+    if not m.any(): continue
+    m = ndimage.binary_opening(m, iterations=1); lab, n = ndimage.label(m)
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None: continue
+        ys, xs = np.nonzero(lab[sl] == k); npx = len(ys)
+        if npx < 80 or npx > 600: continue                                   # 12 bis 90 m²
+        X = i * 800 + (xs + sl[1].start + .5) / PXM; Z = j * 800 + (ys + sl[0].start + .5) / PXM
+        cx, cz = float(X.mean()), float(Z.mean())
+        if not nah(cx, cz) or in_haus(cx, cz, .8): continue
+        if any(math.hypot(p['x'] - cx, p['z'] - cz) < max(3, p['l'] / 2 + 1) for p in POOLS): continue
+        g = MultiPoint(list(zip(X[::2], Z[::2]))).convex_hull.buffer(.2)
+        px, pz, L, B, ang, fill = rechteck(g); voll = npx / PXM ** 2 / max(g.area, 1e-6)
+        if fill < .8 or voll < .75 or B < 2.4 or L / B > 3.2: continue
+        mc = wasserfarbe(px, pz, B)
+        if mc is None or mc[2] - mc[0] < 25 or mc[1] - mc[0] < 15 or sum(mc) / 3 < 80 or sum(mc) / 3 >= 112 and mc[1] - mc[0] >= 36 and mc[2] - mc[0] >= 45: continue
+        if not any(math.hypot(px - gx_, pz - gz_) < 2.5 for gx_, gz_ in GEPRUEFT): continue   # dunkles Wasser ist von Planen, Solardächern, Folientunneln kaum zu trennen: nur im Luftbild geprüfte Treffer
+        POOLS.append({'q': 'luftbild', 'dunkel': True, 'geprueft': True, 'x': round(px, 2), 'z': round(pz, 2), 'l': round(L, 2), 'b': round(B, 2), 'a': round(ang, 3), 'rund': False, 'p': None, 'f': '#%02x%02x%02x' % tuple(mc)})
+print('Pools: zweiter Durchgang (dunkles Wasser)', len(POOLS) - n1_pools)
+
+# ------------------------------------------------------------------ Bäume der Spielregionen (r/*.trz aus trees.py) für Kronenbreite und Kronenfarbe
+BAEUME = []
+for ix, iz in REGS:
+    fp_ = os.path.join(ROOT, 'r', f'{ix}_{iz}.trz')
+    if not os.path.exists(fp_): continue
+    raw = zlib.decompress(open(fp_, 'rb').read()); hd = np.frombuffer(raw, '<u4', 2); nC = int(hd[1]); dr_ = np.frombuffer(raw, '<u4', nC * 4, 8).reshape(nC, 4); U = np.frombuffer(raw, '<u2', offset=8 + nC * 16)
+    for c in dr_:
+        ci, cj, n_, off = int(c[0]) & 255, int(c[0]) >> 8, int(c[1]), int(c[2])
+        for k in range(n_):
+            q = off + k * 3; x = ix * 8000 + ci * 400 + U[q] / 4; z = iz * 8000 + cj * 400 + U[q + 1] / 4
+            if gtree.query((x, z))[0] > NAH + 150: continue
+            BAEUME.append((f'{ix}_{iz}', q // 3, x, z, (int(U[q + 2]) & 255) / 4, (int(U[q + 2]) >> 8 & 63) / 4))
+BE, BN = TO95.transform(lon_of(np.array([b[2] for b in BAEUME])), lat_of(np.array([b[3] for b in BAEUME]))) if BAEUME else (np.array([]), np.array([]))
+KRONE = {}                                                                     # (Region, Nummer) -> gemessener Kronenradius (m)
+print('Bäume in der Gemeinde', len(BAEUME))
 
 # ------------------------------------------------------------------ 2. Gebüsch und Hecken: Vegetation 0,7 bis 3,5 m im Höhenmodell, grün im Luftbild, nicht bei Bäumen und Häusern
 need = set()
@@ -167,6 +208,16 @@ for (e, n) in sorted(need):
             xs_, zs_ = np.array(gg.exterior.coords).T; E_, N_ = TO95.transform(lon_of(xs_), lat_of(zs_))
             dr.polygon(list(zip(E_ - e * 1000, n * 1000 + 1000 - N_)), fill=255)
     haus = ndimage.maximum_filter(np.asarray(img), 4) > 0
+    sel = np.nonzero((BE >= e * 1000) & (BE < e * 1000 + 1000) & (BN >= n * 1000) & (BN < n * 1000 + 1000))[0]
+    for q in sel:                                                              # Kronenradius: in 8 Richtungen bis die Höhe unter 35 % der Baumhöhe fällt (Median)
+        bx_, by_ = int(BE[q] - e * 1000), int(n * 1000 + 1000 - BN[q]); hb = BAEUME[q][4]; gr_ = max(1.5, .35 * hb); rs = []
+        for dx_, dy_ in ((1, 0), (-1, 0), (0, 1), (0, -1), (.707, .707), (-.707, .707), (.707, -.707), (-.707, -.707)):
+            rr_ = 10
+            for t_ in range(1, 11):
+                xx_, yy_ = int(round(bx_ + dx_ * t_)), int(round(by_ + dy_ * t_))
+                if not (0 <= xx_ < 1000 and 0 <= yy_ < 1000) or n1[yy_, xx_] < gr_: rr_ = t_ - .5; break
+            rs.append(rr_)
+        KRONE[(BAEUME[q][0], BAEUME[q][1])] = float(np.clip(np.median(rs), .8, 9.0))
     baum = ndimage.maximum_filter(n1, 7) >= 4.0                             # Kronenrand der Bäume (die zeichnet trees.py)
     low = (n1 >= .7) & (n1 < 3.5) & ~haus & ~baum
     low = ndimage.binary_opening(low, structure=np.ones((2, 2)))
@@ -198,6 +249,7 @@ for (e, n) in sorted(need):
             y0, x0 = yy[q], xx[q]; h = float(n1[max(0, y0 - 1):y0 + 2, max(0, x0 - 1):x0 + 2].max())
             En, Nn = e * 1000 + x0 + .5, n * 1000 + 1000 - y0 - .5; lo, la = TO84.transform(En, Nn)
             BUSCH.append((round(wx(lo), 1), round(wz(la), 1), round(h, 1), 1 if hecke else 0))
+print('Kronenbreiten gemessen', len(KRONE))
 print('Gebüsch: Kacheln', len(need), '| Flecken', komp, '| Hecken', n_hecke, '| Sträucher', len(BUSCH), round(time.time() - t00), 's')
 
 # OSM-Hecken (Linien), wo das Höhenmodell keine zeigt (z. B. frisch geschnitten unter 0,7 m)
@@ -214,9 +266,59 @@ for o in OSM:
         BUSCH.append((round(p.x, 1), round(p.y, 1), 1.3, 2)); n_osmh += 1
 print('Hecken aus OSM ergänzt:', n_osmh, 'Sträucher')
 
+# ------------------------------------------------------------------ 2b. Blumen und Beete: farbige Flecken (rot, rosa, orange, gelb, violett) mitten im Grün der Gärten (Luftbild)
+BLUMEN = []
+def hausmaske(i, j):                                                           # Häuser (Grundrisse + 0,8 m) im Pixelraster einer Luftbildkachel
+    img = Image.new('L', (2048, 2048), 0); dr = ImageDraw.Draw(img)
+    from shapely.geometry import box as _box
+    for q in fp_tree.query(_box(i * 800 - 5, j * 800 - 5, i * 800 + 805, j * 800 + 805)):
+        for gg in getattr(FP[q], 'geoms', [FP[q]]):
+            dr.polygon([((x - i * 800) * PXM, (z - j * 800) * PXM) for x, z in gg.exterior.coords], fill=255)
+    return ndimage.maximum_filter(np.asarray(img), 5) > 0
+for (i, j) in sorted(tiles):
+    a = htile(i, j)
+    if a is None: continue
+    r, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    gruen = (g_ > r + 4) & (g_ >= b_) & (g_ > 60)
+    umfeld = ndimage.uniform_filter(gruen.astype(np.float32), 9) >= .55         # rundum Rasen oder Beet (3,5 m)
+    bunt = (((r > 150) & (r > g_ + 55) & (r > b_ + 25)) | ((r > 175) & (g_ > 150) & (b_ < 95) & (r - b_ > 95)) | ((b_ > 125) & (r > 115) & (g_ < r - 25) & (g_ < b_ - 15))) & umfeld
+    if not bunt.any(): continue
+    bunt &= ~hausmaske(i, j)
+    lab, nb_ = ndimage.label(bunt)
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None: continue
+        ys, xs = np.nonzero(lab[sl] == k); npx = len(ys)
+        if npx < 2 or npx > 45: continue                                      # 0,3 bis 7 m²: Beet oder Strauchrose, kein Sonnenschirm oder Trampolin
+        X = i * 800 + (xs + sl[1].start + .5) / PXM; Z = j * 800 + (ys + sl[0].start + .5) / PXM; cx, cz = float(X.mean()), float(Z.mean())
+        if gtree.query((cx, cz))[0] > 60: continue                              # nur Gärten bei Häusern
+        c = a[ys + sl[0].start, xs + sl[1].start].mean(0).astype(int)
+        BLUMEN.append([round(cx, 1), round(cz, 1), round(max(.35, math.sqrt(npx / PXM ** 2 / math.pi)), 2), '#%02x%02x%02x' % tuple(c)])
+print('Blumen/Beete aus dem Luftbild', len(BLUMEN))
+
 # ------------------------------------------------------------------ 3. Spielplätze (OSM); Geräte nach Grösse genähert, OSM nennt in der Gemeinde keine einzelnen Geräte
+def boden(g):                                                                  # Untergrund eines Spielplatzes im Luftbild: Sand, Belag (grau), Wiese
+    c = g.centroid; i, j = math.floor(c.x / 800), math.floor(c.y / 800); a = htile(i, j)
+    if a is None: return None
+    x0, z0, x1, z1 = g.bounds; px0, pz0 = max(0, int((x0 - i * 800) * PXM)), max(0, int((z0 - j * 800) * PXM)); px1, pz1 = min(2048, int((x1 - i * 800) * PXM) + 1), min(2048, int((z1 - j * 800) * PXM) + 1)
+    if px1 - px0 < 3 or pz1 - pz0 < 3: return None
+    img = Image.new('L', (px1 - px0, pz1 - pz0), 0); ImageDraw.Draw(img).polygon([((x - i * 800) * PXM - px0, (z - j * 800) * PXM - pz0) for x, z in g.exterior.coords], fill=255); m = np.asarray(img) > 0
+    sub = a[pz0:pz1, px0:px1]; r, g_, b_ = sub[:, :, 0], sub[:, :, 1], sub[:, :, 2]; br = (r + g_ + b_) / 3; mx = np.maximum(np.maximum(r, g_), b_); mn = np.minimum(np.minimum(r, g_), b_)
+    sand = (r > 135) & (r >= g_) & (g_ > b_ + 12) & (r - b_ > 30) & (br > 130) & m
+    grau = ((mx - mn) < 24) & (br > 70) & (br < 190) & m; gruen = (g_ > r + 3) & (g_ >= b_) & m; n = max(1, m.sum())
+    lab, _ = ndimage.label(ndimage.binary_closing(sand, iterations=1)); sp = []
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None: continue
+        ys, xs = np.nonzero(lab[sl] == k)
+        if len(ys) < 26: continue
+        X = i * 800 + (xs + sl[1].start + px0 + .5) / PXM; Z = j * 800 + (ys + sl[0].start + pz0 + .5) / PXM
+        sp.append(MultiPoint(list(zip(X, Z))).convex_hull.buffer(.3))
+    sp.sort(key=lambda q: -q.area)
+    def ist_grau(x, z):
+        px, pz = int((x - i * 800) * PXM) - px0, int((z - j * 800) * PXM) - pz0
+        return 0 <= px < grau.shape[1] and 0 <= pz < grau.shape[0] and bool(ndimage.uniform_filter(grau.astype(np.float32), 5)[pz, px] > .5)
+    return {'sand': sp, 'sand_a': float(sand.sum() / n), 'grau': float(grau.sum() / n), 'gruen': float(gruen.sum() / n), 'ist_grau': ist_grau}
 GERAET = [('sandkasten', 0, 2.4), ('schaukel', 80, 3.8), ('rutsche', 150, 3.4), ('federtier', 120, 1.3), ('klettergeruest', 300, 3.4), ('wippe', 500, 2.8), ('karussell', 800, 2.2)]
-SPIEL = []
+SPIEL = []; GERAET_R = [(n_, r_) for n_, _, r_ in GERAET]
 for o in OSM:
     if o['a'] != 'leisure=playground': continue
     g = osm_poly(o) if o['t'] == 'w' else Point(o['p']).buffer(7)
@@ -224,15 +326,26 @@ for o in OSM:
     cx, cz, L, B, ang, fill = rechteck(g); A = g.area
     innen = g.buffer(-1.5)
     if innen.is_empty or innen.area < 10: innen = g
-    plaetze = []
+    bo = boden(g); plaetze = []; sandpl = []; mark = []
+    if bo:                                                                    # Sandflächen aus dem Luftbild: dort stehen die Geräte
+        for k, sp in enumerate(bo['sand'][:3]):
+            name = ('schaukel' if sp.area >= 18 else 'sandkasten') if k == 0 else ('klettergeruest' if sp.area >= 12 else 'sandkasten') if k == 1 else 'rutsche'
+            c_ = sp.centroid; _, _, _, _, a_, _ = rechteck(sp); plaetze.append([name, round(c_.x, 2), round(c_.y, 2), round(a_, 3), dict(GERAET_R)[name]])
+            sandpl.append([[round(x, 1), round(z, 1)] for x, z in sp.simplify(.25).exterior.coords])
+        if bo['grau'] >= .5:                                                  # Pausenplatz mit Belag: Hüpfspiel aufgemalt
+            for s_ in range(60):
+                u = ((s_ * 0.618034) % 1) - .5; v = ((s_ * 0.754877) % 1) - .5
+                x = cx + math.cos(ang) * u * L * .8 - math.sin(ang) * v * B * .8; z = cz + math.sin(ang) * u * L * .8 + math.cos(ang) * v * B * .8
+                if innen.buffer(-2).contains(Point(x, z)) and bo['ist_grau'](x, z): mark.append([round(x, 2), round(z, 2), round(ang, 3)]); break
+    A_eff = A * (1 - (bo['grau'] if bo else 0))
     for name, amin, rad in GERAET:
-        if A < amin: continue
+        if A_eff < amin or any(p[0] == name for p in plaetze): continue
         best = None
         for s in range(90):                                                   # Raster-Suche, deterministisch
             u = ((s * 0.618034) % 1) - .5; v = ((s * 0.754877) % 1) - .5
             x = cx + math.cos(ang) * u * L * .9 - math.sin(ang) * v * B * .9; z = cz + math.sin(ang) * u * L * .9 + math.cos(ang) * v * B * .9
             if not innen.buffer(-min(rad * .5, 2)).contains(Point(x, z)) and not (A < 120 and innen.contains(Point(x, z))): continue
-            if in_haus(x, z, rad * .6): continue
+            if in_haus(x, z, rad * .6) or (bo and bo['ist_grau'](x, z)): continue
             dmin = min([math.hypot(x - p[1], z - p[2]) - rad - p[4] for p in plaetze] or [99])
             if dmin < .6: continue
             sc = dmin if dmin < 99 else 0
@@ -240,7 +353,8 @@ for o in OSM:
             if not plaetze and best: break
         if best: plaetze.append([name, round(best[1], 2), round(best[2], 2), round(ang, 3), rad])
     SPIEL.append({'q': 'osm', 'id': o['t'] + str(o['id']), 'name': o['tags'].get('name'), 'x': round(cx, 1), 'z': round(cz, 1), 'flaeche': round(A),
-                  'p': [[round(x, 1), round(z, 1)] for x, z in g.simplify(.3).exterior.coords], 'geraete': [p[:4] for p in plaetze], 'geraete_q': 'genaehert'})
+                  'p': [[round(x, 1), round(z, 1)] for x, z in g.simplify(.3).exterior.coords], 'geraete': [p[:4] for p in plaetze], 'geraete_q': 'genaehert',
+                  'sand': sandpl, 'markierung': mark, 'boden': {k: round(v, 2) for k, v in (bo or {}).items() if k in ('sand_a', 'grau', 'gruen')}})
 print('Spielplätze', len(SPIEL), '| Geräte', sum(len(s['geraete']) for s in SPIEL))
 
 # ------------------------------------------------------------------ 4. Bänke und Picknicktische (OSM), ohne Doppel zu den Kleinobjekten (o/*.json)
@@ -268,34 +382,29 @@ print('Obstgärten', len(OBST))
 # ------------------------------------------------------------------ 6. Baumfarben: Kronenfarbe jedes Baums im Luftbild (Bäume selbst: trees.py, aus swissSURFACE3D)
 # Je Region: base64 von Einträgen zu 5 Byte (Baum-Nummer in r/{ix}_{iz}.trz als u24, Farbfaktor r,g,b je 5 Bit als u16). Faktor = Kronenfarbe / mittlere Kronenfarbe der Gemeinde.
 import base64
-BAUMF = {}; nb = 0; roh = []
-for ix, iz in REGS:
-    fp_ = os.path.join(ROOT, 'r', f'{ix}_{iz}.trz')
-    if not os.path.exists(fp_): continue
-    raw = zlib.decompress(open(fp_, 'rb').read()); hd = np.frombuffer(raw, '<u4', 2); nC = int(hd[1]); dr_ = np.frombuffer(raw, '<u4', nC * 4, 8).reshape(nC, 4); U = np.frombuffer(raw, '<u2', offset=8 + nC * 16)
-    for c in dr_:
-        ci, cj, n_, off = int(c[0]) & 255, int(c[0]) >> 8, int(c[1]), int(c[2])
-        for k in range(n_):
-            q = off + k * 3; x = ix * 8000 + ci * 400 + U[q] / 4; z = iz * 8000 + cj * 400 + U[q + 1] / 4; r = (int(U[q + 2]) >> 8 & 63) / 4
-            if gtree.query((x, z))[0] > NAH + 150: continue
-            i, j = math.floor(x / 800), math.floor(z / 800); a = htile(i, j)
-            if a is None: continue
-            px, pz = int((x - i * 800) * PXM), int((z - j * 800) * PXM); rr = max(1, int(r * .45 * PXM))
-            if px - rr < 0 or pz - rr < 0 or px + rr >= 2048 or pz + rr >= 2048: continue
-            m = a[pz - rr:pz + rr + 1, px - rr:px + rr + 1].reshape(-1, 3).mean(0); roh.append(((ix, iz), q // 3, m))
+BAUMF = {}; roh = []
+for (rk, idx, x, z, h, r) in BAEUME:
+    i, j = math.floor(x / 800), math.floor(z / 800); a = htile(i, j); m = None
+    if a is not None:
+        px, pz = int((x - i * 800) * PXM), int((z - j * 800) * PXM); rr = max(1, int(KRONE.get((rk, idx), r) * .45 * PXM))
+        if px - rr >= 0 and pz - rr >= 0 and px + rr < 2048 and pz + rr < 2048: m = a[pz - rr:pz + rr + 1, px - rr:px + rr + 1].reshape(-1, 3).mean(0)
+    if m is not None or (rk, idx) in KRONE: roh.append((rk, idx, m))
 if roh:
-    ref = np.median(np.array([m for _, _, m in roh]), axis=0); print('Baumfarben: Bäume', len(roh), '| mittlere Kronenfarbe', ref.astype(int))
+    ref = np.median(np.array([m for _, _, m in roh if m is not None]), axis=0); print('Baumfarben/Kronen: Bäume', len(roh), '| mittlere Kronenfarbe', ref.astype(int))
     per = collections.defaultdict(bytearray)
-    for (ix, iz), idx, m in roh:
-        f = np.clip(m / np.maximum(ref, 1), .55, 1.6); qv = np.round((f - .55) / 1.05 * 31).astype(int)
-        v = int(qv[0]) | int(qv[1]) << 5 | int(qv[2]) << 10; per[f'{ix}_{iz}'] += bytes([idx & 255, idx >> 8 & 255, idx >> 16 & 255, v & 255, v >> 8])
+    for rk, idx, m in roh:
+        if m is None: v = 13 | 13 << 5 | 13 << 10                                # Farbe unbekannt: neutral (Faktor 1)
+        else:
+            f = np.clip(m / np.maximum(ref, 1), .55, 1.6); qv = np.round((f - .55) / 1.05 * 31).astype(int); v = int(qv[0]) | int(qv[1]) << 5 | int(qv[2]) << 10
+        kr = min(255, int(round(KRONE.get((rk, idx), 0) * 4)))                  # 0 = Krone nicht gemessen
+        per[rk] += bytes([idx & 255, idx >> 8 & 255, idx >> 16 & 255, v & 255, v >> 8, kr])
     BAUMF = {k: base64.b64encode(bytes(v)).decode() for k, v in per.items()}
 
 out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)',
        'quellen': 'OpenStreetMap © OpenStreetMap-Mitwirkende (ODbL); Luftbild SWISSIMAGE, swissSURFACE3D, swissALTI3D, swissBUILDINGS3D © swisstopo; GWR © BFS. Herkunft und Regeln: ort/QUELLEN.md',
        'felder': {'pools': 'q (osm|luftbild), x, z, l, b (m), a (Winkel der Längsseite), rund, p (Umriss, wenn nicht rechteckig)',
                   'busch': '[x, z, Höhe m, Art (0 Strauch, 1 Hecke aus dem Höhenmodell, 2 Hecke aus OSM)]',
-                  'spielplaetze': 'q, Umriss p, geraete [Name, x, z, Winkel] (Geräte genähert)', 'baenke': '[x, z, 0 Bank | 1 Picknicktisch]', 'obst': 'Umrisse der Obstgärten', 'baumfarbe': 'je Region base64: 5 Byte je Baum (Nummer in der .trz als u24, Farbfaktor r,g,b je 5 Bit: 0,55 + q/31 * 1,05)'},
-       'pools': POOLS, 'busch': BUSCH, 'spielplaetze': SPIEL, 'baenke': BANK, 'obst': OBST, 'baumfarbe': BAUMF}
+                  'spielplaetze': 'q, Umriss p, geraete [Name, x, z, Winkel] (Art genähert; auf Sandflächen aus dem Luftbild gestellt), sand [Umrisse aus dem Luftbild], markierung [x, z, Winkel] (Hüpfspiel auf Belag), boden (Anteile Sand/Belag/Wiese)', 'baenke': '[x, z, 0 Bank | 1 Picknicktisch]', 'blumen': '[x, z, Radius m, Farbe aus dem Luftbild]', 'obst': 'Umrisse der Obstgärten', 'baumfarbe': 'je Region base64: 6 Byte je Baum (Nummer in der .trz als u24, Farbfaktor r,g,b je 5 Bit: 0,55 + q/31 * 1,05, gemessener Kronenradius in 0,25 m, 0 = nicht gemessen)'},
+       'pools': POOLS, 'busch': BUSCH, 'blumen': BLUMEN, 'spielplaetze': SPIEL, 'baenke': BANK, 'obst': OBST, 'baumfarbe': BAUMF}
 json.dump(out, open(os.path.join(ROOT, 'ort', 'umgebung.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('geschrieben: ort/umgebung.json', os.path.getsize(os.path.join(ROOT, 'ort', 'umgebung.json')) // 1000, 'KB', round(time.time() - t00), 's')

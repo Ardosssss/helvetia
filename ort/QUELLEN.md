@@ -216,6 +216,22 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
 - Breite genähert: 1,05 m, bei OSM-Hecken 0,85 m.
 - Freistehende Sträucher bleiben Kugeln.
 
+## Spielplätze ohne OSM-Eintrag (Schulen und Kindergärten, SWISSIMAGE 10 cm)
+
+**Suche:** Geprüft wurden alle 16 Schul- und Kindergartengebäude der Gemeinde (GWR, Gebäudeklasse 1263). Wo kein Spielplatz im Umkreis von 120 m bekannt war, wurde das 10-cm-Luftbild angesehen.
+
+**Gefunden und eingetragen:** 3 Spielplätze. Lage und Ausrichtung je Gerät sind von Auge bestimmt (`pipeline/umgebung_geprueft.json`, `spielplaetze_ohne_osm`). Übernommen wird mit `pipeline/spielplatz_ergaenzen.py` bzw. `umgebung.py`.
+
+| Ort | Geräte |
+|---|---|
+| Schulhaus Büel, Gunzwil | Nestschaukel, Spielturm mit grüner Rutsche, abgedeckter Sandkasten auf Fallschutzbelag; Allwetterplatz mit 2 Kleinfeldtoren |
+| Kindergarten Schützefeld, Beromünster | Sandkasten mit Holzrand, blaue Hangrutsche |
+| Kindergarten Wilhelmshöchi, Beromünster | Schaukelgestell |
+
+- Unklare Gegenstände (Gartenzelt, oranges Rohr, dunkle Fläche) sind nicht übernommen.
+- Ohne Spielplatz im Bild: Kantonsschule Am Sandhübel (Gymnasium).
+- Damit sind es im Spiel 15 Spielplätze in der Gemeinde, dazu der Spielplatz an der Chappelhofstrasse aus dem Fokusgebiet.
+
 ## Trampoline in allen Ortsteilen (SWISSIMAGE 10 cm, Sichtprüfung)
 
 - **Vorher:** 5 Trampoline, gefunden von einer Suche nach blauem Randpolster. Sie übersah die meisten, allein an der Chappelhofstrasse 14.

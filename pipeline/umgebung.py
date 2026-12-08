@@ -451,6 +451,8 @@ for o in OSM:
     SPIEL.append({'q': 'osm', 'id': o['t'] + str(o['id']), 'name': o['tags'].get('name'), 'x': round(cx, 1), 'z': round(cz, 1), 'flaeche': round(A),
                   'p': [[round(x, 1), round(z, 1)] for x, z in g.simplify(.3).exterior.coords], 'geraete': [p[:4] for p in plaetze], 'geraete_q': 'luftbild10' if A_eff == -1 else 'genaehert',
                   'sand': sandpl, 'markierung': mark, 'boden': {k: round(v, 2) for k, v in (bo or {}).items() if k in ('sand_a', 'grau', 'gruen')}})
+for sp in GEPRUEFT_ALL.get('spielplaetze_ohne_osm', []):                          # im 10-cm-Luftbild gesehene Spielplätze ohne OSM-Eintrag (Schulen, Kindergärten)
+    SPIEL.append({'q': 'luftbild10', 'id': 'ohne_osm_' + str(len(SPIEL)), 'name': sp['name'], 'x': sp['x'], 'z': sp['z'], 'geraete': [[t, x, z, round(math.radians(w), 3), 0] for t, x, z, w in sp['geraete']], 'geraete_q': 'luftbild10'})
 print('Spielplätze', len(SPIEL), '| Geräte', sum(len(s['geraete']) for s in SPIEL))
 
 # ------------------------------------------------------------------ 4. Bänke und Picknicktische (OSM), ohne Doppel zu den Kleinobjekten (o/*.json)

@@ -250,5 +250,80 @@
     90
    ]
   ]
- }
+ },
+ "spielplaetze_ohne_osm": [
+  {
+   "name": "Spielplatz Schulhaus Büel, Gunzwil",
+   "x": -4451.43,
+   "z": -40788.72,
+   "geraete": [
+    [
+     "schaukel",
+     -4444.48,
+     -40788.6,
+     58
+    ],
+    [
+     "rutsche",
+     -4439.52,
+     -40780.42,
+     59.5
+    ],
+    [
+     "sandkasten",
+     -4443.29,
+     -40783.76,
+     60
+    ],
+    [
+     "fussballtor",
+     -4447.74,
+     -40803.01,
+     66
+    ],
+    [
+     "fussballtor",
+     -4482.11,
+     -40787.82,
+     -114
+    ]
+   ],
+   "hinweis": "Nestschaukel, Spielturm mit grüner Rutsche, Sandkasten (abgedeckt) auf Fallschutzbelag; Allwetterplatz mit zwei Kleinfeldtoren."
+  },
+  {
+   "name": "Kindergarten Schützefeld, Beromünster",
+   "x": -2456.11,
+   "z": -44488.93,
+   "geraete": [
+    [
+     "sandkasten",
+     -2452.26,
+     -44495.04,
+     0
+    ],
+    [
+     "rutsche_frei",
+     -2459.96,
+     -44482.81,
+     17
+    ]
+   ],
+   "hinweis": "Sandkasten mit Holzrand, Hangrutsche (blau). Weitere Gegenstände im Garten (Zelt, oranges Rohr) unklar, nicht übernommen."
+  },
+  {
+   "name": "Kindergarten Wilhelmshöchi, Beromünster",
+   "x": -2396.21,
+   "z": -43960.07,
+   "geraete": [
+    [
+     "schaukel",
+     -2396.21,
+     -43960.07,
+     -17
+    ]
+   ],
+   "hinweis": "Schaukelgestell auf der Wiese östlich des Kindergartens."
+  }
+ ],
+ "spielplaetze_ohne_osm_quelle": "Bei allen Schul- und Kindergartengebäuden der Gemeinde (GWR, Gebäudeklasse 1263) ohne Spielplatz im Umkreis von 120 m im Luftbild SWISSIMAGE 10 cm (2024) nachgesehen (Dez. 2026). Lage und Ausrichtung je Gerät von Auge, [Art, x, z, Winkel in Grad]."
 }

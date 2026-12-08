@@ -33,9 +33,16 @@ Branch wählen, Ordner `/ (root)`.
 | M | Karte, Reise in jeden Ort |
 | P | echte Fotos aus der Umgebung (erscheint, wenn es in der Nähe welche gibt) |
 | Shift / Leertaste | rennen · springen / Handbremse (Helikopter: sinken · steigen) |
+| Leertaste an einer Wand | klettern: W hinauf, S hinunter, A/D seitwärts, oben über die Kante aufs Dach oder über die Mauer; Leertaste lässt los |
+| Q | Faustschlag (getroffene Passanten fallen um, stehen auf und rennen davon) |
 | R | zurück auf die nächste Strasse |
 
-Auf dem Handy erscheinen Joystick und Knöpfe automatisch.
+Auf dem Handy erscheinen Joystick und Knöpfe automatisch (Rennen, Sprung bzw. Klettern, Schlag, Rein).
+
+**Bewegung der Figur:**
+- **Tempo:** Gehen 1,9 m/s, Rennen 6 m/s, mit Anlaufen und Abbremsen.
+- **Stufen und Sprung:** Bordsteine und Stufen bis 0,55 m steigt die Figur hinauf, Höheres nur mit Sprung (etwa 0,8 m) oder Klettern. Nach einem tiefen Sprung geht sie in die Knie, nach einem Sturz aus grosser Höhe stolpert sie kurz.
+- **Schwimmen:** in Seen, Flüssen und Pools ab 1,15 m Tiefe. Im Stand tritt die Figur Wasser (aufrecht, Arme rudern), in Bewegung krault sie (Shift schneller). In flachem Wasser watet sie. Wellenringe und Platschen gehören dazu. In einen Aufstellpool kommt man nur kletternd über den Rand.
 
 ## Fotos und Spieloptik
 

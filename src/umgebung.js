@@ -117,6 +117,14 @@ function umgPool(out, wasser, p, cx, cz) {
   const t = umgTeile(out, X, y, Z, a), c = .32, st = '#d9d5cc';                                             // eingelassen: Beckenrand aus Platten, Wasser knapp darunter
   t(UB(L + 2 * c, .14, c), st, 0, .07, -(B / 2 + c / 2)); t(UB(L + 2 * c, .14, c), st, 0, .07, B / 2 + c / 2); t(UB(c, .14, B), st, -(L / 2 + c / 2), .07, 0); t(UB(c, .14, B), st, L / 2 + c / 2, .07, 0);
   umgTeile(wasser, X, y, Z, a)(new THREE.PlaneGeometry(L, B), f, 0, .1, 0, -Math.PI / 2, 0, 0); }
+function umgPoolAt(x, z) {            // Pool bei (x, z): { w: Wasserspiegel, f: Beckenboden } oder null. Höhen wie in umgPool gezeichnet; eingelassen 1,6 m tief, Aufstellpool 1,0 m
+  if (!UMG) return null; const c = UMG.F.get(Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F)); if (!c) return null;
+  for (const p of c.pools) { const L = p.l, B = p.b, dx = x - p.x, dz = z - p.z, a = p.a || 0, ca = Math.cos(a), sa = Math.sin(a);
+    if (p.rund) { const r = (L + B) / 4; if (dx * dx + dz * dz > r * r) continue; }
+    else if (Math.abs(dx * ca + dz * sa) > L / 2 || Math.abs(-dx * sa + dz * ca) > B / 2) continue;
+    let y = 1e9; for (const [u, v] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5], [0, 0]]) y = Math.min(y, H(p.x + ca * u * L - sa * v * B, p.z + sa * u * L + ca * v * B));
+    return p.rund ? { w: y + 1.0, f: y, rund: true, x: p.x, z: p.z, r: (L + B) / 4 } : { w: y + .1, f: y - 1.5 }; }
+  return null; }
 function umgZelle(c) { const out = [], wasser = [], ms = [];
   for (const p of c.pools) umgPool(out, wasser, p, c.x, c.z);
   for (const s of c.spiel) {                                                                                   // Sand-/Kiesflächen aus dem Luftbild, Hüpfspiel auf dem Pausenplatz

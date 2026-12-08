@@ -52,7 +52,7 @@ const NUR_FAHRT = !!process.env.NUR_FAHRT;   // nur Testfahrt (Gehprobe/Geometri
   res.waende = [];
   for (const w of NUR_FAHRT ? [] : WAENDE) { const [ax, az, bx, bz] = w.wand, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux, x = ax + ux * L / 2 + nx * 4, z = az + uz * L / 2 + nz * 4, a = Math.atan2(-nx, -nz);
     await p.evaluate(async ([x, z, a]) => { const g = window.__g, ch = g.chars[g.active]; if (ch.veh) window.__t.exitVehicle(ch); await g.goTo(x, z, a, ''); g.state.time = 13.2; g.cam(a, -.05, .8); }, [x, z, a]); await p.waitForTimeout(3500);
-    await stick(0, 1); await p.waitForTimeout(9000); await stick(0, 0); if (GER !== 'handy') await p.keyboard.up('KeyW'); await p.waitForTimeout(500);
+    await stick(0, 1); await p.waitForTimeout(20000);   // Gehen 1,9 m/s: auch bei 3 Bildern/s sicher bis zur Wand await stick(0, 0); if (GER !== 'handy') await p.keyboard.up('KeyW'); await p.waitForTimeout(500);
     const r = await p.evaluate(([ax, az, ux, uz, nx, nz, L]) => { const g = window.__g, T = window.__t, ch = g.chars[g.active], d = (ch.x - ax) * nx + (ch.z - az) * nz, wx = ax + ux * L / 2, wz = az + uz * L / 2;
       // Belegung der Wandebene (|Abstand| < 8 mm) auf einem 0,5-m-Raster: 1 = einfach, 2+ = doppelt
       const tri = []; for (const R of T.regions.values()) { if (!R.g) continue; R.g.traverse(m => { if (!m.isMesh || !m.geometry.attributes.position || !m.geometry.attributes.position.array) return; const P = m.geometry.attributes.position, I = m.geometry.index, n = I ? I.count : P.count, o = R.g.position;

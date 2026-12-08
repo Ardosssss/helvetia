@@ -229,6 +229,24 @@ function objLichte(R, x, z) {        // lichte Höhe unter einem offenen Bau (Fl
       sh = gr ? clamp(gmin - gr, -5, 5) : 0; if (by + ym / 10 + sh < gmin + 2.1) sh = gmin + 2.1 - by - ym / 10; SH.set(p, sh); }
     const li = by + y / 10 + sh - H(x, z); if (li < best) best = li; });
   return best; }
+function dachHoeheAt(x, z) {         // Höhe (m ü. M.) der obersten Dachfläche bei (x, z), sonst -Infinity. Zum Gehen auf Dächern nach dem Klettern; nur mit fertigem Hausverzeichnis.
+  const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || !R.b3 || !R.b3.ix || !R.b3.ix.fertig) return -Infinity;
+  const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let best = -Infinity;
+  objUm(R, lx, lz, 0, p => { const nV = U[p + 2], nT = U[p + 3], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10,
+      v0 = p + 12, t0 = v0 + nV * 3, px = (lx - bx) * 10, pz = (lz - bz) * 10; let y = -Infinity;
+    for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3, ax = U[a], az = U[a + 2], qx = U[b] - ax, qz = U[b + 2] - az, cx = U[c] - ax, cz = U[c + 2] - az, det = qx * cz - cx * qz;
+      if (!det) continue; const l1 = ((px - ax) * cz - cx * (pz - az)) / det, l2 = (qx * (pz - az) - (px - ax) * qz) / det; if (l1 < -1e-9 || l2 < -1e-9 || l1 + l2 > 1 + 1e-9) continue;
+      const yy = U[a + 1] + (U[b + 1] - U[a + 1]) * l1 + (U[c + 1] - U[a + 1]) * l2; if (yy > y) y = yy; }
+    if (y === -Infinity) return; const yy = by + y / 10 + objVersatz(R, p); if (yy > best) best = yy; });
+  return best; }
+function objVersatz(R, p) {          // Höhenverschiebung eines Baus wie in b3Build (je Bau einmal gerechnet)
+  const U = R.b3.U, SH = objIdx(R).sh; let sh = SH.get(p); if (sh !== undefined) return sh;
+  const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10, v0 = p + 12, e0 = v0 + nV * 3 + nT * 3;
+  let ym = 65535, xa = 65535, xb = 0, za = 65535, zb = 0, gmin = 1e9;
+  for (let i = 0; i < nV; i++) { const q = v0 + i * 3; if (U[q + 1] < ym) ym = U[q + 1]; if (U[q] < xa) xa = U[q]; if (U[q] > xb) xb = U[q]; if (U[q + 2] < za) za = U[q + 2]; if (U[q + 2] > zb) zb = U[q + 2]; }
+  for (let i = 0; i < nE; i += nE > 10 ? 2 : 1) { const a = v0 + U[e0 + i * 2] * 3, g = H(bx + U[a] / 10 + R.x0, bz + U[a + 2] / 10 + R.z0); if (g < gmin) gmin = g; }
+  if (gmin > 1e8) gmin = H(bx + (xa + xb) / 20 + R.x0, bz + (za + zb) / 20 + R.z0);
+  sh = gr ? clamp(gmin - gr, -5, 5) : 0; if (by + ym / 10 + sh < gmin + 2.1) sh = gmin + 2.1 - by - ym / 10; SH.set(p, sh); return sh; }
 function objUfer(R, x, z) {          // wie weit (m) liegt (x, z) in einem Gewässer, nach den genauen Umrissen (die Wassermaske hat 3.9-m-Zellen)? 0 = an Land
   const P = R.wpolys; if (!P) return 0; const lx = x - R.x0, lz = z - R.z0; let best = 0;
   if (!R.wbb) R.wbb = P.map(([con]) => { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (const q of con) { if (q.x < xa) xa = q.x; if (q.x > xb) xb = q.x; if (q.y < za) za = q.y; if (q.y > zb) zb = q.y; } return [xa, xb, za, zb]; });

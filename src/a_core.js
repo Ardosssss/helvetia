@@ -123,4 +123,4 @@ async function loadDEM(info) {
   for (const im of parts) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, im.width, im.height).data, o = row * NDW, n = im.width * im.height; for (let i = 0; i < n; i++) { ND[o + i] = d[i * 4] << 8 | d[i * 4 + 1]; NS[o + i] = d[i * 4 + 2]; } row += im.height; }
 }
 
-const hit = { x: 0, z: 0, nx: 0, nz: 0, on: false };
+const hit = { x: 0, z: 0, nx: 0, nz: 0, on: false, top: -1e9 };       // top: Oberkante der getroffenen Wand (zum Klettern)

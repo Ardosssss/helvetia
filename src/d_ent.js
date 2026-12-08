@@ -116,11 +116,39 @@ function makeHuman(st) {
   const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(1.1, 1, 1.1); sh.position.y = .05; g.add(sh); P.sh = sh; blobs.push(sh);
   return P;
 }
-function animHuman(P, ph, amt, run, air) {
-  const A = (run ? .95 : .6) * amt, s = Math.sin(ph), c = Math.cos(ph);
-  P.legL.rotation.x = -s * A; P.legR.rotation.x = s * A; P.shinL.rotation.x = Math.max(0, c) * A * 1.1 + (air ? .5 : 0); P.shinR.rotation.x = Math.max(0, -c) * A * 1.1 + (air ? .5 : 0);
-  P.armL.rotation.x = s * A * .8; P.armR.rotation.x = -s * A * .8; P.armL.rotation.z = .07; P.armR.rotation.z = -.07; const eb = -(run ? 1.1 : .25) * amt - .08; P.foreL.rotation.x = eb; P.foreR.rotation.x = eb;
-  P.hips.position.y = .93 + Math.abs(c) * .035 * amt - (run ? .02 : 0) * amt; P.hips.rotation.x = run ? .16 * amt : 0;
+function animHuman(P, ph, amt, run, air, o) {     // o (nur Spielfigur): { t, land, schwimm (0 Wassertreten .. 1 Kraulen, sonst -1), kl, klph, mant, schlag, hand }
+  const H_ = P.hips; H_.rotation.set(0, 0, 0); H_.position.set(0, .93, 0);
+  for (const k of ['armL', 'armR', 'foreL', 'foreR', 'legL', 'legR', 'shinL', 'shinR']) P[k].rotation.set(0, 0, 0);
+  const t = o ? o.t : 0, mx = (a, b, k) => a + (b - a) * k;
+  if (o && o.schwimm >= 0) { const k = o.schwimm, c = Math.sin(ph * 2.6);                  // Wassertreten (aufrecht, Arme rudern seitlich) bis Kraulen (waagrecht, Arme kreisen, Beine schlagen)
+    H_.rotation.x = .15 + 1.22 * k;
+    P.armL.rotation.x = mx(-.3, ph % TAU, k); P.armR.rotation.x = mx(-.3, (ph + Math.PI) % TAU, k); P.armL.rotation.z = mx(1.1 + Math.sin(t * 3) * .25, .05, k); P.armR.rotation.z = -mx(1.1 + Math.sin(t * 3) * .25, .05, k);
+    P.foreL.rotation.x = P.foreR.rotation.x = mx(-.6, -.25, k);
+    P.legL.rotation.x = mx(Math.sin(t * 2.2) * .45 - .3, c * .28, k); P.legR.rotation.x = mx(-Math.sin(t * 2.2) * .45 - .3, -c * .28, k); P.shinL.rotation.x = mx(.8, .2 + Math.max(0, c) * .3, k); P.shinR.rotation.x = mx(.8, .2 + Math.max(0, -c) * .3, k); return; }
+  if (o && o.kl) { const s = Math.sin(o.klph);                                                  // Klettern: Hände greifen abwechselnd nach oben, Knie ziehen hoch
+    P.armL.rotation.x = -2.75 + s * .35; P.armR.rotation.x = -2.75 - s * .35; P.foreL.rotation.x = -.3 - Math.max(0, s) * .5; P.foreR.rotation.x = -.3 - Math.max(0, -s) * .5;
+    P.legL.rotation.x = -.5 - Math.max(0, s) * .55; P.legR.rotation.x = -.5 - Math.max(0, -s) * .55; P.shinL.rotation.x = .9 + Math.max(0, s) * .6; P.shinR.rotation.x = .9 + Math.max(0, -s) * .6; H_.rotation.x = .12; return; }
+  if (o && o.mant !== undefined) { const k = o.mant, z = k < .55 ? k / .55 : 1, d = k < .55 ? 0 : (k - .55) / .45;   // Hochziehen: erst Arme ziehen, dann stützen und Beine nachziehen
+    P.armL.rotation.x = P.armR.rotation.x = mx(-2.7, -.35, z); P.foreL.rotation.x = P.foreR.rotation.x = mx(-.4, -.1, z); P.legL.rotation.x = mx(-.9, -.1, d); P.legR.rotation.x = mx(-.4, 0, d);
+    P.shinL.rotation.x = mx(1.5, .1, d); P.shinR.rotation.x = mx(.9, .05, d); H_.rotation.x = mx(.35, .05, d); H_.position.y = .93 - .25 * (1 - d); return; }
+  const s = Math.sin(ph), c = Math.cos(ph), A = amt, ruhe = 1 - A;
+  if (run) {                                                                                    // Laufen: weite Schritte, starke Kniebeuge beim Vorschwingen, Arme im rechten Winkel, Oberkörper vorgeneigt
+    P.legL.rotation.x = -s * .85 * A; P.legR.rotation.x = s * .85 * A; P.shinL.rotation.x = (Math.max(0, c) * 1.55 + .22) * A; P.shinR.rotation.x = (Math.max(0, -c) * 1.55 + .22) * A;
+    P.armL.rotation.x = s * .75 * A; P.armR.rotation.x = -s * .75 * A; P.foreL.rotation.x = P.foreR.rotation.x = -1.45 * A - .1;
+    H_.rotation.x = .2 * A; H_.rotation.y = s * .09 * A; H_.position.y = .93 - .04 * A + Math.abs(c) * .07 * A; }
+  else {                                                                                        // Gehen: Ferse vor, Knie im Schwung gebeugt, Becken hebt sich über dem Standbein, Arme gegengleich
+    P.legL.rotation.x = -s * .44 * A; P.legR.rotation.x = s * .44 * A; P.shinL.rotation.x = (Math.max(0, c) * .78 + .05) * A; P.shinR.rotation.x = (Math.max(0, -c) * .78 + .05) * A;
+    P.armL.rotation.x = s * .33 * A; P.armR.rotation.x = -s * .33 * A; P.foreL.rotation.x = -.2 * A - .1 - Math.max(0, -s) * .12 * A; P.foreR.rotation.x = -.2 * A - .1 - Math.max(0, s) * .12 * A;
+    H_.rotation.y = s * .07 * A; H_.rotation.z = -s * .03 * A; H_.position.y = .93 - .012 * A + Math.abs(c) * .028 * A; H_.rotation.x = .03 * A; }
+  P.armL.rotation.z = .07 + ruhe * .02; P.armR.rotation.z = -.07 - ruhe * .02;
+  if (o) { H_.position.y += Math.sin(t * 1.7) * .004 * ruhe; P.armL.rotation.x += Math.sin(t * .9) * .03 * ruhe; P.armR.rotation.x += Math.sin(t * .9 + 1) * .03 * ruhe; }   // Atmen, leichtes Pendeln im Stand
+  if (air) { P.legL.rotation.x = -.6; P.legR.rotation.x = -.15; P.shinL.rotation.x = 1.0; P.shinR.rotation.x = .55; P.armL.rotation.x = -.55; P.armR.rotation.x = -.35; P.armL.rotation.z = .4; P.armR.rotation.z = -.4; P.foreL.rotation.x = P.foreR.rotation.x = -.5; }
+  if (o && o.land > 0) { const l = o.land; H_.position.y -= .17 * l; P.legL.rotation.x -= .5 * l; P.legR.rotation.x -= .5 * l; P.shinL.rotation.x += 1.0 * l; P.shinR.rotation.x += 1.0 * l; H_.rotation.x += .25 * l; }   // Landen: in die Knie
+  if (o && o.schlag >= 0) { const T = o.schlag, ext = T < .07 ? T / .07 * .25 : T < .16 ? .25 + (T - .07) / .09 * .75 : Math.max(0, 1 - (T - .16) / .29), g = Math.max(0, Math.min(1, T / .06, (.45 - T) / .12));
+    const R = !o.hand, A1 = R ? P.armR : P.armL, F1 = R ? P.foreR : P.foreL, A2 = R ? P.armL : P.armR, F2 = R ? P.foreL : P.foreR, sg = R ? 1 : -1;   // Faustschlag mit Deckung der anderen Hand
+    A2.rotation.x = mx(A2.rotation.x, -.8, g); F2.rotation.x = mx(F2.rotation.x, -1.95, g); A2.rotation.z = mx(A2.rotation.z, -sg * .3, g);
+    A1.rotation.x = mx(A1.rotation.x, mx(-.8, -1.55, ext), g); F1.rotation.x = mx(F1.rotation.x, mx(-1.95, -.05, ext), g); A1.rotation.z = mx(A1.rotation.z, sg * .22 * ext, g);
+    H_.rotation.y += -sg * .32 * ext * g; P.legL.rotation.x -= .18 * g; P.legR.rotation.x += .12 * g; }
 }
 const STYLE = [{ skin: 0xe6b594, hair: 0x2a1d14, top: 0x1f4e8c, sleeve: 0x1f4e8c, bottom: 0x23262b, shoes: 0xf1f1ee, collar: 0xe9e9e4 }, { skin: 0xc98f6a, hair: 0x14110f, top: 0xb3261e, sleeve: 0xb3261e, bottom: 0x3b4a66, shoes: 0x1a1a1a, long: true }];
 const HOME = ['ZH', 'GE'];
@@ -133,27 +161,82 @@ function buildChars(sv) {
   });
 }
 let active = 0;
+const GEHEN = 1.9, RENNEN = 6.0, SCHWIMMEN = 1.1, KRAULEN = 1.8;      // m/s: zügiges Gehen, Laufen, Brustschwimmen/Wassertreten, Kraulen
 function updChar(ch, dt, inp) {
+  const now = performance.now() / 1000;
+  if (!ch.figur) Object.assign(ch, { figur: true, vx: 0, vz: 0, kl: null, mantel: null, schlag: -1, hand: 0, traf: false, land: 0, lage: 0, welle: 0, stolpern: 0, wand: null, warSwim: false, klph: 0 });
   let mx = 0, mz = 0, run = false;
   if (inp) { const fx = Math.sin(camYaw), fz = Math.cos(camYaw); mx = fx * inp.iy - fz * inp.ix; mz = fz * inp.iy + fx * inp.ix; run = inp.run; }
-  const mag = Math.min(1, Math.hypot(mx, mz)), wl = waterLevel(ch.x, ch.z), g0 = ground(ch.x, ch.z, ch.y + 1);
-  ch.swim = wl > -1e8 && wl - g0 > 1.15 && ch.y < wl + .5;
-  const sp = ch.swim ? 3 : run ? 9.5 : 4.4;
-  if (mag > .05) { const ml = Math.hypot(mx, mz) || 1, nx0 = mx / ml, nz0 = mz / ml; let nx = ch.x + nx0 * sp * mag * dt, nz = ch.z + nz0 * sp * mag * dt;
-    if (collide(nx, nz, .42, ch.y + .3)) { nx = hit.x; nz = hit.z; }
+  const mag = Math.min(1, Math.hypot(mx, mz)), boden = (x, z, y) => { let g = ground(x, z, y + 1); const pl = umgPoolAt(x, z); if (pl) g = Math.min(g, pl.f); const d = dachHoeheAt(x, z); if (d > g && y > d - .8) g = d; return g; };
+  let wl = waterLevel(ch.x, ch.z); const pool = umgPoolAt(ch.x, ch.z); if (pool && pool.w > wl) wl = pool.w;
+  const g0 = boden(ch.x, ch.z, ch.y), tief = wl - g0;
+  ch.swim = wl > -1e8 && tief > 1.15 && ch.y < wl + .4;
+  const wat = !ch.swim && wl > -1e8 && tief > .35 && ch.y < wl - .1;                         // waten: Wasser bis über die Knie
+  if (ch.swim && !ch.warSwim && !ch.mantel) { platsch(ch.vy < -4 ? .35 : .18); wellenRing(ch.x, wl, ch.z, 1.6); } ch.warSwim = ch.swim;
+  if (ch.mantel) { const M = ch.mantel; M.t = Math.min(1, M.t + dt / .6); const k = M.t, e = k * k * (3 - 2 * k);      // über eine Kante hinaufziehen
+    ch.x = M.x0 + (M.x1 - M.x0) * Math.max(0, (e - .45) / .55); ch.z = M.z0 + (M.z1 - M.z0) * Math.max(0, (e - .45) / .55); ch.y = k < .55 ? M.y0 + (M.top + .05 - M.y0) * (k / .55) : M.top + .05 + (M.y1 - M.top - .05) * ((k - .55) / .45);
+    if (k >= 1) { ch.mantel = null; ch.vy = 0; ch.vx = ch.vz = 0; ch.grounded = M.fest; }
+    animHuman(ch.P, ch.ph, 0, false, false, { t: now, mant: k }); ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = false; return; }
+  if (ch.kl) { klettern(ch, dt, inp, mx, mz, mag, run, now, boden); return; }
+  if (inp && inp.schlag && ch.schlag < 0 && !ch.swim) { ch.schlag = 0; ch.hand = 1 - ch.hand; ch.traf = false; }   // Faustschlag
+  if (ch.schlag >= 0) { ch.schlag += dt; if (!ch.traf && ch.schlag > .14) { ch.traf = true; schlagTreffer(ch); } if (ch.schlag > .45) ch.schlag = -1; }
+  const tempo = ch.swim ? (run ? KRAULEN : SCHWIMMEN) : (run ? RENNEN : GEHEN) * (wat ? .5 : 1) * (ch.schlag >= 0 ? .25 : 1) * (ch.stolpern > 0 ? 0 : 1);
+  let tx = 0, tz = 0; if (mag > .05) { const ml = Math.hypot(mx, mz) || 1; tx = mx / ml * tempo * mag; tz = mz / ml * tempo * mag; }
+  const acc = ch.swim ? 2.2 : !ch.grounded ? 1.2 : tx * ch.vx + tz * ch.vz < 0 ? 12 : mag > .05 ? (run ? 4.5 : 8) : 10;   // anlaufen, abbremsen; in der Luft kaum steuerbar
+  ch.vx += (tx - ch.vx) * Math.min(1, dt * acc); ch.vz += (tz - ch.vz) * Math.min(1, dt * acc);
+  if (Math.hypot(ch.vx, ch.vz) > .02) { let nx = ch.x + ch.vx * dt, nz = ch.z + ch.vz * dt;
+    if (collide(nx, nz, .42, ch.y + .3)) { const hx = hit.nx, hz = hit.nz; ch.wand = { nx: hx, nz: hz, top: hit.top, t: now }; nx = hit.x; nz = hit.z; const vn = ch.vx * hx + ch.vz * hz; if (vn < 0) { ch.vx -= vn * hx; ch.vz -= vn * hz; } }   // an der Wand entlang gleiten
     for (const v of vehicles) { const dx = nx - v.x, dz = nz - v.z, rr = v.t.rad * .85 + .4; if (Math.abs(dx) > rr || Math.abs(dz) > rr || Math.abs(v.y - ch.y) > 2.5) continue; const d = Math.hypot(dx, dz); if (d < rr && d > .01) { nx = v.x + dx / d * rr; nz = v.z + dz / d * rr; } }
-    if (!insideCH(nx, nz)) { if (inp) toast('Landesgrenze – hier endet die Schweiz.'); } else if (ground(nx, nz, ch.y + 1) - ch.y < 1.6 || ch.swim) { ch.x = nx; ch.z = nz; }
-    ch.a += angDiff(ch.a, Math.atan2(nx0, nz0)) * Math.min(1, dt * 12); }
-  const g2 = ground(ch.x, ch.z, ch.y + 1);
-  if (ch.swim) { ch.y = lerp(ch.y, wl - 1.25, Math.min(1, dt * 6)); ch.vy = 0; ch.grounded = false; }
-  else { if (inp && inp.jump && ch.grounded) { ch.vy = 6.8; ch.grounded = false; }
-    if (!ch.grounded || ch.y > g2 + .25) { ch.vy -= 20 * dt; ch.y += ch.vy * dt; ch.grounded = false; if (ch.y <= g2) { ch.y = g2; ch.vy = 0; ch.grounded = true; } } else { ch.y = g2; ch.grounded = true; } }
-  ch.amt = lerp(ch.amt, mag > .05 ? 1 : 0, Math.min(1, dt * 10)); ch.ph += dt * (ch.swim ? 5 : run ? 11.5 : 7.2) * (mag > .05 ? 1 : 0);
-  animHuman(ch.P, ch.ph, ch.amt, run && !ch.swim, !ch.grounded && !ch.swim);
-  ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.y = ch.a; ch.P.g.rotation.x = ch.swim ? .9 : 0; ch.P.sh.visible = ch.grounded && !sun.castShadow;
+    const pn = umgPoolAt(nx, nz), rand = pool && pool.rund ? !pn || !pn.rund : pn && pn.rund && !(pool && pool.rund);   // Rand eines Aufstellpools (1,15 m hoch): nur kletternd darüber
+    if (rand && ch.y < (pn || pool).f + 1.15) { const P0 = pn || pool, dx = ch.x - P0.x, dz = ch.z - P0.z, d = Math.hypot(dx, dz) || 1, s0 = pn ? 1 : -1; ch.wand = { nx: dx / d * s0, nz: dz / d * s0, top: P0.f + 1.15, t: now }; ch.vx = ch.vz = 0; }
+    else { const gn = boden(nx, nz, ch.y), stufe = ch.swim ? gn < wl + .7 : gn - ch.y < .55 || (!ch.grounded && gn < ch.y + .15);   // Bordstein, Stufe bis 0,55 m; aus dem Wasser an flachem Ufer
+      if (!insideCH(nx, nz)) { if (inp) toast('Landesgrenze – hier endet die Schweiz.'); ch.vx = ch.vz = 0; } else if (stufe) { ch.x = nx; ch.z = nz; } else { ch.vx *= .2; ch.vz *= .2; } } }
+  if (mag > .05 && ch.schlag < 0 && ch.stolpern <= 0) ch.a += angDiff(ch.a, Math.atan2(tx, tz)) * Math.min(1, dt * (run ? 7 : 10));
+  const g2 = boden(ch.x, ch.z, ch.y), vorWand = ch.wand && now - ch.wand.t < .3 && (Math.sin(ch.a) * -ch.wand.nx + Math.cos(ch.a) * -ch.wand.nz) > .35;
+  if (ch.swim) { ch.lage += ((Math.hypot(ch.vx, ch.vz) > .35 ? 1 : 0) - ch.lage) * Math.min(1, dt * 2.5); ch.y += (Math.max(wl - (1.42 - .47 * ch.lage), g2) - ch.y) * Math.min(1, dt * 4); ch.vy = 0; ch.grounded = false;
+    if (inp && inp.jump && vorWand && ch.wand.top < wl + 1.7) mantelStart(ch, ch.wand, boden); }                 // am Becken- oder Ufermauer hinaus
+  else { if (inp && inp.jump && ch.grounded && ch.stolpern <= 0) { if (vorWand) klettStart(ch, now, boden); else { ch.vy = 5.6; ch.grounded = false; } }
+    if (!ch.kl && !ch.mantel) {
+      if (!ch.grounded || ch.y > g2 + .25) { ch.vy -= 19 * dt; ch.y += ch.vy * dt; ch.grounded = false; if (ch.y <= g2) { if (ch.vy < -6) ch.land = Math.min(1, -ch.vy / 11); if (ch.vy < -13) ch.stolpern = .8; ch.y = g2; ch.vy = 0; ch.grounded = true; } }
+      else { ch.y = g2; ch.grounded = true; }
+      if (!ch.grounded && inp && inp.jump && vorWand && ch.vy < 3) klettStart(ch, now, boden); } }      // im Sprung an der Wand festhalten
+  ch.land = Math.max(0, ch.land - dt * 3.2); ch.stolpern = Math.max(0, ch.stolpern - dt);
+  const v = Math.hypot(ch.vx, ch.vz);
+  if (ch.swim || wat) { ch.welle -= dt; if (ch.welle <= 0 && (v > .3 || ch.swim)) { ch.welle = ch.swim ? (v > .3 ? .5 : 1.2) : .45; wellenRing(ch.x, wl, ch.z, ch.swim ? 1.1 : .75); } }
+  ch.amt += ((v > .12 ? Math.min(1, v / (v > 3.2 ? RENNEN * .75 : GEHEN * .8)) : 0) - ch.amt) * Math.min(1, dt * 8);
+  ch.ph += dt * (ch.swim ? (v > .3 ? 3.4 + v * 1.2 : 2) : TAU * v / (v > 3.2 ? 2.8 : 1.45));                 // Schrittlänge: Gehen 1,45 m je Doppelschritt, Laufen 2,8 m
+  animHuman(ch.P, ch.ph, ch.amt, v > 3.2 && !ch.swim, !ch.grounded && !ch.swim, { t: now, land: ch.land, schwimm: ch.swim ? ch.lage : -1, schlag: ch.schlag, hand: ch.hand });
+  ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = ch.grounded && !sun.castShadow && !wat;
 }
+function klettStart(ch, now, boden) { const W = ch.wand, hoch = W.top - ch.y; if (hoch <= .25) return;
+  ch.a = Math.atan2(-W.nx, -W.nz); ch.vx = ch.vz = 0;
+  if (hoch <= 1.4) { mantelStart(ch, W, boden); return; }                                      // niedrige Mauer, Zaun, Beckenrand: direkt hinauf oder hinüber
+  ch.kl = { nx: W.nx, nz: W.nz, top: W.top, los: false }; ch.vy = 0; ch.grounded = false; }
+function mantelStart(ch, W, boden) { const x1 = ch.x - W.nx * .95, z1 = ch.z - W.nz * .95, ziel = boden(x1, z1, W.top + .5), fest = ziel >= W.top - .6;   // oben eine Fläche (Dach, breite Mauer): darauf stehen; sonst hinüber und hinunter
+  ch.mantel = { t: 0, x0: ch.x, z0: ch.z, y0: ch.y, x1, z1, top: W.top, y1: fest ? ziel : W.top, fest }; ch.kl = null; ch.vx = ch.vz = ch.vy = 0; ch.grounded = false; ch.a = Math.atan2(-W.nx, -W.nz); }
+function klettern(ch, dt, inp, mx, mz, mag, run, now, boden) { const K = ch.kl, nx = K.nx, nz = K.nz, tx = -nz, tz = nx;   // an einer Wand: hinauf/hinunter (zur Wand hin/weg), seitwärts; Leertaste lässt los
+  if (!inp || !inp.jump) K.los = true;
+  if (inp && inp.jump && K.los) { ch.kl = null; ch.vx = nx * 2.2; ch.vz = nz * 2.2; ch.vy = 2.5; ch.grounded = false; return; }
+  const hoch = mag > .05 ? -(mx * nx + mz * nz) : 0, quer = mag > .05 ? mx * tx + mz * tz : 0, dy = hoch * (run ? 1.5 : 1.0) * dt; let ds = quer * .7 * dt;
+  if (ds) { const wx = ch.x + ds * tx, wz = ch.z + ds * tz; if (collide(wx - nx * .2, wz - nz * .2, .42, ch.y + 1.0)) { ch.x = wx; ch.z = wz; } else ds = 0; }   // Seitenkante: nicht weiter
+  ch.y += dy; const g = boden(ch.x, ch.z, ch.y);
+  if (ch.y <= g) { ch.y = g; if (hoch < 0) { ch.kl = null; ch.grounded = true; } }                // unten angekommen
+  if (collide(ch.x - nx * .2, ch.z - nz * .2, .42, ch.y + 1.0) && hit.top > K.top) K.top = hit.top;
+  if (ch.kl && ch.y + 1.55 >= K.top) mantelStart(ch, K, boden);                                  // Hände über der Kante: hinaufziehen
+  ch.klph += (Math.abs(dy) + Math.abs(ds)) * 4.5; ch.a = Math.atan2(-nx, -nz);
+  if (ch.kl) { animHuman(ch.P, ch.ph, 0, false, false, { t: now, kl: true, klph: ch.klph }); ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = false; } }
+const AUA = ['Aua!', 'Spinnsch?!', 'He, was söll das?', 'Hilfe!', 'Lass mi in Rueh!', 'Bisch no ganz bache?'];
+function schlagTreffer(ch) { const fx = Math.sin(ch.a), fz = Math.cos(ch.a); let best = null, bd = 1.45;      // trifft den nächsten Fussgänger vor der Faust
+  for (const p of peds) { if (!p.live || p.down > 0) continue; const dx = p.x - ch.x, dz = p.z - ch.z, d = Math.hypot(dx, dz); if (d > bd || Math.abs(p.y - ch.y) > 1.2 || (dx * fx + dz * fz) / (d || 1) < .5) continue; best = p; bd = d; }
+  if (!best) return; const p = best; p.down = 3.8; p.fallA = Math.atan2(ch.x - p.x, ch.z - p.z); p.flieh = 8; p.fliehDir = false; thud(); toast(AUA[Math.random() * AUA.length | 0]); }
+const WELLEN = [];
+function wellenRing(x, y, z, r) { let w = WELLEN.find(q => q.t >= 1); if (!w) { if (WELLEN.length >= 10) return; const m = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45, depthWrite: false })); m.rotation.x = -Math.PI / 2; scene.add(m); w = { m, t: 1, r: 1 }; WELLEN.push(w); }
+  w.t = 0; w.r = r; w.m.position.set(x, y + .03, z); w.m.visible = true; }
+function updWellen(dt) { for (const w of WELLEN) { if (w.t >= 1) continue; w.t = Math.min(1, w.t + dt / 1.6); const s = w.r * (.35 + w.t * 1.9); w.m.scale.set(s, s, 1); w.m.material.opacity = .42 * (1 - w.t); if (w.t >= 1) w.m.visible = false; } }
+function platsch(vol) { if (!ac || !sound) return; const n = ac.sampleRate * .4 | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);   // Platschen beim Eintauchen (Rauschen, abklingend)
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); const q = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'bandpass'; f.frequency.value = 850; f.Q.value = .6; g.gain.value = vol; q.buffer = b; q.connect(f); f.connect(g); g.connect(ac.destination); q.start(); }
 function nearVehicle(ch) { let best = null, bd = 1e9; for (const v of vehicles) { if (v.driver) continue; const d = Math.hypot(v.x - ch.x, v.z - ch.z); if (d < v.t.reach && Math.abs(v.y - ch.y) < 3 && d < bd) { bd = d; best = v; } } return best; }
-function enterVehicle(ch, v) { ch.veh = v; v.driver = ch; v.awake = true; v.keep = true; ch.P.g.visible = false; camYaw = v.a; lastCamInput = -9; toast(v.t.heli ? 'Helikopter: Leertaste steigt, Shift sinkt.' : v.t.name); }
+function enterVehicle(ch, v) { ch.kl = ch.mantel = null; ch.schlag = -1; ch.veh = v; v.driver = ch; v.awake = true; v.keep = true; ch.P.g.visible = false; camYaw = v.a; lastCamInput = -9; toast(v.t.heli ? 'Helikopter: Leertaste steigt, Shift sinkt.' : v.t.name); }
 function exitVehicle(ch) { const v = ch.veh; if (v.t.heli && !v.grounded) { toast('Erst landen, dann aussteigen.'); return; }
   const fx = Math.sin(v.a), fz = Math.cos(v.a), off = v.t.rad + 1.1; let ok = false;
   for (const s of [1, -1]) { const x = v.x + fz * off * s, z = v.z - fx * off * s; if (!collide(x, z, .45, v.y + .5) && insideCH(x, z)) { ch.x = x; ch.z = z; ok = true; break; } }
@@ -192,14 +275,16 @@ const SAY = ['Hoi! Pass uf!', 'Gopfridstutz!', 'He, langsam!', 'Attention!', 'Ha
 function updPeds(dt, px, pz, pv) {
   const dense = !!placeAt(px, pz);
   for (const p of peds) {
-    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.down = 0; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
-    if (p.down > 0) { p.down -= dt; p.P.g.rotation.x = lerp(p.P.g.rotation.x, p.down > .6 ? -1.45 : 0, Math.min(1, dt * 8)); continue; }
-    const rd = p.rd; if (!roadSets.has(rd.set)) { p.live = false; p.P.g.visible = false; continue; } p.s += p.sp * p.dir * dt;
+    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.down = 0; p.flieh = 0; p.fallA = undefined; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
+    if (p.down > 0) { p.down -= dt; p.P.g.rotation.x = lerp(p.P.g.rotation.x, p.down > .6 ? -1.45 : 0, Math.min(1, dt * (p.down > .6 ? 7 : 4))); if (p.fallA !== undefined) p.P.g.rotation.y = p.fallA;   // rückwärts hingefallen (weg vom Schläger), dann aufstehen
+      animHuman(p.P, p.ph, 0, false, p.down > .6); continue; }
+    const flieht = p.flieh > 0; if (flieht) { p.flieh -= dt; if (!p.fliehDir) { roadPos(p.rd, p.s, _ep); p.dir = _ep.tx * (p.x - px) + _ep.tz * (p.z - pz) >= 0 ? 1 : -1; p.fliehDir = true; } }   // nach einem Schlag: davonrennen
+    const rd = p.rd; if (!roadSets.has(rd.set)) { p.live = false; p.P.g.visible = false; continue; } p.s += (flieht ? 4.3 : p.sp) * p.dir * dt;
     if (p.s < 0 || p.s > rd.len) { const opts = nodeOpts(p.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls >= 2); if (opts.length) { const o = opts[Math.random() * opts.length | 0]; p.rd = o.rd; p.dir = o.end === 0 ? 1 : -1; p.s = o.end === 0 ? 0 : o.rd.len; if (o.rd.cls >= 6) p.off = clamp(p.off, -o.rd.w * .3, o.rd.w * .3); else p.off = (o.rd.w / 2 + 1.1) * Math.sign(p.off || 1); } else { p.dir = -p.dir; p.s = clamp(p.s, 0, rd.len); } }
     roadPos(p.rd, p.s, _ep); p.x = _ep.x - _ep.tz * p.off; p.z = _ep.z + _ep.tx * p.off; p.y = ground(p.x, p.z, p.y + 1);
     const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { p.live = false; p.P.g.visible = false; continue; }
     if (pv) { const dx = p.x - pv.x, dz = p.z - pv.z, d = Math.hypot(dx, dz), sp = Math.hypot(pv.vx, pv.vz); if (d < pv.t.rad + .5 && sp > 3 && Math.abs(pv.y - p.y) < 2.5) { p.down = 3.2; toast(SAY[Math.random() * SAY.length | 0]); bump(); } }
-    p.ph += dt * 4.6 * p.sp; animHuman(p.P, p.ph, 1, false, false);
+    p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : 4.6 * p.sp); animHuman(p.P, p.ph, 1, flieht, false);
     p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
   }
 }

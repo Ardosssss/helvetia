@@ -2,7 +2,7 @@
 let busy = false, started = false, camYaw = 0, camPitch = .28, camZoom = 1, lastCamInput = -9, camSnap = true, startT = 0, portalCool = 0;
 const state = { money: 200, time: 17.05, mission: null, lastHub: null };
 const fadeOn = txt => { const f = $('fade'); f.textContent = txt || ''; f.classList.add('on'); }, fadeOff = () => $('fade').classList.remove('on');
-function settle(e, isVeh) { if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.P.g.position.set(e.x, e.y, e.z); } }
+function settle(e, isVeh) { if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.vx = e.vz = 0; e.kl = e.mantel = null; e.P.g.position.set(e.x, e.y, e.z); } }
 function onRegionReady(R) {
   if (!R.spawned) { R.spawned = true; for (const q of R.parked) if (!umgImFokus(q.x, q.z)) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
   const inR = e => e.x >= R.x0 - 30 && e.x <= R.x0 + REG + 30 && e.z >= R.z0 - 30 && e.z <= R.z0 + REG + 30;
@@ -170,7 +170,7 @@ addEventListener('keydown', e => { if (e.target && ['INPUT', 'SELECT', 'SUMMARY'
   if (NAV.includes(e.code)) e.preventDefault(); });
 addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-let joyId = null, camId = null, jx = 0, jy = 0, jox = 0, joy0 = 0, lx = 0, ly = 0; const btn = { B: false, C: false };
+let joyId = null, camId = null, jx = 0, jy = 0, jox = 0, joy0 = 0, lx = 0, ly = 0; const btn = { B: false, C: false, D: false };
 cv.addEventListener('pointerdown', e => { if (!started || uiOpen()) return; if (e.pointerType === 'touch') touchUI(); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
   const r = cv.getBoundingClientRect(); if (e.pointerType === 'touch' && e.clientX - r.left < r.width * .42 && joyId === null) { joyId = e.pointerId; jox = e.clientX; joy0 = e.clientY; const j = $('joy'), hr = $('hin').getBoundingClientRect(); j.style.left = (e.clientX - hr.left - 56) + 'px'; j.style.top = (e.clientY - hr.top - 56) + 'px'; j.style.bottom = 'auto'; }
   else if (camId === null) { camId = e.pointerId; lx = e.clientX; ly = e.clientY; } });
@@ -180,12 +180,12 @@ const pup = e => { if (e.pointerId === joyId) { joyId = null; jx = jy = 0; $('kn
 cv.addEventListener('pointerup', pup); cv.addEventListener('pointercancel', pup);
 cv.addEventListener('wheel', e => { camZoom = clamp(camZoom * (e.deltaY > 0 ? 1.1 : .9), .55, 8); e.preventDefault(); }, { passive: false });
 cv.addEventListener('contextmenu', e => e.preventDefault());
-for (const k of ['B', 'C']) { const b = $('b' + k); b.addEventListener('pointerdown', e => { btn[k] = true; b.classList.add('on'); e.preventDefault(); }); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { btn[k] = false; b.classList.remove('on'); }); }
+for (const k of ['B', 'C', 'D']) { const b = $('b' + k); b.addEventListener('pointerdown', e => { btn[k] = true; b.classList.add('on'); e.preventDefault(); }); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { btn[k] = false; b.classList.remove('on'); }); }
 $('bA').addEventListener('pointerdown', e => { act(); e.preventDefault(); });
 $('tMap').addEventListener('click', () => toggleMap()); $('mini').addEventListener('click', () => toggleMap()); $('mapclose').addEventListener('click', () => toggleMap(false)); $('tSw').addEventListener('click', switchChar);
 $('tGar').addEventListener('click', () => toggleGarage()); $('garclose').addEventListener('click', () => toggleGarage(false));
 $('tSnd').addEventListener('click', () => { sound = !sound; $('tSnd').setAttribute('aria-pressed', sound); $('tSnd').style.opacity = sound ? 1 : .5; });
-function readInput() { let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + jx, iy = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + jy; ix = clamp(ix, -1, 1); iy = clamp(iy, -1, 1); const sp = !!keys.Space || btn.B, sh = !!(keys.ShiftLeft || keys.ShiftRight) || btn.C; return { ix, iy, hb: sp, jump: sp, run: sh, up: sp, down: sh }; }
+function readInput() { let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + jx, iy = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + jy; ix = clamp(ix, -1, 1); iy = clamp(iy, -1, 1); const sp = !!keys.Space || btn.B, sh = !!(keys.ShiftLeft || keys.ShiftRight) || btn.C; return { ix, iy, hb: sp, jump: sp, run: sh, up: sp, down: sh, schlag: !!keys.KeyQ || btn.D }; }
 
 /* ============================================================ HUD */
 let toastT = 0, lastToast = '';
@@ -261,6 +261,7 @@ function frame(now) {
   if (run) {
     state.time = (state.time + dt * 24 / (20 * 60)) % 24;
     for (let i = 0; i < 2; i++) { const c = chars[i]; if (!c.veh && Math.hypot(c.x - ch.x, c.z - ch.z) < 700) updChar(c, dt, i === active ? inp : null); }
+    updWellen(dt);
     for (const v of vehicles) { if ((v.awake || v.driver) && (v.driver === ch || Math.hypot(v.x - ch.x, v.z - ch.z) < 700)) updVehicle(v, dt, v.driver === ch ? inp : null); }
     for (const c of chars) if (c.veh) { c.x = c.veh.x; c.z = c.veh.z; c.y = c.veh.y; c.a = c.veh.a; }
     checkPortal(now);
@@ -320,5 +321,5 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);

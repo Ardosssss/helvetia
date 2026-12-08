@@ -199,7 +199,7 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
 - **Gunzwil:** In OSM ist nur der kleine Spielplatz beim Schulhaus (Grasweg 10) erfasst. Weitere öffentliche Spielplätze in Gunzwil sind weder in OSM noch auf der Gemeindewebsite verzeichnet.
 - **Fotos:** Für echte Geräte bräuchte es eigene oder freigegebene Fotos der Spielplätze.
 - **Balkone:** Ob ein Haus Balkone hat, wie viele und mit welchen Möbeln, ist nicht belegt.
-  - Im Spiel geprüft (`ort/test/balkon.js`, Prüfkamera von schräg oben, Rossweid in Neudorf): Glasgeländer, Holztisch, zwei weisse Stühle und eine Topfpflanze stehen auf der Balkonplatte.
+  - Im Spiel geprüft (`ort/test/balkon.js`, Prüfkamera von schräg oben) in Neudorf (Rossweid), Beromünster (Oberdorf, Ryn) und Gunzwil (Zentrum): Glasgeländer oder Brüstung; auf der Platte Tisch, Stühle und Topfpflanzen.
   - swissBUILDINGS3D 3.0 enthält keine Balkone. Eine Kachel (1130-13) hat nur Dach-, Wand- und Bodenflächen, keine Gebäudeinstallationen.
   - Im Oberflächenmodell zeigt sich eine Balkonplatte vor der Wand bei 1 von 2979 geprüften Wänden (Häuser ab 1960, Traufe ab 5 m). Balkone liegen dort innerhalb des Dachumrisses.
   - Deshalb bleiben Lage und Möbel genähert.

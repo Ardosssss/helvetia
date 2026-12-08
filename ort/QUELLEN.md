@@ -1,0 +1,130 @@
+# Beromünster LU: Fassaden für die ganze Gemeinde
+
+Die Ortsteile sind Beromünster, Gunzwil, Neudorf, Schwarzenbach und die Weiler. Das ist die Gemeinde 1081. Hildisrieden gehört nicht dazu und wird nicht verändert.
+
+Die Geometrie der Gebäude bleibt unverändert. Das sind die bestehenden Regionen `r/*.b3z` aus swissBUILDINGS3D. Neu bekommt jedes zugeordnete Gebäude einen Fassadenplan. Der Plan legt fest:
+
+- Fenster, Läden, Türen, Schaufenster und Sockel;
+- die Wandfarbe, wenn sie belegt ist.
+
+Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die Kollision ändert sich nicht. Eine zweite Karte gibt es nicht.
+
+- **Import:** `pipeline/beromuenster.py`. Wiederholbar, räumlich begrenzt, mit Cache. `python3 beromuenster.py --offline` arbeitet nur mit dem Cache.
+- **Ergebnis:**
+  - `ort/beromuenster.json` enthält die Pläne je Region und b3z-Gebäude. Das Format steht im Feld `felder`.
+  - `ort/bilanz.json` enthält die Abdeckung je Ortsteil, Baugruppe und Strasse.
+- **Spiel:** `src/ort.js` enthält den Fensteratlas und die Wandzeichnung. Der Einbau in `b3Build` liegt in `src/c_zone.js`. Pläne gelten nur bei voller Detailstufe.
+
+## Quellen und Nutzungsbedingungen
+
+| Daten | Bezug | Stand | Bedingungen |
+|---|---|---|---|
+| swissBUILDINGS3D 3.0 (Gebäudegeometrie, EGID, Dachhöhen) | STAC `https://data.geo.admin.ch/api/stac/v1`, Collection `ch.swisstopo.swissbuildings3d_3_0`. Nur Kacheln mit Gebäuden der Gemeinde: 1110-33, 1129-22, 1129-24, 1130-11 bis -14, 1130-31, 1130-32. Je Kachel das neueste Item (2024) | Manifest `data/beromuenster/stac_manifest.json` | Offene Geodaten des Bundes (OGD). Freie Nutzung mit Quellenangabe «© swisstopo». Das STAC-Feld `license` lautet «proprietary». Massgebend sind die swisstopo-Nutzungsbedingungen für OGD. |
+| Gebäude- und Wohnungsregister GWR, Kanton Luzern | `https://public.madd.bfs.admin.ch/lu.zip` (Gebäude und Eingänge, Gemeinde 1081) | GWR-Export vom 8.12.2026 | `license.pdf` im Paket: «Freie Nutzung. Quellenangabe ist Pflicht» (Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister). Kommerziell und nicht kommerziell. |
+| Bauinventar Kanton Luzern (Objekte, Baugruppen, Bewertung) | `https://download.geo.lu.ch/produkt/bilukdvx_col_v4`, Shapefile über das öffentliche Download-Formular | Version 3, Revision 291 vom 19.11.2026. Geladen am 8.12.2026 | Zugang «A: öffentlich», Nutzungsbedingungen «Open-By» (freie Nutzung mit Quellenangabe Kanton Luzern). Die Seite geoportal.lu.ch/nutzungsbedingungen war aus dieser Umgebung nicht erreichbar. Der Wortlaut ist darum nicht geprüft. |
+| Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
+| Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
+
+Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
+
+- **GWR:** Ein HEAD-Request prüft «Last-Modified». Die Datei wird nur neu geladen, wenn sie neuer ist.
+- **STAC-Kacheln:** Eine Kachel wird nur neu geladen, wenn ihr Item neuer als der Cache ist.
+- **Bauinventar:** Es wird nach 30 Tagen neu geladen.
+- **Wiederholungen:** Jeder Abruf wird höchstens 3 Mal wiederholt.
+
+## Zuordnung zur vorhandenen Geometrie
+
+1. **Spielgebäude der Gemeinde:** Massgebend sind alle Gebäude in den Regionen (-1,-7), (-1,-6), (-1,-5), (0,-6) und (0,-5) mit einem GWR-Gebäudepunkt der Gemeinde im Umkreis von 35 m. Das ergibt 3069 Spielgebäude.
+2. **EGID:** Zuerst zählt ein GWR-Punkt im Grundriss, mit 0,5 m Toleranz. Das ergibt 2778 Gebäude, dazu 32 mit mehreren Punkten, bei denen der nächste zählt. Sonst zählt das swissBUILDINGS3D-Gebäude mit gleicher Lage (unter 4 m) und gleicher Firsthöhe (unter 0,6 m). Das ergibt 8 Gebäude. 251 Gebäude bleiben ohne EGID, meist Nebenbauten.
+3. **Grundriss:** Er entsteht aus den Wandkanten des b3z-Gebäudes. Ist der Wandring offen, gilt die Hülle der Wandecken, zum Beispiel bei Gärbigass 5.
+4. **Kein Duplikat:** Ein Plan gilt nur, wenn Offset und Bezugspunkt (bx, bz) im Spiel noch übereinstimmen. Die geplante Wand ersetzt die bisherige Wandfläche, statt eine zweite davorzusetzen. Siehe die Prüfung «doppelte Geometrie» unten.
+5. **Terrain:** Sockel und Türen beginnen am tiefsten Wandpunkt aus swissBUILDINGS3D. Höhe und Geländeanschluss bleiben, wie sie sind.
+
+## Regeln je Gebäude
+
+- **Ausgenommen:**
+  - Kirchen und Kapellen (GKLAS 1272 oder Bauinventar). Sie haben eigene Darstellungen.
+  - Kleinbauten unter 12 m².
+  - Wände unter 1,6 m Länge oder unter 2,2 m Traufhöhe.
+  - Die Pilotfassaden. Sie bleiben, wie sie sind.
+- **Fenstertyp:**
+  - aus GWR-Bauzeit, Gebäudeklasse und Bauinventar;
+  - innerhalb einer Baugruppe des Bauinventars (Flecken, Stift, Oberdorf, Bahnhof) bei Bauzeit vor 1946 der Typ «alt»;
+  - Typen: alt, zwischen, nachkrieg, neu, gross, scheune.
+  - Masse, Achsabstand und Brüstung sind typische Werte je Typ und nicht gemessen.
+- **Geschosse:** GWR-Anzahl (GASTW) bis zur Traufe, sonst aus der Traufhöhe.
+- **Brandmauern:** Wände, an die ein Nachbar direkt anstösst, bekommen keine Fenster.
+- **Türen:** Jeder GWR-Eingang ergibt eine Tür an der nächsten Wand, höchstens 3 m entfernt. Die Lage entlang der Wand folgt dem Eingangspunkt.
+- **Läden und Schaufenster:** nur bei Gebäudeklasse 1230/1231 (Gross- und Detailhandel, Gaststätten) an der Eingangswand.
+- **Fensterläden:** beim Typ alt und zwischen.
+- **Farben:**
+  - Belegt sind sie nur dort, wo `stil/orte/beromuenster.json` ein Foto mit Farbe für das Gebäude hat.
+  - Sonst bleibt die bisherige Farbe der Engine, eine prozedurale Näherung.
+  - Neue Farben werden nicht erfunden.
+- **Schriftzüge:** nur nach Foto: GASTHOF OCHSEN (Fläcke 18), Trattoria Sonne (Fläcke 20), Rosengarten (Fläcke 3).
+
+Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst aus Daten oder Foto. Alles ohne Bit ist eine prozedurale Annäherung:
+
+| Bit | Merkmal |
+|---|---|
+| 1 | Geometrie (swissBUILDINGS3D) |
+| 2 | EGID |
+| 4 | Geschosse (GWR) |
+| 8 | Bauzeit (GWR, ohne Platzhalter 1923) |
+| 16 | Nutzung (GKLAS) |
+| 32 | Eingänge (GWR) |
+| 64 | Bauinventar |
+| 128 | Wandfarbe nach Foto |
+| 256 | ganze Fassade nach Foto (Pilot) |
+| 512 | Erdgeschossfarbe nach Foto |
+
+## Abdeckung (Lauf vom 8.12.2026)
+
+| Ortsteil | Spielgebäude | verbessert | Türen an GWR-Eingängen | Farbe nach Foto | Bauinventar | unverändert: Kleinbau / ohne Fensterwand / Kirche |
+|---|---|---|---|---|---|---|
+| Beromünster | 1098 | **942** | 731 | 60 | 252 | 74 / 73 / 9 |
+| Gunzwil | 862 | **722** | 470 | 0 | 32 | 71 / 65 / 4 |
+| Neudorf | 755 | **638** | 439 | 0 | 38 | 45 / 67 / 5 |
+| Schwarzenbach | 198 | **124** | 75 | 0 | 11 | 54 / 19 / 1 |
+| Weiler | 156 | **112** | 40 | 0 | 13 | 26 / 18 / 0 |
+
+In Beromünster verteilen sich die verbesserten Gebäude so auf die Baugruppen des Bauinventars:
+
+| Baugruppe | verbessert |
+|---|---|
+| Flecken | 142 |
+| Stift | 46 |
+| Bahnhof | 15 |
+| Oberdorf | 15 |
+| übriger Ort und Wohnquartiere | 724 |
+
+Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
+
+## Fehlende Fotos und Messwerte
+
+- **Fensterlagen, Fenstermasse, Gewände, Sprossen:** Sie sind bei keinem Gebäude gemessen. Die Achsen werden gleichmässig über die Wand verteilt. Ausnahme ist der Pilot (Fischer, LUKB, Dolder).
+- **Wandfarben:**
+  - In Beromünster stammen sie bei 60 Gebäuden aus Fotos.
+  - In Gunzwil, Neudorf, Schwarzenbach und den Weilern fehlen Farbfotos ganz.
+  - Dort bleibt die Engine-Farbe, eine Näherung.
+- **Türen:** Der GWR-Eingang ist ein Adresspunkt und nicht die gemessene Türlage. Türform und -farbe sind genähert.
+- **Schaufenster:** Ihre Zahl und Lage sind nicht erfasst. Gesetzt sind sie nur nach Gebäudeklasse. Läden in Wohnhäusern mit anderer Klasse fehlen.
+- **Bauzeit:** 355 Gebäude der Gemeinde tragen genau 1923 (GBAUP 8012). Das gilt als Platzhalter und damit als unbekannt. In Beromünster fehlt bei 230 verbesserten Gebäuden eine verwertbare Bauzeit, bei 213 die Geschosszahl.
+- **Dächer:** Sie bleiben die swissBUILDINGS3D-Form. Lukarnen, Dachfenster, Ziegelart und Dachfarbe sind nicht ergänzt.
+- **Benötigte eigene oder freigegebene Fotos:**
+  - Fläcke-Nordseite in ganzer Höhe;
+  - Fläcke 11 frontal;
+  - Hotel Hirschen mit Treppengiebeln; die Giebelform fehlt in der Geometrie;
+  - Stiftsbezirk, Chorherrenhöfe einzeln;
+  - Badgass und Gärbigass;
+  - alter Bahnhof (Bahnhofstrasse 10);
+  - Ortskerne Gunzwil, Neudorf und Schwarzenbach.
+
+## Vorschau (lokal, ohne Deployment)
+
+```
+node pilot/test/vorschau.js            # Desktop, öffnet bei der Fläcke
+node pilot/test/vorschau.js handy      # iPhone-Ansicht
+node ort/test/pruefung.js desktop      # Fahrt, Gehprobe, doppelte Geometrie, Zeichenaufwand
+node ort/test/pruefung.js handy        # dasselbe mit simuliertem Touch-Joystick
+```

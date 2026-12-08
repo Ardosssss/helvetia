@@ -257,6 +257,11 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 - Das Spiel legt das Bild vor die 0,39-m-Kacheln, auf Gelände und Dächer. Auf den Dächern sieht man so Solaranlagen, Kies und Begrünung wie im Luftbild.
 - Auf dem Handy wird das Bild auf 2048 px verkleinert, das sind etwa 20 cm pro Pixel.
 
+**Weitere Ortskerne mit 10-cm-Luftbild:** `pipeline/fokus.py`, je 420 × 420 m um das dichteste Gebäudequadrat des Ortsteils (GWR).
+- Beromünster mit Fläcke und Stift, Gunzwil, Neudorf, Schwarzenbach.
+- Boden und Dächer zeigen dort ebenfalls 10 cm statt 0,39 m.
+- Gegenstände (Autos, Trampoline) sind nur an der Chappelhofstrasse einzeln erfasst. Trampoline gibt es in allen Ortsteilen aus der Sichtprüfung oben.
+
 **Gegenstände, von Auge im 10-cm-Bild erfasst**
 - Die Erfassung liegt in `pipeline/fokus_geprueft.json`. Jedes Objekt wurde danach am Bildausschnitt kontrolliert.
 - `pipeline/fokus_objekte.py` misst Farben und passt die Trampoline ein.

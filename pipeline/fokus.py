@@ -1,7 +1,7 @@
 """Fokusgebiet mit Luftbild in voller Auflösung: SWISSIMAGE 10 cm (© swisstopo, offene Daten) auf Spielkoordinaten umgerechnet.
 Ergebnis: z/f_{name}.jpg (4096 px, gleiche Lage wie die übrigen Luftbildkacheln: oben = Norden = kleineres z) und ort/fokus.json (Liste der Fokusbilder).
 Das Spiel legt das Bild auf Gelände und Dächer, wo es feiner ist als die 0,39-m-Kacheln (src/umgebung.js, b_world.js pickImg).
-Aufruf: cd pipeline && python3 fokus.py chappelhof -2113.7 -43857.5 210"""
+Aufruf: cd pipeline && python3 fokus.py chappelhof -2113.7 -43857.5 210 (weitere: beromuenster -2491.7 -43994.1, gunzwil -3465.1 -44565.4, neudorf -1167.5 -40844.3, schwarzenbach -1058.6 -47028.2)"""
 import os, sys, json, math, urllib.request, time
 import numpy as np, tifffile
 from PIL import Image
@@ -41,4 +41,8 @@ fp = os.path.join(ROOT, 'ort', 'fokus.json'); L = json.load(open(fp)) if os.path
 L['bilder'] = [b for b in L['bilder'] if b['name'] != name] + [{'name': name, 'datei': f'z/f_{name}.jpg', 'x0': round(x0, 2), 'z0': round(z0, 2), 'x1': round(x1, 2), 'z1': round(z1, 2), 'px': N,
     'quelle': 'SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)'}]
 json.dump(L, open(fp, 'w'), ensure_ascii=False, indent=1)
+if not os.environ.get('SI_BEHALTEN'):                                             # Kacheln (je rund 70 MB) wieder löschen
+    for e, n in kach:
+        f = os.path.join(SI, f'swissimage-dop10_2024_{e}-{n}_0.1_2056.tif')
+        if os.path.exists(f): os.remove(f)
 print('geschrieben', f'z/f_{name}.jpg', os.path.getsize(os.path.join(ROOT, 'z', f'f_{name}.jpg')) // 1000, 'KB')

@@ -116,7 +116,7 @@ Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
 - **Benötigte eigene oder freigegebene Fotos:**
   - Fläcke-Nordseite in ganzer Höhe;
   - Fläcke 11 frontal;
-  - Hotel Hirschen mit Treppengiebeln; die Giebelform fehlt in der Geometrie;
+  - Hotel Hirschen frontal, für Fensterlagen und Giebeldetails;
   - Stiftsbezirk, Chorherrenhöfe einzeln;
   - Badgass und Gärbigass;
   - alter Bahnhof (Bahnhofstrasse 10);

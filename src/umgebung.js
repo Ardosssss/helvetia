@@ -26,7 +26,11 @@ function umgObst(x, z) {                // liegt (x, z) in einem Obstgarten (OSM
     if (ins) return true; }
   return false; }
 const umgWasserMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 90, specular: 0x7a8a90 });
-const umgBuschMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
+const umgBlattTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#d4d4d4'; g.fillRect(0, 0, w, h);                 // Laub: helle und dunkle Blätter, Lücken
+  for (let i = 0; i < 900; i++) { const x = h2(i, 1) * w, y = h2(i, 2) * h, r = 1.5 + h2(i, 3) * 3.5, v = 125 + h2(i, 4) * 130 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.ellipse(x, y, r, r * .55, h2(i, 5) * 3.14, 0, TAU); g.fill(); }
+  for (let i = 0; i < 160; i++) { g.fillStyle = 'rgba(20,24,18,.32)'; g.beginPath(); g.arc(h2(i, 7) * w, h2(i, 8) * h, 1 + h2(i, 9) * 2.5, 0, TAU); g.fill(); } }, true);
+umgBlattTex.repeat.set(3, 2);
+const umgBuschMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, map: umgBlattTex });
 const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, nr = g.attributes.normal;   // Strauch: unregelmässige Kugel, unten abgeflacht, weich beleuchtet
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + (h2(Math.round(x * 9) + 7, Math.round(z * 9) + Math.round(y * 9) * 3) - .5) * .28;
     p.setXYZ(i, x * n, Math.max(-.35, y) * n * .5 + .5, z * n); nr.setXYZ(i, x * .8, y * .8 + .45, z * .8); }       // Normalen nach aussen und oben: Volumen statt Facetten
@@ -72,7 +76,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   if (c.busch.length) { const im = new THREE.InstancedMesh(umgBuschGeo, umgBuschMat, c.busch.length);
-    c.busch.forEach(([x, z, h, art], i) => { const r = art ? 1.05 : Math.min(1.6, .55 + h * .32), y = H(x, z), s = h2(Math.round(x * 7), Math.round(z * 7));
+    c.busch.forEach(([x, z, h, art], i) => { const r = art ? .95 : Math.min(1.4, .5 + h * .28), y = H(x, z), s = h2(Math.round(x * 7), Math.round(z * 7));
       im.setMatrixAt(i, TM(x - c.x, y - .12, z - c.z, r * (.85 + s * .3), Math.max(.6, art === 2 ? 1.3 : h), r * (.85 + (1 - s) * .3), 0, s * TAU, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
   for (const m of ms) scene.add(m); c.ms = ms; }

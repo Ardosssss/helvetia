@@ -135,7 +135,7 @@ Erzeugt von `pipeline/umgebung_osm.py` (OSM-Auszug) und `pipeline/umgebung.py` u
 | Pools | OSM `leisure=swimming_pool` (ohne `indoor`/`covered`); sonst Luftbild SWISSIMAGE (die Luftbildkacheln des Spiels, 0,39 m/px) | Türkis bis blaue Fläche ausserhalb der Häuser. Fläche 9 bis 110 m², kompakt, kein Ring (Trampolin). Grün und Blau deutlich über Rot, hell genug, damit Solardach, Container und Folientunnel herausfallen. | Lage, Grösse, Ausrichtung und Wasserfarbe aus dem Luftbild belegt. Beckenrand und Tiefe genähert. Runde Becken als Aufstellpool. |
 | Sträucher und Hecken | swissSURFACE3D 0,5 m minus swissALTI3D (lokaler Cache von `trees.py`), Luftbild | Vegetation 0,7 bis 3,5 m hoch, grün im Luftbild, nicht am Kronenrand von Bäumen, nicht an Häusern. Je Fleck Sträucher auf einem 2-m-Raster. Längliche Flecken zählen als Hecke. Dazu OSM `barrier=hedge`, wo das Höhenmodell nichts zeigt. | Lage und Höhe belegt. Art und Form der Pflanzen genähert (runde Büsche). |
 | Bäume | wie bisher `pipeline/trees.py`: Standort, Höhe, Krone, Nadel- oder Laubbaum aus swissSURFACE3D | neu: Kronenfarbe je Baum aus dem Luftbild, als Faktor zur mittleren Kronenfarbe der Gemeinde. Bäume in OSM-Obstgärten (`landuse=orchard`) sind breiter, runder und heller. | 110 815 Kronenfarben belegt. Baumart genähert. |
-| Spielplätze | OSM `leisure=playground` (Fläche bzw. Punkt) | Geräte nach Fläche: Sandkasten, ab 80 m² Schaukel, ab 120 m² Federtier, ab 150 m² Rutschturm, ab 300 m² Klettergerüst, ab 500 m² Wippe, ab 800 m² Karussell | Lage und Fläche belegt. Geräte genähert: OSM nennt in der Gemeinde keine einzelnen Geräte. |
+| Spielplätze | OSM `leisure=playground` (Fläche bzw. Punkt); Geräte gesichtet im Luftbild SWISSIMAGE 10 cm | Geräte nach Fläche: Sandkasten, ab 80 m² Schaukel, ab 120 m² Federtier, ab 150 m² Rutschturm, ab 300 m² Klettergerüst, ab 500 m² Wippe, ab 800 m² Karussell | Lage und Fläche belegt. Geräte genähert: OSM nennt in der Gemeinde keine einzelnen Geräte. |
 | Bänke und Picknicktische | OSM `amenity=bench`, `leisure=picnic_table` | ohne Doppel zu den Kleinobjekten. Blick zur nächsten Strasse. | Lage belegt, Ausrichtung genähert |
 | Balkone | keine Geodaten vorhanden | Wohnhäuser (GKLAS 1110 bis 1130), nach Bauzeit mit Wahrscheinlichkeit (neu 85 %, Nachkrieg 70 %, Zwischenkrieg 35 %, Einfamilienhaus × 0,75). An der Wand zur Sonne (Süd bis West), nicht an Eingang, Laden oder Brandmauer. Je Obergeschoss ein Balkon. Geländer nach Bauzeit (Glas, Brüstung, Holzlatten). Meist Tisch und zwei Stühle, Topfpflanzen, manchmal ein Sonnenschirm. | ganz genähert |
 | Dachfenster, Solaranlagen | Dächer tragen im Ortsgebiet das Luftbild SWISSIMAGE als Textur | Echte Dachfenster und Solaranlagen sind dort schon sichtbar. Prozedurale Dachfenster würden sie verdoppeln, deshalb keine. Lukarnen kommen aus der swissBUILDINGS3D-Geometrie. | belegt durch Luftbild und Geometrie |
@@ -177,6 +177,20 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
 - Vorher war sie aus der Höhe geschätzt. Schmale Pappeln und breite Linden unterscheiden sich jetzt wie im Gelände.
 
 **Blumenbeete:** Im Luftbild (0,39 m/px) sind sie praktisch nicht zu erkennen. Mit gelockerten Regeln fand die Prüfung in einer ganzen Kachel nur 0 bis 3 farbige Flecken im Grün. Erfundene Beete gibt es keine.
+
+**Luftbild SWISSIMAGE 10 cm** (© swisstopo, offene Daten, Befliegung 2024, STAC `ch.swisstopo.swissimage-dop10`):
+- **Abdeckung:** 22 Kacheln zu 1 km² mit mindestens 40 Gebäuden der vier Ortsteile. Sie werden einzeln geladen, ausgewertet, das Ergebnis je Kachel gespeichert (`data/beromuenster/si10/`) und das Bild wieder gelöscht.
+- **Spielplätze:** Alle 12 habe ich in voller Auflösung angesehen. Erkennbare Geräte und ihre Lage auf etwa 1 m sind in `pipeline/umgebung_geprueft.json` festgehalten. Erfasst sind:
+  - Schaukeln, Rutschen, Spieltürme, Klettergerüste und -landschaften, Reck, Drehscheibe, Federtier,
+  - Basketballkörbe, Kletterpyramide, Sonnensegel, Fussballtore, Feuerstellen, ein buntes Hüpfspiel.
+  - Die Art ist nach der Form von oben bestimmt, Farben und Bauweise sind genähert.
+- **Gärten:**
+  - Trampoline: runde dunkle Matte mit blauem oder türkisem Randpolster, 5 Stück.
+  - Sonnenschirme: rund, in Gartenumgebung, nicht auf Asphalt, 18 Stück. Farbe aus dem Luftbild; Tisch und Stühle darunter sind genähert.
+  - Blühsträucher: gelb oder violett, mit Laub durchmischt, 13 Stück.
+  - Die Regeln wurden an Stichproben im Bild geprüft und so lange verschärft, bis die Treffer stimmten.
+  - Rote und rosa Flecken sind im Luftbild meist Spielzeug, Rutschen, Autos oder Maschinen und fallen deshalb weg. Darum sind es wenige, dafür sichere Treffer.
+- **Balkonmöbel:** Sie bleiben unsichtbar, weil Balkone unter dem Dach liegen.
 
 **Bildrate auf echten Geräten:** Die Adresse des Spiels um `?fps` ergänzen (oder in der Vorschau `#fps`). Oben in der Mitte stehen dann Bilder pro Sekunde, Median und 95-%-Wert der Bildzeit sowie die gezeichneten Dreiecke. Hier in der Umgebung gibt es keine echte Grafikkarte und kein echtes Handy; die Werte mit Software-Grafik sagen über Geräte nichts aus.
 

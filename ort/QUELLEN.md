@@ -207,6 +207,15 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
   - Der kantonale Datensatz «Einzelbäume» (Kanton Luzern, opendata.swiss, Geodatenshop EINZBAUM_DS) enthält Standort, Höhe und Kronendurchmesser, aber keine Baumart. Das sind dieselben Grössen, die die Pipeline selbst aus swissSURFACE3D misst.
   - Ein offener Baumkataster mit Arten für Beromünster ist nicht bekannt.
 
+## Hecken als geschnittene Hecken (ganze Gemeinde)
+
+- Betroffen sind 7851 Heckenpunkte: 5836 aus dem Höhenmodell (Streifen mindestens 5 m lang und höchstens 3,2 m breit) und 2015 aus OSM (`barrier=hedge`).
+- Bisher waren sie Kugeln wie die Sträucher. Jetzt sind sie geschnittene Blöcke: senkrechte Seiten, oben leicht gerundet, Laubtextur.
+- Länge 2,3 m. Die Richtung folgt den Nachbarpunkten im Umkreis von 3,2 m (Hauptachse).
+- Höhe aus dem Höhenmodell. Bei OSM-Hecken ist die Höhe mit 1,3 m genähert.
+- Breite genähert: 1,05 m, bei OSM-Hecken 0,85 m.
+- Freistehende Sträucher bleiben Kugeln.
+
 ## Fokus Chappelhofstrasse (Umkreis 200 m)
 
 Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,7, z −43 857,5).
@@ -254,7 +263,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 
 **Nicht umgesetzt:**
 - **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen.
-- **Gartenzäune und Hecken als Form:** Hecken bleiben Strauchkugeln aus dem Höhenmodell.
+- **Gartenzäune:** nicht im Spiel.
 - **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
 
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)

@@ -10,7 +10,9 @@ SICHT = json.load(open(os.path.join(P, 'trampoline_sichtung.json'))); TV = []
 for kachel, nummern in SICHT.items():
     if kachel.startswith('_'): continue
     K = json.load(open(os.path.join(ROOT, 'data', 'beromuenster', 'tramp10', kachel + '.json')))['kandidaten']
-    for i in nummern: x, z, R, rund, pol, gu = K[i][:6]; TV.append([x, z, R, pol, kachel, i])
+    for q in nummern:
+        i, dx, dz = (q[0], q[1], q[2]) if isinstance(q, list) else (q, 0, 0)       # [Nummer, dx, dz]: Trampolin neben der Ausschnittmitte, Versatz von Auge geschätzt
+        x, z, R, rund, pol, gu = K[i][:6]; TV.append([round(x + dx, 2), round(z + dz, 2), R if not (dx or dz) else 1.6, pol if not (dx or dz) else '', kachel, i])
 json.dump({'quelle': 'SWISSIMAGE 10 cm (2024, © swisstopo): Kandidaten aus trampolin_kacheln.py, jeder einzeln von Auge am Ausschnitt bestätigt (Dez. 2026). [x, z, Radius m, Polsterfarbe (leer = grauer Rahmen, genähert), Kachel, Nummer]',
            'trampoline': TV}, open(os.path.join(P, 'trampoline_geprueft.json'), 'w'), ensure_ascii=False, indent=0)
 U = json.load(open(os.path.join(ROOT, 'ort', 'umgebung.json'))); alt = U.get('trampoline', [])

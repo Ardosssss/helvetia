@@ -1,0 +1,136 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2309.5,
+  "z": -44029.8
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 0,
+  "dauer_s": 112.313,
+  "weg_m": 169,
+  "vmax": 11.91,
+  "abAchseMax": 12.58,
+  "kollisionsproben": 0,
+  "strassen": [
+   "Luzernerstrasse",
+   "Under Brugg",
+   "Fläcke",
+   "Chilegass"
+  ],
+  "fps": 13,
+  "frameMs": {
+   "median": 66.8,
+   "p95": 116.6
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 17.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 643,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 7.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 255,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 544,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 12.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 338,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 20.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 834,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 15.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 552,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 14.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 493,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 577,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.4,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 464,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 123,
+  "dreiecke": 193880,
+  "texturen": 133,
+  "geometrien": 857
+ },
+ "fehler": []
+}

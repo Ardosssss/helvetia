@@ -8,7 +8,8 @@
 const { chromium, devices } = require('playwright'); const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), [GER = 'desktop', HTML = path.join(ROOT, 'index.html')] = process.argv.slice(2), BASE = 'https://ardosssss.github.io/helvetia/', WAENDE = require('./waende.json');
 const OUT = path.join(__dirname, 'pruefung_' + GER + (process.env.TAG ? '_' + process.env.TAG : '') + '.json');
-const ROUTE = [[-2300, -44035, 'Luzernerstrasse'], [-2466, -44088, 'Luzernerstrasse'], [-2596, -44066, 'Fläcke']];   // Start Luzernerstrasse, über die Wynabrücke zum Fläcke-Ostende (Rosengarten), die Fläcke hinauf zum Westende; gelenkt wird entlang der genannten Strasse
+const ROUTE = [[-2300, -44030, 'Luzernerstrasse'], [-2432, -44079, 'Luzernerstrasse'], [-2590, -44065, 'Fläcke']];   // Start Luzernerstrasse, bis zu ihrem Ende am Fläcke-Ostende (Rosengarten), die Fläcke hinauf zum Westende; gelenkt wird entlang der genannten Strasse
+const NUR_FAHRT = !!process.env.NUR_FAHRT;   // nur Testfahrt (Gehprobe/Geometrie überspringen)
 (async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext(GER === 'handy' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage(); const W = [];
   await p.route(BASE + '**', r => { let u = new URL(r.request().url()).pathname.replace('/helvetia/', ''); if (!u) u = 'index.html'; const f = u === 'index.html' ? HTML : path.join(ROOT, u); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
@@ -31,7 +32,7 @@ const ROUTE = [[-2300, -44035, 'Luzernerstrasse'], [-2466, -44088, 'Luzernerstra
   res.auto = await p.evaluate(() => { const g = window.__g, v = g.spawnHere('sedan', 0x2a6fb0); if (!v) return null; g.enterVehicle(g.chars[g.active], v); return { x: +v.x.toFixed(1), z: +v.z.toFixed(1) }; }); await p.waitForTimeout(1500);
   await p.evaluate(() => { window.__fr = []; const f = t => { window.__fr.push(t); if (window.__fr.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const spur = []; let wp = 1; const tf = Date.now();
-  for (let k = 0; k < 700 && wp < ROUTE.length; k++) {
+  for (let k = 0; k < 3000 && wp < ROUTE.length && Date.now() - tf < 900000; k++) {
     const s = await p.evaluate(([zx, zz, name]) => { const g = window.__g, T = window.__t, v = g.chars[g.active].veh; if (!v) return null; const f = 9, lx = v.x + Math.sin(v.a) * f, lz = v.z + Math.cos(v.a) * f; let w = 0, h = null, bd = 40;
       for (const S of g.roadSets) for (const rd of S.roads) { if (rd.name !== name) continue; const P = rd.pts; for (let i = 0; i < rd.n - 1; i++) { const x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((lx - x1) * dx + (lz - z1) * dz) / l2)), px = x1 + dx * t, pz = z1 + dz * t, d = Math.hypot(lx - px, lz - pz); if (d < bd) { bd = d; const l = Math.sqrt(l2); h = { x: px, z: pz, tx: dx / l, tz: dz / l }; } } }
       if (!h) h = g.nearRoad(lx, lz, 4, 30);
@@ -43,13 +44,13 @@ const ROUTE = [[-2300, -44035, 'Luzernerstrasse'], [-2466, -44088, 'Luzernerstra
   const fr = await p.evaluate(() => { const f = window.__fr, d = []; for (let i = 1; i < f.length; i++) d.push(f[i] - f[i - 1]); d.sort((a, b) => a - b); return { n: f.length, s: (f[f.length - 1] - f[0]) / 1000, med: d[d.length >> 1], p95: d[Math.floor(d.length * .95)] }; });
   let weg = 0; for (let i = 1; i < spur.length; i++) weg += Math.hypot(spur[i].x - spur[i - 1].x, spur[i].z - spur[i - 1].z);
   res.fahrt = { ziele: ROUTE.length - 1, erreicht: wp - 1, dauer_s: (Date.now() - tf) / 1000, weg_m: Math.round(weg), vmax: Math.max(...spur.map(s => s.sp)), abAchseMax: Math.max(...spur.map(s => s.ab || 0)),
-    kollisionsproben: spur.filter(s => s.kol).length, strassen: [...new Set(spur.map(s => s.st))], fps: fr.s ? +(fr.n / fr.s).toFixed(1) : null, frameMs: { median: fr.med && +fr.med.toFixed(1), p95: fr.p95 && +fr.p95.toFixed(1) } };
+    kollisionsproben: spur.filter(s => s.kol).length, proben: spur.length, spur: spur.filter((s, i) => i % 10 === 0).map(s => [s.x, s.z, s.sp, s.ab]), strassen: [...new Set(spur.map(s => s.st))], fps: fr.s ? +(fr.n / fr.s).toFixed(1) : null, frameMs: { median: fr.med && +fr.med.toFixed(1), p95: fr.p95 && +fr.p95.toFixed(1) } };
   await p.screenshot({ path: OUT.replace('.json', '_fahrt.png') });
   await p.evaluate(() => { const g = window.__g, ch = g.chars[g.active]; if (ch.veh) window.__t.exitVehicle(ch); });
 
   // 2. Gehprobe und 3. doppelte Geometrie je Prüfwand
   res.waende = [];
-  for (const w of WAENDE) { const [ax, az, bx, bz] = w.wand, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux, x = ax + ux * L / 2 + nx * 4, z = az + uz * L / 2 + nz * 4, a = Math.atan2(-nx, -nz);
+  for (const w of NUR_FAHRT ? [] : WAENDE) { const [ax, az, bx, bz] = w.wand, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux, x = ax + ux * L / 2 + nx * 4, z = az + uz * L / 2 + nz * 4, a = Math.atan2(-nx, -nz);
     await p.evaluate(async ([x, z, a]) => { const g = window.__g, ch = g.chars[g.active]; if (ch.veh) window.__t.exitVehicle(ch); await g.goTo(x, z, a, ''); g.state.time = 13.2; g.cam(a, -.05, .8); }, [x, z, a]); await p.waitForTimeout(3500);
     await stick(0, 1); await p.waitForTimeout(9000); await stick(0, 0); if (GER !== 'handy') await p.keyboard.up('KeyW'); await p.waitForTimeout(500);
     const r = await p.evaluate(([ax, az, ux, uz, nx, nz, L]) => { const g = window.__g, T = window.__t, ch = g.chars[g.active], d = (ch.x - ax) * nx + (ch.z - az) * nz, wx = ax + ux * L / 2, wz = az + uz * L / 2;

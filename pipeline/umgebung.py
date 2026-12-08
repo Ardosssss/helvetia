@@ -295,6 +295,93 @@ for (i, j) in sorted(tiles):
         BLUMEN.append([round(cx, 1), round(cz, 1), round(max(.35, math.sqrt(npx / PXM ** 2 / math.pi)), 2), '#%02x%02x%02x' % tuple(c)])
 print('Blumen/Beete aus dem Luftbild', len(BLUMEN))
 
+# ------------------------------------------------------------------ 2c. Gärten im Luftbild SWISSIMAGE 10 cm: Trampoline, Sonnenschirme (darunter Tisch und Stühle), Blumenbeete
+# Kacheln der Ortsteile mit mindestens 40 Gebäuden; je Kachel wird das Ergebnis gespeichert (data/beromuenster/si10/), das Bild danach gelöscht (wenig Platz)
+import urllib.request, tempfile
+SI = os.path.join(ROOT, 'data', 'swissimage10'); SIC = os.path.join(ROOT, 'data', 'beromuenster', 'si10'); os.makedirs(SI, exist_ok=True); os.makedirs(SIC, exist_ok=True)
+zk = collections.Counter()
+with zg.open('eingang_entree_entrata.csv') as fh:
+    PLZN = {r['EGID']: r['DPLZNAME'] for r in csv.DictReader(io.TextIOWrapper(fh, 'utf-8'), delimiter='\t')}
+with zg.open('gebaeude_batiment_edificio.csv') as fh:
+    for r in csv.DictReader(io.TextIOWrapper(fh, 'utf-8'), delimiter='\t'):
+        if r['GGDENR'] == '1081' and r['GKODE'] and PLZN.get(r['EGID']) in ('Beromünster', 'Gunzwil', 'Neudorf', 'Schwarzenbach LU'): zk[(int(float(r['GKODE']) // 1000), int(float(r['GKODN']) // 1000))] += 1
+SI_KACHELN = sorted(k for k, v in zk.items() if v >= 40)
+TRAMP, SCHIRM, BLUMEN10 = [], [], []
+def si_auswerten(e, n):
+    cp = os.path.join(SIC, f'{e}-{n}.json')
+    if os.path.exists(cp): return json.load(open(cp))
+    f = os.path.join(SI, f'swissimage-dop10_2024_{e}-{n}_0.1_2056.tif')
+    if not os.path.exists(f):
+        url = f'https://data.geo.admin.ch/ch.swisstopo.swissimage-dop10/swissimage-dop10_2024_{e}-{n}/swissimage-dop10_2024_{e}-{n}_0.1_2056.tif'
+        for versuch in range(3):
+            try: urllib.request.urlretrieve(url, f + '.tmp'); os.replace(f + '.tmp', f); break
+            except Exception as ex: print('SWISSIMAGE', e, n, 'Versuch', versuch + 1, str(ex)[:60]); time.sleep(3 * (versuch + 1))
+        else: return None
+    a = tifffile.imread(f)[..., :3]; a = a.reshape(5000, 2, 5000, 2, 3).mean(axis=(1, 3)).astype(np.int16)   # 0,2 m
+    r, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]; br = (r + g_ + b_) / 3; mx = np.maximum(np.maximum(r, g_), b_); mn = np.minimum(np.minimum(r, g_), b_)
+    img = Image.new('L', (5000, 5000), 0); dr = ImageDraw.Draw(img)                 # Häuser im 0,2-m-Raster
+    lo0, la0 = TO84.transform(e * 1000 - 20, n * 1000 - 20); lo1, la1 = TO84.transform(e * 1000 + 1020, n * 1000 + 1020)
+    from shapely.geometry import box as _box
+    for q in fp_tree.query(_box(wx(lo0), wz(la1), wx(lo1), wz(la0))):
+        for gg in getattr(FP[q], 'geoms', [FP[q]]):
+            xs_, zs_ = np.array(gg.exterior.coords).T; E_, N_ = TO95.transform(lon_of(xs_), lat_of(zs_)); dr.polygon(list(zip((E_ - e * 1000) * 5, (n * 1000 + 1000 - N_) * 5)), fill=255)
+    haus = ndimage.maximum_filter(np.asarray(img), 3) > 0
+    gruen = (g_ > r + 4) & (g_ >= b_) & (g_ > 50); umf = ndimage.uniform_filter(gruen.astype(np.float32), 15)
+    def zu_spiel(py, px):
+        E_, N_ = e * 1000 + (px + .5) * .2, n * 1000 + 1000 - (py + .5) * .2; lo, la = TO84.transform(E_, N_); return round(wx(lo), 2), round(wz(la), 2)
+    out = {'tramp': [], 'schirm': [], 'blumen': []}
+    def runde(mask, amin, amax, circ):
+        lab, _ = ndimage.label(mask); res = []
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            if sl is None: continue
+            hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if not (amin <= hh * ww * .8 and hh * ww <= amax * 1.6) or max(hh, ww) > 1.3 * min(hh, ww): continue
+            ys, xs = np.nonzero(lab[sl] == k); npx = len(ys)
+            fr_ = npx / (math.pi * (max(hh, ww) / 2) ** 2)
+            if npx < amin or npx > amax or fr_ < circ or fr_ > 1.1: continue       # rund: Kreis oder Achteck (Quadrate füllen den Umkreis zu mehr als 100 %)
+            res.append((ys.mean() + sl[0].start, xs.mean() + sl[1].start, max(hh, ww) / 2 * .2))
+        return res
+    # Trampolin: dunkle, kreisrunde Matte (2,4-4,6 m) mitten im Rasen, nicht im Haus
+    umf41 = ndimage.uniform_filter(gruen.astype(np.float32), 41)
+    polster = (b_ > r + 30) & (b_ >= g_ - 15) & ((mx - mn) > 30)                  # blau-türkises Randpolster
+    yy_, xx_ = np.mgrid[-14:15, -14:15]; dd_ = np.hypot(yy_, xx_)
+    for py, px, rad in runde((br < 100) & ((mx - mn) < 35) & ~haus, 110, 420, .8):
+        iy, ix = int(py), int(px); R_ = rad / .2
+        if iy < 14 or ix < 14 or iy > 4985 or ix > 4985: continue
+        ring = (dd_ > R_ + .2) & (dd_ < R_ + 2.3)
+        if not ring.any() or polster[iy - 14:iy + 15, ix - 14:ix + 15][ring].mean() < .3: continue
+        out['tramp'].append([*zu_spiel(py, px), round(rad, 2)])
+    # Sonnenschirm: helle oder kräftig farbige runde Fläche 1,8-3,6 m, nicht auf dem Dach, höchstens 25 m vom Haus
+    schirm = (((br > 195) & ((mx - mn) < 40)) | ((mx - mn) > 110) & (br > 90)) & ~haus
+    dist = ndimage.distance_transform_edt(~haus)
+    grau = ((mx - mn) < 22) & (br > 80) & (br < 200); grau15 = ndimage.uniform_filter(grau.astype(np.float32), 25)
+    for py, px, rad in runde(schirm, 60, 260, .8):
+        if dist[int(py), int(px)] > 125 or umf41[int(py), int(px)] < .35 or grau15[int(py), int(px)] > .4: continue
+        c = a[int(py) - 1:int(py) + 2, int(px) - 1:int(px) + 2].reshape(-1, 3).mean(0).astype(int)
+        out['schirm'].append([*zu_spiel(py, px), round(rad, 2), '#%02x%02x%02x' % tuple(np.clip(c, 0, 255))])
+    # Blumen: kräftig rot, rosa, orange, gelb oder violett mitten im Grün (Rasen, Beet), 0,1-6 m²
+    rot = (r > 150) & (r > g_ + 50) & (r > b_ + 20)                                 # rot/rosa: oft Spielzeug, Rutschen, Fahrzeuge -> nur mit Laub dazwischen (unten)
+    bunt = (((r > 170) & (g_ > 140) & (b_ < 100) & (r - b_ > 85)) | ((b_ > 120) & (r > 110) & (g_ < r - 20) & (g_ < b_ - 10) & (b_ >= r - 5))) & ~haus & (umf > .45)   # gelbe und violette Blüten (violett: Blau mindestens wie Rot, nicht Rosa); rote/rosa Flecken sind im Luftbild meist Gegenstände (geprüft) und fallen weg
+    lab, _ = ndimage.label(bunt)
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None: continue
+        ys, xs = np.nonzero(lab[sl] == k); npx = len(ys)
+        if npx < 3 or npx > 150: continue
+        cc = a[ys + sl[0].start, xs + sl[1].start]; bb = gruen[sl]
+        hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if cc.std(0).mean() < 14 or (npx > 12 and bb.mean() < .15) or max(hh, ww) > 2.5 * min(hh, ww): continue   # einfarbig glatt (Spielzeug, Auto, Plane), ohne Laub, länglich (Rutsche, Schlauch)
+        if rot[ys + sl[0].start, xs + sl[1].start].mean() > .5 and bb.mean() < .4: continue   # rote Flecken nur, wenn viel Laub dazwischen ist (Rosen, Blutbuche-Hecke), nicht Gegenstände
+        py, px = ys.mean() + sl[0].start, xs.mean() + sl[1].start; c = cc.mean(0).astype(int)
+        out['blumen'].append([*zu_spiel(py, px), round(max(.25, math.sqrt(npx * .04 / math.pi)), 2), '#%02x%02x%02x' % tuple(np.clip(c, 0, 255))])
+    json.dump(out, open(cp, 'w'))
+    if not os.environ.get('SI_BEHALTEN'): os.remove(f)
+    return out
+for (e, n) in SI_KACHELN:
+    o_ = si_auswerten(e, n)
+    if not o_: continue
+    TRAMP += [t for t in o_['tramp'] if nah(t[0], t[1])]; SCHIRM += [t for t in o_['schirm'] if nah(t[0], t[1])]; BLUMEN10 += [t for t in o_['blumen'] if nah(t[0], t[1], 80)]
+print('SWISSIMAGE 10 cm: Kacheln', len(SI_KACHELN), '| Trampoline', len(TRAMP), '| Sonnenschirme', len(SCHIRM), '| Blumenflecken', len(BLUMEN10), round(time.time() - t00), 's')
+
 # ------------------------------------------------------------------ 3. Spielplätze (OSM); Geräte nach Grösse genähert, OSM nennt in der Gemeinde keine einzelnen Geräte
 def boden(g):                                                                  # Untergrund eines Spielplatzes im Luftbild: Sand, Belag (grau), Wiese
     c = g.centroid; i, j = math.floor(c.x / 800), math.floor(c.y / 800); a = htile(i, j)
@@ -318,6 +405,7 @@ def boden(g):                                                                  #
         return 0 <= px < grau.shape[1] and 0 <= pz < grau.shape[0] and bool(ndimage.uniform_filter(grau.astype(np.float32), 5)[pz, px] > .5)
     return {'sand': sp, 'sand_a': float(sand.sum() / n), 'grau': float(grau.sum() / n), 'gruen': float(gruen.sum() / n), 'ist_grau': ist_grau}
 GERAET = [('sandkasten', 0, 2.4), ('schaukel', 80, 3.8), ('rutsche', 150, 3.4), ('federtier', 120, 1.3), ('klettergeruest', 300, 3.4), ('wippe', 500, 2.8), ('karussell', 800, 2.2)]
+GEPRUEFT_ALL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'umgebung_geprueft.json')))
 SPIEL = []; GERAET_R = [(n_, r_) for n_, _, r_ in GERAET]
 for o in OSM:
     if o['a'] != 'leisure=playground': continue
@@ -338,6 +426,11 @@ for o in OSM:
                 x = cx + math.cos(ang) * u * L * .8 - math.sin(ang) * v * B * .8; z = cz + math.sin(ang) * u * L * .8 + math.cos(ang) * v * B * .8
                 if innen.buffer(-2).contains(Point(x, z)) and bo['ist_grau'](x, z): mark.append([round(x, 2), round(z, 2), round(ang, 3)]); break
     A_eff = A * (1 - (bo['grau'] if bo else 0))
+    gk = f'{round(cx)}_{round(cz)}'; GEPR_SP = GEPRUEFT_ALL.get('spielgeraete', {})
+    if gk in GEPR_SP:                                                         # im 10-cm-Luftbild gesichtet: diese Geräte an dieser Lage, keine genäherten dazu
+        plaetze = [[t_, round(cx + (u - 220) / 10, 2), round(cz + (v - 220) / 10, 2), round(math.radians(w_) if w_ is not None else ang, 3), 0] for t_, u, v, w_ in GEPR_SP[gk] if not t_.startswith('markierung')]
+        mark = [[round(cx + (u - 220) / 10, 2), round(cz + (v - 220) / 10, 2), round(math.radians(w_ or 0), 3), 1 if t_ == 'markierung_bunt' else 0] for t_, u, v, w_ in GEPR_SP[gk] if t_.startswith('markierung')]   # nur gesichtete Markierungen
+        A_eff = -1
     for name, amin, rad in GERAET:
         if A_eff < amin or any(p[0] == name for p in plaetze): continue
         best = None
@@ -353,7 +446,7 @@ for o in OSM:
             if not plaetze and best: break
         if best: plaetze.append([name, round(best[1], 2), round(best[2], 2), round(ang, 3), rad])
     SPIEL.append({'q': 'osm', 'id': o['t'] + str(o['id']), 'name': o['tags'].get('name'), 'x': round(cx, 1), 'z': round(cz, 1), 'flaeche': round(A),
-                  'p': [[round(x, 1), round(z, 1)] for x, z in g.simplify(.3).exterior.coords], 'geraete': [p[:4] for p in plaetze], 'geraete_q': 'genaehert',
+                  'p': [[round(x, 1), round(z, 1)] for x, z in g.simplify(.3).exterior.coords], 'geraete': [p[:4] for p in plaetze], 'geraete_q': 'luftbild10' if A_eff == -1 else 'genaehert',
                   'sand': sandpl, 'markierung': mark, 'boden': {k: round(v, 2) for k, v in (bo or {}).items() if k in ('sand_a', 'grau', 'gruen')}})
 print('Spielplätze', len(SPIEL), '| Geräte', sum(len(s['geraete']) for s in SPIEL))
 
@@ -405,6 +498,6 @@ out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)',
        'felder': {'pools': 'q (osm|luftbild), x, z, l, b (m), a (Winkel der Längsseite), rund, p (Umriss, wenn nicht rechteckig)',
                   'busch': '[x, z, Höhe m, Art (0 Strauch, 1 Hecke aus dem Höhenmodell, 2 Hecke aus OSM)]',
                   'spielplaetze': 'q, Umriss p, geraete [Name, x, z, Winkel] (Art genähert; auf Sandflächen aus dem Luftbild gestellt), sand [Umrisse aus dem Luftbild], markierung [x, z, Winkel] (Hüpfspiel auf Belag), boden (Anteile Sand/Belag/Wiese)', 'baenke': '[x, z, 0 Bank | 1 Picknicktisch]', 'blumen': '[x, z, Radius m, Farbe aus dem Luftbild]', 'obst': 'Umrisse der Obstgärten', 'baumfarbe': 'je Region base64: 6 Byte je Baum (Nummer in der .trz als u24, Farbfaktor r,g,b je 5 Bit: 0,55 + q/31 * 1,05, gemessener Kronenradius in 0,25 m, 0 = nicht gemessen)'},
-       'pools': POOLS, 'busch': BUSCH, 'blumen': BLUMEN, 'spielplaetze': SPIEL, 'baenke': BANK, 'obst': OBST, 'baumfarbe': BAUMF}
+       'pools': POOLS, 'busch': BUSCH, 'blumen': BLUMEN + BLUMEN10, 'trampoline': TRAMP, 'schirme': SCHIRM, 'spielplaetze': SPIEL, 'baenke': BANK, 'obst': OBST, 'baumfarbe': BAUMF}
 json.dump(out, open(os.path.join(ROOT, 'ort', 'umgebung.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('geschrieben: ort/umgebung.json', os.path.getsize(os.path.join(ROOT, 'ort', 'umgebung.json')) // 1000, 'KB', round(time.time() - t00), 's')

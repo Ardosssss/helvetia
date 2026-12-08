@@ -1494,11 +1494,14 @@ function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const
 const UMG_SICHT = coarse ? 260 : 380, UMG_F = 200;                   // Handy: kürzere Sichtweite
 let UMG = null;
 const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
-  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], ms: null }); return c; };
+  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], tramp: [], schirm: [], blume: [], ms: null }); return c; };
   for (const p of d.pools || []) zelle(p.x, p.z).pools.push(p);
   for (const b of d.busch || []) zelle(b[0], b[1]).busch.push(b);
   for (const s of d.spielplaetze || []) zelle(s.x, s.z).spiel.push(s);
   for (const b of d.baenke || []) zelle(b[0], b[1]).bank.push(b);
+  for (const t of d.trampoline || []) zelle(t[0], t[1]).tramp.push(t);
+  for (const t of d.schirme || []) zelle(t[0], t[1]).schirm.push(t);
+  for (const t of d.blumen || []) zelle(t[0], t[1]).blume.push(t);
   const obst = (d.obst || []).map(p => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of p) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } return { p, x0, x1, z0, z1 }; });
   UMG = { F, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
   for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
@@ -1525,6 +1528,10 @@ const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = 
     p.setXYZ(i, x * n, Math.max(-.35, y) * n * .5 + .5, z * n); nr.setXYZ(i, x * .8, y * .8 + .45, z * .8); }       // Normalen nach aussen und oben: Volumen statt Facetten
   const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.62 + y * .42) * (.88 + h2(Math.round(p.getX(i) * 20) + 5, Math.round(p.getZ(i) * 20) + Math.round(y * 20) * 41) * .24); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }   // unten dunkler, oben heller; Flecken nach Lage (gleiche Ecke, gleiche Farbe)
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); nr.needsUpdate = true; return g; })();
+const umgBlumeGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, col = new Float32Array(p.count * 3);   // Blühstaude: unten Laub, oben Blüten (Farbe je Fleck aus dem Luftbild)
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setY(i, Math.max(-.2, y) * .5 + .4); const f = Math.max(0, Math.min(1, (y + .1) / .9)); col[i * 3] = .3 + .7 * f; col[i * 3 + 1] = .5 + .5 * f; col[i * 3 + 2] = .28 + .72 * f; }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); return g; })();
+const umgBlumeMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
 const UMG_GRUEN = ['#4f6e3a', '#5a7a3f', '#46663a', '#3f5d36', '#62803f', '#557341'].map(c => new THREE.Color(c));
 function umgFarbe(hex, def) { return typeof hex === 'string' && /^#[0-9a-f]{6}$/i.test(hex) ? hex : def; }
 // Teile eines Geräts in lokalen Koordinaten (x quer, z längs), gedreht um a und verschoben nach (X, Y, Z) relativ zur Feldmitte
@@ -1533,7 +1540,7 @@ function umgTeile(out, X, Y, Z, a) { const M = TM(X, Y, Z, 1, 1, 1, 0, -a, 0);
 const UB = (w, h, d) => new THREE.BoxGeometry(w, h, d), UC = (r, h, n = 10) => new THREE.CylinderGeometry(r, r, h, n);
 function umgGeraet(out, name, X, Y, Z, a, seed) {
   const t = umgTeile(out, X, Y, Z, a), holz = '#8a6a48', metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'][seed % 4], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'][seed % 3];
-  t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);                                                  // Fallschutz: Holzschnitzel/Sand
+  if (!/^(basketball|fussballtor|feuerstelle|sonnensegel)$/.test(name)) t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);       // Fallschutz unter Spielgeräten: Holzschnitzel/Sand
   if (name === 'sandkasten') { for (const [x, z, w, d] of [[0, 1.3, 2.8, .12], [0, -1.3, 2.8, .12], [1.3, 0, .12, 2.5], [-1.3, 0, .12, 2.5]]) t(UB(w, .3, d), holz, x, .15, z); t(UB(2.5, .1, 2.5), '#dcc895', 0, .1, 0); }
   else if (name === 'schaukel') { for (const s of [-1, 1]) { t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, -.55, .22, 0, 0); t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, .55, -.22, 0, 0); }
     t(UB(3.4, .12, .12), metall, 0, 2.45, 0); for (const s of [-.65, .65]) { t(UB(.02, 1.95, .02), '#555', s - .2, 1.45, 0); t(UB(.02, 1.95, .02), '#555', s + .2, 1.45, 0); t(UB(.5, .05, .2), sitz, s, .48, 0); } }
@@ -1545,6 +1552,19 @@ function umgGeraet(out, name, X, Y, Z, a, seed) {
     t(new THREE.BoxGeometry(2 * b, .04, 2 * b), '#6b4d34', 0, 1.4, 0); }
   else if (name === 'wippe') { t(UB(.3, .5, .3), holz, 0, .25, 0); t(UB(.25, .07, 3.2), sitz, 0, .55, 0, .12, 0, 0); for (const s of [-1.3, 1.3]) t(UB(.35, .35, .05), '#333', 0, .75 + s * .1, s); }
   else if (name === 'federtier') { t(UC(.06, .45, 8), '#333', 0, .22, 0); t(UB(.3, .35, .7), sitz, 0, .62, 0); t(UB(.25, .25, .2), sitz, 0, .85, .32); }
+  else if (name === 'spielturm') { for (const [x, z] of [[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]]) t(UB(.12, 2.9, .12), holz, x, 1.45, z); t(UB(1.3, .08, 1.3), holz, 0, 1.3, 0);   // Spielturm mit Dach, Rutsche, Leiter
+    for (const s of [-1, 1]) t(UB(1.3, .5, .04), holz, 0, 1.6, s * .63); t(new THREE.ConeGeometry(1.05, .9, 4), sitz, 0, 3.3, 0, 0, Math.PI / 4, 0);
+    t(UB(.55, .06, 2.6), metall, 0, .7, 1.85, .5, 0, 0); for (const s of [-.3, .3]) t(UB(.05, .25, 2.6), metall, s, .82, 1.85, .5, 0, 0); for (let k = 0; k < 4; k++) t(UB(.5, .04, .06), holz, 0, .25 + k * .3, -.8 - k * .05); }
+  else if (name === 'kletterlandschaft') { for (const [x, z, h] of [[-1.8, -1, 2.2], [0, -1.2, 2.8], [1.8, -.8, 2.0], [-1.2, 1.2, 1.6], [1.4, 1.2, 2.4]]) { t(UC(.09, h, 6), holz, x, h / 2, z); }   // Holz-Kletterlandschaft: Stämme, Balken, Netze
+    for (const [x0, z0, x1, z1, y] of [[-1.8, -1, 0, -1.2, 1.8], [0, -1.2, 1.8, -.8, 1.6], [-1.2, 1.2, 1.4, 1.2, 1.3], [-1.8, -1, -1.2, 1.2, 1.1], [1.8, -.8, 1.4, 1.2, 1.4]]) { const L = Math.hypot(x1 - x0, z1 - z0); t(UB(.12, .12, L), holz, (x0 + x1) / 2, y, (z0 + z1) / 2, 0, Math.atan2(x1 - x0, z1 - z0), 0); }
+    t(UB(1.6, .04, 1.2), '#5b4a3a', -.6, 1.2, 0); t(UB(1.4, .04, 1), '#5b4a3a', .9, 1.5, .2); }
+  else if (name === 'kletterpyramide') { t(new THREE.ConeGeometry(2.2, 3.2, 4, 1, true), '#3b3f45', 0, 1.6, 0, 0, Math.PI / 4, 0); t(UC(.06, 3.4, 6), '#8a8f94', 0, 1.7, 0); }   // Seilpyramide
+  else if (name === 'basketball') { t(UC(.07, 3.05, 8), '#5a6068', 0, 1.52, 0); t(UB(.06, .06, .9), '#5a6068', 0, 3.0, .45); t(UB(1.8, 1.05, .05), '#eceae4', 0, 3.25, .9); t(new THREE.TorusGeometry(.23, .02, 4, 14), '#d2552d', 0, 3.05, 1.15, Math.PI / 2, 0, 0); }   // Basketballkorb, Brett zur Platzmitte
+  else if (name === 'sonnensegel') { for (const [x, z, h] of [[-2.4, -2.4, 3.2], [2.4, -2.4, 2.6], [2.4, 2.4, 3.2], [-2.4, 2.4, 2.6]]) t(UC(.06, h, 6), '#8a8f94', x, h / 2, z); t(UB(4.8, .03, 4.8), '#ece4cc', 0, 2.9, 0, .06, 0, .06); }
+  else if (name === 'fussballtor') { t(UB(.08, 1.6, .08), '#f4f4f0', -1.5, .8, 0); t(UB(.08, 1.6, .08), '#f4f4f0', 1.5, .8, 0); t(UB(3.08, .08, .08), '#f4f4f0', 0, 1.6, 0); t(UB(3, 1.5, .02), '#d9dcde', 0, .8, -.9, -.55, 0, 0); }   // Kleinfeldtor mit Netz
+  else if (name === 'feuerstelle') { for (let k = 0; k < 10; k++) { const a2 = k / 10 * TAU; t(UB(.32, .25, .25), '#8d8a84', Math.cos(a2) * .75, .12, Math.sin(a2) * .75, 0, -a2, 0); } t(UC(.6, .03, 12), '#3a3532', 0, .02, 0); }   // Steinring
+  else if (name === 'reck') { for (const x of [-1.4, 0, 1.4]) t(UC(.05, 1.6, 6), metall, x, .8, 0); t(UC(.025, 2.8, 6), '#c9ccce', 0, 1.3, 0, 0, 0, Math.PI / 2); t(UC(.025, 1.4, 6), '#c9ccce', -.7, 1.0, 0, 0, 0, Math.PI / 2); }   // Reckstangen
+  else if (name === 'rutsche_frei') { t(UB(.55, .06, 3.2), metall, 0, .8, 0, .5, 0, 0); for (const s of [-.3, .3]) t(UB(.05, .25, 3.2), metall, s, .92, 0, .5, 0, 0); t(UB(.7, 1.5, .1), holz, 0, .75, -1.5); }   // Hangrutsche
   else if (name === 'karussell') { t(UC(1.1, .08, 18), metall, 0, .3, 0); t(UC(.06, 1, 8), '#444', 0, .8, 0); for (let k = 0; k < 4; k++) t(UB(.04, .04, 2.1), '#444', 0, 1.0, 0, 0, k * Math.PI / 4, 0); }
 }
 function umgBank(out, X, Y, Z, a, tisch) { const t = umgTeile(out, X, Y, Z, a), holz = '#8b6a46', fuss = '#4a4d50';
@@ -1563,18 +1583,29 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   for (const s of c.spiel) {                                                                                   // Sand-/Kiesflächen aus dem Luftbild, Hüpfspiel auf dem Pausenplatz
     for (const P of s.sand || []) { if (P.length < 4) continue; let mx = 0, mz = 0; for (const [x, z] of P) { mx += x; mz += z; } mx /= P.length; mz /= P.length;
       const sh = new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x - c.x, -(z - c.z)))); out.push([new THREE.ShapeGeometry(sh), '#d6c38f', TM(0, H(mx, mz) + .04, 0, 1, 1, 1, -Math.PI / 2, 0, 0)]); }
-    for (const [x, z, a] of s.markierung || []) { const t = umgTeile(out, x - c.x, H(x, z) + .015, z - c.z, a);
-      [[0, 0], [0, 1], [-.5, 2], [.5, 2], [0, 3], [-.5, 4], [.5, 4], [0, 5]].forEach(([u, v], k) => t(UB(.46, .02, .46), k % 2 ? '#f2f0e6' : '#e8c84a', u, 0, (v - 2.5) * .5)); } }
+    for (const [x, z, a, bunt] of s.markierung || []) { const t = umgTeile(out, x - c.x, H(x, z) + .015, z - c.z, a), F = bunt ? ['#d9483b', '#f0c53a', '#3f8fd0', '#5bb04f', '#e07ab0', '#f08a2e'] : ['#e8c84a', '#f2f0e6'];   // Hüpfspiel (im Luftbild gesehen)
+      [[0, 0], [0, 1], [-.5, 2], [.5, 2], [0, 3], [-.5, 4], [.5, 4], [0, 5]].forEach(([u, v], k) => t(UB(.46, .02, .46), F[k % F.length], u, 0, (v - 2.5) * .5)); } }
   for (const s of c.spiel) (s.geraete || []).forEach(([name, x, z, a], k) => umgGeraet(out, name, x - c.x, H(x, z), z - c.z, a || 0, (h2(Math.round(x), Math.round(z)) * 97 | 0) + k));
   for (const [x, z, tisch] of c.bank) { const h = nearRoad(x, z, 9, 25); const a = h ? Math.atan2(h.z - z, h.x - x) - Math.PI / 2 : h2(Math.round(x * 3), Math.round(z * 3)) * TAU; umgBank(out, x - c.x, H(x, z), z - c.z, -a + Math.PI, tisch); }
+  for (const [x, z, r] of c.tramp) { const t = umgTeile(out, x - c.x, H(x, z), z - c.z, 0), R = Math.max(1.1, Math.min(2.3, r));   // Trampolin (im 10-cm-Luftbild erkannt)
+    t(new THREE.CylinderGeometry(R, R, .05, 20), '#26282a', 0, .9, 0); t(new THREE.TorusGeometry(R + .12, .11, 5, 20), ['#3f7fb5', '#4f9a52', '#5d6166'][(x * 7 | 0) & 1 ? 0 : 1], 0, .92, 0, Math.PI / 2, 0, 0);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; t(UC(.03, .9, 5), '#55595d', Math.cos(a) * R, .45, Math.sin(a) * R); t(UC(.022, 1.8, 5), '#2c2f33', Math.cos(a) * (R + .16), 1.8, Math.sin(a) * (R + .16)); }
+    t(new THREE.TorusGeometry(R + .16, .03, 4, 20), '#2c2f33', 0, 2.7, 0, Math.PI / 2, 0, 0); }
+  for (const [x, z, r, f] of c.schirm) { const s = h2(Math.round(x * 5), Math.round(z * 5)), t = umgTeile(out, x - c.x, H(x, z), z - c.z, s * TAU), R = Math.max(.9, Math.min(1.8, r));   // Sonnenschirm (erkannt), darunter Tisch und Stühle (genähert)
+    t(UC(.03, 2.3, 6), '#cfcac0', 0, 1.15, 0); t(new THREE.ConeGeometry(R, .42, 8), umgFarbe(f, '#e9e2d0'), 0, 2.34, 0);
+    t(UC(.42, .04, 12), s < .5 ? '#e8e6e0' : '#6b4d34', 0, .72, 0); t(UC(.03, .72, 6), '#55595d', 0, .36, 0); const nS = 2 + (s * 3 | 0), sc = ['#f2f2ee', '#3b3f42', '#7d5a3c'][(s * 9 | 0) % 3];
+    for (let k = 0; k < nS; k++) { const a = k / nS * TAU + .4; t(UB(.42, .05, .42), sc, Math.cos(a) * .78, .44, Math.sin(a) * .78, 0, -a, 0); t(UB(.05, .45, .42), sc, Math.cos(a) * .99, .68, Math.sin(a) * .99, 0, -a, 0); } }
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   if (c.busch.length) { const im = new THREE.InstancedMesh(umgBuschGeo, umgBuschMat, c.busch.length);
     c.busch.forEach(([x, z, h, art], i) => { const r = art ? .95 : Math.min(1.4, .5 + h * .28), y = H(x, z), s = h2(Math.round(x * 7), Math.round(z * 7));
       im.setMatrixAt(i, TM(x - c.x, y - .12, z - c.z, r * (.85 + s * .3), Math.max(.6, art === 2 ? 1.3 : h), r * (.85 + (1 - s) * .3), 0, s * TAU, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
+  if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);
+    c.blume.forEach(([x, z, r, f], i) => { const rr = Math.max(.3, Math.min(1.3, r)), s = h2(Math.round(x * 9), Math.round(z * 9)); im.setMatrixAt(i, TM(x - c.x, H(x, z) - .05, z - c.z, rr, .55 + s * .35, rr, 0, s * TAU, 0)); im.setColorAt(i, new THREE.Color(umgFarbe(f, '#c8503c'))); });
+    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.receiveShadow = true; ms.push(im); }
   for (const m of ms) scene.add(m); c.ms = ms; }
-function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
+function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
 let _umgT = 0;
 function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;
   for (const c of UMG.F.values()) { const d = Math.hypot(c.x - px, c.z - pz);

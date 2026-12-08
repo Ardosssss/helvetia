@@ -122,6 +122,39 @@ Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
   - alter Bahnhof (Bahnhofstrasse 10);
   - Ortskerne Gunzwil, Neudorf und Schwarzenbach.
 
+## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
+
+**Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.
+
+| | Desktop (Tastatur) | Handy, iPhone 13 (Touch-Joystick) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Strecke | 292 m | 290 m |
+| grösste Abweichung von der Fahrbahnachse | 1,27 m | 0,82 m |
+| Kollisionen | 0 | 0 |
+| Seitenfehler | 0 | 0 |
+
+**Gehprobe** an 9 geplanten Fassaden: Fläcke 18, Fläcke 12, Gärbigass 5, Badgass 22, Hirschenplatz 1, Stift 22, Bahnhofstrasse 10, Hauptstrasse 19 in Gunzwil und Dorf 10 in Schwarzenbach.
+
+- Die Figur läuft frontal auf die Wand zu und bleibt jedes Mal 0,42 m davor stehen. Das gilt auf Desktop und Handy.
+- Die Wand blockiert, der Raum davor ist frei.
+
+**Doppelte Geometrie:**
+
+- Jede Prüfwand trägt genau eine Wandfläche (2 Dreiecke).
+- Das 0,5-m-Raster auf der Wandebene ist nirgends doppelt belegt.
+- Fenster, Läden und Türen liegen 1 bis 4 cm vor der Wand.
+
+**Zeichenaufwand** am Mittleren Fläckenbrunnen, Desktop:
+
+| | Pilot 5f82f8f | Ausbau |
+|---|---|---|
+| Zeichenaufrufe | 567 | 526 bis 554 |
+| Dreiecke | 340 000 | 387 000 bis 398 000 (+14 bis 17 %) |
+| Texturen | 153 | 167 bis 176 |
+
+**Bildrate:** Sie fehlt als Messwert. Gemessen wurde nur in Chromium mit Software-Grafik: Desktop 2,9 und Handy 11,8 Bilder pro Sekunde. Das sagt nichts über echte Geräte aus. Eine Messung auf echter Grafikkarte oder einem echten Handy fehlt.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

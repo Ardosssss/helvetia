@@ -293,7 +293,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 - Ohne die Datei `z/f_chappelhof.jpg` fällt das Spiel auf die 0,39-m-Kacheln zurück. Die Datei liegt nicht im Repository, weil `/z/` dort ausgeschlossen ist. Erzeugen lässt sie sich mit `pipeline/fokus.py`.
 
 **Nicht umgesetzt:**
-- **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen.
+- **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen. Versucht wurde, die Wandfarbe aus den im Luftbild schräg sichtbaren Wandstreifen zu messen. Die Bildneigung, aus der Dachkanten-Lage geschätzt, streut aber von Haus zu Haus stark (53 Häuser geprüft, keine einheitliche Richtung). Die gemessenen Flächen lagen teils auf den Dächern. Deshalb ist nichts übernommen, die Wandfarben bleiben genähert.
 - **Gartenzäune:** nicht im Spiel.
 - **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
 

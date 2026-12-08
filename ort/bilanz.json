@@ -2,6 +2,7 @@
  "stand": {
   "gwr": "2026-12-08",
   "bauinventar": "2026-12-08",
+  "osm": "2026-11-21",
   "swissbuildings3d": {
    "1110-33": "swissbuildings3d_3_0_2024_1110-33",
    "1129-22": "swissbuildings3d_3_0_2024_1129-22",
@@ -48,7 +49,10 @@
    "beleg: eingang": 106,
    "ohne fenstertaugliche Wand": 18,
    "beleg: bauinventar": 13,
-   "Kleinbau < 12 m² (unverändert)": 26
+   "Kleinbau < 12 m² (unverändert)": 26,
+   "Läden nach OSM": 1,
+   "davon zusätzlich zu GWR-Nutzung": 1,
+   "beleg: laden_osm": 1
   },
   "Gunzwil": {
    "Spielgebäude": 862,
@@ -64,7 +68,10 @@
    "ohne fenstertaugliche Wand": 62,
    "Kirche/Kapelle (unverändert)": 4,
    "beleg: bauinventar": 32,
-   "davon nur Stufenwände mit Fenstern": 3
+   "davon nur Stufenwände mit Fenstern": 3,
+   "Läden nach OSM": 8,
+   "davon zusätzlich zu GWR-Nutzung": 8,
+   "beleg: laden_osm": 8
   },
   "Beromünster": {
    "Spielgebäude": 1098,
@@ -80,6 +87,9 @@
    "ohne fenstertaugliche Wand": 72,
    "beleg: bauinventar": 252,
    "beleg: farbe_foto": 60,
+   "Läden nach OSM": 17,
+   "davon zusätzlich zu GWR-Nutzung": 14,
+   "beleg: laden_osm": 17,
    "Kirche/Kapelle (unverändert)": 9,
    "beleg: eg_farbe_foto": 4,
    "Schriftzug nach Foto": 3,
@@ -99,7 +109,10 @@
    "ohne fenstertaugliche Wand": 67,
    "beleg: bauinventar": 38,
    "Kleinbau < 12 m² (unverändert)": 45,
-   "Kirche/Kapelle (unverändert)": 5
+   "Kirche/Kapelle (unverändert)": 5,
+   "Läden nach OSM": 3,
+   "davon zusätzlich zu GWR-Nutzung": 3,
+   "beleg: laden_osm": 3
   }
  },
  "gwr_gebaeude": {

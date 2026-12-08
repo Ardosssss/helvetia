@@ -22,6 +22,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | swissBUILDINGS3D 3.0 (Gebäudegeometrie, EGID, Dachhöhen) | STAC `https://data.geo.admin.ch/api/stac/v1`, Collection `ch.swisstopo.swissbuildings3d_3_0`. Nur Kacheln mit Gebäuden der Gemeinde: 1110-33, 1129-22, 1129-24, 1130-11 bis -14, 1130-31, 1130-32. Je Kachel das neueste Item (2024) | Manifest `data/beromuenster/stac_manifest.json` | Offene Geodaten des Bundes (OGD). Freie Nutzung mit Quellenangabe «© swisstopo». Das STAC-Feld `license` lautet «proprietary». Massgebend sind die swisstopo-Nutzungsbedingungen für OGD. |
 | Gebäude- und Wohnungsregister GWR, Kanton Luzern | `https://public.madd.bfs.admin.ch/lu.zip` (Gebäude und Eingänge, Gemeinde 1081) | GWR-Export vom 8.12.2026 | `license.pdf` im Paket: «Freie Nutzung. Quellenangabe ist Pflicht» (Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister). Kommerziell und nicht kommerziell. |
 | Bauinventar Kanton Luzern (Objekte, Baugruppen, Bewertung) | `https://download.geo.lu.ch/produkt/bilukdvx_col_v4`, Shapefile über das öffentliche Download-Formular | Version 3, Revision 291 vom 19.11.2026. Geladen am 8.12.2026 | Zugang «A: öffentlich», Nutzungsbedingungen «Open-By» (freie Nutzung mit Quellenangabe Kanton Luzern). Die Seite geoportal.lu.ch/nutzungsbedingungen war aus dieser Umgebung nicht erreichbar. Der Wortlaut ist darum nicht geprüft. |
+| Läden und Dienstleister (Lage, Art) | OpenStreetMap, lokaler Schweiz-Auszug `data/ch.osm.pbf`; nur `shop=*` (ohne Hofladen, Werkstatt) sowie Bank, Post, Apotheke, Café, Imbiss | Auszug vom 21.11.2026; Cache `data/beromuenster/osm_laeden.json` | © OpenStreetMap-Mitwirkende, Open Database License (ODbL). Im Spiel nur das Merkmal «Schaufenster im Erdgeschoss», keine Namen oder Logos. |
 | Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
@@ -57,7 +58,7 @@ Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren
 - **Brandmauern:** Wände, an die ein Nachbar direkt anstösst, bekommen keine Fenster.
 - **Stufenwände:** Das sind Wände eines höheren Gebäudeteils über einem tieferen Dach. Sie bekommen Fenster nach Fenstertyp, aber ohne Sockel und ohne Türen. Achsen und Geschosse sind dort immer genähert.
 - **Türen:** Jeder GWR-Eingang ergibt eine Tür an der nächsten Wand, höchstens 3 m entfernt. Die Lage entlang der Wand folgt dem Eingangspunkt.
-- **Läden und Schaufenster:** nur bei Gebäudeklasse 1230/1231 (Gross- und Detailhandel, Gaststätten) an der Eingangswand.
+- **Läden und Schaufenster:** an der Eingangswand bei Gebäudeklasse 1230/1231 (Gross- und Detailhandel, Gaststätten) oder wenn OpenStreetMap im Gebäude einen Laden, eine Bank, Post, Apotheke, ein Café oder einen Imbiss führt. Zuordnung über die Adresse (Strasse, Nummer, PLZ = GWR-Eingang) oder über den OSM-Punkt im Grundriss. Hat das Gebäude keinen Eingang an einer Fensterwand, kommt das Schaufenster an die Wand beim OSM-Punkt. Restaurants, Hofläden, Werkstätten und Pilothäuser bekommen keines aus OSM.
 - **Fensterläden:** beim Typ alt und zwischen.
 - **Farben:**
   - Belegt sind sie nur dort, wo `stil/orte/beromuenster.json` ein Foto mit Farbe für das Gebäude hat.
@@ -79,6 +80,7 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 | 128 | Wandfarbe nach Foto |
 | 256 | ganze Fassade nach Foto (Pilot) |
 | 512 | Erdgeschossfarbe nach Foto |
+| 1024 | Laden im Erdgeschoss nach OpenStreetMap |
 
 ## Abdeckung (Lauf vom 8.12.2026)
 
@@ -102,6 +104,8 @@ In Beromünster verteilen sich die verbesserten Gebäude so auf die Baugruppen d
 
 Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
 
+Schaufenster nach OpenStreetMap: 29 Gebäude, davon 26 zusätzlich zur GWR-Nutzung. Beromünster 17 (14), Gunzwil 8 (8), Neudorf 3 (3), Weiler 1 (1).
+
 ## Fehlende Fotos und Messwerte
 
 - **Fensterlagen, Fenstermasse, Gewände, Sprossen:** Sie sind bei keinem Gebäude gemessen. Die Achsen werden gleichmässig über die Wand verteilt. Ausnahme ist der Pilot (Fischer, LUKB, Dolder).
@@ -110,7 +114,7 @@ Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
   - In Gunzwil, Neudorf, Schwarzenbach und den Weilern fehlen Farbfotos ganz.
   - Dort bleibt die Engine-Farbe, eine Näherung.
 - **Türen:** Der GWR-Eingang ist ein Adresspunkt und nicht die gemessene Türlage. Türform und -farbe sind genähert.
-- **Schaufenster:** Ihre Zahl und Lage sind nicht erfasst. Gesetzt sind sie nur nach Gebäudeklasse. Läden in Wohnhäusern mit anderer Klasse fehlen.
+- **Schaufenster:** Ihre Zahl, Breite und Lage am Gebäude sind nicht erfasst. Gesetzt sind sie nach Gebäudeklasse (GWR) oder nach OpenStreetMap. Fehlt ein Laden in OSM und hat das Gebäude eine andere Klasse, fehlt er auch im Spiel. Das gesamte Erdgeschoss der Ladenwand bekommt Schaufenster, eine Näherung.
 - **Bauzeit:** 355 Gebäude der Gemeinde tragen genau 1923 (GBAUP 8012). Das gilt als Platzhalter und damit als unbekannt. In Beromünster fehlt bei 230 verbesserten Gebäuden eine verwertbare Bauzeit, bei 213 die Geschosszahl.
 - **Dächer:** Sie bleiben die swissBUILDINGS3D-Form. Lukarnen, Dachfenster, Ziegelart und Dachfarbe sind nicht ergänzt.
 - **Benötigte eigene oder freigegebene Fotos:**

@@ -72,6 +72,43 @@ def ortsteil(egid):
     return {'Beromünster': 'Beromünster', 'Gunzwil': 'Gunzwil', 'Neudorf': 'Neudorf', 'Schwarzenbach LU': 'Schwarzenbach'}.get(n, 'Weiler')
 GPT = [(e, *game(float(r['GKODE']), float(r['GKODN']))) for e, r in GEB.items() if r['GKODE'] and r['GSTAT'] == '1004']
 
+# ------------------------------------------------------------------ 1b. Läden und Gaststätten aus OpenStreetMap (lokaler Auszug data/ch.osm.pbf, ODbL)
+# Zuordnung zum Gebäude über die Adresse (Strasse, Nummer, PLZ = GWR-Eingang) oder über die Lage des OSM-Punkts im Grundriss
+OSMF = os.path.join(ROOT, 'data', 'ch.osm.pbf'); OSMC = os.path.join(ROOT, 'data', 'beromuenster', 'osm_laeden.json')
+LADEN_AMENITY = {'restaurant', 'cafe', 'bar', 'pub', 'fast_food', 'bank', 'pharmacy', 'post_office', 'ice_cream', 'biergarten'}
+ADR = {}
+for eg_, lst in EIN.items():
+    for e in lst: ADR.setdefault((e['STRNAME'], e['DEINR'], e['DPLZ4']), eg_)
+ADR_OHNE_PLZ = collections.defaultdict(set)
+for (st, nr, _), eg_ in ADR.items(): ADR_OHNE_PLZ[(st, nr)].add(eg_)
+if os.path.exists(OSMF) and (not os.path.exists(OSMC) or os.path.getmtime(OSMC) < os.path.getmtime(OSMF)):
+    import osmium
+    print('OSM: Läden und Gaststätten werden aus', os.path.basename(OSMF), 'gelesen')
+    PLZ = {k[2] for k in ADR}; OSML = []
+    for o in osmium.FileProcessor(OSMF).with_filter(osmium.filter.KeyFilter('shop', 'amenity', 'craft')):
+        t = o.tags; art = 'shop=' + t['shop'] if 'shop' in t else 'amenity=' + t['amenity'] if t.get('amenity') in LADEN_AMENITY else 'craft=' + t['craft'] if 'craft' in t else None
+        if not art or t.get('shop') in ('vacant', 'no'): continue
+        rec = {'art': art, 'osm': o.type_str() + str(o.id), 'str': t.get('addr:street'), 'nr': t.get('addr:housenumber'), 'plz': t.get('addr:postcode')}
+        if o.is_node():
+            if not (8.10 < o.location.lon < 8.28 and 47.15 < o.location.lat < 47.27): continue
+            rec['lon'], rec['lat'] = round(o.location.lon, 7), round(o.location.lat, 7)
+        elif not (rec['plz'] in PLZ and rec['str']): continue
+        OSML.append(rec)
+    os.makedirs(os.path.dirname(OSMC), exist_ok=True); json.dump(OSML, open(OSMC, 'w'), ensure_ascii=False)
+OSML = json.load(open(OSMC)) if os.path.exists(OSMC) else []
+# Schaufenster nur, wo sie zur Nutzung passen: Läden, Bank, Post, Apotheke, Café, Imbiss; nicht Hofladen, Werkstatt, Handwerk, Restaurant/Bar (Gasthäuser haben Fenster)
+SCHAUFENSTER = lambda a: (a.startswith('shop=') and a not in ('shop=farm', 'shop=car_repair')) or a in ('amenity=bank', 'amenity=post_office', 'amenity=pharmacy', 'amenity=cafe', 'amenity=ice_cream', 'amenity=fast_food')
+OSML = [o_ for o_ in OSML if SCHAUFENSTER(o_['art'])]
+OSM_STAND = time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(OSMF))) if os.path.exists(OSMF) else None
+OSM_EGID = collections.defaultdict(list); OSM_PT = []
+for o_ in OSML:
+    eg_ = ADR.get((o_['str'], o_['nr'], o_['plz'])) if o_['str'] and o_['nr'] else None
+    if not eg_ and o_['str'] and o_['nr'] and len(ADR_OHNE_PLZ.get((o_['str'], o_['nr']), ())) == 1 and 'lon' in o_: eg_ = next(iter(ADR_OHNE_PLZ[(o_['str'], o_['nr'])]))
+    if eg_: OSM_EGID[eg_].append(o_)
+    elif 'lon' in o_: OSM_PT.append(((o_['lon'] - 8.225) * 76300, -(o_['lat'] - 46.81) * 111200, o_))
+osm_tree = cKDTree(np.array([(x, z) for x, z, _ in OSM_PT])) if OSM_PT else None
+print('OSM', OSM_STAND, '| Läden/Gaststätten im Gebiet', len(OSML), '| per Adresse', sum(len(v) for v in OSM_EGID.values()), '| per Lage zu prüfen', len(OSM_PT))
+
 # ------------------------------------------------------------------ 2. swissBUILDINGS3D über STAC
 STAC = 'https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissbuildings3d_3_0/items'
 TILES = json.load(open(os.path.join(ROOT, 'data', 'b3d_tiles.json')))
@@ -218,7 +255,7 @@ def gebtyp(r, bi, bg=None):
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG = 1, 2, 4, 8
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -250,6 +287,13 @@ for b in IM:
     if bi or bg: beleg |= BELEG['bauinventar']
     gkat = int(r['GKAT']) if r and r['GKAT'].isdigit() else 0
     gewerbe = kl in (1230, 1231)                                                         # Laden/Restaurant im Erdgeschoss nur bei Handel und Gastronomie (GWR), an der Eingangswand
+    osm_l = list(OSM_EGID.get(eg, [])) if eg else []                                     # oder: Laden/Gaststätte in OpenStreetMap (Adresse oder Punkt im Grundriss)
+    if osm_tree is not None:
+        for j in osm_tree.query_ball_point((b['cx'], b['cz']), 60):
+            x_, z_, o_ = OSM_PT[j]
+            if b['P'].buffer(.5).contains(Point(x_, z_)): osm_l.append(dict(o_, gx=x_, gz=z_))
+    laden_osm = bool(osm_l) and typ != 'scheune'
+    if laden_osm: beleg |= BELEG['laden_osm']
     # Foto-Farben: Wahrzeichen im Grundriss
     lm = next((w for w in LM if b['P'].buffer(1.5).contains(Point(w['gx'], w['gz']))), None)
     if lm: beleg |= BELEG['farbe_foto']
@@ -258,12 +302,12 @@ for b in IM:
     if ein: beleg |= BELEG['eingang']
     # Wände
     andere = [IM[j]['P'].buffer(-.15) for j in fp_tree.query(b['P'].buffer(1)) if IM[j] is not b]
-    walls = []; tueren = 0
+    walls = []; tueren = 0; hat_pilot = False
     eave_ref = V[:, 1].min()
     for ei, (a, c) in enumerate(b['E']):
         ax, ay, az = V[a]; qx, qy, qz = V[c]; L = math.hypot(qx - ax, qz - az)
         if L < 1.6: continue
-        if any(math.hypot(ax - w[0], az - w[1]) < .4 and math.hypot(qx - w[2], qz - w[3]) < .4 for w in pilot_waende): continue   # Pilotfassade
+        if any(math.hypot(ax - w[0], az - w[1]) < .4 and math.hypot(qx - w[2], qz - w[3]) < .4 for w in pilot_waende): hat_pilot = True; continue   # Pilotfassade
         nx, nz = -(qz - az) / L, (qx - ax) / L; mx, mz = (ax + qx) / 2, (az + qz) / 2; fl = 0      # Aussennormale wie im Spiel (b3Build): die Kanten von swissBUILDINGS3D sind richtig umlaufend
         if sum(1 for t_ in (.25, .5, .75) if any(o.contains(Point(ax + (qx - ax) * t_ + nx * .6, az + (qz - az) * t_ + nz * .6)) for o in andere)) >= 2: walls.append([ei, fl | ROLLE_BRAND]); continue   # Brandmauer
         top = min(ay, qy) - b['gr']                                                     # Traufhöhe über Gelände (GELAENDEPUNKT)
@@ -284,8 +328,15 @@ for b in IM:
             s_ = (ex - ax) * ux + (ez - az) * uz; d_ = LineString([(ax, az), (qx, qz)]).distance(Point(ex, ez))
             if -.3 <= s_ <= L + .3 and d_ < 3 and (best is None or d_ < best[0]): best = (d_, w, min(max(s_, .65), L - .65))
         if best: best[1][6].append(round(best[2], 1)); best[1][1] |= ROLLE_EINGANG; tueren += 1
+    if hat_pilot and laden_osm: laden_osm = False; beleg &= ~BELEG['laden_osm']             # Pilothaus: Ladenfront steckt in der Pilotfassade
     for w in walls:
-        if len(w) > 2 and gewerbe and typ != 'scheune' and w[1] & ROLLE_EINGANG: w[1] |= ROLLE_LADEN
+        if len(w) > 2 and (gewerbe or laden_osm) and typ != 'scheune' and w[1] & ROLLE_EINGANG: w[1] |= ROLLE_LADEN
+    if laden_osm and not any(len(w) > 2 and w[1] & ROLLE_LADEN for w in walls):            # Eingang nicht an einer Fensterwand: Wand beim OSM-Punkt, sonst die längste
+        pt = next(((o_['gx'], o_['gz']) for o_ in osm_l if 'gx' in o_), None); kand = [w for w in walls if len(w) > 2 and w[2]]
+        def wd(w):
+            a, c = b['E'][w[0]]; ls = LineString([(V[a][0], V[a][2]), (V[c][0], V[c][2])])
+            return ls.distance(Point(pt)) if pt else -ls.length
+        if kand: min(kand, key=wd)[1] |= ROLLE_LADEN
     ib = V[:, 1].min() - .3                                                                # Stufenwände (höherer Teil über tieferem Dach): Fenster setzt das Spiel nach Fenstertyp
     stufe = any(math.hypot(V[c][0] - V[a][0], V[c][2] - V[a][2]) >= T_[1] + .9 and min(V[a][1], V[c][1]) - ib >= 2.2 for a, c in b['I'])
     if not any(len(w) > 2 and w[2] for w in walls):
@@ -298,6 +349,7 @@ for b in IM:
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
     HAEUSER[b['r']].append(rec)
     BIL[teil]['verbessert'] += 1; BIL[teil]['Türen an GWR-Eingängen'] += tueren
+    if laden_osm: BIL[teil]['Läden nach OSM'] += 1; BIL[teil]['davon zusätzlich zu GWR-Nutzung'] += 0 if gewerbe else 1
     for k_, m_ in BELEG.items():
         if beleg & m_: BIL[teil]['beleg: ' + k_] += 1
     if teil == 'Beromünster':
@@ -305,12 +357,12 @@ for b in IM:
         st = collections.Counter(e['STRNAME'] for e in EIN.get(eg, [])).most_common(1); QUART[st[0][0] if st else '(ohne Adresse)']['verbessert'] += 1
 # Detailfassaden (Pilot)
 for h in PILOT['haeuser']: BIL['Beromünster']['Detailfassade nach Foto'] += 1
-bil = {'stand': {'gwr': GWR_STAND, 'bauinventar': BI_STAND, 'swissbuildings3d': {k: v.get('item') for k, v in man.items()}}, 'abgleich': dict(stat),
+bil = {'stand': {'gwr': GWR_STAND, 'bauinventar': BI_STAND, 'osm': OSM_STAND, 'swissbuildings3d': {k: v.get('item') for k, v in man.items()}}, 'abgleich': dict(stat),
        'ortsteile': {k: dict(v) for k, v in BIL.items()}, 'gwr_gebaeude': dict(collections.Counter(ortsteil(e) or 'ohne Eingang' for e, r in GEB.items() if r['GSTAT'] == '1004')),
        'beromuenster_baugruppen': {k: dict(v) for k, v in BG.items()}, 'beromuenster_strassen': {k: v['verbessert'] for k, v in sorted(QUART.items(), key=lambda kv: -kv[1]['verbessert'])}}
 os.makedirs(os.path.join(ROOT, 'ort'), exist_ok=True)
 out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
-       'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
+       'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Läden: © OpenStreetMap-Mitwirkende (ODbL); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
        'typen': {k: v[:6] for k, v in TYP.items()}, 'beleg': BELEG,
        'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände]; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]',
        'haeuser': HAEUSER}

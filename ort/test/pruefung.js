@@ -8,7 +8,7 @@
 const { chromium, devices } = require('playwright'); const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), [GER = 'desktop', HTML = path.join(ROOT, 'index.html')] = process.argv.slice(2), BASE = 'https://ardosssss.github.io/helvetia/', WAENDE = require('./waende.json');
 const OUT = path.join(__dirname, 'pruefung_' + GER + (process.env.TAG ? '_' + process.env.TAG : '') + '.json');
-const ROUTE = [[-2300, -44035], [-2466, -44088], [-2596, -44066]];   // Luzernerstrasse, Fläcke Ost (Rosengarten), Fläcke West
+const ROUTE = [[-2300, -44035, 'Luzernerstrasse'], [-2466, -44088, 'Luzernerstrasse'], [-2596, -44066, 'Fläcke']];   // Start Luzernerstrasse, über die Wynabrücke zum Fläcke-Ostende (Rosengarten), die Fläcke hinauf zum Westende; gelenkt wird entlang der genannten Strasse
 (async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext(GER === 'handy' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage(); const W = [];
   await p.route(BASE + '**', r => { let u = new URL(r.request().url()).pathname.replace('/helvetia/', ''); if (!u) u = 'index.html'; const f = u === 'index.html' ? HTML : path.join(ROOT, u); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
@@ -32,7 +32,9 @@ const ROUTE = [[-2300, -44035], [-2466, -44088], [-2596, -44066]];   // Luzerner
   await p.evaluate(() => { window.__fr = []; const f = t => { window.__fr.push(t); if (window.__fr.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const spur = []; let wp = 1; const tf = Date.now();
   for (let k = 0; k < 700 && wp < ROUTE.length; k++) {
-    const s = await p.evaluate(([zx, zz]) => { const g = window.__g, T = window.__t, v = g.chars[g.active].veh; if (!v) return null; const f = 9, h = g.nearRoad(v.x + Math.sin(v.a) * f, v.z + Math.cos(v.a) * f, 4, 30); let w = 0;
+    const s = await p.evaluate(([zx, zz, name]) => { const g = window.__g, T = window.__t, v = g.chars[g.active].veh; if (!v) return null; const f = 9, lx = v.x + Math.sin(v.a) * f, lz = v.z + Math.cos(v.a) * f; let w = 0, h = null, bd = 40;
+      for (const S of g.roadSets) for (const rd of S.roads) { if (rd.name !== name) continue; const P = rd.pts; for (let i = 0; i < rd.n - 1; i++) { const x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((lx - x1) * dx + (lz - z1) * dz) / l2)), px = x1 + dx * t, pz = z1 + dz * t, d = Math.hypot(lx - px, lz - pz); if (d < bd) { bd = d; const l = Math.sqrt(l2); h = { x: px, z: pz, tx: dx / l, tz: dz / l }; } } }
+      if (!h) h = g.nearRoad(lx, lz, 4, 30);
       if (h) { let dx = h.tx, dz = h.tz; if (dx * (zx - h.x) + dz * (zz - h.z) < 0) { dx = -dx; dz = -dz; } const tx = h.x + dx * 3 - v.x, tz = h.z + dz * 3 - v.z; w = Math.atan2(tx, tz) - v.a; while (w > Math.PI) w -= 2 * Math.PI; while (w < -Math.PI) w += 2 * Math.PI; }
       const r = g.nearRoad(v.x, v.z, 4, 30); return { x: +v.x.toFixed(1), z: +v.z.toFixed(1), sp: +Math.hypot(v.vx, v.vz).toFixed(2), w, ab: r ? +r.d.toFixed(2) : null, rw: r ? r.rd.w : null, st: r ? r.rd.name || '' : '', kol: T.collide(v.x, v.z, .3, T.ground(v.x, v.z, 1e9) + .6) ? 1 : 0, ziel: Math.hypot(zx - v.x, zz - v.z) }; }, ROUTE[wp]);
     if (!s) break; spur.push(s); if (s.ziel < 14) { wp++; continue; }

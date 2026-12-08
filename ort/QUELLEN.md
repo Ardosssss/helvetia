@@ -55,6 +55,7 @@ Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren
   - Masse, Achsabstand und Brüstung sind typische Werte je Typ und nicht gemessen.
 - **Geschosse:** GWR-Anzahl (GASTW) bis zur Traufe, sonst aus der Traufhöhe.
 - **Brandmauern:** Wände, an die ein Nachbar direkt anstösst, bekommen keine Fenster.
+- **Stufenwände:** Das sind Wände eines höheren Gebäudeteils über einem tieferen Dach. Sie bekommen Fenster nach Fenstertyp, aber ohne Sockel und ohne Türen. Achsen und Geschosse sind dort immer genähert.
 - **Türen:** Jeder GWR-Eingang ergibt eine Tür an der nächsten Wand, höchstens 3 m entfernt. Die Lage entlang der Wand folgt dem Eingangspunkt.
 - **Läden und Schaufenster:** nur bei Gebäudeklasse 1230/1231 (Gross- und Detailhandel, Gaststätten) an der Eingangswand.
 - **Fensterläden:** beim Typ alt und zwischen.
@@ -83,8 +84,8 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 
 | Ortsteil | Spielgebäude | verbessert | Türen an GWR-Eingängen | Farbe nach Foto | Bauinventar | unverändert: Kleinbau / ohne Fensterwand / Kirche |
 |---|---|---|---|---|---|---|
-| Beromünster | 1098 | **942** | 731 | 60 | 252 | 74 / 73 / 9 |
-| Gunzwil | 862 | **722** | 470 | 0 | 32 | 71 / 65 / 4 |
+| Beromünster | 1098 | **943** | 731 | 60 | 252 | 74 / 72 / 9 |
+| Gunzwil | 862 | **725** | 470 | 0 | 32 | 71 / 62 / 4 |
 | Neudorf | 755 | **638** | 439 | 0 | 38 | 45 / 67 / 5 |
 | Schwarzenbach | 198 | **124** | 75 | 0 | 11 | 54 / 19 / 1 |
 | Weiler | 156 | **112** | 40 | 0 | 13 | 26 / 18 / 0 |
@@ -97,7 +98,7 @@ In Beromünster verteilen sich die verbesserten Gebäude so auf die Baugruppen d
 | Stift | 46 |
 | Bahnhof | 15 |
 | Oberdorf | 15 |
-| übriger Ort und Wohnquartiere | 724 |
+| übriger Ort und Wohnquartiere | 725 |
 
 Dazu kommen 3 Detailfassaden nach Foto aus dem Pilot und 3 Schriftzüge.
 

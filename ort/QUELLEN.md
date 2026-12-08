@@ -207,6 +207,43 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
   - Der kantonale Datensatz «Einzelbäume» (Kanton Luzern, opendata.swiss, Geodatenshop EINZBAUM_DS) enthält Standort, Höhe und Kronendurchmesser, aber keine Baumart. Das sind dieselben Grössen, die die Pipeline selbst aus swissSURFACE3D misst.
   - Ein offener Baumkataster mit Arten für Beromünster ist nicht bekannt.
 
+## Fokus Chappelhofstrasse (Umkreis 200 m)
+
+Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,7, z −43 857,5).
+
+**Boden und Dächer: SWISSIMAGE 10 cm**
+- Quelle: Befliegung 2024, © swisstopo, offene Daten.
+- `pipeline/fokus.py` rechnet das Bild auf Spielkoordinaten um. Ergebnis: `z/f_chappelhof.jpg` mit 4096 px, also etwa 10 cm pro Pixel, und `ort/fokus.json`.
+- Das Spiel legt das Bild vor die 0,39-m-Kacheln, auf Gelände und Dächer. Auf den Dächern sieht man so Solaranlagen, Kies und Begrünung wie im Luftbild.
+- Auf dem Handy wird das Bild auf 2048 px verkleinert, das sind etwa 20 cm pro Pixel.
+
+**Gegenstände, von Auge im 10-cm-Bild erfasst**
+- Die Erfassung liegt in `pipeline/fokus_geprueft.json`. Jedes Objekt wurde danach am Bildausschnitt kontrolliert.
+- `pipeline/fokus_objekte.py` misst Farben und passt die Trampoline ein.
+- **Geparkte Autos:** 95, davon 13 Lieferwagen oder Wohnmobile.
+  - Lage und Längsachse stammen aus dem Bild. 6 unsichere Fälle sind gestrichen.
+  - Die Farbe ist der Median der Dachfläche des Autos im Bild.
+  - Genähert: das Modell (Limousine bzw. Lieferwagen). Front und Heck sind im Bild nicht bestimmbar und fest zufällig gesetzt.
+  - Kollision: Umriss 1,5 m hoch. Fahrende Autos auf der Strasse sind nicht übernommen.
+  - Im Fokusgebiet verteilt das Spiel keine zufälligen Parkautos mehr.
+  - Eine automatische Suche wurde geprüft und verworfen. Von 172 Kandidaten waren nur wenige Autos, der Rest Dächer, Felder und Schatten.
+- **Trampoline:** 14. Vorher war im Gebiet keins, weil die automatische Suche mit blauem Randpolster keins fand.
+  - Mitte und Radius sind per Kreissuche eingepasst: innen dunkle Matte, am Rand Rahmen oder Polster.
+  - Die Polsterfarbe ist bei 4 gemessen (blau oder türkis). Sonst ist ein grauer Rahmen genähert.
+  - Sträucher aus dem Höhenmodell, die auf einem Trampolin oder Auto lagen, sind entfernt: 2 bzw. 4. Das Netz oder das Auto war dort als Strauch erkannt worden.
+- **Spielplatz an der Chappelhofstrasse:** Er ist nicht in OSM erfasst.
+  - Im Bild ist ein Schaukelgerüst zu sehen. Seine Ausrichtung ist genähert.
+  - Eine dunkle Fläche daneben (etwa 2 × 4,5 m) ist unklar und nicht übernommen.
+- **Kiesplatz westlich:** 2 Tischtennistische aus Beton. Masse nach Norm, Farbe genähert.
+- **Pools:** Die 5 erkannten Pools stimmen mit dem Bild überein. Korrigiert ist ein achteckiger Aufstellpool, der als Rechteck erkannt war. Ergänzt ist ein runder Aufstellpool, dunkelblau und wohl abgedeckt, der übersehen worden war. Die Farbe ist gemessen.
+
+**Bildstand:** Sommer 2024. Autos und Trampoline können heute anders stehen.
+
+**Nicht umgesetzt:**
+- **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen.
+- **Gartenzäune und Hecken als Form:** Hecken bleiben Strauchkugeln aus dem Höhenmodell.
+- **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

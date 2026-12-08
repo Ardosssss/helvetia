@@ -4,7 +4,7 @@ const state = { money: 200, time: 17.05, mission: null, lastHub: null };
 const fadeOn = txt => { const f = $('fade'); f.textContent = txt || ''; f.classList.add('on'); }, fadeOff = () => $('fade').classList.remove('on');
 function settle(e, isVeh) { if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.P.g.position.set(e.x, e.y, e.z); } }
 function onRegionReady(R) {
-  if (!R.spawned) { R.spawned = true; for (const q of R.parked) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
+  if (!R.spawned) { R.spawned = true; for (const q of R.parked) if (!umgImFokus(q.x, q.z)) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
   const inR = e => e.x >= R.x0 - 30 && e.x <= R.x0 + REG + 30 && e.z >= R.z0 - 30 && e.z <= R.z0 + REG + 30;
   for (const v of vehicles) if (inR(v) && !(v.t.heli && !v.grounded)) settle(v, true);
   for (const c of chars) if (!c.veh && inR(c)) settle(c, false); else if (c.veh) { c.y = c.veh.y; }

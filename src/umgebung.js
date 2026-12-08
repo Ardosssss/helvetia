@@ -5,7 +5,7 @@
 const UMG_SICHT = coarse ? 260 : 380, UMG_F = 200;                   // Handy: kürzere Sichtweite
 let UMG = null;
 const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
-  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], tramp: [], schirm: [], blume: [], ms: null }); return c; };
+  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], tramp: [], schirm: [], blume: [], auto: [], ms: null }); return c; };
   for (const p of d.pools || []) zelle(p.x, p.z).pools.push(p);
   for (const b of d.busch || []) zelle(b[0], b[1]).busch.push(b);
   for (const s of d.spielplaetze || []) zelle(s.x, s.z).spiel.push(s);
@@ -14,9 +14,29 @@ const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then
   for (const t of d.schirme || []) zelle(t[0], t[1]).schirm.push(t);
   for (const t of d.blumen || []) zelle(t[0], t[1]).blume.push(t);
   const obst = (d.obst || []).map(p => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of p) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } return { p, x0, x1, z0, z1 }; });
-  UMG = { F, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
+  UMG = { F, zelle, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
   for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
   return UMG; });
+let UMG_FOKUS = [];
+// Fokusgebiete mit Luftbild in voller Auflösung (ort/fokus.json, pipeline/fokus.py): als scharfe Kachel (Stufe 4) vor die 0,39-m-Kacheln, für Gelände und Dächer
+const umgFokus = (typeof fetch === 'function' ? fetch('ort/fokus.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
+  const dazu = () => { if (!IMGS.length) { setTimeout(dazu, 250); return; }     // erst nach der Grundkarte: IMGS[0] dient dem Gelände als Rückfall
+    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true;
+      for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
+  dazu(); const B = (d && d.bilder) || [];
+  // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos
+  UMG_FOKUS = B.filter(b => b.objekte).map(b => [b.x0 - 5, b.z0 - 5, b.x1 + 5, b.z1 + 5]);
+  for (const v of vehicles.slice()) if (v.reg && !v.keep && !v.driver && umgImFokus(v.x, v.z)) removeVehicle(v);
+  umgBereit.then(U => { if (!U) return;
+    for (const b of B) { const o = b.objekte; if (!o) continue;
+      for (const t of o.trampoline || []) { const c = U.zelle(t[0], t[1]); c.tramp = c.tramp.filter(q => Math.hypot(q[0] - t[0], q[1] - t[1]) > 3); c.tramp.push(t); c.busch = c.busch.filter(q => Math.hypot(q[0] - t[0], q[1] - t[1]) > t[2] + .6); }   // Netz im Höhenmodell als Strauch erkannt: weg
+      for (const sp of o.spielplaetze || []) U.zelle(sp.x, sp.z).spiel.push(sp);
+      for (const q of o.pools || []) U.zelle(q.x, q.z).pools.push(q);
+      for (const [x, z] of o.pools_rund || []) for (const q of U.zelle(x, z).pools) if (Math.hypot(q.x - x, q.z - z) < 1.5) q.rund = true;   // im 10-cm-Bild rund (Aufstellpool)
+      for (const [x, z, a, f, k] of o.autos || []) { const c = U.zelle(x, z); c.auto.push({ x, z, a, f, k, R: null }); c.busch = c.busch.filter(q => Math.hypot(q[0] - x, q[1] - z) > 2); } }
+    for (const c of U.F.values()) if (c.ms && (c.auto.length || c.tramp.length || c.spiel.length || c.pools.length)) umgFrei(c); });
+  return d; });
+function umgImFokus(x, z) { for (const b of UMG_FOKUS) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) return true; return false; }
 function umgBaumFarbe(R, idx) {         // { c: Kronenfarbe aus dem Luftbild (Faktor zur mittleren Kronenfarbe der Gemeinde), r: Kronenradius aus dem Höhenmodell } oder null
   if (!UMG) return null; const k = R.ix + '_' + R.iz; let m = UMG.bf.get(k);
   if (!m) { m = new Map(); UMG.bf.set(k, m); const b = UMG.bf64[k]; if (b) { const s = atob(b); for (let i = 0; i + 5 < s.length; i += 6) { const n = s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16, v = s.charCodeAt(i + 3) | s.charCodeAt(i + 4) << 8;
@@ -51,8 +71,10 @@ function umgTeile(out, X, Y, Z, a) { const M = TM(X, Y, Z, 1, 1, 1, 0, -a, 0);
 const UB = (w, h, d) => new THREE.BoxGeometry(w, h, d), UC = (r, h, n = 10) => new THREE.CylinderGeometry(r, r, h, n);
 function umgGeraet(out, name, X, Y, Z, a, seed) {
   const t = umgTeile(out, X, Y, Z, a), holz = '#8a6a48', metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'][seed % 4], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'][seed % 3];
-  if (!/^(basketball|fussballtor|feuerstelle|sonnensegel)$/.test(name)) t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);       // Fallschutz unter Spielgeräten: Holzschnitzel/Sand
+  if (!/^(basketball|fussballtor|feuerstelle|sonnensegel|tischtennis)$/.test(name)) t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);       // Fallschutz unter Spielgeräten: Holzschnitzel/Sand
   if (name === 'sandkasten') { for (const [x, z, w, d] of [[0, 1.3, 2.8, .12], [0, -1.3, 2.8, .12], [1.3, 0, .12, 2.5], [-1.3, 0, .12, 2.5]]) t(UB(w, .3, d), holz, x, .15, z); t(UB(2.5, .1, 2.5), '#dcc895', 0, .1, 0); }
+  else if (name === 'tischtennis') { t(UB(2.74, .07, 1.525), '#3d7f58', 0, .73, 0); t(UB(2.76, .02, .03), '#f2f2ee', 0, .775, 0); t(UB(.03, .16, 1.72), '#e6e6e2', 0, .84, 0);   // Tischtennistisch aus Beton (Masse Norm, Farbe genähert)
+    for (const s of [-.85, .85]) t(UB(.22, .7, 1.1), '#9c9b96', s, .35, 0); }
   else if (name === 'schaukel') { for (const s of [-1, 1]) { t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, -.55, .22, 0, 0); t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, .55, -.22, 0, 0); }
     t(UB(3.4, .12, .12), metall, 0, 2.45, 0); for (const s of [-.65, .65]) { t(UB(.02, 1.95, .02), '#555', s - .2, 1.45, 0); t(UB(.02, 1.95, .02), '#555', s + .2, 1.45, 0); t(UB(.5, .05, .2), sitz, s, .48, 0); } }
   else if (name === 'rutsche') { for (const [x, z] of [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]]) t(UB(.1, 2.4, .1), holz, x, 1.2, z); t(UB(1.2, .08, 1.2), holz, 0, 1.4, 0);
@@ -98,8 +120,8 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
       [[0, 0], [0, 1], [-.5, 2], [.5, 2], [0, 3], [-.5, 4], [.5, 4], [0, 5]].forEach(([u, v], k) => t(UB(.46, .02, .46), F[k % F.length], u, 0, (v - 2.5) * .5)); } }
   for (const s of c.spiel) (s.geraete || []).forEach(([name, x, z, a], k) => umgGeraet(out, name, x - c.x, H(x, z), z - c.z, a || 0, (h2(Math.round(x), Math.round(z)) * 97 | 0) + k));
   for (const [x, z, tisch] of c.bank) { const h = nearRoad(x, z, 9, 25); const a = h ? Math.atan2(h.z - z, h.x - x) - Math.PI / 2 : h2(Math.round(x * 3), Math.round(z * 3)) * TAU; umgBank(out, x - c.x, H(x, z), z - c.z, -a + Math.PI, tisch); }
-  for (const [x, z, r] of c.tramp) { const t = umgTeile(out, x - c.x, H(x, z), z - c.z, 0), R = Math.max(1.1, Math.min(2.3, r));   // Trampolin (im 10-cm-Luftbild erkannt)
-    t(new THREE.CylinderGeometry(R, R, .05, 20), '#26282a', 0, .9, 0); t(new THREE.TorusGeometry(R + .12, .11, 5, 20), ['#3f7fb5', '#4f9a52', '#5d6166'][(x * 7 | 0) & 1 ? 0 : 1], 0, .92, 0, Math.PI / 2, 0, 0);
+  for (const [x, z, r, pf] of c.tramp) { const t = umgTeile(out, x - c.x, H(x, z), z - c.z, 0), R = Math.max(1.1, Math.min(2.3, r));   // Trampolin (im 10-cm-Luftbild erkannt)
+    t(new THREE.CylinderGeometry(R, R, .05, 20), '#26282a', 0, .9, 0); t(new THREE.TorusGeometry(R + .12, .11, 5, 20), pf !== undefined ? umgFarbe(pf, '#5d6166') : ['#3f7fb5', '#4f9a52'][(x * 7 | 0) & 1 ? 0 : 1], 0, .92, 0, Math.PI / 2, 0, 0);
     for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; t(UC(.03, .9, 5), '#55595d', Math.cos(a) * R, .45, Math.sin(a) * R); t(UC(.022, 1.8, 5), '#2c2f33', Math.cos(a) * (R + .16), 1.8, Math.sin(a) * (R + .16)); }
     t(new THREE.TorusGeometry(R + .16, .03, 4, 20), '#2c2f33', 0, 2.7, 0, Math.PI / 2, 0, 0); }
   for (const [x, z, r, f] of c.schirm) { const s = h2(Math.round(x * 5), Math.round(z * 5)), t = umgTeile(out, x - c.x, H(x, z), z - c.z, s * TAU), R = Math.max(.9, Math.min(1.8, r));   // Sonnenschirm (erkannt), darunter Tisch und Stühle (genähert)
@@ -115,7 +137,16 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);
     c.blume.forEach(([x, z, r, f], i) => { const rr = Math.max(.3, Math.min(1.3, r)), s = h2(Math.round(x * 9), Math.round(z * 9)); im.setMatrixAt(i, TM(x - c.x, H(x, z) - .05, z - c.z, rr, .55 + s * .35, rr, 0, s * TAU, 0)); im.setColorAt(i, new THREE.Color(umgFarbe(f, '#c8503c'))); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.receiveShadow = true; ms.push(im); }
+  if (c.auto.length) { const T = [];                                                      // geparkte Autos (Fokusgebiet): Lage, Richtung und Farbe aus dem 10-cm-Luftbild, Modell genähert
+    for (const q of c.auto) { const y = H(q.x, q.z), g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); T.push(g); umgAutoKante(q, y); }
+    const m = new THREE.Mesh(umgVerbinde(T), vehMat); for (const g of T) g.dispose(); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
+function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
+  for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
+  return out; }
+function umgAutoKante(q, y) { const R = regions.get(RK(Math.floor(q.x / REG), Math.floor(q.z / REG))); if (!R || !R.segs || q.R === R) return; q.R = R;     // Umriss als Kollisionskante (1,5 m hoch), je Region einmal
+  const L = q.k === 'van' ? 2.75 : 2.3, W = q.k === 'van' ? 1.05 : .95, fx = Math.sin(q.a), fz = Math.cos(q.a), P = [[L, W], [L, -W], [-L, -W], [-L, W]].map(([l, w]) => [q.x + fx * l + fz * w, q.z + fz * l - fx * w]);
+  for (let i = 0; i < 4; i++) regSeg(R, P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], y + 1.5); }
 function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
 let _umgT = 0;
 function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;

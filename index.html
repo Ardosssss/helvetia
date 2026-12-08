@@ -396,9 +396,10 @@ function pumpImages() {
 function evictImages() { for (const pr of [3, 2, 1]) { const lim = pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && im.state === 'ready'); if (list.length <= lim) continue;
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
     for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
-function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready')) continue; if (!best || im.pr > best.pr) best = im; if (im.state === 'ready' && (!ready || im.pr > ready.pr)) ready = im; }
+function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready')) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
+    if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }
-function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr)) r = im; return r; }
+function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
 function roofMatOf(im) { if (!im.roofMat) { im.roofMat = new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide }); } return im.roofMat; }
 
@@ -915,7 +916,7 @@ async function buildRegion(R, d, b3, tr, ob) {
   const towns = PLACES.filter(p => p.kind !== 'village' && p.x > x0 - 2500 && p.x < x0 + REG + 2500 && p.z > z0 - 2500 && p.z < z0 + REG + 2500);
   R.set = makeRoadSet(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null, dorfStrassen(R), true); R.far.push(...R.set.far); dorfZusaetze(R); await tick();
   /* Gebaeude */
-  const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); if (b3) b3Init(R, b3);
+  const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0).sort((a, b) => (a.x1 - a.x0) - (b.x1 - b.x0)); if (b3) b3Init(R, b3);
   const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
   let Rf, Rt, Rp, Pim, rc, tux = 1, tuz = 0;
   const tri = (ax, ay, az, bx, by, bz, cx, cy, cz, c, tile) => { const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-6) return; nx /= l; ny /= l; nz /= l;
@@ -1494,7 +1495,7 @@ function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const
 const UMG_SICHT = coarse ? 260 : 380, UMG_F = 200;                   // Handy: kürzere Sichtweite
 let UMG = null;
 const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
-  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], tramp: [], schirm: [], blume: [], ms: null }); return c; };
+  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], tramp: [], schirm: [], blume: [], auto: [], ms: null }); return c; };
   for (const p of d.pools || []) zelle(p.x, p.z).pools.push(p);
   for (const b of d.busch || []) zelle(b[0], b[1]).busch.push(b);
   for (const s of d.spielplaetze || []) zelle(s.x, s.z).spiel.push(s);
@@ -1503,9 +1504,29 @@ const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then
   for (const t of d.schirme || []) zelle(t[0], t[1]).schirm.push(t);
   for (const t of d.blumen || []) zelle(t[0], t[1]).blume.push(t);
   const obst = (d.obst || []).map(p => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of p) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } return { p, x0, x1, z0, z1 }; });
-  UMG = { F, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
+  UMG = { F, zelle, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
   for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
   return UMG; });
+let UMG_FOKUS = [];
+// Fokusgebiete mit Luftbild in voller Auflösung (ort/fokus.json, pipeline/fokus.py): als scharfe Kachel (Stufe 4) vor die 0,39-m-Kacheln, für Gelände und Dächer
+const umgFokus = (typeof fetch === 'function' ? fetch('ort/fokus.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
+  const dazu = () => { if (!IMGS.length) { setTimeout(dazu, 250); return; }     // erst nach der Grundkarte: IMGS[0] dient dem Gelände als Rückfall
+    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true;
+      for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
+  dazu(); const B = (d && d.bilder) || [];
+  // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos
+  UMG_FOKUS = B.filter(b => b.objekte).map(b => [b.x0 - 5, b.z0 - 5, b.x1 + 5, b.z1 + 5]);
+  for (const v of vehicles.slice()) if (v.reg && !v.keep && !v.driver && umgImFokus(v.x, v.z)) removeVehicle(v);
+  umgBereit.then(U => { if (!U) return;
+    for (const b of B) { const o = b.objekte; if (!o) continue;
+      for (const t of o.trampoline || []) { const c = U.zelle(t[0], t[1]); c.tramp = c.tramp.filter(q => Math.hypot(q[0] - t[0], q[1] - t[1]) > 3); c.tramp.push(t); c.busch = c.busch.filter(q => Math.hypot(q[0] - t[0], q[1] - t[1]) > t[2] + .6); }   // Netz im Höhenmodell als Strauch erkannt: weg
+      for (const sp of o.spielplaetze || []) U.zelle(sp.x, sp.z).spiel.push(sp);
+      for (const q of o.pools || []) U.zelle(q.x, q.z).pools.push(q);
+      for (const [x, z] of o.pools_rund || []) for (const q of U.zelle(x, z).pools) if (Math.hypot(q.x - x, q.z - z) < 1.5) q.rund = true;   // im 10-cm-Bild rund (Aufstellpool)
+      for (const [x, z, a, f, k] of o.autos || []) { const c = U.zelle(x, z); c.auto.push({ x, z, a, f, k, R: null }); c.busch = c.busch.filter(q => Math.hypot(q[0] - x, q[1] - z) > 2); } }
+    for (const c of U.F.values()) if (c.ms && (c.auto.length || c.tramp.length || c.spiel.length || c.pools.length)) umgFrei(c); });
+  return d; });
+function umgImFokus(x, z) { for (const b of UMG_FOKUS) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) return true; return false; }
 function umgBaumFarbe(R, idx) {         // { c: Kronenfarbe aus dem Luftbild (Faktor zur mittleren Kronenfarbe der Gemeinde), r: Kronenradius aus dem Höhenmodell } oder null
   if (!UMG) return null; const k = R.ix + '_' + R.iz; let m = UMG.bf.get(k);
   if (!m) { m = new Map(); UMG.bf.set(k, m); const b = UMG.bf64[k]; if (b) { const s = atob(b); for (let i = 0; i + 5 < s.length; i += 6) { const n = s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16, v = s.charCodeAt(i + 3) | s.charCodeAt(i + 4) << 8;
@@ -1540,8 +1561,10 @@ function umgTeile(out, X, Y, Z, a) { const M = TM(X, Y, Z, 1, 1, 1, 0, -a, 0);
 const UB = (w, h, d) => new THREE.BoxGeometry(w, h, d), UC = (r, h, n = 10) => new THREE.CylinderGeometry(r, r, h, n);
 function umgGeraet(out, name, X, Y, Z, a, seed) {
   const t = umgTeile(out, X, Y, Z, a), holz = '#8a6a48', metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'][seed % 4], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'][seed % 3];
-  if (!/^(basketball|fussballtor|feuerstelle|sonnensegel)$/.test(name)) t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);       // Fallschutz unter Spielgeräten: Holzschnitzel/Sand
+  if (!/^(basketball|fussballtor|feuerstelle|sonnensegel|tischtennis)$/.test(name)) t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);       // Fallschutz unter Spielgeräten: Holzschnitzel/Sand
   if (name === 'sandkasten') { for (const [x, z, w, d] of [[0, 1.3, 2.8, .12], [0, -1.3, 2.8, .12], [1.3, 0, .12, 2.5], [-1.3, 0, .12, 2.5]]) t(UB(w, .3, d), holz, x, .15, z); t(UB(2.5, .1, 2.5), '#dcc895', 0, .1, 0); }
+  else if (name === 'tischtennis') { t(UB(2.74, .07, 1.525), '#3d7f58', 0, .73, 0); t(UB(2.76, .02, .03), '#f2f2ee', 0, .775, 0); t(UB(.03, .16, 1.72), '#e6e6e2', 0, .84, 0);   // Tischtennistisch aus Beton (Masse Norm, Farbe genähert)
+    for (const s of [-.85, .85]) t(UB(.22, .7, 1.1), '#9c9b96', s, .35, 0); }
   else if (name === 'schaukel') { for (const s of [-1, 1]) { t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, -.55, .22, 0, 0); t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, .55, -.22, 0, 0); }
     t(UB(3.4, .12, .12), metall, 0, 2.45, 0); for (const s of [-.65, .65]) { t(UB(.02, 1.95, .02), '#555', s - .2, 1.45, 0); t(UB(.02, 1.95, .02), '#555', s + .2, 1.45, 0); t(UB(.5, .05, .2), sitz, s, .48, 0); } }
   else if (name === 'rutsche') { for (const [x, z] of [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]]) t(UB(.1, 2.4, .1), holz, x, 1.2, z); t(UB(1.2, .08, 1.2), holz, 0, 1.4, 0);
@@ -1587,8 +1610,8 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
       [[0, 0], [0, 1], [-.5, 2], [.5, 2], [0, 3], [-.5, 4], [.5, 4], [0, 5]].forEach(([u, v], k) => t(UB(.46, .02, .46), F[k % F.length], u, 0, (v - 2.5) * .5)); } }
   for (const s of c.spiel) (s.geraete || []).forEach(([name, x, z, a], k) => umgGeraet(out, name, x - c.x, H(x, z), z - c.z, a || 0, (h2(Math.round(x), Math.round(z)) * 97 | 0) + k));
   for (const [x, z, tisch] of c.bank) { const h = nearRoad(x, z, 9, 25); const a = h ? Math.atan2(h.z - z, h.x - x) - Math.PI / 2 : h2(Math.round(x * 3), Math.round(z * 3)) * TAU; umgBank(out, x - c.x, H(x, z), z - c.z, -a + Math.PI, tisch); }
-  for (const [x, z, r] of c.tramp) { const t = umgTeile(out, x - c.x, H(x, z), z - c.z, 0), R = Math.max(1.1, Math.min(2.3, r));   // Trampolin (im 10-cm-Luftbild erkannt)
-    t(new THREE.CylinderGeometry(R, R, .05, 20), '#26282a', 0, .9, 0); t(new THREE.TorusGeometry(R + .12, .11, 5, 20), ['#3f7fb5', '#4f9a52', '#5d6166'][(x * 7 | 0) & 1 ? 0 : 1], 0, .92, 0, Math.PI / 2, 0, 0);
+  for (const [x, z, r, pf] of c.tramp) { const t = umgTeile(out, x - c.x, H(x, z), z - c.z, 0), R = Math.max(1.1, Math.min(2.3, r));   // Trampolin (im 10-cm-Luftbild erkannt)
+    t(new THREE.CylinderGeometry(R, R, .05, 20), '#26282a', 0, .9, 0); t(new THREE.TorusGeometry(R + .12, .11, 5, 20), pf !== undefined ? umgFarbe(pf, '#5d6166') : ['#3f7fb5', '#4f9a52'][(x * 7 | 0) & 1 ? 0 : 1], 0, .92, 0, Math.PI / 2, 0, 0);
     for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; t(UC(.03, .9, 5), '#55595d', Math.cos(a) * R, .45, Math.sin(a) * R); t(UC(.022, 1.8, 5), '#2c2f33', Math.cos(a) * (R + .16), 1.8, Math.sin(a) * (R + .16)); }
     t(new THREE.TorusGeometry(R + .16, .03, 4, 20), '#2c2f33', 0, 2.7, 0, Math.PI / 2, 0, 0); }
   for (const [x, z, r, f] of c.schirm) { const s = h2(Math.round(x * 5), Math.round(z * 5)), t = umgTeile(out, x - c.x, H(x, z), z - c.z, s * TAU), R = Math.max(.9, Math.min(1.8, r));   // Sonnenschirm (erkannt), darunter Tisch und Stühle (genähert)
@@ -1604,7 +1627,16 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);
     c.blume.forEach(([x, z, r, f], i) => { const rr = Math.max(.3, Math.min(1.3, r)), s = h2(Math.round(x * 9), Math.round(z * 9)); im.setMatrixAt(i, TM(x - c.x, H(x, z) - .05, z - c.z, rr, .55 + s * .35, rr, 0, s * TAU, 0)); im.setColorAt(i, new THREE.Color(umgFarbe(f, '#c8503c'))); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.receiveShadow = true; ms.push(im); }
+  if (c.auto.length) { const T = [];                                                      // geparkte Autos (Fokusgebiet): Lage, Richtung und Farbe aus dem 10-cm-Luftbild, Modell genähert
+    for (const q of c.auto) { const y = H(q.x, q.z), g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); T.push(g); umgAutoKante(q, y); }
+    const m = new THREE.Mesh(umgVerbinde(T), vehMat); for (const g of T) g.dispose(); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
+function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
+  for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
+  return out; }
+function umgAutoKante(q, y) { const R = regions.get(RK(Math.floor(q.x / REG), Math.floor(q.z / REG))); if (!R || !R.segs || q.R === R) return; q.R = R;     // Umriss als Kollisionskante (1,5 m hoch), je Region einmal
+  const L = q.k === 'van' ? 2.75 : 2.3, W = q.k === 'van' ? 1.05 : .95, fx = Math.sin(q.a), fz = Math.cos(q.a), P = [[L, W], [L, -W], [-L, -W], [-L, W]].map(([l, w]) => [q.x + fx * l + fz * w, q.z + fz * l - fx * w]);
+  for (let i = 0; i < 4; i++) regSeg(R, P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], y + 1.5); }
 function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
 let _umgT = 0;
 function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;
@@ -1962,6 +1994,7 @@ function vehGeo(kind, paint, stripe) {
   if (kind === 'sedan') { P.push([taperBox(1.86, .58, 4.5, .96, .97), paint, TM(0, .64, 0)], [taperBox(1.72, .56, 2.6, .8, .7), gl, TM(0, 1.2, -.25)]); B(1.36, .06, 1.8, 0, 1.5, -.25, paint); B(1.9, .2, 4.56, 0, .42, 0, dk); lights(.72, 2.24); wheels(.34, .26, .86, 1.42, -1.42); if (stripe) { B(.46, .02, 1.32, 0, .945, 1.5, stripe); B(.46, .02, .9, 0, .945, -1.75, stripe); B(.46, .02, 1.8, 0, 1.54, -.25, stripe); } }
   else if (kind === 'sport') { P.push([taperBox(1.92, .44, 4.5, .94, .96), paint, TM(0, .52, 0)], [taperBox(1.62, .42, 2.0, .78, .55), gl, TM(0, .95, -.35)]); B(1.2, .05, 1.05, 0, 1.17, -.35, paint); B(1.96, .16, 4.56, 0, .34, 0, dk); B(1.7, .06, .36, 0, 1.0, -2.05, paint); B(.08, .22, .2, -.7, .86, -2.05, dk); B(.08, .22, .2, .7, .86, -2.05, dk); lights(.56, 2.24, .66); wheels(.33, .3, .88, 1.4, -1.38); if (stripe) { B(.5, .02, 1.5, 0, .752, 1.38, stripe); B(.5, .02, .8, 0, .752, -1.7, stripe); B(.5, .02, 1.05, 0, 1.2, -.35, stripe); } }
   else if (kind === 'suv') { P.push([taperBox(1.96, .78, 4.7, .97, .98), paint, TM(0, .92, 0)], [taperBox(1.84, .7, 3.1, .86, .84), gl, TM(0, 1.66, -.45)]); B(1.58, .07, 2.6, 0, 2.04, -.45, paint); B(2.0, .26, 4.76, 0, .56, 0, dk); B(1.2, .05, 1.6, 0, 2.1, -.45, dk); lights(.98, 2.34, .68); wheels(.43, .3, .9, 1.5, -1.5); if (stripe) { B(.5, .02, 1.1, 0, 1.325, 1.7, stripe); B(1.98, .1, 4.72, 0, 1.0, 0, stripe); } }
+  else if (kind === 'van') { B(2.0, 1.85, 4.2, 0, 1.43, -.55, paint); B(1.98, .95, 1.15, 0, .98, 2.08, paint); B(1.86, .8, .08, 0, 1.92, 1.56, gl); B(2.02, .55, .9, 0, 1.95, 1.0, gl); B(2.04, .24, 5.34, 0, .46, -.05, dk); lights(.98, 2.66, .74); wheels(.38, .28, .9, 1.75, -1.85); }   // Lieferwagen, Wohnmobil (nur stehend im Fokusgebiet)
   else if (kind === 'bus') { B(2.5, 2.5, 11, 0, 1.85, 0, 0xf4c400); B(2.54, .95, 10.2, 0, 2.3, -.1, gl); B(2.3, .9, .1, 0, 2.3, 5.5, gl); B(2.52, .12, 11.02, 0, 3.1, 0, 0xf6f6f2); B(2.54, .16, 11.02, 0, 1.2, 0, 0xc62828); B(2.52, .3, 11.04, 0, .62, 0, dk); lights(.95, 5.5, .9); wheels(.5, .34, 1.1, 3.7, -3.4); }
   else if (kind === 'tractor') { B(1.0, .8, 2.3, 0, 1.25, .75, paint); B(1.3, .5, 1.5, 0, 1.0, -.7, paint); P.push([taperBox(1.34, 1.25, 1.4, .88, .85), gl, TM(0, 1.9, -.75)]); B(1.2, .07, 1.25, 0, 2.55, -.75, paint); B(.12, 1.0, .12, .38, 2.1, 1.3, dk); B(.9, .3, .1, 0, 1.2, 1.92, 0xfff3c4); wheels(.48, .3, .72, 1.35, -.75, .85); }
   else if (kind === 'heli') { P.push([new THREE.SphereGeometry(1, 14, 10), paint, TM(0, 1.75, .4, 1.15, 1.15, 2.1)], [new THREE.SphereGeometry(1, 12, 8), gl, TM(0, 1.9, 1.35, 1.0, .92, 1.25)]); B(.34, .34, 4.4, 0, 2.05, -3.4, paint); B(.1, 1.3, .7, 0, 2.6, -5.4, 0xf2f2f0); B(1.5, .08, .5, 0, 2.2, -5.2, 0xf2f2f0); B(.5, .5, .5, 0, 2.95, .2, dk); B(.1, .1, 3.4, -1.0, .06, .4, dk); B(.1, .1, 3.4, 1.0, .06, .4, dk); for (const sx of [-1, 1]) for (const z of [-.5, 1.3]) B(.07, .9, .07, sx * .95, .5, z, dk); B(2.34, .22, .5, 0, 1.75, .3, 0xf2f2f0); }
@@ -2883,7 +2916,7 @@ const state = { money: 200, time: 17.05, mission: null, lastHub: null };
 const fadeOn = txt => { const f = $('fade'); f.textContent = txt || ''; f.classList.add('on'); }, fadeOff = () => $('fade').classList.remove('on');
 function settle(e, isVeh) { if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.P.g.position.set(e.x, e.y, e.z); } }
 function onRegionReady(R) {
-  if (!R.spawned) { R.spawned = true; for (const q of R.parked) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
+  if (!R.spawned) { R.spawned = true; for (const q of R.parked) if (!umgImFokus(q.x, q.z)) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
   const inR = e => e.x >= R.x0 - 30 && e.x <= R.x0 + REG + 30 && e.z >= R.z0 - 30 && e.z <= R.z0 + REG + 30;
   for (const v of vehicles) if (inR(v) && !(v.t.heli && !v.grounded)) settle(v, true);
   for (const c of chars) if (!c.veh && inR(c)) settle(c, false); else if (c.veh) { c.y = c.veh.y; }

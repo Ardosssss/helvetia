@@ -380,6 +380,9 @@ for (e, n) in SI_KACHELN:
     o_ = si_auswerten(e, n)
     if not o_: continue
     TRAMP += [t for t in o_['tramp'] if nah(t[0], t[1])]; SCHIRM += [t for t in o_['schirm'] if nah(t[0], t[1])]; BLUMEN10 += [t for t in o_['blumen'] if nah(t[0], t[1], 80)]
+_tv = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trampoline_geprueft.json')   # von Auge bestätigte Trampoline (trampolin_kacheln.py, trampolin_uebernehmen.py)
+if os.path.exists(_tv):
+    _TV = json.load(open(_tv))['trampoline']; TRAMP = [t for t in TRAMP if all(math.hypot(t[0] - v[0], t[1] - v[1]) > 3 for v in _TV)] + [v[:4] for v in _TV]
 print('SWISSIMAGE 10 cm: Kacheln', len(SI_KACHELN), '| Trampoline', len(TRAMP), '| Sonnenschirme', len(SCHIRM), '| Blumenflecken', len(BLUMEN10), round(time.time() - t00), 's')
 
 # ------------------------------------------------------------------ 3. Spielplätze (OSM); Geräte nach Grösse genähert, OSM nennt in der Gemeinde keine einzelnen Geräte

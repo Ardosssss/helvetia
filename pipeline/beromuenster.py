@@ -254,7 +254,7 @@ def gebtyp(r, bi, bg=None):
     if bi and bi['bew'] >= 2 and (not j or j < 1946): return 'alt'
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
-ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG = 1, 2, 4, 8
+ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
 BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
@@ -339,6 +339,18 @@ for b in IM:
         if kand: min(kand, key=wd)[1] |= ROLLE_LADEN
     ib = V[:, 1].min() - .3                                                                # Stufenwände (höherer Teil über tieferem Dach): Fenster setzt das Spiel nach Fenstertyp
     stufe = any(math.hypot(V[c][0] - V[a][0], V[c][2] - V[a][2]) >= T_[1] + .9 and min(V[a][1], V[c][1]) - ib >= 2.2 for a, c in b['I'])
+    # Balkone (genähert, keine Daten vorhanden): Wohnhäuser nach Bauzeit mit Wahrscheinlichkeit, an der Wand zur Sonne (Süd bis West), nicht an Eingang, Laden oder Brandmauer
+    p_balk = {'neu': .85, 'nachkrieg': .7, 'zwischen': .35}.get(typ, 0) * (.75 if kl == 1110 else 1)
+    if kl in (1110, 1121, 1122, 1130) and eg and (eg * 2654435761 % 1000) / 1000 < p_balk:
+        best = None
+        for w in walls:
+            if len(w) < 3 or w[1] & (ROLLE_BRAND | ROLLE_EINGANG | ROLLE_LADEN) or w[4] < 2 or not w[2]: continue
+            a, c = b['E'][w[0]]; L = math.hypot(V[c][0] - V[a][0], V[c][2] - V[a][2])
+            if L < 5: continue
+            nx_, nz_ = -(V[c][2] - V[a][2]) / L, (V[c][0] - V[a][0]) / L
+            sc = nz_ - .45 * nx_ + L / 40
+            if sc > .25 and (best is None or sc > best[0]): best = (sc, w)
+        if best: best[1][1] |= ROLLE_BALKON; BIL[teil]['Balkone (genähert)'] += 1
     if not any(len(w) > 2 and w[2] for w in walls):
         if not stufe: BIL[teil]['ohne fenstertaugliche Wand'] += 1; continue
         BIL[teil]['davon nur Stufenwände mit Fenstern'] += 1

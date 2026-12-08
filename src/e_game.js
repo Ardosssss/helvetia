@@ -240,6 +240,7 @@ function stream(px, pz, py) {
   const lim = VIEW + Math.max(0, py - H(px, pz) - 40) * 3;
   updB3(px, pz, Math.min(lim, VIEW + 1500));
   updTrees(px, pz, lim);
+  updUmgebung(px, pz);
   for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }

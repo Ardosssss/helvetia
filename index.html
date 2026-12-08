@@ -780,6 +780,7 @@ loadImage('media/belag.webp').then(image => {
 const zWaterMat = Object.assign(lakeMaterial(), { polygonOffset: true, polygonOffsetFactor: -.5, polygonOffsetUnits: -2 });
 const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
+const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
 const treeAtlas = canvasTex(128, 64, g => {
   for (const x of [32, 96]) { g.fillStyle = '#594b36'; g.fillRect(x - 2, 23, 4, 40); }
   g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill();
@@ -992,7 +993,7 @@ function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m)
 function b3Build(R, C, lod) {
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
+  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -1015,7 +1016,7 @@ function b3Build(R, C, lod) {
     let hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
       gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up);
     if (OH && OH[9]) { const c = C3(OH[9]); cr = Math.min(255, c[0] * sd) | 0; cg = Math.min(255, c[1] * sd) | 0; cb = Math.min(255, c[2] * sd) | 0; }
-    const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
+    const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS, k: OK } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
@@ -1064,7 +1065,7 @@ function b3Build(R, C, lod) {
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
 function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }
@@ -1086,8 +1087,8 @@ function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : 3, old = 
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
   const ms = [zLeafGeo, zFirGeo].map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
-    const sy = h / (t ? 9.2 : 8.2), sx = 2 * r / (t ? 6.6 : 6.9) * (lod === 2 ? 1 : 1.3);
-    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); ms[t].setColorAt(k[t]++, treeTint[(U[p] + U[p + 1]) & 3]);
+    const ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * r / (t ? 6.6 : 6.9) * (lod === 2 ? 1 : 1.3) * (ob ? 1.2 : 1);   // Obstgarten (OSM): runde, breitere, hellere Krone
+    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); const bf = umgBaumFarbe(R, p / 3); ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : bf || treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
     if (!C.seg && lod === 2 && h > 5) regSeg(R, X, Z, X, Z, y + 5); }
   if (lod === 2) C.seg = true; C.ms = []; C.lod = lod;
   for (const m of ms) if (m) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.castShadow = lod === 2; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); }
@@ -1404,7 +1405,12 @@ function ortAtlas() { if (_ortMat) return _ortMat;
       L(W / 2, 0, W / 2, 2.15, .02, 'rgba(0,0,0,.4)'); R(.15, 2.15, W - .15, 2.2, '#9c9890'); glas(.15, 2.2, W - .15, Hh - .12, '#ece9e2', .04, 3, 1, '#ffd49a'); }
     else if (k === 'tuer_neu') { R(0, 0, W, Hh, '#8d9092'); glas(.08, 0, W * .66, Hh - .08, '#5c6164', .05, 1, 1, '#ffe7c0'); R(W * .66, 0, W - .08, Hh - .08, '#e6e6e6', true); R(W * .66 + .05, 1.0, W * .66 + .08, 1.25, '#3a3a3a'); }
     else if (k === 'laden' || k === 'tuer_laden') { R(0, 0, W, Hh, '#6a6e72'); glas(.07, k === 'laden' ? .45 : 0, W - .07, Hh - .3, '#5d6266', .05, k === 'laden' ? 2 : 1, 1, '#ffe6b5'); R(.05, Hh - .28, W - .05, Hh - .04, '#e6e6e6', true);
-      g.fillStyle = 'rgba(255,240,210,.18)'; if (k === 'laden') for (let q = 0; q < 3; q++) g.fillRect(X(.15), Y(.65 + q * .45), (W - .3) * s, 3); }
+      if (k === 'laden') { const a = .12, b = W - .12, c0 = .5, c1 = Hh - .35;                   // helles Ladeninneres hinter der Scheibe: Licht, Regale, Waren
+        g.fillStyle = 'rgba(236,230,214,.62)'; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s);
+        for (let q = 0; q < 3; q++) { const y = c0 + .18 + q * .44; g.fillStyle = 'rgba(110,100,86,.7)'; g.fillRect(X(a + .04), Y(y), (b - a - .08) * s, 2);
+          for (let w2 = 0; w2 < 7; w2++) { g.globalAlpha = .6; g.fillStyle = ['#b8503c', '#3f6f9e', '#d9a326', '#5c8a4a', '#8a5a8c', '#c9c2b0', '#e07a3c'][(w2 + q * 3) % 7]; g.fillRect(X(a + .08 + w2 * (b - a - .16) / 7), Y(y + .17), (b - a - .16) / 7 * s * .72, .15 * s); } g.globalAlpha = 1; }
+        const gr = g.createLinearGradient(X(a), Y(c1), X(b), Y(c0)); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(.45, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,.18)'); g.fillStyle = gr; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s); }
+      else { g.fillStyle = 'rgba(255,240,210,.18)'; } }
     else if (k === 'tor') { R(0, 0, W, Hh, '#e6e6e6', true); for (let u = .14; u < W; u += .14) L(u, 0, u, Hh, .012, 'rgba(0,0,0,.3)'); L(W / 2, 0, W / 2, Hh, .03, 'rgba(0,0,0,.45)'); L(0, Hh - .05, W, Hh - .05, .08, 'rgba(0,0,0,.35)'); for (const sg of [0, 1]) L(.2 + sg * W / 2, .3, W / 2 - .2 + sg * W / 2, Hh - .4, .05, 'rgba(0,0,0,.22)'); }
     else if (k === 'garage') { R(0, 0, W, Hh, '#9a9c9c'); R(.1, 0, W - .1, Hh - .1, '#e6e6e6', true); for (let y = .45; y < Hh - .1; y += .45) L(.1, y, W - .1, y, .02, 'rgba(0,0,0,.3)'); }
     else if (k === 'keller') { R(0, 0, W, Hh, '#9e9a92'); glas(.06, .06, W - .06, Hh - .06, '#7b7b78', .03, 2, 1, null); }
@@ -1440,20 +1446,131 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb);
   for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;
     for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - TW_ / 2 < .08 || s + TW_ / 2 > len - .08) continue; const lit = h2(seed + i * 7, r * 13) < .22;
-      if (r === 0 && w[1] & 4) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss
+      if (r === 0 && w[1] & 4 && (tueren.length ? tueren.some(u => Math.abs(u - s) < 4.6) : Math.abs(s - len / 2) < 3.4)) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss: nur die Achsen beim Eingang
       if (r === 0 && !frei(s, TW_ / 2 + .75)) continue;                                                 // Platz für die Tür
       teil(name, s, y0, .03, col.sh, lit); } }
+  if (w[1] & 32 && nU >= 2 && col.k) ortBalkone(col.k, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed);   // Balkone (genähert)
   // Schriftzug nach Foto (h[14]): mittig an der Eingangswand über dem Erdgeschoss
   if (h[14] && w[1] & 8 && col.os && !col.sd) { col.sd = true; const [txt, farbe, font] = h[14], Hs = .5, Ws = Math.min(len * .8, txt.length * Hs * (font === 'serif' ? .62 : .5)), key = JSON.stringify(h[14]); let O = col.os.get(key); if (!O) col.os.set(key, O = { pos: [], nor: [], uv: [], col: [], idx: [] });
     const [x0, z0] = P(len / 2 - Ws / 2, .04), [x1, z1] = P(len / 2 + Ws / 2, .04), y0 = base + Math.min(fh, 4) - .02; quad(O, [x0, y0, z0], [x1, y0, z1], [x1, y0 + Hs, z1], [x0, y0 + Hs, z0], [0, 0, 1, 0, 1, 1, 0, 1], [255, 255, 255]); }
   for (const u of tueren) { const tn = scheune ? 'tor' : w[1] & 4 ? 'tuer_laden' : typ === 'alt' || typ === 'zwischen' ? 'tuer_alt' : 'tuer_neu', [, W] = ORT_TEIL[tn]; if (u - W / 2 < 0 || u + W / 2 > len) continue; teil(tn, u, 0, .035, scheune ? col.w : col.t, false); }
 }
+// Quader längs der Wand: s längs, d nach aussen (Mitte), y unten; w längs, hh hoch, t tief. Flächen nach aussen gewunden, Farben als Vertexfarben (zPropMat)
+function ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c) { const pts = [], C = Array.isArray(c) ? c : ortRGB(c, 1);
+  for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const [x, z] = P(s + a * w / 2, d + b * t / 2); pts.push([x, z]); }
+  const q = (A, B, Cc, D, n) => { const k = O.pos.length / 3, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Cc[0] - A[0], Cc[1] - A[1], Cc[2] - A[2]], cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    O.pos.push(...A, ...B, ...Cc, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(C[0], C[1], C[2]); }
+    if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] >= 0) O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); else O.idx.push(k, k + 2, k + 1, k, k + 3, k + 2); };
+  const V = (i, top) => [pts[i][0], top ? y + hh : y, pts[i][1]];
+  q(V(0, 0), V(1, 0), V(1, 1), V(0, 1), [-nx, 0, -nz]); q(V(3, 0), V(2, 0), V(2, 1), V(3, 1), [nx, 0, nz]); q(V(1, 0), V(2, 0), V(2, 1), V(1, 1), [ux, 0, uz]); q(V(0, 0), V(3, 0), V(3, 1), V(0, 1), [-ux, 0, -uz]);
+  q(V(0, 1), V(1, 1), V(2, 1), V(3, 1), [0, 1, 0]); q(V(0, 0), V(1, 0), V(2, 0), V(3, 0), [0, -1, 0]); }
+// Balkone an einer Wand, je Obergeschoss einer: Platte, Geländer nach Bauzeit (Holz, Brüstung, Glas), dazu meist Tisch, Stühle, Pflanzen, manchmal ein Sonnenschirm.
+// Keine Daten über Balkone vorhanden: Lage, Grösse und Möblierung sind genähert (pipeline/beromuenster.py wählt Wohnhäuser und die Wand zur Sonne).
+function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed) {
+  const neu = typ === 'neu' || typ === 'gross', W = neu ? Math.min(len - 1.2, 8) : Math.max(2.8, Math.min(5.5, len * .5)), D = neu ? 1.8 : 1.45, s0 = len / 2 + (neu ? 0 : (h2(seed, 5) - .5) * Math.max(0, len - W - 1.2));
+  const K = (s, d, y, w, hh, t, c) => ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c);
+  for (let r = 1; r < nU; r++) { const yf = base + r * fh; if (yf + 2.2 > oben) break; const rnd = q => h2(seed + r * 17, q);
+    K(s0, D / 2, yf - .16, W, .16, D, '#bdbab2');                                                            // Platte
+    if (neu) { K(s0, D - .03, yf, W, 1.0, .03, '#a9c3c8'); K(s0 - W / 2 + .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0 + W / 2 - .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0, D - .03, yf + 1.0, W, .04, .06, '#7d8285'); }
+    else if (typ === 'nachkrieg') { const pc = ['#c9c3b5', '#b8b2a2', '#8f9a9c'][seed % 3]; K(s0, D - .05, yf, W, .95, .1, pc); K(s0 - W / 2 + .05, D / 2, yf, .1, .95, D, pc); K(s0 + W / 2 - .05, D / 2, yf, .1, .95, D, pc); }
+    else { const hz = '#7a5638'; K(s0, D - .04, yf + .95, W, .06, .08, hz); K(s0, D - .04, yf + .08, W, .06, .08, hz); for (let u = -W / 2 + .1; u <= W / 2 - .1; u += .17) K(s0 + u, D - .04, yf + .08, .07, .9, .04, hz);
+      for (const e of [-1, 1]) { K(s0 + e * (W / 2 - .04), D / 2, yf + .95, .08, .06, D, hz); for (let v = .15; v < D - .1; v += .17) K(s0 + e * (W / 2 - .04), v, yf + .08, .04, .9, .07, hz); } }
+    if (rnd(1) < .78) { const tc = ['#e8e6e0', '#6b4d34', '#3b3f42'][(rnd(2) * 3) | 0], sc = ['#f2f2ee', '#3b3f42', '#7d5a3c', '#2f6f5a'][(rnd(3) * 4) | 0], st = s0 + (rnd(4) - .5) * (W - 1.6);
+      K(st, D * .5, yf + .7, .75, .04, .75, tc); K(st, D * .5, yf, .06, .7, .06, '#4a4d50');                                                     // Tisch
+      for (const e of [-1, 1]) { K(st + e * .62, D * .5, yf + .42, .42, .05, .42, sc); K(st + e * .82, D * .5, yf + .42, .05, .45, .42, sc); for (const f of [-1, 1]) K(st + e * .62 + f * .18, D * .5, yf, .04, .42, .04, sc); } }   // zwei Stühle
+    const np = (rnd(5) * 3) | 0;
+    for (let k = 0; k < np; k++) { const sp = s0 + (k % 2 ? 1 : -1) * (W / 2 - .35) * (k < 2 ? 1 : .55), dp = D - .32; K(sp, dp, yf, .34, .32, .34, '#b5653d'); K(sp, dp, yf + .32, .42, .38 + rnd(6 + k) * .3, .42, ['#4f7a3a', '#5e8a3e', '#456b35'][k % 3]); }   // Pflanzen in Töpfen
+    if (rnd(9) < .22) { const sp = s0 + (rnd(10) - .5) * (W - 2); K(sp, D * .55, yf, .04, 2.0, .04, '#d9d6cf'); K(sp, D * .55, yf + 1.95, 1.7, .05, Math.min(1.7, D * 1.1), ['#c8372d', '#e6dcc5', '#2f6f5a'][seed % 3]); } } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');
   g.font = `${font === 'serif-italic' ? 'italic 600' : '600'} 96px ${font.startsWith('serif') ? "Georgia,'Times New Roman',serif" : 'Arial,sans-serif'}`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(txt).width, k = Math.min(1, 1000 / w);
   g.setTransform(k, 0, 0, 1, 512 * (1 - k), 0); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillText(txt, 514, 68); g.fillStyle = farbe; g.fillText(txt, 512, 66);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m = new THREE.MeshLambertMaterial({ map: t, alphaTest: .35 }); _ortSchild.set(key, m); return m; }
+/* ============================================================ Umgebung der Gemeinde Beromünster aus Geodaten (ort/umgebung.json, erzeugt von pipeline/umgebung.py)
+   Pools (OpenStreetMap, sonst erkannt im Luftbild SWISSIMAGE, Wasserfarbe aus dem Luftbild), Sträucher und Hecken (swissSURFACE3D minus swissALTI3D, grün im Luftbild;
+   Hecken auch aus OSM), Spielplätze (Lage und Fläche aus OSM, Geräte nach Grösse genähert), Bänke und Picknicktische (OSM), Obstgärten (OSM: Bäume darin als Obstbäume).
+   Gebaut je 200-m-Feld, sobald die Figur näher als UMG_SICHT ist. Keine Kollision: Sträucher, Pools und Spielgeräte halten die Fahrbahn nicht auf. */
+const UMG_SICHT = 430, UMG_F = 200;
+let UMG = null;
+const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
+  if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], ms: null }); return c; };
+  for (const p of d.pools || []) zelle(p.x, p.z).pools.push(p);
+  for (const b of d.busch || []) zelle(b[0], b[1]).busch.push(b);
+  for (const s of d.spielplaetze || []) zelle(s.x, s.z).spiel.push(s);
+  for (const b of d.baenke || []) zelle(b[0], b[1]).bank.push(b);
+  const obst = (d.obst || []).map(p => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [x, z] of p) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } return { p, x0, x1, z0, z1 }; });
+  UMG = { F, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
+  for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
+  return UMG; });
+function umgBaumFarbe(R, idx) {         // Kronenfarbe dieses Baums aus dem Luftbild (Faktor zur mittleren Kronenfarbe der Gemeinde) oder null
+  if (!UMG) return null; const k = R.ix + '_' + R.iz; let m = UMG.bf.get(k);
+  if (!m) { m = new Map(); UMG.bf.set(k, m); const b = UMG.bf64[k]; if (b) { const s = atob(b); for (let i = 0; i + 4 < s.length; i += 5) { const n = s.charCodeAt(i) | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2) << 16, v = s.charCodeAt(i + 3) | s.charCodeAt(i + 4) << 8;
+      m.set(n, new THREE.Color(.55 + (v & 31) / 31 * 1.05, .55 + (v >> 5 & 31) / 31 * 1.05, .55 + (v >> 10 & 31) / 31 * 1.05)); } } }
+  return m.get(idx) || null; }
+function umgObst(x, z) {                // liegt (x, z) in einem Obstgarten (OSM)?
+  if (!UMG) return false;
+  for (const o of UMG.obst) { if (x < o.x0 || x > o.x1 || z < o.z0 || z > o.z1) continue; let ins = false; const P = o.p;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) ins = !ins;
+    if (ins) return true; }
+  return false; }
+const umgWasserMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 90, specular: 0x7a8a90 });
+const umgBuschMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
+const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, nr = g.attributes.normal;   // Strauch: unregelmässige Kugel, unten abgeflacht, weich beleuchtet
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + (h2(Math.round(x * 9) + 7, Math.round(z * 9) + Math.round(y * 9) * 3) - .5) * .28;
+    p.setXYZ(i, x * n, Math.max(-.35, y) * n * .5 + .5, z * n); nr.setXYZ(i, x * .8, y * .8 + .45, z * .8); }       // Normalen nach aussen und oben: Volumen statt Facetten
+  const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.62 + y * .42) * (.88 + h2(i * 7, 13) * .24); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }   // unten dunkler, oben heller, fleckig
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); nr.needsUpdate = true; return g; })();
+const UMG_GRUEN = ['#4f6e3a', '#5a7a3f', '#46663a', '#3f5d36', '#62803f', '#557341'].map(c => new THREE.Color(c));
+function umgFarbe(hex, def) { return typeof hex === 'string' && /^#[0-9a-f]{6}$/i.test(hex) ? hex : def; }
+// Teile eines Geräts in lokalen Koordinaten (x quer, z längs), gedreht um a und verschoben nach (X, Y, Z) relativ zur Feldmitte
+function umgTeile(out, X, Y, Z, a) { const M = TM(X, Y, Z, 1, 1, 1, 0, -a, 0);
+  return (geom, col, lx, ly, lz, rx = 0, ry = 0, rz = 0) => out.push([geom, col, M.clone().multiply(TM(lx, ly, lz, 1, 1, 1, rx, ry, rz))]); }
+const UB = (w, h, d) => new THREE.BoxGeometry(w, h, d), UC = (r, h, n = 10) => new THREE.CylinderGeometry(r, r, h, n);
+function umgGeraet(out, name, X, Y, Z, a, seed) {
+  const t = umgTeile(out, X, Y, Z, a), holz = '#8a6a48', metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'][seed % 4], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'][seed % 3];
+  t(UC(1.6, .03, 16), '#b59a6a', 0, .015, 0);                                                  // Fallschutz: Holzschnitzel/Sand
+  if (name === 'sandkasten') { for (const [x, z, w, d] of [[0, 1.3, 2.8, .12], [0, -1.3, 2.8, .12], [1.3, 0, .12, 2.5], [-1.3, 0, .12, 2.5]]) t(UB(w, .3, d), holz, x, .15, z); t(UB(2.5, .1, 2.5), '#dcc895', 0, .1, 0); }
+  else if (name === 'schaukel') { for (const s of [-1, 1]) { t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, -.55, .22, 0, 0); t(UB(.12, 2.6, .12), metall, s * 1.6, 1.25, .55, -.22, 0, 0); }
+    t(UB(3.4, .12, .12), metall, 0, 2.45, 0); for (const s of [-.65, .65]) { t(UB(.02, 1.95, .02), '#555', s - .2, 1.45, 0); t(UB(.02, 1.95, .02), '#555', s + .2, 1.45, 0); t(UB(.5, .05, .2), sitz, s, .48, 0); } }
+  else if (name === 'rutsche') { for (const [x, z] of [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]]) t(UB(.1, 2.4, .1), holz, x, 1.2, z); t(UB(1.2, .08, 1.2), holz, 0, 1.4, 0);
+    t(new THREE.ConeGeometry(.95, .8, 4), sitz, 0, 2.8, 0, 0, Math.PI / 4, 0); t(UB(.55, .06, 2.9), metall, 0, .78, 1.85, .5, 0, 0); for (const s of [-.3, .3]) t(UB(.05, .25, 2.9), metall, s, .9, 1.85, .5, 0, 0);
+    for (let k = 0; k < 5; k++) t(UB(.5, .04, .06), holz, 0, .25 + k * .28, -.75 - k * .06); }
+  else if (name === 'klettergeruest') { const b = 1.2, h = 2.1; for (const [x, z] of [[-b, -b], [b, -b], [-b, b], [b, b]]) t(UB(.07, h, .07), metall, x, h / 2, z);
+    for (const y of [.7, 1.4, h]) { t(UB(2 * b, .06, .06), metall, 0, y, -b); t(UB(2 * b, .06, .06), metall, 0, y, b); t(UB(.06, .06, 2 * b), metall, -b, y, 0); t(UB(.06, .06, 2 * b), metall, b, y, 0); }
+    t(new THREE.BoxGeometry(2 * b, .04, 2 * b), '#6b4d34', 0, 1.4, 0); }
+  else if (name === 'wippe') { t(UB(.3, .5, .3), holz, 0, .25, 0); t(UB(.25, .07, 3.2), sitz, 0, .55, 0, .12, 0, 0); for (const s of [-1.3, 1.3]) t(UB(.35, .35, .05), '#333', 0, .75 + s * .1, s); }
+  else if (name === 'federtier') { t(UC(.06, .45, 8), '#333', 0, .22, 0); t(UB(.3, .35, .7), sitz, 0, .62, 0); t(UB(.25, .25, .2), sitz, 0, .85, .32); }
+  else if (name === 'karussell') { t(UC(1.1, .08, 18), metall, 0, .3, 0); t(UC(.06, 1, 8), '#444', 0, .8, 0); for (let k = 0; k < 4; k++) t(UB(.04, .04, 2.1), '#444', 0, 1.0, 0, 0, k * Math.PI / 4, 0); }
+}
+function umgBank(out, X, Y, Z, a, tisch) { const t = umgTeile(out, X, Y, Z, a), holz = '#8b6a46', fuss = '#4a4d50';
+  if (tisch) { t(UB(1.8, .06, .8), holz, 0, .75, 0); for (const s of [-.75, .75]) { t(UB(1.8, .05, .3), holz, 0, .45, s); t(UB(.08, .75, .08), fuss, -.7, .37, s * .3); t(UB(.08, .75, .08), fuss, .7, .37, s * .3); } return; }
+  t(UB(1.7, .05, .42), holz, 0, .45, 0); t(UB(1.7, .38, .05), holz, 0, .72, -.2, -.15, 0, 0); for (const s of [-.75, .75]) { t(UB(.06, .45, .42), fuss, s, .22, 0); t(UB(.06, .5, .05), fuss, s, .6, -.19); } }
+function umgPool(out, wasser, p, cx, cz) {
+  const X = p.x - cx, Z = p.z - cz, a = p.a || 0, ca = Math.cos(a), sa = Math.sin(a), L = p.l, B = p.b, f = umgFarbe(p.f, '#67bcd4');
+  let y = 1e9; for (const [u, v] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5], [0, 0]]) y = Math.min(y, H(p.x + ca * u * L - sa * v * B, p.z + sa * u * L + ca * v * B));
+  if (p.rund) { const r = (L + B) / 4, t = umgTeile(out, X, y, Z, 0); t(new THREE.CylinderGeometry(r, r, 1.15, 28, 1, true), '#8fa6b8', 0, .575, 0); t(new THREE.TorusGeometry(r, .05, 5, 28), '#e8eef2', 0, 1.15, 0, Math.PI / 2, 0, 0);
+    const tw = umgTeile(wasser, X, y, Z, 0); tw(new THREE.CircleGeometry(r - .04, 28), f, 0, 1.0, 0, -Math.PI / 2, 0, 0); return; }
+  const t = umgTeile(out, X, y, Z, a), c = .32, st = '#d9d5cc';                                             // eingelassen: Beckenrand aus Platten, Wasser knapp darunter
+  t(UB(L + 2 * c, .14, c), st, 0, .07, -(B / 2 + c / 2)); t(UB(L + 2 * c, .14, c), st, 0, .07, B / 2 + c / 2); t(UB(c, .14, B), st, -(L / 2 + c / 2), .07, 0); t(UB(c, .14, B), st, L / 2 + c / 2, .07, 0);
+  umgTeile(wasser, X, y, Z, a)(new THREE.PlaneGeometry(L, B), f, 0, .1, 0, -Math.PI / 2, 0, 0); }
+function umgZelle(c) { const out = [], wasser = [], ms = [];
+  for (const p of c.pools) umgPool(out, wasser, p, c.x, c.z);
+  for (const s of c.spiel) (s.geraete || []).forEach(([name, x, z, a], k) => umgGeraet(out, name, x - c.x, H(x, z), z - c.z, a || 0, (h2(Math.round(x), Math.round(z)) * 97 | 0) + k));
+  for (const [x, z, tisch] of c.bank) { const h = nearRoad(x, z, 9, 25); const a = h ? Math.atan2(h.z - z, h.x - x) - Math.PI / 2 : h2(Math.round(x * 3), Math.round(z * 3)) * TAU; umgBank(out, x - c.x, H(x, z), z - c.z, -a + Math.PI, tisch); }
+  if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
+  if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
+  if (c.busch.length) { const im = new THREE.InstancedMesh(umgBuschGeo, umgBuschMat, c.busch.length);
+    c.busch.forEach(([x, z, h, art], i) => { const r = art ? 1.05 : Math.min(1.6, .55 + h * .32), y = H(x, z), s = h2(Math.round(x * 7), Math.round(z * 7));
+      im.setMatrixAt(i, TM(x - c.x, y - .12, z - c.z, r * (.85 + s * .3), Math.max(.6, art === 2 ? 1.3 : h), r * (.85 + (1 - s) * .3), 0, s * TAU, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]); });
+    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
+  for (const m of ms) scene.add(m); c.ms = ms; }
+function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
+let _umgT = 0;
+function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;
+  for (const c of UMG.F.values()) { const d = Math.hypot(c.x - px, c.z - pz);
+    if (d > UMG_SICHT + 180) { if (c.ms) umgFrei(c); continue; }
+    if (d < UMG_SICHT && !c.ms && neu < 3) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || R.state !== 'ready') continue; umgZelle(c); neu++; } } }
 /* ============================================================ Kleinobjekte im Ortsbild: Brunnen, Skulpturen, Statuen, Denkmäler, Gedenksteine, Findlinge,
    Wegkreuze, Bildstöcke, Grenz- und Meilensteine, Fahnenmasten, Uhren, Obelisken, Säulen, Stelen, Wasserräder.
    Daten: o/{ix}_{iz}.json, erzeugt von pipeline/objekte.py aus OpenStreetMap und ergänzt durch stil/objekte/*.json (Form, Masse, Farben, Namen).
@@ -2962,6 +3079,7 @@ function stream(px, pz, py) {
   const lim = VIEW + Math.max(0, py - H(px, pz) - 40) * 3;
   updB3(px, pz, Math.min(lim, VIEW + 1500));
   updTrees(px, pz, lim);
+  updUmgebung(px, pz);
   for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }

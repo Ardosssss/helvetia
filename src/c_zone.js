@@ -60,6 +60,7 @@ loadImage('media/belag.webp').then(image => {
 const zWaterMat = Object.assign(lakeMaterial(), { polygonOffset: true, polygonOffsetFactor: -.5, polygonOffsetUnits: -2 });
 const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
+const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
 const treeAtlas = canvasTex(128, 64, g => {
   for (const x of [32, 96]) { g.fillStyle = '#594b36'; g.fillRect(x - 2, 23, 4, 40); }
   g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill();
@@ -272,7 +273,7 @@ function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m)
 function b3Build(R, C, lod) {
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
+  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -295,7 +296,7 @@ function b3Build(R, C, lod) {
     let hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
       gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up);
     if (OH && OH[9]) { const c = C3(OH[9]); cr = Math.min(255, c[0] * sd) | 0; cg = Math.min(255, c[1] * sd) | 0; cb = Math.min(255, c[2] * sd) | 0; }
-    const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
+    const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS, k: OK } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
@@ -344,7 +345,7 @@ function b3Build(R, C, lod) {
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
 function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }
@@ -366,8 +367,8 @@ function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : 3, old = 
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
   const ms = [zLeafGeo, zFirGeo].map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
-    const sy = h / (t ? 9.2 : 8.2), sx = 2 * r / (t ? 6.6 : 6.9) * (lod === 2 ? 1 : 1.3);
-    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); ms[t].setColorAt(k[t]++, treeTint[(U[p] + U[p + 1]) & 3]);
+    const ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * r / (t ? 6.6 : 6.9) * (lod === 2 ? 1 : 1.3) * (ob ? 1.2 : 1);   // Obstgarten (OSM): runde, breitere, hellere Krone
+    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); const bf = umgBaumFarbe(R, p / 3); ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : bf || treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
     if (!C.seg && lod === 2 && h > 5) regSeg(R, X, Z, X, Z, y + 5); }
   if (lod === 2) C.seg = true; C.ms = []; C.lod = lod;
   for (const m of ms) if (m) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.castShadow = lod === 2; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); }

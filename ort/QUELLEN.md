@@ -126,6 +126,48 @@ Schaufenster nach OpenStreetMap: 29 Gebäude, davon 26 zusätzlich zur GWR-Nutzu
   - alter Bahnhof (Bahnhofstrasse 10);
   - Ortskerne Gunzwil, Neudorf und Schwarzenbach.
 
+## Umgebung: Pools, Sträucher, Hecken, Bäume, Spielplätze, Bänke, Balkone
+
+Erzeugt von `pipeline/umgebung_osm.py` (OSM-Auszug) und `pipeline/umgebung.py` und gespeichert in `ort/umgebung.json`. Im Spiel zeichnet sie `src/umgebung.js`. Gebaut wird je 200-m-Feld, sobald die Figur näher als 430 m ist. Diese Objekte haben keine Kollision, deshalb ändert sich an Fahrbahn und Gehwegen nichts.
+
+| Objekt | Quelle | Regel | Belegt / genähert |
+|---|---|---|---|
+| Pools | OSM `leisure=swimming_pool` (ohne `indoor`/`covered`); sonst Luftbild SWISSIMAGE (die Luftbildkacheln des Spiels, 0,39 m/px) | Türkis bis blaue Fläche ausserhalb der Häuser. Fläche 9 bis 110 m², kompakt, kein Ring (Trampolin). Grün und Blau deutlich über Rot, hell genug, damit Solardach, Container und Folientunnel herausfallen. | Lage, Grösse, Ausrichtung und Wasserfarbe aus dem Luftbild belegt. Beckenrand und Tiefe genähert. Runde Becken als Aufstellpool. |
+| Sträucher und Hecken | swissSURFACE3D 0,5 m minus swissALTI3D (lokaler Cache von `trees.py`), Luftbild | Vegetation 0,7 bis 3,5 m hoch, grün im Luftbild, nicht am Kronenrand von Bäumen, nicht an Häusern. Je Fleck Sträucher auf einem 2-m-Raster. Längliche Flecken zählen als Hecke. Dazu OSM `barrier=hedge`, wo das Höhenmodell nichts zeigt. | Lage und Höhe belegt. Art und Form der Pflanzen genähert (runde Büsche). |
+| Bäume | wie bisher `pipeline/trees.py`: Standort, Höhe, Krone, Nadel- oder Laubbaum aus swissSURFACE3D | neu: Kronenfarbe je Baum aus dem Luftbild, als Faktor zur mittleren Kronenfarbe der Gemeinde. Bäume in OSM-Obstgärten (`landuse=orchard`) sind breiter, runder und heller. | 110 815 Kronenfarben belegt. Baumart genähert. |
+| Spielplätze | OSM `leisure=playground` (Fläche bzw. Punkt) | Geräte nach Fläche: Sandkasten, ab 80 m² Schaukel, ab 120 m² Federtier, ab 150 m² Rutschturm, ab 300 m² Klettergerüst, ab 500 m² Wippe, ab 800 m² Karussell | Lage und Fläche belegt. Geräte genähert: OSM nennt in der Gemeinde keine einzelnen Geräte. |
+| Bänke und Picknicktische | OSM `amenity=bench`, `leisure=picnic_table` | ohne Doppel zu den Kleinobjekten. Blick zur nächsten Strasse. | Lage belegt, Ausrichtung genähert |
+| Balkone | keine Geodaten vorhanden | Wohnhäuser (GKLAS 1110 bis 1130), nach Bauzeit mit Wahrscheinlichkeit (neu 85 %, Nachkrieg 70 %, Zwischenkrieg 35 %, Einfamilienhaus × 0,75). An der Wand zur Sonne (Süd bis West), nicht an Eingang, Laden oder Brandmauer. Je Obergeschoss ein Balkon. Geländer nach Bauzeit (Glas, Brüstung, Holzlatten). Meist Tisch und zwei Stühle, Topfpflanzen, manchmal ein Sonnenschirm. | ganz genähert |
+| Dachfenster, Solaranlagen | Dächer tragen im Ortsgebiet das Luftbild SWISSIMAGE als Textur | Echte Dachfenster und Solaranlagen sind dort schon sichtbar. Prozedurale Dachfenster würden sie verdoppeln, deshalb keine. Lukarnen kommen aus der swissBUILDINGS3D-Geometrie. | belegt durch Luftbild und Geometrie |
+| Schaufenster | wie oben (GWR-Nutzung, OSM) | neu: helles Ladeninneres und nur die Achsen beim Eingang, nicht mehr das ganze Erdgeschoss | Lage belegt, Gestaltung genähert |
+
+Google Maps und Street View werden nicht verwendet, weder angesehen noch heruntergeladen. Fotos wären nur aus eigenen oder ausdrücklich freigegebenen Quellen möglich.
+
+**Abdeckung (8.12.2026):**
+
+| Ortsteil | Pools | Spielplätze (Geräte) | Sträucher und Heckenteile | Bänke | Obstgärten | Balkone (genähert) |
+|---|---|---|---|---|---|---|
+| Beromünster | 16 | 5 (18) | 7332 | 19 | 5 | 174 |
+| Gunzwil | 16 | 1 (2) | 7535 | 20 | 5 | 100 |
+| Neudorf | 19 | 5 (19) | 6466 | 12 | 0 | 101 |
+| Schwarzenbach | 2 | 1 (7) | 1348 | 5 | 8 | 11 |
+| Weiler | 5 | 0 | 1754 | 2 | 0 | 9 |
+
+**Prüfung der Luftbild-Pools:** Ich habe alle Treffer auf einem Übersichtsbild angesehen.
+
+- Nach der Farbregel bleiben 53. Darunter sind 2 erkannte Fehler: Zelte und eine Plane.
+- 4 echte Pools mit dunklem oder grünlichem Wasser fallen heraus.
+- Abgedeckte Pools sind nicht erkennbar.
+- Ein Pool, der laut OSM existiert, war im Luftbild grünlich. Er wird trotzdem gezeichnet (Freibad, OSM).
+
+**Fehlt oder nur genähert:**
+- **Spielgeräte:** Typ, Zahl und Farbe sind überall genähert.
+- **Gunzwil:** In OSM ist nur ein kleiner Spielplatz erfasst, der Pausenplatz beim Schulhaus Linden fehlt.
+- **Fotos:** Für echte Geräte bräuchte es eigene oder freigegebene Fotos der Spielplätze.
+- **Balkone:** Ob ein Haus Balkone hat, wie viele und mit welchen Möbeln, ist nicht belegt.
+- **Gartenpflanzen unter 0,7 m:** Blumenbeete und Rabatten sind nicht erfasst.
+- **Baum- und Strauchart:** Sie ist unbekannt. Nur die Farbe stammt aus dem Luftbild.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

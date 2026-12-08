@@ -41,7 +41,12 @@ function ortAtlas() { if (_ortMat) return _ortMat;
       L(W / 2, 0, W / 2, 2.15, .02, 'rgba(0,0,0,.4)'); R(.15, 2.15, W - .15, 2.2, '#9c9890'); glas(.15, 2.2, W - .15, Hh - .12, '#ece9e2', .04, 3, 1, '#ffd49a'); }
     else if (k === 'tuer_neu') { R(0, 0, W, Hh, '#8d9092'); glas(.08, 0, W * .66, Hh - .08, '#5c6164', .05, 1, 1, '#ffe7c0'); R(W * .66, 0, W - .08, Hh - .08, '#e6e6e6', true); R(W * .66 + .05, 1.0, W * .66 + .08, 1.25, '#3a3a3a'); }
     else if (k === 'laden' || k === 'tuer_laden') { R(0, 0, W, Hh, '#6a6e72'); glas(.07, k === 'laden' ? .45 : 0, W - .07, Hh - .3, '#5d6266', .05, k === 'laden' ? 2 : 1, 1, '#ffe6b5'); R(.05, Hh - .28, W - .05, Hh - .04, '#e6e6e6', true);
-      g.fillStyle = 'rgba(255,240,210,.18)'; if (k === 'laden') for (let q = 0; q < 3; q++) g.fillRect(X(.15), Y(.65 + q * .45), (W - .3) * s, 3); }
+      if (k === 'laden') { const a = .12, b = W - .12, c0 = .5, c1 = Hh - .35;                   // helles Ladeninneres hinter der Scheibe: Licht, Regale, Waren
+        g.fillStyle = 'rgba(236,230,214,.62)'; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s);
+        for (let q = 0; q < 3; q++) { const y = c0 + .18 + q * .44; g.fillStyle = 'rgba(110,100,86,.7)'; g.fillRect(X(a + .04), Y(y), (b - a - .08) * s, 2);
+          for (let w2 = 0; w2 < 7; w2++) { g.globalAlpha = .6; g.fillStyle = ['#b8503c', '#3f6f9e', '#d9a326', '#5c8a4a', '#8a5a8c', '#c9c2b0', '#e07a3c'][(w2 + q * 3) % 7]; g.fillRect(X(a + .08 + w2 * (b - a - .16) / 7), Y(y + .17), (b - a - .16) / 7 * s * .72, .15 * s); } g.globalAlpha = 1; }
+        const gr = g.createLinearGradient(X(a), Y(c1), X(b), Y(c0)); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(.45, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,.18)'); g.fillStyle = gr; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s); }
+      else { g.fillStyle = 'rgba(255,240,210,.18)'; } }
     else if (k === 'tor') { R(0, 0, W, Hh, '#e6e6e6', true); for (let u = .14; u < W; u += .14) L(u, 0, u, Hh, .012, 'rgba(0,0,0,.3)'); L(W / 2, 0, W / 2, Hh, .03, 'rgba(0,0,0,.45)'); L(0, Hh - .05, W, Hh - .05, .08, 'rgba(0,0,0,.35)'); for (const sg of [0, 1]) L(.2 + sg * W / 2, .3, W / 2 - .2 + sg * W / 2, Hh - .4, .05, 'rgba(0,0,0,.22)'); }
     else if (k === 'garage') { R(0, 0, W, Hh, '#9a9c9c'); R(.1, 0, W - .1, Hh - .1, '#e6e6e6', true); for (let y = .45; y < Hh - .1; y += .45) L(.1, y, W - .1, y, .02, 'rgba(0,0,0,.3)'); }
     else if (k === 'keller') { R(0, 0, W, Hh, '#9e9a92'); glas(.06, .06, W - .06, Hh - .06, '#7b7b78', .03, 2, 1, null); }
@@ -77,14 +82,41 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb);
   for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;
     for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - TW_ / 2 < .08 || s + TW_ / 2 > len - .08) continue; const lit = h2(seed + i * 7, r * 13) < .22;
-      if (r === 0 && w[1] & 4) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss
+      if (r === 0 && w[1] & 4 && (tueren.length ? tueren.some(u => Math.abs(u - s) < 4.6) : Math.abs(s - len / 2) < 3.4)) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss: nur die Achsen beim Eingang
       if (r === 0 && !frei(s, TW_ / 2 + .75)) continue;                                                 // Platz für die Tür
       teil(name, s, y0, .03, col.sh, lit); } }
+  if (w[1] & 32 && nU >= 2 && col.k) ortBalkone(col.k, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed);   // Balkone (genähert)
   // Schriftzug nach Foto (h[14]): mittig an der Eingangswand über dem Erdgeschoss
   if (h[14] && w[1] & 8 && col.os && !col.sd) { col.sd = true; const [txt, farbe, font] = h[14], Hs = .5, Ws = Math.min(len * .8, txt.length * Hs * (font === 'serif' ? .62 : .5)), key = JSON.stringify(h[14]); let O = col.os.get(key); if (!O) col.os.set(key, O = { pos: [], nor: [], uv: [], col: [], idx: [] });
     const [x0, z0] = P(len / 2 - Ws / 2, .04), [x1, z1] = P(len / 2 + Ws / 2, .04), y0 = base + Math.min(fh, 4) - .02; quad(O, [x0, y0, z0], [x1, y0, z1], [x1, y0 + Hs, z1], [x0, y0 + Hs, z0], [0, 0, 1, 0, 1, 1, 0, 1], [255, 255, 255]); }
   for (const u of tueren) { const tn = scheune ? 'tor' : w[1] & 4 ? 'tuer_laden' : typ === 'alt' || typ === 'zwischen' ? 'tuer_alt' : 'tuer_neu', [, W] = ORT_TEIL[tn]; if (u - W / 2 < 0 || u + W / 2 > len) continue; teil(tn, u, 0, .035, scheune ? col.w : col.t, false); }
 }
+// Quader längs der Wand: s längs, d nach aussen (Mitte), y unten; w längs, hh hoch, t tief. Flächen nach aussen gewunden, Farben als Vertexfarben (zPropMat)
+function ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c) { const pts = [], C = Array.isArray(c) ? c : ortRGB(c, 1);
+  for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const [x, z] = P(s + a * w / 2, d + b * t / 2); pts.push([x, z]); }
+  const q = (A, B, Cc, D, n) => { const k = O.pos.length / 3, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Cc[0] - A[0], Cc[1] - A[1], Cc[2] - A[2]], cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    O.pos.push(...A, ...B, ...Cc, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(C[0], C[1], C[2]); }
+    if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] >= 0) O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); else O.idx.push(k, k + 2, k + 1, k, k + 3, k + 2); };
+  const V = (i, top) => [pts[i][0], top ? y + hh : y, pts[i][1]];
+  q(V(0, 0), V(1, 0), V(1, 1), V(0, 1), [-nx, 0, -nz]); q(V(3, 0), V(2, 0), V(2, 1), V(3, 1), [nx, 0, nz]); q(V(1, 0), V(2, 0), V(2, 1), V(1, 1), [ux, 0, uz]); q(V(0, 0), V(3, 0), V(3, 1), V(0, 1), [-ux, 0, -uz]);
+  q(V(0, 1), V(1, 1), V(2, 1), V(3, 1), [0, 1, 0]); q(V(0, 0), V(1, 0), V(2, 0), V(3, 0), [0, -1, 0]); }
+// Balkone an einer Wand, je Obergeschoss einer: Platte, Geländer nach Bauzeit (Holz, Brüstung, Glas), dazu meist Tisch, Stühle, Pflanzen, manchmal ein Sonnenschirm.
+// Keine Daten über Balkone vorhanden: Lage, Grösse und Möblierung sind genähert (pipeline/beromuenster.py wählt Wohnhäuser und die Wand zur Sonne).
+function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed) {
+  const neu = typ === 'neu' || typ === 'gross', W = neu ? Math.min(len - 1.2, 8) : Math.max(2.8, Math.min(5.5, len * .5)), D = neu ? 1.8 : 1.45, s0 = len / 2 + (neu ? 0 : (h2(seed, 5) - .5) * Math.max(0, len - W - 1.2));
+  const K = (s, d, y, w, hh, t, c) => ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c);
+  for (let r = 1; r < nU; r++) { const yf = base + r * fh; if (yf + 2.2 > oben) break; const rnd = q => h2(seed + r * 17, q);
+    K(s0, D / 2, yf - .16, W, .16, D, '#bdbab2');                                                            // Platte
+    if (neu) { K(s0, D - .03, yf, W, 1.0, .03, '#a9c3c8'); K(s0 - W / 2 + .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0 + W / 2 - .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0, D - .03, yf + 1.0, W, .04, .06, '#7d8285'); }
+    else if (typ === 'nachkrieg') { const pc = ['#c9c3b5', '#b8b2a2', '#8f9a9c'][seed % 3]; K(s0, D - .05, yf, W, .95, .1, pc); K(s0 - W / 2 + .05, D / 2, yf, .1, .95, D, pc); K(s0 + W / 2 - .05, D / 2, yf, .1, .95, D, pc); }
+    else { const hz = '#7a5638'; K(s0, D - .04, yf + .95, W, .06, .08, hz); K(s0, D - .04, yf + .08, W, .06, .08, hz); for (let u = -W / 2 + .1; u <= W / 2 - .1; u += .17) K(s0 + u, D - .04, yf + .08, .07, .9, .04, hz);
+      for (const e of [-1, 1]) { K(s0 + e * (W / 2 - .04), D / 2, yf + .95, .08, .06, D, hz); for (let v = .15; v < D - .1; v += .17) K(s0 + e * (W / 2 - .04), v, yf + .08, .04, .9, .07, hz); } }
+    if (rnd(1) < .78) { const tc = ['#e8e6e0', '#6b4d34', '#3b3f42'][(rnd(2) * 3) | 0], sc = ['#f2f2ee', '#3b3f42', '#7d5a3c', '#2f6f5a'][(rnd(3) * 4) | 0], st = s0 + (rnd(4) - .5) * (W - 1.6);
+      K(st, D * .5, yf + .7, .75, .04, .75, tc); K(st, D * .5, yf, .06, .7, .06, '#4a4d50');                                                     // Tisch
+      for (const e of [-1, 1]) { K(st + e * .62, D * .5, yf + .42, .42, .05, .42, sc); K(st + e * .82, D * .5, yf + .42, .05, .45, .42, sc); for (const f of [-1, 1]) K(st + e * .62 + f * .18, D * .5, yf, .04, .42, .04, sc); } }   // zwei Stühle
+    const np = (rnd(5) * 3) | 0;
+    for (let k = 0; k < np; k++) { const sp = s0 + (k % 2 ? 1 : -1) * (W / 2 - .35) * (k < 2 ? 1 : .55), dp = D - .32; K(sp, dp, yf, .34, .32, .34, '#b5653d'); K(sp, dp, yf + .32, .42, .38 + rnd(6 + k) * .3, .42, ['#4f7a3a', '#5e8a3e', '#456b35'][k % 3]); }   // Pflanzen in Töpfen
+    if (rnd(9) < .22) { const sp = s0 + (rnd(10) - .5) * (W - 2); K(sp, D * .55, yf, .04, 2.0, .04, '#d9d6cf'); K(sp, D * .55, yf + 1.95, 1.7, .05, Math.min(1.7, D * 1.1), ['#c8372d', '#e6dcc5', '#2f6f5a'][seed % 3]); } } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

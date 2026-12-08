@@ -239,6 +239,19 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 
 **Bildstand:** Sommer 2024. Autos und Trampoline können heute anders stehen.
 
+**Prüfung mit Fokusgebiet** (`ort/test/pruefung.js`, 8.12.2026):
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Fahrt | 2 von 2 Wegpunkten, 0 Kollisionen | 2 von 2 Wegpunkten, 0 Kollisionen |
+| Gehprobe | 9 von 9 Wänden halten bei 0,42 m | 9 von 9 Wänden halten bei 0,42 m |
+| Doppelte Geometrie | keine | keine |
+| Seitenfehler | 0 | 0 |
+| Bildrate (Software-Grafik) | 2,8 fps | 11,6 fps (vorher 11,5 fps) |
+
+- Die geparkten Autos kosten je 200-m-Feld nur einen zusätzlichen Zeichenaufruf.
+- Ohne die Datei `z/f_chappelhof.jpg` fällt das Spiel auf die 0,39-m-Kacheln zurück. Die Datei liegt nicht im Repository, weil `/z/` dort ausgeschlossen ist. Erzeugen lässt sie sich mit `pipeline/fokus.py`.
+
 **Nicht umgesetzt:**
 - **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen.
 - **Gartenzäune und Hecken als Form:** Hecken bleiben Strauchkugeln aus dem Höhenmodell.

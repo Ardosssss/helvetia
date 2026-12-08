@@ -2,7 +2,7 @@
    Pools (OpenStreetMap, sonst erkannt im Luftbild SWISSIMAGE, Wasserfarbe aus dem Luftbild), Sträucher und Hecken (swissSURFACE3D minus swissALTI3D, grün im Luftbild;
    Hecken auch aus OSM), Spielplätze (Lage und Fläche aus OSM, Geräte nach Grösse genähert), Bänke und Picknicktische (OSM), Obstgärten (OSM: Bäume darin als Obstbäume).
    Gebaut je 200-m-Feld, sobald die Figur näher als UMG_SICHT ist. Keine Kollision: Sträucher, Pools und Spielgeräte halten die Fahrbahn nicht auf. */
-const UMG_SICHT = 430, UMG_F = 200;
+const UMG_SICHT = coarse ? 260 : 380, UMG_F = 200;                   // Handy: kürzere Sichtweite
 let UMG = null;
 const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
   if (!d) return null; const F = new Map(), zelle = (x, z) => { const k = Math.floor(x / UMG_F) + ',' + Math.floor(z / UMG_F); let c = F.get(k); if (!c) F.set(k, c = { k, x: (Math.floor(x / UMG_F) + .5) * UMG_F, z: (Math.floor(z / UMG_F) + .5) * UMG_F, pools: [], busch: [], spiel: [], bank: [], ms: null }); return c; };
@@ -31,10 +31,10 @@ const umgBlattTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#d4d4d4'; 
   for (let i = 0; i < 160; i++) { g.fillStyle = 'rgba(20,24,18,.32)'; g.beginPath(); g.arc(h2(i, 7) * w, h2(i, 8) * h, 1 + h2(i, 9) * 2.5, 0, TAU); g.fill(); } }, true);
 umgBlattTex.repeat.set(3, 2);
 const umgBuschMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, map: umgBlattTex });
-const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, nr = g.attributes.normal;   // Strauch: unregelmässige Kugel, unten abgeflacht, weich beleuchtet
+const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, nr = g.attributes.normal;   // Strauch: unregelmässige Kugel, unten abgeflacht, weich beleuchtet
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + (h2(Math.round(x * 9) + 7, Math.round(z * 9) + Math.round(y * 9) * 3) - .5) * .28;
     p.setXYZ(i, x * n, Math.max(-.35, y) * n * .5 + .5, z * n); nr.setXYZ(i, x * .8, y * .8 + .45, z * .8); }       // Normalen nach aussen und oben: Volumen statt Facetten
-  const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.62 + y * .42) * (.88 + h2(i * 7, 13) * .24); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }   // unten dunkler, oben heller, fleckig
+  const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.62 + y * .42) * (.88 + h2(Math.round(p.getX(i) * 20) + 5, Math.round(p.getZ(i) * 20) + Math.round(y * 20) * 41) * .24); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }   // unten dunkler, oben heller; Flecken nach Lage (gleiche Ecke, gleiche Farbe)
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); nr.needsUpdate = true; return g; })();
 const UMG_GRUEN = ['#4f6e3a', '#5a7a3f', '#46663a', '#3f5d36', '#62803f', '#557341'].map(c => new THREE.Color(c));
 function umgFarbe(hex, def) { return typeof hex === 'string' && /^#[0-9a-f]{6}$/i.test(hex) ? hex : def; }

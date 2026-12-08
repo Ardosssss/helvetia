@@ -335,7 +335,9 @@ function b3Build(R, C, lod) {
       if (PH) { const h = PH.h, wx = h.wand[0] - x0, wz = h.wand[1] - z0, da = (ax - wx) * -h.uz + (az - wz) * h.ux, db = (qx - wx) * -h.uz + (qz - wz) * h.ux, sa = (ax - wx) * h.ux + (az - wz) * h.uz, sb = (qx - wx) * h.ux + (qz - wz) * h.uz;
         if (Math.abs(da) < .6 && Math.abs(db) < .6 && Math.min(sa, sb) > -.3 && Math.max(sa, sb) < h.L + .3) continue; }   // Stufenwand in der Pilotfassade: dort zeichnet pilotFassade
       const ya = B3Y[a], yb = B3Y[b]; if (Math.max(ya, yb) - ib < .25) continue;
-      if (OH) { ortWand(OH, null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, OB, OC, 0); continue; }   // Stufenwand eines geplanten Hauses: schlicht
+      if (OH) { const top = Math.min(ya, yb) - ib, tn = ORT.typname[OH[4]], T = ORT.typen[tn], sch = tn === 'scheune', rand = tn === 'alt' ? .9 : sch ? 1.5 : 1, fh = tn === 'gross' ? 3.6 : tn === 'alt' || tn === 'nachkrieg' ? 2.75 : 2.85,
+          nA = top >= 2.2 && len >= T[1] + .9 ? Math.max(1, Math.floor((len - 2 * rand) / T[3]) + 1) : 0;   // Stufenwand eines geplanten Hauses: Fenster nach Fenstertyp (Näherung), ohne Sockel und Türen
+        ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
   }
   C.seg = true; C.ms = []; C.lod = lod;

@@ -52,36 +52,38 @@
   },
   "Gunzwil": {
    "Spielgebäude": 862,
-   "verbessert": 722,
+   "verbessert": 725,
    "Türen an GWR-Eingängen": 470,
-   "beleg: geometrie": 722,
-   "beleg: egid": 716,
-   "beleg: geschosse": 478,
-   "beleg: bauzeit": 610,
-   "beleg: nutzung": 699,
-   "beleg: eingang": 716,
+   "beleg: geometrie": 725,
+   "beleg: egid": 719,
+   "beleg: geschosse": 479,
+   "beleg: bauzeit": 612,
+   "beleg: nutzung": 702,
+   "beleg: eingang": 719,
    "Kleinbau < 12 m² (unverändert)": 71,
-   "ohne fenstertaugliche Wand": 65,
+   "ohne fenstertaugliche Wand": 62,
    "Kirche/Kapelle (unverändert)": 4,
-   "beleg: bauinventar": 32
+   "beleg: bauinventar": 32,
+   "davon nur Stufenwände mit Fenstern": 3
   },
   "Beromünster": {
    "Spielgebäude": 1098,
-   "verbessert": 942,
+   "verbessert": 943,
    "Türen an GWR-Eingängen": 731,
-   "beleg: geometrie": 942,
-   "beleg: egid": 931,
-   "beleg: geschosse": 729,
-   "beleg: bauzeit": 712,
-   "beleg: nutzung": 920,
-   "beleg: eingang": 931,
+   "beleg: geometrie": 943,
+   "beleg: egid": 932,
+   "beleg: geschosse": 730,
+   "beleg: bauzeit": 713,
+   "beleg: nutzung": 921,
+   "beleg: eingang": 932,
    "Kleinbau < 12 m² (unverändert)": 74,
-   "ohne fenstertaugliche Wand": 73,
+   "ohne fenstertaugliche Wand": 72,
    "beleg: bauinventar": 252,
    "beleg: farbe_foto": 60,
    "Kirche/Kapelle (unverändert)": 9,
    "beleg: eg_farbe_foto": 4,
    "Schriftzug nach Foto": 3,
+   "davon nur Stufenwände mit Fenstern": 1,
    "Detailfassade nach Foto": 3
   },
   "Neudorf": {
@@ -110,7 +112,7 @@
  },
  "beromuenster_baugruppen": {
   "übriger Ort und Wohnquartiere": {
-   "verbessert": 724
+   "verbessert": 725
   },
   "Oberdorf": {
    "verbessert": 15
@@ -132,8 +134,8 @@
   "Buechweid": 37,
   "Oezlige": 33,
   "Witwil": 29,
+  "Industriestrasse": 27,
   "Maihusen": 26,
-  "Industriestrasse": 26,
   "Adiswil": 25,
   "Don Boscostrasse": 24,
   "Winon": 22,

@@ -59,6 +59,7 @@ function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ort
 const _oc = new THREE.Color();
 function ortRGB(hx, sd) { _oc.set(hx); return [Math.min(255, _oc.r * sd * 255) | 0, Math.min(255, _oc.g * sd * 255) | 0, Math.min(255, _oc.b * sd * 255) | 0]; }
 // Wand w eines geplanten Hauses h: schlichte Wand nach o (pos, nor, uv, col, idx), Bauteile nach t (Atlas). base = Erdgeschossboden (m ü. M.)
+// w = [Kante, Rolle (1 Brandmauer, 4 Laden, 8 Eingang, 16 Stufenwand ohne Sockel), Achsen, Rand, Geschosse, Geschosshöhe, Türen]
 function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   if (!ORT.uv) ortAtlas(); const len = Math.hypot(qx - ax, qz - az); if (len < .05) return; const ux = (qx - ax) / len, uz = (qz - az) / len, flip = !!(w && w[1] & 2), sg = flip ? -1 : 1, nx = -uz * sg, nz = ux * sg, n1 = nx * 127 | 0, n3 = nz * 127 | 0;
   const P = (s, d) => [ax + ux * s + nx * d, az + uz * s + nz * d];
@@ -68,7 +69,7 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   const typ = ORT.typname[h[4]], T = ORT.typen[typ], brust = T[4], nU = w[4], fh = w[5], nA = w[2], rand = w[3], tueren = w[6] || [], scheune = typ === 'scheune';
   // Sockel (bzw. farbiges Erdgeschoss aus Fotos) als Streifen knapp vor der Wand
   const sockelH = col.gf ? Math.min(fh, 4) - .05 : h[8];
-  if (sockelH > .05) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
+  if (sockelH > .05 && !(w[1] & 16)) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
   const teil = (name, s, y0, d, c, lit) => { const [, W, Hh] = ORT_TEIL[name], uv = ORT.uv[name], v0 = lit ? uv[1] - .5 : uv[1], v1 = lit ? uv[3] - .5 : uv[3], [x0, z0] = P(s - W / 2, d), [x1, z1] = P(s + W / 2, d), y = base + y0;
     quad(t, [x0, y, z0], [x1, y, z1], [x1, y + Hh, z1], [x0, y + Hh, z0], [uv[0], v0, uv[2], v0, uv[2], v1, uv[0], v1], c); };
   const axes = []; if (nA) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }

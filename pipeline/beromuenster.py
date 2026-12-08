@@ -152,8 +152,8 @@ def lese_b3z(ix, iz):
             p0 = p; ty = int(U[p] & 7); fl = int(U[p] >> 8); nfl = int(U[p] >> 3 & 31); nV, nT, nE, nI = (int(U[p + k]) for k in range(2, 6))
             bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10; bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10; by = U[p + 10] / 10; gr = U[p + 11] / 10
             v0 = p + 12; V = np.array([(bx + U[v0 + i * 3] / 10 + ix * 8000, by + U[v0 + i * 3 + 1] / 10, bz + U[v0 + i * 3 + 2] / 10 + iz * 8000) for i in range(nV)])
-            t0 = v0 + nV * 3; T = U[t0:t0 + nT * 3].reshape(-1, 3); e0 = t0 + nT * 3; E = U[e0:e0 + nE * 2].reshape(-1, 2); p = e0 + nE * 2 + nI * 2
-            out.append({'r': f'{ix}_{iz}', 'p0': p0, 'ty': ty, 'fl': fl, 'nfl': nfl, 'gr': gr, 'bx': int(round(bx * 10)), 'bz': int(round(bz * 10)), 'V': V, 'T': T, 'E': E})
+            t0 = v0 + nV * 3; T = U[t0:t0 + nT * 3].reshape(-1, 3); e0 = t0 + nT * 3; E = U[e0:e0 + nE * 2].reshape(-1, 2); p = e0 + nE * 2 + nI * 2; I = U[e0 + nE * 2:p].reshape(-1, 2)
+            out.append({'r': f'{ix}_{iz}', 'p0': p0, 'ty': ty, 'fl': fl, 'nfl': nfl, 'gr': gr, 'bx': int(round(bx * 10)), 'bz': int(round(bz * 10)), 'V': V, 'T': T, 'E': E, 'I': I})
     return out
 REGS = sorted({(math.floor(x / 8000), math.floor(z / 8000)) for _, x, z in GPT})
 GB = [b for ix, iz in REGS for b in lese_b3z(ix, iz)]
@@ -286,7 +286,11 @@ for b in IM:
         if best: best[1][6].append(round(best[2], 1)); best[1][1] |= ROLLE_EINGANG; tueren += 1
     for w in walls:
         if len(w) > 2 and gewerbe and typ != 'scheune' and w[1] & ROLLE_EINGANG: w[1] |= ROLLE_LADEN
-    if not any(len(w) > 2 and w[2] for w in walls): BIL[teil]['ohne fenstertaugliche Wand'] += 1; continue
+    ib = V[:, 1].min() - .3                                                                # Stufenwände (höherer Teil über tieferem Dach): Fenster setzt das Spiel nach Fenstertyp
+    stufe = any(math.hypot(V[c][0] - V[a][0], V[c][2] - V[a][2]) >= T_[1] + .9 and min(V[a][1], V[c][1]) - ib >= 2.2 for a, c in b['I'])
+    if not any(len(w) > 2 and w[2] for w in walls):
+        if not stufe: BIL[teil]['ohne fenstertaugliche Wand'] += 1; continue
+        BIL[teil]['davon nur Stufenwände mit Fenstern'] += 1
     farbe = [lm.get('wand'), lm.get('laeden'), lm.get('sockel')] if lm else [None, None, None]
     laeden = T_[5] if not (lm and lm.get('laeden') is None and lm.get('fassade') not in ('putz', 'altstadt_laeden')) else 0
     if lm and lm.get('laeden'): laeden = 1

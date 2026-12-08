@@ -272,7 +272,7 @@ function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m)
 function b3Build(R, C, lod) {
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const WM = new Map(), GM = new Map(), PM = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
+  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -283,6 +283,7 @@ function b3Build(R, C, lod) {
     for (let i = 0; i < nV; i++) { const x = B3X[i] = bx + U[v0 + i * 3] / 10, y = B3Y[i] = by + U[v0 + i * 3 + 1] / 10, z = B3Z[i] = bz + U[v0 + i * 3 + 2] / 10; if (y < ymin) ymin = y; if (x < xa) xa = x; if (x > xb) xb = x; if (z < za) za = z; if (z > zb) zb = z; }
     if (coarse && (xb - xa) * (zb - za) < 22) continue;
     const PH = PILOT ? pilotHaus(xa + x0, xb + x0, za + z0, zb + z0, U, e0, nE, x0, z0) : null;   // Pilot Fläcke (src/pilot.js): eigene Strassenfassade
+    const OH = ORT && full ? ortHaus(R, p0, U) : null;                                                  // Beromünster (src/ort.js): Fassadenplan aus Daten
     /* Boden im Spiel: das Gebaeude wird so gesetzt, dass es gleich hoch ueber dem Gelaende steht wie in echt */
     const cx = (xa + xb) / 2, cz = (za + zb) / 2, gc = H(cx + x0, cz + z0); let gmin = 1e9;
     for (let i = 0; i < nE; i += nE > 10 ? 2 : 1) { const a = U[e0 + i * 2], g = H(B3X[a] + x0, B3Z[a] + z0); if (g < gmin) gmin = g; }
@@ -291,8 +292,10 @@ function b3Build(R, C, lod) {
     if (PH) { const h = PH.h; sh = clamp(H(h.mx - h.uz * .8, h.mz + h.ux * .8) - h.strasse, -5, 5); }   // Pilot: Höhe an der Strassenfassade (Trottoir swissALTI3D), nicht am tiefsten Punkt hinten
     if (ymin + sh < gmin + 2.1) sh = gmin + 2.1 - ymin;
     if (sh) { for (let i = 0; i < nV; i++) B3Y[i] += sh; ymin += sh; }
-    const hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
+    let hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
       gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up);
+    if (OH && OH[9]) { const c = C3(OH[9]); cr = Math.min(255, c[0] * sd) | 0; cg = Math.min(255, c[1] * sd) | 0; cb = Math.min(255, c[2] * sd) | 0; }
+    const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
@@ -317,6 +320,7 @@ function b3Build(R, C, lod) {
     for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, ya = B3Y[a], yb = B3Y[b], hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) continue;
+      if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
       if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
       const up = (lo, A, Bq) => { if (!nb || hi - lo < 2.4) return [.02, .02]; if (lev) { const real = nfl ? (lo > bot + 1 ? nfl - 1 : nfl) : 0, est = Math.round((hi - lo) / 3.1), f = Math.max(1, real && Math.abs(real - est) <= Math.max(1, est * .4) ? real : est) / 2; return [f, f]; } return [Math.max(0, A - lo) / 6.2, Math.max(0, Bq - lo) / 6.2]; };
       if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / (gfTop - bot);
@@ -331,13 +335,14 @@ function b3Build(R, C, lod) {
       if (PH) { const h = PH.h, wx = h.wand[0] - x0, wz = h.wand[1] - z0, da = (ax - wx) * -h.uz + (az - wz) * h.ux, db = (qx - wx) * -h.uz + (qz - wz) * h.ux, sa = (ax - wx) * h.ux + (az - wz) * h.uz, sb = (qx - wx) * h.ux + (qz - wz) * h.uz;
         if (Math.abs(da) < .6 && Math.abs(db) < .6 && Math.min(sa, sb) > -.3 && Math.max(sa, sb) < h.L + .3) continue; }   // Stufenwand in der Pilotfassade: dort zeichnet pilotFassade
       const ya = B3Y[a], yb = B3Y[b]; if (Math.max(ya, yb) - ib < .25) continue;
+      if (OH) { ortWand(OH, null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, OB, OC, 0); continue; }   // Stufenwand eines geplanten Hauses: schlicht
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
   }
   C.seg = true; C.ms = []; C.lod = lod;
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
 function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }

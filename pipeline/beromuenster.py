@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Beromünster LU (Gemeinde 1081): wiederholbarer, räumlich begrenzter Gebäudeimport für die Fassaden im Spiel.
+
+Quellen (alle frei nutzbar mit Quellenangabe, Einzelheiten in ort/QUELLEN.md):
+  swissBUILDINGS3D 3.0   swisstopo STAC, Collection ch.swisstopo.swissbuildings3d_3_0 (je Kachel das neueste Item)
+  GWR LU                 BFS, https://public.madd.bfs.admin.ch/lu.zip
+  Bauinventar LU         Kanton Luzern, https://download.geo.lu.ch/produkt/bilukdvx_col_v4 (Open-By)
+  stil/orte/beromuenster.json  gepflegte Farben aus Fotos (Startliste)
+
+Ablauf (nur benötigte Kacheln, Zwischenspeicher, höchstens 3 Versuche je Download):
+  1. GWR: neu laden nur, wenn der Server eine neuere Datei hat (Last-Modified); Gebäude und Eingänge der Gemeinde 1081
+  2. STAC: Kacheln mit Gebäuden der Gemeinde; Cache data/b3d/t2/<kachel>.pkl nur erneuern, wenn das Asset neuer ist (b3d_fetch.work)
+  3. Bauinventar: Paket nur laden, wenn es fehlt oder älter als 30 Tage ist
+  4. Abgleich: Spielgebäude (r/*.b3z) -> EGID (GWR-Gebäudepunkt im Grundriss, sonst gleiche Dachpunkte in swissBUILDINGS3D) -> GWR, Bauinventar, Foto-Farben
+  5. Fassadenplan je Aussenwand: Geschosse, Achsen, Fenstertyp, Läden, Sockel, Türen an den GWR-Eingängen, Läden im Erdgeschoss
+  Ausgabe: ort/beromuenster.json (Spiel), ort/bilanz.json (Abdeckung je Ortsteil)
+
+  cd pipeline && python3 beromuenster.py            alles (Downloads nur bei Bedarf)
+  python3 beromuenster.py --offline                 nur Cache
+"""
+import os, sys, json, math, calendar, zlib, csv, io, zipfile, pickle, time, collections, email.utils, re, http.cookiejar, urllib.request, urllib.parse
+import numpy as np
+from shapely.geometry import Point, Polygon, LineString, MultiPoint, shape
+from shapely.ops import polygonize, unary_union
+from shapely.strtree import STRtree
+from shapely import from_wkb
+from scipy.spatial import cKDTree
+from pyproj import Transformer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from geo import wx, wz, opener
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+CACHE = os.path.join(ROOT, 'data', 'beromuenster'); os.makedirs(CACHE, exist_ok=True)
+OFFLINE = '--offline' in sys.argv
+GDE = '1081'
+TW = Transformer.from_crs(2056, 4326, always_xy=True)
+def game(E, N):
+    lo, la = TW.transform(E, N); return wx(lo), wz(la)
+
+def laden(url, ziel, tries=3, timeout=600, headers=None, cj=None):
+    """Download mit höchstens tries Versuchen; schreibt atomar."""
+    op = opener
+    for k in range(tries):
+        try:
+            r = op.open(urllib.request.Request(url, headers=headers or {}), timeout=timeout); d = r.read()
+            open(ziel + '.tmp', 'wb').write(d); os.replace(ziel + '.tmp', ziel); return r
+        except Exception as e:
+            print('  Versuch', k + 1, 'fehlgeschlagen:', str(e)[:120]); time.sleep(3 * (k + 1))
+    return None
+
+# ------------------------------------------------------------------ 1. GWR LU
+GWRZ = os.path.join(ROOT, 'data', 'gwr', 'gwr_lu.zip')
+if not OFFLINE:
+    try:
+        lm = opener.open(urllib.request.Request('https://public.madd.bfs.admin.ch/lu.zip', method='HEAD'), timeout=60).headers.get('Last-Modified')
+        neu = not os.path.exists(GWRZ) or email.utils.parsedate_to_datetime(lm).timestamp() > os.path.getmtime(GWRZ)
+    except Exception as e:
+        print('GWR: Server nicht erreichbar, Cache wird benutzt:', str(e)[:80]); neu = not os.path.exists(GWRZ)
+    if neu: print('GWR LU: neue Fassung wird geladen'); laden('https://public.madd.bfs.admin.ch/lu.zip', GWRZ)
+zg = zipfile.ZipFile(GWRZ)
+with zg.open('gebaeude_batiment_edificio.csv') as fh:
+    GEB = {int(r['EGID']): r for r in csv.DictReader(io.TextIOWrapper(fh, 'utf-8'), delimiter='\t') if r['GGDENR'] == GDE and r['EGID'].isdigit()}
+with zg.open('eingang_entree_entrata.csv') as fh:
+    EIN = collections.defaultdict(list)
+    for r in csv.DictReader(io.TextIOWrapper(fh, 'utf-8'), delimiter='\t'):
+        if r['EGID'].isdigit() and int(r['EGID']) in GEB and r['DKODE']: EIN[int(r['EGID'])].append(r)
+GWR_STAND = time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(GWRZ)))
+print('GWR', GWR_STAND, '| Gebäude Gemeinde', GDE, len(GEB), '| mit Eingang', len(EIN))
+def ortsteil(egid):
+    e = EIN.get(egid)
+    if not e: return None
+    n = collections.Counter(r['DPLZNAME'] for r in e).most_common(1)[0][0]
+    return {'Beromünster': 'Beromünster', 'Gunzwil': 'Gunzwil', 'Neudorf': 'Neudorf', 'Schwarzenbach LU': 'Schwarzenbach'}.get(n, 'Weiler')
+GPT = [(e, *game(float(r['GKODE']), float(r['GKODN']))) for e, r in GEB.items() if r['GKODE'] and r['GSTAT'] == '1004']
+
+# ------------------------------------------------------------------ 2. swissBUILDINGS3D über STAC
+STAC = 'https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissbuildings3d_3_0/items'
+TILES = json.load(open(os.path.join(ROOT, 'data', 'b3d_tiles.json')))
+pts_wgs = [TW.transform(float(r['GKODE']), float(r['GKODN'])) for r in GEB.values() if r['GKODE']]
+noetig = sorted({k for k, v in TILES.items() if re.match(r'^\d{4}-\d{2}$', k) for lo, la in pts_wgs if v['bbox'][0] <= lo <= v['bbox'][2] and v['bbox'][1] <= la <= v['bbox'][3]})
+MAN = os.path.join(CACHE, 'stac_manifest.json'); man = json.load(open(MAN)) if os.path.exists(MAN) else {}
+if not OFFLINE:
+    lo = [p[0] for p in pts_wgs]; la = [p[1] for p in pts_wgs]
+    url = STAC + '?' + urllib.parse.urlencode({'bbox': f'{min(lo) - .002},{min(la) - .002},{max(lo) + .002},{max(la) + .002}', 'limit': 100})
+    try:
+        items = json.load(opener.open(url, timeout=60))['features']
+        best = {}
+        for f in items:
+            m = re.match(r'swissbuildings3d_3_0_(\d{4})_(\d{4}-\d{2})$', f['id'])
+            if m and m.group(2) in noetig and int(m.group(1)) >= best.get(m.group(2), (0,))[0]: best[m.group(2)] = (int(m.group(1)), f)
+        import b3d_fetch
+        for k, (jahr, f) in sorted(best.items()):
+            a = next((a for n, a in f['assets'].items() if n.endswith('citygml.zip')), None) or next(a for n, a in f['assets'].items() if n.endswith('gdb.zip'))
+            pk = os.path.join(ROOT, 'data', 'b3d', 't2', k + '.pkl'); upd = calendar.timegm(time.strptime(a['updated'][:19], '%Y-%m-%dT%H:%M:%S'))
+            aktuell = os.path.exists(pk) and os.path.getmtime(pk) > upd
+            man[k] = {'item': f['id'], 'jahr': jahr, 'asset': a['href'], 'aktualisiert': a['updated'], 'pruefsumme': a.get('file:checksum'), 'cache': 'aktuell' if aktuell else 'neu geladen'}
+            if not aktuell:
+                print('swissBUILDINGS3D', k, 'neuer als Cache: wird geladen'); TILES[k].update({'url': a['href'] if a['href'].endswith('citygml.zip') else None, 'latest': str(jahr)})
+                if os.path.exists(pk): os.remove(pk)
+                b3d_fetch.work((k, TILES[k]))
+        json.dump(man, open(MAN, 'w'), indent=1)
+    except Exception as e: print('STAC nicht erreichbar, Cache wird benutzt:', str(e)[:100])
+print('swissBUILDINGS3D-Kacheln mit Gebäuden der Gemeinde:', noetig, '| Manifest', {k: v['cache'] for k, v in man.items()})
+B3D = []
+for k in noetig:
+    for o in pickle.load(open(os.path.join(ROOT, 'data', 'b3d', 't2', k + '.pkl'), 'rb')):
+        V = o['V']; c = V[:, :2].mean(0); gx, gz = game(c[0], c[1]); B3D.append((gx, gz, float(V[:, 2].max()), int(o.get('egid') or 0)))
+b3tree = cKDTree(np.array([(b[0], b[1]) for b in B3D]))
+
+# ------------------------------------------------------------------ 3. Bauinventar LU
+BIZ = os.path.join(ROOT, 'data', 'bauinventar_lu', 'BILUKDVX_COL_V4_shp.zip')
+if not OFFLINE and (not os.path.exists(BIZ) or time.time() - os.path.getmtime(BIZ) > 30 * 86400):
+    print('Bauinventar LU wird geladen (öffentlicher Download, Open-By)'); os.makedirs(os.path.dirname(BIZ), exist_ok=True)
+    cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj), *[h for h in opener.handlers if isinstance(h, (urllib.request.ProxyHandler, urllib.request.HTTPSHandler))])
+    seite = op.open('https://download.geo.lu.ch/produkt/bilukdvx_col_v4', timeout=60).read().decode('utf-8', 'ignore')
+    i = seite.find('id="download-form-right"'); tok = re.search(r'name="authenticity_token" value="([^"]+)"', seite[i:]).group(1)
+    class Kein(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k): return None
+    op2 = urllib.request.build_opener(Kein, urllib.request.HTTPCookieProcessor(cj), *[h for h in opener.handlers if isinstance(h, (urllib.request.ProxyHandler, urllib.request.HTTPSHandler))])
+    try: r = op2.open(urllib.request.Request('https://download.geo.lu.ch/download/bilukdvx_col_v4', data=urllib.parse.urlencode({'authenticity_token': tok, 'format': 'shp'}).encode(), headers={'Referer': 'https://download.geo.lu.ch/produkt/bilukdvx_col_v4'}), timeout=60); hdr = r.headers
+    except urllib.error.HTTPError as e: hdr = e.headers
+    ziel = hdr.get('x-ajax-redirect-url'); d = op.open(ziel, timeout=300).read(); open(BIZ + '.tmp', 'wb').write(d); os.replace(BIZ + '.tmp', BIZ)
+import pyogrio
+meta, _, geom, flds = pyogrio.raw.read(f'/vsizip/{BIZ}/daten/DKPFBINV_V3_PY.shp'); F = dict(zip(meta['fields'], flds))
+BINV = []
+for i in range(len(geom)):
+    if not F['GEMEINDE'][i] or 'Berom' not in str(F['GEMEINDE'][i]): continue
+    pg = from_wkb(geom[i]); pts = [game(x, y) for x, y in pg.exterior.coords] if pg.geom_type == 'Polygon' else [game(x, y) for x, y in max(pg.geoms, key=lambda q: q.area).exterior.coords]
+    BINV.append({'pg': Polygon(pts).buffer(0), 'egid': int(F['EGID'][i]) if F['EGID'][i] and F['EGID'][i] > 0 else 0, 'bew': int(F['BEWERTUNG'][i] or 0), 'gattung': str(F['BAUGATTUNG'][i] or '').split(' ([')[0], 'name': F['OBJEKTNAME'][i] or ''})
+BI_EGID = {b['egid']: b for b in BINV if b['egid']}; bi_tree = STRtree([b['pg'] for b in BINV])
+meta, _, geom, flds = pyogrio.raw.read(f'/vsizip/{BIZ}/daten/DKPFBAGR_V2_PY.shp'); F = dict(zip(meta['fields'], flds)); BAGR = []          # Baugruppen (Ortsbild)
+for i in range(len(geom)):
+    if F['GEMEINDE'][i] and 'Berom' in str(F['GEMEINDE'][i]):
+        pg = from_wkb(geom[i]); parts = [pg] if pg.geom_type == 'Polygon' else list(pg.geoms)
+        BAGR.append((re.sub(r'^\[\w\] ', '', F['BAGR_NAME'][i]), unary_union([Polygon([game(x, y) for x, y in q.exterior.coords]).buffer(0) for q in parts])))
+def baugruppe(x, z): return next((n for n, pg in BAGR if pg.contains(Point(x, z))), None)
+BI_STAND = time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(BIZ)))
+print('Bauinventar', BI_STAND, '| Beromünster', len(BINV), 'Objekte,', len(BI_EGID), 'mit EGID')
+
+# ------------------------------------------------------------------ Fotos/Farben (Startliste stil/orte/beromuenster.json)
+STIL = json.load(open(os.path.join(ROOT, 'stil', 'orte', 'beromuenster.json')))
+LM = [w for w in STIL['wahrzeichen'] if w.get('lat') and w.get('fassade') is not None]
+for w in LM: w['gx'], w['gz'] = wx(w['lon']), wz(w['lat'])
+PILOT = json.load(open(os.path.join(ROOT, 'pilot', 'flaecke.json')))
+
+# ------------------------------------------------------------------ 4. Spielgebäude (r/*.b3z) der Gemeinde
+def lese_b3z(ix, iz):
+    raw = zlib.decompress(open(os.path.join(ROOT, 'r', f'{ix}_{iz}.b3z'), 'rb').read()); h = np.frombuffer(raw, '<u4', 2); nC = int(h[1])
+    dr = np.frombuffer(raw, '<u4', nC * 4, 8).reshape(nC, 4); U = np.frombuffer(raw, '<u2', offset=8 + nC * 16).astype(np.int64); out = []
+    for c in dr:
+        p = int(c[2])
+        for _ in range(int(c[1])):
+            p0 = p; ty = int(U[p] & 7); fl = int(U[p] >> 8); nfl = int(U[p] >> 3 & 31); nV, nT, nE, nI = (int(U[p + k]) for k in range(2, 6))
+            bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10; bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10; by = U[p + 10] / 10; gr = U[p + 11] / 10
+            v0 = p + 12; V = np.array([(bx + U[v0 + i * 3] / 10 + ix * 8000, by + U[v0 + i * 3 + 1] / 10, bz + U[v0 + i * 3 + 2] / 10 + iz * 8000) for i in range(nV)])
+            t0 = v0 + nV * 3; T = U[t0:t0 + nT * 3].reshape(-1, 3); e0 = t0 + nT * 3; E = U[e0:e0 + nE * 2].reshape(-1, 2); p = e0 + nE * 2 + nI * 2
+            out.append({'r': f'{ix}_{iz}', 'p0': p0, 'ty': ty, 'fl': fl, 'nfl': nfl, 'gr': gr, 'bx': int(round(bx * 10)), 'bz': int(round(bz * 10)), 'V': V, 'T': T, 'E': E})
+    return out
+REGS = sorted({(math.floor(x / 8000), math.floor(z / 8000)) for _, x, z in GPT})
+GB = [b for ix, iz in REGS for b in lese_b3z(ix, iz)]
+gpt_tree = cKDTree(np.array([(x, z) for _, x, z in GPT])); GPT_E = [e for e, _, _ in GPT]
+def grundriss(b):
+    V = b['V']; ls = [LineString([(V[a][0], V[a][2]), (V[c][0], V[c][2])]) for a, c in b['E'] if a != c]
+    P = list(polygonize(unary_union(ls))) if ls else []
+    ecken = {int(i) for e in b['E'] for i in e}                                      # Wandecken, nicht Dachpunkte (Dachüberstand)
+    H = MultiPoint([(V[i][0], V[i][2]) for i in ecken]).convex_hull
+    if P:
+        G = unary_union(P).buffer(0)
+        if G.area >= .5 * H.area: return G                                            # Wandring geschlossen
+    return H                                                                            # offener Wandring (z. B. Gärbigass 5): Hülle der Wandecken
+IM = []                                                                                 # Spielgebäude im Gemeindegebiet
+for b in GB:
+    if b['fl'] & 1 or len(b['E']) < 3: continue
+    xs, zs = b['V'][:, 0], b['V'][:, 2]; cx, cz = (xs.min() + xs.max()) / 2, (zs.min() + zs.max()) / 2
+    d, j = gpt_tree.query((cx, cz))
+    if d > 35: continue
+    b['cx'], b['cz'] = cx, cz; b['P'] = grundriss(b); IM.append(b)
+fp_tree = STRtree([b['P'] for b in IM])
+print('Spielgebäude im Gemeindegebiet:', len(IM), 'aus Regionen', REGS)
+
+# EGID: GWR-Gebäudepunkt im Grundriss, sonst swissBUILDINGS3D mit gleichen Dachpunkten
+stat = collections.Counter()
+for b in IM:
+    inn = [GPT_E[j] for j in gpt_tree.query_ball_point((b['cx'], b['cz']), 40) if b['P'].buffer(.5).contains(Point(GPT[j][1], GPT[j][2]))]
+    eg = 0
+    if len(inn) == 1: eg = inn[0]; stat['EGID aus GWR-Punkt'] += 1
+    elif len(inn) > 1: eg = min(inn, key=lambda e: math.hypot(game(float(GEB[e]['GKODE']), float(GEB[e]['GKODN']))[0] - b['cx'], game(float(GEB[e]['GKODE']), float(GEB[e]['GKODN']))[1] - b['cz'])); stat['EGID aus GWR-Punkt (mehrere)'] += 1
+    else:
+        dd, j = b3tree.query((b['cx'], b['cz']))
+        if dd < 4 and abs(B3D[j][2] - b['V'][:, 1].max()) < .6 and B3D[j][3] in GEB: eg = B3D[j][3]; stat['EGID aus swissBUILDINGS3D'] += 1
+        else: stat['ohne EGID'] += 1
+    b['egid'] = eg
+print('Abgleich:', dict(stat))
+
+# ------------------------------------------------------------------ 5. Fassadenplan
+# Fenstertypen (Atlas im Spiel, src/ort.js): Breite x Höhe der Öffnung (m), Abstand der Achsen (m), Brüstung (m), Läden
+TYP = {   # i: [name, b, h, achse, bruestung, laeden_standard, sockel_h, sockel_farbe, rand]
+  'alt':       [0, 0.95, 1.45, 2.05, 0.85, 1, 0.6, '#a39f96', 0.9],
+  'zwischen':  [1, 1.10, 1.40, 2.55, 0.85, 1, 0.5, '#b3b0a8', 1.0],
+  'nachkrieg': [2, 1.40, 1.35, 3.00, 0.90, 0, 0.35, '#b9b7b1', 1.0],
+  'neu':       [3, 1.60, 1.50, 3.30, 0.80, 0, 0.2, '#9c9c9a', 1.0],
+  'gross':     [4, 2.10, 1.75, 3.20, 0.80, 0, 0.3, '#9c9c9a', 1.0],
+  'scheune':   [5, 0.60, 0.60, 4.50, 1.40, 0, 0.5, '#9e9a90', 1.5],
+}
+def bauzeit(r):
+    j = int(r['GBAUJ']) if r['GBAUJ'].isdigit() else 0
+    if j == 1923: return 0                                                              # 355 Gebäude der Gemeinde mit genau 1923 (GBAUP 8012): Platzhalter, Bauzeit unbekannt
+    if not j:
+        p = int(r['GBAUP']) if r['GBAUP'].isdigit() else 0
+        j = {8011: 1900, 8012: 1930, 8013: 1955, 8014: 1965, 8015: 1975, 8016: 1983, 8017: 1988, 8018: 1993, 8019: 1998, 8020: 2003, 8021: 2008, 8022: 2013, 8023: 2018, 8024: 2022}.get(p, 0)
+    return j
+def gebtyp(r, bi, bg=None):
+    kl = int(r['GKLAS']) if r and r['GKLAS'].isdigit() else 0; j = bauzeit(r) if r else 0; g = bi['gattung'] if bi else ''
+    if bg and (not j or j < 1946) and kl not in (1271, 1252, 1242) and not re.search(r'Scheune|Speicher|Ofenhaus', g): return 'alt'   # Baugruppe des Bauinventars (Ortsbild): Altbau
+    if kl in (1271, 1252) or re.search(r'Scheune|Speicher|Ofenhaus|Stall|Schopf', g): return 'scheune'
+    if kl in (1220, 1263, 1230, 1251, 1264, 1265, 1241) and j >= 1950: return 'gross'
+    if bi and bi['bew'] >= 2 and (not j or j < 1946): return 'alt'
+    if not j: return 'zwischen'
+    return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
+ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG = 1, 2, 4, 8
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512}
+pilot_waende = [h['wand'] for h in PILOT['haeuser']]
+# Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
+SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
+          ('Fläcke', '20'): ['Trattoria Sonne', '#b0272b', 'serif-italic', 'Panorama Nordseite, beromuenster.ch; Michel News 4.4.2025'],
+          ('Fläcke', '3'): ['Rosengarten', '#8e2f2a', 'serif', 'Commons «Luzernerstrasse-Brücke über die Wyna» 2.6.2020; stil/orte/beromuenster.json']}
+SCHILD_EGID = {int(e['EGID']): v[:3] for (st, nr), v in SCHILD.items() for lst in EIN.values() for e in lst if e['STRNAME'] == st and e['DEINR'] == nr and e['DPLZNAME'] == 'Beromünster'}
+BG = collections.defaultdict(collections.Counter)
+HAEUSER = collections.defaultdict(list); BIL = collections.defaultdict(collections.Counter); QUART = collections.defaultdict(collections.Counter); BEISPIEL = []
+for b in IM:
+    eg = b['egid']; r = GEB.get(eg); bi = BI_EGID.get(eg)
+    if not bi:
+        for j in bi_tree.query(Point(b['cx'], b['cz'])):
+            if BINV[j]['pg'].contains(Point(b['cx'], b['cz'])): bi = BINV[j]; break
+    teil = ortsteil(eg) if eg else None
+    if not teil: d, j = gpt_tree.query((b['cx'], b['cz'])); teil = ortsteil(GPT_E[j]) or 'Weiler'
+    kl = int(r['GKLAS']) if r and r['GKLAS'].isdigit() else 0
+    BIL[teil]['Spielgebäude'] += 1
+    if kl == 1272 or (bi and re.search(r'Kirche|Kapelle', bi['gattung'])):   # Kirchen und Kapellen: eigene Darstellung bleibt
+        BIL[teil]['Kirche/Kapelle (unverändert)'] += 1; continue
+    area = b['P'].area
+    if area < 12: BIL[teil]['Kleinbau < 12 m² (unverändert)'] += 1; continue
+    bg = baugruppe(b['cx'], b['cz'])
+    typ = 'scheune' if b['ty'] == 7 and not (r and r['GKLAS'].isdigit() and int(r['GKLAS']) < 1270) else gebtyp(r, bi, bg); T_ = TYP[typ]; beleg = BELEG['geometrie']
+    if eg: beleg |= BELEG['egid']
+    gs = int(r['GASTW']) if r and r['GASTW'].isdigit() and int(r['GASTW']) > 0 else 0
+    if gs: beleg |= BELEG['geschosse']
+    if r and bauzeit(r): beleg |= BELEG['bauzeit']
+    if kl: beleg |= BELEG['nutzung']
+    if bi or bg: beleg |= BELEG['bauinventar']
+    gkat = int(r['GKAT']) if r and r['GKAT'].isdigit() else 0
+    gewerbe = kl in (1230, 1231)                                                         # Laden/Restaurant im Erdgeschoss nur bei Handel und Gastronomie (GWR), an der Eingangswand
+    # Foto-Farben: Wahrzeichen im Grundriss
+    lm = next((w for w in LM if b['P'].buffer(1.5).contains(Point(w['gx'], w['gz']))), None)
+    if lm: beleg |= BELEG['farbe_foto']
+    if lm and lm.get('sockel'): beleg |= BELEG['eg_farbe_foto']
+    V = b['V']; ein = [game(float(e['DKODE']), float(e['DKODN'])) for e in EIN.get(eg, [])]
+    if ein: beleg |= BELEG['eingang']
+    # Wände
+    andere = [IM[j]['P'].buffer(-.15) for j in fp_tree.query(b['P'].buffer(1)) if IM[j] is not b]
+    walls = []; tueren = 0
+    eave_ref = V[:, 1].min()
+    for ei, (a, c) in enumerate(b['E']):
+        ax, ay, az = V[a]; qx, qy, qz = V[c]; L = math.hypot(qx - ax, qz - az)
+        if L < 1.6: continue
+        if any(math.hypot(ax - w[0], az - w[1]) < .4 and math.hypot(qx - w[2], qz - w[3]) < .4 for w in pilot_waende): continue   # Pilotfassade
+        nx, nz = -(qz - az) / L, (qx - ax) / L; mx, mz = (ax + qx) / 2, (az + qz) / 2; fl = 0      # Aussennormale wie im Spiel (b3Build): die Kanten von swissBUILDINGS3D sind richtig umlaufend
+        if sum(1 for t_ in (.25, .5, .75) if any(o.contains(Point(ax + (qx - ax) * t_ + nx * .6, az + (qz - az) * t_ + nz * .6)) for o in andere)) >= 2: walls.append([ei, fl | ROLLE_BRAND]); continue   # Brandmauer
+        top = min(ay, qy) - b['gr']                                                     # Traufhöhe über Gelände (GELAENDEPUNKT)
+        if top < 2.2: continue
+        fh = 3.6 if typ == 'gross' else 2.75 if typ in ('alt', 'nachkrieg') else 2.85
+        n_unter = max(1, min(gs or 9, int((top - .3) / (2.45 if typ == 'alt' else 2.55))))
+        if gs and n_unter > gs: n_unter = gs
+        fh = max(2.45, min(4.2, (top - .35) / n_unter)) if n_unter else fh
+        if typ == 'scheune': n_unter = 1; fh = min(top, 4)
+        rand = T_[8]; nA = max(1, int((L - 2 * rand) / T_[3]) + 1) if L >= T_[1] + 2 * .45 else 0
+        walls.append([ei, fl, nA, round(rand, 1), n_unter, round(fh, 2), []])
+    # Türen an den GWR-Eingängen (Lage belegt): jeder Eingang an die nächste Aussenwand, höchstens 3 m entfernt
+    for ex, ez in ein:
+        best = None
+        for w in walls:
+            if len(w) < 3: continue
+            a, c = b['E'][w[0]]; ax, az, qx, qz = V[a][0], V[a][2], V[c][0], V[c][2]; L = math.hypot(qx - ax, qz - az); ux, uz = (qx - ax) / L, (qz - az) / L
+            s_ = (ex - ax) * ux + (ez - az) * uz; d_ = LineString([(ax, az), (qx, qz)]).distance(Point(ex, ez))
+            if -.3 <= s_ <= L + .3 and d_ < 3 and (best is None or d_ < best[0]): best = (d_, w, min(max(s_, .65), L - .65))
+        if best: best[1][6].append(round(best[2], 1)); best[1][1] |= ROLLE_EINGANG; tueren += 1
+    for w in walls:
+        if len(w) > 2 and gewerbe and typ != 'scheune' and w[1] & ROLLE_EINGANG: w[1] |= ROLLE_LADEN
+    if not any(len(w) > 2 and w[2] for w in walls): BIL[teil]['ohne fenstertaugliche Wand'] += 1; continue
+    farbe = [lm.get('wand'), lm.get('laeden'), lm.get('sockel')] if lm else [None, None, None]
+    laeden = T_[5] if not (lm and lm.get('laeden') is None and lm.get('fassade') not in ('putz', 'altstadt_laeden')) else 0
+    if lm and lm.get('laeden'): laeden = 1
+    rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
+    if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
+    HAEUSER[b['r']].append(rec)
+    BIL[teil]['verbessert'] += 1; BIL[teil]['Türen an GWR-Eingängen'] += tueren
+    for k_, m_ in BELEG.items():
+        if beleg & m_: BIL[teil]['beleg: ' + k_] += 1
+    if teil == 'Beromünster':
+        BG[bg or 'übriger Ort und Wohnquartiere']['verbessert'] += 1
+        st = collections.Counter(e['STRNAME'] for e in EIN.get(eg, [])).most_common(1); QUART[st[0][0] if st else '(ohne Adresse)']['verbessert'] += 1
+# Detailfassaden (Pilot)
+for h in PILOT['haeuser']: BIL['Beromünster']['Detailfassade nach Foto'] += 1
+bil = {'stand': {'gwr': GWR_STAND, 'bauinventar': BI_STAND, 'swissbuildings3d': {k: v.get('item') for k, v in man.items()}}, 'abgleich': dict(stat),
+       'ortsteile': {k: dict(v) for k, v in BIL.items()}, 'gwr_gebaeude': dict(collections.Counter(ortsteil(e) or 'ohne Eingang' for e, r in GEB.items() if r['GSTAT'] == '1004')),
+       'beromuenster_baugruppen': {k: dict(v) for k, v in BG.items()}, 'beromuenster_strassen': {k: v['verbessert'] for k, v in sorted(QUART.items(), key=lambda kv: -kv[1]['verbessert'])}}
+os.makedirs(os.path.join(ROOT, 'ort'), exist_ok=True)
+out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
+       'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
+       'typen': {k: v[:6] for k, v in TYP.items()}, 'beleg': BELEG,
+       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände]; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]',
+       'haeuser': HAEUSER}
+s = json.dumps(out, ensure_ascii=False, separators=(',', ':')); open(os.path.join(ROOT, 'ort', 'beromuenster.json'), 'w', encoding='utf-8').write(s)
+json.dump(bil, open(os.path.join(ROOT, 'ort', 'bilanz.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('geschrieben: ort/beromuenster.json', len(s) // 1024, 'KB |', {k: v.get('verbessert', 0) for k, v in BIL.items()})
+print(json.dumps(bil['ortsteile'], ensure_ascii=False, indent=1))

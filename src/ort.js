@@ -1,0 +1,92 @@
+/* ============================================================ Beromünster LU: Fassaden aus Daten (ort/beromuenster.json, pipeline/beromuenster.py)
+   Je Gebäude der Gemeinde: Geschosse, Bauzeit und Nutzung (GWR), Schutzstatus (Bauinventar LU), Türen an den GWR-Eingängen, Farben aus Fotos (stil/orte).
+   Die Wand ist schlicht verputzt bzw. aus Holz; Fenster, Läden, Türen, Schaufenster, Tore und Sockel sind eigene Flächen aus einem Atlas mit 16 Bauteilen.
+   Form und Dach bleiben aus swissBUILDINGS3D. Fehlt die Datei, bleibt alles wie bisher. Herkunft je Merkmal: ort/QUELLEN.md */
+let ORT = null;
+const ortBereit = (typeof fetch === 'function' ? fetch('ort/beromuenster.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
+  ORT = d && d.v === 1 ? d : null; if (!ORT) return null; ORT.idx = new Map(); ORT.typname = {}; for (const [k, v] of Object.entries(ORT.typen)) ORT.typname[v[0]] = k;
+  for (const [rk, list] of Object.entries(ORT.haeuser)) { const m = new Map(); for (const h of list) { h.wm = new Map(h[13].map(w => [w[0], w])); m.set(h[0], h); } ORT.idx.set(rk, m); }
+  if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3 && ORT.idx.has(R.ix + '_' + R.iz)) for (const C of R.b3.ch) if (C.ms) C.lod = 0;   // schon gebaute Kacheln neu bauen
+  return ORT; });
+// Plan zu einem Gebäude: gleicher Offset in der Regionsdatei und gleiche Lage wie beim Import
+function ortHaus(R, p0, U) { const m = ORT.idx.get(R.ix + '_' + R.iz), h = m && m.get(p0); if (!h) return null;
+  return U[p0 + 6] + U[p0 + 7] * 65536 - 100000 === h[1] && U[p0 + 8] + U[p0 + 9] * 65536 - 100000 === h[2] ? h : null; }   // Plan nur, wenn das Gebäude in den Regionsdaten noch dasselbe ist
+// ---------- Atlas: 8 x 2 Bauteile zu 256 px, darunter dieselben mit leuchtenden Scheiben (Nacht). Alpha 255 = nimmt die Farbe der Fläche an (Läden, Türblatt, Tor, Ladenschild)
+const ORT_TEIL = {   // [Zelle, Breite m, Höhe m]
+  alt_l: [0, 2.0, 1.62], alt: [1, 1.25, 1.75], zw_l: [2, 2.3, 1.55], zw: [3, 1.32, 1.55], nach: [4, 1.52, 1.68], neu: [5, 1.72, 1.62], gross: [6, 2.22, 1.85], stall: [7, .78, .78],
+  tuer_alt: [8, 1.35, 2.55], tuer_neu: [9, 1.3, 2.3], laden: [10, 2.1, 2.25], tor: [11, 3.0, 3.0], garage: [12, 2.6, 2.3], tuer_laden: [13, 1.3, 2.45], keller: [14, .8, .45], giebel: [15, .9, 1.05] };
+let _ortMat = null; const _ortWand = [null, null];
+function ortAtlas() { if (_ortMat) return _ortMat;
+  const Z = 256, mk = () => { const c = document.createElement('canvas'); c.width = Z * 8; c.height = Z * 4; return c; }, cv = mk(), cm = mk(), ce = mk(), g = cv.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d');
+  e.fillStyle = '#000'; e.fillRect(0, 0, ce.width, ce.height); ORT.uv = {};
+  for (const [k, [i, W, Hh]] of Object.entries(ORT_TEIL)) { const s = 240 / Math.max(W, Hh), cx = (i % 8) * Z + (Z - W * s) / 2, cy = Math.floor(i / 8) * Z + (Z - Hh * s) / 2;
+    ORT.uv[k] = [cx / cv.width, 1 - (cy + Hh * s) / cv.height, (cx + W * s) / cv.width, 1 - cy / cv.height];
+    const X = u => cx + u * s, Y = y => cy + (Hh - y) * s;
+    const R = (u0, y0, u1, y1, c, tint) => { g.fillStyle = c; g.fillRect(X(u0), Y(y1), (u1 - u0) * s, (y1 - y0) * s); m.fillStyle = tint ? '#fff' : '#000'; m.fillRect(X(u0), Y(y1), (u1 - u0) * s, (y1 - y0) * s); };
+    const L = (u0, y0, u1, y1, w, c) => { g.strokeStyle = c; g.lineWidth = Math.max(1, w * s); g.beginPath(); g.moveTo(X(u0), Y(y0)); g.lineTo(X(u1), Y(y1)); g.stroke(); };
+    const glas = (u0, y0, u1, y1, rahmen, fw, sc, sr, lit) => { R(u0, y0, u1, y1, rahmen); const a = u0 + fw, b = u1 - fw, c0 = y0 + fw, c1 = y1 - fw; R(a, c0, b, c1, '#2b353c');
+      const gr = g.createLinearGradient(X(a), Y(c1), X(b), Y(c0)); gr.addColorStop(0, 'rgba(190,214,232,.55)'); gr.addColorStop(.5, 'rgba(190,214,232,.08)'); gr.addColorStop(1, 'rgba(255,255,255,.12)'); g.fillStyle = gr; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s);
+      for (let q = 1; q < sc; q++) L(a + (b - a) * q / sc, c0, a + (b - a) * q / sc, c1, q * 2 === sc ? fw * .9 : .025, rahmen); for (let q = 1; q < sr; q++) L(a, c0 + (c1 - c0) * q / sr, b, c0 + (c1 - c0) * q / sr, .025, rahmen);
+      if (lit) { e.fillStyle = lit; e.fillRect(X(a), Y(c1) + Z * 2, (b - a) * s, (c1 - c0) * s); } };
+    const laden = (u0, y0, u1, y1) => { R(u0, y0, u1, y1, '#e6e6e6', true); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.5; g.strokeRect(X(u0) + 1, Y(y1) + 1, (u1 - u0) * s - 2, (y1 - y0) * s - 2);
+      for (let y = y0 + .07; y < y1 - .05; y += .055) L(u0 + .05, y, u1 - .05, y, .014, 'rgba(60,60,60,.45)'); L(u0 + .03, (y0 + y1) / 2, u1 - .03, (y0 + y1) / 2, .03, 'rgba(0,0,0,.3)'); };
+    const bank = (u0, u1, y, c) => R(u0, y - .07, u1, y, c || '#b9b6b0');
+    if (k === 'alt_l' || k === 'zw_l') { const wb = k === 'alt_l' ? .95 : 1.1, wh = k === 'alt_l' ? 1.45 : 1.4, sb = (W - wb) / 2 - .02, y0 = .1; laden(0, y0, sb, y0 + wh); laden(W - sb, y0, W, y0 + wh); glas(sb + .02, y0, W - sb - .02, y0 + wh, '#f2f0ea', .06, 4, 3, '#ffd9a0'); bank(sb - .02, W - sb + .02, y0); }
+    else if (k === 'alt' || k === 'zw') { const fr = .13; R(0, .1, W, Hh, '#c9c5bc'); glas(fr, .1 + fr * .6, W - fr, Hh - fr, '#f2f0ea', .06, 4, 3, '#ffd9a0'); bank(0, W, .1); }
+    else if (k === 'nach') { R(0, .1, W, Hh, '#d6d3cc'); glas(.06, .12, W - .06, Hh - .26, '#eeeeea', .055, 2, 1, '#ffe2b8'); R(.06, Hh - .26, W - .06, Hh - .05, '#9a9a96'); R(.1, Hh - .7, W - .1, Hh - .3, '#bdbab4'); for (let y = Hh - .7; y < Hh - .3; y += .05) L(.1, y, W - .1, y, .01, 'rgba(0,0,0,.25)'); bank(0, W, .12, '#8f8f8c'); }
+    else if (k === 'neu') { glas(.06, .12, W - .06, Hh - .2, '#4a4f53', .06, 2, 1, '#ffe2b8'); R(.06, Hh - .2, W - .06, Hh - .04, '#55595c'); bank(0, W, .12, '#7d7f80'); }
+    else if (k === 'gross') { glas(.05, .1, W - .05, Hh - .05, '#5a5f63', .06, 3, 1, '#fff0d0'); bank(0, W, .1, '#8a8c8d'); }
+    else if (k === 'stall') { R(0, 0, W, Hh, '#6e5238'); glas(.08, .08, W - .08, Hh - .08, '#8a6a48', .05, 2, 2, null); }
+    else if (k === 'tuer_alt') { R(0, 0, W, Hh, '#b9b4aa'); R(.15, 0, W - .15, 2.15, '#e6e6e6', true); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (const [y0, y1] of [[.15, 1.0], [1.15, 2.0]]) for (const [a, b] of [[.25, W / 2 - .06], [W / 2 + .06, W - .25]]) g.strokeRect(X(a), Y(y1), (b - a) * s, (y1 - y0) * s);
+      L(W / 2, 0, W / 2, 2.15, .02, 'rgba(0,0,0,.4)'); R(.15, 2.15, W - .15, 2.2, '#9c9890'); glas(.15, 2.2, W - .15, Hh - .12, '#ece9e2', .04, 3, 1, '#ffd49a'); }
+    else if (k === 'tuer_neu') { R(0, 0, W, Hh, '#8d9092'); glas(.08, 0, W * .66, Hh - .08, '#5c6164', .05, 1, 1, '#ffe7c0'); R(W * .66, 0, W - .08, Hh - .08, '#e6e6e6', true); R(W * .66 + .05, 1.0, W * .66 + .08, 1.25, '#3a3a3a'); }
+    else if (k === 'laden' || k === 'tuer_laden') { R(0, 0, W, Hh, '#6a6e72'); glas(.07, k === 'laden' ? .45 : 0, W - .07, Hh - .3, '#5d6266', .05, k === 'laden' ? 2 : 1, 1, '#ffe6b5'); R(.05, Hh - .28, W - .05, Hh - .04, '#e6e6e6', true);
+      g.fillStyle = 'rgba(255,240,210,.18)'; if (k === 'laden') for (let q = 0; q < 3; q++) g.fillRect(X(.15), Y(.65 + q * .45), (W - .3) * s, 3); }
+    else if (k === 'tor') { R(0, 0, W, Hh, '#e6e6e6', true); for (let u = .14; u < W; u += .14) L(u, 0, u, Hh, .012, 'rgba(0,0,0,.3)'); L(W / 2, 0, W / 2, Hh, .03, 'rgba(0,0,0,.45)'); L(0, Hh - .05, W, Hh - .05, .08, 'rgba(0,0,0,.35)'); for (const sg of [0, 1]) L(.2 + sg * W / 2, .3, W / 2 - .2 + sg * W / 2, Hh - .4, .05, 'rgba(0,0,0,.22)'); }
+    else if (k === 'garage') { R(0, 0, W, Hh, '#9a9c9c'); R(.1, 0, W - .1, Hh - .1, '#e6e6e6', true); for (let y = .45; y < Hh - .1; y += .45) L(.1, y, W - .1, y, .02, 'rgba(0,0,0,.3)'); }
+    else if (k === 'keller') { R(0, 0, W, Hh, '#9e9a92'); glas(.06, .06, W - .06, Hh - .06, '#7b7b78', .03, 2, 1, null); }
+    else if (k === 'giebel') { glas(.12, .1, W - .12, Hh - .05, '#f2f0ea', .05, 2, 2, '#ffd9a0'); bank(.08, W - .08, .1); } }
+  // Maske in den Alphakanal: gezeichnet und eingefärbt 255, gezeichnet fest 128, leer 0 (alphaTest)
+  const im = g.getImageData(0, 0, cv.width, Z * 2), mm = m.getImageData(0, 0, cv.width, Z * 2).data, D = im.data; for (let p = 0; p < D.length; p += 4) if (D[p + 3]) D[p + 3] = mm[p] > 127 ? 255 : 128; g.putImageData(im, 0, 0);
+  g.putImageData(im, 0, Z * 2);                                                                     // untere Hälfte: gleiche Bauteile, Leuchtbild nur dort
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.premultiplyAlpha = false; const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace;
+  _ortMat = stilMaterial(map, em); _ortMat.alphaTest = .02; return _ortMat; }
+// schlichte Wand: Verputz (0) oder Holzschalung (1), Farbe aus den Ecken
+function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ortWand[i];
+  const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); const im = g.getImageData(0, 0, w, h), D = im.data; for (let p = 0, j = 0; p < D.length; p += 4, j++) { const n = (h2(j % w + 3, (j / w | 0) + 77) - .5) * 14 + (h2((j % w >> 4) + 9, (j / w | 0) >> 4) - .5) * 6; D[p] += n; D[p + 1] += n; D[p + 2] += n; } g.putImageData(im, 0, 0);
+    if (holz) for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(60,40,20,.35)'; g.fillRect(x, 0, 2, h); g.fillStyle = `rgba(${h2(x, 3) < .5 ? '0,0,0' : '255,240,220'},${(h2(x, 5) * .08).toFixed(3)})`; g.fillRect(x + 2, 0, 14, h); } }, true);
+  const mat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); _ortWand[i] = mat; return mat; }
+const _oc = new THREE.Color();
+function ortRGB(hx, sd) { _oc.set(hx); return [Math.min(255, _oc.r * sd * 255) | 0, Math.min(255, _oc.g * sd * 255) | 0, Math.min(255, _oc.b * sd * 255) | 0]; }
+// Wand w eines geplanten Hauses h: schlichte Wand nach o (pos, nor, uv, col, idx), Bauteile nach t (Atlas). base = Erdgeschossboden (m ü. M.)
+function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
+  if (!ORT.uv) ortAtlas(); const len = Math.hypot(qx - ax, qz - az); if (len < .05) return; const ux = (qx - ax) / len, uz = (qz - az) / len, flip = !!(w && w[1] & 2), sg = flip ? -1 : 1, nx = -uz * sg, nz = ux * sg, n1 = nx * 127 | 0, n3 = nz * 127 | 0;
+  const P = (s, d) => [ax + ux * s + nx * d, az + uz * s + nz * d];
+  const quad = (O, A, B, C, D, uvs, c) => { const kk = O.pos.length / 3; O.pos.push(...A, ...B, ...C, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n1, 0, n3); O.col.push(c[0], c[1], c[2]); } O.uv.push(...uvs); if (flip) O.idx.push(kk, kk + 2, kk + 1, kk, kk + 3, kk + 2); else O.idx.push(kk, kk + 1, kk + 2, kk, kk + 2, kk + 3); };
+  quad(o, [ax, bot, az], [qx, bot, qz], [qx, yb, qz], [ax, ya, az], [0, bot / 3, len / 3, bot / 3, len / 3, yb / 3, 0, ya / 3], col.w);
+  if (!w || w[1] & 1 || w.length < 3) return;                                                       // Brandmauer oder ohne Plan: keine Öffnungen
+  const typ = ORT.typname[h[4]], T = ORT.typen[typ], brust = T[4], nU = w[4], fh = w[5], nA = w[2], rand = w[3], tueren = w[6] || [], scheune = typ === 'scheune';
+  // Sockel (bzw. farbiges Erdgeschoss aus Fotos) als Streifen knapp vor der Wand
+  const sockelH = col.gf ? Math.min(fh, 4) - .05 : h[8];
+  if (sockelH > .05) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
+  const teil = (name, s, y0, d, c, lit) => { const [, W, Hh] = ORT_TEIL[name], uv = ORT.uv[name], v0 = lit ? uv[1] - .5 : uv[1], v1 = lit ? uv[3] - .5 : uv[3], [x0, z0] = P(s - W / 2, d), [x1, z1] = P(s + W / 2, d), y = base + y0;
+    quad(t, [x0, y, z0], [x1, y, z1], [x1, y + Hh, z1], [x0, y + Hh, z0], [uv[0], v0, uv[2], v0, uv[2], v1, uv[0], v1], c); };
+  const axes = []; if (nA) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }
+  const name = scheune ? 'stall' : typ === 'alt' ? (h[5] ? 'alt_l' : 'alt') : typ === 'zwischen' ? (h[5] ? 'zw_l' : 'zw') : typ === 'nachkrieg' ? 'nach' : typ === 'neu' ? 'neu' : 'gross', TW_ = ORT_TEIL[name][1], TH_ = ORT_TEIL[name][2];
+  const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb);
+  for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;
+    for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - TW_ / 2 < .08 || s + TW_ / 2 > len - .08) continue; const lit = h2(seed + i * 7, r * 13) < .22;
+      if (r === 0 && w[1] & 4) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss
+      if (r === 0 && !frei(s, TW_ / 2 + .75)) continue;                                                 // Platz für die Tür
+      teil(name, s, y0, .03, col.sh, lit); } }
+  // Schriftzug nach Foto (h[14]): mittig an der Eingangswand über dem Erdgeschoss
+  if (h[14] && w[1] & 8 && col.os && !col.sd) { col.sd = true; const [txt, farbe, font] = h[14], Hs = .5, Ws = Math.min(len * .8, txt.length * Hs * (font === 'serif' ? .62 : .5)), key = JSON.stringify(h[14]); let O = col.os.get(key); if (!O) col.os.set(key, O = { pos: [], nor: [], uv: [], col: [], idx: [] });
+    const [x0, z0] = P(len / 2 - Ws / 2, .04), [x1, z1] = P(len / 2 + Ws / 2, .04), y0 = base + Math.min(fh, 4) - .02; quad(O, [x0, y0, z0], [x1, y0, z1], [x1, y0 + Hs, z1], [x0, y0 + Hs, z0], [0, 0, 1, 0, 1, 1, 0, 1], [255, 255, 255]); }
+  for (const u of tueren) { const tn = scheune ? 'tor' : w[1] & 4 ? 'tuer_laden' : typ === 'alt' || typ === 'zwischen' ? 'tuer_alt' : 'tuer_neu', [, W] = ORT_TEIL[tn]; if (u - W / 2 < 0 || u + W / 2 > len) continue; teil(tn, u, 0, .035, scheune ? col.w : col.t, false); }
+}
+// Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
+const _ortSchild = new Map();
+function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');
+  g.font = `${font === 'serif-italic' ? 'italic 600' : '600'} 96px ${font.startsWith('serif') ? "Georgia,'Times New Roman',serif" : 'Arial,sans-serif'}`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(txt).width, k = Math.min(1, 1000 / w);
+  g.setTransform(k, 0, 0, 1, 512 * (1 - k), 0); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillText(txt, 514, 68); g.fillStyle = farbe; g.fillText(txt, 512, 66);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m = new THREE.MeshLambertMaterial({ map: t, alphaTest: .35 }); _ortSchild.set(key, m); return m; }

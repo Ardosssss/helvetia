@@ -210,6 +210,7 @@ def bauzeit(r):
     return j
 def gebtyp(r, bi, bg=None):
     kl = int(r['GKLAS']) if r and r['GKLAS'].isdigit() else 0; j = bauzeit(r) if r else 0; g = bi['gattung'] if bi else ''
+    if 1100 <= kl < 1200: g = ''                                                         # Wohngebäude laut GWR: Inventarobjekt kann ein ganzer Hof mit Scheune sein
     if bg and (not j or j < 1946) and kl not in (1271, 1252, 1242) and not re.search(r'Scheune|Speicher|Ofenhaus', g): return 'alt'   # Baugruppe des Bauinventars (Ortsbild): Altbau
     if kl in (1271, 1252) or re.search(r'Scheune|Speicher|Ofenhaus|Stall|Schopf', g): return 'scheune'
     if kl in (1220, 1263, 1230, 1251, 1264, 1265, 1241) and j >= 1950: return 'gross'

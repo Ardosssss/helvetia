@@ -51,6 +51,7 @@ Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren
   - aus GWR-Bauzeit, Gebäudeklasse und Bauinventar;
   - innerhalb einer Baugruppe des Bauinventars (Flecken, Stift, Oberdorf, Bahnhof) bei Bauzeit vor 1946 der Typ «alt»;
   - Typen: alt, zwischen, nachkrieg, neu, gross, scheune.
+  - Wohngebäude (GKLAS 11xx) werden nie als Scheune eingestuft, auch wenn das Inventarobjekt einen ganzen Hof mit Scheune beschreibt.
   - Masse, Achsabstand und Brüstung sind typische Werte je Typ und nicht gemessen.
 - **Geschosse:** GWR-Anzahl (GASTW) bis zur Traufe, sonst aus der Traufhöhe.
 - **Brandmauern:** Wände, an die ein Nachbar direkt anstösst, bekommen keine Fenster.

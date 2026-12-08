@@ -281,6 +281,7 @@ function frame(now) {
   if (started) { let ok = dist; for (let i = 1; i <= 8; i++) { const t = dist * i / 8, qx = camT.x + sx * t, qz = camT.z + sz * t, qy = camT.y + sy * t; if (collide(qx, qz, .45, qy) || H(qx, qz) > qy - .3) { ok = Math.max(1.2, dist * (i - 1) / 8); break; } } dist = ok; }
   const cx = camT.x + sx * dist, cz = camT.z + sz * dist; let cy = camT.y + sy * dist;
   cy = Math.max(cy, Math.max(H(cx, cz), waterLevel(cx, cz)) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
+  if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
   updEnv(camT);
   if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } }
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }

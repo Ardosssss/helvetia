@@ -185,8 +185,13 @@ Der einzige Spielplatz in Gunzwil liegt beim Schulhaus (Grasweg 10). Er ist klei
 - **Gunzwil:** In OSM ist nur der kleine Spielplatz beim Schulhaus (Grasweg 10) erfasst. Weitere öffentliche Spielplätze in Gunzwil sind weder in OSM noch auf der Gemeindewebsite verzeichnet.
 - **Fotos:** Für echte Geräte bräuchte es eigene oder freigegebene Fotos der Spielplätze.
 - **Balkone:** Ob ein Haus Balkone hat, wie viele und mit welchen Möbeln, ist nicht belegt.
+  - swissBUILDINGS3D 3.0 enthält keine Balkone. Eine Kachel (1130-13) hat nur Dach-, Wand- und Bodenflächen, keine Gebäudeinstallationen.
+  - Im Oberflächenmodell zeigt sich eine Balkonplatte vor der Wand bei 1 von 2979 geprüften Wänden (Häuser ab 1960, Traufe ab 5 m). Balkone liegen dort innerhalb des Dachumrisses.
+  - Deshalb bleiben Lage und Möbel genähert.
 - **Gartenpflanzen unter 0,7 m:** Blumenbeete und Rabatten sind nicht erfasst.
-- **Baum- und Strauchart:** Sie ist unbekannt. Nur die Farbe stammt aus dem Luftbild.
+- **Baum- und Strauchart:** Sie ist unbekannt. Form, Breite und Farbe stammen aus den Daten.
+  - Der kantonale Datensatz «Einzelbäume» (Kanton Luzern, opendata.swiss, Geodatenshop EINZBAUM_DS) enthält Standort, Höhe und Kronendurchmesser, aber keine Baumart. Das sind dieselben Grössen, die die Pipeline selbst aus swissSURFACE3D misst.
+  - Ein offener Baumkataster mit Arten für Beromünster ist nicht bekannt.
 
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 

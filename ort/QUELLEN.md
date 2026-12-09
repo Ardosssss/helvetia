@@ -445,6 +445,21 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
   - Beim fernen Aufbau galten die Kollisionswände der Dachkante. Jetzt gilt in jeder Detailstufe der Grundriss.
 - **Abweichung von der Fahrbahnachse:** 4,78 m auf dem Desktop bei 2,8 Bildern/s. Kollisionen gab es keine. Bei so wenigen Bildern pro Sekunde lenkt das Testprogramm grob nach.
 
+### Tests mit Nebenbauten und Solarmodulen (9.12.2026)
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Kollisionen | 0 | 0 |
+| Prüfwände blockiert, davor frei | 9 von 9 | 9 von 9 |
+| doppelte Geometrie | keine | keine |
+| Seitenfehler | 0 | 0 |
+| Dreiecke an der Fläcke | 470 000 | 252 000 |
+
+- **Bildrate:** Die Testmaschine wurde vor diesem Lauf neu gestartet und ist langsamer: 1,5 Bilder/s auf dem Desktop, 6,4 auf dem Handy.
+  - Gegenprobe auf derselben Maschine (`fpsab.js`, je 15 s, Kamera fest): Fläcke 1,40 (alt) zu 1,42 (neu), Chappelhof 1,83 zu 1,81 Bilder/s. Die Änderungen kosten also keine messbare Bildrate.
+- **Gehprobe Desktop:** Bei 1,5 Bildern/s erreicht die Figur in 20 s nicht jede Wand. Sie steht 0,42 bis 0,91 m davor. Auf dem Handy steht sie überall bei 0,42 m.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

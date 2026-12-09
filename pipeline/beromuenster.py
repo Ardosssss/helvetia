@@ -451,13 +451,21 @@ def haustechnik(b, r, walls, EW, VW, bauj, eg=None):
     if not r and not gem: return [], 0
     g = lambda k: (r.get(k) if r else '') or ''
     out = []; kamine = []; n_gem = 0
+    def _kamine():
+        k_ = []
+        if g('GWAERZH1') in ('7430', '7431', '7436') and g('GENH1') in BRENN: k_.append(g('GENH1'))
+        elif g('GWAERZW1') == '7630' and g('GENW1') in BRENN: k_.append(g('GENW1'))
+        if g('GWAERZH2') in ('7430', '7431', '7436') and g('GENH2') in BRENN: k_.append(g('GENH2'))
+        return k_
+    if any(len(k) > 5 for k in gem):                                                       # ausserhalb der Fokusflächen: nur so viele Funde wie GWR-Feuerungen
+        gem = [k[:5] for k in gem][:len(_kamine())]
     if g('GWAERZH1') in ('7430', '7431', '7436') and g('GENH1') in BRENN: kamine.append(g('GENH1'))
     elif g('GWAERZW1') == '7630' and g('GENW1') in BRENN: kamine.append(g('GENW1'))
     if g('GWAERZH2') in ('7430', '7431', '7436') and g('GENH2') in BRENN: kamine.append(g('GENH2'))
     if gem:                                                                             # gemessene Kamine; Art nach GWR, Grösse und Höhe aus der Punktwolke
         tri, h, K = dach_profil(b)
         if len(tri):
-            for k, (x_, z_, ueber, ext, n_) in enumerate(gem[:4]):
+            for k, (x_, z_, ueber, ext, n_) in enumerate(gem[:4]):  # stärkste Funde zuerst
                 y = h(x_, z_)
                 if y is None or not np.isfinite(y): continue
                 en = kamine[k] if k < len(kamine) else ''

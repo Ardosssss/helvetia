@@ -21,7 +21,8 @@ Verfahren je Haus (Grundriss Feld 15 aus ort/beromuenster.json, Dachdreiecke aus
   python3 kamine_lidar.py --nur-gemeinde        übrige Häuser der Gemeinde: Gegenprobe im SWISSIMAGE 10 cm (COG-Ausschnitte, neuestes Jahr),
                                                 Neigung je Zelle 140 m, verlässlich bei deutlicher Spitze (guete >= 0,045, nicht am Suchrand),
                                                 sonst Median der verlässlichen Zellen im Umkreis von 600 m
-Ausgabe: data/beromuenster/kamine_lidar.json  {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]} in Spielkoordinaten
+Ausgabe: data/beromuenster/kamine_lidar.json  {EGID: [[x, z, Höhe über Dach, Grösse, Punkte(, 'g')], ...]} in Spielkoordinaten;
+'g' = ausserhalb der Fokusflächen (Sichtprüfung rund 70 % Kamine): nur Lage eines Kamins, den das GWR belegt
 """
 import os, sys, json, math, zlib
 import numpy as np
@@ -335,7 +336,7 @@ if __name__ == '__main__':
         st = gemeinde(H, FO); n_ = 0
         for v in st.values():
             for f in v['funde']:
-                if f.get('ok'): erg.setdefault(str(f['egid']), []).append([f['x'], f['z'], f['ueber'], f['ext'], f['n']]); n_ += 1
+                if f.get('ok'): erg.setdefault(str(f['egid']), []).append([f['x'], f['z'], f['ueber'], f['ext'], f['n'], 'g']); n_ += 1   # 'g': nur für Häuser mit Feuerung laut GWR
         print('Gemeinde ausserhalb der Fokusflächen: Erhebungen', sum(len(v['funde']) for v in st.values()), 'Kamine', n_)
     json.dump(erg, open(os.path.join(ROOT, 'data', 'beromuenster', 'kamine_lidar.json'), 'w'))
     print('Häuser mit gemessenem Kamin', len(erg), 'Kamine', sum(len(v) for v in erg.values()))

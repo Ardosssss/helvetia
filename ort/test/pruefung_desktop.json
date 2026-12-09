@@ -1,6 +1,6 @@
 {
  "ger": "desktop",
- "html": "index.html",
+ "html": "index_gb4.html",
  "auto": {
   "x": -2307.8,
   "z": -44029.2
@@ -8,12 +8,12 @@
  "fahrt": {
   "ziele": 2,
   "erreicht": 2,
-  "dauer_s": 244.488,
-  "weg_m": 290,
-  "vmax": 10.11,
-  "abAchseMax": 1.92,
+  "dauer_s": 298.763,
+  "weg_m": 294,
+  "vmax": 9.72,
+  "abAchseMax": 4.78,
   "kollisionsproben": 0,
-  "proben": 177,
+  "proben": 205,
   "spur": [
    [
     -2307.8,
@@ -34,94 +34,112 @@
     0
    ],
    [
-    -2352.6,
-    -44046.4,
-    7.98,
+    -2354,
+    -44047,
+    8.36,
     0
    ],
    [
-    -2369.1,
-    -44052.8,
-    7.77,
+    -2370,
+    -44053.1,
+    8.35,
     0
    ],
    [
-    -2385.6,
-    -44059.2,
-    9.48,
+    -2386.2,
+    -44059.4,
+    7.74,
     0.02
    ],
    [
-    -2401.7,
-    -44065.3,
-    9.04,
-    0.06
+    -2402.9,
+    -44065.8,
+    9.63,
+    0.07
    ],
    [
-    -2417.9,
-    -44071.9,
-    8.28,
-    0.22
+    -2419,
+    -44072.4,
+    8.84,
+    0.23
    ],
    [
-    -2431,
-    -44078.1,
-    7.03,
-    0.5
+    -2431.8,
+    -44079.5,
+    7.54,
+    0.36
    ],
    [
-    -2444.2,
-    -44087,
-    6.87,
-    0.14
-   ],
-   [
-    -2457.6,
-    -44095.7,
-    8.48,
-    0.47
-   ],
-   [
-    -2473.7,
-    -44098,
-    6.89,
-    0.43
-   ],
-   [
-    -2490.2,
-    -44095.5,
-    8.67,
-    0.24
-   ],
-   [
-    -2505.3,
-    -44091.2,
-    8.73,
-    0.13
-   ],
-   [
-    -2520.9,
-    -44087.1,
-    9.3,
-    1.14
-   ],
-   [
-    -2536.4,
-    -44080.8,
-    7.55,
-    0.13
-   ],
-   [
-    -2552.1,
-    -44075.6,
-    8.2,
-    0.05
-   ],
-   [
-    -2567.4,
-    -44070,
-    7.83,
+    -2445,
+    -44087.9,
+    7.47,
     0.48
+   ],
+   [
+    -2457.3,
+    -44094.9,
+    1.04,
+    0.95
+   ],
+   [
+    -2458,
+    -44093.7,
+    1.18,
+    2.36
+   ],
+   [
+    -2464.7,
+    -44094.3,
+    8.79,
+    4.13
+   ],
+   [
+    -2481.2,
+    -44097,
+    8.63,
+    0.87
+   ],
+   [
+    -2496.7,
+    -44093.4,
+    8.08,
+    0.53
+   ],
+   [
+    -2511.8,
+    -44088.5,
+    7.72,
+    0.4
+   ],
+   [
+    -2527.2,
+    -44083.6,
+    9.01,
+    0.12
+   ],
+   [
+    -2542.4,
+    -44079.1,
+    8.77,
+    0.38
+   ],
+   [
+    -2544.9,
+    -44080.2,
+    1.81,
+    1.18
+   ],
+   [
+    -2556,
+    -44075.3,
+    9.01,
+    1.01
+   ],
+   [
+    -2571.1,
+    -44069.7,
+    7.05,
+    0.36
    ]
   ],
   "strassen": [
@@ -129,118 +147,119 @@
    "Fläcke",
    "Aargauerstrasse"
   ],
-  "fps": 2.9,
+  "fps": 2.8,
   "frameMs": {
-   "median": 333.2,
-   "p95": 466.6
+   "median": 350,
+   "p95": 483.3
   }
  },
  "waende": [
   {
    "id": "Fläcke 18",
    "egid": 219731,
-   "laenge": 17.7,
-   "abstandFigur": 0.42,
+   "laenge": 18.2,
+   "abstandFigur": 0.53,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 643,
+   "rasterEinfach": 635,
    "rasterDoppelt": 0
   },
   {
    "id": "Fläcke 12",
    "egid": 219734,
-   "laenge": 7.6,
+   "laenge": 5.2,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 255,
+   "rasterEinfach": 215,
    "rasterDoppelt": 0
   },
   {
    "id": "Gärbigass 5",
    "egid": 219723,
-   "laenge": 15.9,
+   "laenge": 15.5,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 544,
+   "rasterEinfach": 589,
    "rasterDoppelt": 0
   },
   {
    "id": "Badgass 22",
    "egid": 219743,
-   "laenge": 12.8,
+   "laenge": 3.9,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 338,
+   "rasterEinfach": 119,
    "rasterDoppelt": 0
   },
   {
    "id": "Hirschenplatz 1",
    "egid": 219694,
-   "laenge": 20.8,
+   "laenge": 19.8,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 834,
+   "rasterEinfach": 880,
    "rasterDoppelt": 0
   },
   {
    "id": "Stift 22",
    "egid": 219678,
-   "laenge": 15.8,
+   "laenge": 14.7,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 552,
+   "rasterEinfach": 562,
    "rasterDoppelt": 0
   },
   {
    "id": "Bahnhofstrasse 10",
    "egid": 220044,
-   "laenge": 14.5,
+   "laenge": 3.6,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 493,
+   "rasterEinfach": 119,
    "rasterDoppelt": 0
   },
   {
    "id": "Hauptstrasse 19",
    "egid": 2066127,
-   "laenge": 28.7,
+   "laenge": 28.6,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 577,
+   "rasterEinfach": 684,
    "rasterDoppelt": 0
   },
   {
    "id": "Dorf 10",
    "egid": 226835,
-   "laenge": 14.4,
+   "laenge": 14.3,
    "abstandFigur": 0.42,
    "wandBlockiert": true,
    "vorFrei": true,
    "wandDreiecke": 2,
-   "rasterEinfach": 464,
+   "rasterEinfach": 522,
    "rasterDoppelt": 0
   }
  ],
  "render": {
-  "calls": 545,
-  "dreiecke": 464504,
+  "calls": 559,
+  "dreiecke": 492216,
   "texturen": 177,
-  "geometrien": 1642
+  "geometrien": 1538
  },
- "fehler": []
+ "fehler": [],
+ "hinweis": "Fahrt: Fassung ee041d6; Gehprobe, Geometrie und Zeichenaufwand: Fassung mit Stirnbrett 2 cm vor der Dachkante (NUR_WAENDE)"
 }

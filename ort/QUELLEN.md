@@ -394,6 +394,28 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 - Auf dem Handy reichen Sträucher, Pools und Spielgeräte nur 260 m weit, auf dem Desktop 380 m.
 - Die Bildrate auf echten Geräten ist weiterhin nicht gemessen.
 
+### Tests mit gemessenen Grundrissen (9.12.2026)
+
+**Prüfung** (`ort/test/pruefung.js`; die Prüfwände in `ort/test/waende.json` liegen jetzt auf der Grundrisswand):
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Kollisionen | 0 | 0 |
+| grösste Abweichung von der Fahrbahnachse | 4,78 m | 1,41 m |
+| Seitenfehler | 0 | 0 |
+| Dreiecke an der Fläcke (vorher → jetzt) | 463 000 → 492 000 (+6 %) | 236 000 → 252 000 (+7 %) |
+| Bildrate Software-Grafik (vorher → jetzt) | 2,9 → 2,8 | 12,1 → 10,3 |
+
+- **Gehprobe:** Die Figur bleibt an 8 Wänden 0,42 m davor stehen, an Fläcke 18 0,53 m. Jede Wand blockiert, und 1,2 m davor ist frei.
+- **Doppelte Geometrie:** keine.
+  - Bei Fläcke 18 lag zuerst ein Stirnbrett in der Wandebene, wo das Dach nicht vorsteht (18 Rasterzellen).
+  - Das Brett sitzt jetzt 2 cm vor der Dachkante. Die Desktop-Prüfung danach (`NUR_WAENDE=1`) zeigt 0 doppelte Zellen.
+- **Gefundene und behobene Fehler:**
+  - Eine Achsenliste mit einem Eintrag wurde als Zahl gelesen. Das ergab Fenster mit ungültiger Lage (NaN).
+  - Beim fernen Aufbau galten die Kollisionswände der Dachkante. Jetzt gilt in jeder Detailstufe der Grundriss.
+- **Abweichung von der Fahrbahnachse:** 4,78 m auf dem Desktop bei 2,8 Bildern/s. Kollisionen gab es keine. Bei so wenigen Bildern pro Sekunde lenkt das Testprogramm grob nach.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

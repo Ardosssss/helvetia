@@ -501,6 +501,22 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
   - Gegenprobe auf derselben Maschine (`fpsab.js`, je 15 s, Kamera fest): Fläcke 1,40 (alt) zu 1,42 (neu), Chappelhof 1,83 zu 1,81 Bilder/s. Die Änderungen kosten also keine messbare Bildrate.
 - **Gehprobe Desktop:** Bei 1,5 Bildern/s erreicht die Figur in 20 s nicht jede Wand. Sie steht 0,42 bis 0,91 m davor. Auf dem Handy steht sie überall bei 0,42 m.
 
+### Tests nach Haustechnik, Glas, Ziegeln, Strassenmöblierung und Autos (9.12.2026)
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Kollisionen | 0 | 0 |
+| Prüfwände blockiert, davor frei | 9 von 9 | 9 von 9 (alle bei 0,42 m) |
+| doppelte Geometrie | keine | keine |
+| Seitenfehler | 0 | 0 |
+| Dreiecke an der Fläcke | 482 000 | 265 000 (+5 %) |
+| Bilder/s (Software-Grafik, langsame Testmaschine) | 1,5 | 6,6 |
+
+**Darstellung ohne Daten, nur genähert:**
+- Autos: Die Karosserie ist aus einer Seitenansicht extrudiert, mit gerundeten Kanten, Fensterband, Dach und B-Säule. Es gibt keine Modelle bestimmter Marken.
+- Wandfuss: Ein 85 cm breiter, auslaufender Schatten auf dem Boden (Umgebungsverdeckung). Er liegt nicht vor Brandmauern und Stufenwänden.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

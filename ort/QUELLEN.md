@@ -152,7 +152,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Ergebnis: 680 gemauerte Kamine und 105 Edelstahlrohre. Eine zweite Feuerung (Heizung 2, zum Beispiel ein Holzofen) ergibt einen zweiten Kamin.
   - Form: gemauert bei Holz und bei Bauzeit vor 1990 (55 bzw. 45 cm, Abdeckplatte), sonst ein Edelstahlrohr von 20 cm. Die Form ist genähert.
   - Lage, genähert: auf dem First (Mittel der höchsten Dachpunkte), sonst über dem Grundriss. Der Kamin ragt 0,75 bis 1 m über das Dach.
-  - Das Luftbild zeigt die echten Kamine oft an anderer Stelle. Sie werden nicht daraus erkannt.
+  - Das Luftbild zeigt die echten Kamine oft an anderer Stelle.
+  - Versuch, die Lage zu belegen: Ich habe Erhebungen von 0,6 bis 4 m Höhe und bis 3 m² Fläche gesucht, im Oberflächenmodell swissSURFACE3D (0,5 m) minus der Dachfläche aus swissBUILDINGS3D. Die Gegenprobe mit dem 10-cm-Luftbild (Fläcke) zeigt aber: Die Funde liegen oft an Lukarnenkanten, schmale Kamine fehlen. Das Ergebnis wurde deshalb nicht übernommen, die Lage bleibt genähert.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).
   - Ergebnis: 115 Aussengeräte, je 1 × 0,8 × 0,4 m, hellgrau mit Lüftergitter, auf einem Sockel.
@@ -165,6 +166,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Geneigte Dachflächen mit Luftbild (Neigung 14° bis 75°) bekommen bis rund 120 m Entfernung eine Ziegelstruktur. Die Reihen liegen 33 cm auseinander und folgen dem Gefälle; die Ziegel sind 24 cm breit und versetzt.
   - Farbe, Flecken und Dachfenster bleiben aus dem Luftbild.
   - Die Dachdeckung selbst ist nicht belegt. Blech- und Eternitdächer bekommen dieselbe Struktur. Das ist eine Näherung.
+- **Boden, Feinstruktur nach Belag:** Bis 30 m vor der Kamera bekommt das Luftbild eine Körnung von 1 bis 2 cm.
+  - Grün im Luftbild (Rasen, Wiese): stärker und unregelmässig.
+  - Grau ohne Farbe (Asphalt, Beton, Platten): fein.
+  - Sonst (Kies, Erde): grob.
+  - Der Belag selbst kommt aus der Farbe des Luftbilds. Die Bodenbedeckung der amtlichen Vermessung (geodienste.ch) ist in dieser Umgebung gesperrt.
 - **Fensterglas:**
   - Die Scheiben im Fensteratlas haben eine Glasmaske. Dort spiegelt sich der aktuelle Himmel, abhängig vom Blickwinkel: flach betrachtet stark, frontal schwach (Fresnel). Nach unten gespiegelt zeigt das Glas eine dunkle Gegenseite.
   - Es wird nichts erfunden: Gespiegelt werden nur die Himmelsfarben des Spiels.

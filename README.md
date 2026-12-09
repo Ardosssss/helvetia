@@ -96,6 +96,19 @@ Die folgenden Ordner entstehen durch die Pipeline und liegen im R2-Bucket (nicht
 
 Nach Änderungen in `src/`: `./build.sh` ausführen und `index.html` mit einchecken.
 
+### Beromünster: Gebäude und Strassenraum aus offenen Daten
+
+In der Gemeinde Beromünster (Beromünster, Gunzwil, Neudorf, Schwarzenbach) zeigt das Spiel zusätzlich, was offene Register belegen:
+
+- **Wände und Vordächer:** Die Wände stehen auf dem gemessenen Grundriss (swissBUILDINGS3D, Ebene «Floor»), mit echtem Dachvorsprung, Untersicht und Stirnbrett.
+- **Fassaden:** Fenster, Türen, Läden und Dachgeschossfenster folgen GWR und Bauinventar.
+- **Nebenbauten:** Garagen haben Tore, Autounterstände sind offen.
+- **Haustechnik (GWR):** Kamine, Aussengeräte von Luft-Wärmepumpen und Sonnenkollektoren.
+- **Solarmodule:** aus dem Anlagenregister des BFE.
+- **Strassenraum (OpenStreetMap):** Strassenlampen (nachts mit Lichtkegel), Hydranten, Haltestellen, Vortrittssignale, Leitungsmasten mit Drähten.
+
+Was nicht belegt ist (Lage auf dem Dach, Farben der Untersicht, Form der Objekte), ist genähert. Herkunft und Regeln je Merkmal: [`ort/QUELLEN.md`](ort/QUELLEN.md).
+
 ## Daten neu erzeugen
 
 Die Skripte in `pipeline/` erwarten die Rohdaten in `data/` (nicht im Repository; alles zusammen rund 40 GB,
@@ -141,7 +154,9 @@ Entwicklungsumgebung; ausserhalb davon die Zeile mit `cafile=` anpassen.
 - Karten- und Gebäudedaten: © OpenStreetMap-Mitwirkende, [ODbL](https://www.openstreetmap.org/copyright).
   Die Dateien in `r/` und `n/` sind daraus abgeleitet und stehen ebenfalls unter der ODbL.
 - Luftbilder (SWISSIMAGE), Höhenmodell (swissALTI3D), Dachformen der Gebäude (swissBUILDINGS3D 3.0) und Baumstandorte (aus swissSURFACE3D Raster): © [swisstopo](https://www.swisstopo.admin.ch).
-- Gebäudeart, Bauperiode und Geschosszahl: Eidg. Gebäude- und Wohnungsregister (GWR), © [BFS](https://www.housing-stat.ch), OGD.
+- Gebäudeart, Bauperiode, Geschosszahl, Heizung und Warmwasser: Eidg. Gebäude- und Wohnungsregister (GWR), © [BFS](https://www.housing-stat.ch), OGD.
+- Solaranlagen: Bundesamt für Energie BFE, Elektrizitätsproduktionsanlagen ([opendata.swiss](https://opendata.swiss), Nutzung «BY»).
+- Bauinventar: Kanton Luzern (Open-By).
 - Höhenmodell 100 m: Mapzen Terrain Tiles (u. a. SRTM, EU-DEM).
 - Fotos in der Fotoansicht (Taste P): Wikimedia Commons, je Bild mit Autor und Lizenz (meist CC BY-SA 4.0) angezeigt; Quelle und Lizenz stehen in `f/index.json`.
 - 3D-Bibliothek: [three.js](https://threejs.org) (MIT).

@@ -82,6 +82,8 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   const P = (s, d) => [ax + ux * s + nx * d, az + uz * s + nz * d];
   const quad = (O, A, B, C, D, uvs, c) => { const kk = O.pos.length / 3; O.pos.push(...A, ...B, ...C, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n1, 0, n3); O.col.push(c[0], c[1], c[2]); } O.uv.push(...uvs); if (flip) O.idx.push(kk, kk + 2, kk + 1, kk, kk + 3, kk + 2); else O.idx.push(kk, kk + 1, kk + 2, kk, kk + 2, kk + 3); };
   quad(o, [ax, bot, az], [qx, bot, qz], [qx, yb, qz], [ax, ya, az], [0, bot / 3, len / 3, bot / 3, len / 3, yb / 3, 0, ya / 3], col.w);
+  if (col.ao && col.bod && !(w && w[1] & 17) && len > .5) { const O = col.ao, k = O.pos.length / 3, d = .85, [x0, z0] = P(0, 0), [x1, z1] = P(len, 0), [x2, z2] = P(len, d), [x3, z3] = P(0, d), y0 = col.bod(x0, z0), y1 = col.bod(x1, z1), y2 = col.bod(x2, z2), y3 = col.bod(x3, z3);   // Wandfuss: Umgebungsverdeckung auf dem Boden
+    O.pos.push(x0, y0, z0, x1, y1, z1, x2, y2, z2, x3, y3, z3); O.uv.push(0, 0, 0, 1, 1, 1, 1, 0); for (let i = 0; i < 4; i++) O.nor.push(0, 127, 0); O.idx.push(k, k + 2, k + 1, k, k + 3, k + 2); }
   if (!w || w[1] & 1 || w.length < 3) return;                                                       // Brandmauer oder ohne Plan: keine Öffnungen
   const typ = ORT.typname[h[4]], T = ORT.typen[typ], brust = T[4], nU = w[4], fh = w[5], nA = w[2], rand = w[3], tueren = w[6] || [], scheune = typ === 'scheune';
   // Sockel (bzw. farbiges Erdgeschoss aus Fotos) als Streifen knapp vor der Wand
@@ -176,6 +178,9 @@ function ortTechnik(O, OS, L, bx, by, bz, boden) {
     else if (t[0] === 3) { const x = bx + t[1] / 10, z = bz + t[2] / 10, a = t[3] * Math.PI / 180, y = boden(x, z); ortBox(O, x, y, z, 1.05, .1, .5, a, '#8f9193'); ortBox(O, x, y + .1, z, 1.0, .82, .4, a, '#e2e3e1');   // Sockel, Gehäuse
       ortBox(O, x + Math.sin(a) * .205 - Math.cos(a) * .12, y + .2, z + Math.cos(a) * .205 + Math.sin(a) * .12, .58, .58, .02, a, '#33373a'); }   // Lüftergitter
     else if (t[0] === 4) ortSolar(OS, [t.slice(1)], bx, by, bz); } }
+// Umgebungsverdeckung am Wandfuss: dunkler Streifen 85 cm breit, nach aussen weich auslaufend (Material für alle Kacheln gemeinsam)
+const ortAOMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
+  map: canvasTex(64, 8, (g, w, h) => { const r = g.createLinearGradient(0, 0, w, 0); r.addColorStop(0, 'rgba(0,0,0,.42)'); r.addColorStop(.35, 'rgba(0,0,0,.2)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); }) });
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

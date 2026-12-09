@@ -17,6 +17,36 @@ const umgBereit = (typeof fetch === 'function' ? fetch('ort/umgebung.json').then
   UMG = { F, zelle, obst, bf64: d.baumfarbe || {}, bf: new Map(), n: { pools: (d.pools || []).length, busch: (d.busch || []).length, spiel: (d.spielplaetze || []).length, bank: (d.baenke || []).length, obst: obst.length } };
   for (const R of regions.values()) if (R.tr) for (const C of R.tr.ch) if (C.ms) C.lod = 0;          // Bäume neu bauen: Obstbäume erkennen
   return UMG; });
+// Strassenmöblierung (ort/moebel.json, pipeline/strassenmoebel.py): Lage aus OpenStreetMap, Form und Farbe genähert (Schweizer Normalausführung)
+const umgLampMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: 0xffe4b8, emissiveIntensity: 0 }); nightMats.push(umgLampMat);
+const umgDrahtMat = new THREE.LineBasicMaterial({ color: 0x2b2d2f });
+const umgKegelMat = (() => { const t = canvasTex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgb(118,92,58)'); r.addColorStop(.35, 'rgb(70,53,33)'); r.addColorStop(.7, 'rgb(22,16,10)'); r.addColorStop(1, 'rgb(0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const m = new THREE.MeshLambertMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2 }); nightMats.push(m); return m; })();   // Lichtkegel unter Strassenlampen (nur nachts)
+const umgMoebel = (typeof fetch === 'function' ? fetch('ort/moebel.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => umgBereit.then(U => { if (!U || !d) return null;
+  const dazu = (x, z, art, v) => { const c = U.zelle(x, z); (c.moebel || (c.moebel = [])).push([art, v]); };
+  for (const v of d.lampen || []) dazu(v[0], v[1], 'lampe', v); for (const v of d.hydranten || []) dazu(v[0], v[1], 'hydrant', v); for (const v of d.abfall || []) dazu(v[0], v[1], 'abfall', v);
+  for (const v of d.post || []) dazu(v[0], v[1], 'post', v); for (const v of d.halt || []) dazu(v[0], v[1], 'halt', v); for (const v of d.signale || []) dazu(v[0], v[1], 'signal', v); for (const v of d.masten || []) dazu(v[0], v[1], 'mast', v);
+  for (const L of d.leitungen || []) for (let i = 0; i + 1 < L.length; i++) { const a = L[i], b = L[i + 1]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 400) dazu((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 'draht', [a, b, L.length > 2 && a[2] > 20]); }
+  for (const c of U.F.values()) if (c.ms && c.moebel) umgFrei(c); return d; }));
+function umgMoebelTeile(c, out, licht, draht, kegel = []) {
+  for (const [art, v] of c.moebel || []) { const [x, z] = v, X = x - c.x, Z = z - c.z;
+    if (art === 'lampe') { const y = H(x, z), h = v[3], r = nearRoad(x, z, 9, 20), a = r ? Math.atan2(r.x - x, r.z - z) : 0, t = umgTeile(out, X, y, Z, -a), tl = umgTeile(licht, X, y, Z, -a);   // Kopf zur Fahrbahn
+      if (v[2]) { t(UB(.06, .06, .6), '#5c6064', 0, h, .3); tl(UB(.3, .14, .3), '#efe9dc', 0, h - .1, .62); }                                  // Wandarm (ohne Mast)
+      else { t(UC(.075, h, 8), '#8e9398', 0, h / 2, 0); t(UC(.11, .5, 8), '#7d8287', 0, .25, 0); t(UB(.06, .06, .9), '#8e9398', 0, h - .05, .42); tl(UB(.26, .1, .6), '#dcdedf', 0, h - .1, 1.0); }
+      const kx = x + Math.sin(a) * (v[2] ? .6 : 1.0), kz = z + Math.cos(a) * (v[2] ? .6 : 1.0), rk = Math.min(9, h * 1.25); kegel.push([kx - c.x, ground(kx, kz, H(kx, kz) + 2) + .07, kz - c.z, rk]); }   // auf der Fahrbahn, nicht darunter   // Mast 6 m, Leuchtenkopf (LED)
+    else if (art === 'hydrant') { const y = H(x, z), t = umgTeile(out, X, y, Z, h2(Math.round(x * 3), Math.round(z * 3)) * TAU), f = umgFarbe(v[2], '#b5302a');
+      t(UC(.11, .72, 10), f, 0, .36, 0); t(UC(.14, .06, 10), f, 0, .72, 0); t(new THREE.ConeGeometry(.12, .16, 10), '#cfd2d4', 0, .83, 0); for (const s of [-1, 1]) t(UC(.05, .14, 8), '#cfd2d4', s * .14, .5, 0, 0, 0, Math.PI / 2); t(UC(.13, .05, 10), '#7a7d80', 0, .02, 0); }
+    else if (art === 'abfall') { const y = H(x, z), t = umgTeile(out, X, y, Z, 0); t(UC(.04, .9, 6), '#6e7377', 0, .45, 0); t(UC(.2, .55, 10), '#4e5a52', 0, .78, .22); }
+    else if (art === 'post') { const y = H(x, z), r = nearRoad(x, z, 9, 20), a = r ? Math.atan2(r.x - x, r.z - z) : 0, t = umgTeile(out, X, y, Z, -a); t(UB(.08, .95, .08), '#6e7377', 0, .48, 0); t(UB(.42, .5, .3), '#f0c000', 0, 1.15, .05); t(UB(.3, .03, .02), '#222', 0, 1.3, .21); }
+    else if (art === 'halt') { const y = H(x, z), t = umgTeile(out, X, y, Z, -v[2]); t(UC(.04, 2.7, 8), '#8e9398', 0, 1.35, 0); t(UB(.5, .5, .03), '#f2c61c', 0, 2.4, .05); t(UB(.42, .42, .035), '#2f7a43', 0, 2.4, .05); t(UB(.5, .2, .03), '#f2f2ee', 0, 2.0, .05); }   // Haltestellentafel
+    else if (art === 'signal') { const y = H(x, z), t = umgTeile(out, X, y, Z, -v[2]); t(UC(.03, 2.4, 6), '#8e9398', 0, 1.2, 0);
+      if (v[3]) { t(new THREE.CylinderGeometry(.34, .34, .02, 8), '#f4f4f2', 0, 2.2, .04, Math.PI / 2, Math.PI / 8, 0); t(new THREE.CylinderGeometry(.31, .31, .03, 8), '#c4232b', 0, 2.2, .05, Math.PI / 2, Math.PI / 8, 0); }   // Stop
+      else { t(new THREE.CylinderGeometry(.52, .52, .02, 3), '#c4232b', 0, 2.1, .04, Math.PI / 2, 0, 0); t(new THREE.CylinderGeometry(.36, .36, .03, 3), '#f4f4f2', 0, 2.12, .05, Math.PI / 2, 0, 0); } }   // Kein Vortritt: Spitze unten
+    else if (art === 'mast') { const y = H(x, z), h = v[2], r = nearRoad(x, z, 9, 40), a = r ? Math.atan2(r.tx, r.tz) : 0, t = umgTeile(out, X, y, Z, -a);
+      if (v[3]) { for (const [u, w] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) t(UB(.25, h, .25), '#8a8f92', u * 1.6, h / 2, w * 1.6, -w * .045, 0, u * .045); for (const k of [.45, .65, .85]) t(UB(.18, .18, 4.2 + k * 3), '#8a8f92', 0, h * k, 0); t(UB(.2, .2, 9), '#8a8f92', 0, h - 1, 0); }   // Stahlgittermast (vereinfacht)
+      else { t(UC(.13, h, 8), '#5b4834', 0, h / 2, 0); t(UB(.12, .12, 1.6), '#5b4834', 0, h - .5, 0); for (const s of [-.6, 0, .6]) t(UC(.05, .16, 6), '#e8e6e0', 0, h - .36, s); } }   // Holzmast mit Querträger
+    else if (art === 'draht') { const [a, b, hoch] = v, ya = H(a[0], a[1]) + a[2], yb = H(b[0], b[1]) + b[2], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L, sag = Math.min(3, L * .018) * (hoch ? 1.6 : 1);
+      for (const o of hoch ? [-4, 0, 4] : [-.6, 0, .6]) for (let k = 0; k < 10; k++) { for (const q of [k, k + 1]) { const t = q / 10; draht.push(a[0] + (b[0] - a[0]) * t + nx * o - c.x, ya + (yb - ya) * t - sag * 4 * t * (1 - t), a[1] + (b[1] - a[1]) * t + nz * o - c.z); } } } } }
 let UMG_FOKUS = [];
 // Fokusgebiete mit Luftbild in voller Auflösung (ort/fokus.json, pipeline/fokus.py): als scharfe Kachel (Stufe 4) vor die 0,39-m-Kacheln, für Gelände und Dächer
 const umgFokus = (typeof fetch === 'function' ? fetch('ort/fokus.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
@@ -142,6 +172,12 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     t(UC(.03, 2.3, 6), '#cfcac0', 0, 1.15, 0); t(new THREE.ConeGeometry(R, .42, 8), umgFarbe(f, '#e9e2d0'), 0, 2.34, 0);
     t(UC(.42, .04, 12), s < .5 ? '#e8e6e0' : '#6b4d34', 0, .72, 0); t(UC(.03, .72, 6), '#55595d', 0, .36, 0); const nS = 2 + (s * 3 | 0), sc = ['#f2f2ee', '#3b3f42', '#7d5a3c'][(s * 9 | 0) % 3];
     for (let k = 0; k < nS; k++) { const a = k / nS * TAU + .4; t(UB(.42, .05, .42), sc, Math.cos(a) * .78, .44, Math.sin(a) * .78, 0, -a, 0); t(UB(.05, .45, .42), sc, Math.cos(a) * .99, .68, Math.sin(a) * .99, 0, -a, 0); } }
+  const licht = [], draht = [], kegel = []; umgMoebelTeile(c, out, licht, draht, kegel);
+  if (kegel.length) { const P = [], UV = [], I = []; for (const [x, y, z, r] of kegel) { const k = P.length / 3; P.push(x - r, y, z - r, x + r, y, z - r, x + r, y, z + r, x - r, y, z + r); UV.push(0, 0, 1, 0, 1, 1, 0, 1); I.push(k, k + 2, k + 1, k, k + 3, k + 2); }   // Lichtkegel mit UV (merge() hat keine)
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x, 0, c.z); m.renderOrder = 2; ms.push(m); }
+  if (licht.length) { const m = new THREE.Mesh(merge(licht), umgLampMat); m.position.set(c.x, 0, c.z); ms.push(m); }
+  if (draht.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(draht, 3)); const m = new THREE.LineSegments(g, umgDrahtMat); m.position.set(c.x, 0, c.z); m.frustumCulled = false; ms.push(m); }
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   const strauch = c.busch.filter(b => !b[3]), hecke = c.busch.filter(b => b[3]);

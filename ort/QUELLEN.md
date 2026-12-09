@@ -169,6 +169,22 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Die Scheiben im Fensteratlas haben eine Glasmaske. Dort spiegelt sich der aktuelle Himmel, abhängig vom Blickwinkel: flach betrachtet stark, frontal schwach (Fresnel). Nach unten gespiegelt zeigt das Glas eine dunkle Gegenseite.
   - Es wird nichts erfunden: Gespiegelt werden nur die Himmelsfarben des Spiels.
 
+## Strassenmöblierung aus OpenStreetMap (9.12.2026)
+
+`pipeline/strassenmoebel.py` liest den lokalen OSM-Auszug (`data/ch.osm.pbf`, ODbL) für das Gebiet der Gemeinde plus 300 m und schreibt `ort/moebel.json`. Die Lage stammt aus OSM. Form und Farbe sind genähert und folgen der üblichen Schweizer Ausführung.
+
+| Objekt | OSM | Anzahl | Darstellung (genähert) |
+|---|---|---|---|
+| Strassenlampen | `highway=street_lamp`; `support`/`lamp_mount` (Wandarm), `height` | 612 | Mast 6 m (oder OSM-Höhe), LED-Kopf zur Fahrbahn; nachts leuchtend, mit warmem Lichtkegel am Boden |
+| Hydranten | `emergency=fire_hydrant` (Überflur), `colour` | 351 | 0,85 m, rot (oder OSM-Farbe), Kappe und Abgänge silbern |
+| Abfalleimer, Briefkästen | `amenity=waste_basket`, `post_box` | 30, 7 | Eimer am Pfosten; Briefkasten gelb |
+| Bushaltestellen | `highway=bus_stop` | 70 | Pfosten mit Haltestellentafel, rechts neben der Fahrbahn, zur Strasse gedreht |
+| Signale | `highway=give_way`, `stop` | 119 | «Kein Vortritt» (Dreieck, Spitze unten) bzw. «Stop», rechts der Fahrtrichtung zum näheren Strassenende (Kreuzung) |
+| Leitungsmasten | `power=pole`, `tower`; Leitungen `power=line`, `minor_line` | 307, 15 Leitungen | Holzmast 10 m mit Querträger, Stahlgittermast 32 m vereinfacht; Drähte mit Durchhang (1,8 % der Spannweite) |
+
+- **Lage auf der Fahrbahn:** Liegt ein Punkt in OSM auf der Fahrbahn einer Spielstrasse, wird er an deren Rand gerückt. An Kreuzungen wird gegen alle nahen Strassen geprüft.
+- **Datenlage:** In der Altstadt (Fläcke) führt OSM kaum Strassenlampen. Es werden keine erfunden.
+
 ## Abdeckung (Lauf vom 8.12.2026)
 
 | Ortsteil | Spielgebäude | verbessert | Türen an GWR-Eingängen | Farbe nach Foto | Bauinventar | unverändert: Kleinbau / ohne Fensterwand / Kirche |

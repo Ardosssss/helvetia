@@ -1041,23 +1041,24 @@ function b3Build(R, C, lod) {
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15];
+    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = !C.seg && ORT_FERTIG, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
+    if (FS && !FP) for (const rg of FS) { const n = rg.length / 3; for (let j = 0; j < n; j++) { const a = j * 3, c = (j + 1) % n * 3; regSeg(R, bx + rg[a] / 10 + x0, bz + rg[a + 2] / 10 + z0, bx + rg[c] / 10 + x0, bz + rg[c + 2] / 10 + z0, by + sh + Math.max(rg[a + 1], rg[c + 1]) / 10); } }   // ferne Stufe: Kollision trotzdem am Grundriss
     if (FP) { let i = 0; for (const rg of FP) { const n = rg.length / 3;                          // Beromünster: Wände auf dem gemessenen Grundriss (Dach ragt um den Vorsprung darüber)
       for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;
         if (Math.hypot(qx - ax, qz - az) < .05 || Math.max(ya, yb) <= bot + .2) continue;
-        ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, Math.max(ya, yb)); } } }
+        ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, Math.max(ya, yb)); } } }
     for (let i = 0; i < (FP ? 0 : nE); i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, ya = B3Y[a], yb = B3Y[b], hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) continue;
-      if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
-      if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
+      if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
+      if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
       const up = (lo, A, Bq) => { if (!nb || hi - lo < 2.4) return [.02, .02]; if (lev) { const real = nfl ? (lo > bot + 1 ? nfl - 1 : nfl) : 0, est = Math.round((hi - lo) / 3.1), f = Math.max(1, real && Math.abs(real - est) <= Math.max(1, est * .4) ? real : est) / 2; return [f, f]; } return [Math.max(0, A - lo) / 6.2, Math.max(0, Bq - lo) / 6.2]; };
       if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / (gfTop - bot);
         quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, gr_, gg_, gb_, .68);
         if (ya > gfTop + .05 || yb > gfTop + .05) { const v = up(gfTop, ya, yb); quad(Wl, ax, az, qx, qz, ga, gb, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); } }
       else if (full) { const ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, gr_, gg_, gb_, .7); }
       else { const v = up(bot, ya, yb); quad(Wl, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); }
-      if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); }
+      if (segOk && !FS) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); }
     /* Waende an Dachstufen (hoeherer Gebaeudeteil ueber tieferem Dach) */
     const ib = Math.max(bot, ymin - .3);
     for (let i = 0; i < nI; i++) { const a = U[i0 + i * 2], b = U[i0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
@@ -1069,7 +1070,7 @@ function b3Build(R, C, lod) {
         ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
   }
-  C.seg = true; C.ms = []; C.lod = lod;
+  if (ORT_FERTIG) C.seg = true; C.ms = []; C.lod = lod;                                           // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
@@ -1374,11 +1375,12 @@ function pilotStand() { return PILOT ? PILOT.haeuser.map(h => ({ id: h.id, gebau
    Je Gebäude der Gemeinde: Geschosse, Bauzeit und Nutzung (GWR), Schutzstatus (Bauinventar LU), Türen an den GWR-Eingängen, Farben aus Fotos (stil/orte).
    Die Wand ist schlicht verputzt bzw. aus Holz; Fenster, Läden, Türen, Schaufenster, Tore und Sockel sind eigene Flächen aus einem Atlas mit 16 Bauteilen.
    Form und Dach bleiben aus swissBUILDINGS3D. Fehlt die Datei, bleibt alles wie bisher. Herkunft je Merkmal: ort/QUELLEN.md */
-let ORT = null;
+let ORT = null, ORT_FERTIG = typeof fetch !== 'function';   // ORT_FERTIG: Datei geladen oder sicher nicht vorhanden
 const ortBereit = (typeof fetch === 'function' ? fetch('ort/beromuenster.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
-  ORT = d && d.v === 1 ? d : null; if (!ORT) return null; ORT.idx = new Map(); ORT.typname = {}; for (const [k, v] of Object.entries(ORT.typen)) ORT.typname[v[0]] = k;
+  ORT = d && d.v === 1 ? d : null; ORT_FERTIG = true;
+  if (!ORT) { if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3) for (const C of R.b3.ch) if (C.ms && !C.seg) C.lod = 0; return null; } ORT.idx = new Map(); ORT.typname = {}; for (const [k, v] of Object.entries(ORT.typen)) ORT.typname[v[0]] = k;
   for (const [rk, list] of Object.entries(ORT.haeuser)) { const m = new Map(); for (const h of list) { h.wm = new Map(h[13].map(w => [w[0], w])); m.set(h[0], h); } ORT.idx.set(rk, m); }
-  if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3 && ORT.idx.has(R.ix + '_' + R.iz)) for (const C of R.b3.ch) if (C.ms) C.lod = 0;   // schon gebaute Kacheln neu bauen
+  if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3) { const mit = ORT.idx.has(R.ix + '_' + R.iz); for (const C of R.b3.ch) if (C.ms && (mit || !C.seg)) C.lod = 0; }   // schon gebaute Kacheln neu bauen (auch ohne Kollision gebaute)
   return ORT; });
 // Plan zu einem Gebäude: gleicher Offset in der Regionsdatei und gleiche Lage wie beim Import
 function ortHaus(R, p0, U) { const m = ORT.idx.get(R.ix + '_' + R.iz), h = m && m.get(p0); if (!h) return null;
@@ -1449,7 +1451,7 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   if (sockelH > .05 && !(w[1] & 16)) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
   const teil = (name, s, y0, d, c, lit) => { const [, W, Hh] = ORT_TEIL[name], uv = ORT.uv[name], v0 = lit ? uv[1] - .5 : uv[1], v1 = lit ? uv[3] - .5 : uv[3], [x0, z0] = P(s - W / 2, d), [x1, z1] = P(s + W / 2, d), y = base + y0;
     quad(t, [x0, y, z0], [x1, y, z1], [x1, y + Hh, z1], [x0, y + Hh, z0], [uv[0], v0, uv[2], v0, uv[2], v1, uv[0], v1], c); };
-  const axes = Array.isArray(nA) ? nA : []; if (nA > 0) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }   // Achsen: Anzahl (gleichmässig) oder Lagen auf diesem Stück einer Wandflucht
+  const axes = Array.isArray(nA) ? nA : []; if (typeof nA === 'number' && nA > 0) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }   // Achsen: Anzahl (gleichmässig) oder Lagen auf diesem Stück einer Wandflucht
   const name = scheune ? 'stall' : typ === 'alt' ? (h[5] ? 'alt_l' : 'alt') : typ === 'zwischen' ? (h[5] ? 'zw_l' : 'zw') : typ === 'nachkrieg' ? 'nach' : typ === 'neu' ? 'neu' : 'gross', TW_ = ORT_TEIL[name][1], TH_ = ORT_TEIL[name][2];
   const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb), offen = Array.isArray(nA) ? rand : 0, lo = offen & 1 ? -9 : .08, hi = offen & 2 ? -9 : .08;   // Stück einer Wandflucht: Rand = offene Enden (1 Anfang, 2 Ende)
   for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;

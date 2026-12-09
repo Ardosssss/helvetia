@@ -2,11 +2,12 @@
    Je Gebäude der Gemeinde: Geschosse, Bauzeit und Nutzung (GWR), Schutzstatus (Bauinventar LU), Türen an den GWR-Eingängen, Farben aus Fotos (stil/orte).
    Die Wand ist schlicht verputzt bzw. aus Holz; Fenster, Läden, Türen, Schaufenster, Tore und Sockel sind eigene Flächen aus einem Atlas mit 16 Bauteilen.
    Form und Dach bleiben aus swissBUILDINGS3D. Fehlt die Datei, bleibt alles wie bisher. Herkunft je Merkmal: ort/QUELLEN.md */
-let ORT = null;
+let ORT = null, ORT_FERTIG = typeof fetch !== 'function';   // ORT_FERTIG: Datei geladen oder sicher nicht vorhanden
 const ortBereit = (typeof fetch === 'function' ? fetch('ort/beromuenster.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
-  ORT = d && d.v === 1 ? d : null; if (!ORT) return null; ORT.idx = new Map(); ORT.typname = {}; for (const [k, v] of Object.entries(ORT.typen)) ORT.typname[v[0]] = k;
+  ORT = d && d.v === 1 ? d : null; ORT_FERTIG = true;
+  if (!ORT) { if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3) for (const C of R.b3.ch) if (C.ms && !C.seg) C.lod = 0; return null; } ORT.idx = new Map(); ORT.typname = {}; for (const [k, v] of Object.entries(ORT.typen)) ORT.typname[v[0]] = k;
   for (const [rk, list] of Object.entries(ORT.haeuser)) { const m = new Map(); for (const h of list) { h.wm = new Map(h[13].map(w => [w[0], w])); m.set(h[0], h); } ORT.idx.set(rk, m); }
-  if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3 && ORT.idx.has(R.ix + '_' + R.iz)) for (const C of R.b3.ch) if (C.ms) C.lod = 0;   // schon gebaute Kacheln neu bauen
+  if (typeof regions !== 'undefined') for (const R of regions.values()) if (R.b3) { const mit = ORT.idx.has(R.ix + '_' + R.iz); for (const C of R.b3.ch) if (C.ms && (mit || !C.seg)) C.lod = 0; }   // schon gebaute Kacheln neu bauen (auch ohne Kollision gebaute)
   return ORT; });
 // Plan zu einem Gebäude: gleicher Offset in der Regionsdatei und gleiche Lage wie beim Import
 function ortHaus(R, p0, U) { const m = ORT.idx.get(R.ix + '_' + R.iz), h = m && m.get(p0); if (!h) return null;
@@ -77,7 +78,7 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   if (sockelH > .05 && !(w[1] & 16)) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
   const teil = (name, s, y0, d, c, lit) => { const [, W, Hh] = ORT_TEIL[name], uv = ORT.uv[name], v0 = lit ? uv[1] - .5 : uv[1], v1 = lit ? uv[3] - .5 : uv[3], [x0, z0] = P(s - W / 2, d), [x1, z1] = P(s + W / 2, d), y = base + y0;
     quad(t, [x0, y, z0], [x1, y, z1], [x1, y + Hh, z1], [x0, y + Hh, z0], [uv[0], v0, uv[2], v0, uv[2], v1, uv[0], v1], c); };
-  const axes = Array.isArray(nA) ? nA : []; if (nA > 0) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }   // Achsen: Anzahl (gleichmässig) oder Lagen auf diesem Stück einer Wandflucht
+  const axes = Array.isArray(nA) ? nA : []; if (typeof nA === 'number' && nA > 0) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }   // Achsen: Anzahl (gleichmässig) oder Lagen auf diesem Stück einer Wandflucht
   const name = scheune ? 'stall' : typ === 'alt' ? (h[5] ? 'alt_l' : 'alt') : typ === 'zwischen' ? (h[5] ? 'zw_l' : 'zw') : typ === 'nachkrieg' ? 'nach' : typ === 'neu' ? 'neu' : 'gross', TW_ = ORT_TEIL[name][1], TH_ = ORT_TEIL[name][2];
   const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb), offen = Array.isArray(nA) ? rand : 0, lo = offen & 1 ? -9 : .08, hi = offen & 2 ? -9 : .08;   // Stück einer Wandflucht: Rand = offene Enden (1 Anfang, 2 Ende)
   for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;

@@ -153,7 +153,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Form: gemauert bei Holz und bei Bauzeit vor 1990 (55 bzw. 45 cm, Abdeckplatte), sonst ein Edelstahlrohr von 20 cm. Die Form ist genähert.
   - Lage, genähert: auf dem First (Mittel der höchsten Dachpunkte), sonst über dem Grundriss. Der Kamin ragt 0,75 bis 1 m über das Dach.
   - Das Luftbild zeigt die echten Kamine oft an anderer Stelle.
-  - Versuch, die Lage zu belegen: Ich habe Erhebungen von 0,6 bis 4 m Höhe und bis 3 m² Fläche gesucht, im Oberflächenmodell swissSURFACE3D (0,5 m) minus der Dachfläche aus swissBUILDINGS3D. Die Gegenprobe mit dem 10-cm-Luftbild (Fläcke) zeigt aber: Die Funde liegen oft an Lukarnenkanten, schmale Kamine fehlen. Das Ergebnis wurde deshalb nicht übernommen, die Lage bleibt genähert.
+  - Versuch, die Lage zu belegen: Ich habe Erhebungen von 0,6 bis 4 m Höhe und bis 3 m² Fläche gesucht, im Oberflächenmodell swissSURFACE3D (0,5 m) minus der Dachfläche aus swissBUILDINGS3D. Die Gegenprobe mit dem 10-cm-Luftbild (Fläcke) zeigt aber: Die Funde liegen oft an Lukarnenkanten, schmale Kamine fehlen. Das Ergebnis wurde deshalb nicht übernommen.
+  - Zweiter Versuch: Kaminschatten im 10-cm-Luftbild. Gesucht wurden dunkle, längliche Flecken von 0,12 bis 1,6 m² auf dem Dach (Streckung über 2, Breite unter 75 cm). Es gab 63 Funde auf 31 Häusern an der Fläcke. Die Sichtprüfung zeigte einzelne Treffer, aber viele Fehlfunde an Dach- und Terrassenkanten und übersehene Kamine. Auch das wurde nicht übernommen, die Lage bleibt genähert.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).
   - Ergebnis: 115 Aussengeräte, je 1 × 0,8 × 0,4 m, hellgrau mit Lüftergitter, auf einem Sockel.

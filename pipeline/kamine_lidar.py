@@ -234,7 +234,8 @@ def bild_lv(E0, N0, E1, N1):
             a0, b0, a1, b1 = max(E0, e * 1000), max(N0, n * 1000), min(E1, e * 1000 + 1000), min(N1, n * 1000 + 1000)
             with rasterio.open('/vsicurl/' + u) as ds:
                 w = from_bounds(a0, b0, a1, b1, ds.transform); d = ds.read(window=w, out_shape=(3, int(round((b1 - b0) / .1)), int(round((a1 - a0) / .1))))
-            c0 = int(round((a0 - E0) / .1)); r0 = int(round((N1 - b1) / .1)); out[r0:r0 + d.shape[1], c0:c0 + d.shape[2]] = np.transpose(d, (1, 2, 0))
+            c0 = int(round((a0 - E0) / .1)); r0 = int(round((N1 - b1) / .1)); d = np.transpose(d, (1, 2, 0))[:ny - r0, :nx - c0]   # Rundung an Kachelgrenzen
+            out[r0:r0 + d.shape[0], c0:c0 + d.shape[1]] = d
     return out
 def punkte_lv(E0, N0, E1, N1):
     import laspy

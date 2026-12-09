@@ -16,6 +16,7 @@ Ablauf (nur benötigte Kacheln, Zwischenspeicher, höchstens 3 Versuche je Downl
   Ausgabe: ort/beromuenster.json (Spiel), ort/bilanz.json (Abdeckung je Ortsteil)
 
   cd pipeline && python3 beromuenster.py            alles (Downloads nur bei Bedarf)
+  python3 kamine_lidar.py && python3 beromuenster.py  Kamine der Fokusflächen an der gemessenen Stelle (data/beromuenster/kamine_lidar.json)
   python3 beromuenster.py --offline                 nur Cache
 """
 import os, sys, json, math, calendar, zlib, csv, io, zipfile, pickle, time, collections, email.utils, re, http.cookiejar, urllib.request, urllib.parse
@@ -439,16 +440,31 @@ def solar(b, pv):
         out.append(ecken); f['frei'] -= w_ * h_
     return out
 BRENN = {'7520', '7530', '7540', '7541', '7542', '7543'}                                   # Gas, Heizöl, Holz (GWR-Energieträger)
-def haustechnik(b, r, walls, EW, VW, bauj):
-    """Kamine, Aussengerät der Luft-Wärmepumpe, Sonnenkollektoren nach GWR (Wärmeerzeuger/Energieträger Heizung und Warmwasser). Lage genähert.
-    Ergebnis: Liste [Art, ...] mit Art 1 Kamin gemauert [1, x, y0, z, y1, Breite], 2 Kaminrohr [2, x, y0, z, y1], 3 Wärmepumpe [3, x, z, Winkel], 4 Kollektorfeld [4, Ecken]."""
-    if not r: return []
-    g = lambda k: r.get(k) or ''
-    out = []; kamine = []
+try: KAMIN_LIDAR = json.load(open(os.path.join(CACHE, 'kamine_lidar.json')))          # gemessene Kamine (kamine_lidar.py): {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]}
+except Exception: KAMIN_LIDAR = {}
+def haustechnik(b, r, walls, EW, VW, bauj, eg=None):
+    """Kamine, Aussengerät der Luft-Wärmepumpe, Sonnenkollektoren nach GWR (Wärmeerzeuger/Energieträger Heizung und Warmwasser). Lage genähert,
+    in den Fokusflächen Kamine an der gemessenen Stelle (Punktwolke swissSURFACE3D 2026, Gegenprobe im Luftbild).
+    Ergebnis: (Liste, Anzahl gemessener Kamine); Liste [Art, ...] mit Art 1 Kamin gemauert [1, x, y0, z, y1, Breite], 2 Kaminrohr [2, x, y0, z, y1],
+    3 Wärmepumpe [3, x, z, Winkel], 4 Kollektorfeld [4, Ecken]."""
+    gem = sorted(KAMIN_LIDAR.get(str(eg), []), key=lambda k: -k[4]) if eg else []
+    if not r and not gem: return [], 0
+    g = lambda k: (r.get(k) if r else '') or ''
+    out = []; kamine = []; n_gem = 0
     if g('GWAERZH1') in ('7430', '7431', '7436') and g('GENH1') in BRENN: kamine.append(g('GENH1'))
     elif g('GWAERZW1') == '7630' and g('GENW1') in BRENN: kamine.append(g('GENW1'))
     if g('GWAERZH2') in ('7430', '7431', '7436') and g('GENH2') in BRENN: kamine.append(g('GENH2'))
-    if kamine:
+    if gem:                                                                             # gemessene Kamine; Art nach GWR, Grösse und Höhe aus der Punktwolke
+        tri, h, K = dach_profil(b)
+        if len(tri):
+            for k, (x_, z_, ueber, ext, n_) in enumerate(gem[:4]):
+                y = h(x_, z_)
+                if y is None or not np.isfinite(y): continue
+                en = kamine[k] if k < len(kamine) else ''
+                gemauert = ext >= .5 or en.startswith('754') or (en and ((bauj and bauj < 1990) or not bauj)) or (not en and (not bauj or bauj < 1990))
+                ue = min(2.5, max(.5, ueber))
+                out.append([1, x_, y - .7, z_, y + ue, min(.8, max(.4, ext * .8))] if gemauert else [2, x_, y - .5, z_, y + ue]); n_gem += 1
+    if kamine and not n_gem:                                                            # sonst Lage genähert (weitere Feuerungen nutzen den gemessenen Kamin)
         tri, h, K = dach_profil(b); F = b.get('F') or b['P']
         if len(tri):
             V = b['V']; ym = V[:, 1].max(); top = V[V[:, 1] > ym - .25]                  # Firstpunkte
@@ -480,7 +496,7 @@ def haustechnik(b, r, walls, EW, VW, bauj):
             out.append([3, VW[a][0] + (VW[c2][0] - VW[a][0]) * t_ + nx * .45, VW[a][2] + (VW[c2][2] - VW[a][2]) * t_ + nz * .45, math.atan2(nx, nz)])
     if '7570' in (g('GENW1'), g('GENW2')) or g('GWAERZW1') == '7620':                  # thermische Solaranlage: rund 5 m² Kollektoren
         for q in solar(b, {'kw': 5.0 / M2_KW, 'teile': [], 'art': ''}): out.append([4, q])
-    return out
+    return out, n_gem
 def nebentyp(r):
     """Nebenbauten nach GWR-Gebäudeklasse und Gebäudebezeichnung (GBEZ)."""
     if not r or not r['GKLAS'].isdigit(): return None
@@ -501,7 +517,7 @@ def gebtyp(r, bi, bg=None):
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096, 'haustechnik': 8192}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096, 'haustechnik': 8192, 'kamin_gemessen': 16384}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -644,8 +660,9 @@ for b in IM:
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
     sol = solar(b, PV[eg]) if eg in PV else []
-    ht = haustechnik(b, r, walls, EW, VW, bauzeit(r) if r else 0) if typ not in NEBEN else []
+    ht, n_gem = haustechnik(b, r, walls, EW, VW, bauzeit(r) if r else 0, eg) if typ not in NEBEN else ([], 0)
     if ht: beleg |= BELEG['haustechnik']
+    if n_gem: beleg |= BELEG['kamin_gemessen']; BIL[teil]['Kamine an gemessener Stelle (Punktwolke)'] += n_gem
     for x_ in ht: BIL[teil][['', 'Kamine gemauert (GWR)', 'Kaminrohre (GWR)', 'Wärmepumpen aussen (GWR)', 'Sonnenkollektoren (GWR)'][x_[0]]] += 1
     if sol: beleg |= BELEG['solar']; BIL[teil]['Solaranlagen (BFE)'] += 1
     if 'FE' in b:                                                                        # Wände auf dem gemessenen Grundriss: Ringe [x, y, z, ...] in dm ab (bx, by, bz) der Regionsdatei

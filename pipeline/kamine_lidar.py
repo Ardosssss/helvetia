@@ -19,7 +19,8 @@ Verfahren je Haus (Grundriss Feld 15 aus ort/beromuenster.json, Dachdreiecke aus
 
   cd pipeline && python3 kamine_lidar.py        alle Fokusflächen; danach beromuenster.py neu laufen lassen
   python3 kamine_lidar.py --nur-gemeinde        übrige Häuser der Gemeinde: Gegenprobe im SWISSIMAGE 10 cm (COG-Ausschnitte, neuestes Jahr),
-                                                Neigung je Zelle 140 m (sonst Median der guten Zellen im Umkreis von 600 m)
+                                                Neigung je Zelle 140 m, verlässlich bei deutlicher Spitze (guete >= 0,045, nicht am Suchrand),
+                                                sonst Median der verlässlichen Zellen im Umkreis von 600 m
 Ausgabe: data/beromuenster/kamine_lidar.json  {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]} in Spielkoordinaten
 """
 import os, sys, json, math, zlib
@@ -157,9 +158,10 @@ def neigung(gx, gz, z, cl, a, ax0, az0, g=.2):
     def score(kx, kz):
         tx = np.clip(np.round(xx + kx * hr / g).astype(int), 0, nx - 1); tz = np.clip(np.round(yy + kz * hr / g).astype(int), 0, nz - 1)
         W = np.full((nz, nx), -1e9); np.maximum.at(W, (tz, tx), eZ); m = W > -1e8; return float((W[m] * eA[m]).mean())
-    b = max(((score(kx, kz), kx, kz) for kx in np.arange(-.4, .41, .05) for kz in np.arange(-.4, .41, .05)), key=lambda t: t[0])
+    grob = [(score(kx, kz), kx, kz) for kx in np.arange(-.4, .41, .05) for kz in np.arange(-.4, .41, .05)]; b = max(grob, key=lambda t: t[0])
     b = max(((score(kx, kz), kx, kz) for kx in np.arange(b[1] - .04, b[1] + .041, .02) for kz in np.arange(b[2] - .04, b[2] + .041, .02)), key=lambda t: t[0])
-    return dict(kx=round(float(b[1]), 3), kz=round(float(b[2]), 3), gewinn=round(b[0] - score(0, 0), 4))
+    # gewinn: besser als ohne Versatz; guete: Spitze über dem Median aller Versätze (gilt auch, wenn der Versatz nahe null ist)
+    return dict(kx=round(float(b[1]), 3), kz=round(float(b[2]), 3), gewinn=round(b[0] - score(0, 0), 4), guete=round(b[0] - float(np.median([t[0] for t in grob])), 4))
 
 def flaeche(fo, H):
     name = fo['name']; im = Image.open(os.path.join(ROOT, 'z', f'f_{name}.jpg')); sx = im.size[0] / (fo['x1'] - fo['x0']); sz = im.size[1] / (fo['z1'] - fo['z0'])
@@ -252,6 +254,7 @@ def merkmale(A, E0, N1, E, N):
     a = box(.6); b = box(1.8)
     if a.size == 0 or b.size == 0: return None
     L = a.mean(2); return dict(streu=float(L.std()), hell=float(np.percentile(L, 95) - np.median(b.mean(2))), gruen=float((a[..., 1] - (a[..., 0] + a[..., 2]) / 2).mean()))
+def verlaesslich(k): return bool(k) and k.get('guete', 0) >= .045 and abs(k['kx']) <= .36 and abs(k['kz']) <= .36   # deutliche Spitze, nicht am Suchrand
 def gemeinde(H, FO):
     """Häuser ausserhalb der Fokusflächen, je Zelle 140 m (Spielkoordinaten). Zwischenstand je Zelle in data/beromuenster/lidar/gemeinde.json"""
     f_ = os.path.join(CACHE, 'gemeinde.json'); st = json.load(open(f_)) if os.path.exists(f_) else {}
@@ -292,16 +295,16 @@ def gemeinde(H, FO):
                 Ef, Nf = lv(f['x'], f['z']); Ef, Nf = float(Ef), float(Nf)
                 i = ta.query_ball_point([Ef, Nf], .5) or [ta.query([Ef, Nf])[1]]; top = float(zz[i].max()); j = tg.query_ball_point([Ef, Nf], 15); g0 = float(np.median(zg[j])) if j else top - 10
                 f.update(E=round(Ef, 2), N=round(Nf, 2), hoehe=round(top - g0, 2))
-                if k and k['gewinn'] >= .02:
+                if verlaesslich(k):
                     b = merkmale(A, E0, N1, Ef + k['kx'] * f['hoehe'], Nf - k['kz'] * f['hoehe'])
                     if b: f.update(ok=b['hell'] >= HELL and b['streu'] >= STREU and b['gruen'] <= GRUEN, **{k_: round(v_, 1) for k_, v_ in b.items()})
         st[zk] = dict(funde=funde, neigung=k)
         if zi % 10 == 0:
             json.dump(st, open(f_, 'w')); print(' ', zi, '/', len(Z), 'Zelle', zk, 'Funde', len(funde), 'Neigung', k, flush=True)
     # Zellen ohne klare Neigung: Median der guten Zellen im Umkreis von 600 m, Luftbild nur um den Fund lesen
-    gute = [(tuple(map(int, k_.split('_'))), v['neigung']) for k_, v in st.items() if v.get('neigung') and v['neigung']['gewinn'] >= .02]
+    gute = [(tuple(map(int, k_.split('_'))), v['neigung']) for k_, v in st.items() if verlaesslich(v.get('neigung'))]
     for zk, v in st.items():
-        if v.get('neigung') and v['neigung']['gewinn'] >= .02: continue
+        if verlaesslich(v.get('neigung')): continue
         cx, cz = map(int, zk.split('_')); nb = [n_ for (a, b), n_ in gute if math.hypot(a - cx, b - cz) * 140 <= 600]
         if not nb: continue
         kx, kz = float(np.median([n_['kx'] for n_ in nb])), float(np.median([n_['kz'] for n_ in nb])); v['ersatz'] = dict(kx=kx, kz=kz, zellen=len(nb))

@@ -86,6 +86,7 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 | 1024 | Laden im Erdgeschoss nach OpenStreetMap |
 | 2048 | Wände auf dem gemessenen Grundriss (Dachvorsprung gemessen) |
 | 4096 | Solaranlage laut BFE-Register (Lage der Module auf dem Dach genähert) |
+| 8192 | Haustechnik laut GWR (Kamin, Wärmepumpe aussen, Sonnenkollektoren; Lage genähert) |
 
 ## Wände auf dem gemessenen Grundriss, Dachvorsprung, Untersicht, Dachgeschoss (9.12.2026)
 
@@ -143,6 +144,27 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - **Balkone am Hang:** Ein genäherter Balkon entfällt, wenn seine Platte weniger als 2 m über dem Gelände vor der Wand läge.
 - **Ohne Daten geblieben:** Was die Aufnahmen sonst zeigen, bleibt ohne offene Quelle und wird nicht übernommen: Wandfarben, dunkle Verkleidungen der Obergeschosse, Lamellenstoren, Sonnenstoren und Balkongeländer. Eigene Fotos der Hausbesitzer oder der Gemeinde würden das erlauben.
 - **Huebmattstrasse 6:** Die Adresse gibt es im GWR nicht. Das Haus mit dem Unterstand ist Huebmattstrasse 4 (EGID 219975). Das GWR führt Baujahr 1901 ohne Umbaujahr, das Spiel zeigt es deshalb als Altbau mit Läden.
+
+## Haustechnik nach GWR und Ziegelstruktur (9.12.2026)
+
+- **Kamine:**
+  - Bedingung: Wärmeerzeuger Heizung (GWAERZH1/2) ist ein Heizkessel oder Ofen (7430, 7431, 7436), oder der Warmwasser-Erzeuger ist ein Heizkessel (7630). Dazu gehört ein brennbarer Energieträger: Gas 7520, Heizöl 7530, Holz 7540 bis 7543.
+  - Ergebnis: 680 gemauerte Kamine und 105 Edelstahlrohre. Eine zweite Feuerung (Heizung 2, zum Beispiel ein Holzofen) ergibt einen zweiten Kamin.
+  - Form: gemauert bei Holz und bei Bauzeit vor 1990 (55 bzw. 45 cm, Abdeckplatte), sonst ein Edelstahlrohr von 20 cm. Die Form ist genähert.
+  - Lage, genähert: auf dem First (Mittel der höchsten Dachpunkte), sonst über dem Grundriss. Der Kamin ragt 0,75 bis 1 m über das Dach.
+  - Das Luftbild zeigt die echten Kamine oft an anderer Stelle. Sie werden nicht daraus erkannt.
+- **Wärmepumpen:**
+  - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).
+  - Ergebnis: 115 Aussengeräte, je 1 × 0,8 × 0,4 m, hellgrau mit Lüftergitter, auf einem Sockel.
+  - Lage, genähert: an der Wand, die am weitesten von der nächsten Strasse wegschaut (Gartenseite), nicht an Eingang, Laden oder Brandmauer.
+  - Wärmepumpen mit Erdsonde haben kein Aussengerät und bekommen keines.
+- **Sonnenkollektoren:**
+  - Bedingung: Warmwasser mit Energieträger «Sonne (thermisch)» (7570) oder Erzeuger «Thermische Solaranlage» (7620).
+  - Ergebnis: 11 Felder zu rund 5 m², platziert wie die Solarmodule.
+- **Ziegelstruktur:**
+  - Geneigte Dachflächen mit Luftbild (Neigung 14° bis 75°) bekommen bis rund 120 m Entfernung eine Ziegelstruktur. Die Reihen liegen 33 cm auseinander und folgen dem Gefälle; die Ziegel sind 24 cm breit und versetzt.
+  - Farbe, Flecken und Dachfenster bleiben aus dem Luftbild.
+  - Die Dachdeckung selbst ist nicht belegt. Blech- und Eternitdächer bekommen dieselbe Struktur. Das ist eine Näherung.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

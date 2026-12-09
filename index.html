@@ -402,7 +402,19 @@ function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const 
   if (best && best.state === 'none') best.state = 'want'; return ready; }
 function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
-function roofMatOf(im) { if (!im.roofMat) { im.roofMat = new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide }); } return im.roofMat; }
+function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); } return im.roofMat; }
+// Ziegelstruktur auf geneigten Dachflächen mit Luftbild (nur nahe der Kamera, Farbe bleibt aus dem Luftbild): Reihen dem Gefälle nach (33 cm), Ziegel 24 cm breit, versetzt.
+// Die Struktur ist genähert (Dachdeckung nicht belegt) und verschwindet ab ~120 m; Flachdächer (Neigung < 14°) und fast senkrechte Flächen bleiben glatt.
+function dachZiegel(mat) { mat.onBeforeCompile = sh => {
+  sh.vertexShader = 'varying vec3 zW; varying vec3 zN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal);');
+  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, nah = 1.0 - smoothstep(30.0, 120.0, length(vViewPosition));
+    if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
+      float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
+      float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
+      float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
+      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); } }`); };
+  mat.customProgramCacheKey = () => 'dachZiegel1'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];
@@ -1033,7 +1045,7 @@ function b3Build(R, C, lod) {
       if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
       else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + ou) * ku, 1 - (az + ov) * kv, (qx + ou) * ku, 1 - (qz + ov) * kv, (sx + ou) * ku, 1 - (sz + ov) * kv); }
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
-    if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
+    if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); if (OH[17]) ortTechnik(OK, OSo, OH[17], bx, by + sh, bz, (x, z) => H(x + x0, z + z0)); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
     if (fl & 1 || UST) { /* offene Bauten: Stuetzen statt Waende */
       const bot = gmin - .3, st = Math.max(1, Math.ceil(nE / 8)), w = .13;
       for (let i = 0; i < nE; i += st) { const a = U[e0 + i * 2], x = B3X[a] + (cx - B3X[a]) * .04, z = B3Z[a] + (cz - B3Z[a]) * .04, t = B3Y[a] - .04; if (t - bot < 1) continue;
@@ -1523,6 +1535,21 @@ function ortSolar(O, felder, bx, by, bz) {
     const ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2], vx = P[3][0] - P[0][0], vy = P[3][1] - P[0][1], vz = P[3][2] - P[0][2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
     const k = O.pos.length / 3, mu = Math.max(1, Math.round(w / 1.04)), mv = Math.max(1, Math.round(hh / 1.72)); for (const p of P) O.pos.push(...p); for (let i = 0; i < 4; i++) O.nor.push(nx / l * 127 | 0, ny / l * 127 | 0, nz / l * 127 | 0);
     O.uv.push(0, mv, mu, mv, mu, 0, 0, 0); O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); } }
+// Haustechnik nach GWR (Lage und Form genähert): Kamine (gemauert bzw. Edelstahlrohr), Aussengerät der Luft-Wärmepumpe, Sonnenkollektoren
+function ortBox(O, cx, y0, cz, w, hh, d, a, c) { const C = Array.isArray(c) ? c : ortRGB(c, 1), ca = Math.cos(a), sa = Math.sin(a), P = (u, v, y) => [cx + u * ca + v * sa, y, cz - u * sa + v * ca];
+  const q = (A, B, Cc, D, n) => { const k = O.pos.length / 3, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Cc[0] - A[0], Cc[1] - A[1], Cc[2] - A[2]], cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    O.pos.push(...A, ...B, ...Cc, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(C[0], C[1], C[2]); }
+    if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] >= 0) O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); else O.idx.push(k, k + 2, k + 1, k, k + 3, k + 2); };
+  const u = w / 2, v = d / 2, y1 = y0 + hh, nu = [ca, 0, -sa], nv = [sa, 0, ca];
+  q(P(-u, v, y0), P(u, v, y0), P(u, v, y1), P(-u, v, y1), nv); q(P(u, -v, y0), P(-u, -v, y0), P(-u, -v, y1), P(u, -v, y1), [-nv[0], 0, -nv[2]]);
+  q(P(u, v, y0), P(u, -v, y0), P(u, -v, y1), P(u, v, y1), nu); q(P(-u, -v, y0), P(-u, v, y0), P(-u, v, y1), P(-u, -v, y1), [-nu[0], 0, -nu[2]]);
+  q(P(-u, -v, y1), P(-u, v, y1), P(u, v, y1), P(u, -v, y1), [0, 1, 0]); }
+function ortTechnik(O, OS, L, bx, by, bz, boden) {
+  for (const t of L) { if (t[0] === 1) { const x = bx + t[1] / 10, z = bz + t[3] / 10, y0 = by + t[2] / 10, y1 = by + t[4] / 10, w = t[5] / 100; ortBox(O, x, y0, z, w, y1 - y0, w, 0, '#bdb6ab'); ortBox(O, x, y1, z, w + .12, .07, w + .12, 0, '#5d5853'); }   // gemauerter Kamin mit Abdeckplatte
+    else if (t[0] === 2) { const x = bx + t[1] / 10, z = bz + t[3] / 10, y0 = by + t[2] / 10, y1 = by + t[4] / 10; ortBox(O, x, y0, z, .2, y1 - y0, .2, .785, '#c4c8cc'); ortBox(O, x, y1, z, .3, .05, .3, .785, '#9da2a6'); }   // Edelstahlrohr
+    else if (t[0] === 3) { const x = bx + t[1] / 10, z = bz + t[2] / 10, a = t[3] * Math.PI / 180, y = boden(x, z); ortBox(O, x, y, z, 1.05, .1, .5, a, '#8f9193'); ortBox(O, x, y + .1, z, 1.0, .82, .4, a, '#e2e3e1');   // Sockel, Gehäuse
+      ortBox(O, x + Math.sin(a) * .205 - Math.cos(a) * .12, y + .2, z + Math.cos(a) * .205 + Math.sin(a) * .12, .58, .58, .02, a, '#33373a'); }   // Lüftergitter
+    else if (t[0] === 4) ortSolar(OS, [t.slice(1)], bx, by, bz); } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

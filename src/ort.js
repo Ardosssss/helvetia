@@ -150,6 +150,21 @@ function ortSolar(O, felder, bx, by, bz) {
     const ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2], vx = P[3][0] - P[0][0], vy = P[3][1] - P[0][1], vz = P[3][2] - P[0][2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
     const k = O.pos.length / 3, mu = Math.max(1, Math.round(w / 1.04)), mv = Math.max(1, Math.round(hh / 1.72)); for (const p of P) O.pos.push(...p); for (let i = 0; i < 4; i++) O.nor.push(nx / l * 127 | 0, ny / l * 127 | 0, nz / l * 127 | 0);
     O.uv.push(0, mv, mu, mv, mu, 0, 0, 0); O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); } }
+// Haustechnik nach GWR (Lage und Form genähert): Kamine (gemauert bzw. Edelstahlrohr), Aussengerät der Luft-Wärmepumpe, Sonnenkollektoren
+function ortBox(O, cx, y0, cz, w, hh, d, a, c) { const C = Array.isArray(c) ? c : ortRGB(c, 1), ca = Math.cos(a), sa = Math.sin(a), P = (u, v, y) => [cx + u * ca + v * sa, y, cz - u * sa + v * ca];
+  const q = (A, B, Cc, D, n) => { const k = O.pos.length / 3, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Cc[0] - A[0], Cc[1] - A[1], Cc[2] - A[2]], cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    O.pos.push(...A, ...B, ...Cc, ...D); for (let i = 0; i < 4; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(C[0], C[1], C[2]); }
+    if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] >= 0) O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); else O.idx.push(k, k + 2, k + 1, k, k + 3, k + 2); };
+  const u = w / 2, v = d / 2, y1 = y0 + hh, nu = [ca, 0, -sa], nv = [sa, 0, ca];
+  q(P(-u, v, y0), P(u, v, y0), P(u, v, y1), P(-u, v, y1), nv); q(P(u, -v, y0), P(-u, -v, y0), P(-u, -v, y1), P(u, -v, y1), [-nv[0], 0, -nv[2]]);
+  q(P(u, v, y0), P(u, -v, y0), P(u, -v, y1), P(u, v, y1), nu); q(P(-u, -v, y0), P(-u, v, y0), P(-u, v, y1), P(-u, -v, y1), [-nu[0], 0, -nu[2]]);
+  q(P(-u, -v, y1), P(-u, v, y1), P(u, v, y1), P(u, -v, y1), [0, 1, 0]); }
+function ortTechnik(O, OS, L, bx, by, bz, boden) {
+  for (const t of L) { if (t[0] === 1) { const x = bx + t[1] / 10, z = bz + t[3] / 10, y0 = by + t[2] / 10, y1 = by + t[4] / 10, w = t[5] / 100; ortBox(O, x, y0, z, w, y1 - y0, w, 0, '#bdb6ab'); ortBox(O, x, y1, z, w + .12, .07, w + .12, 0, '#5d5853'); }   // gemauerter Kamin mit Abdeckplatte
+    else if (t[0] === 2) { const x = bx + t[1] / 10, z = bz + t[3] / 10, y0 = by + t[2] / 10, y1 = by + t[4] / 10; ortBox(O, x, y0, z, .2, y1 - y0, .2, .785, '#c4c8cc'); ortBox(O, x, y1, z, .3, .05, .3, .785, '#9da2a6'); }   // Edelstahlrohr
+    else if (t[0] === 3) { const x = bx + t[1] / 10, z = bz + t[2] / 10, a = t[3] * Math.PI / 180, y = boden(x, z); ortBox(O, x, y, z, 1.05, .1, .5, a, '#8f9193'); ortBox(O, x, y + .1, z, 1.0, .82, .4, a, '#e2e3e1');   // Sockel, Gehäuse
+      ortBox(O, x + Math.sin(a) * .205 - Math.cos(a) * .12, y + .2, z + Math.cos(a) * .205 + Math.sin(a) * .12, .58, .58, .02, a, '#33373a'); }   // Lüftergitter
+    else if (t[0] === 4) ortSolar(OS, [t.slice(1)], bx, by, bz); } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

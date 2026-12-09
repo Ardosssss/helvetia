@@ -438,6 +438,49 @@ def solar(b, pv):
             ecken.append((x, y, z))
         out.append(ecken); f['frei'] -= w_ * h_
     return out
+BRENN = {'7520', '7530', '7540', '7541', '7542', '7543'}                                   # Gas, Heizöl, Holz (GWR-Energieträger)
+def haustechnik(b, r, walls, EW, VW, bauj):
+    """Kamine, Aussengerät der Luft-Wärmepumpe, Sonnenkollektoren nach GWR (Wärmeerzeuger/Energieträger Heizung und Warmwasser). Lage genähert.
+    Ergebnis: Liste [Art, ...] mit Art 1 Kamin gemauert [1, x, y0, z, y1, Breite], 2 Kaminrohr [2, x, y0, z, y1], 3 Wärmepumpe [3, x, z, Winkel], 4 Kollektorfeld [4, Ecken]."""
+    if not r: return []
+    g = lambda k: r.get(k) or ''
+    out = []; kamine = []
+    if g('GWAERZH1') in ('7430', '7431', '7436') and g('GENH1') in BRENN: kamine.append(g('GENH1'))
+    elif g('GWAERZW1') == '7630' and g('GENW1') in BRENN: kamine.append(g('GENW1'))
+    if g('GWAERZH2') in ('7430', '7431', '7436') and g('GENH2') in BRENN: kamine.append(g('GENH2'))
+    if kamine:
+        tri, h, K = dach_profil(b); F = b.get('F') or b['P']
+        if len(tri):
+            V = b['V']; ym = V[:, 1].max(); top = V[V[:, 1] > ym - .25]                  # Firstpunkte
+            ax_ = None
+            if len(top) >= 2:
+                q = top[:, [0, 2]]; c = q.mean(0); u, s_, vt = np.linalg.svd(q - c); ax_ = vt[0]
+            else: c = np.array([F.representative_point().x, F.representative_point().y])
+            for k, en in enumerate(kamine[:2]):
+                p = c + (ax_ * (2.4 if k else -.8) if ax_ is not None else np.array([k * 2.0, 0.0]))
+                if not F.buffer(-.6).contains(Point(p[0], p[1])): p = np.array([F.representative_point().x, F.representative_point().y]) + (np.array([1.6, 0.0]) if k else 0)
+                y = h(p[0], p[1])
+                gemauert = en in ('7540', '7541', '7542', '7543') or (bauj and bauj < 1990) or not bauj
+                out.append([1, p[0], y - .7, p[1], y + (.75 if gemauert else .95), .55 if en.startswith('754') else .45] if gemauert else [2, p[0], y - .5, p[1], y + 1.0])
+    if g('GWAERZH1') in ('7410', '7411') and g('GENH1') == '7501':                     # Luft-Wasser-Wärmepumpe: Aussengerät auf der Gartenseite
+        q_ = None
+        if str_tree is not None:
+            L_ = STR[str_tree.nearest(Point(b['cx'], b['cz']))]; q_ = L_.interpolate(L_.project(Point(b['cx'], b['cz'])))
+        best = None
+        for w in walls:
+            if len(w) < 3 or w[1] & (ROLLE_BRAND | ROLLE_EINGANG | ROLLE_LADEN): continue
+            a, c2 = EW[w[0]]; L = math.hypot(VW[c2][0] - VW[a][0], VW[c2][2] - VW[a][2])
+            if L < 2.2: continue
+            nx, nz = -(VW[c2][2] - VW[a][2]) / L, (VW[c2][0] - VW[a][0]) / L; mx, mz = (VW[a][0] + VW[c2][0]) / 2, (VW[a][2] + VW[c2][2]) / 2
+            sc = -((q_.x - mx) * nx + (q_.y - mz) * nz) / (math.hypot(q_.x - mx, q_.y - mz) or 1) if q_ is not None else 0
+            sc += L / 80
+            if best is None or sc > best[0]: best = (sc, a, c2, L, nx, nz)
+        if best:
+            _, a, c2, L, nx, nz = best; t_ = .28
+            out.append([3, VW[a][0] + (VW[c2][0] - VW[a][0]) * t_ + nx * .45, VW[a][2] + (VW[c2][2] - VW[a][2]) * t_ + nz * .45, math.atan2(nx, nz)])
+    if '7570' in (g('GENW1'), g('GENW2')) or g('GWAERZW1') == '7620':                  # thermische Solaranlage: rund 5 m² Kollektoren
+        for q in solar(b, {'kw': 5.0 / M2_KW, 'teile': [], 'art': ''}): out.append([4, q])
+    return out
 def nebentyp(r):
     """Nebenbauten nach GWR-Gebäudeklasse und Gebäudebezeichnung (GBEZ)."""
     if not r or not r['GKLAS'].isdigit(): return None
@@ -458,7 +501,7 @@ def gebtyp(r, bi, bg=None):
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096, 'haustechnik': 8192}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -601,6 +644,9 @@ for b in IM:
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
     sol = solar(b, PV[eg]) if eg in PV else []
+    ht = haustechnik(b, r, walls, EW, VW, bauzeit(r) if r else 0) if typ not in NEBEN else []
+    if ht: beleg |= BELEG['haustechnik']
+    for x_ in ht: BIL[teil][['', 'Kamine gemauert (GWR)', 'Kaminrohre (GWR)', 'Wärmepumpen aussen (GWR)', 'Sonnenkollektoren (GWR)'][x_[0]]] += 1
     if sol: beleg |= BELEG['solar']; BIL[teil]['Solaranlagen (BFE)'] += 1
     if 'FE' in b:                                                                        # Wände auf dem gemessenen Grundriss: Ringe [x, y, z, ...] in dm ab (bx, by, bz) der Regionsdatei
         ix_, iz_ = map(int, b['r'].split('_')); fr = []; vor = None
@@ -614,6 +660,16 @@ for b in IM:
         ix_, iz_ = map(int, b['r'].split('_'))
         while len(rec) < 16: rec.append(0)
         rec.append([[int(round(v_)) for x_, y_, z_ in q for v_ in (x_ * 10 - ix_ * 80000 - b['bx'], (y_ - b['by']) * 10, z_ * 10 - iz_ * 80000 - b['bz'])] for q in sol])
+    if ht:                                                                               # Haustechnik (Index 17): Werte in dm ab (bx, by, bz), Winkel in Grad
+        ix_, iz_ = map(int, b['r'].split('_')); X = lambda x_: int(round(x_ * 10 - ix_ * 80000 - b['bx'])); Z = lambda z_: int(round(z_ * 10 - iz_ * 80000 - b['bz'])); Y = lambda y_: int(round((y_ - b['by']) * 10))
+        hl = []
+        for x_ in ht:
+            if x_[0] == 1: hl.append([1, X(x_[1]), Y(x_[2]), Z(x_[3]), Y(x_[4]), int(round(x_[5] * 100))])
+            elif x_[0] == 2: hl.append([2, X(x_[1]), Y(x_[2]), Z(x_[3]), Y(x_[4])])
+            elif x_[0] == 3: hl.append([3, X(x_[1]), Z(x_[2]), int(round(math.degrees(x_[3])))])
+            else: hl.append([4] + [v_ for x2, y2, z2 in x_[1] for v_ in (X(x2), Y(y2), Z(z2))])
+        while len(rec) < 17: rec.append(0)
+        rec.append(hl)
     rec[12] = beleg
     HAEUSER[b['r']].append(rec)
     BIL[teil]['verbessert'] += 1; BIL[teil]['Türen an GWR-Eingängen'] += tueren
@@ -632,7 +688,7 @@ os.makedirs(os.path.join(ROOT, 'ort'), exist_ok=True)
 out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
        'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Läden: © OpenStreetMap-Mitwirkende (ODbL); Solaranlagen: BFE, Elektrizitätsproduktionsanlagen (opendata.swiss, BY); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
        'typen': {k: v[:6] for k, v in TYP.items()}, 'beleg': BELEG,
-       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]; Solarmodule (Index 16) = Felder [x, y, z] * 4 in dm ab (bx, by, bz): oben links, oben rechts, unten rechts, unten links; Typen 6 garage, 7 unterstand (offen), 8 nebenbau',
+       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]; Solarmodule (Index 16) = Felder [x, y, z] * 4 in dm ab (bx, by, bz): oben links, oben rechts, unten rechts, unten links; Typen 6 garage, 7 unterstand (offen), 8 nebenbau; Haustechnik (Index 17) = [1 Kamin gemauert x, y0, z, y1, Breite cm | 2 Kaminrohr x, y0, z, y1 | 3 Wärmepumpe x, z, Winkel | 4 Kollektorfeld Ecken]',
        'haeuser': HAEUSER}
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':')); open(os.path.join(ROOT, 'ort', 'beromuenster.json'), 'w', encoding='utf-8').write(s)
 json.dump(bil, open(os.path.join(ROOT, 'ort', 'bilanz.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

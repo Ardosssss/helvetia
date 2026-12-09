@@ -24,7 +24,19 @@ function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const 
   if (best && best.state === 'none') best.state = 'want'; return ready; }
 function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
-function roofMatOf(im) { if (!im.roofMat) { im.roofMat = new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide }); } return im.roofMat; }
+function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); } return im.roofMat; }
+// Ziegelstruktur auf geneigten Dachflächen mit Luftbild (nur nahe der Kamera, Farbe bleibt aus dem Luftbild): Reihen dem Gefälle nach (33 cm), Ziegel 24 cm breit, versetzt.
+// Die Struktur ist genähert (Dachdeckung nicht belegt) und verschwindet ab ~120 m; Flachdächer (Neigung < 14°) und fast senkrechte Flächen bleiben glatt.
+function dachZiegel(mat) { mat.onBeforeCompile = sh => {
+  sh.vertexShader = 'varying vec3 zW; varying vec3 zN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal);');
+  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, nah = 1.0 - smoothstep(30.0, 120.0, length(vViewPosition));
+    if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
+      float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
+      float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
+      float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
+      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); } }`); };
+  mat.customProgramCacheKey = () => 'dachZiegel1'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];

@@ -310,7 +310,7 @@ function b3Build(R, C, lod) {
       if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
       else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + ou) * ku, 1 - (az + ov) * kv, (qx + ou) * ku, 1 - (qz + ov) * kv, (sx + ou) * ku, 1 - (sz + ov) * kv); }
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
-    if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
+    if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); if (OH[17]) ortTechnik(OK, OSo, OH[17], bx, by + sh, bz, (x, z) => H(x + x0, z + z0)); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
     if (fl & 1 || UST) { /* offene Bauten: Stuetzen statt Waende */
       const bot = gmin - .3, st = Math.max(1, Math.ceil(nE / 8)), w = .13;
       for (let i = 0; i < nE; i += st) { const a = U[e0 + i * 2], x = B3X[a] + (cx - B3X[a]) * .04, z = B3Z[a] + (cz - B3Z[a]) * .04, t = B3Y[a] - .04; if (t - bot < 1) continue;

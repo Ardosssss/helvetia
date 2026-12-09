@@ -18,6 +18,8 @@ Verfahren je Haus (Grundriss Feld 15 aus ort/beromuenster.json, Dachdreiecke aus
   Sichtprüfung (Fläcke, Chappelhof) und Trefferquote in ort/QUELLEN.md.
 
   cd pipeline && python3 kamine_lidar.py        alle Fokusflächen; danach beromuenster.py neu laufen lassen
+  python3 kamine_lidar.py --nur-gemeinde        übrige Häuser der Gemeinde: Gegenprobe im SWISSIMAGE 10 cm (COG-Ausschnitte, neuestes Jahr),
+                                                Neigung je Zelle 140 m (sonst Median der guten Zellen im Umkreis von 600 m)
 Ausgabe: data/beromuenster/kamine_lidar.json  {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]} in Spielkoordinaten
 """
 import os, sys, json, math, zlib
@@ -38,6 +40,7 @@ T4 = Transformer.from_crs(2056, 4326, always_xy=True); TW = Transformer.from_crs
 def game(E, N): lo, la = T4.transform(E, N); return wx(np.asarray(lo)), wz(np.asarray(la))
 def lv(x, z): return TW.transform(8.225 + np.asarray(x) / 76300, 46.81 - np.asarray(z) / 111200)
 HELL, STREU, GRUEN = 45, 30, 2                                                         # Schwellen der Luftbild-Gegenprobe
+G_GEM = .4                                                                             # Raster der Neigungssuche ausserhalb der Fokusflächen (m)
 rng = np.random.default_rng(1)
 
 def lese_b3z(ix, iz):
@@ -201,15 +204,135 @@ def flaeche(fo, H):
                 alle.append(dict(egid=h[3], x=round(ex, 2), z=round(ez, 2), ueber=round(top, 2), ext=round(ext, 2), n=cnt, dx=round(v[0], 2), dz=round(v[1], 2), ok=ok, **{k_: round(v_, 1) for k_, v_ in b.items()}))
     return K, alle
 
+# ---------------------------------------------------------------- ganze Gemeinde: SWISSIMAGE 10 cm (COG) statt Fokusbild, Zellen 140 m
+SWI = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissimage-dop10/items'
+_bild_url = {}; _copc = {}
+def bild_url(e, n):
+    """neuestes SWISSIMAGE-10-cm-Item der km-Kachel (COG)"""
+    k = (e, n)
+    if k not in _bild_url:
+        import requests
+        lo, la = T4.transform(e * 1000 + 500, n * 1000 + 500); r = requests.get(SWI, params={'bbox': f'{lo},{la},{lo},{la}', 'limit': 50}, timeout=60).json(); best = None
+        for it in r.get('features', []):
+            if not it['id'].endswith(f'_{e}-{n}'): continue
+            for a in it['assets'].values():
+                if a['href'].endswith('_0.1_2056.tif') and (best is None or it['id'] > best[0]): best = (it['id'], a['href'])
+        _bild_url[k] = best[1] if best else None
+    return _bild_url[k]
+def bild_lv(E0, N0, E1, N1):
+    """RGB-Ausschnitt 10 cm (Zeilen von Norden), aus allen berührten km-Kacheln"""
+    import rasterio
+    from rasterio.windows import from_bounds
+    nx, ny = int(round((E1 - E0) / .1)), int(round((N1 - N0) / .1)); out = np.zeros((ny, nx, 3), np.uint8)
+    for e in range(int(E0 // 1000), int((E1 - 1e-6) // 1000) + 1):
+        for n in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
+            u = bild_url(e, n)
+            if not u: continue
+            a0, b0, a1, b1 = max(E0, e * 1000), max(N0, n * 1000), min(E1, e * 1000 + 1000), min(N1, n * 1000 + 1000)
+            with rasterio.open('/vsicurl/' + u) as ds:
+                w = from_bounds(a0, b0, a1, b1, ds.transform); d = ds.read(window=w, out_shape=(3, int(round((b1 - b0) / .1)), int(round((a1 - a0) / .1))))
+            c0 = int(round((a0 - E0) / .1)); r0 = int(round((N1 - b1) / .1)); out[r0:r0 + d.shape[1], c0:c0 + d.shape[2]] = np.transpose(d, (1, 2, 0))
+    return out
+def punkte_lv(E0, N0, E1, N1):
+    import laspy
+    X, Y, Z, C = [], [], [], []
+    for e in range(int(E0 // 1000), int((E1 - 1e-6) // 1000) + 1):
+        for n in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
+            k = f'{e}-{n}'
+            if k not in _copc:
+                try: _copc[k] = laspy.CopcReader.open(f'https://data.geo.admin.ch/ch.swisstopo.swisssurface3d/swisssurface3d_2026_{k}/swisssurface3d_2026_{k}_2056_5728.copc.laz')
+                except Exception: _copc[k] = None
+            if _copc[k] is None: continue
+            p = _copc[k].query(laspy.copc.Bounds(mins=np.array([max(E0, e * 1000), max(N0, n * 1000)]), maxs=np.array([min(E1, e * 1000 + 1000), min(N1, n * 1000 + 1000)])))
+            c = np.array(p.classification); m = c != 7; X.append(np.array(p.x)[m]); Y.append(np.array(p.y)[m]); Z.append(np.array(p.z)[m]); C.append(c[m])
+    if not X: return None
+    return np.concatenate(X), np.concatenate(Y), np.concatenate(Z), np.concatenate(C)
+def merkmale(A, E0, N1, E, N):
+    def box(r): return A[max(0, int((N1 - N - r) / .1)):max(0, int((N1 - N + r) / .1)), max(0, int((E - r - E0) / .1)):max(0, int((E + r - E0) / .1))].astype(float)
+    a = box(.6); b = box(1.8)
+    if a.size == 0 or b.size == 0: return None
+    L = a.mean(2); return dict(streu=float(L.std()), hell=float(np.percentile(L, 95) - np.median(b.mean(2))), gruen=float((a[..., 1] - (a[..., 0] + a[..., 2]) / 2).mean()))
+def gemeinde(H, FO):
+    """Häuser ausserhalb der Fokusflächen, je Zelle 140 m (Spielkoordinaten). Zwischenstand je Zelle in data/beromuenster/lidar/gemeinde.json"""
+    f_ = os.path.join(CACHE, 'gemeinde.json'); st = json.load(open(f_)) if os.path.exists(f_) else {}
+    Z = {}; reg = {}
+    for key, L in H['haeuser'].items():
+        ix, iz = map(int, key.split('_'))
+        for h in L:
+            if len(h) < 16 or not h[15]: continue
+            x = ix * 8000 + h[1] / 10; z = iz * 8000 + h[2] / 10
+            if any(f['x0'] + 3 < x < f['x1'] - 3 and f['z0'] + 3 < z < f['z1'] - 3 for f in FO): continue
+            Z.setdefault(f'{int(x // 140)}_{int(z // 140)}', []).append((key, h))
+    print('Gemeinde: Zellen', len(Z), 'Häuser', sum(len(v) for v in Z.values()), 'schon fertig', sum(k in st for k in Z), flush=True)
+    for zi, (zk, hs) in enumerate(sorted(Z.items())):
+        if zk in st: continue
+        cx, cz = map(int, zk.split('_')); x0, z0 = cx * 140 - 20, cz * 140 - 20; x1, z1 = x0 + 180, z0 + 180
+        Es, Ns = lv(np.array([x0, x1, x0, x1]), np.array([z0, z0, z1, z1])); E0, E1, N0, N1 = Es.min(), Es.max(), Ns.min(), Ns.max()
+        try: P = punkte_lv(E0, N0, E1, N1)
+        except Exception as e: print('  Zelle', zk, 'Punktwolke', e, flush=True); continue
+        if P is None: st[zk] = dict(funde=[], neigung=None); continue
+        E, N, zz, cl = P; gx, gz = game(E, N); funde = []
+        for key, h in hs:
+            ix, iz = map(int, key.split('_'))
+            if key not in reg: reg[key] = lese_b3z(ix, iz)
+            if h[0] not in reg[key]: continue
+            V, T = reg[key][h[0]]; rg = h[15][0]; F = Polygon([(ix * 8000 + (h[1] + rg[i]) / 10, iz * 8000 + (h[2] + rg[i + 2]) / 10) for i in range(0, len(rg), 3)])
+            if not F.is_valid: F = F.buffer(0)
+            try: ks = erhebungen(V, T, F, gx, gz, zz, cl)
+            except Exception as e: print('  Haus', h[3], e); continue
+            for (ex, ez, top, ext, cnt) in ks: funde.append(dict(egid=h[3], x=round(ex, 2), z=round(ez, 2), ueber=round(top, 2), ext=round(ext, 2), n=cnt))
+        k = None
+        if funde:
+            try: A = bild_lv(E0, N0, E1, N1)
+            except Exception as e: print('  Zelle', zk, 'Luftbild', e, flush=True); continue
+            Lg = np.asarray(Image.fromarray(A).convert('L').resize((int((E1 - E0) / G_GEM), int((N1 - N0) / G_GEM))), float)
+            k = neigung(E, -N, zz, cl, Lg, E0, -N1, g=G_GEM)                                   # Bildzeilen laufen nach Süden: z = -N
+            tg = cKDTree(np.c_[E[cl == 2], N[cl == 2]]); zg = zz[cl == 2]; ta = cKDTree(np.c_[E, N])
+            for f in funde:
+                Ef, Nf = lv(f['x'], f['z']); Ef, Nf = float(Ef), float(Nf)
+                i = ta.query_ball_point([Ef, Nf], .5) or [ta.query([Ef, Nf])[1]]; top = float(zz[i].max()); j = tg.query_ball_point([Ef, Nf], 15); g0 = float(np.median(zg[j])) if j else top - 10
+                f.update(E=round(Ef, 2), N=round(Nf, 2), hoehe=round(top - g0, 2))
+                if k and k['gewinn'] >= .02:
+                    b = merkmale(A, E0, N1, Ef + k['kx'] * f['hoehe'], Nf - k['kz'] * f['hoehe'])
+                    if b: f.update(ok=b['hell'] >= HELL and b['streu'] >= STREU and b['gruen'] <= GRUEN, **{k_: round(v_, 1) for k_, v_ in b.items()})
+        st[zk] = dict(funde=funde, neigung=k)
+        if zi % 10 == 0:
+            json.dump(st, open(f_, 'w')); print(' ', zi, '/', len(Z), 'Zelle', zk, 'Funde', len(funde), 'Neigung', k, flush=True)
+    # Zellen ohne klare Neigung: Median der guten Zellen im Umkreis von 600 m, Luftbild nur um den Fund lesen
+    gute = [(tuple(map(int, k_.split('_'))), v['neigung']) for k_, v in st.items() if v.get('neigung') and v['neigung']['gewinn'] >= .02]
+    for zk, v in st.items():
+        if v.get('neigung') and v['neigung']['gewinn'] >= .02: continue
+        cx, cz = map(int, zk.split('_')); nb = [n_ for (a, b), n_ in gute if math.hypot(a - cx, b - cz) * 140 <= 600]
+        if not nb: continue
+        kx, kz = float(np.median([n_['kx'] for n_ in nb])), float(np.median([n_['kz'] for n_ in nb])); v['ersatz'] = dict(kx=kx, kz=kz, zellen=len(nb))
+        for f in v['funde']:
+            if 'E' not in f or 'ok' in f: continue
+            Ec, Nc = f['E'] + kx * f['hoehe'], f['N'] - kz * f['hoehe']
+            try: A = bild_lv(Ec - 2, Nc - 2, Ec + 2, Nc + 2)
+            except Exception: continue
+            b = merkmale(A, Ec - 2, Nc + 2, Ec, Nc)
+            if b: f.update(ok=b['hell'] >= HELL and b['streu'] >= STREU and b['gruen'] <= GRUEN, **{k_: round(v_, 1) for k_, v_ in b.items()})
+    json.dump(st, open(f_, 'w'))
+    return st
+
 if __name__ == '__main__':
     H = json.load(open(os.path.join(ROOT, 'ort', 'beromuenster.json'))); FO = [b for b in json.load(open(os.path.join(ROOT, 'ort', 'fokus.json')))['bilder'] if b.get('name')]
-    wahl = sys.argv[1:] or [b['name'] for b in FO]; erg = {}; prot = {}
+    pf = os.path.join(CACHE, 'protokoll.json'); prot = json.load(open(pf)) if os.path.exists(pf) else {}
+    wahl = [a for a in sys.argv[1:] if not a.startswith('--')] or ([] if '--nur-gemeinde' in sys.argv else [b['name'] for b in FO])
     for fo in FO:
         if fo['name'] not in wahl: continue
         K, alle = flaeche(fo, H); prot[fo['name']] = dict(neigung={f'{a}_{b}': v for (a, b), v in K.items()}, funde=alle)
-        for f in alle:
-            if f['ok']: erg.setdefault(str(f['egid']), []).append([f['x'], f['z'], f['ueber'], f['ext'], f['n']])
         print(fo['name'], 'Erhebungen', len(alle), 'Kamine', sum(f['ok'] for f in alle), flush=True)
+    json.dump(prot, open(pf, 'w'))
+    erg = {}
+    for v in prot.values():
+        for f in v['funde']:
+            if f['ok']: erg.setdefault(str(f['egid']), []).append([f['x'], f['z'], f['ueber'], f['ext'], f['n']])
+    if '--gemeinde' in sys.argv or '--nur-gemeinde' in sys.argv:
+        st = gemeinde(H, FO); n_ = 0
+        for v in st.values():
+            for f in v['funde']:
+                if f.get('ok'): erg.setdefault(str(f['egid']), []).append([f['x'], f['z'], f['ueber'], f['ext'], f['n']]); n_ += 1
+        print('Gemeinde ausserhalb der Fokusflächen: Erhebungen', sum(len(v['funde']) for v in st.values()), 'Kamine', n_)
     json.dump(erg, open(os.path.join(ROOT, 'data', 'beromuenster', 'kamine_lidar.json'), 'w'))
-    json.dump(prot, open(os.path.join(CACHE, 'protokoll.json'), 'w'))
     print('Häuser mit gemessenem Kamin', len(erg), 'Kamine', sum(len(v) for v in erg.values()))

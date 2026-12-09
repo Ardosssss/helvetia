@@ -91,11 +91,11 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   for (let r = nU; r < nU + nD; r++) { const y0 = r * fh + brust - .1;
     for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - GW / 2 < lo || s + GW / 2 > len - hi || base + y0 + GH + .35 > Math.min(oben_s(s - GW / 2), oben_s(s + GW / 2))) continue;
       teil(gn, s, y0, .03, col.sh, h2(seed + i * 7, r * 13) < .22); } }
-  if (w[1] & 32 && nU >= 2 && col.k) ortBalkone(col.k, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed);   // Balkone (genähert)
+  if (w[1] & 32 && nU >= 2 && col.k) ortBalkone(col.k, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed, col.gel ? col.gel(...P(len / 2, 1)) : -1e9);   // Balkone (genähert), Platte mindestens 2 m über dem Gelände vor der Wand
   // Schriftzug nach Foto (h[14]): mittig an der Eingangswand über dem Erdgeschoss
   if (h[14] && w[1] & 8 && col.os && !col.sd) { col.sd = true; const [txt, farbe, font] = h[14], Hs = .5, Ws = Math.min(len * .8, txt.length * Hs * (font === 'serif' ? .62 : .5)), key = JSON.stringify(h[14]); let O = col.os.get(key); if (!O) col.os.set(key, O = { pos: [], nor: [], uv: [], col: [], idx: [] });
     const [x0, z0] = P(len / 2 - Ws / 2, .04), [x1, z1] = P(len / 2 + Ws / 2, .04), y0 = base + Math.min(fh, 4) - .02; quad(O, [x0, y0, z0], [x1, y0, z1], [x1, y0 + Hs, z1], [x0, y0 + Hs, z0], [0, 0, 1, 0, 1, 1, 0, 1], [255, 255, 255]); }
-  for (const u of tueren) { const tn = scheune ? 'tor' : w[1] & 4 ? 'tuer_laden' : typ === 'alt' || typ === 'zwischen' ? 'tuer_alt' : 'tuer_neu', [, W] = ORT_TEIL[tn]; if (u - W / 2 < 0 || u + W / 2 > len) continue; teil(tn, u, 0, .035, scheune ? col.w : col.t, false); }
+  for (const u of tueren) { const tn = scheune ? 'tor' : typ === 'garage' ? 'garage' : w[1] & 4 ? 'tuer_laden' : typ === 'alt' || typ === 'zwischen' ? 'tuer_alt' : 'tuer_neu', [, W] = ORT_TEIL[tn]; if (u - W / 2 < 0 || u + W / 2 > len) continue; teil(tn, u, 0, .035, scheune ? col.w : col.t, false); }
 }
 // Quader längs der Wand: s längs, d nach aussen (Mitte), y unten; w längs, hh hoch, t tief. Flächen nach aussen gewunden, Farben als Vertexfarben (zPropMat)
 function ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c) { const pts = [], C = Array.isArray(c) ? c : ortRGB(c, 1);
@@ -108,10 +108,10 @@ function ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c) { const pts = [], 
   q(V(0, 1), V(1, 1), V(2, 1), V(3, 1), [0, 1, 0]); q(V(0, 0), V(1, 0), V(2, 0), V(3, 0), [0, -1, 0]); }
 // Balkone an einer Wand, je Obergeschoss einer: Platte, Geländer nach Bauzeit (Holz, Brüstung, Glas), dazu meist Tisch, Stühle, Pflanzen, manchmal ein Sonnenschirm.
 // Keine Daten über Balkone vorhanden: Lage, Grösse und Möblierung sind genähert (pipeline/beromuenster.py wählt Wohnhäuser und die Wand zur Sonne).
-function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed) {
+function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed, gel) {
   const neu = typ === 'neu' || typ === 'gross', W = neu ? Math.min(len - 1.2, 8) : Math.max(2.8, Math.min(5.5, len * .5)), D = neu ? 1.8 : 1.45, s0 = len / 2 + (neu ? 0 : (h2(seed, 5) - .5) * Math.max(0, len - W - 1.2));
   const K = (s, d, y, w, hh, t, c) => ortKiste(O, P, s, d, y, w, hh, t, nx, nz, ux, uz, c);
-  for (let r = 1; r < nU; r++) { const yf = base + r * fh; if (yf + 2.2 > oben) break; const rnd = q => h2(seed + r * 17, q);
+  for (let r = 1; r < nU; r++) { const yf = base + r * fh; if (yf + 2.2 > oben) break; if (yf - .16 < gel + 2) continue; const rnd = q => h2(seed + r * 17, q);   // am Hang: Platte zu tief über dem Gelände vor der Wand -> kein Balkon
     K(s0, D / 2, yf - .16, W, .16, D, '#bdbab2');                                                            // Platte
     if (neu) { K(s0, D - .03, yf, W, 1.0, .03, '#a9c3c8'); K(s0 - W / 2 + .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0 + W / 2 - .02, D / 2, yf, .03, 1.0, D, '#a9c3c8'); K(s0, D - .03, yf + 1.0, W, .04, .06, '#7d8285'); }
     else if (typ === 'nachkrieg') { const pc = ['#c9c3b5', '#b8b2a2', '#8f9a9c'][seed % 3]; K(s0, D - .05, yf, W, .95, .1, pc); K(s0 - W / 2 + .05, D / 2, yf, .1, .95, D, pc); K(s0 + W / 2 - .05, D / 2, yf, .1, .95, D, pc); }
@@ -125,19 +125,31 @@ function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed) {
     if (rnd(9) < .22) { const sp = s0 + (rnd(10) - .5) * (W - 2); K(sp, D * .55, yf, .04, 2.0, .04, '#d9d6cf'); K(sp, D * .55, yf + 1.95, 1.7, .05, Math.min(1.7, D * 1.1), ['#c8372d', '#e6dcc5', '#2f6f5a'][seed % 3]); } } }
 // Dachuntersicht und Stirnbrett an geneigten Dächern: Untersicht 14 cm unter der Dachfläche (sichtbar, wo das Dach über die Wand ragt), an freien Dachrändern
 // (Traufe, Ortgang) ein Brett bis 6 cm unter die Untersicht. Farben genähert: Holz bei Alt- und Bauernhäusern, hell verputzt bzw. gestrichen bei Neubauten.
-function ortDachrand(O, h, U, t0, nT) { const typ = ORT.typname[h[4]], holz = typ === 'alt' || typ === 'zwischen' || typ === 'scheune', D = .14, kn = new Map(), key = (a, b) => a < b ? a * 65536 + b : b * 65536 + a;
-  const cu = ortRGB(holz ? '#7b5c3e' : typ === 'nachkrieg' ? '#cfc9bd' : '#dedbd4', 1), cs = ortRGB(holz ? '#5c4431' : typ === 'nachkrieg' ? '#8d8678' : '#6a6c6d', 1);
+function ortDachrand(O, h, U, t0, nT) { const typ = ORT.typname[h[4]], holz = typ === 'alt' || typ === 'zwischen' || typ === 'scheune', ust = typ === 'unterstand', D = ust ? .25 : .14, kn = new Map(), key = (a, b) => a < b ? a * 65536 + b : b * 65536 + a;
+  const cu = ortRGB(ust ? '#a9a8a3' : holz ? '#7b5c3e' : typ === 'nachkrieg' ? '#cfc9bd' : '#dedbd4', 1), cs = ortRGB(ust ? '#9c9b96' : holz ? '#5c4431' : typ === 'nachkrieg' ? '#8d8678' : '#6a6c6d', 1);   // Unterstand: Betonplatte 25 cm (genähert)
   for (let i = 0; i < nT; i++) for (let e = 0; e < 3; e++) { const k = key(U[t0 + i * 3 + e], U[t0 + i * 3 + (e + 1) % 3]); kn.set(k, (kn.get(k) || 0) + 1); }
   const tri = (A, B, C, n, c) => { const k = O.pos.length / 3; O.pos.push(...A, ...B, ...C); for (let i = 0; i < 3; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(c[0], c[1], c[2]); } O.idx.push(k, k + 1, k + 2); };
   for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3]; let b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2];
     let ux = B3X[b] - B3X[a], uy = B3Y[b] - B3Y[a], uz = B3Z[b] - B3Z[a], vx = B3X[c] - B3X[a], vy = B3Y[c] - B3Y[a], vz = B3Z[c] - B3Z[a], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-5) continue; nx /= l; ny /= l; nz /= l;
-    if (ny < 0) { const t = b; b = c; c = t; nx = -nx; ny = -ny; nz = -nz; } if (ny < .2 || ny >= .97) continue;
+    if (ny < 0) { const t = b; b = c; c = t; nx = -nx; ny = -ny; nz = -nz; } if (ny < .2 || (ny >= .97 && !ust)) continue;
     const P = q => [B3X[q], B3Y[q] - D, B3Z[q]]; tri(P(a), P(c), P(b), [-nx, -ny, -nz], cu);              // Untersicht (nach unten gewunden)
     for (const [p, q, r] of [[a, b, c], [b, c, a], [c, a, b]]) { if (kn.get(key(p, q)) !== 1) continue;   // freier Dachrand: Brett, nach aussen gewunden
       const ex = B3X[q] - B3X[p], ez = B3Z[q] - B3Z[p], el = Math.hypot(ex, ez); if (el < .05) continue; let ox = -ez / el, oz = ex / el; if ((B3X[r] - B3X[p]) * ox + (B3Z[r] - B3Z[p]) * oz > 0) { ox = -ox; oz = -oz; }
       const e = .02, A = [B3X[p] + ox * e, B3Y[p] + .02, B3Z[p] + oz * e], B = [B3X[q] + ox * e, B3Y[q] + .02, B3Z[q] + oz * e], Cq = [B[0], B3Y[q] - D - .06, B[2]], Dp = [A[0], B3Y[p] - D - .06, A[2]], n = [ox, 0, oz];   // 2 cm vor der Dachkante (nie in der Wandebene)
       const cr = (B[1] - A[1]) * (Cq[2] - A[2]) - (B[2] - A[2]) * (Cq[1] - A[1]), cz = (B[0] - A[0]) * (Cq[1] - A[1]) - (B[1] - A[1]) * (Cq[0] - A[0]);
       if (cr * ox + cz * oz >= 0) { tri(A, B, Cq, n, cs); tri(A, Cq, Dp, n, cs); } else { tri(A, Cq, B, n, cs); tri(A, Dp, Cq, n, cs); } } } }
+// Solarmodule nach BFE-Register: Felder als Vierecke knapp über der Dachfläche (Ecken oben links, oben rechts, unten rechts, unten links; dm ab dem Hausursprung).
+// Lage und Form genähert (Fläche aus der Leistung, Dachfläche nach gemeldeter Ausrichtung), Module 1,04 x 1,72 m hochkant, dunkel mit hellem Rahmen.
+let _ortSol = null;
+function ortSolarMat() { if (_ortSol) return _ortSol;
+  const t = canvasTex(128, 212, (g, w, h) => { g.fillStyle = '#c9ccd0'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b2230'; g.fillRect(3, 3, w - 6, h - 6);
+    g.strokeStyle = 'rgba(150,165,190,.35)'; g.lineWidth = 1; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(3 + (w - 6) * i / 6, 3); g.lineTo(3 + (w - 6) * i / 6, h - 3); g.stroke(); } for (let j = 1; j < 10; j++) { g.beginPath(); g.moveTo(3, 3 + (h - 6) * j / 10); g.lineTo(w - 3, 3 + (h - 6) * j / 10); g.stroke(); } }, true);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; _ortSol = new THREE.MeshPhongMaterial({ map: t, side: THREE.DoubleSide, shininess: 70, specular: 0x445566 }); return _ortSol; }
+function ortSolar(O, felder, bx, by, bz) {
+  for (const q of felder) { const P = [0, 1, 2, 3].map(i => [bx + q[i * 3] / 10, by + q[i * 3 + 1] / 10, bz + q[i * 3 + 2] / 10]), w = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]), hh = Math.hypot(P[0][0] - P[3][0], P[0][1] - P[3][1], P[0][2] - P[3][2]);
+    const ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2], vx = P[3][0] - P[0][0], vy = P[3][1] - P[0][1], vz = P[3][2] - P[0][2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+    const k = O.pos.length / 3, mu = Math.max(1, Math.round(w / 1.04)), mv = Math.max(1, Math.round(hh / 1.72)); for (const p of P) O.pos.push(...p); for (let i = 0; i < 4; i++) O.nor.push(nx / l * 127 | 0, ny / l * 127 | 0, nz / l * 127 | 0);
+    O.uv.push(0, mv, mu, mv, mu, 0, 0, 0); O.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

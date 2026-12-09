@@ -154,6 +154,7 @@ function objKanten(R, p) { const U = R.b3.U; let m = _objK.get(U); if (!m) _objK
   else { const nV = U[p + 2], nE = U[p + 4], v0 = p + 12, e0 = v0 + nV * 3 + U[p + 3] * 3; k = new Int32Array(nE * 4);
     for (let i = 0; i < nE; i++) { const a = v0 + U[e0 + i * 2] * 3, b = v0 + U[e0 + i * 2 + 1] * 3; k[i * 4] = U[a]; k[i * 4 + 1] = U[a + 2]; k[i * 4 + 2] = U[b]; k[i * 4 + 3] = U[b + 2]; } }
   if (ORT) m.set(p, k); return k; }                                                   // vor dem Laden von ORT nicht merken
+const objOffen = (R, p) => !!(R.b3.U[p] >> 8 & 1) || !!(ORT && ORT.typname[ortHaus(R, p, R.b3.U)?.[4]] === 'unterstand');   // offener Bau (Dach auf Stützen): Flugdach oder Unterstand laut GWR
 const objFuss = (R, p) => !!(ORT && R.b3 && ortHaus(R, p, R.b3.U)?.[15]);   // Haus mit gemessenem Grundriss (Vordach bis ~1.6 m)
 function objWandAb(R, p, lx, lz) {   // Abstand (m) zur nächsten Aussenwand-Kante dieses Hauses
   const U = R.b3.U, K = objKanten(R, p), x = (lx - (U[p + 6] + U[p + 7] * 65536 - 100000) / 10) * 10, z = (lz - (U[p + 8] + U[p + 9] * 65536 - 100000) / 10) * 10; let d2 = 1e18;
@@ -169,7 +170,7 @@ function objInnen(R, p, lx, lz, ie = -1, sgn = 1) {   // innerhalb der Aussenwä
     if (bt < 1e9) { if (bs > 0) vin++; else vout++; } }
   return vin > vout; }
 function objImInnern(R, x, z, pe = -1, ie = -1, sgn = 1) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false;      // unter dem Dach und innerhalb der Wände eines geschlossenen Hauses?
-  objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1) && objDach(U, p, lx, lz) && objInnen(R, p, lx, lz, p === pe ? ie : -1, sgn)) { ja = true; return false; } }); return ja; }
+  objUm(R, lx, lz, 0, p => { if (!objOffen(R, p) && objDach(U, p, lx, lz) && objInnen(R, p, lx, lz, p === pe ? ie : -1, sgn)) { ja = true; return false; } }); return ja; }
 function objGrundFrei(R, m, X, Z, a, pe, ie, sgn) {   // Grundfläche (um 3 cm eingezogen) ausserhalb aller geschlossenen Häuser? Zwei Prüfungen:
   // 1) keine Aussenwand schneidet die Grundfläche auf mehr als 5 cm (Hausecken, dünne Mauern zwischen den Rasterpunkten);
   // 2) kein Punkt eines Rasters von höchstens 0.3 m (beim Rund Mitte und Ringe) liegt im Haus (Dach + Strahlen, für Wandringe mit Lücken; die eigene Wand pe/ie zählt mit der gewählten Seite).
@@ -177,7 +178,7 @@ function objGrundFrei(R, m, X, Z, a, pe, ie, sgn) {   // Grundfläche (um 3 cm e
     u0 = (b ? b[0] : -r) + e, u1 = (b ? b[1] : r) - e, v0 = (b ? b[2] : -r) + e, v1 = (b ? b[3] : r) - e,
     U = R.b3.U, lx = X - R.x0, lz = Z - R.z0, ext = kr ? r : Math.max(Math.hypot(u0, v0), Math.hypot(u1, v0), Math.hypot(u0, v1), Math.hypot(u1, v1));
   let quer = false;
-  objUm(R, lx, lz, ext, p => { if (U[p] >> 8 & 1) return; const K = objKanten(R, p), nE = K.length / 4,
+  objUm(R, lx, lz, ext, p => { if (objOffen(R, p)) return; const K = objKanten(R, p), nE = K.length / 4,
       bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 - lx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 - lz;
     for (let i = 0; i < nE; i++) { const wx = bx + K[i * 4] / 10, wz = bz + K[i * 4 + 1] / 10, dx = (K[i * 4 + 2] - K[i * 4]) / 10, dz = (K[i * 4 + 3] - K[i * 4 + 1]) / 10,
         au = wx * ca - wz * sa, av = wx * sa + wz * ca, du = dx * ca - dz * sa, dv = dx * sa + dz * ca, L = Math.hypot(du, dv); if (L < .01) continue;   // Kante in Objektkoordinaten
@@ -197,13 +198,13 @@ function objHaus(R, x, z, rand) {    // geschlossenes Haus bei (x, z)? { dach, d
   // dach: unter dem Dach eines geschlossenen Hauses; d: Abstand zur nächsten Aussenwand der Häuser, deren Dach den Punkt deckt (ohne Dach: aller Häuser bis rand).
   // null, wenn kein Dach den Punkt deckt und keine Aussenwand näher als rand ist.
   if (!R.b3) return null; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let dach = false, d = 1e9, dr = 1e9;
-  objUm(R, lx, lz, rand, p => { if (U[p] >> 8 & 1) return; const w = objWandAb(R, p, lx, lz); if (objDach(U, p, lx, lz)) { dach = true; if (w < d) d = w; } else if (w < dr) dr = w; });
+  objUm(R, lx, lz, rand, p => { if (objOffen(R, p)) return; const w = objWandAb(R, p, lx, lz); if (objDach(U, p, lx, lz)) { dach = true; if (w < d) d = w; } else if (w < dr) dr = w; });
   return dach ? { dach, d } : dr < rand ? { dach, d: dr } : null; }
 const objImHaus = (R, x, z, rand) => !!objHaus(R, x, z, rand);        // unter einem geschlossenen Dach oder näher als rand an einer Aussenwand
-function objUnterDach(R, x, z) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false; objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1) && objDach(U, p, lx, lz)) { ja = true; return false; } }); return ja; }
+function objUnterDach(R, x, z) { const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let ja = false; objUm(R, lx, lz, 0, p => { if (!objOffen(R, p) && objDach(U, p, lx, lz)) { ja = true; return false; } }); return ja; }
 function objWaende(R, x, z, r) {     // Aussenwände geschlossener Häuser näher als r: [Abstand, Fusspunkt x, z, Richtung x, z, Haus, Kante, Länge], nächste zuerst
   const U = R.b3.U, lx = x - R.x0, lz = z - R.z0, W = [];
-  objUm(R, lx, lz, r, p => { if (U[p] >> 8 & 1) return; const K = objKanten(R, p), nE = K.length / 4, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10;
+  objUm(R, lx, lz, r, p => { if (objOffen(R, p)) return; const K = objKanten(R, p), nE = K.length / 4, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10;
     for (let i = 0; i < nE; i++) { const ax = bx + K[i * 4] / 10, az = bz + K[i * 4 + 1] / 10, dx = (K[i * 4 + 2] - K[i * 4]) / 10, dz = (K[i * 4 + 3] - K[i * 4 + 1]) / 10, L = Math.hypot(dx, dz); if (L < .05) continue;
       const ux = dx / L, uz = dz / L, s = clamp((lx - ax) * ux + (lz - az) * uz, 0, L), fx = ax + ux * s, fz = az + uz * s, e = Math.hypot(lx - fx, lz - fz); if (e < r) W.push([e, fx + R.x0, fz + R.z0, ux, uz, p, i, L]); } });
   return W.sort((a, b) => a[0] - b[0]); }
@@ -223,7 +224,7 @@ function objAnWand(R, x, z, m) {     // Wandbrunnen: mit dem Rücken an eine Hau
   return null; }
 function objLichte(R, x, z) {        // lichte Höhe unter einem offenen Bau (Flugdach, Perrondach, Markthalle) bei (x, z), sonst Infinity. Dachhöhe wie in b3Build gesetzt.
   if (!R.b3) return Infinity; const U = R.b3.U, lx = x - R.x0, lz = z - R.z0; let best = Infinity;
-  objUm(R, lx, lz, 0, p => { if (!(U[p] >> 8 & 1)) return;
+  objUm(R, lx, lz, 0, p => { if (!objOffen(R, p)) return;
     const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10,
       v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, px = (lx - bx) * 10, pz = (lz - bz) * 10; let y = Infinity;
     for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3, ax = U[a], az = U[a + 2], qx = U[b] - ax, qz = U[b + 2] - az, cx = U[c] - ax, cz = U[c + 2] - az, det = qx * cz - cx * qz;

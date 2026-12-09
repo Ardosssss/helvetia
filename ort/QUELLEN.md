@@ -25,6 +25,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Läden und Dienstleister (Lage, Art) | OpenStreetMap, lokaler Schweiz-Auszug `data/ch.osm.pbf`; nur `shop=*` (ohne Hofladen, Werkstatt) sowie Bank, Post, Apotheke, Café, Imbiss | Auszug vom 21.11.2026; Cache `data/beromuenster/osm_laeden.json` | © OpenStreetMap-Mitwirkende, Open Database License (ODbL). Im Spiel nur das Merkmal «Schaufenster im Erdgeschoss», keine Namen oder Logos. |
 | Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
 | Gemessene Grundrisse (Wandlinie) | swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB derselben Kacheln (Asset `…gdb.zip` neben `…citygml.zip`). Cache `data/beromuenster/floor/<kachel>.pkl`, die GDB wird nach dem Lesen gelöscht | wie oben (Items 2024) | wie swissBUILDINGS3D (OGD, «© swisstopo») |
+| Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -84,6 +85,7 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 | 512 | Erdgeschossfarbe nach Foto |
 | 1024 | Laden im Erdgeschoss nach OpenStreetMap |
 | 2048 | Wände auf dem gemessenen Grundriss (Dachvorsprung gemessen) |
+| 4096 | Solaranlage laut BFE-Register (Lage der Module auf dem Dach genähert) |
 
 ## Wände auf dem gemessenen Grundriss, Dachvorsprung, Untersicht, Dachgeschoss (9.12.2026)
 
@@ -114,6 +116,33 @@ Vorher standen die Wände an der Dachkante. Die Regionsdatei rückt sie nur um e
   - Dann bekommt die Giebelwand höchstens zwei Reihen Fenster, aber nur dort, wo die Wand unter dem Dach hoch genug ist.
   - Lage und Grösse sind genähert: gleiche Achsen wie darunter, bei alt und zwischen ein kleineres Giebelfenster.
 - **Ortsnamen:** Die Schilder ferner Orte werden jetzt von Häusern, Bäumen und Hügeln verdeckt. Vorher schwebten sie auf Strassenhöhe vor den Fassaden.
+
+## Nebenbauten und Solarmodule (9.12.2026)
+
+Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse). Sie wurden nur angesehen und nicht als Quelle für Farben, Formen oder Texturen genutzt. Sie zeigten, welche Arten von Merkmalen fehlen. Belegt ist jedes Merkmal mit den Daten unten.
+
+- **Garagen und Unterstände (GWR):**
+  - Gebäudeklasse 1242 (Garagen) mit der Gebäudebezeichnung (GBEZ) «Auto-Unterstand», «Unterstand» oder «Carport», aber ohne «Garage», «Halle» oder «Raum», wird als offener Bau dargestellt. Das Dach aus swissBUILDINGS3D steht auf Stützen, mit einer 25 cm starken Platte; Farbe Beton, genähert.
+  - Man kann darunter gehen.
+  - Beispiel: Der «Neue Autounterstand» (EGID 191001570, 2012) neben Huebmattstrasse 4 war bisher eine geschlossene Kiste mit Fenster.
+  - Ergebnis: 35 Unterstände.
+- **Garagen:**
+  - Übrige Gebäude der Klasse 1242 haben keine Wohnfenster mehr.
+  - Tore stehen an GWR-Eingängen, sonst an der Wand zur nächsten Strasse aus den Regionsdateien. Die Lage ist dort genähert, mit einem Tor je 2,9 m Wandlänge.
+  - Ergebnis: 196 Garagen, davon 72 Tore mit genäherter Lage.
+- **Sonstige Nebenbauten:** Klasse 1274 (sonstige Hochbauten) und Veloräume haben keine Wohnfenster, nur Türen an GWR-Eingängen. Ergebnis: 251 Gebäude.
+- **Landwirtschaft:** Die Klassen 1276, 1277 und 1278 (Tierhaltung, Pflanzenbau, andere) gelten jetzt als Scheune statt als Wohnhaus.
+- **Solarmodule (BFE-Register):**
+  - Belegt sind Anlagen mit EGID eines Gebäudes der Gemeinde: 430, davon 407 auf Gebäuden mit Plan. Das Feld «Municipality» des Registers nennt die Ortschaft (Gunzwil, Neudorf, Schwarzenbach LU), deshalb wird über die EGID zugeordnet.
+  - Die Modulfläche ergibt sich aus der Leistung mit 5,5 m² je kW. Dieser Faktor ist genähert.
+  - Wo das Register Teilflächen mit Ausrichtung führt, liegt das Feld auf der Dachfläche mit dieser Ausrichtung (±67,5°). Sonst liegt es auf der sonnigsten grossen Dachfläche.
+  - Das Rechteck sitzt 35 cm vom Dachrand und 12 cm über dem Dach; bei integrierten Anlagen 4 cm, auf Flachdächern 25 cm.
+  - Lage und Form auf dem Dach sind genähert. Die Module sind dunkel mit hellem Rahmen, 1,04 × 1,72 m.
+  - Ergebnis: 585 Felder, zusammen 31 800 m². Nach Ortsteil: Beromünster 153, Gunzwil 115, Neudorf 102, Schwarzenbach 25, Weiler 12.
+  - Beispiel: Chappelhof 2 mit 9,9 kW ergibt ein Feld von 10,5 × 5,2 m.
+- **Balkone am Hang:** Ein genäherter Balkon entfällt, wenn seine Platte weniger als 2 m über dem Gelände vor der Wand läge.
+- **Ohne Daten geblieben:** Was die Aufnahmen sonst zeigen, bleibt ohne offene Quelle und wird nicht übernommen: Wandfarben, dunkle Verkleidungen der Obergeschosse, Lamellenstoren, Sonnenstoren und Balkongeländer. Eigene Fotos der Hausbesitzer oder der Gemeinde würden das erlauben.
+- **Huebmattstrasse 6:** Die Adresse gibt es im GWR nicht. Das Haus mit dem Unterstand ist Huebmattstrasse 4 (EGID 219975). Das GWR führt Baujahr 1901 ohne Umbaujahr, das Spiel zeigt es deshalb als Altbau mit Läden.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

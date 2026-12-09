@@ -109,6 +109,24 @@ for o_ in OSML:
 osm_tree = cKDTree(np.array([(x, z) for x, z, _ in OSM_PT])) if OSM_PT else None
 print('OSM', OSM_STAND, '| Läden/Gaststätten im Gebiet', len(OSML), '| per Adresse', sum(len(v) for v in OSM_EGID.values()), '| per Lage zu prüfen', len(OSM_PT))
 
+# ------------------------------------------------------------------ 1c. Solaranlagen: BFE-Register der Elektrizitätsproduktionsanlagen (opendata.swiss, «BY»)
+# https://data.geo.admin.ch/ch.bfe.elektrizitaetsproduktionsanlagen/… (CSV, LV95). Je Anlage EGID, Leistung kW, teils Neigung und Ausrichtung je Teilfläche (PlantDetail).
+BFEZ = os.path.join(ROOT, 'data', 'bfe', 'epa.csv.zip')
+if not OFFLINE and (not os.path.exists(BFEZ) or time.time() - os.path.getmtime(BFEZ) > 30 * 86400):
+    os.makedirs(os.path.dirname(BFEZ), exist_ok=True); print('BFE-Register wird geladen')
+    laden('https://data.geo.admin.ch/ch.bfe.elektrizitaetsproduktionsanlagen/elektrizitaetsproduktionsanlagen/elektrizitaetsproduktionsanlagen_2056.csv.zip', BFEZ)
+PV = collections.defaultdict(lambda: {'kw': 0.0, 'teile': [], 'art': ''}); BFE_STAND = None
+if os.path.exists(BFEZ):
+    BFE_STAND = time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(BFEZ)))
+    with zipfile.ZipFile(BFEZ) as zb:
+        anl = {r['xtf_id']: r for r in csv.DictReader(io.TextIOWrapper(zb.open('ElectricityProductionPlant.csv'), 'utf-8-sig'))
+               if r['SubCategory'] == 'subcat_2' and r['EGID'].isdigit() and int(r['EGID']) in GEB}   # Feld Municipality = Ortschaft: Gemeinde über die EGID
+        for r in anl.values(): e_ = int(r['EGID']); PV[e_]['kw'] += float(r['TotalPower'] or 0); PV[e_]['art'] = PV[e_]['art'] or r['PlantCategory']
+        for r in csv.DictReader(io.TextIOWrapper(zb.open('PlantDetail.csv'), 'utf-8-sig')):
+            a_ = anl.get(r['ElectricityProductionPlantR'])
+            if a_ and r['Power']: PV[int(a_['EGID'])]['teile'].append((float(r['Power']), float(r['Inclination'] or 0), r['Orientation']))
+print('BFE-Register', BFE_STAND, '| Solaranlagen mit EGID in der Gemeinde:', len(PV))
+
 # ------------------------------------------------------------------ 2. swissBUILDINGS3D über STAC
 STAC = 'https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissbuildings3d_3_0/items'
 TILES = json.load(open(os.path.join(ROOT, 'data', 'b3d_tiles.json')))
@@ -230,6 +248,14 @@ def lese_b3z(ix, iz):
 REGS = sorted({(math.floor(x / 8000), math.floor(z / 8000)) for _, x, z in GPT})
 GB = [b for ix, iz in REGS for b in lese_b3z(ix, iz)]
 gpt_tree = cKDTree(np.array([(x, z) for _, x, z in GPT])); GPT_E = [e for e, _, _ in GPT]
+STR = []                                                                                # Strassen der Spielregionen (r/*.json): Lage der Garagentore
+for ix_, iz_ in REGS:
+    try: rj = json.load(open(os.path.join(ROOT, 'r', f'{ix_}_{iz_}.json')))
+    except Exception: continue
+    for a in rj.get('roads', []):
+        pts = [(ix_ * 8000 + a[6 + 2 * k] / 10, iz_ * 8000 + a[7 + 2 * k] / 10) for k in range((len(a) - 6) // 2)]
+        if len(pts) >= 2: STR.append(LineString(pts))
+str_tree = STRtree(STR) if STR else None
 def grundriss(b):
     V = b['V']; ls = [LineString([(V[a][0], V[a][2]), (V[c][0], V[c][2])]) for a, c in b['E'] if a != c]
     P = list(polygonize(unary_union(ls))) if ls else []
@@ -346,6 +372,9 @@ TYP = {   # i: [name, b, h, achse, bruestung, laeden_standard, sockel_h, sockel_
   'neu':       [3, 1.60, 1.50, 3.30, 0.80, 0, 0.2, '#9c9c9a', 1.0],
   'gross':     [4, 2.10, 1.75, 3.20, 0.80, 0, 0.3, '#9c9c9a', 1.0],
   'scheune':   [5, 0.60, 0.60, 4.50, 1.40, 0, 0.5, '#9e9a90', 1.5],
+  'garage':     [6, 0.00, 0.00, 99, 0.00, 0, 0.15, '#9c9c9a', 1.0],   # GWR 1242: keine Wohnfenster, Tore (Eingang laut GWR, sonst zur Strasse)
+  'unterstand': [7, 0.00, 0.00, 99, 0.00, 0, 0.00, None, 1.0],        # GWR 1242 «Auto-Unterstand», «Carport», «Unterstand»: offen auf Stützen
+  'nebenbau':   [8, 0.00, 0.00, 99, 0.00, 0, 0.20, '#9c9c9a', 1.0],   # GWR 1274 (sonstige Hochbauten), Veloraum: keine Wohnfenster, Türen nur an GWR-Eingängen
 }
 def bauzeit(r):
     j = int(r['GBAUJ']) if r['GBAUJ'].isdigit() else 0
@@ -354,17 +383,82 @@ def bauzeit(r):
         p = int(r['GBAUP']) if r['GBAUP'].isdigit() else 0
         j = {8011: 1900, 8012: 1930, 8013: 1955, 8014: 1965, 8015: 1975, 8016: 1983, 8017: 1988, 8018: 1993, 8019: 1998, 8020: 2003, 8021: 2008, 8022: 2013, 8023: 2018, 8024: 2022}.get(p, 0)
     return j
+NEBEN = ('garage', 'unterstand', 'nebenbau')
+ORIENT = {'orient_1': 180, 'orient_2': 135, 'orient_3': 90, 'orient_4': 45, 'orient_5': 0, 'orient_6': -45, 'orient_7': -90, 'orient_8': -135}   # Grad, 0 = Süden (+z), 90 = Osten (+x)
+M2_KW = 5.5                                                                              # Modulfläche je kW (genähert: übliche Module 180-200 W/m², mit Rand)
+def solar(b, pv):
+    """Modulfelder auf Dachflächen: Fläche aus der Leistung, Dachfläche nach Ausrichtung (Register), sonst die sonnigste. Rechteck in der Dachfläche, 35 cm vom Rand."""
+    V = b['V']; T = b['T']; gruppen = []                                                  # Dachflächen: Dreiecke gleicher Ebene (Normale ±5°, Abstand < 30 cm)
+    for t in T:
+        A, B, C = V[t[0]], V[t[1]], V[t[2]]; n = np.cross(B - A, C - A); l = np.linalg.norm(n)
+        if l < 1e-6: continue
+        n = n / l
+        if n[1] < 0: n = -n
+        if n[1] < .45: continue                                                          # steiler als ~63°: keine Module
+        g = next((g for g in gruppen if float(np.dot(g[0][3], n)) > .996 and abs(float(np.dot(g[0][3], A - g[0][0]))) < .3), None)
+        if g is None: gruppen.append([(A, B, C, n)])
+        else: g.append((A, B, C, n))
+    flaechen = []
+    for tris in gruppen:
+        n = np.mean([q[3] for q in tris], 0); n /= np.linalg.norm(n); P = unary_union([Polygon([(q[i][0], q[i][2]) for i in range(3)]).buffer(.01) for q in tris]).buffer(0)
+        if P.area < 6: continue
+        az = math.degrees(math.atan2(n[0], n[2])) if n[1] < .97 else None; flaechen.append({'n': n, 'P': P, 'az': az, 'p0': tris[0][0], 'frei': P.area})
+    if not flaechen: return []
+    teile = pv['teile'] or [(pv['kw'], 0, '')]; out = []
+    for kw, nei, ori in teile:
+        a_soll = min(kw * M2_KW, 400.0)
+        if ori in ORIENT:
+            cand = [f for f in flaechen if f['az'] is not None and abs((f['az'] - ORIENT[ori] + 180) % 360 - 180) <= 67.5] or [f for f in flaechen if f['az'] is None]
+        else: cand = flaechen
+        if not cand: continue
+        f = max(cand, key=lambda f: f['frei'] * ((1.3 + math.cos(math.radians(f['az']))) if f['az'] is not None else 2.0))
+        n = f['n']; ny = n[1]
+        if f['az'] is None: d = np.array([0.0, 1.0]); e = np.array([1.0, 0.0])            # Flachdach: Felder ost-west ausgerichtet
+        else: d = np.array([n[0], n[2]]) / math.hypot(n[0], n[2]); e = np.array([-d[1], d[0]])
+        Pf = f['P'] if f['P'].geom_type == 'Polygon' else max(getattr(f['P'], 'geoms', []), key=lambda g: g.area, default=None)
+        if Pf is None or Pf.geom_type != 'Polygon': continue
+        Q = Polygon([(float(np.dot((x, z), e)), float(np.dot((x, z), d))) for x, z in Pf.exterior.coords])
+        I = Q.buffer(-.35)
+        if I.is_empty: continue
+        if I.geom_type != 'Polygon': I = max(I.geoms, key=lambda g: g.area)
+        c = I.representative_point() if not I.contains(I.centroid) else I.centroid; x0_, y0_, x1_, y1_ = I.bounds; w0, h0 = x1_ - x0_, y1_ - y0_
+        ziel = a_soll * (ny if f['az'] is not None else 1.0)                              # Grundrissfläche (geneigte Fläche * ny)
+        lo, hi = 0.0, 1.0
+        for _ in range(24):
+            m = (lo + hi) / 2; w_, h_ = w0 * m, h0 * m
+            if I.contains(Polygon([(c.x - w_ / 2, c.y - h_ / 2), (c.x + w_ / 2, c.y - h_ / 2), (c.x + w_ / 2, c.y + h_ / 2), (c.x - w_ / 2, c.y + h_ / 2)])) and w_ * h_ <= ziel: lo = m
+            else: hi = m
+        w_, h_ = w0 * lo, h0 * lo
+        if w_ * h_ < 3: continue
+        hoch = .12 if pv['art'] != 'plantcat_9' else .04
+        ecken = []
+        for su, sv in ((-1, 1), (1, 1), (1, -1), (-1, -1)):                              # oben links, oben rechts, unten rechts, unten links (unten = Traufe)
+            u, v = c.x + su * w_ / 2, c.y + sv * h_ / 2; x, z = u * e[0] + v * d[0], u * e[1] + v * d[1]
+            y = f['p0'][1] - (n[0] * (x - f['p0'][0]) + n[2] * (z - f['p0'][2])) / ny + hoch + (.25 if f['az'] is None else 0)
+            ecken.append((x, y, z))
+        out.append(ecken); f['frei'] -= w_ * h_
+    return out
+def nebentyp(r):
+    """Nebenbauten nach GWR-Gebäudeklasse und Gebäudebezeichnung (GBEZ)."""
+    if not r or not r['GKLAS'].isdigit(): return None
+    kl, gb = int(r['GKLAS']), r.get('GBEZ') or ''
+    if kl == 1242:
+        if re.search(r'(?i)unterstand|carport', gb) and not re.search(r'(?i)garage|halle|raum', gb): return 'unterstand'
+        if re.search(r'(?i)velo', gb): return 'nebenbau'
+        return 'garage'
+    if kl == 1274: return 'nebenbau'
+    return None
 def gebtyp(r, bi, bg=None):
     kl = int(r['GKLAS']) if r and r['GKLAS'].isdigit() else 0; j = bauzeit(r) if r else 0; g = bi['gattung'] if bi else ''
     if 1100 <= kl < 1200: g = ''                                                         # Wohngebäude laut GWR: Inventarobjekt kann ein ganzer Hof mit Scheune sein
     if bg and (not j or j < 1946) and kl not in (1271, 1252, 1242) and not re.search(r'Scheune|Speicher|Ofenhaus', g): return 'alt'   # Baugruppe des Bauinventars (Ortsbild): Altbau
-    if kl in (1271, 1252) or re.search(r'Scheune|Speicher|Ofenhaus|Stall|Schopf', g): return 'scheune'
+    if kl in (1271, 1252, 1276, 1277, 1278) or re.search(r'Scheune|Speicher|Ofenhaus|Stall|Schopf', g): return 'scheune'   # Landwirtschaft (1276 Tierhaltung, 1277 Pflanzenbau, 1278 andere)
     if kl in (1220, 1263, 1230, 1251, 1264, 1265, 1241) and j >= 1950: return 'gross'
     if bi and bi['bew'] >= 2 and (not j or j < 1946): return 'alt'
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -387,7 +481,7 @@ for b in IM:
     area = b['P'].area
     if area < 12: BIL[teil]['Kleinbau < 12 m² (unverändert)'] += 1; continue
     bg = baugruppe(b['cx'], b['cz'])
-    typ = 'scheune' if b['ty'] == 7 and not (r and r['GKLAS'].isdigit() and int(r['GKLAS']) < 1270) else gebtyp(r, bi, bg); T_ = TYP[typ]; beleg = BELEG['geometrie']
+    typ = nebentyp(r) or ('scheune' if b['ty'] == 7 and not (r and r['GKLAS'].isdigit() and int(r['GKLAS']) < 1270) else gebtyp(r, bi, bg)); T_ = TYP[typ]; beleg = BELEG['geometrie']
     if eg: beleg |= BELEG['egid']
     gs = int(r['GASTW']) if r and r['GASTW'].isdigit() and int(r['GASTW']) > 0 else 0
     if gs: beleg |= BELEG['geschosse']
@@ -439,13 +533,13 @@ for b in IM:
         if not stuecke: continue
         tops = [min(VW[a][1], VW[c][1]) - b['gr'] for ei, a, c, L, _ in stuecke]           # Traufhöhe über Gelände (GELAENDEPUNKT)
         top = min([t_ for t_, q in zip(tops, stuecke) if q[3] >= 1] or tops)
-        if top < 2.2: continue
+        if top < (1.9 if typ in NEBEN else 2.2): continue
         fh = 3.6 if typ == 'gross' else 2.75 if typ in ('alt', 'nachkrieg') else 2.85
         n_unter = max(1, min(gs or 9, int((top - .3) / (2.45 if typ == 'alt' else 2.55))))
         if gs and n_unter > gs: n_unter = gs
         fh = max(2.45, min(4.2, (top - .35) / n_unter)) if n_unter else fh
         if typ == 'scheune': n_unter = 1; fh = min(top, 4)
-        rand = T_[8]; nA = max(1, int((Lr - 2 * rand) / T_[3]) + 1) if Lr >= T_[1] + 2 * .45 else 0
+        rand = T_[8]; nA = max(1, int((Lr - 2 * rand) / T_[3]) + 1) if Lr >= T_[1] + 2 * .45 and typ not in NEBEN else 0
         achsen = [Lr / 2] if nA == 1 else [rand + (Lr - 2 * rand) * k / (nA - 1) for k in range(nA)]
         ende = z_[-1][0]; nr = {q[0] for q in stuecke}
         for ei, a, c, L, s0 in stuecke:
@@ -462,6 +556,19 @@ for b in IM:
             s_ = (ex - ax) * ux + (ez - az) * uz; d_ = LineString([(ax, az), (qx, qz)]).distance(Point(ex, ez))
             if -.3 <= s_ <= L + .3 and d_ < 3 and (best is None or d_ < best[0]): best = (d_, w, min(max(s_, .65), L - .65))
         if best: best[1][6].append(round(best[2], 1)); best[1][1] |= ROLLE_EINGANG; tueren += 1
+    if typ == 'garage' and not tueren and str_tree is not None:                         # Garage ohne GWR-Eingang: Tore an der Wand zur nächsten Strasse (Lage genähert)
+        q_ = STR[str_tree.nearest(Point(b['cx'], b['cz']))].interpolate(STR[str_tree.nearest(Point(b['cx'], b['cz']))].project(Point(b['cx'], b['cz'])))
+        best = None
+        for w in walls:
+            if len(w) < 3 or w[1] & ROLLE_BRAND: continue
+            a, c = EW[w[0]]; L = math.hypot(VW[c][0] - VW[a][0], VW[c][2] - VW[a][2])
+            if L < 2.8: continue
+            mx_, mz_ = (VW[a][0] + VW[c][0]) / 2, (VW[a][2] + VW[c][2]) / 2; dx_, dz_ = q_.x - mx_, q_.y - mz_; dl = math.hypot(dx_, dz_) or 1
+            sc = (-(VW[c][2] - VW[a][2]) / L * dx_ + (VW[c][0] - VW[a][0]) / L * dz_) / dl + L / 60
+            if best is None or sc > best[0]: best = (sc, w, L)
+        if best and best[0] > .3:
+            n_ = max(1, int((best[2] - .4) / 2.9)); best[1][6] += [round(best[2] / 2 + (k - (n_ - 1) / 2) * 2.9, 1) for k in range(n_)]; tueren += n_
+            BIL[teil]['Garagentore (Lage genähert)'] += n_
     if hat_pilot and laden_osm: laden_osm = False; beleg &= ~BELEG['laden_osm']             # Pilothaus: Ladenfront steckt in der Pilotfassade
     for w in walls:
         if len(w) > 2 and (gewerbe or laden_osm) and typ != 'scheune' and w[1] & ROLLE_EINGANG: w[1] |= ROLLE_LADEN
@@ -485,7 +592,7 @@ for b in IM:
             sc = nz_ - .45 * nx_ + L / 40
             if sc > .25 and (best is None or sc > best[0]): best = (sc, w)
         if best: best[1][1] |= ROLLE_BALKON; BIL[teil]['Balkone (genähert)'] += 1
-    if not any(len(w) > 2 and w[2] for w in walls):
+    if typ not in NEBEN and not any(len(w) > 2 and w[2] for w in walls):
         if not stufe: BIL[teil]['ohne fenstertaugliche Wand'] += 1; continue
         BIL[teil]['davon nur Stufenwände mit Fenstern'] += 1
     farbe = [lm.get('wand'), lm.get('laeden'), lm.get('sockel')] if lm else [None, None, None]
@@ -493,6 +600,8 @@ for b in IM:
     if lm and lm.get('laeden'): laeden = 1
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
+    sol = solar(b, PV[eg]) if eg in PV else []
+    if sol: beleg |= BELEG['solar']; BIL[teil]['Solaranlagen (BFE)'] += 1
     if 'FE' in b:                                                                        # Wände auf dem gemessenen Grundriss: Ringe [x, y, z, ...] in dm ab (bx, by, bz) der Regionsdatei
         ix_, iz_ = map(int, b['r'].split('_')); fr = []; vor = None
         for a, c in b['FE']:
@@ -500,7 +609,12 @@ for b in IM:
             vor = c
             x_, y_, z_ = b['FV'][a]; fr[-1] += [int(round(x_ * 10 - ix_ * 80000 - b['bx'])), int(round((y_ - b['by']) * 10)), int(round(z_ * 10 - iz_ * 80000 - b['bz']))]
         while len(rec) < 15: rec.append(0)
-        rec.append(fr); beleg |= BELEG['grundriss']; rec[12] = beleg
+        rec.append(fr); beleg |= BELEG['grundriss']
+    if sol:                                                                              # Solarmodule: Felder [x, y, z] * 4 in dm ab (bx, by, bz), Ecken oben links, oben rechts, unten rechts, unten links
+        ix_, iz_ = map(int, b['r'].split('_'))
+        while len(rec) < 16: rec.append(0)
+        rec.append([[int(round(v_)) for x_, y_, z_ in q for v_ in (x_ * 10 - ix_ * 80000 - b['bx'], (y_ - b['by']) * 10, z_ * 10 - iz_ * 80000 - b['bz'])] for q in sol])
+    rec[12] = beleg
     HAEUSER[b['r']].append(rec)
     BIL[teil]['verbessert'] += 1; BIL[teil]['Türen an GWR-Eingängen'] += tueren
     if laden_osm: BIL[teil]['Läden nach OSM'] += 1; BIL[teil]['davon zusätzlich zu GWR-Nutzung'] += 0 if gewerbe else 1
@@ -511,14 +625,14 @@ for b in IM:
         st = collections.Counter(e['STRNAME'] for e in EIN.get(eg, [])).most_common(1); QUART[st[0][0] if st else '(ohne Adresse)']['verbessert'] += 1
 # Detailfassaden (Pilot)
 for h in PILOT['haeuser']: BIL['Beromünster']['Detailfassade nach Foto'] += 1
-bil = {'stand': {'gwr': GWR_STAND, 'bauinventar': BI_STAND, 'osm': OSM_STAND, 'swissbuildings3d': {k: v.get('item') for k, v in man.items()}}, 'abgleich': dict(stat),
+bil = {'stand': {'gwr': GWR_STAND, 'bauinventar': BI_STAND, 'osm': OSM_STAND, 'bfe_solar': BFE_STAND, 'swissbuildings3d': {k: v.get('item') for k, v in man.items()}}, 'abgleich': dict(stat),
        'ortsteile': {k: dict(v) for k, v in BIL.items()}, 'gwr_gebaeude': dict(collections.Counter(ortsteil(e) or 'ohne Eingang' for e, r in GEB.items() if r['GSTAT'] == '1004')),
        'beromuenster_baugruppen': {k: dict(v) for k, v in BG.items()}, 'beromuenster_strassen': {k: v['verbessert'] for k, v in sorted(QUART.items(), key=lambda kv: -kv[1]['verbessert'])}}
 os.makedirs(os.path.join(ROOT, 'ort'), exist_ok=True)
 out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
-       'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Läden: © OpenStreetMap-Mitwirkende (ODbL); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
+       'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Läden: © OpenStreetMap-Mitwirkende (ODbL); Solaranlagen: BFE, Elektrizitätsproduktionsanlagen (opendata.swiss, BY); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
        'typen': {k: v[:6] for k, v in TYP.items()}, 'beleg': BELEG,
-       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]',
+       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]; Solarmodule (Index 16) = Felder [x, y, z] * 4 in dm ab (bx, by, bz): oben links, oben rechts, unten rechts, unten links; Typen 6 garage, 7 unterstand (offen), 8 nebenbau',
        'haeuser': HAEUSER}
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':')); open(os.path.join(ROOT, 'ort', 'beromuenster.json'), 'w', encoding='utf-8').write(s)
 json.dump(bil, open(os.path.join(ROOT, 'ort', 'bilanz.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

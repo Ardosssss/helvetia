@@ -1403,14 +1403,15 @@ const ORT_TEIL = {   // [Zelle, Breite m, Höhe m]
   tuer_alt: [8, 1.35, 2.55], tuer_neu: [9, 1.3, 2.3], laden: [10, 2.1, 2.25], tor: [11, 3.0, 3.0], garage: [12, 2.6, 2.3], tuer_laden: [13, 1.3, 2.45], keller: [14, .8, .45], giebel: [15, .9, 1.05] };
 let _ortMat = null; const _ortWand = [null, null];
 function ortAtlas() { if (_ortMat) return _ortMat;
-  const Z = 256, mk = () => { const c = document.createElement('canvas'); c.width = Z * 8; c.height = Z * 4; return c; }, cv = mk(), cm = mk(), ce = mk(), g = cv.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d');
-  e.fillStyle = '#000'; e.fillRect(0, 0, ce.width, ce.height); ORT.uv = {};
+  const Z = 256, mk = () => { const c = document.createElement('canvas'); c.width = Z * 8; c.height = Z * 4; return c; }, cv = mk(), cm = mk(), ce = mk(), cgl = mk(), g = cv.getContext('2d'), m = cm.getContext('2d'), e = ce.getContext('2d'), gl = cgl.getContext('2d');
+  e.fillStyle = '#000'; e.fillRect(0, 0, ce.width, ce.height); gl.fillStyle = '#000'; gl.fillRect(0, 0, cgl.width, cgl.height); ORT.uv = {};
   for (const [k, [i, W, Hh]] of Object.entries(ORT_TEIL)) { const s = 240 / Math.max(W, Hh), cx = (i % 8) * Z + (Z - W * s) / 2, cy = Math.floor(i / 8) * Z + (Z - Hh * s) / 2;
     ORT.uv[k] = [cx / cv.width, 1 - (cy + Hh * s) / cv.height, (cx + W * s) / cv.width, 1 - cy / cv.height];
     const X = u => cx + u * s, Y = y => cy + (Hh - y) * s;
     const R = (u0, y0, u1, y1, c, tint) => { g.fillStyle = c; g.fillRect(X(u0), Y(y1), (u1 - u0) * s, (y1 - y0) * s); m.fillStyle = tint ? '#fff' : '#000'; m.fillRect(X(u0), Y(y1), (u1 - u0) * s, (y1 - y0) * s); };
     const L = (u0, y0, u1, y1, w, c) => { g.strokeStyle = c; g.lineWidth = Math.max(1, w * s); g.beginPath(); g.moveTo(X(u0), Y(y0)); g.lineTo(X(u1), Y(y1)); g.stroke(); };
     const glas = (u0, y0, u1, y1, rahmen, fw, sc, sr, lit) => { R(u0, y0, u1, y1, rahmen); const a = u0 + fw, b = u1 - fw, c0 = y0 + fw, c1 = y1 - fw; R(a, c0, b, c1, '#2b353c');
+      gl.fillStyle = '#fff'; gl.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s); gl.fillRect(X(a), Y(c1) + Z * 2, (b - a) * s, (c1 - c0) * s);   // Glasmaske (oben und unten im Atlas)
       const gr = g.createLinearGradient(X(a), Y(c1), X(b), Y(c0)); gr.addColorStop(0, 'rgba(190,214,232,.55)'); gr.addColorStop(.5, 'rgba(190,214,232,.08)'); gr.addColorStop(1, 'rgba(255,255,255,.12)'); g.fillStyle = gr; g.fillRect(X(a), Y(c1), (b - a) * s, (c1 - c0) * s);
       for (let q = 1; q < sc; q++) L(a + (b - a) * q / sc, c0, a + (b - a) * q / sc, c1, q * 2 === sc ? fw * .9 : .025, rahmen); for (let q = 1; q < sr; q++) L(a, c0 + (c1 - c0) * q / sr, b, c0 + (c1 - c0) * q / sr, .025, rahmen);
       if (lit) { e.fillStyle = lit; e.fillRect(X(a), Y(c1) + Z * 2, (b - a) * s, (c1 - c0) * s); } };
@@ -1441,7 +1442,17 @@ function ortAtlas() { if (_ortMat) return _ortMat;
   const im = g.getImageData(0, 0, cv.width, Z * 2), mm = m.getImageData(0, 0, cv.width, Z * 2).data, D = im.data; for (let p = 0; p < D.length; p += 4) if (D[p + 3]) D[p + 3] = mm[p] > 127 ? 255 : 128; g.putImageData(im, 0, 0);
   g.putImageData(im, 0, Z * 2);                                                                     // untere Hälfte: gleiche Bauteile, Leuchtbild nur dort
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.premultiplyAlpha = false; const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace;
-  _ortMat = stilMaterial(map, em); _ortMat.alphaTest = .02; return _ortMat; }
+  _ortMat = stilMaterial(map, em); _ortMat.alphaTest = .02; ortGlas(_ortMat, new THREE.CanvasTexture(cgl)); return _ortMat; }
+// Scheiben spiegeln den Himmel (Farben des aktuellen Himmels): flach betrachtet stark, frontal schwach (Fresnel); unter dem Horizont die Gegenseite, dunkel
+function ortGlas(m, mask) { const vor = m.onBeforeCompile;
+  m.onBeforeCompile = sh => { vor(sh); sh.uniforms.glMask = { value: mask }; sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor;
+    sh.fragmentShader = 'uniform sampler2D glMask; uniform vec3 glTop, glHor;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `#ifdef USE_MAP
+    { float gm = texture2D(glMask, vMapUv).r; if (gm > .01) { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float up = dot(rf, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+      vec3 refl = up > 0.0 ? mix(glHor, glTop, clamp(up * 1.6, 0.0, 1.0)) : glHor * .32; float fr = .07 + .78 * pow(1.0 - clamp(dot(normal, vd), 0.0, 1.0), 4.0);
+      outgoingLight = mix(outgoingLight, refl * .85, gm * fr); } }
+    #endif
+    #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'stilmask-glas'; }
 // schlichte Wand: Verputz (0) oder Holzschalung (1), Farbe aus den Ecken
 function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ortWand[i];
   const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); const im = g.getImageData(0, 0, w, h), D = im.data; for (let p = 0, j = 0; p < D.length; p += 4, j++) { const n = (h2(j % w + 3, (j / w | 0) + 77) - .5) * 14 + (h2((j % w >> 4) + 9, (j / w | 0) >> 4) - .5) * 6; D[p] += n; D[p + 1] += n; D[p + 2] += n; } g.putImageData(im, 0, 0);

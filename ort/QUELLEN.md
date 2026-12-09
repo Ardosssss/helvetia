@@ -165,6 +165,9 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Geneigte Dachflächen mit Luftbild (Neigung 14° bis 75°) bekommen bis rund 120 m Entfernung eine Ziegelstruktur. Die Reihen liegen 33 cm auseinander und folgen dem Gefälle; die Ziegel sind 24 cm breit und versetzt.
   - Farbe, Flecken und Dachfenster bleiben aus dem Luftbild.
   - Die Dachdeckung selbst ist nicht belegt. Blech- und Eternitdächer bekommen dieselbe Struktur. Das ist eine Näherung.
+- **Fensterglas:**
+  - Die Scheiben im Fensteratlas haben eine Glasmaske. Dort spiegelt sich der aktuelle Himmel, abhängig vom Blickwinkel: flach betrachtet stark, frontal schwach (Fresnel). Nach unten gespiegelt zeigt das Glas eine dunkle Gegenseite.
+  - Es wird nichts erfunden: Gespiegelt werden nur die Himmelsfarben des Spiels.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

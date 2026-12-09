@@ -538,6 +538,22 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 - Autos: Die Karosserie ist aus einer Seitenansicht extrudiert, mit gerundeten Kanten, Fensterband, Dach und B-Säule. Es gibt keine Modelle bestimmter Marken.
 - Wandfuss: Ein 85 cm breiter, auslaufender Schatten auf dem Boden (Umgebungsverdeckung). Er liegt nicht vor Brandmauern und Stufenwänden.
 
+### Tests nach Boden-Feinstruktur und gemessenen Kaminen (9.12.2026)
+
+| | Desktop | Handy (Touch) |
+|---|---|---|
+| Wegpunkte erreicht | 2 von 2 | 2 von 2 |
+| Kollisionen | 0 | 0 |
+| grösste Abweichung von der Fahrbahnachse | 1,40 m | 0,89 m |
+| Prüfwände blockiert, davor frei | 9 von 9 (Figur 0,42 bis 1,29 m davor) | 9 von 9 (alle bei 0,42 m) |
+| doppelte Geometrie | keine | keine |
+| Seitenfehler | 0 | 0 |
+| Dreiecke an der Fläcke | 498 000 (+3 %) | 285 000 (+8 %) |
+| Bilder/s (Software-Grafik, langsame Testmaschine) | 1,4 | 6,1 |
+
+- **Abstand der Figur zur Wand:** Auf dem Desktop dauert ein Bild 0,7 s, die Figur kommt pro Bild fast 1 m voran. Sie bleibt deshalb bis zu 1,29 m vor der Wand stehen. Auf dem Handy (6 Bilder/s) steht sie an allen 9 Wänden bei 0,42 m, die Kollision ist also unverändert.
+- **Bildvergleich vorher/nachher** (freie Kamera über Fläcke, Chappelhof, Neudorf): Die Kamine stehen an der gemessenen Stelle, oft zwei je Dach.
+
 ## Vorschau (lokal, ohne Deployment)
 
 ```

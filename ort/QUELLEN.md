@@ -143,6 +143,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Lage und Form auf dem Dach sind genähert. Die Module sind dunkel mit hellem Rahmen, 1,04 × 1,72 m.
   - Ergebnis: 585 Felder, zusammen 31 800 m². Nach Ortsteil: Beromünster 153, Gunzwil 115, Neudorf 102, Schwarzenbach 25, Weiler 12.
   - Beispiel: Chappelhof 2 mit 9,9 kW ergibt ein Feld von 10,5 × 5,2 m.
+- **Balkone aus der Punktwolke (geprüft, nicht übernommen):** Ich habe Gebäudepunkte 1,1 bis 2,8 m vor den Wänden gesucht, unter der Traufe und ausserhalb aller Dachflächen. Viele Funde liegen aber auf verlängerten Dächern, Carports, Pergolen und Markisen. Ohne Seitenansicht lässt sich das nicht trennen. Die Balkone bleiben genähert.
 - **Balkone am Hang:** Ein genäherter Balkon entfällt, wenn seine Platte weniger als 2 m über dem Gelände vor der Wand läge.
 - **Ohne Daten geblieben:** Was die Aufnahmen sonst zeigen, bleibt ohne offene Quelle und wird nicht übernommen: Wandfarben, dunkle Verkleidungen der Obergeschosse, Lamellenstoren, Sonnenstoren und Balkongeländer. Eigene Fotos der Hausbesitzer oder der Gemeinde würden das erlauben.
 - **Huebmattstrasse 6:** Die Adresse gibt es im GWR nicht. Das Haus mit dem Unterstand ist Huebmattstrasse 4 (EGID 219975). Das GWR führt Baujahr 1901 ohne Umbaujahr, das Spiel zeigt es deshalb als Altbau mit Läden.
@@ -157,6 +158,17 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Das Luftbild zeigt die echten Kamine oft an anderer Stelle.
   - Versuch, die Lage zu belegen: Ich habe Erhebungen von 0,6 bis 4 m Höhe und bis 3 m² Fläche gesucht, im Oberflächenmodell swissSURFACE3D (0,5 m) minus der Dachfläche aus swissBUILDINGS3D. Die Gegenprobe mit dem 10-cm-Luftbild (Fläcke) zeigt aber: Die Funde liegen oft an Lukarnenkanten, schmale Kamine fehlen. Das Ergebnis wurde deshalb nicht übernommen.
   - Zweiter Versuch: Kaminschatten im 10-cm-Luftbild. Gesucht wurden dunkle, längliche Flecken von 0,12 bis 1,6 m² auf dem Dach (Streckung über 2, Breite unter 75 cm). Es gab 63 Funde auf 31 Häusern an der Fläcke. Die Sichtprüfung zeigte einzelne Treffer, aber viele Fehlfunde an Dach- und Terrassenkanten und übersehene Kamine. Auch das wurde nicht übernommen, die Lage bleibt genähert.
+  - Dritter Versuch, übernommen für die fünf Fokusflächen (Chappelhof, Beromünster, Gunzwil, Neudorf, Schwarzenbach, je 420 × 420 m). Code: `pipeline/kamine_lidar.py`.
+    - Quelle: Laser-Punktwolke swissSURFACE3D 2026 (rund 19 Punkte pro m², Gebäudepunkte getrennt klassiert). Nur der Ausschnitt der Fokusfläche wird gelesen.
+    - Gesucht werden kleine Erhebungen auf dem Dach: mindestens 4 Gebäudepunkte, höchstens 1,6 m gross, 0,6 bis 3,5 m über der nächsten Dachebene. Die Dachebenen kommen aus der Punktwolke selbst (bis drei Ebenen im Umkreis von 2,6 m). Grat, First und Lukarnen fallen so heraus.
+    - Warum die ersten beiden Versuche scheiterten: Das 10-cm-Luftbild ist nicht senkrecht aufgenommen. Dächer liegen darin um 0,13 bis 0,27 m je Meter Höhe versetzt, bei einem 12 m hohen Haus also bis 3 m. An der Flecken-Nordseite zeigt der Versatz sogar in die andere Richtung, das Bild stammt dort aus einem anderen Flugstreifen. Die Gegenproben verglichen also falsche Stellen.
+    - Der Versatz wird jetzt je 140-m-Feld aus dem Vergleich der Kanten von Höhenmodell und Luftbild bestimmt. Felder ohne klares Ergebnis erhalten den Median der übrigen. In Gunzwil ist der Versatz nahe null, der Ort liegt fast senkrecht unter der Aufnahme.
+    - Gegenprobe an der versetzten Stelle im Luftbild: heller Kopf (95-%-Wert mindestens 45 über dem Median der Umgebung), Kontrast (Streuung mindestens 30) und kein Grün (keine Pflanze).
+    - Sichtprüfung mit Ausschnitten von 4 × 4 m um jeden Fund: Fläcke 13 von 15 sichtbaren Kaminen gefunden. Chappelhof (Regeln vorher festgelegt, unabhängige Probe): von 42 Funden mindestens 33 klar Kamine, 75 % der erkennbaren Kamine gefunden. Über alle fünf Flächen sind rund 85 % der 315 Funde im Bild klar Kamine. Die Fehlfunde sind meist Aufbauten und Brüstungen auf Flachdächern.
+    - Ergebnis: 315 Kamine auf 250 Häusern (Chappelhof 42, Beromünster 131, Gunzwil 47, Neudorf 63, Schwarzenbach 32). Sie ersetzen dort die genäherten Kamine.
+    - Art: gemauert, wenn der Fund mindestens 50 cm gross ist oder nach der GWR-Regel. Höhe über dem Dach wie gemessen (0,5 bis 2,5 m). Breite 0,8 × Fundgrösse (40 bis 80 cm).
+    - Auch Häuser ohne Feuerung im GWR erhalten einen gemessenen Kamin. Das sind oft alte Kamine bei Häusern, die heute mit einer Wärmepumpe heizen.
+    - Ausserhalb der Fokusflächen gibt es kein 10-cm-Luftbild im Spiel. Dort bleibt die Lage genähert. Ohne Gegenprobe im Bild wären an der Fläcke nur rund ein Drittel der Funde Kamine.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).
   - Ergebnis: 115 Aussengeräte, je 1 × 0,8 × 0,4 m, hellgrau mit Lüftergitter, auf einem Sockel.

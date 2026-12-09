@@ -143,6 +143,41 @@ for k in noetig:
         V = o['V']; c = V[:, :2].mean(0); gx, gz = game(c[0], c[1]); B3D.append((gx, gz, float(V[:, 2].max()), int(o.get('egid') or 0)))
 b3tree = cKDTree(np.array([(b[0], b[1]) for b in B3D]))
 
+# ------------------------------------------------------------------ 2b. Gemessene Grundrisse: swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB (gleiche Kachel wie oben)
+# Die Wände stehen auf dem Grundriss, das Dach ragt um den gemessenen Dachvorsprung darüber hinaus. Cache je Kachel: data/beromuenster/floor/<kachel>.pkl
+# (Liste von (EGID, [Ringe als LV95-Koordinaten])); neu geladen nur, wenn das STAC-Asset neuer ist. Die GDB wird nach dem Lesen gelöscht.
+FLC = os.path.join(CACHE, 'floor'); os.makedirs(FLC, exist_ok=True)
+def floor_kachel(k):
+    pk = os.path.join(FLC, k + '.pkl'); m = man.get(k)
+    neu = m and os.path.exists(pk) and os.path.getmtime(pk) < calendar.timegm(time.strptime(m['aktualisiert'][:19], '%Y-%m-%dT%H:%M:%S'))
+    if os.path.exists(pk) and (OFFLINE or not neu): return pickle.load(open(pk, 'rb'))
+    if OFFLINE or not m: return []
+    import pyogrio, shutil
+    from b3d_gdb import rings
+    z = os.path.join(FLC, k + '.gdb.zip'); d = os.path.join(FLC, k + '_gdb')
+    if not laden(m['asset'].replace('.citygml.zip', '.gdb.zip'), z): return pickle.load(open(pk, 'rb')) if os.path.exists(pk) else []
+    with zipfile.ZipFile(z) as zf: zf.extractall(d)
+    g0 = os.path.abspath(next(os.path.join(d, n) for n in os.listdir(d) if n.endswith('.gdb'))); v = os.path.join(d, 'floor.vrt')
+    open(v, 'w').write('<OGRVRTDataSource><OGRVRTLayer name="Floor"><SrcDataSource relativeToVRT="0">%s</SrcDataSource><SrcLayer>Floor</SrcLayer><GeometryType>wkbMultiPolygon25D</GeometryType></OGRVRTLayer></OGRVRTDataSource>' % g0)
+    meta, _, geom, fl = pyogrio.raw.read(v, layer='Floor', columns=['EGID']); out = []
+    for q, wkb in enumerate(geom):
+        if wkb is None: continue
+        eg = fl[0][q]; out.append((int(eg) if eg is not None and eg == eg else 0, [[r[:, :2].copy() for r in p] for p in rings(wkb)]))
+    pickle.dump(out, open(pk + '.tmp', 'wb'), protocol=4); os.replace(pk + '.tmp', pk); os.remove(z); shutil.rmtree(d, ignore_errors=True)
+    print('  Grundrisse', k, len(out)); return out
+FLOOR = []
+for k in noetig:
+    for eg, polys in floor_kachel(k):
+        for p in polys:
+            ri = []
+            for r in p:
+                lo, la = TW.transform(r[:, 0], r[:, 1]); ri.append(list(zip(wx(np.asarray(lo)), wz(np.asarray(la)))))
+            try: pg = Polygon(ri[0], ri[1:]).buffer(0)
+            except Exception: continue
+            if pg.area > 4: FLOOR.append((eg, pg))
+floor_tree = STRtree([p for _, p in FLOOR]) if FLOOR else None
+print('Gemessene Grundrisse (Floor):', len(FLOOR))
+
 # ------------------------------------------------------------------ 3. Bauinventar LU
 BIZ = os.path.join(ROOT, 'data', 'bauinventar_lu', 'BILUKDVX_COL_V4_shp.zip')
 if not OFFLINE and (not os.path.exists(BIZ) or time.time() - os.path.getmtime(BIZ) > 30 * 86400):
@@ -190,7 +225,7 @@ def lese_b3z(ix, iz):
             bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10; bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10; by = U[p + 10] / 10; gr = U[p + 11] / 10
             v0 = p + 12; V = np.array([(bx + U[v0 + i * 3] / 10 + ix * 8000, by + U[v0 + i * 3 + 1] / 10, bz + U[v0 + i * 3 + 2] / 10 + iz * 8000) for i in range(nV)])
             t0 = v0 + nV * 3; T = U[t0:t0 + nT * 3].reshape(-1, 3); e0 = t0 + nT * 3; E = U[e0:e0 + nE * 2].reshape(-1, 2); p = e0 + nE * 2 + nI * 2; I = U[e0 + nE * 2:p].reshape(-1, 2)
-            out.append({'r': f'{ix}_{iz}', 'p0': p0, 'ty': ty, 'fl': fl, 'nfl': nfl, 'gr': gr, 'bx': int(round(bx * 10)), 'bz': int(round(bz * 10)), 'V': V, 'T': T, 'E': E, 'I': I})
+            out.append({'r': f'{ix}_{iz}', 'p0': p0, 'by': by, 'ty': ty, 'fl': fl, 'nfl': nfl, 'gr': gr, 'bx': int(round(bx * 10)), 'bz': int(round(bz * 10)), 'V': V, 'T': T, 'E': E, 'I': I})
     return out
 REGS = sorted({(math.floor(x / 8000), math.floor(z / 8000)) for _, x, z in GPT})
 GB = [b for ix, iz in REGS for b in lese_b3z(ix, iz)]
@@ -228,6 +263,80 @@ for b in IM:
     b['egid'] = eg
 print('Abgleich:', dict(stat))
 
+# Wände auf dem gemessenen Grundriss: Floor-Fläche innerhalb des Dachumrisses des Spielgebäudes (bei geteilten Blöcken nur der eigene Teil).
+# Oberkante jeder Wand = Dachfläche senkrecht darüber; Knicke (First, Grat, Dachstufe) werden als eigene Wandpunkte eingefügt.
+# Ohne passenden Grundriss (Fläche < 45 % des Dachs, mittlerer Vorsprung > 3,5 m) bleiben die Wände an der Dachkante (wie bisher, Vorsprung geschätzt).
+def dach_profil(b):
+    V = b['V']; tri = V[b['T']]; n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); nl = np.linalg.norm(n, axis=1); ok = nl > 1e-6
+    tri = tri[ok & (np.abs(n[:, 1]) > .2 * np.where(nl > 0, nl, 1))]                   # fast senkrechte Dachteile tragen keine Wand
+    A, B, C = tri[:, 0][:, [0, 2]], tri[:, 1][:, [0, 2]], tri[:, 2][:, [0, 2]]; hA, hB, hC = tri[:, 0, 1], tri[:, 1, 1], tri[:, 2, 1]
+    d = (B[:, 1] - C[:, 1]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 1] - C[:, 1]); d = np.where(np.abs(d) > 1e-9, d, 1e-9)
+    def h(x, z):
+        w0 = ((B[:, 1] - C[:, 1]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 1])) / d; w1 = ((C[:, 1] - A[:, 1]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 1])) / d; w2 = 1 - w0 - w1
+        m = np.minimum(np.minimum(w0, w1), w2); hv = w0 * hA + w1 * hB + w2 * hC; inn = m >= -1e-3
+        return float(hv[inn].max()) if inn.any() else float(hv[np.argmax(m)])
+    kanten = np.concatenate([np.stack([A, B], 1), np.stack([B, C], 1), np.stack([C, A], 1)])
+    return tri, h, kanten
+def schnitt_t(p, q, K):
+    """Parameter t auf p->q, wo die Strecke Dreieckskanten (Grundriss) kreuzt."""
+    r = q - p; s = K[:, 1] - K[:, 0]; den = r[0] * s[:, 1] - r[1] * s[:, 0]; ok = np.abs(den) > 1e-9; den = np.where(ok, den, 1)
+    w = K[:, 0] - p; t = (w[:, 0] * s[:, 1] - w[:, 1] * s[:, 0]) / den; u = (w[:, 0] * r[1] - w[:, 1] * r[0]) / den
+    return t[ok & (t > .002) & (t < .998) & (u >= -1e-6) & (u <= 1 + 1e-6)]
+def profil_vereinfachen(P, tol=.08):
+    """Douglas-Peucker auf (Strecke s, Höhe y); Endpunkte bleiben."""
+    if len(P) <= 2: return P
+    s0, y0 = P[0]; s1, y1 = P[-1]; best, bi = -1, 0
+    for i in range(1, len(P) - 1):
+        s, y = P[i]; yl = y0 + (y1 - y0) * (s - s0) / (s1 - s0) if s1 > s0 else y0; e = abs(y - yl)
+        if e > best: best, bi = e, i
+    if best <= tol: return [P[0], P[-1]]
+    return profil_vereinfachen(P[:bi + 1], tol)[:-1] + profil_vereinfachen(P[bi:], tol)
+def fuss(b):
+    if floor_tree is None or b['fl'] & 1: return None
+    tri, h, K = dach_profil(b)
+    if not len(tri): return None
+    Rr = unary_union([q for q in (Polygon(t[:, [0, 2]]).buffer(0) for t in b['V'][b['T']]) if q.area > 1e-4]).buffer(0)
+    if Rr.is_empty or Rr.area < 12: return None
+    cand = [FLOOR[j][1] for j in floor_tree.query(Rr) if FLOOR[j][1].intersection(Rr).area > .3 * min(FLOOR[j][1].area, Rr.area)]
+    if not cand: return None
+    try: F = unary_union(cand).buffer(.06, join_style=2).buffer(-.06, join_style=2).buffer(0).intersection(Rr.buffer(.02)).buffer(0)
+    except Exception: return None   # Spalten < 12 cm zwischen Gebäudeteilen schliessen
+    teile = [g.simplify(.08) for g in ([F] if F.geom_type == 'Polygon' else getattr(F, 'geoms', [])) if g.geom_type == 'Polygon']
+    teile = [Polygon(g.exterior, [r for r in g.interiors if Polygon(r).area >= 4]) for g in teile if g.geom_type == 'Polygon' and g.area >= 4]
+    if not teile: return None
+    F = unary_union(teile).buffer(0); fa = F.area
+    if not (.45 * Rr.area <= fa <= 1.001 * Rr.area) or (Rr.area - fa) / max(F.length, 1) > 3.5: return None
+    FV, FE = [], []
+    for g in ([F] if F.geom_type == 'Polygon' else F.geoms):
+        for ring in [g.exterior, *g.interiors]:
+            c = np.array(ring.coords)[:-1]
+            if len(c) < 3: continue
+            i = int(np.argmax(np.hypot(*(np.roll(c, -1, 0) - c).T))); p, q = c[i], c[(i + 1) % len(c)]; L = math.hypot(*(q - p))
+            if g.contains(Point((p[0] + q[0]) / 2 - (q[1] - p[1]) / L * .05, (p[1] + q[1]) / 2 + (q[0] - p[0]) / L * .05)): c = c[::-1]   # (-dz, dx) soll nach aussen zeigen
+            k0 = len(FV)
+            for i in range(len(c)):
+                p, q = c[i], c[(i + 1) % len(c)]; L = math.hypot(*(q - p))
+                ts = [0.0]
+                for t in sorted(schnitt_t(p, q, K).tolist()):
+                    if (t - ts[-1]) * L > .03 and (1 - t) * L > .03: ts.append(t)       # Kreuzungen näher als 3 cm zusammenfassen
+                pr = []
+                for t in ts:
+                    if t == 0: pr.append((0.0, h(*p))); continue
+                    e = min(.02 / L, t / 2); ya, yb = h(*(p + (q - p) * (t - e))), h(*(p + (q - p) * min(1, t + e)))
+                    if abs(ya - yb) > .3: pr += [((t - e) * L, ya), ((t + e) * L, yb)]                 # Dachstufe: senkrechter Sprung
+                    else: pr.append((t * L, h(*(p + (q - p) * t))))
+                pr.append((L, h(*q))); pr = profil_vereinfachen(pr)[:-1]
+                for s, y in pr: FV.append((p[0] + (q[0] - p[0]) * s / L, y, p[1] + (q[1] - p[1]) * s / L))
+            n = len(FV) - k0; FE += [(k0 + j, k0 + (j + 1) % n) for j in range(n)]
+    if len(FE) < 3: return None
+    return np.array(FV), FE, F, (Rr.area - fa) / max(F.length, 1)
+FSTAT = collections.Counter(); UEB = []
+for b in IM:
+    r_ = fuss(b)
+    if r_ is None: FSTAT['ohne gemessenen Grundriss'] += 1; continue
+    b['FV'], b['FE'], b['F'], ue = r_; UEB.append(ue); FSTAT['Wände auf gemessenem Grundriss'] += 1
+print('Grundrisse:', dict(FSTAT), '| mittlerer Dachvorsprung m (Median, 90 %):', np.percentile(UEB, [50, 90]).round(2) if UEB else '-')
+
 # ------------------------------------------------------------------ 5. Fassadenplan
 # Fenstertypen (Atlas im Spiel, src/ort.js): Breite x Höhe der Öffnung (m), Abstand der Achsen (m), Brüstung (m), Läden
 TYP = {   # i: [name, b, h, achse, bruestung, laeden_standard, sockel_h, sockel_farbe, rand]
@@ -255,7 +364,7 @@ def gebtyp(r, bi, bg=None):
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -301,30 +410,55 @@ for b in IM:
     V = b['V']; ein = [game(float(e['DKODE']), float(e['DKODN'])) for e in EIN.get(eg, [])]
     if ein: beleg |= BELEG['eingang']
     # Wände
-    andere = [IM[j]['P'].buffer(-.15) for j in fp_tree.query(b['P'].buffer(1)) if IM[j] is not b]
+    andere = [IM[j].get('F', IM[j]['P']).buffer(-.15) for j in fp_tree.query(b['P'].buffer(1)) if IM[j] is not b]
+    if 'FE' in b and any(any(math.hypot(V[a][0] - w[0], V[a][2] - w[1]) < .4 and math.hypot(V[c][0] - w[2], V[c][2] - w[3]) < .4 for w in pilot_waende) for a, c in b['E']):
+        for k_ in ('FE', 'FV', 'F'): b.pop(k_)                                            # Pilotfassade hängt an der Dachkante: Wände dort lassen
+    VW, EW = (b['FV'], b['FE']) if 'FE' in b else (V, b['E'])                            # Wandpunkte und -kanten: gemessener Grundriss oder Dachkante
     walls = []; tueren = 0; hat_pilot = False
     eave_ref = V[:, 1].min()
-    for ei, (a, c) in enumerate(b['E']):
-        ax, ay, az = V[a]; qx, qy, qz = V[c]; L = math.hypot(qx - ax, qz - az)
-        if L < 1.6: continue
-        if any(math.hypot(ax - w[0], az - w[1]) < .4 and math.hypot(qx - w[2], qz - w[3]) < .4 for w in pilot_waende): hat_pilot = True; continue   # Pilotfassade
-        nx, nz = -(qz - az) / L, (qx - ax) / L; mx, mz = (ax + qx) / 2, (az + qz) / 2; fl = 0      # Aussennormale wie im Spiel (b3Build): die Kanten von swissBUILDINGS3D sind richtig umlaufend
-        if sum(1 for t_ in (.25, .5, .75) if any(o.contains(Point(ax + (qx - ax) * t_ + nx * .6, az + (qz - az) * t_ + nz * .6)) for o in andere)) >= 2: walls.append([ei, fl | ROLLE_BRAND]); continue   # Brandmauer
-        top = min(ay, qy) - b['gr']                                                     # Traufhöhe über Gelände (GELAENDEPUNKT)
+    # Wandfluchten: aufeinanderfolgende Grundrisskanten in einer Linie (Richtung < 3°, seitlich < 5 cm) bilden eine Fassade. Geschosshöhe und Fensterachsen
+    # gelten für die ganze Flucht; jedes Stück bekommt die Achsen, die auf ihm liegen (Liste statt Anzahl). Ohne Grundriss ist jede Dachkante eine eigene Flucht (wie bisher).
+    zuege = []
+    for ei, (a, c) in enumerate(EW):
+        ax, ay, az = VW[a]; qx, qy, qz = VW[c]; L = math.hypot(qx - ax, qz - az)
+        if 'FE' in b and zuege and L >= .01:
+            z_ = zuege[-1]; pa, pc, ps = z_[0][1], z_[-1][2], z_[-1][2]
+            ux_, uz_ = VW[pc][0] - VW[pa][0], VW[pc][2] - VW[pa][2]; lu = math.hypot(ux_, uz_)
+            if z_[-1][2] == a and lu > .01 and ((qx - ax) * ux_ + (qz - az) * uz_) / (L * lu) > .9986 and abs((qx - VW[pa][0]) * uz_ - (qz - VW[pa][2]) * ux_) / lu < .05:
+                z_.append((ei, a, c, L)); continue
+        zuege.append([(ei, a, c, L)])
+    for z_ in zuege:
+        Lr = sum(q[3] for q in z_); s0 = 0; stuecke = []
+        for ei, a, c, L in z_:
+            ax, ay, az = VW[a]; qx, qy, qz = VW[c]; st = (ei, a, c, L, s0); s0 += L
+            if L < (1.6 if len(z_) == 1 else .05): continue
+            if any(math.hypot(ax - w[0], az - w[1]) < .4 and math.hypot(qx - w[2], qz - w[3]) < .4 for w in pilot_waende): hat_pilot = True; continue   # Pilotfassade
+            nx, nz = -(qz - az) / L, (qx - ax) / L                                         # Aussennormale wie im Spiel (b3Build): (-dz, dx)
+            if sum(1 for t_ in (.25, .5, .75) if any(o.contains(Point(ax + (qx - ax) * t_ + nx * .6, az + (qz - az) * t_ + nz * .6)) for o in andere)) >= 2: walls.append([ei, ROLLE_BRAND]); continue   # Brandmauer
+            stuecke.append(st)
+        if not stuecke: continue
+        tops = [min(VW[a][1], VW[c][1]) - b['gr'] for ei, a, c, L, _ in stuecke]           # Traufhöhe über Gelände (GELAENDEPUNKT)
+        top = min([t_ for t_, q in zip(tops, stuecke) if q[3] >= 1] or tops)
         if top < 2.2: continue
         fh = 3.6 if typ == 'gross' else 2.75 if typ in ('alt', 'nachkrieg') else 2.85
         n_unter = max(1, min(gs or 9, int((top - .3) / (2.45 if typ == 'alt' else 2.55))))
         if gs and n_unter > gs: n_unter = gs
         fh = max(2.45, min(4.2, (top - .35) / n_unter)) if n_unter else fh
         if typ == 'scheune': n_unter = 1; fh = min(top, 4)
-        rand = T_[8]; nA = max(1, int((L - 2 * rand) / T_[3]) + 1) if L >= T_[1] + 2 * .45 else 0
-        walls.append([ei, fl, nA, round(rand, 1), n_unter, round(fh, 2), []])
+        rand = T_[8]; nA = max(1, int((Lr - 2 * rand) / T_[3]) + 1) if Lr >= T_[1] + 2 * .45 else 0
+        achsen = [Lr / 2] if nA == 1 else [rand + (Lr - 2 * rand) * k / (nA - 1) for k in range(nA)]
+        ende = z_[-1][0]; nr = {q[0] for q in stuecke}
+        for ei, a, c, L, s0 in stuecke:
+            if len(z_) == 1: walls.append([ei, 0, nA, round(rand, 1), n_unter, round(fh, 2), []]); continue
+            ax_ = [round(p_ - s0, 2) for p_ in achsen if s0 <= p_ < s0 + L or (ei == ende and abs(p_ - s0 - L) < .01)]
+            offen = (1 if s0 > .01 and ei - 1 in nr else 0) | (2 if ei != ende and ei + 1 in nr else 0)   # Fenster darf über eine innere Stückgrenze ragen (gleiche Wandebene), nicht über die Hausecke
+            walls.append([ei, 0, ax_, offen, n_unter, round(fh, 2), []])
     # Türen an den GWR-Eingängen (Lage belegt): jeder Eingang an die nächste Aussenwand, höchstens 3 m entfernt
     for ex, ez in ein:
         best = None
         for w in walls:
             if len(w) < 3: continue
-            a, c = b['E'][w[0]]; ax, az, qx, qz = V[a][0], V[a][2], V[c][0], V[c][2]; L = math.hypot(qx - ax, qz - az); ux, uz = (qx - ax) / L, (qz - az) / L
+            a, c = EW[w[0]]; ax, az, qx, qz = VW[a][0], VW[a][2], VW[c][0], VW[c][2]; L = math.hypot(qx - ax, qz - az); ux, uz = (qx - ax) / L, (qz - az) / L
             s_ = (ex - ax) * ux + (ez - az) * uz; d_ = LineString([(ax, az), (qx, qz)]).distance(Point(ex, ez))
             if -.3 <= s_ <= L + .3 and d_ < 3 and (best is None or d_ < best[0]): best = (d_, w, min(max(s_, .65), L - .65))
         if best: best[1][6].append(round(best[2], 1)); best[1][1] |= ROLLE_EINGANG; tueren += 1
@@ -334,7 +468,7 @@ for b in IM:
     if laden_osm and not any(len(w) > 2 and w[1] & ROLLE_LADEN for w in walls):            # Eingang nicht an einer Fensterwand: Wand beim OSM-Punkt, sonst die längste
         pt = next(((o_['gx'], o_['gz']) for o_ in osm_l if 'gx' in o_), None); kand = [w for w in walls if len(w) > 2 and w[2]]
         def wd(w):
-            a, c = b['E'][w[0]]; ls = LineString([(V[a][0], V[a][2]), (V[c][0], V[c][2])])
+            a, c = EW[w[0]]; ls = LineString([(VW[a][0], VW[a][2]), (VW[c][0], VW[c][2])])
             return ls.distance(Point(pt)) if pt else -ls.length
         if kand: min(kand, key=wd)[1] |= ROLLE_LADEN
     ib = V[:, 1].min() - .3                                                                # Stufenwände (höherer Teil über tieferem Dach): Fenster setzt das Spiel nach Fenstertyp
@@ -345,9 +479,9 @@ for b in IM:
         best = None
         for w in walls:
             if len(w) < 3 or w[1] & (ROLLE_BRAND | ROLLE_EINGANG | ROLLE_LADEN) or w[4] < 2 or not w[2]: continue
-            a, c = b['E'][w[0]]; L = math.hypot(V[c][0] - V[a][0], V[c][2] - V[a][2])
+            a, c = EW[w[0]]; L = math.hypot(VW[c][0] - VW[a][0], VW[c][2] - VW[a][2])
             if L < 5: continue
-            nx_, nz_ = -(V[c][2] - V[a][2]) / L, (V[c][0] - V[a][0]) / L
+            nx_, nz_ = -(VW[c][2] - VW[a][2]) / L, (VW[c][0] - VW[a][0]) / L
             sc = nz_ - .45 * nx_ + L / 40
             if sc > .25 and (best is None or sc > best[0]): best = (sc, w)
         if best: best[1][1] |= ROLLE_BALKON; BIL[teil]['Balkone (genähert)'] += 1
@@ -359,6 +493,14 @@ for b in IM:
     if lm and lm.get('laeden'): laeden = 1
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
+    if 'FE' in b:                                                                        # Wände auf dem gemessenen Grundriss: Ringe [x, y, z, ...] in dm ab (bx, by, bz) der Regionsdatei
+        ix_, iz_ = map(int, b['r'].split('_')); fr = []; vor = None
+        for a, c in b['FE']:
+            if a != vor: fr.append([])                                                    # neuer Ring
+            vor = c
+            x_, y_, z_ = b['FV'][a]; fr[-1] += [int(round(x_ * 10 - ix_ * 80000 - b['bx'])), int(round((y_ - b['by']) * 10)), int(round(z_ * 10 - iz_ * 80000 - b['bz']))]
+        while len(rec) < 15: rec.append(0)
+        rec.append(fr); beleg |= BELEG['grundriss']; rec[12] = beleg
     HAEUSER[b['r']].append(rec)
     BIL[teil]['verbessert'] += 1; BIL[teil]['Türen an GWR-Eingängen'] += tueren
     if laden_osm: BIL[teil]['Läden nach OSM'] += 1; BIL[teil]['davon zusätzlich zu GWR-Nutzung'] += 0 if gewerbe else 1
@@ -376,7 +518,7 @@ os.makedirs(os.path.join(ROOT, 'ort'), exist_ok=True)
 out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
        'quellen': 'swissBUILDINGS3D 3.0 © swisstopo (OGD); GWR © BFS (OGD); Bauinventar Kanton Luzern (Open-By); Läden: © OpenStreetMap-Mitwirkende (ODbL); Farben aus Fotos: stil/orte/beromuenster.json. Herkunft und Regeln: ort/QUELLEN.md',
        'typen': {k: v[:6] for k, v in TYP.items()}, 'beleg': BELEG,
-       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände]; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]',
+       'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]',
        'haeuser': HAEUSER}
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':')); open(os.path.join(ROOT, 'ort', 'beromuenster.json'), 'w', encoding='utf-8').write(s)
 json.dump(bil, open(os.path.join(ROOT, 'ort', 'bilanz.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

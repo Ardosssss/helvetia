@@ -24,6 +24,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Bauinventar Kanton Luzern (Objekte, Baugruppen, Bewertung) | `https://download.geo.lu.ch/produkt/bilukdvx_col_v4`, Shapefile über das öffentliche Download-Formular | Version 3, Revision 291 vom 19.11.2026. Geladen am 8.12.2026 | Zugang «A: öffentlich», Nutzungsbedingungen «Open-By» (freie Nutzung mit Quellenangabe Kanton Luzern). Die Seite geoportal.lu.ch/nutzungsbedingungen war aus dieser Umgebung nicht erreichbar. Der Wortlaut ist darum nicht geprüft. |
 | Läden und Dienstleister (Lage, Art) | OpenStreetMap, lokaler Schweiz-Auszug `data/ch.osm.pbf`; nur `shop=*` (ohne Hofladen, Werkstatt) sowie Bank, Post, Apotheke, Café, Imbiss | Auszug vom 21.11.2026; Cache `data/beromuenster/osm_laeden.json` | © OpenStreetMap-Mitwirkende, Open Database License (ODbL). Im Spiel nur das Merkmal «Schaufenster im Erdgeschoss», keine Namen oder Logos. |
 | Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
+| Gemessene Grundrisse (Wandlinie) | swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB derselben Kacheln (Asset `…gdb.zip` neben `…citygml.zip`). Cache `data/beromuenster/floor/<kachel>.pkl`, die GDB wird nach dem Lesen gelöscht | wie oben (Items 2024) | wie swissBUILDINGS3D (OGD, «© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -38,6 +39,7 @@ Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren
 1. **Spielgebäude der Gemeinde:** Massgebend sind alle Gebäude in den Regionen (-1,-7), (-1,-6), (-1,-5), (0,-6) und (0,-5) mit einem GWR-Gebäudepunkt der Gemeinde im Umkreis von 35 m. Das ergibt 3069 Spielgebäude.
 2. **EGID:** Zuerst zählt ein GWR-Punkt im Grundriss, mit 0,5 m Toleranz. Das ergibt 2778 Gebäude, dazu 32 mit mehreren Punkten, bei denen der nächste zählt. Sonst zählt das swissBUILDINGS3D-Gebäude mit gleicher Lage (unter 4 m) und gleicher Firsthöhe (unter 0,6 m). Das ergibt 8 Gebäude. 251 Gebäude bleiben ohne EGID, meist Nebenbauten.
 3. **Grundriss:** Er entsteht aus den Wandkanten des b3z-Gebäudes. Ist der Wandring offen, gilt die Hülle der Wandecken, zum Beispiel bei Gärbigass 5.
+   Für die Wände selbst gilt seit dem 9.12.2026 der **gemessene Grundriss** (Floor-Ebene), siehe «Wände auf dem gemessenen Grundriss».
 4. **Kein Duplikat:** Ein Plan gilt nur, wenn Offset und Bezugspunkt (bx, bz) im Spiel noch übereinstimmen. Die geplante Wand ersetzt die bisherige Wandfläche, statt eine zweite davorzusetzen. Siehe die Prüfung «doppelte Geometrie» unten.
 5. **Terrain:** Sockel und Türen beginnen am tiefsten Wandpunkt aus swissBUILDINGS3D. Höhe und Geländeanschluss bleiben, wie sie sind.
 
@@ -81,6 +83,37 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 | 256 | ganze Fassade nach Foto (Pilot) |
 | 512 | Erdgeschossfarbe nach Foto |
 | 1024 | Laden im Erdgeschoss nach OpenStreetMap |
+| 2048 | Wände auf dem gemessenen Grundriss (Dachvorsprung gemessen) |
+
+## Wände auf dem gemessenen Grundriss, Dachvorsprung, Untersicht, Dachgeschoss (9.12.2026)
+
+Vorher standen die Wände an der Dachkante. Die Regionsdatei rückt sie nur um einen geschätzten Vorsprung von 0,2 bis 0,5 m ein. Die Dächer wirkten deshalb wie Deckel ohne Vordach.
+
+- **Grundriss (gemessen):**
+  - swissBUILDINGS3D 3.0 führt neben dem Dach (Ebene «Roof») die Grundfläche des Gebäudes (Ebene «Floor»). Sie liegt innerhalb des Dachumrisses.
+  - Je Spielgebäude zählt die Floor-Fläche innerhalb seines Dachumrisses, bei geteilten Blöcken nur der eigene Teil.
+  - Spalten unter 12 cm zwischen Gebäudeteilen werden geschlossen.
+  - Die Fläche muss 45 bis 100 % des Dachumrisses betragen, und der mittlere Vorsprung darf höchstens 3,5 m sein. Sonst bleiben die Wände an der Dachkante wie bisher, mit geschätztem Vorsprung.
+- **Wandoberkante:** Sie liegt an der Dachfläche senkrecht über der Wand. An Firsten, Graten und Dachstufen wird ein Wandpunkt eingefügt. So folgt die Giebelwand dem Dach.
+- **Ergebnis:**
+  - 2611 von 3069 Spielgebäuden haben Wände auf dem gemessenen Grundriss, davon 2451 mit Fassadenplan.
+  - Der gemessene Vorsprung beträgt im Median 0,82 m, beim 90-%-Wert 1,6 m. Bauernhäuser und Scheunen haben die grössten Vorsprünge.
+  - Ohne Grundriss bleiben 458 Gebäude: Kleinbauten, offene Bauten und Gebäude ohne passende Floor-Fläche.
+- **Fassadenplan:**
+  - Fenster, Türen (GWR-Eingänge), Läden und Balkone werden auf den Grundrisskanten geplant.
+  - Grundrisskanten in einer Linie (Richtung unter 3°, seitlich unter 5 cm) bilden eine Wandflucht. Das betrifft zum Beispiel Wände, die an einem Quergiebel geteilt sind.
+  - Geschosshöhe und Fensterachsen gelten für die ganze Flucht. Jedes Stück bekommt die Achsen, die auf ihm liegen. So bleibt der Fensterrhythmus durchgehend.
+  - Die Kollision im Spiel liegt an der Grundrisswand, man kann also unter das Vordach gehen.
+  - Kleinobjekte wie Wandbrunnen und Gedenktafeln richten sich an derselben Wand aus.
+- **Untersicht und Stirnbrett (genähert):**
+  - Unter geneigten Dachflächen liegt 14 cm tiefer eine Untersicht. Sie ist nur dort sichtbar, wo das Dach über die Wand ragt.
+  - An freien Dachrändern (Traufe, Ortgang) sitzt ein Brett bis 6 cm unter die Untersicht.
+  - Farben sind nicht gemessen: Holz (#7b5c3e, Brett #5c4431) bei den Typen alt, zwischen und scheune; hell (#cfc9bd bzw. #dedbd4) bei nachkrieg, neu und gross.
+- **Fenster im Dachgeschoss:**
+  - Bedingung: Das GWR zählt mehr Geschosse (GASTW), als unter der Traufe Platz haben.
+  - Dann bekommt die Giebelwand höchstens zwei Reihen Fenster, aber nur dort, wo die Wand unter dem Dach hoch genug ist.
+  - Lage und Grösse sind genähert: gleiche Achsen wie darunter, bei alt und zwischen ein kleineres Giebelfenster.
+- **Ortsnamen:** Die Schilder ferner Orte werden jetzt von Häusern, Bäumen und Hügeln verdeckt. Vorher schwebten sie auf Strassenhöhe vor den Fassaden.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

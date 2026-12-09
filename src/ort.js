@@ -64,7 +64,7 @@ function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ort
 const _oc = new THREE.Color();
 function ortRGB(hx, sd) { _oc.set(hx); return [Math.min(255, _oc.r * sd * 255) | 0, Math.min(255, _oc.g * sd * 255) | 0, Math.min(255, _oc.b * sd * 255) | 0]; }
 // Wand w eines geplanten Hauses h: schlichte Wand nach o (pos, nor, uv, col, idx), Bauteile nach t (Atlas). base = Erdgeschossboden (m ü. M.)
-// w = [Kante, Rolle (1 Brandmauer, 4 Laden, 8 Eingang, 16 Stufenwand ohne Sockel), Achsen, Rand, Geschosse, Geschosshöhe, Türen]
+// w = [Kante, Rolle (1 Brandmauer, 4 Laden, 8 Eingang, 16 Stufenwand ohne Sockel), Achsen (Anzahl oder Lagen in m), Rand, Geschosse, Geschosshöhe, Türen]
 function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   if (!ORT.uv) ortAtlas(); const len = Math.hypot(qx - ax, qz - az); if (len < .05) return; const ux = (qx - ax) / len, uz = (qz - az) / len, flip = !!(w && w[1] & 2), sg = flip ? -1 : 1, nx = -uz * sg, nz = ux * sg, n1 = nx * 127 | 0, n3 = nz * 127 | 0;
   const P = (s, d) => [ax + ux * s + nx * d, az + uz * s + nz * d];
@@ -77,14 +77,19 @@ function ortWand(h, w, o, t, ax, az, qx, qz, ya, yb, bot, base, col, seed) {
   if (sockelH > .05 && !(w[1] & 16)) { const [x0, z0] = P(0, .012), [x1, z1] = P(len, .012), y1 = Math.min(base + sockelH, Math.min(ya, yb) - .1); if (y1 > bot) quad(o, [x0, bot, z0], [x1, bot, z1], [x1, y1, z1], [x0, y1, z0], [0, bot / 3, len / 3, bot / 3, len / 3, y1 / 3, 0, y1 / 3], col.gf || col.s); }
   const teil = (name, s, y0, d, c, lit) => { const [, W, Hh] = ORT_TEIL[name], uv = ORT.uv[name], v0 = lit ? uv[1] - .5 : uv[1], v1 = lit ? uv[3] - .5 : uv[3], [x0, z0] = P(s - W / 2, d), [x1, z1] = P(s + W / 2, d), y = base + y0;
     quad(t, [x0, y, z0], [x1, y, z1], [x1, y + Hh, z1], [x0, y + Hh, z0], [uv[0], v0, uv[2], v0, uv[2], v1, uv[0], v1], c); };
-  const axes = []; if (nA) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }
+  const axes = Array.isArray(nA) ? nA : []; if (nA > 0) { const span = len - 2 * rand; for (let i = 0; i < nA; i++) axes.push(nA === 1 ? len / 2 : rand + span * i / (nA - 1)); }   // Achsen: Anzahl (gleichmässig) oder Lagen auf diesem Stück einer Wandflucht
   const name = scheune ? 'stall' : typ === 'alt' ? (h[5] ? 'alt_l' : 'alt') : typ === 'zwischen' ? (h[5] ? 'zw_l' : 'zw') : typ === 'nachkrieg' ? 'nach' : typ === 'neu' ? 'neu' : 'gross', TW_ = ORT_TEIL[name][1], TH_ = ORT_TEIL[name][2];
-  const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb);
+  const frei = (s, b) => tueren.every(u => Math.abs(u - s) > b), oben = Math.min(ya, yb), offen = Array.isArray(nA) ? rand : 0, lo = offen & 1 ? -9 : .08, hi = offen & 2 ? -9 : .08;   // Stück einer Wandflucht: Rand = offene Enden (1 Anfang, 2 Ende)
   for (let r = 0; r < nU; r++) { const y0 = scheune ? 1.6 : r * fh + brust - .1; if (base + y0 + TH_ > oben - .25) break;
-    for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - TW_ / 2 < .08 || s + TW_ / 2 > len - .08) continue; const lit = h2(seed + i * 7, r * 13) < .22;
+    for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - TW_ / 2 < lo || s + TW_ / 2 > len - hi) continue; const lit = h2(seed + i * 7, r * 13) < .22;
       if (r === 0 && w[1] & 4 && (tueren.length ? tueren.some(u => Math.abs(u - s) < 4.6) : Math.abs(s - len / 2) < 3.4)) { if (frei(s, 1.75) && s - 1.05 > .08 && s + 1.05 < len - .08) teil('laden', s, 0, .03, col.l, lit); continue; }   // Laden im Erdgeschoss: nur die Achsen beim Eingang
       if (r === 0 && !frei(s, TW_ / 2 + .75)) continue;                                                 // Platz für die Tür
       teil(name, s, y0, .03, col.sh, lit); } }
+  // Dachgeschoss: GWR zählt mehr Geschosse, als unter der Traufe Platz haben -> Fenster im Giebelfeld, wo die Wand hoch genug ist (Lage genähert: gleiche Achsen)
+  const nD = !scheune && !(w[1] & 16) && h[12] & 4 && h[7] > nU && Math.abs(ya - yb) > 1 ? Math.min(2, h[7] - nU) : 0, gn = typ === 'alt' || typ === 'zwischen' ? 'giebel' : name, [, GW, GH] = ORT_TEIL[gn], oben_s = s => ya + (yb - ya) * s / len;
+  for (let r = nU; r < nU + nD; r++) { const y0 = r * fh + brust - .1;
+    for (let i = 0; i < axes.length; i++) { const s = axes[i]; if (s - GW / 2 < lo || s + GW / 2 > len - hi || base + y0 + GH + .35 > Math.min(oben_s(s - GW / 2), oben_s(s + GW / 2))) continue;
+      teil(gn, s, y0, .03, col.sh, h2(seed + i * 7, r * 13) < .22); } }
   if (w[1] & 32 && nU >= 2 && col.k) ortBalkone(col.k, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed);   // Balkone (genähert)
   // Schriftzug nach Foto (h[14]): mittig an der Eingangswand über dem Erdgeschoss
   if (h[14] && w[1] & 8 && col.os && !col.sd) { col.sd = true; const [txt, farbe, font] = h[14], Hs = .5, Ws = Math.min(len * .8, txt.length * Hs * (font === 'serif' ? .62 : .5)), key = JSON.stringify(h[14]); let O = col.os.get(key); if (!O) col.os.set(key, O = { pos: [], nor: [], uv: [], col: [], idx: [] });
@@ -117,6 +122,21 @@ function ortBalkone(O, typ, len, P, base, fh, nU, oben, nx, nz, ux, uz, seed) {
     const np = (rnd(5) * 3) | 0;
     for (let k = 0; k < np; k++) { const sp = s0 + (k % 2 ? 1 : -1) * (W / 2 - .35) * (k < 2 ? 1 : .55), dp = D - .32; K(sp, dp, yf, .34, .32, .34, '#b5653d'); K(sp, dp, yf + .32, .42, .38 + rnd(6 + k) * .3, .42, ['#4f7a3a', '#5e8a3e', '#456b35'][k % 3]); }   // Pflanzen in Töpfen
     if (rnd(9) < .22) { const sp = s0 + (rnd(10) - .5) * (W - 2); K(sp, D * .55, yf, .04, 2.0, .04, '#d9d6cf'); K(sp, D * .55, yf + 1.95, 1.7, .05, Math.min(1.7, D * 1.1), ['#c8372d', '#e6dcc5', '#2f6f5a'][seed % 3]); } } }
+// Dachuntersicht und Stirnbrett an geneigten Dächern: Untersicht 14 cm unter der Dachfläche (sichtbar, wo das Dach über die Wand ragt), an freien Dachrändern
+// (Traufe, Ortgang) ein Brett bis 6 cm unter die Untersicht. Farben genähert: Holz bei Alt- und Bauernhäusern, hell verputzt bzw. gestrichen bei Neubauten.
+function ortDachrand(O, h, U, t0, nT) { const typ = ORT.typname[h[4]], holz = typ === 'alt' || typ === 'zwischen' || typ === 'scheune', D = .14, kn = new Map(), key = (a, b) => a < b ? a * 65536 + b : b * 65536 + a;
+  const cu = ortRGB(holz ? '#7b5c3e' : typ === 'nachkrieg' ? '#cfc9bd' : '#dedbd4', 1), cs = ortRGB(holz ? '#5c4431' : typ === 'nachkrieg' ? '#8d8678' : '#6a6c6d', 1);
+  for (let i = 0; i < nT; i++) for (let e = 0; e < 3; e++) { const k = key(U[t0 + i * 3 + e], U[t0 + i * 3 + (e + 1) % 3]); kn.set(k, (kn.get(k) || 0) + 1); }
+  const tri = (A, B, C, n, c) => { const k = O.pos.length / 3; O.pos.push(...A, ...B, ...C); for (let i = 0; i < 3; i++) { O.nor.push(n[0] * 127 | 0, n[1] * 127 | 0, n[2] * 127 | 0); O.col.push(c[0], c[1], c[2]); } O.idx.push(k, k + 1, k + 2); };
+  for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3]; let b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2];
+    let ux = B3X[b] - B3X[a], uy = B3Y[b] - B3Y[a], uz = B3Z[b] - B3Z[a], vx = B3X[c] - B3X[a], vy = B3Y[c] - B3Y[a], vz = B3Z[c] - B3Z[a], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-5) continue; nx /= l; ny /= l; nz /= l;
+    if (ny < 0) { const t = b; b = c; c = t; nx = -nx; ny = -ny; nz = -nz; } if (ny < .2 || ny >= .97) continue;
+    const P = q => [B3X[q], B3Y[q] - D, B3Z[q]]; tri(P(a), P(c), P(b), [-nx, -ny, -nz], cu);              // Untersicht (nach unten gewunden)
+    for (const [p, q, r] of [[a, b, c], [b, c, a], [c, a, b]]) { if (kn.get(key(p, q)) !== 1) continue;   // freier Dachrand: Brett, nach aussen gewunden
+      const ex = B3X[q] - B3X[p], ez = B3Z[q] - B3Z[p], el = Math.hypot(ex, ez); if (el < .05) continue; let ox = -ez / el, oz = ex / el; if ((B3X[r] - B3X[p]) * ox + (B3Z[r] - B3Z[p]) * oz > 0) { ox = -ox; oz = -oz; }
+      const A = [B3X[p], B3Y[p] + .02, B3Z[p]], B = [B3X[q], B3Y[q] + .02, B3Z[q]], Cq = [B3X[q], B3Y[q] - D - .06, B3Z[q]], Dp = [B3X[p], B3Y[p] - D - .06, B3Z[p]], n = [ox, 0, oz];
+      const cr = (B[1] - A[1]) * (Cq[2] - A[2]) - (B[2] - A[2]) * (Cq[1] - A[1]), cz = (B[0] - A[0]) * (Cq[1] - A[1]) - (B[1] - A[1]) * (Cq[0] - A[0]);
+      if (cr * ox + cz * oz >= 0) { tri(A, B, Cq, n, cs); tri(A, Cq, Dp, n, cs); } else { tri(A, Cq, B, n, cs); tri(A, Dp, Cq, n, cs); } } } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig
 const _ortSchild = new Map();
 function ortSchildMat(key) { let m = _ortSchild.get(key); if (m) return m; const [txt, farbe, font] = JSON.parse(key), c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d');

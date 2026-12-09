@@ -310,6 +310,7 @@ function b3Build(R, C, lod) {
       if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
       else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + ou) * ku, 1 - (az + ov) * kv, (qx + ou) * ku, 1 - (qz + ov) * kv, (sx + ou) * ku, 1 - (sz + ov) * kv); }
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
+    if (OH) ortDachrand(OK, OH, U, t0, nT);                                                          // Beromünster: Dachuntersicht und Stirnbretter (genähert)
     if (fl & 1) { /* offene Bauten: Stuetzen statt Waende */
       const bot = gmin - .3, st = Math.max(1, Math.ceil(nE / 8)), w = .13;
       for (let i = 0; i < nE; i += st) { const a = U[e0 + i * 2], x = B3X[a] + (cx - B3X[a]) * .04, z = B3Z[a] + (cz - B3Z[a]) * .04, t = B3Y[a] - .04; if (t - bot < 1) continue;
@@ -317,8 +318,12 @@ function b3Build(R, C, lod) {
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99;
-    for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
+    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15];
+    if (FP) { let i = 0; for (const rg of FP) { const n = rg.length / 3;                          // Beromünster: Wände auf dem gemessenen Grundriss (Dach ragt um den Vorsprung darüber)
+      for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;
+        if (Math.hypot(qx - ax, qz - az) < .05 || Math.max(ya, yb) <= bot + .2) continue;
+        ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, Math.max(ya, yb)); } } }
+    for (let i = 0; i < (FP ? 0 : nE); i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, ya = B3Y[a], yb = B3Y[b], hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) continue;
       if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (!C.seg) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }

@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..', '..'), [GER = 'desktop', HTML = path.
 const OUT = path.join(__dirname, 'pruefung_' + GER + (process.env.TAG ? '_' + process.env.TAG : '') + '.json');
 const ROUTE = [[-2300, -44030, 'Luzernerstrasse'], [-2432, -44079, 'Luzernerstrasse'], [-2590, -44065, 'Fläcke']];   // Start Luzernerstrasse, bis zu ihrem Ende am Fläcke-Ostende (Rosengarten), die Fläcke hinauf zum Westende; gelenkt wird entlang der genannten Strasse
 const NUR_FAHRT = !!process.env.NUR_FAHRT;   // nur Testfahrt (Gehprobe/Geometrie überspringen)
+const NUR_WAENDE = !!process.env.NUR_WAENDE;   // nur Gehprobe/Geometrie (Testfahrt überspringen); NUR_WAND=<id> nur diese Prüfwand
 (async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext(GER === 'handy' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage(); const W = [];
   await p.route(BASE + '**', r => { let u = new URL(r.request().url()).pathname.replace('/helvetia/', ''); if (!u) u = 'index.html'; const f = u === 'index.html' ? HTML : path.join(ROOT, u); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
@@ -27,6 +28,7 @@ const NUR_FAHRT = !!process.env.NUR_FAHRT;   // nur Testfahrt (Gehprobe/Geometri
   const res = { ger: GER, html: path.basename(HTML) };
 
   // 1. Testfahrt
+  if (!NUR_WAENDE) {
   await p.evaluate(async ([x, z]) => { const g = window.__g; await g.goTo(x, z, -1.3, ''); const h = g.nearRoad(x, z, 4, 40); let dx = h.tx, dz = h.tz; if (dx > 0) { dx = -dx; dz = -dz; } await g.goTo(h.x, h.z, Math.atan2(dx, dz), ''); g.state.time = 13.2; }, ROUTE[0]);
   await p.waitForTimeout(4000);
   res.auto = await p.evaluate(() => { const g = window.__g, v = g.spawnHere('sedan', 0x2a6fb0); if (!v) return null; g.enterVehicle(g.chars[g.active], v); return { x: +v.x.toFixed(1), z: +v.z.toFixed(1) }; }); await p.waitForTimeout(1500);
@@ -48,9 +50,10 @@ const NUR_FAHRT = !!process.env.NUR_FAHRT;   // nur Testfahrt (Gehprobe/Geometri
   await p.screenshot({ path: OUT.replace('.json', '_fahrt.png') });
   await p.evaluate(() => { const g = window.__g, ch = g.chars[g.active]; if (ch.veh) window.__t.exitVehicle(ch); });
 
+  }
   // 2. Gehprobe und 3. doppelte Geometrie je Prüfwand
   res.waende = [];
-  for (const w of NUR_FAHRT ? [] : WAENDE) { const [ax, az, bx, bz] = w.wand, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux, x = ax + ux * L / 2 + nx * 4, z = az + uz * L / 2 + nz * 4, a = Math.atan2(-nx, -nz);
+  for (const w of NUR_FAHRT ? [] : WAENDE.filter(w => !process.env.NUR_WAND || w.id === process.env.NUR_WAND)) { const [ax, az, bx, bz] = w.wand, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux, x = ax + ux * L / 2 + nx * 4, z = az + uz * L / 2 + nz * 4, a = Math.atan2(-nx, -nz);
     await p.evaluate(async ([x, z, a]) => { const g = window.__g, ch = g.chars[g.active]; if (ch.veh) window.__t.exitVehicle(ch); await g.goTo(x, z, a, ''); g.state.time = 13.2; g.cam(a, -.05, .8); }, [x, z, a]); await p.waitForTimeout(3500);
     await stick(0, 1); await p.waitForTimeout(20000);   // Gehen 1,9 m/s: auch bei 3 Bildern/s sicher bis zur Wand await stick(0, 0); if (GER !== 'handy') await p.keyboard.up('KeyW'); await p.waitForTimeout(500);
     const r = await p.evaluate(([ax, az, ux, uz, nx, nz, L]) => { const g = window.__g, T = window.__t, ch = g.chars[g.active], d = (ch.x - ax) * nx + (ch.z - az) * nz, wx = ax + ux * L / 2, wz = az + uz * L / 2;

@@ -1508,7 +1508,7 @@ function ortDachrand(O, h, U, t0, nT) { const typ = ORT.typname[h[4]], holz = ty
     const P = q => [B3X[q], B3Y[q] - D, B3Z[q]]; tri(P(a), P(c), P(b), [-nx, -ny, -nz], cu);              // Untersicht (nach unten gewunden)
     for (const [p, q, r] of [[a, b, c], [b, c, a], [c, a, b]]) { if (kn.get(key(p, q)) !== 1) continue;   // freier Dachrand: Brett, nach aussen gewunden
       const ex = B3X[q] - B3X[p], ez = B3Z[q] - B3Z[p], el = Math.hypot(ex, ez); if (el < .05) continue; let ox = -ez / el, oz = ex / el; if ((B3X[r] - B3X[p]) * ox + (B3Z[r] - B3Z[p]) * oz > 0) { ox = -ox; oz = -oz; }
-      const A = [B3X[p], B3Y[p] + .02, B3Z[p]], B = [B3X[q], B3Y[q] + .02, B3Z[q]], Cq = [B3X[q], B3Y[q] - D - .06, B3Z[q]], Dp = [B3X[p], B3Y[p] - D - .06, B3Z[p]], n = [ox, 0, oz];
+      const e = .02, A = [B3X[p] + ox * e, B3Y[p] + .02, B3Z[p] + oz * e], B = [B3X[q] + ox * e, B3Y[q] + .02, B3Z[q] + oz * e], Cq = [B[0], B3Y[q] - D - .06, B[2]], Dp = [A[0], B3Y[p] - D - .06, A[2]], n = [ox, 0, oz];   // 2 cm vor der Dachkante (nie in der Wandebene)
       const cr = (B[1] - A[1]) * (Cq[2] - A[2]) - (B[2] - A[2]) * (Cq[1] - A[1]), cz = (B[0] - A[0]) * (Cq[1] - A[1]) - (B[1] - A[1]) * (Cq[0] - A[0]);
       if (cr * ox + cz * oz >= 0) { tri(A, B, Cq, n, cs); tri(A, Cq, Dp, n, cs); } else { tri(A, Cq, B, n, cs); tri(A, Dp, Cq, n, cs); } } } }
 // Schriftzug als eigene Leinwand (wenige Häuser): Buchstaben mit leichtem Schatten, Rest durchsichtig

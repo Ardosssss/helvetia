@@ -89,6 +89,7 @@ Jeder Plan trägt Beleg-Bits (`beleg` in `ort/beromuenster.json`). Belegt heisst
 | 4096 | Solaranlage laut BFE-Register (Lage der Module auf dem Dach genähert) |
 | 8192 | Haustechnik laut GWR (Kamin, Wärmepumpe aussen, Sonnenkollektoren; Lage genähert) |
 | 16384 | Kamin an gemessener Stelle (Punktwolke swissSURFACE3D 2026, Gegenprobe im Luftbild) |
+| 32768 | Lage der Solarmodule aus dem lagekorrigierten 10-cm-Luftbild |
 
 ## Wände auf dem gemessenen Grundriss, Dachvorsprung, Untersicht, Dachgeschoss (9.12.2026)
 
@@ -141,6 +142,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Wo das Register Teilflächen mit Ausrichtung führt, liegt das Feld auf der Dachfläche mit dieser Ausrichtung (±67,5°). Sonst liegt es auf der sonnigsten grossen Dachfläche.
   - Das Rechteck sitzt 35 cm vom Dachrand und 12 cm über dem Dach; bei integrierten Anlagen 4 cm, auf Flachdächern 25 cm.
   - Lage und Form auf dem Dach sind genähert. Die Module sind dunkel mit hellem Rahmen, 1,04 × 1,72 m.
+  - Lage aus dem Luftbild (10.12.2026, `pipeline/solar_luftbild.py`, nur Fokusflächen): Jede Dachfläche wird auf einem 20-cm-Raster abgetastet, im 10-cm-Luftbild um den gemessenen Bildversatz verschoben (k · Höhe über Boden, siehe Kamine).
+    - Modulpixel: dunkel und bläulich bis neutral. Flecken ab 3 m², zu mindestens 60 % gefüllt, im Mittel bläulich und nicht schwarz. Dunkle Eternit- und Schattendächer fallen so heraus.
+    - Übernommen nur, wenn die gefundene Fläche zur Leistung im Register passt (0,4- bis 2,2-mal die genäherte Fläche). Das Rechteck folgt den Achsen der Dachfläche.
+    - Ergebnis: 61 von 164 Häusern mit Anlage in den Fokusflächen (Chappelhof 29 von 58, Beromünster 1 von 17, Gunzwil 10 von 36, Neudorf 17 von 37, Schwarzenbach 4 von 16), 90 Felder. Die übrigen behalten die genäherte Lage.
+    - Sichtprüfung über allen gefundenen Feldern im Luftbild: rund 80 bis 85 % liegen auf echten Modulfeldern. Fehlfunde sind dunkle Flachdach- und Terrassenteile.
   - Ergebnis: 585 Felder, zusammen 31 800 m². Nach Ortsteil: Beromünster 153, Gunzwil 115, Neudorf 102, Schwarzenbach 25, Weiler 12.
   - Beispiel: Chappelhof 2 mit 9,9 kW ergibt ein Feld von 10,5 × 5,2 m.
 - **Balkone aus der Punktwolke (geprüft, nicht übernommen):** Ich habe Gebäudepunkte 1,1 bis 2,8 m vor den Wänden gesucht, unter der Traufe und ausserhalb aller Dachflächen. Viele Funde liegen aber auf verlängerten Dächern, Carports, Pergolen und Markisen. Ohne Seitenansicht lässt sich das nicht trennen. Die Balkone bleiben genähert.
@@ -561,7 +567,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 | Dreiecke an der Fläcke | 498 000 (+3 %) | 285 000 (+8 %) |
 | Bilder/s (Software-Grafik, langsame Testmaschine) | 1,4 | 6,1 |
 
-- **Abstand der Figur zur Wand:** Auf dem Desktop dauert ein Bild 0,7 s, die Figur kommt pro Bild fast 1 m voran. Sie bleibt deshalb bis zu 1,29 m vor der Wand stehen. Auf dem Handy (6 Bilder/s) steht sie an allen 9 Wänden bei 0,42 m, die Kollision ist also unverändert.
+- **Abstand der Figur zur Wand:** Das Spiel rechnet höchstens 0,05 s je Bild. Bei 1,4 Bildern/s läuft es daher in Zeitlupe, und die Figur erreichte die Wand in den festen 20 s der Gehprobe nicht ganz (bis 1,29 m davor). Die Gehprobe läuft jetzt, bis die Figur steht. Wiederholung Desktop (`pruefung_desktop_waende.json`): an allen 9 Wänden 0,42 m, Wand blockiert, davor frei, keine doppelte Geometrie, 0 Seitenfehler. Auf dem Handy waren es schon vorher überall 0,42 m.
 - **Bildvergleich vorher/nachher** (freie Kamera über Fläcke, Chappelhof, Neudorf): Die Kamine stehen an der gemessenen Stelle, oft zwei je Dach.
 - **Nach den Kaminen der übrigen Gemeinde** (Handy, `pruefung_handy_kamine.json`): Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,99 m, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 277 000 Dreiecke, 6,2 Bilder/s.
 

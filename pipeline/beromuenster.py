@@ -17,6 +17,7 @@ Ablauf (nur benötigte Kacheln, Zwischenspeicher, höchstens 3 Versuche je Downl
 
   cd pipeline && python3 beromuenster.py            alles (Downloads nur bei Bedarf)
   python3 kamine_lidar.py && python3 beromuenster.py  Kamine der Fokusflächen an der gemessenen Stelle (data/beromuenster/kamine_lidar.json)
+  python3 solar_luftbild.py && python3 beromuenster.py  Lage der Solarmodule aus dem Luftbild (data/beromuenster/solar_luftbild.json)
   python3 beromuenster.py --offline                 nur Cache
 """
 import os, sys, json, math, calendar, zlib, csv, io, zipfile, pickle, time, collections, email.utils, re, http.cookiejar, urllib.request, urllib.parse
@@ -440,6 +441,8 @@ def solar(b, pv):
         out.append(ecken); f['frei'] -= w_ * h_
     return out
 BRENN = {'7520', '7530', '7540', '7541', '7542', '7543'}                                   # Gas, Heizöl, Holz (GWR-Energieträger)
+try: SOLAR_LB = json.load(open(os.path.join(CACHE, 'solar_luftbild.json')))            # Modullage aus dem Luftbild (solar_luftbild.py): {EGID: [{ecken, flach}, ...]}
+except Exception: SOLAR_LB = {}
 try: KAMIN_LIDAR = json.load(open(os.path.join(CACHE, 'kamine_lidar.json')))          # gemessene Kamine (kamine_lidar.py): {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]}
 except Exception: KAMIN_LIDAR = {}
 def haustechnik(b, r, walls, EW, VW, bauj, eg=None):
@@ -525,7 +528,7 @@ def gebtyp(r, bi, bg=None):
     if not j: return 'zwischen'
     return 'alt' if j < 1919 else 'zwischen' if j < 1961 else 'nachkrieg' if j < 1986 else 'neu'
 ROLLE_BRAND, ROLLE_FLIP, ROLLE_LADEN, ROLLE_EINGANG, ROLLE_BALKON = 1, 2, 4, 8, 32
-BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096, 'haustechnik': 8192, 'kamin_gemessen': 16384}
+BELEG = {'geometrie': 1, 'egid': 2, 'geschosse': 4, 'bauzeit': 8, 'nutzung': 16, 'eingang': 32, 'bauinventar': 64, 'farbe_foto': 128, 'fassade_foto': 256, 'eg_farbe_foto': 512, 'laden_osm': 1024, 'grundriss': 2048, 'solar': 4096, 'haustechnik': 8192, 'kamin_gemessen': 16384, 'solar_lage': 32768}
 pilot_waende = [h['wand'] for h in PILOT['haeuser']]
 # Schriftzüge an Fassaden, nur wo Fotos sie zeigen (Lage am Haus genähert: über dem Erdgeschoss, mittig an der Eingangswand)
 SCHILD = {('Fläcke', '18'): ['GASTHOF OCHSEN', '#b4572e', 'serif', 'Panorama Nordseite, beromuenster.ch (Startseite)'],
@@ -668,6 +671,9 @@ for b in IM:
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
     sol = solar(b, PV[eg]) if eg in PV else []
+    if sol and str(eg) in SOLAR_LB:                                                      # Modullage aus dem lagekorrigierten 10-cm-Luftbild (solar_luftbild.py)
+        hoch_ = .12 if PV[eg]['art'] != 'plantcat_9' else .04
+        sol = [[(x_, y_ + hoch_ + (.25 if f_['flach'] else 0), z_) for x_, y_, z_ in f_['ecken']] for f_ in SOLAR_LB[str(eg)]]; beleg |= BELEG['solar_lage']; BIL[teil]['Solarmodule: Lage aus Luftbild'] += 1
     ht, n_gem = haustechnik(b, r, walls, EW, VW, bauzeit(r) if r else 0, eg) if typ not in NEBEN else ([], 0)
     if ht: beleg |= BELEG['haustechnik']
     if n_gem: beleg |= BELEG['kamin_gemessen']; BIL[teil]['Kamine an gemessener Stelle (Punktwolke)'] += n_gem

@@ -43,6 +43,8 @@
    "beleg: solar": 25,
    "Kleinbau < 12 m² (unverändert)": 54,
    "Kaminrohre (GWR)": 5,
+   "Solarmodule: Lage aus Luftbild": 4,
+   "beleg: solar_lage": 4,
    "ohne fenstertaugliche Wand": 7,
    "Balkone (genähert)": 16,
    "beleg: bauinventar": 12,
@@ -103,6 +105,8 @@
    "Garagentore (Lage genähert)": 19,
    "beleg: bauinventar": 32,
    "Sonnenkollektoren (GWR)": 2,
+   "Solarmodule: Lage aus Luftbild": 10,
+   "beleg: solar_lage": 10,
    "Läden nach OSM": 8,
    "davon zusätzlich zu GWR-Nutzung": 8,
    "beleg: laden_osm": 8
@@ -140,6 +144,8 @@
    "Schriftzug nach Foto": 3,
    "Sonnenkollektoren (GWR)": 4,
    "davon nur Stufenwände mit Fenstern": 1,
+   "Solarmodule: Lage aus Luftbild": 30,
+   "beleg: solar_lage": 30,
    "Detailfassade nach Foto": 3
   },
   "Neudorf": {
@@ -170,6 +176,8 @@
    "Läden nach OSM": 3,
    "davon zusätzlich zu GWR-Nutzung": 3,
    "beleg: laden_osm": 3,
+   "Solarmodule: Lage aus Luftbild": 17,
+   "beleg: solar_lage": 17,
    "Sonnenkollektoren (GWR)": 4
   }
  },

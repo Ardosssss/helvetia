@@ -462,6 +462,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
   - Ergebnis: Nur 68 Häuser in den fünf Fokusflächen haben einen genügend breiten Streifen, meist 0,3 bis 0,7 m im Bild. Die entzerrten Streifen zeigen nur bei rund einem Drittel klar eine Fassade mit Fenstern. Sonst liegen sie auf Ziegeln des Dachvorsprungs, auf Boden oder im Schatten.
   - Gegenprobe mit den Fotofarben: nur 5 Häuser überschneiden sich. Bei Hirschenplatz 1 zeigt das Foto die rosa Hauptfassade, der Streifen die hell verputzte Südseite. Ein Haus hat also oft mehrere Farben.
   - Deshalb ist auch dieser Versuch nicht übernommen. Die Wandfarben bleiben genähert, ausser den 60 Häusern mit Fotofarbe.
+  - Geprüft (10.12.2026): Das Bauinventar des Kantons Luzern (Open-By) führt je Objekt nur Name, Baugattung, Bewertung, Baugruppe, Gebäudenummer und EGID, keine Beschreibung von Material oder Farbe. Auch daraus lassen sich keine Wandfarben ableiten.
 - **Gartenzäune:** nicht im Spiel.
 - **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
 

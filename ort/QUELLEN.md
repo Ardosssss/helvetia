@@ -397,6 +397,9 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Vorprüfung: neuer Spielcode mit den Daten aus dem Datenspeicher (ohne `?data=lokal`): 0 Fehler, 82 Anfragen an den Datenspeicher.
 - Live-Branches: `claude/spiel-import` und `claude/darstellung-bero-gunzwil` per Fast-Forward von df9d3a8 auf fdd4bcd (103 Commits, ohne Force-Push). GitHub Pages lieferte die neue Seite nach rund 40 s aus.
 - Live-Test auf https://ardosssss.github.io/helvetia/ (ohne Umleitung): 0 Seitenfehler, 90 Anfragen an den Datenspeicher. Sichtbar: Chappelhof, die Stiftsmauern, der ersetzte Tank in Hochdorf und die Hausnummer «12» in Under Brugg.
+- Vollständige Prüfung auf der Live-Seite (`pruefung_*_live.json`; die echte Seite von GitHub Pages, nur die Testschnittstelle eingefügt, Daten aus dem Datenspeicher):
+  - Handy: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,90 m. 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 8,6 Bilder/s.
+  - Desktop: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung 1,62 m (Streuung der Läufe bei Software-Grafik 1,4 bis 2,3 m). 9 von 9 Prüfwänden bei 0,42 m, 0 Seitenfehler.
 - Amtliche Vermessung (geodienste.ch): Für den Kanton Luzern verlangt der Datenbezug eine Freigabe, einen Vertrag und Gebühren (100 Franken/ha im Baugebiet, 4 Franken/ha übriges Gebiet, laut `info/services.json`). Deshalb nicht bezogen. Kostenpflichtige Quellen sind ausgeschlossen. Der freie WMS liefert nur Kartenbilder; daraus werden keine Daten abgeleitet.
 
 ## Abdeckung (Lauf vom 8.12.2026)

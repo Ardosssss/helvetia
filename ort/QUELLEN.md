@@ -429,6 +429,10 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 
 **Nicht umgesetzt:**
 - **Fassadenfarben:** Es gibt kein offenes Fassadenbild. Google Street View ist ausgeschlossen. Versucht wurde, die Wandfarbe aus den im Luftbild schräg sichtbaren Wandstreifen zu messen. Die Bildneigung, aus der Dachkanten-Lage geschätzt, streut aber von Haus zu Haus stark (53 Häuser geprüft, keine einheitliche Richtung). Die gemessenen Flächen lagen teils auf den Dächern. Deshalb ist nichts übernommen, die Wandfarben bleiben genähert.
+  - Zweiter Versuch (10.12.2026) mit dem jetzt gemessenen Bildversatz je 140-m-Feld (siehe Kamine). Die versetzte Traufe deckt sich im Bild mit dem Dachrand, darunter ist an Wänden, die vom Versatz wegschauen, ein Streifen der Fassade sichtbar. Gelesen wurde dieser Streifen von 1,2 m Höhe bis unter den Dachvorsprung, entzerrt Zeile für Zeile.
+  - Ergebnis: Nur 68 Häuser in den fünf Fokusflächen haben einen genügend breiten Streifen, meist 0,3 bis 0,7 m im Bild. Die entzerrten Streifen zeigen nur bei rund einem Drittel klar eine Fassade mit Fenstern. Sonst liegen sie auf Ziegeln des Dachvorsprungs, auf Boden oder im Schatten.
+  - Gegenprobe mit den Fotofarben: nur 5 Häuser überschneiden sich. Bei Hirschenplatz 1 zeigt das Foto die rosa Hauptfassade, der Streifen die hell verputzte Südseite. Ein Haus hat also oft mehrere Farben.
+  - Deshalb ist auch dieser Versuch nicht übernommen. Die Wandfarben bleiben genähert, ausser den 60 Häusern mit Fotofarbe.
 - **Gartenzäune:** nicht im Spiel.
 - **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
 

@@ -127,8 +127,14 @@ def gelaende_lv(E, N):
     return ndimage.map_coordinates(D, [(N1 - N) / 2 - .5, (E - E0) / 2 - .5], order=1, mode='nearest')
 
 
+def fein(Gr, W):
+    """grobes g×g-Raster (Knoten auf den Mitten des ersten und letzten Bildpunkts) bilinear auf W×W"""
+    g = Gr.shape[0]; t = np.arange(W) * (g - 1) / (W - 1)
+    return ndimage.map_coordinates(np.asarray(Gr, np.float64), np.meshgrid(t, t, indexing='ij'), order=1)
+
+
 _b3z = {}
-def hoehe_gemeinde(fo, W, px):
+def hoehe_gemeinde(fo, W, px, baeume=True):
     """Dachhöhe über Gelände je Bildpixel aus den Spieldächern (r/*.b3z, swissBUILDINGS3D) und swissALTI3D"""
     x0, z0, x1, z1 = fo['x0'], fo['z0'], fo['x1'], fo['z1']; Y = np.full((W, W), -1e9, np.float32)
     for ix in range(int((x0 - 40) // 8000), int((x1 + 40) // 8000) + 1):
@@ -149,14 +155,15 @@ def hoehe_gemeinde(fo, W, px):
                     y = (w0 * P[0, 1] + w1 * P[1, 1] + w2 * P[2, 1]).astype(np.float32)
                     sub = Y[r0:r1 + 1, c0:c1 + 1]; np.maximum(sub, np.where(ins, y, -1e9), out=sub)
     if (Y > -1e8).sum() == 0: return np.zeros((W, W), np.float32)
-    g = 33; gx, gz = np.meshgrid(np.linspace(x0, x1, g), np.linspace(z0, z1, g)); E, N = lv(gx, gz)
+    g = 33; gx, gz = np.meshgrid(np.linspace(x0 + px / 2, x1 - px / 2, g), np.linspace(z0 + px / 2, z1 - px / 2, g)); E, N = lv(gx, gz)
     Gr = gelaende_lv(np.asarray(E).ravel(), np.asarray(N).ravel())                     # Gelände auf grobem Raster (LV95 ↔ Spiel fast affin)
     if Gr is None: return np.zeros((W, W), np.float32)
-    El = cv2.resize(np.asarray(E, np.float64).reshape(g, g), (W, W), interpolation=cv2.INTER_LINEAR); Nl = cv2.resize(np.asarray(N, np.float64).reshape(g, g), (W, W), interpolation=cv2.INTER_LINEAR)
+    El = fein(np.asarray(E, np.float64).reshape(g, g), W); Nl = fein(np.asarray(N, np.float64).reshape(g, g), W)
     m = Y > -1e8; Hg = np.zeros((W, W), np.float32)
     Hg[m] = gelaende_lv(El[m], Nl[m])                                                   # Gelände unter den Dachpixeln, 2-m-Raster bilinear
     Hi = np.where(m, Y - Hg, 0).astype(np.float32)
     Hb = np.where(Hi > .8, Hi, 0).astype(np.float32)
+    if not baeume: return Hb
     Hv = kronen_gemeinde(fo, W, px)
     return Hb if Hv is None else np.where(Hb > 0, Hb, Hv).astype(np.float32)
 
@@ -188,6 +195,33 @@ def punkte_lv_grob(E0, N0, E1, N1, res=.7):
             X.append(np.array(p.x)[m]); Y.append(np.array(p.y)[m]); Z.append(np.array(p.z)[m]); C.append(c[m])
     if not X or sum(len(x) for x in X) == 0: return None
     return np.concatenate(X), np.concatenate(Y), np.concatenate(Z), np.concatenate(C)
+
+
+def schaetze_k(L, Hi, px, zelle, kmax=.4):
+    """Bildversatz k (Spielkoordinaten, je Meter Höhe) je Feld aus dem Kantenvergleich Spieldächer/Luftbild. L: Graubild, Hi: Dachhöhe über Boden je Pixel"""
+    W = L.shape[0]; n = int(round(W * px / zelle)); out = {}
+    eA = ndimage.gaussian_gradient_magnitude(L.astype(np.float32), 1.0)
+    eZ = np.clip(ndimage.gaussian_gradient_magnitude(Hi, 1.0), 0, 5)
+    for i in range(n):
+        for j in range(n):
+            sl = (slice(int(j * zelle / px), int((j + 1) * zelle / px)), slice(int(i * zelle / px), int((i + 1) * zelle / px)))
+            ez = eZ[sl]; m = ez > .5
+            if m.sum() < 400: continue
+            rr, cc = np.nonzero(m); w = ez[m]; h = ndimage.maximum_filter(Hi[sl], 5)[m]
+            a = eA[sl]; a = (a - a.mean()) / (a.std() + 1e-9); nz, nx = a.shape
+            def score(kx, kz):
+                tc = np.clip(np.round(cc + kx * h / px).astype(int), 0, nx - 1); tr = np.clip(np.round(rr + kz * h / px).astype(int), 0, nz - 1)
+                return float((a[tr, tc] * w).sum() / w.sum())
+            grob = [(score(kx, kz), kx, kz) for kx in np.arange(-kmax, kmax + .01, .04) for kz in np.arange(-kmax, kmax + .01, .04)]
+            b = max(grob, key=lambda t: t[0])
+            b = max(((score(kx, kz), kx, kz) for kx in np.arange(b[1] - .04, b[1] + .041, .01) for kz in np.arange(b[2] - .04, b[2] + .041, .01)), key=lambda t: t[0])
+            med = float(np.median([t[0] for t in grob])); sd = float(np.std([t[0] for t in grob])) + 1e-9
+            out[f'{i}_{j}'] = dict(kx=round(float(b[1]), 3), kz=round(float(b[2]), 3), z=round((b[0] - med) / sd, 2), kanten=int(m.sum()))
+    return out
+
+
+KZUV = dict(kanten=2500, z=3.5, kmax=.35)                                             # verlässliche Messung je Feld
+def verlaesslich_k(v): return v and v['kanten'] >= KZUV['kanten'] and v['z'] >= KZUV['z'] and abs(v['kx']) <= KZUV['kmax'] and abs(v['kz']) <= KZUV['kmax']
 
 
 def rechne(I, Hi, ng, px):
@@ -237,10 +271,44 @@ def ortho(fo, ng):
     return aus, roh, st
 
 
+def neu_messen(L, NG, namen):
+    """Bildversatz der Gemeindekacheln aus den Dachkanten der Spielgebäude neu messen (Zwischenspeicher je Kachel).
+    Verlässliche Messung ersetzt den Wert; sonst bleibt ein gemessener alter Wert, sonst Median der verlässlichen Felder im Umkreis von 600 m."""
+    cf = os.path.join(LID, 'k_dach.json'); C = json.load(open(cf)) if os.path.exists(cf) else {}
+    FO = {b['name']: b for b in L['bilder']}
+    for n in namen:
+        if n in C: continue
+        fo = FO[n]; Lg = np.asarray(Image.open(os.path.join(ROOT, fo.get('datei_roh', fo['datei']))).convert('L'), np.float32); W = Lg.shape[0]; px = (fo['x1'] - fo['x0']) / W
+        C[n] = schaetze_k(Lg, hoehe_gemeinde(fo, W, px, baeume=False), px, 140); json.dump(C, open(cf, 'w')); print('gemessen', n, sum(1 for v in C[n].values() if verlaesslich_k(v)), 'von', len(C[n]), 'Feldern verlässlich', flush=True)
+    gut = [(FO[n]['x0'] + (int(k.split('_')[0]) + .5) * 140, FO[n]['z0'] + (int(k.split('_')[1]) + .5) * 140, v['kx'], v['kz']) for n in namen for k, v in C[n].items() if verlaesslich_k(v)]
+    G_ = np.array(gut) if gut else np.zeros((0, 4))
+    if len(G_) >= 4:                                                                      # einzelne Ausreisser: weicht ein Feld um mehr als 0,15 vom Median seiner Nachbarn ab, zählt es nicht
+        ok = np.ones(len(G_), bool)
+        for q in range(len(G_)):
+            d = np.hypot(G_[:, 0] - G_[q, 0], G_[:, 1] - G_[q, 1]); s = (d < 600) & (d > 0)
+            if s.sum() >= 3 and max(abs(G_[q, 2] - np.median(G_[s, 2])), abs(G_[q, 3] - np.median(G_[s, 3]))) > .15: ok[q] = False
+        aus = {(round(x, 1), round(z, 1)) for x, z in G_[~ok, :2]}; G_ = G_[ok]
+    else: aus = set()
+    for n in namen:
+        fo = FO[n]; alt = (NG.get(n) or {}).get('k', {}); neu = {}
+        for i in range(3):
+            for j in range(3):
+                key = f'{i}_{j}'; v = C[n].get(key); a = alt.get(key)
+                cx, cz = fo['x0'] + (i + .5) * 140, fo['z0'] + (j + .5) * 140
+                if verlaesslich_k(v) and (round(cx, 1), round(cz, 1)) not in aus: neu[key] = [v['kx'], v['kz']]; continue
+                if a and (abs(a[0]) + abs(a[1]) > 0) and not v: neu[key] = a; continue
+                d = np.hypot(G_[:, 0] - cx, G_[:, 1] - cz) if len(G_) else np.zeros(0); s = d < 600
+                neu[key] = [round(float(np.median(G_[s, 2])), 3), round(float(np.median(G_[s, 3])), 3)] if s.sum() >= 3 else (a if a else [0.0, 0.0])
+        NG[n] = {**(NG.get(n) or {}), 'zelle': 140.0, 'k': neu, 'quelle': 'Dachkanten der Spielgebäude (orthofoto.py)'}
+    return NG
+
+
 def main():
     FJ = os.path.join(ROOT, 'ort', 'fokus.json'); L = json.load(open(FJ)); NG = json.load(open(os.path.join(ROOT, 'ort', 'neigung.json')))['bilder']
     arg = sys.argv[1:]
-    if arg == ['--gemeinde']: namen = [b['name'] for b in L['bilder'] if b.get('art') == 'gemeinde']
+    if arg == ['--gemeinde']:
+        namen = [b['name'] for b in L['bilder'] if b.get('art') == 'gemeinde']
+        NG = neu_messen(L, NG, namen); json.dump({**json.load(open(os.path.join(ROOT, 'ort', 'neigung.json'))), 'bilder': NG}, open(os.path.join(ROOT, 'ort', 'neigung.json'), 'w'), ensure_ascii=False, indent=0)
     else: namen = arg or [b['name'] for b in L['bilder'] if b.get('art') != 'gemeinde' and os.path.exists(os.path.join(LID, b['name'] + '.npz'))]
     for b in L['bilder']:
         if b['name'] not in namen: continue

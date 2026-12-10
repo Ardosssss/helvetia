@@ -513,7 +513,7 @@ function updLabels(px, pz, now) {
 
 /* ============================================================ Orte */
 let PLACES = [], PLACE = {};
-function initPlaces(list) { PLACES = list.map(p => Object.assign(p, { found: false, hx: p.hub[0], hz: p.hub[1], ha: p.hub[2], ax: p.hub[3], az: p.hub[4], aa: p.hub[5] })); PLACE = {}; for (const p of PLACES) { PLACE[p.id] = p; addImg(p.img[0], p.img[1], p.img[2], p.img[3], DATA + 'z/' + p.id + '.jpg', 0, 3, .22); } }
+function initPlaces(list, ob) { PLACES = list.map(p => Object.assign(p, { found: false, hx: p.hub[0], hz: p.hub[1], ha: p.hub[2], ax: p.hub[3], az: p.hub[4], aa: p.hub[5] })); PLACE = {}; for (const p of PLACES) { PLACE[p.id] = p; const o = ob && ob[p.id]; addImg(p.img[0], p.img[1], p.img[2], p.img[3], DATA + (o && o.datei ? o.datei : 'z/' + p.id + '.jpg'), 0, 3, .22); } }   // ob: ort/ortsbilder.json (Orthofoto 2048 px), sonst das alte Ortsbild
 function placeAt(x, z) { let best = null, bd = 1e9; for (const p of PLACES) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.r && d / p.r < bd) { bd = d / p.r; best = p; } } return best; }
 function nearestPlace(x, z, big) { let best = null, bd = 1e18; for (const p of PLACES) { if (big && p.kind === 'village') continue; const d = Math.hypot(x - p.x, z - p.z); if (d < bd) { bd = d; best = p; } } return best; }
 /* ============================================================ Ortsbild: Fassadenarten, Profile je Kanton und Ort, Wahrzeichen
@@ -3569,12 +3569,12 @@ async function boot(hot) {
   const say = async t => { $('load').textContent = t; await wait(20); };
   try {
     await say('Lade Karten der Schweiz …');
-    const [index, places, nat0] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil()]);
+    const [index, places, nat0, , ortsbilder] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
     const im0 = addImg(MAP0.x0, MAP0.z0, MAP0.x0 + MAP0.w, MAP0.z0 + MAP0.h, DATA + 'w/ortho.jpg', 4, 0, .5); imgReady(im0, nat0);
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
     for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16);
     for (const [i, j] of index.lu) addImg(i * 25600, j * 25600, (i + 1) * 25600, (j + 1) * 25600, DATA + 'w/l_' + i + '_' + j + '.jpg', 1, 2, .4);
-    initPlaces(places);
+    initPlaces(places, ortsbilder);
     await say('Lade Höhenmodell …'); await loadDEM(index.dem);
     regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
     buildClouds(); buildLabels();

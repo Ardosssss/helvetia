@@ -236,7 +236,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Verdeckt ist der Boden unter der Strecke Hausfuss → versetztes Dach, also Fassade und Dach im Bild, mit einem Saum von 0,4 m.
   - Verdeckter Boden wird mit dem angrenzenden sichtbaren Boden gefüllt, über die Lochkante gespiegelt. Rasen bleibt Rasen, Belag bleibt Belag.
   - Gebäude geben keine Farbe ab. Sichtbarer Boden bleibt Pixel für Pixel das Original.
-  - Baumkronen (nur Fokusbilder): Klasse 3 über 3 m, Kronen ab 8 m². Jede Krone bekommt eine einzige Höhe (75-%-Wert) und wird als Ganzes verschoben.
+  - Baumkronen: Klasse 3 über 3 m, Einzelbäume und Gruppen von 8 bis 500 m². Jede Krone bekommt eine einzige Höhe (75-%-Wert) und wird als Ganzes verschoben. Wald (grössere Flächen) bleibt, wie er im Bild ist: Als Block verschoben entstanden blockige Flecken in den Kronenlücken, und im Spiel stehen dort ohnehin 3D-Bäume.
     - Grund: Ein erster Versuch mit der Höhe je Pixel war fleckig, weil die Kronen in der Punktwolke zu unruhig sind.
     - So liegt die Krone im Bild unter dem 3D-Baum des Spiels. Die versetzte zweite Krone daneben (bei 10 bis 20 m hohen Bäumen 2 bis 6 m) ist mit Boden gefüllt.
   - Dachteile, die im Bild hinter einem höheren Bauteil liegen (Kirchendach hinter dem Turm, tieferer Hallenteil), werden mit dem sichtbaren Dach daneben gespiegelt. Vorher wurde dort verwischt.
@@ -248,11 +248,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 
   | Fokusbild | Gebäude und Kronen | Boden verdeckt | Dach verdeckt (hinter höherem Bauteil, gespiegelt) |
   |---|---|---|---|
-  | Chappelhof | 22 % | 4,5 % | 0,22 % |
-  | Fläcke | 30 % | 6,0 % | 0,48 % |
-  | Gunzwil | 28 % | 1,7 % | 0,04 % |
+  | Chappelhof | 21 % | 4,4 % | 0,22 % |
+  | Fläcke | 29 % | 5,6 % | 0,48 % |
+  | Gunzwil | 27 % | 1,5 % | 0,04 % |
   | Neudorf | 24 % | 4,8 % | 0,26 % |
-  | Schwarzenbach | 18 % | 3,3 % | 0,12 % |
+  | Schwarzenbach | 18 % | 3,1 % | 0,12 % |
 - **Sichtprüfung** (Ausschnitte Chappelhof, Fläcke, Neudorf, Gunzwil, Original neben Orthofoto):
   - Die Fassaden auf dem Boden sind weg, Dachränder sitzen auf dem Hausfuss.
   - Die gefüllten Streifen tragen die Struktur des Nachbarbodens.
@@ -271,14 +271,16 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Das Gelände darunter kommt aus swissALTI3D 2 m: neuestes Jahr je km-Kachel, nur der Ausschnitt als COG-Bereichsabfrage, bilinear.
   - So liegt jedes Dach im Orthofoto genau unter dem Spieldach. Die Dachtextur im Spiel sieht vorher (Bildversatz) und nachher (Orthofoto) gleich aus.
   - Bildversatz und Füllung wie bei den Fokusbildern (Saum 0,4 m, Übergang zwischen den 140-m-Feldern 6 m).
+  - Baumkronen: swissSURFACE3D 2026, COPC-Bereichsabfrage in 0,7-m-Auflösung (rund 1,4 Mio. Punkte, 5 s je Kachel), nur Boden und Vegetation. Gleiche Regel wie in den Fokusbildern (8 bis 500 m², Wald bleibt).
   - 166 Kacheln:
     - 100 mit Bildversatz null: unverändert.
     - 2 ohne Bildversatz: unverändert.
-    - 37 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
-    - 27 als Orthofoto (`z/g_*_o.jpg`, zusammen 25 MB). Dort sind im Mittel 0,4 % der Fläche verdeckter Boden, höchstens 1,5 %.
+    - 19 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
+    - 45 als Orthofoto (`z/g_*_o.jpg`, zusammen 43 MB), davon 18 erst durch die Baumkronen. Dort sind im Mittel 0,5 % der Fläche verdeckter Boden, höchstens 2,1 %.
+  - Erster Lauf nur mit Gebäuden (27 Kacheln, 25 MB) war live; dieser Stand ersetzt ihn.
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
-  - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Baumkronen bleiben in den Gemeindekacheln, wie sie im Bild sind: Dort gibt es keine Punktwolke im Cache.
+  - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Wald bleibt wie im Bild (siehe oben).
   - Prüfung (`pruefung_*_ortho_g.json`, alle 32 Orthofotos): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,01 m bzw. 1,40 m; 8,1 bzw. 1,7 Bilder/s. Damit drei Desktop-Fahrten mit Orthofoto: 5,7 m (Stocken an der Einmündung), 1,83 m, 1,40 m.
 - **Grenze steile Turmhelme:** Die Kirchturmspitze an der Fläcke ist zu steil für eine Umrechnung von oben: Die Höhe ändert sich auf 2 m um 20 m, und das Bild zeigt dort die Seitenflächen. Die Spitze bleibt unscharf. Der 3D-Turm des Spiels ist davon nicht betroffen.
 - Nachprüfung mit Kronen und gespiegelten Dachteilen: freie Kamera Chappelhof und Fläcke, 0 Seitenfehler. Fahr- und Wandprüfung (`pruefung_*_ortho_baum.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,97 m bzw. 1,37 m.

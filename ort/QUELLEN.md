@@ -336,6 +336,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - Das Spiel lässt beim Aufbau der Region dieses eine Grundriss-Haus weg (`src/c_zone.js`). Die Regionsdateien bleiben unverändert.
     - Das betrifft 4 Tanks, alle im Bild geprüft: drei mit Zeltdach, einer offen.
     - Für diese Tanks gilt die Regel «nur freistehend» nicht: Zwei unabhängige Quellen zeigen denselben runden Tank.
+    - Bildvergleich vorher/nachher: An allen drei geprüften Orten steht statt eines runden Hauses mit Fenstern, Läden und Satteldach ein Tank.
+    - Tests (`pruefung_*_tank.json`): Handy und Desktop je Fahrt 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; grösste Abweichung von der Fahrbahnachse 1,02 m bzw. 1.37 m.
   - Liegt ein Fund näher als 2 m an einem solchen Gebäude, gilt er als «am Haus».
 - Übernommen in der übrigen Gemeinde: 94 Kleinbauten, davon 8 Silos (4 ersetzen ein Grundriss-Haus).
 - Zusammen 181 Kleinbauten: 81 Pultdächer, 56 Flachdächer, 36 Satteldächer, 8 Silos. 51 davon offen.

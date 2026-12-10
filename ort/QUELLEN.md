@@ -391,6 +391,14 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Bilder: Chappelhof, Under Müli und Under Brugg. Die Nummern «25», «12» und «12a» stehen lesbar neben den Türen.
 - Tests (`pruefung_*_nummern.json`): Handy und Desktop je Fahrt 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; grösste Abweichung von der Fahrbahnachse 1.01 m bzw. 1.37 m.
 
+## Livegang (10.12.2026, mit Freigabe)
+
+- Datenspeicher (Cloudflare R2, `pipeline/upload.py z`): 171 Dateien übertragen, die 166 Gemeindekacheln `z/g_*.jpg` und die 5 Fokusbilder `z/f_*.jpg`. Alle übrigen Ordner (w, r, n, f, o) waren schon aktuell. Stichprobe öffentlich gelesen: gleiche Grösse wie lokal.
+- Vorprüfung: neuer Spielcode mit den Daten aus dem Datenspeicher (ohne `?data=lokal`): 0 Fehler, 82 Anfragen an den Datenspeicher.
+- Live-Branches: `claude/spiel-import` und `claude/darstellung-bero-gunzwil` per Fast-Forward von df9d3a8 auf fdd4bcd (103 Commits, ohne Force-Push). GitHub Pages lieferte die neue Seite nach rund 40 s aus.
+- Live-Test auf https://ardosssss.github.io/helvetia/ (ohne Umleitung): 0 Seitenfehler, 90 Anfragen an den Datenspeicher. Sichtbar: Chappelhof, die Stiftsmauern, der ersetzte Tank in Hochdorf und die Hausnummer «12» in Under Brugg.
+- Amtliche Vermessung (geodienste.ch): Für den Kanton Luzern verlangt der Datenbezug eine Freigabe, einen Vertrag und Gebühren (100 Franken/ha im Baugebiet, 4 Franken/ha übriges Gebiet, laut `info/services.json`). Deshalb nicht bezogen. Kostenpflichtige Quellen sind ausgeschlossen. Der freie WMS liefert nur Kartenbilder; daraus werden keine Daten abgeleitet.
+
 ## Abdeckung (Lauf vom 8.12.2026)
 
 | Ortsteil | Spielgebäude | verbessert | Türen an GWR-Eingängen | Farbe nach Foto | Bauinventar | unverändert: Kleinbau / ohne Fensterwand / Kirche |

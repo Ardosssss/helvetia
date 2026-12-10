@@ -49,9 +49,11 @@ function umgMoebelTeile(c, out, licht, draht, kegel = []) {
       for (const o of hoch ? [-4, 0, 4] : [-.6, 0, .6]) for (let k = 0; k < 10; k++) { for (const q of [k, k + 1]) { const t = q / 10; draht.push(a[0] + (b[0] - a[0]) * t + nx * o - c.x, ya + (yb - ya) * t - sag * 4 * t * (1 - t), a[1] + (b[1] - a[1]) * t + nz * o - c.z); } } } } }
 let UMG_FOKUS = [];
 // Fokusgebiete mit Luftbild in voller Auflösung (ort/fokus.json, pipeline/fokus.py): als scharfe Kachel (Stufe 4) vor die 0,39-m-Kacheln, für Gelände und Dächer
-const umgFokus = (typeof fetch === 'function' ? fetch('ort/fokus.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => {
+const umgJson = u => (typeof fetch === 'function' ? fetch(u).then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null);
+// Bildversatz je Fokusfeld (ort/neigung.json, pipeline/kamine_lidar.py): Das Luftbild ist nicht senkrecht aufgenommen, Dächer liegen darin um k · Höhe versetzt
+const umgFokus = Promise.all([umgJson('ort/fokus.json'), umgJson('ort/neigung.json')]).then(([d, ng]) => {
   const dazu = () => { if (!IMGS.length) { setTimeout(dazu, 250); return; }     // erst nach der Grundkarte: IMGS[0] dient dem Gelände als Rückfall
-    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true;
+    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true; if (ng && ng.bilder && ng.bilder[b.name]) im.neig = ng.bilder[b.name];
       for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
   dazu(); const B = (d && d.bilder) || [];
   // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos

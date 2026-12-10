@@ -204,6 +204,14 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Die Scheiben im Fensteratlas haben eine Glasmaske. Dort spiegelt sich der aktuelle Himmel, abhängig vom Blickwinkel: flach betrachtet stark, frontal schwach (Fresnel). Nach unten gespiegelt zeigt das Glas eine dunkle Gegenseite.
   - Es wird nichts erfunden: Gespiegelt werden nur die Himmelsfarben des Spiels.
 
+## Dachtextur lagekorrigiert (10.12.2026)
+
+- Die Dächer tragen das Luftbild als Textur. Das Luftbild ist aber nicht senkrecht aufgenommen: Ein Dachpunkt liegt darin um k · Höhe über Boden versetzt, bei einem 12 m hohen Dach bis 3 m (siehe Kamine).
+- Bisher wurde die Textur ohne diesen Versatz aufgelegt. Dachfenster, Kamine, Modulfelder und Grate des Bildes lagen deshalb neben der Dachform, und die gemessenen 3D-Kamine und -Module standen doppelt.
+- Jetzt verschiebt das Spiel die Texturkoordinaten jeder Dachecke um k · (Höhe über dem Hausfuss). k gilt je 140-m-Feld des Fokusbilds und steht in `ort/neigung.json` (geschrieben von `pipeline/kamine_lidar.py`).
+- Nur für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Ausserhalb tragen die Dächer die 0,39-m-Ortsbilder; deren Befliegung ist nicht geprüft, die Textur bleibt dort unverändert.
+- In Gunzwil ist der Versatz nahe null (Ort fast senkrecht unter der Aufnahme), dort ändert sich nichts.
+
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 
 `pipeline/strassenmoebel.py` liest den lokalen OSM-Auszug (`data/ch.osm.pbf`, ODbL) für das Gebiet der Gemeinde plus 300 m und schreibt `ort/moebel.json`. Die Lage stammt aus OSM. Form und Farbe sind genähert und folgen der üblichen Schweizer Ausführung.

@@ -329,6 +329,10 @@ if __name__ == '__main__':
         K, alle = flaeche(fo, H); prot[fo['name']] = dict(neigung={f'{a}_{b}': v for (a, b), v in K.items()}, funde=alle)
         print(fo['name'], 'Erhebungen', len(alle), 'Kamine', sum(f['ok'] for f in alle), flush=True)
     json.dump(prot, open(pf, 'w'))
+    FOn = {b['name']: b for b in FO}                                                       # Bildversatz je Fokusfeld fürs Spiel: Dachtextur lagekorrigiert (src/c_zone.js)
+    json.dump({'quelle': 'Bildversatz der Dächer im Fokusbild je Meter Höhe über Boden, je 140-m-Feld (pipeline/kamine_lidar.py, Kantenvergleich Punktwolke swissSURFACE3D 2026 / Luftbild)',
+               'bilder': {n: {'zelle': round((FOn[n]['x1'] - FOn[n]['x0']) / 3, 2), 'k': {k: [round(c['kx'], 3), round(c['kz'], 3)] for k, c in v['neigung'].items() if c}} for n, v in prot.items() if n in FOn}},
+              open(os.path.join(ROOT, 'ort', 'neigung.json'), 'w'), ensure_ascii=False, indent=0)
     erg = {}
     for v in prot.values():
         for f in v['funde']:

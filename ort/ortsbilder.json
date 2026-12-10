@@ -1909,7 +1909,7 @@
  },
  "BE": {
   "datei": "z/BE_o.jpg",
-  "px": 2048,
+  "px": 4000,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -2594,8 +2594,8 @@
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
    "gebaeude": 0.152,
-   "boden_verdeckt": 0.0,
-   "dach_verdeckt": 0.0001,
+   "boden_verdeckt": 0.003,
+   "dach_verdeckt": 0.0009,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -2604,7 +2604,7 @@
     0.035
    ],
    "leer": 0.0,
-   "s": 216
+   "s": 481
   }
  },
  "BF": {
@@ -4217,7 +4217,7 @@
  },
  "BS": {
   "datei": "z/BS_o.jpg",
-  "px": 2048,
+  "px": 4000,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -4902,8 +4902,8 @@
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
    "gebaeude": 0.197,
-   "boden_verdeckt": 0.026,
-   "dach_verdeckt": 0.0033,
+   "boden_verdeckt": 0.02,
+   "dach_verdeckt": 0.0028,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -4912,7 +4912,7 @@
     -0.095
    ],
    "leer": 0.0,
-   "s": 244
+   "s": 504
   }
  },
  "BU": {
@@ -5985,7 +5985,7 @@
  },
  "CH": {
   "datei": "z/CH_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -6478,8 +6478,8 @@
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
    "gebaeude": 0.103,
-   "boden_verdeckt": 0.005,
-   "dach_verdeckt": 0.0012,
+   "boden_verdeckt": 0.008,
+   "dach_verdeckt": 0.0008,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -6488,12 +6488,12 @@
     -0.03
    ],
    "leer": 0.0,
-   "s": 150
+   "s": 284
   }
  },
  "DA": {
   "datei": "z/DA_o.jpg",
-  "px": 2048,
+  "px": 2400,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -6757,9 +6757,9 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.064,
+   "gebaeude": 0.063,
    "boden_verdeckt": 0.0,
-   "dach_verdeckt": 0.0,
+   "dach_verdeckt": 0.0001,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -6768,7 +6768,7 @@
     0.025
    ],
    "leer": 0.0,
-   "s": 144
+   "s": 190
   }
  },
  "DE": {
@@ -8909,7 +8909,7 @@
  },
  "GE": {
   "datei": "z/GE_o.jpg",
-  "px": 2048,
+  "px": 4000,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -9593,7 +9593,7 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.203,
+   "gebaeude": 0.209,
    "boden_verdeckt": 0.0,
    "dach_verdeckt": 0.0,
    "felder_sicher": 6,
@@ -9604,7 +9604,7 @@
     0.01
    ],
    "leer": 0.0,
-   "s": 562
+   "s": 761
   }
  },
  "GL": {
@@ -10417,7 +10417,7 @@
  },
  "IN": {
   "datei": "z/IN_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -10920,7 +10920,7 @@
     0.0
    ],
    "leer": 0.0,
-   "s": 138
+   "s": 277
   }
  },
  "LA": {
@@ -11205,7 +11205,7 @@
  },
  "LG": {
   "datei": "z/LG_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -11698,8 +11698,8 @@
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
    "gebaeude": 0.103,
-   "boden_verdeckt": 0.001,
-   "dach_verdeckt": 0.0004,
+   "boden_verdeckt": 0.006,
+   "dach_verdeckt": 0.0005,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -11708,7 +11708,7 @@
     0.035
    ],
    "leer": 0.0,
-   "s": 157
+   "s": 281
   }
  },
  "LI": {
@@ -12553,7 +12553,7 @@
  },
  "LS": {
   "datei": "z/LS_o.jpg",
-  "px": 2048,
+  "px": 4000,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -13237,7 +13237,7 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.175,
+   "gebaeude": 0.183,
    "boden_verdeckt": 0.0,
    "dach_verdeckt": 0.0,
    "felder_sicher": 6,
@@ -13248,7 +13248,7 @@
     -0.005
    ],
    "leer": 0.0,
-   "s": 393
+   "s": 584
   }
  },
  "LU": {
@@ -15073,7 +15073,7 @@
  },
  "NE": {
   "datei": "z/NE_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -15565,7 +15565,7 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.073,
+   "gebaeude": 0.075,
    "boden_verdeckt": 0.0,
    "dach_verdeckt": 0.0,
    "felder_sicher": 6,
@@ -15576,7 +15576,7 @@
     0.015
    ],
    "leer": 0.0,
-   "s": 297
+   "s": 388
   }
  },
  "NF": {
@@ -18381,7 +18381,7 @@
  },
  "SG": {
   "datei": "z/SG_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -18873,7 +18873,7 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.148,
+   "gebaeude": 0.153,
    "boden_verdeckt": 0.0,
    "dach_verdeckt": 0.0,
    "felder_sicher": 6,
@@ -18884,7 +18884,7 @@
     0.0
    ],
    "leer": 0.0,
-   "s": 315
+   "s": 426
   }
  },
  "SH": {
@@ -19169,7 +19169,7 @@
  },
  "SI": {
   "datei": "z/SI_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -19672,7 +19672,7 @@
     -0.015
    ],
    "leer": 0.0,
-   "s": 192
+   "s": 355
   }
  },
  "SM": {
@@ -22029,7 +22029,7 @@
  },
  "WI": {
   "datei": "z/WI_o.jpg",
-  "px": 2048,
+  "px": 3200,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -22521,9 +22521,9 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.179,
-   "boden_verdeckt": 0.049,
-   "dach_verdeckt": 0.003,
+   "gebaeude": 0.185,
+   "boden_verdeckt": 0.043,
+   "dach_verdeckt": 0.0023,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -22532,7 +22532,7 @@
     0.185
    ],
    "leer": 0.0,
-   "s": 311
+   "s": 388
   }
  },
  "WL": {
@@ -22817,7 +22817,7 @@
  },
  "ZE": {
   "datei": "z/ZE_o.jpg",
-  "px": 2048,
+  "px": 2400,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -23082,7 +23082,7 @@
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
    "gebaeude": 0.059,
-   "boden_verdeckt": 0.004,
+   "boden_verdeckt": 0.005,
    "dach_verdeckt": 0.0003,
    "felder_sicher": 6,
    "felder": 6,
@@ -23092,7 +23092,7 @@
     -0.055
    ],
    "leer": 0.0,
-   "s": 151
+   "s": 176
   }
  },
  "ZG": {

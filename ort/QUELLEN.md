@@ -378,6 +378,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Darstellung: Wasserband 5 cm über dem Gelände, quer waagrecht, in Stücken von höchstens 2 m. Die Wasserfarbe ist genähert.
 - Wo ein Bach eine Strasse kreuzt, fehlt das Band auf der Fahrbahn (halbe Fahrbahnbreite plus Bachbreite plus 50 cm). Dort fliesst das Wasser unter der Strasse durch.
 - Nicht übernommen: Ufer und Bachbett als Geländeform; das Gelände bleibt swissALTI3D wie bisher.
+- Tests (`pruefung_*_bach.json`): Handy und Desktop je Fahrt 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; grösste Abweichung von der Fahrbahnachse 1.01 m bzw. 1.35 m. Bilder: Bach im Wald bei Gunzwil, Wyna im Kanal in Beromünster.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

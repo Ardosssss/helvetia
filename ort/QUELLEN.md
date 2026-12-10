@@ -220,6 +220,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - 20 statt 10 cm, weil das Spiel im Umkreis der Kamera mehrere Bilder zugleich hält. Neu lädt es höchstens die 9 nächsten scharfen Bilder (Handy 4) und gibt weiter entfernte frei.
 - Gelände und Dächer bekommen dort 20 cm statt der 1-m-Ortsbilder. Die Dachtextur ist mit dem Bildversatz aus dem Kaminlauf lagekorrigiert (je 140-m-Feld; sonst Median im Umkreis von 600 m), Eintrag in `ort/neigung.json`.
 - Die Bilder liegen wie die Fokusbilder unter `z/` und nicht im Repository.
+- Prüfung (`pruefung_*_gbild.json`): Desktop und Handy je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler. Abweichung von der Fahrbahnachse Desktop 1,37 m, Handy 0,97 m. Texturen an der Fläcke 178 (Desktop) und 137 (Handy), vorher 179 und 136; Bilder/s 1,4 und 6,7 wie vorher.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

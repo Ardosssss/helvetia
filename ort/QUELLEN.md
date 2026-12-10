@@ -571,6 +571,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 
 - **Abstand der Figur zur Wand:** Das Spiel rechnet höchstens 0,05 s je Bild. Bei 1,4 Bildern/s läuft es daher in Zeitlupe, und die Figur erreichte die Wand in den festen 20 s der Gehprobe nicht ganz (bis 1,29 m davor). Die Gehprobe läuft jetzt, bis die Figur steht. Wiederholung Desktop (`pruefung_desktop_waende.json`): an allen 9 Wänden 0,42 m, Wand blockiert, davor frei, keine doppelte Geometrie, 0 Seitenfehler. Auf dem Handy waren es schon vorher überall 0,42 m.
 - **Bildvergleich vorher/nachher** (freie Kamera über Fläcke, Chappelhof, Neudorf): Die Kamine stehen an der gemessenen Stelle, oft zwei je Dach.
+- **Nach der Modullage aus dem Luftbild** (Handy, `pruefung_handy_solar.json`): Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,93 m, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 288 000 Dreiecke, 6,6 Bilder/s.
 - **Nach den Kaminen der übrigen Gemeinde** (Handy, `pruefung_handy_kamine.json`): Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,99 m, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 277 000 Dreiecke, 6,2 Bilder/s.
 
 ## Vorschau (lokal, ohne Deployment)

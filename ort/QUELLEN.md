@@ -473,6 +473,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Datenspeicher (`pipeline/upload.py z`): genau die 32 neuen Orthofotos übertragen (5 × `z/f_*_o.jpg`, 27 × `z/g_*_o.jpg`, 49,2 MB). Öffentlicher Abruf aller 32 geprüft: MD5 identisch mit der lokalen Datei.
 - Live-Branches: `claude/spiel-import` und `claude/darstellung-bero-gunzwil` per Fast-Forward von 1f31db4 auf 970dffe (ohne Force-Push). `index.html` auf GitHub Pages ist identisch mit dem Arbeitsstand.
 - Live-Test auf https://ardosssss.github.io/helvetia/ mit freier Kamera (Chappelhof, Fläcke, Gemeindekachel südöstlich): Orthofotos aus dem Datenspeicher geladen, 0 Seitenfehler, keine Fehlantworten, 83 Anfragen an den Datenspeicher.
+- Zweiter Livegang (mit Freigabe): Orthofotos mit Einzelbäumen, 50 Bilder (5 Fokusbilder, 45 Gemeindekacheln). 49 übertragen (61,7 MB), eines war schon identisch. Öffentlicher Abruf aller 50 geprüft: MD5 identisch. Live-Branches per Fast-Forward von 6531e71 auf bfd9862. Live-Test: 0 Seitenfehler, 84 Anfragen an den Datenspeicher.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

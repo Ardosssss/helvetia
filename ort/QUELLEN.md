@@ -351,6 +351,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 **Tests mit Kleinbauten** (`pruefung_*_klein.json`):
 - Handy: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 1,01 m. Gehprobe 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler. 167 Zeichenaufrufe, 283 000 Dreiecke.
 - Desktop: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung 1,37 m. Gehprobe 9 von 9 bei 0,42 m, 0 Seitenfehler. 483 Zeichenaufrufe, 516 000 Dreiecke.
+- Mit den 177 Kleinbauten der ganzen Gemeinde (`pruefung_*_klein2.json`):
+  - Handy: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,99 m. Gehprobe 9 von 9 bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler. 163 Zeichenaufrufe.
+  - Desktop: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung 1,48 m. Gehprobe 9 von 9 bei 0,42 m, 0 Seitenfehler. 486 Zeichenaufrufe, 504 000 Dreiecke.
+  - Bilder: Silos stehen als Zylinder neben den Höfen. Freistehende Schöpfe in Neudorf, Oberdorf und Gunzwil stehen als geschlossene Bauten mit Sattel- oder Pultdach da.
 - Bildvergleich vorher und nachher, freie Kamera: Gunzwil Hauptstrasse, Dorfstrasse und Chappelhof.
   - Freistehende Schöpfe stehen als geschlossene Bauten da.
   - Das Vordach über dem Trottoir in Gunzwil und ein Terrassendach im Chappelhof stehen auf Pfosten. Die Fassade dahinter bleibt sichtbar.

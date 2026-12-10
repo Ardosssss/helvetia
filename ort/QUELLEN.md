@@ -222,7 +222,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Die Bilder liegen wie die Fokusbilder unter `z/` und nicht im Repository.
 - Prüfung (`pruefung_*_gbild.json`): Desktop und Handy je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler. Abweichung von der Fahrbahnachse Desktop 1,37 m, Handy 0,97 m. Texturen an der Fläcke 178 (Desktop) und 137 (Handy), vorher 179 und 136; Bilder/s 1,4 und 6,7 wie vorher.
 - Mit allen 119 Kacheln (Handy, `pruefung_handy_gbild119.json`): Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 134 Texturen, 6,5 Bilder/s.
-- Vorschau (Artefakt): Sie enthält die ersten 62 Kacheln. Die übrigen 57 passen nicht mehr in die Grenze von 256 MB je Version; dort zeigt die Vorschau weiter die 1-m-Ortsbilder.
+- Mit allen 166 Kacheln (`pruefung_*_gbild166.json`): Desktop und Handy je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; Abweichung von der Fahrbahnachse 1,37 m bzw. 0,95 m; Bilder/s 1,4 bzw. 6,5 wie vorher. Desktop: 562 Zeichenaufrufe statt 393 und 537 000 statt 498 000 Dreiecke an der Fläcke, weil jedes nahe Bild eigene Boden- und Dachstücke hat. Handy: 165 Zeichenaufrufe wie vorher (höchstens 4 Bilder).
+- Vorschau (Artefakt): alle 166 Kacheln, für die Grenze von 256 MB je Version mit JPEG-Qualität 58 statt 85 neu gespeichert (gleiche Auflösung).
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

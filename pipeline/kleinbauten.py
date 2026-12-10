@@ -85,8 +85,8 @@ def flecken(gx, gz, z, c, x0, z0, x1, z1, MU, farben, kern=None):
         else:
             hk = [float(np.clip(co[0] * a + co[1] * b + co[2], P6[:, 2].min(), P6[:, 2].max()) - g0) for a, b in e]
             ent = dict(dach='flach' if abs(co[0]) < .04 and abs(co[1]) < .04 else 'pult', h=[round(min(max(h, 1.6), 4.8), 2) for h in hk])
-        ent['offen'] = float(Dist[yy + sl[0].start, xx + sl[1].start].min()) < 2.0                  # am Haus: Vordach, Terrassendach, Carport (genähert)
-        out.append(dict(merkmale={k: round(float(v), 3) for k, v in o.items()}, regel=regel(o), ecken=[[round(float(a), 2), round(float(b), 2)] for a, b in e],
+        ent['offen'] = bool(float(Dist[yy + sl[0].start, xx + sl[1].start].min()) < 2.0)                  # am Haus: Vordach, Terrassendach, Carport (genähert)
+        out.append(dict(merkmale={k: round(float(v), 3) for k, v in o.items()}, regel=bool(regel(o)), ecken=[[round(float(a), 2), round(float(b), 2)] for a, b in e],
                         achse=[round(float(ax[0]), 3), round(float(ax[1]), 3)], farbe='#%02x%02x%02x' % tuple(int(v) for v in np.median(C, 0)), flaeche=round(A, 1),
                         pts=Q.round(2)[::3].tolist(), **ent))
     return out

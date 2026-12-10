@@ -314,7 +314,27 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - 33 sind klar Kleinbauten (82 %).
   - 3 sind Fehlfunde (Streifen an Gebäuden).
   - 4 sind unklar (im Schatten).
-- Ergebnis: 96 Flecken erfüllen die Regel. 6 liegen auf der genäherten Spielfahrbahn und sind weggelassen. Übernommen sind 90 Kleinbauten mit 1600 m², davon 17 im Chappelhof, 16 in Beromünster, 30 in Gunzwil, 20 in Neudorf und 7 in Schwarzenbach.
+- Ergebnis Fokusflächen: 96 Flecken erfüllen die Regel. 6 liegen auf der genäherten Spielfahrbahn, 3 sind schon als Grundriss-Gebäude im Spiel (siehe unten). Übernommen sind 87 Kleinbauten: 17 im Chappelhof, 15 in Beromünster, 29 in Gunzwil, 20 in Neudorf, 6 in Schwarzenbach.
+
+**Übrige Gemeinde** (`kleinbauten.py --gemeinde`)
+- Zellen von 140 m wie im Kaminlauf, 455 Zellen.
+- Daten: Punktwolke als COPC-Bereichsabfrage, SWISSIMAGE 10 cm als COG-Ausschnitt, Bildversatz je Zelle aus dem Kaminlauf.
+- Ergebnis: 1021 Flecken, davon erfüllen 302 die Regel (261 ausserhalb der Fokusflächen).
+- Erste Prüfstichprobe: 40 Funde. 26 sind Kleinbauten, 3 runde Silos (als Rechteck falsch), 3 Fehlfunde (ein Auto oder Anhänger, ein Sonnenschirm, ein Randstreifen), 8 unklar. Das sind 65 bis 72 %, zu wenig.
+  - Aufgeteilt: Freistehende Funde (mindestens 2 m vom nächsten Haus) waren 12 von 14 richtig. Funde am Haus nur 15 von 26 (meist unklar im Schatten neben dem Haus).
+- Daraus die engere Regel für die übrige Gemeinde, vor der zweiten Prüfung festgelegt:
+  - Nur freistehende Funde.
+  - Grosse, fast runde Funde gelten als Silo (fast quadratisches Rechteck, Füllgrad 0,72 bis 0,86).
+- Zweite Prüfstichprobe: 30 neue freistehende Funde. 28 sind richtig, 26 Kleinbauten und 2 Silos (93 %). Die Fehlfunde: ein Baumschatten und eine Erdfläche.
+- Silos: Alle 7 Silo-Funde einzeln im Bild geprüft.
+  - 6 sind runde Gülle- oder Wassertanks (über 119 m²; vier mit Zeltdach, zwei offen).
+  - 1 (30,6 m²) ist ein Gartenhaus mit Walmdach. Deshalb gilt die Silo-Form erst ab 45 m².
+  - Silos werden als Zylinder gezeigt: Höhe gemessen, Abdeckung in der Farbe aus dem Luftbild, Wand genähert.
+- Doppelt: Das Spiel baut auch Gebäude aus den Grundrissen der Regionsdateien (`r/*.json`, Feld `bld`). 14 Funde lagen auf einem solchen Gebäude und sind weggelassen, darunter 2 Silos.
+  - Dabei zeigte sich: Runde Tanks aus diesen Grundrissen stellt das Spiel als Haus mit Fenstern dar.
+  - Liegt ein Fund näher als 2 m an einem solchen Gebäude, gilt er als «am Haus».
+- Übernommen in der übrigen Gemeinde: 90 freistehende Kleinbauten, davon 4 Silos.
+- Zusammen 177 Kleinbauten mit 3740 m²: 81 Pultdächer, 56 Flachdächer, 36 Satteldächer, 4 Silos. 51 davon offen.
 
 **Form**
 - Grundriss: das kleinste umschliessende Rechteck.
@@ -323,8 +343,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 
 **Genähert**
 - Ob ein Kleinbau offen oder geschlossen ist, lässt sich aus der Punktwolke nicht messen. Auch Bodenpunkte unter dem Dach trennen das nicht.
-- Näher als 2 m an einem Haus gilt er als offen: Dach mit 12 cm Stirn auf vier Pfosten, man kann darunter durchgehen. Das betrifft 52 Kleinbauten, zum Beispiel das Vordach über dem Trottoir in Gunzwil und Terrassendächer.
-- Weiter weg gilt er als geschlossener Schopf oder Gartenhaus: 38 Kleinbauten.
+- Näher als 2 m an einem Haus gilt er als offen: Dach mit 12 cm Stirn auf vier Pfosten, man kann darunter durchgehen. Das betrifft 51 Kleinbauten, nur in den Fokusflächen, zum Beispiel das Vordach über dem Trottoir in Gunzwil und Terrassendächer.
+- Weiter weg gilt er als geschlossener Schopf oder Gartenhaus.
 - Wandfarbe hell (Holz oder Putz unbekannt).
 - Kollision: Geschlossene Kleinbauten halten an allen Wänden auf, offene nur an den Pfosten.
 

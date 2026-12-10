@@ -1620,6 +1620,10 @@ const umgKleinbauten = (typeof fetch === 'function' ? fetch('ort/kleinbauten.jso
   for (const b of d.bauten || []) { let x = 0, z = 0; for (const [a, q] of b.ecken) { x += a / 4; z += q / 4; } b.cx = x; b.cz = z; const c = U.zelle(x, z); (c.klein || (c.klein = [])).push(b); }
   U.n.kleinbauten = (d.bauten || []).length; for (const c of U.F.values()) if (c.ms && c.klein) umgFrei(c); return d; }));
 function umgKleinbau(c, out, b) {                                                     // geschlossen: Wände und Dach; offen (am Haus): Dach auf vier Pfosten, man kann darunter durch
+  if (b.dach === 'silo') { const [x, z] = b.mitte, y0 = H(x, z), r = b.r, h = b.hoehe, t = umgTeile(out, x - c.x, 0, z - c.z, 0), seg = new Map();   // runder Gülle- oder Wassertank: Wand genähert, Abdeckung aus dem Luftbild
+    t(new THREE.CylinderGeometry(r, r, h + .3, 28, 1, true), '#b9b6ae', 0, y0 - .3 + (h + .3) / 2, 0); t(new THREE.CircleGeometry(r - .05, 28), umgFarbe(b.farbe, '#8f8a82'), 0, y0 + h - .05, 0, -Math.PI / 2, 0, 0);
+    for (let k = 0; k < 16; k++) { const a0 = k / 16 * TAU, a1 = (k + 1) / 16 * TAU; umgMauerSeg(seg, x + Math.cos(a0) * r, z + Math.sin(a0) * r, x + Math.cos(a1) * r, z + Math.sin(a1) * r, y0 + h); }
+    umgMauerKante(b, seg); return; }
   const E = b.ecken, yb = H(b.cx, b.cz), P = [], D = [], seg = new Map(), X = q => q[0] - c.x, Z = q => q[1] - c.z, fuss = q => [X(q), H(q[0], q[1]) - .2, Z(q)], offen = !!b.offen, pf = [];
   const quad = (A, a, b_, cc, d) => A.push(...a, ...b_, ...cc, ...a, ...cc, ...d), unter = (q, d) => [q[0], q[1] - d, q[2]]; let top;
   if (b.dach === 'sattel') {                                                           // Satteldach: First in der Längsachse, Giebel an den Kurzseiten

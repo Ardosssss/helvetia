@@ -28,6 +28,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Laser-Punktwolke (Kaminlage in den Fokusflächen) | swissSURFACE3D, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swisssurface3d`, Items `swisssurface3d_2026_<E>-<N>` (`.copc.laz`). Gelesen wird nur der Ausschnitt der fünf Fokusflächen (Bereichsabfrage). Cache `data/beromuenster/lidar/<fokus>.npz` | Befliegung 2026, Abruf 9.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
 | Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
+| Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -296,6 +297,36 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - 7 sind Fehlfunde: Spielgeräte, Tore, eine Baustelle, Fahrzeuge, ein Carport.
   - 28 lassen sich nicht beurteilen: im Schatten oder unter dem versetzten Dach.
 - Das sind 65 % der beurteilbaren Funde, zu wenig.
+
+## Kleinbauten aus der Punktwolke (10.12.2026)
+
+`pipeline/kleinbauten.py` schreibt `ort/kleinbauten.json`. Erfasst sind Gartenhäuser, Schöpfe, Carports, Anbauten, Vordächer und Terrassendächer, die in swissBUILDINGS3D fehlen und deshalb bisher nicht im Spiel waren. Nur in den fünf Fokusflächen, mit der Punktwolke swissSURFACE3D 2026 und den 10-cm-Luftbildern.
+
+**Erkennung**
+- Gebäudepunkte (Klasse 6) mehr als 1 m von jedem Spielgebäude (Dachdreiecke der Regionsdateien) und nicht auf einer Mauer, auf 25 cm gerastert und zu Flecken verbunden. Das ergab 321 Flecken ab 4 m².
+- Lernstichprobe: 48 Flecken im Luftbild. 21 waren Kleinbauten. Fehlfunde waren Sonnenschirme, Aufstellpools, Büsche und Bäume, Streifen an Dachkanten und ein Zelt.
+- Daraus die Regel, vor der Prüfung festgelegt:
+  - Fläche mindestens 6 m², Breite mindestens 2 m, Füllgrad des Rechtecks mindestens 0,6;
+  - Höhe über Boden 1,8 bis 4,5 m;
+  - Dach eben oder zweiseitig eben (mittlere Abweichung höchstens 0,16 m);
+  - höchstens 5 % Vegetationspunkte, höchstens 30 % grün im Luftbild.
+- Prüfstichprobe: 40 neue, zufällig gewählte Flecken, die die Regel erfüllen.
+  - 33 sind klar Kleinbauten (82 %).
+  - 3 sind Fehlfunde (Streifen an Gebäuden).
+  - 4 sind unklar (im Schatten).
+- Ergebnis: 96 Flecken erfüllen die Regel. 6 liegen auf der genäherten Spielfahrbahn und sind weggelassen. Übernommen sind 90 Kleinbauten mit 1600 m², davon 17 im Chappelhof, 16 in Beromünster, 30 in Gunzwil, 20 in Neudorf und 7 in Schwarzenbach.
+
+**Form**
+- Grundriss: das kleinste umschliessende Rechteck.
+- Dach: eine Ebene (39 Flachdächer, 41 Pultdächer, Höhe je Ecke gemessen) oder zwei Ebenen (10 Satteldächer, First in der Längsachse, First- und Traufhöhe gemessen).
+- Dachfarbe: Median des Luftbilds am um den Bildversatz verschobenen Ort.
+
+**Genähert**
+- Ob ein Kleinbau offen oder geschlossen ist, lässt sich aus der Punktwolke nicht messen. Auch Bodenpunkte unter dem Dach trennen das nicht.
+- Näher als 2 m an einem Haus gilt er als offen: Dach mit 12 cm Stirn auf vier Pfosten, man kann darunter durchgehen. Das betrifft 52 Kleinbauten, zum Beispiel das Vordach über dem Trottoir in Gunzwil und Terrassendächer.
+- Weiter weg gilt er als geschlossener Schopf oder Gartenhaus: 38 Kleinbauten.
+- Wandfarbe hell (Holz oder Putz unbekannt).
+- Kollision: Geschlossene Kleinbauten halten an allen Wänden auf, offene nur an den Pfosten.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

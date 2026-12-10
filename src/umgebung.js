@@ -37,6 +37,29 @@ const umgMauern = (typeof fetch === 'function' ? fetch('ort/mauern.json').then(r
   for (const m of d.polys || []) { const [x, z] = mitte(m.ring), c = U.zelle(x, z); (c.mauerF || (c.mauerF = [])).push(m); }
   U.n.mauern = (d.mauern || []).length + (d.polys || []).length;
   for (const c of U.F.values()) if (c.ms && (c.mauer || c.mauerF)) umgFrei(c); return d; }));
+// Kleinbauten (ort/kleinbauten.json, pipeline/kleinbauten.py): Gartenhäuser, Schöpfe, Carports und Anbauten ohne Eintrag in swissBUILDINGS3D.
+// Lage, Rechteck, Dachform und Höhen aus swissSURFACE3D, Dachfarbe aus dem 10-cm-Luftbild; Wände und offen/geschlossen genähert.
+const umgKleinbauten = (typeof fetch === 'function' ? fetch('ort/kleinbauten.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => umgBereit.then(U => { if (!U || !d) return null;
+  for (const b of d.bauten || []) { let x = 0, z = 0; for (const [a, q] of b.ecken) { x += a / 4; z += q / 4; } b.cx = x; b.cz = z; const c = U.zelle(x, z); (c.klein || (c.klein = [])).push(b); }
+  U.n.kleinbauten = (d.bauten || []).length; for (const c of U.F.values()) if (c.ms && c.klein) umgFrei(c); return d; }));
+function umgKleinbau(c, out, b) {                                                     // geschlossen: Wände und Dach; offen (am Haus): Dach auf vier Pfosten, man kann darunter durch
+  const E = b.ecken, yb = H(b.cx, b.cz), P = [], D = [], seg = new Map(), X = q => q[0] - c.x, Z = q => q[1] - c.z, fuss = q => [X(q), H(q[0], q[1]) - .2, Z(q)], offen = !!b.offen, pf = [];
+  const quad = (A, a, b_, cc, d) => A.push(...a, ...b_, ...cc, ...a, ...cc, ...d), unter = (q, d) => [q[0], q[1] - d, q[2]]; let top;
+  if (b.dach === 'sattel') {                                                           // Satteldach: First in der Längsachse, Giebel an den Kurzseiten
+    const [ax, az] = b.achse, yt = yb + b.traufe, yf = yb + b.first, lang = [], kurz = []; top = yf;
+    for (let i = 0; i < 4; i++) { const p = E[i], q = E[(i + 1) % 4], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; lang.push(Math.abs(((q[0] - p[0]) * ax + (q[1] - p[1]) * az) / L) > .7); }
+    for (let i = 0; i < 4; i++) { const p = E[i], q = E[(i + 1) % 4], pt = [X(p), yt, Z(p)], qt = [X(q), yt, Z(q)]; if (!offen) quad(D, fuss(p), fuss(q), qt, pt); else pf.push([p[0], p[1], yt]);
+      if (!lang[i]) { const m = [(X(p) + X(q)) / 2, yf, (Z(p) + Z(q)) / 2]; if (!offen) D.push(...pt, ...qt, ...m); kurz[i] = m; } }
+    for (let i = 0; i < 4; i++) if (lang[i]) { const p = E[i], q = E[(i + 1) % 4], mp = kurz[(i + 3) % 4], mq = kurz[(i + 1) % 4]; if (mp && mq) quad(P, [X(p), yt, Z(p)], [X(q), yt, Z(q)], mq, mp); }
+  } else {                                                                             // Flach- oder Pultdach: Höhe je Ecke gemessen
+    const T = E.map((q, i) => [X(q), yb + b.h[i], Z(q)]); top = yb + Math.max(...b.h);
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; if (!offen) quad(D, fuss(E[i]), fuss(E[j]), T[j], T[i]); else { quad(P, T[i], T[j], unter(T[j], .12), unter(T[i], .12)); pf.push([E[i][0], E[i][1], T[i][1] - .12]); } }
+    quad(P, T[0], T[1], T[2], T[3]); }
+  if (!offen) for (let i = 0; i < 4; i++) { const p = E[i], q = E[(i + 1) % 4]; umgMauerSeg(seg, p[0], p[1], q[0], q[1], top); }
+  for (const [x, z, y] of pf) { const L = Math.hypot(b.cx - x, b.cz - z) || 1, px = x + (b.cx - x) / L * .2, pz = z + (b.cz - z) / L * .2, y0 = H(px, pz) - .2;   // Pfosten 20 cm innerhalb der Ecke
+    umgTeile(out, px - c.x, 0, pz - c.z, 0)(UB(.12, y - y0, .12), '#8a8580', 0, (y + y0) / 2, 0); umgMauerSeg(seg, px - .06, pz, px + .06, pz, y); }
+  const mk = A => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); g.computeVertexNormals(); return g; };
+  if (D.length) out.push([mk(D), '#c2b8a6']); if (P.length) out.push([mk(P), umgFarbe(b.farbe, '#8f8a82')]); umgMauerKante(b, seg); }
 function umgMauerKante(m, seg) { const Rs = m.Rs || (m.Rs = new WeakSet()); for (const [R, a] of seg) { if (Rs.has(R)) continue; Rs.add(R); for (const s of a) regSeg(R, s[0], s[1], s[2], s[3], s[4]); } }   // je Region einmal
 function umgMauerSeg(seg, ax, az, bx, bz, top) { const R = regions.get(RK(Math.floor((ax + bx) / 2 / REG), Math.floor((az + bz) / 2 / REG))); if (!R || !R.segs) return; let a = seg.get(R); if (!a) seg.set(R, a = []); a.push([ax, az, bx, bz, top]); }
 function umgMauerLinie(c, out, m) {                                                    // OSM-Linie: Stücke von höchstens 2 m, Fuss im Gelände, Oberkante = Gelände + gemessene Höhe
@@ -210,7 +233,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x, 0, c.z); m.renderOrder = 2; ms.push(m); }
   if (licht.length) { const m = new THREE.Mesh(merge(licht), umgLampMat); m.position.set(c.x, 0, c.z); ms.push(m); }
   if (draht.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(draht, 3)); const m = new THREE.LineSegments(g, umgDrahtMat); m.position.set(c.x, 0, c.z); m.frustumCulled = false; ms.push(m); }
-  for (const m of c.mauer || []) umgMauerLinie(c, out, m); for (const m of c.mauerF || []) umgMauerFlaeche(c, out, m);
+  for (const m of c.mauer || []) umgMauerLinie(c, out, m); for (const m of c.mauerF || []) umgMauerFlaeche(c, out, m); for (const b of c.klein || []) umgKleinbau(c, out, b);
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   const strauch = c.busch.filter(b => !b[3]), hecke = c.busch.filter(b => b[3]);

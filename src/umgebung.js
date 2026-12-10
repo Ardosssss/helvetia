@@ -28,6 +28,36 @@ const umgMoebel = (typeof fetch === 'function' ? fetch('ort/moebel.json').then(r
   for (const v of d.post || []) dazu(v[0], v[1], 'post', v); for (const v of d.halt || []) dazu(v[0], v[1], 'halt', v); for (const v of d.signale || []) dazu(v[0], v[1], 'signal', v); for (const v of d.masten || []) dazu(v[0], v[1], 'mast', v);
   for (const L of d.leitungen || []) for (let i = 0; i + 1 < L.length; i++) { const a = L[i], b = L[i + 1]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 400) dazu((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 'draht', [a, b, L.length > 2 && a[2] > 20]); }
   for (const c of U.F.values()) if (c.ms && c.moebel) umgFrei(c); return d; }));
+// Mauern und Zäune (ort/mauern.json, pipeline/mauern.py): Lage aus swissBUILDINGS3D «Mauer gross» (Grundriss, «gedeckt») bzw. OpenStreetMap,
+// Oberkante über Boden aus swissSURFACE3D, Kronenfarbe aus dem Luftbild; Stärke der OSM-Mauern, Wandfarbe unter einer Abdeckung und Zaunform genähert.
+// Kollision wie bei Hauswänden: niedrige Mauern lassen sich überklettern.
+const umgMauern = (typeof fetch === 'function' ? fetch('ort/mauern.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => umgBereit.then(U => { if (!U || !d) return null;
+  const mitte = P => { let x = 0, z = 0; for (const q of P) { x += q[0]; z += q[1]; } return [x / P.length, z / P.length]; };
+  for (const m of d.mauern || []) { const [x, z] = mitte(m.p), c = U.zelle(x, z); (c.mauer || (c.mauer = [])).push(m); }
+  for (const m of d.polys || []) { const [x, z] = mitte(m.ring), c = U.zelle(x, z); (c.mauerF || (c.mauerF = [])).push(m); }
+  U.n.mauern = (d.mauern || []).length + (d.polys || []).length;
+  for (const c of U.F.values()) if (c.ms && (c.mauer || c.mauerF)) umgFrei(c); return d; }));
+function umgMauerKante(m, seg) { const Rs = m.Rs || (m.Rs = new WeakSet()); for (const [R, a] of seg) { if (Rs.has(R)) continue; Rs.add(R); for (const s of a) regSeg(R, s[0], s[1], s[2], s[3], s[4]); } }   // je Region einmal
+function umgMauerSeg(seg, ax, az, bx, bz, top) { const R = regions.get(RK(Math.floor((ax + bx) / 2 / REG), Math.floor((az + bz) / 2 / REG))); if (!R || !R.segs) return; let a = seg.get(R); if (!a) seg.set(R, a = []); a.push([ax, az, bx, bz, top]); }
+function umgMauerLinie(c, out, m) {                                                    // OSM-Linie: Stücke von höchstens 2 m, Fuss im Gelände, Oberkante = Gelände + gemessene Höhe
+  const P = m.p, zaun = m.art === 'zaun', d = m.d || .35, col = zaun ? '#6f6a61' : m.art === 'stuetzmauer' ? '#a9a59c' : '#c9c4b9', seg = new Map();
+  for (let i = 0; i + 1 < P.length; i++) { const [ax, az, ha, sa] = P[i], [bx, bz, hb, sb] = P[i + 1], dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz); if (L < .05) continue;
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2, h = (ha + hb) / 2, st = (sa + sb) / 2, Hm = H(mx, mz), top = Hm + h, bot = Math.min(H(ax, az), H(bx, bz)) - .3 - st / 2, t = umgTeile(out, mx - c.x, 0, mz - c.z, Math.atan2(dz, dx));
+    if (zaun) { const n = Math.max(1, Math.round(L / 2.5)); for (let k = 0; k < n; k++) t(UB(.07, h + .3, .07), col, -L / 2 + k * L / n, Hm - .3 + (h + .3) / 2, 0); for (const f of [.4, .9]) t(UB(L, .05, .03), col, 0, Hm + h * f, 0); }
+    else t(UB(L + d * .5, top - bot, d), col, 0, (top + bot) / 2, 0);
+    umgMauerSeg(seg, ax, az, bx, bz, top); }
+  umgMauerKante(m, seg); }
+function umgMauerFlaeche(c, out, m) {                                                  // swissBUILDINGS3D: Grundriss (mit Löchern), Oberkante je Eckpunkt über dem Gelände
+  const ringe = [m.ring, ...(m.loecher || [])].filter(r => r.length >= 3), seg = new Map(), pos = [], posT = [];
+  const wand = m.gedeckt ? '#d3cec3' : '#c4bfb4', krone = m.krone || (m.gedeckt ? '#7a5a48' : '#b5b0a6');      // Wandfarbe genähert (von oben nicht sichtbar), Krone aus dem Luftbild
+  const Y = ringe.map(r => r.map(([x, z, h]) => { const y = H(x, z); return [x - c.x, y, z - c.z, h, x, z]; }));
+  for (const r of Y) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], ya = a[1] + a[3], yb = b[1] + b[3], ba = a[1] - .3, bb = b[1] - .3;
+    pos.push(a[0], ba, a[2], b[0], bb, b[2], b[0], yb, b[2], a[0], ba, a[2], b[0], yb, b[2], a[0], ya, a[2]); umgMauerSeg(seg, a[4], a[5], b[4], b[5], Math.max(ya, yb)); }
+  const flat = Y.flat(), tri = THREE.ShapeUtils.triangulateShape(Y[0].map(v => new THREE.Vector2(v[0], v[2])), Y.slice(1).map(r => r.map(v => new THREE.Vector2(v[0], v[2]))));
+  for (const f of tri) for (const i of f) { const v = flat[i]; posT.push(v[0], v[1] + v[3], v[2]); }
+  const mk = A => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); g.computeVertexNormals(); return g; };
+  out.push([mk(pos), wand]); if (posT.length) out.push([mk(posT), krone]);
+  umgMauerKante(m, seg); }
 function umgMoebelTeile(c, out, licht, draht, kegel = []) {
   for (const [art, v] of c.moebel || []) { const [x, z] = v, X = x - c.x, Z = z - c.z;
     if (art === 'lampe') { const y = H(x, z), h = v[3], r = nearRoad(x, z, 9, 20), a = r ? Math.atan2(r.x - x, r.z - z) : 0, t = umgTeile(out, X, y, Z, -a), tl = umgTeile(licht, X, y, Z, -a);   // Kopf zur Fahrbahn
@@ -180,6 +210,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x, 0, c.z); m.renderOrder = 2; ms.push(m); }
   if (licht.length) { const m = new THREE.Mesh(merge(licht), umgLampMat); m.position.set(c.x, 0, c.z); ms.push(m); }
   if (draht.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(draht, 3)); const m = new THREE.LineSegments(g, umgDrahtMat); m.position.set(c.x, 0, c.z); m.frustumCulled = false; ms.push(m); }
+  for (const m of c.mauer || []) umgMauerLinie(c, out, m); for (const m of c.mauerF || []) umgMauerFlaeche(c, out, m);
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   const strauch = c.busch.filter(b => !b[3]), hecke = c.busch.filter(b => b[3]);

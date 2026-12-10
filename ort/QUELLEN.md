@@ -27,6 +27,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Gemessene Grundrisse (Wandlinie) | swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB derselben Kacheln (Asset `…gdb.zip` neben `…citygml.zip`). Cache `data/beromuenster/floor/<kachel>.pkl`, die GDB wird nach dem Lesen gelöscht | wie oben (Items 2024) | wie swissBUILDINGS3D (OGD, «© swisstopo») |
 | Laser-Punktwolke (Kaminlage in den Fokusflächen) | swissSURFACE3D, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swisssurface3d`, Items `swisssurface3d_2026_<E>-<N>` (`.copc.laz`). Gelesen wird nur der Ausschnitt der fünf Fokusflächen (Bereichsabfrage). Cache `data/beromuenster/lidar/<fokus>.npz` | Befliegung 2026, Abruf 9.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
 | Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
+| Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -247,6 +248,39 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 
 - **Lage auf der Fahrbahn:** Liegt ein Punkt in OSM auf der Fahrbahn einer Spielstrasse, wird er an deren Rand gerückt. An Kreuzungen wird gegen alle nahen Strassen geprüft.
 - **Datenlage:** In der Altstadt (Fläcke) führt OSM kaum Strassenlampen. Es werden keine erfunden.
+
+## Mauern und Zäune (10.12.2026)
+
+`pipeline/mauern.py` schreibt `ort/mauern.json`. Das Spiel baut die Mauern im Umgebungsfeld (`src/umgebung.js`) und gibt ihnen eine Kollision wie Hauswänden. Niedrige Mauern lassen sich überklettern.
+
+**Grosse Mauern: 36 Stück, rund 1,5 km**
+- Quelle: swissBUILDINGS3D 3.0, Ebene «Floor», Objektart «Mauer gross» (29) und «Mauer gross gedeckt» (7). Dieselben Kacheln wie für die Gebäude, © swisstopo, OGD, Cache `data/beromuenster/mauern_b3d.json`.
+- Die bisherige Pipeline liess Mauern weg (`b3d_gdb.py`: `SKIP`).
+- Die Teilflächen je UUID werden vereinigt. Die Form ist der gemessene Grundriss, Höfe bleiben offen.
+- Lage: 26 beim Stift Beromünster (Gartenmauern, Stützmauer um den Chor, Mauern am Stiftsbezirk), 3 Friedhofsmauern St. Agatha in Neudorf, 3 in Schwarzenbach, übrige verstreut.
+- Lagekontrolle: Über das 10-cm-Luftbild gelegt, decken sich die Grundrisse am Stift und in Neudorf genau mit den sichtbaren Mauern. Auch «gedeckt» passt zu den Mauern mit Ziegelabdeckung im Bild.
+- Nicht auf der Spielfahrbahn: Die Dorfstrassen im Spiel (`strassen/dorf.json`) sind aus Mittellinie und Breitenklasse genähert und liegen stellenweise über echten Mauern. Das betrifft die Ostseite des Stifts und die Südwestecke des Friedhofs Neudorf. Dort ist die Mauerfläche ausgeschnitten (halbe Fahrbahnbreite plus 25 cm), damit Autos nicht in einer Mauer stecken. Das sind 97 von 1360 m² (7 %); aus 36 Mauern werden 38 Teile.
+- Höhe: Oberkante über dem Boden je Eckpunkt (Eckpunkte alle 2 m), gemessen in swissSURFACE3D 2026. Das 90. Perzentil der Punkte (Klassen 1, 2, 6) in der Mauerfläche im Umkreis von 1,5 m, minus dem Median der Bodenpunkte 0,5 bis 3 m ausserhalb. Gemessen sind 77 % der Eckpunkte, sonst gilt die Gesamthöhe aus swissBUILDINGS3D. Median 1,9 m.
+- Bei Stützmauern ist der Boden ausserhalb der Mittelwert beider Seiten. Die Mauer steht deshalb auf dem geglätteten Spielgelände etwa richtig.
+- Krone: Farbe aus dem 10-cm- bzw. 20-cm-Luftbild, innerhalb der um 15 cm verkleinerten Fläche, am um den Bildversatz verschobenen Ort. Gemessen bei 22 Mauern. Bewuchs (grünlich) und Schatten (dunkel) zählen nicht.
+- Genähert: Wandfarbe (von oben nicht sichtbar; Putz hell bei gedeckten Mauern, sonst Stein hellgrau). Krone bei gedeckten Mauern ohne Messwert ziegelbraun, sonst grau.
+
+**Mauern und Zäune aus OpenStreetMap: 10 Linien, 291 m**
+- Quelle: `barrier=wall`, `retaining_wall`, `city_wall`, `fence`. Nur dort übernommen, wo keine swissBUILDINGS3D-Mauer liegt (16 von 26 Linien waren doppelt). Darunter sind 5 Stützmauern, 4 Mauern und 1 Zaun.
+- Höhe aus swissSURFACE3D, alle 0,5 m:
+  - Oberkante: 90. Perzentil der Punkte im Umkreis von 0,3 m.
+  - Boden: Median der Bodenpunkte 0,6 bis 2,5 m links und rechts. Bei Stützmauern auch der Höhensprung zwischen beiden Seiten.
+  - Geglättet über 2,5 m. Bei 2 Linien ohne Messpunkte ist die Höhe genähert (Mauer 1,2 m, Stützmauer 1 m).
+- Genähert: Stärke (Mauer 35 cm, Steinmauer 50 cm, Stützmauer 40 cm), Farbe, Zaun als Pfosten alle 2,5 m mit zwei Latten.
+- Kronenfarbe nicht übernommen: Eine 1-Pixel-Linie trifft die schmale Krone im Bild nicht sicher. Die Proben zeigten oft Gras oder Schatten.
+
+**Mauern allein aus der Punktwolke: geprüft, nicht übernommen**
+- Gesucht wurden längliche Erhebungen der Klasse 1 (laut swisstopo unter anderem Mauern) von 0,35 bis 3,2 m Höhe in den fünf Fokusflächen: mindestens 3 m lang, höchstens 1 m breit, mindestens 3 m von Dachpunkten entfernt, nicht in Vegetation, nicht bei Autos, Pools und Trampolinen. Das ergab 239 Kandidaten.
+- Stichprobe von 48 im Luftbild:
+  - 13 sind Mauern oder Zäune.
+  - 7 sind Fehlfunde: Spielgeräte, Tore, eine Baustelle, Fahrzeuge, ein Carport.
+  - 28 lassen sich nicht beurteilen: im Schatten oder unter dem versetzten Dach.
+- Das sind 65 % der beurteilbaren Funde, zu wenig.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

@@ -147,6 +147,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - Übernommen nur, wenn die gefundene Fläche zur Leistung im Register passt (0,4- bis 2,2-mal die genäherte Fläche). Das Rechteck folgt den Achsen der Dachfläche.
     - Ergebnis: 61 von 164 Häusern mit Anlage in den Fokusflächen (Chappelhof 29 von 58, Beromünster 1 von 17, Gunzwil 10 von 36, Neudorf 17 von 37, Schwarzenbach 4 von 16), 90 Felder. Die übrigen behalten die genäherte Lage.
     - Sichtprüfung über allen gefundenen Feldern im Luftbild: rund 80 bis 85 % liegen auf echten Modulfeldern. Fehlfunde sind dunkle Flachdach- und Terrassenteile.
+    - Übrige Gemeinde (`solar_luftbild.py --gemeinde`): SWISSIMAGE 10 cm als COG-Ausschnitt je Haus, Bildversatz aus dem Kaminlauf (Zelle 140 m, sonst Median der verlässlichen Zellen im Umkreis von 600 m). 248 Häuser mit Anlage geprüft, bei 60 ist die Lage gemessen. Stichprobe von 36 Häusern im Bild: rund 85 % der Felder liegen auf echten Modulen.
+    - Zusammen: 121 Häuser mit 200 Feldern an gemessener Lage. Die übrigen Anlagen behalten die genäherte Lage.
   - Ergebnis: 585 Felder, zusammen 31 800 m². Nach Ortsteil: Beromünster 153, Gunzwil 115, Neudorf 102, Schwarzenbach 25, Weiler 12.
   - Beispiel: Chappelhof 2 mit 9,9 kW ergibt ein Feld von 10,5 × 5,2 m.
 - **Balkone aus der Punktwolke (geprüft, nicht übernommen):** Ich habe Gebäudepunkte 1,1 bis 2,8 m vor den Wänden gesucht, unter der Traufe und ausserhalb aller Dachflächen. Viele Funde liegen aber auf verlängerten Dächern, Carports, Pergolen und Markisen. Ohne Seitenansicht lässt sich das nicht trennen. Die Balkone bleiben genähert.

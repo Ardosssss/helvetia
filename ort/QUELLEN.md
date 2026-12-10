@@ -26,6 +26,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
 | Gemessene Grundrisse (Wandlinie) | swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB derselben Kacheln (Asset `…gdb.zip` neben `…citygml.zip`). Cache `data/beromuenster/floor/<kachel>.pkl`, die GDB wird nach dem Lesen gelöscht | wie oben (Items 2024) | wie swissBUILDINGS3D (OGD, «© swisstopo») |
 | Laser-Punktwolke (Kaminlage und Orthofoto in den Fokusflächen) | swissSURFACE3D, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swisssurface3d`, Items `swisssurface3d_2026_<E>-<N>` (`.copc.laz`). Gelesen wird nur der Ausschnitt der fünf Fokusflächen (Bereichsabfrage). Cache `data/beromuenster/lidar/<fokus>.npz` | Befliegung 2026, Abruf 9.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
+| Geländemodell (Orthofoto der Gemeindekacheln) | swissALTI3D 2 m, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissalti3d`, neuestes Item je km-Kachel (`…_2_2056_5728.tif`, COG). Gelesen wird nur der Ausschnitt um die Dächer einer Kachel, kein Cache | Abruf 10.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
 | Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
@@ -256,12 +257,25 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Gespiegelt wird auch, was am Lochrand steht, etwa der Teil eines Autos.
   - Wo der Umriss in der Punktwolke vom Bild abweicht, bleibt ein schmaler heller Rest der Dachkante.
   - Was im Original wirklich unter dem Dachrand liegt (Sockel, Kies), ist nicht bekannt; die Füllung ist genähert.
-  - Die 20-cm-Gemeindebilder sind nicht umgerechnet; dort bleibt der Dachversatz auf dem Boden.
+  - Die 20-cm-Gemeindebilder: siehe unten «Orthofoto der Gemeindekacheln».
 - **Prüfung** (`pruefung_*_ortho.json`):
   - Handy: Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,30 m, 8,5 Bilder/s, 135 Texturen.
   - Desktop: dieselben Werte (2 von 2, 0 Kollisionen, 9 von 9, keine doppelte Geometrie, 0 Fehler), 1,7 Bilder/s.
   - Die Achsabweichung war bei der Desktop-Fahrt einmal 5,7 m: Das Auto stockte an der Einmündung zur Fläcke. Die Nachfahrt (`pruefung_desktop_ortho_fahrt2.json`) ergab 1,83 m, wie bei früheren Läufen (1,4 bis 2,3 m). Geometrie ändert das Orthofoto nicht.
   - Freie Kamera an 7 Stellen (Chappelhof, Fläcke) vorher und nachher: 0 Seitenfehler.
+- **Orthofoto der Gemeindekacheln (20 cm):** `pipeline/orthofoto.py --gemeinde`.
+  - Dort gibt es keine Punktwolke im Cache. Die Dachhöhe kommt aus den Dachdreiecken der Spielgebäude (`r/*.b3z`, swissBUILDINGS3D), je Bildpunkt gerastert.
+  - Das Gelände darunter kommt aus swissALTI3D 2 m: neuestes Jahr je km-Kachel, nur der Ausschnitt als COG-Bereichsabfrage, bilinear.
+  - So liegt jedes Dach im Orthofoto genau unter dem Spieldach. Die Dachtextur im Spiel sieht vorher (Bildversatz) und nachher (Orthofoto) gleich aus.
+  - Bildversatz und Füllung wie bei den Fokusbildern (Saum 0,4 m, Übergang zwischen den 140-m-Feldern 6 m).
+  - 166 Kacheln:
+    - 100 mit Bildversatz null: unverändert.
+    - 2 ohne Bildversatz: unverändert.
+    - 37 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
+    - 27 als Orthofoto (`z/g_*_o.jpg`, zusammen 25 MB). Dort sind im Mittel 0,4 % der Fläche verdeckter Boden, höchstens 1,5 %.
+  - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
+  - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
+  - Grenze: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
   - Drei Arten der Aufhellung versucht: Verstärkung je Farbkanal; Übertragung von Mittelwert und Streuung mit Entrauschen; eigene Behandlung von Rasen im Schatten.

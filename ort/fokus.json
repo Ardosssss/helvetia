@@ -975,13 +975,15 @@
   {
    "name": "g_-13_-105",
    "art": "gemeinde",
-   "datei": "z/g_-13_-105.jpg",
+   "datei": "z/g_-13_-105_o.jpg",
    "x0": -5460.0,
    "z0": -44100.0,
    "x1": -5040.0,
    "z1": -43680.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-13_-105.jpg",
+   "ortho": true
   },
   {
    "name": "g_-13_-104",
@@ -1063,24 +1065,28 @@
   {
    "name": "g_-12_-108",
    "art": "gemeinde",
-   "datei": "z/g_-12_-108.jpg",
+   "datei": "z/g_-12_-108_o.jpg",
    "x0": -5040.0,
    "z0": -45360.0,
    "x1": -4620.0,
    "z1": -44940.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-12_-108.jpg",
+   "ortho": true
   },
   {
    "name": "g_-12_-107",
    "art": "gemeinde",
-   "datei": "z/g_-12_-107.jpg",
+   "datei": "z/g_-12_-107_o.jpg",
    "x0": -5040.0,
    "z0": -44940.0,
    "x1": -4620.0,
    "z1": -44520.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-12_-107.jpg",
+   "ortho": true
   },
   {
    "name": "g_-12_-104",
@@ -1206,13 +1212,15 @@
   {
    "name": "g_-11_-96",
    "art": "gemeinde",
-   "datei": "z/g_-11_-96.jpg",
+   "datei": "z/g_-11_-96_o.jpg",
    "x0": -4620.0,
    "z0": -40320.0,
    "x1": -4200.0,
    "z1": -39900.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-11_-96.jpg",
+   "ortho": true
   },
   {
    "name": "g_-11_-95",
@@ -1360,13 +1368,15 @@
   {
    "name": "g_-9_-106",
    "art": "gemeinde",
-   "datei": "z/g_-9_-106.jpg",
+   "datei": "z/g_-9_-106_o.jpg",
    "x0": -3780.0,
    "z0": -44520.0,
    "x1": -3360.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-9_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-9_-105",
@@ -1393,13 +1403,15 @@
   {
    "name": "g_-9_-101",
    "art": "gemeinde",
-   "datei": "z/g_-9_-101.jpg",
+   "datei": "z/g_-9_-101_o.jpg",
    "x0": -3780.0,
    "z0": -42420.0,
    "x1": -3360.0,
    "z1": -42000.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-9_-101.jpg",
+   "ortho": true
   },
   {
    "name": "g_-9_-100",
@@ -1448,13 +1460,15 @@
   {
    "name": "g_-8_-108",
    "art": "gemeinde",
-   "datei": "z/g_-8_-108.jpg",
+   "datei": "z/g_-8_-108_o.jpg",
    "x0": -3360.0,
    "z0": -45360.0,
    "x1": -2940.0,
    "z1": -44940.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-8_-108.jpg",
+   "ortho": true
   },
   {
    "name": "g_-8_-107",
@@ -1470,24 +1484,28 @@
   {
    "name": "g_-8_-106",
    "art": "gemeinde",
-   "datei": "z/g_-8_-106.jpg",
+   "datei": "z/g_-8_-106_o.jpg",
    "x0": -3360.0,
    "z0": -44520.0,
    "x1": -2940.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-8_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-8_-105",
    "art": "gemeinde",
-   "datei": "z/g_-8_-105.jpg",
+   "datei": "z/g_-8_-105_o.jpg",
    "x0": -3360.0,
    "z0": -44100.0,
    "x1": -2940.0,
    "z1": -43680.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-8_-105.jpg",
+   "ortho": true
   },
   {
    "name": "g_-8_-104",
@@ -1536,13 +1554,15 @@
   {
    "name": "g_-8_-100",
    "art": "gemeinde",
-   "datei": "z/g_-8_-100.jpg",
+   "datei": "z/g_-8_-100_o.jpg",
    "x0": -3360.0,
    "z0": -42000.0,
    "x1": -2940.0,
    "z1": -41580.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-8_-100.jpg",
+   "ortho": true
   },
   {
    "name": "g_-8_-99",
@@ -1624,13 +1644,15 @@
   {
    "name": "g_-7_-106",
    "art": "gemeinde",
-   "datei": "z/g_-7_-106.jpg",
+   "datei": "z/g_-7_-106_o.jpg",
    "x0": -2940.0,
    "z0": -44520.0,
    "x1": -2520.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-7_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-7_-105",
@@ -1668,13 +1690,15 @@
   {
    "name": "g_-7_-101",
    "art": "gemeinde",
-   "datei": "z/g_-7_-101.jpg",
+   "datei": "z/g_-7_-101_o.jpg",
    "x0": -2940.0,
    "z0": -42420.0,
    "x1": -2520.0,
    "z1": -42000.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-7_-101.jpg",
+   "ortho": true
   },
   {
    "name": "g_-7_-100",
@@ -1778,24 +1802,28 @@
   {
    "name": "g_-6_-106",
    "art": "gemeinde",
-   "datei": "z/g_-6_-106.jpg",
+   "datei": "z/g_-6_-106_o.jpg",
    "x0": -2520.0,
    "z0": -44520.0,
    "x1": -2100.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-6_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-6_-105",
    "art": "gemeinde",
-   "datei": "z/g_-6_-105.jpg",
+   "datei": "z/g_-6_-105_o.jpg",
    "x0": -2520.0,
    "z0": -44100.0,
    "x1": -2100.0,
    "z1": -43680.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-6_-105.jpg",
+   "ortho": true
   },
   {
    "name": "g_-6_-104",
@@ -1910,24 +1938,28 @@
   {
    "name": "g_-5_-106",
    "art": "gemeinde",
-   "datei": "z/g_-5_-106.jpg",
+   "datei": "z/g_-5_-106_o.jpg",
    "x0": -2100.0,
    "z0": -44520.0,
    "x1": -1680.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-5_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-5_-105",
    "art": "gemeinde",
-   "datei": "z/g_-5_-105.jpg",
+   "datei": "z/g_-5_-105_o.jpg",
    "x0": -2100.0,
    "z0": -44100.0,
    "x1": -1680.0,
    "z1": -43680.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-5_-105.jpg",
+   "ortho": true
   },
   {
    "name": "g_-5_-104",
@@ -1987,13 +2019,15 @@
   {
    "name": "g_-4_-115",
    "art": "gemeinde",
-   "datei": "z/g_-4_-115.jpg",
+   "datei": "z/g_-4_-115_o.jpg",
    "x0": -1680.0,
    "z0": -48300.0,
    "x1": -1260.0,
    "z1": -47880.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-115.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-113",
@@ -2020,13 +2054,15 @@
   {
    "name": "g_-4_-108",
    "art": "gemeinde",
-   "datei": "z/g_-4_-108.jpg",
+   "datei": "z/g_-4_-108_o.jpg",
    "x0": -1680.0,
    "z0": -45360.0,
    "x1": -1260.0,
    "z1": -44940.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-108.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-107",
@@ -2042,24 +2078,28 @@
   {
    "name": "g_-4_-106",
    "art": "gemeinde",
-   "datei": "z/g_-4_-106.jpg",
+   "datei": "z/g_-4_-106_o.jpg",
    "x0": -1680.0,
    "z0": -44520.0,
    "x1": -1260.0,
    "z1": -44100.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-106.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-105",
    "art": "gemeinde",
-   "datei": "z/g_-4_-105.jpg",
+   "datei": "z/g_-4_-105_o.jpg",
    "x0": -1680.0,
    "z0": -44100.0,
    "x1": -1260.0,
    "z1": -43680.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-105.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-104",
@@ -2130,24 +2170,28 @@
   {
    "name": "g_-4_-98",
    "art": "gemeinde",
-   "datei": "z/g_-4_-98.jpg",
+   "datei": "z/g_-4_-98_o.jpg",
    "x0": -1680.0,
    "z0": -41160.0,
    "x1": -1260.0,
    "z1": -40740.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-98.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-97",
    "art": "gemeinde",
-   "datei": "z/g_-4_-97.jpg",
+   "datei": "z/g_-4_-97_o.jpg",
    "x0": -1680.0,
    "z0": -40740.0,
    "x1": -1260.0,
    "z1": -40320.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-4_-97.jpg",
+   "ortho": true
   },
   {
    "name": "g_-4_-96",
@@ -2207,24 +2251,28 @@
   {
    "name": "g_-3_-113",
    "art": "gemeinde",
-   "datei": "z/g_-3_-113.jpg",
+   "datei": "z/g_-3_-113_o.jpg",
    "x0": -1260.0,
    "z0": -47460.0,
    "x1": -840.0,
    "z1": -47040.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-3_-113.jpg",
+   "ortho": true
   },
   {
    "name": "g_-3_-112",
    "art": "gemeinde",
-   "datei": "z/g_-3_-112.jpg",
+   "datei": "z/g_-3_-112_o.jpg",
    "x0": -1260.0,
    "z0": -47040.0,
    "x1": -840.0,
    "z1": -46620.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-3_-112.jpg",
+   "ortho": true
   },
   {
    "name": "g_-3_-109",
@@ -2317,24 +2365,28 @@
   {
    "name": "g_-3_-98",
    "art": "gemeinde",
-   "datei": "z/g_-3_-98.jpg",
+   "datei": "z/g_-3_-98_o.jpg",
    "x0": -1260.0,
    "z0": -41160.0,
    "x1": -840.0,
    "z1": -40740.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-3_-98.jpg",
+   "ortho": true
   },
   {
    "name": "g_-3_-97",
    "art": "gemeinde",
-   "datei": "z/g_-3_-97.jpg",
+   "datei": "z/g_-3_-97_o.jpg",
    "x0": -1260.0,
    "z0": -40740.0,
    "x1": -840.0,
    "z1": -40320.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-3_-97.jpg",
+   "ortho": true
   },
   {
    "name": "g_-3_-96",
@@ -2405,13 +2457,15 @@
   {
    "name": "g_-2_-112",
    "art": "gemeinde",
-   "datei": "z/g_-2_-112.jpg",
+   "datei": "z/g_-2_-112_o.jpg",
    "x0": -840.0,
    "z0": -47040.0,
    "x1": -420.0,
    "z1": -46620.0,
    "px": 2048,
-   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)"
+   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr), © swisstopo (offene Daten), als 20-cm-Ausschnitt aus der COG-Datei, auf Spielkoordinaten umgerechnet (pipeline/gemeinde_bilder.py)",
+   "datei_roh": "z/g_-2_-112.jpg",
+   "ortho": true
   },
   {
    "name": "g_-2_-111",

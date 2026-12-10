@@ -257,6 +257,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Wo der Umriss in der Punktwolke vom Bild abweicht, bleibt ein schmaler heller Rest der Dachkante.
   - Was im Original wirklich unter dem Dachrand liegt (Sockel, Kies), ist nicht bekannt; die Füllung ist genähert.
   - Die 20-cm-Gemeindebilder sind nicht umgerechnet; dort bleibt der Dachversatz auf dem Boden.
+- **Prüfung** (`pruefung_*_ortho.json`):
+  - Handy: Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,30 m, 8,5 Bilder/s, 135 Texturen.
+  - Desktop: dieselben Werte (2 von 2, 0 Kollisionen, 9 von 9, keine doppelte Geometrie, 0 Fehler), 1,7 Bilder/s.
+  - Die Achsabweichung war bei der Desktop-Fahrt einmal 5,7 m: Das Auto stockte an der Einmündung zur Fläcke. Die Nachfahrt (`pruefung_desktop_ortho_fahrt2.json`) ergab 1,83 m, wie bei früheren Läufen (1,4 bis 2,3 m). Geometrie ändert das Orthofoto nicht.
+  - Freie Kamera an 7 Stellen (Chappelhof, Fläcke) vorher und nachher: 0 Seitenfehler.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
   - Drei Arten der Aufhellung versucht: Verstärkung je Farbkanal; Übertragung von Mittelwert und Streuung mit Entrauschen; eigene Behandlung von Rasen im Schatten.

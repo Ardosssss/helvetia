@@ -22,7 +22,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import orthofoto as O
 from kamine_lidar import bild_url, lv, T4
 ROOT = O.ROOT; Image.MAX_IMAGE_PIXELS = None
-N_PX, ZELLE = 2048, 300.0
+N_PX, N_MAX, ZELLE = 2048, 4096, 300.0   # mindestens 2048 px und mindestens 1 m je Bildpunkt (wie die alten Ortsbilder), höchstens 4096 (Desktop-Grenze im Spiel)
+
+
+def breite(p):
+    return min(N_MAX, max(N_PX, int(round(p['img'][2] - p['img'][0]))))
 OJ = os.path.join(ROOT, 'ort', 'ortsbilder.json')
 SURF = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items'
 _copc = {}
@@ -123,13 +127,17 @@ def messen(fo, Hb, px, nfeld=6, g=.2):
     return K
 
 
-def ort(p):
-    t = time.time(); x0, z0, x1, z1 = p['img']; fo = dict(name=p['id'], x0=x0, z0=z0, x1=x1, z1=z1); W = N_PX; px = (x1 - x0) / W
+def ort(p, alt=None):
+    """alt: bestehender Eintrag in ortsbilder.json – dann wird der gemessene Versatz übernommen und nur das Bild neu gerechnet."""
+    t = time.time(); x0, z0, x1, z1 = p['img']; fo = dict(name=p['id'], x0=x0, z0=z0, x1=x1, z1=z1); W = breite(p); px = (x1 - x0) / W
     I, leer = luftbild(x0, z0, x1, z1, W)
     Hb = O.hoehe_gemeinde(fo, W, px, baeume=False)
-    K = messen(fo, Hb, px) if Hb.any() else {}
-    gut = [v for v in K.values() if O.verlaesslich_k(v)]; mx = mz = 0.0; einig = False
-    if len(gut) >= 3:                                                                        # nur übereinstimmende Messungen: ein Versatz für den ganzen Ort
+    if alt:
+        a = alt['stat']; mx, mz = a['k']; einig = a['einig']; gut = [None] * a['felder_sicher']; K = [None] * a['felder']
+    else:
+        K = messen(fo, Hb, px) if Hb.any() else {}
+        gut = [v for v in K.values() if O.verlaesslich_k(v)]; mx = mz = 0.0; einig = False
+    if not alt and len(gut) >= 3:                                                                        # nur übereinstimmende Messungen: ein Versatz für den ganzen Ort
         ax, az = np.array([v['kx'] for v in gut]), np.array([v['kz'] for v in gut]); mx, mz = float(np.median(ax)), float(np.median(az))
         einig = np.median(np.abs(ax - mx)) <= .07 and np.median(np.abs(az - mz)) <= .07
         if not einig: mx = mz = 0.0
@@ -148,12 +156,12 @@ def main():
     if '--prozesse' in arg: i = arg.index('--prozesse'); pz = int(arg[i + 1]); del arg[i:i + 2]
     P = json.load(open(os.path.join(ROOT, 'w', 'places.json'))); P = [p for p in P if not arg or p['id'] in arg]
     D = json.load(open(OJ)) if os.path.exists(OJ) else {}
-    todo = [p for p in P if arg or p['id'] not in D]
+    todo = [p for p in P if arg or p['id'] not in D or D[p['id']]['px'] != breite(p)]   # neu oder in zu kleiner Breite gerechnet
     print('Orte', len(todo), flush=True)
     from concurrent.futures import ProcessPoolExecutor, as_completed
     import multiprocessing as mp
     with ProcessPoolExecutor(pz, mp_context=mp.get_context('spawn'), max_tasks_per_child=1) as ex:
-        fs = {ex.submit(ort, p): p['id'] for p in todo}
+        fs = {ex.submit(ort, p, None if arg else D.get(p['id'])): p['id'] for p in todo}
         for f in as_completed(fs):
             try: i, e = f.result()
             except Exception as err: print(fs[f], 'Fehler', err, flush=True); continue

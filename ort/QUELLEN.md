@@ -559,6 +559,7 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 
 - **Abstand der Figur zur Wand:** Auf dem Desktop dauert ein Bild 0,7 s, die Figur kommt pro Bild fast 1 m voran. Sie bleibt deshalb bis zu 1,29 m vor der Wand stehen. Auf dem Handy (6 Bilder/s) steht sie an allen 9 Wänden bei 0,42 m, die Kollision ist also unverändert.
 - **Bildvergleich vorher/nachher** (freie Kamera über Fläcke, Chappelhof, Neudorf): Die Kamine stehen an der gemessenen Stelle, oft zwei je Dach.
+- **Nach den Kaminen der übrigen Gemeinde** (Handy, `pruefung_handy_kamine.json`): Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 0,99 m, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 277 000 Dreiecke, 6,2 Bilder/s.
 
 ## Vorschau (lokal, ohne Deployment)
 

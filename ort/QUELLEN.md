@@ -278,6 +278,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - 19 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
     - 45 als Orthofoto (`z/g_*_o.jpg`, zusammen 43 MB), davon 18 erst durch die Baumkronen. Dort sind im Mittel 0,5 % der Fläche verdeckter Boden, höchstens 2,1 %.
   - Erster Lauf nur mit Gebäuden (27 Kacheln, 25 MB) war live; dieser Stand ersetzt ihn.
+  - Prüfung dieses Stands (`pruefung_*_ortho_v3.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,90 m bzw. 1,37 m.
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
   - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Wald bleibt wie im Bild (siehe oben).

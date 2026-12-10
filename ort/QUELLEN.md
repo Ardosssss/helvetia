@@ -274,6 +274,21 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Genähert: Stärke (Mauer 35 cm, Steinmauer 50 cm, Stützmauer 40 cm), Farbe, Zaun als Pfosten alle 2,5 m mit zwei Latten.
 - Kronenfarbe nicht übernommen: Eine 1-Pixel-Linie trifft die schmale Krone im Bild nicht sicher. Die Proben zeigten oft Gras oder Schatten.
 
+**Tests mit den Mauern** (`pruefung_*_mauern.json`):
+- Handy:
+  - Fahrt: Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 1,01 m.
+  - Gehprobe: 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler.
+  - 163 Zeichenaufrufe, 282 000 Dreiecke, 6,5 Bilder/s.
+- Desktop:
+  - Fahrt: Wegpunkte 2 von 2, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 2,30 m. Das liegt in der Streuung der A/B-Läufe von 1,8 bis 2,3 m bei 1,4 Bildern/s.
+  - Gehprobe: 9 von 9 Prüfwänden bei 0,42 m, 0 Seitenfehler.
+  - 500 Zeichenaufrufe, 527 000 Dreiecke.
+- Gehprobe an drei Mauern (Handy; je eine gerade Aussenkante der Stiftsmauer Nord, der Stiftsmauer Süd und der Friedhofsmauer Neudorf): Die Figur bleibt jeweils 0,42 m vor der Mauer stehen, die Mauer hält auf, davor ist frei.
+- Bildvergleich vorher und nachher, freie Kamera:
+  - Stift und Neudorf sind von oben zu sehen.
+  - Die Gartenmauern und die Stützmauer am Chor stehen dort, wo das Luftbild sie zeigt.
+  - Die Friedhofsmauer fasst den Friedhof ein.
+
 **Mauern allein aus der Punktwolke: geprüft, nicht übernommen**
 - Gesucht wurden längliche Erhebungen der Klasse 1 (laut swisstopo unter anderem Mauern) von 0,35 bis 3,2 m Höhe in den fünf Fokusflächen: mindestens 3 m lang, höchstens 1 m breit, mindestens 3 m von Dachpunkten entfernt, nicht in Vegetation, nicht bei Autos, Pools und Trampolinen. Das ergab 239 Kandidaten.
 - Stichprobe von 48 im Luftbild:

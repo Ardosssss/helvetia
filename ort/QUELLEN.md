@@ -30,6 +30,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
 | Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -379,6 +380,15 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Wo ein Bach eine Strasse kreuzt, fehlt das Band auf der Fahrbahn (halbe Fahrbahnbreite plus Bachbreite plus 50 cm). Dort fliesst das Wasser unter der Strasse durch.
 - Nicht übernommen: Ufer und Bachbett als Geländeform; das Gelände bleibt swissALTI3D wie bisher.
 - Tests (`pruefung_*_bach.json`): Handy und Desktop je Fahrt 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; grösste Abweichung von der Fahrbahnachse 1.01 m bzw. 1.35 m. Bilder: Bach im Wald bei Gunzwil, Wyna im Kanal in Beromünster.
+
+## Hausnummern (10.12.2026)
+
+`pipeline/hausnummern.py` schreibt `ort/hausnummern.json`. Das Spiel zeigt an jedem Hauseingang die Hausnummer.
+
+- Nummer und Lage: GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`, Felder `DEINR`, `DKODE`/`DKODN`). Von 2514 Eingängen mit Nummer bekommen 1993 ein Schild. Mehrere Eingänge mit derselben Adresse am selben Haus erhalten ein Schild. 148 Eingänge gehören zu Häusern ohne gemessenen Grundriss und bleiben ohne Schild.
+- Lage am Haus wie die Türen: Der Eingang geht an die nächste Aussenwand des gemessenen Grundrisses, höchstens 3 m entfernt und nicht näher als 0,65 m an einer Hausecke. Das Schild hängt 0,95 m neben der Türmitte auf 1,9 m Höhe.
+- Genähert: Form und Farbe des Schilds (blaues Schild mit weissen Ziffern). Für Beromünster ist keine offene Quelle zur Schildform bekannt.
+- Bilder: Chappelhof, Under Müli und Under Brugg. Die Nummern «25», «12» und «12a» stehen lesbar neben den Türen.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

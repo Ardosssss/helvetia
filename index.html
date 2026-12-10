@@ -1658,6 +1658,21 @@ function umgBachBau(c, ms) { const P = [];                                      
       P.push(X0 + nx, y0, Z0 + nz, X1 + nx, y1, Z1 + nz, X1 - nx, y1, Z1 - nz, X0 + nx, y0, Z0 + nz, X1 - nx, y1, Z1 - nz, X0 - nx, y0, Z0 - nz); } }
   if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
   const m = new THREE.Mesh(g, umgBachMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
+// Hausnummern (ort/hausnummern.json, pipeline/hausnummern.py): Nummer und Eingang aus dem GWR, Schild 0,95 m neben der Türmitte auf 1,9 m;
+// Form und Farbe des Schilds genähert (blaues Schild, weisse Ziffern).
+const UMG_NR_Z = '0123456789abcd.', umgNrMat = (() => { const t = canvasTex(512, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = 'bold 54px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < UMG_NR_Z.length; i++) g.fillText(UMG_NR_Z[i], (i + .5) * w / 16, h / 2 + 3); }); return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); })();
+const umgNummern = (typeof fetch === 'function' ? fetch('ort/hausnummern.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => umgBereit.then(U => { if (!U || !d) return null;
+  for (const n of d.nummern || []) { const c = U.zelle(n[0], n[1]); (c.nr || (c.nr = [])).push(n); }
+  U.n.nummern = (d.nummern || []).length; for (const c of U.F.values()) if (c.ms && c.nr) umgFrei(c); return d; }));
+function umgNummernBau(c, out, ms) { const P = [], UV = [], cw = .045, ch = .09;
+  for (const [x, z, nx, nz, s] of c.nr) { const y = H(x, z) + 1.9, rx = nz, rz = -nx, X = x - nx * .02 - c.x, Z = z - nz * .02 - c.z, fx = X + nx * .0085, fz = Z + nz * .0085;
+    umgTeile(out, X, y, Z, Math.atan2(-nx, nz))(UB(s.length * cw + .07, .15, .015), '#1d4f91', 0, 0, 0);
+    for (let i = 0; i < s.length; i++) { const k = UMG_NR_Z.indexOf(s[i]); if (k < 0) continue; const t = (i - (s.length - 1) / 2) * cw, u0 = k / 16, u1 = (k + 1) / 16, y0 = y - ch / 2, y1 = y + ch / 2;
+      const ax = fx + rx * (t - cw / 2), az = fz + rz * (t - cw / 2), bx = fx + rx * (t + cw / 2), bz = fz + rz * (t + cw / 2);
+      P.push(ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y0, az, bx, y1, bz, ax, y1, az); UV.push(u0, 0, u1, 0, u1, 1, u0, 0, u1, 1, u0, 1); } }
+  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  const m = new THREE.Mesh(g, umgNrMat); m.position.set(c.x, 0, c.z); ms.push(m); }
 function umgMauerKante(m, seg) { const Rs = m.Rs || (m.Rs = new WeakSet()); for (const [R, a] of seg) { if (Rs.has(R)) continue; Rs.add(R); for (const s of a) regSeg(R, s[0], s[1], s[2], s[3], s[4]); } }   // je Region einmal
 function umgMauerSeg(seg, ax, az, bx, bz, top) { const R = regions.get(RK(Math.floor((ax + bx) / 2 / REG), Math.floor((az + bz) / 2 / REG))); if (!R || !R.segs) return; let a = seg.get(R); if (!a) seg.set(R, a = []); a.push([ax, az, bx, bz, top]); }
 function umgMauerLinie(c, out, m) {                                                    // OSM-Linie: Stücke von höchstens 2 m, Fuss im Gelände, Oberkante = Gelände + gemessene Höhe
@@ -1831,6 +1846,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x, 0, c.z); m.renderOrder = 2; ms.push(m); }
   if (licht.length) { const m = new THREE.Mesh(merge(licht), umgLampMat); m.position.set(c.x, 0, c.z); ms.push(m); }
   if (draht.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(draht, 3)); const m = new THREE.LineSegments(g, umgDrahtMat); m.position.set(c.x, 0, c.z); m.frustumCulled = false; ms.push(m); }
+  if (c.nr) umgNummernBau(c, out, ms);
   for (const m of c.mauer || []) umgMauerLinie(c, out, m); for (const m of c.mauerF || []) umgMauerFlaeche(c, out, m); for (const b of c.klein || []) umgKleinbau(c, out, b);
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }

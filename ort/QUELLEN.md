@@ -389,6 +389,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Lage am Haus wie die Türen: Der Eingang geht an die nächste Aussenwand des gemessenen Grundrisses, höchstens 3 m entfernt und nicht näher als 0,65 m an einer Hausecke. Das Schild hängt 0,95 m neben der Türmitte auf 1,9 m Höhe.
 - Genähert: Form und Farbe des Schilds (blaues Schild mit weissen Ziffern). Für Beromünster ist keine offene Quelle zur Schildform bekannt.
 - Bilder: Chappelhof, Under Müli und Under Brugg. Die Nummern «25», «12» und «12a» stehen lesbar neben den Türen.
+- Tests (`pruefung_*_nummern.json`): Handy und Desktop je Fahrt 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; grösste Abweichung von der Fahrbahnachse 1.01 m bzw. 1.37 m.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

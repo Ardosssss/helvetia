@@ -5,10 +5,12 @@ const IMGS = []; let nightMats = [], imgLoading = 0, camX = 0, camZ = 0;
 function addImg(x0, z0, x1, z1, url, maxL, pr, amp) { const im = { x0, z0, x1, z1, url, maxL, pr, amp, state: 'none', tex: null, mat: null, el: null, roofMat: null, t: 0 }; IMGS.push(im); return im; }
 function imgReady(im, el) { im.el = el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } im.tex = imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
 /* Besonders scharfe 800-m-Kacheln (pr 4): nur rund um die Kamera geladen, weiter weg wieder freigegeben */
-const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht
-function updHi() { for (const im of IMGS) { if (im.pr !== 4) continue; const d = Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ);
-    if (im.state === 'none') { if (d < HI_IN) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300) im.state = 'none'; }
-    else if (im.state === 'ready' && d > HI_OUT) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400, HI_MAX = coarse ? 4 : 9;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht; höchstens HI_MAX Bilder zugleich (die nächsten)
+const _hi = [];
+function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
+  for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
+    if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 function pumpImages() {
   updHi();
   if (imgLoading >= 2) return; let best = null, bd = 1e18;

@@ -321,7 +321,7 @@ def gemeinde(H, FO):
     return st
 
 if __name__ == '__main__':
-    H = json.load(open(os.path.join(ROOT, 'ort', 'beromuenster.json'))); FO = [b for b in json.load(open(os.path.join(ROOT, 'ort', 'fokus.json')))['bilder'] if b.get('name')]
+    H = json.load(open(os.path.join(ROOT, 'ort', 'beromuenster.json'))); FO = [b for b in json.load(open(os.path.join(ROOT, 'ort', 'fokus.json')))['bilder'] if b.get('name') and b.get('art') != 'gemeinde']
     pf = os.path.join(CACHE, 'protokoll.json'); prot = json.load(open(pf)) if os.path.exists(pf) else {}
     wahl = [a for a in sys.argv[1:] if not a.startswith('--')] or ([] if '--nur-gemeinde' in sys.argv else [b['name'] for b in FO])
     for fo in FO:
@@ -330,9 +330,10 @@ if __name__ == '__main__':
         print(fo['name'], 'Erhebungen', len(alle), 'Kamine', sum(f['ok'] for f in alle), flush=True)
     json.dump(prot, open(pf, 'w'))
     FOn = {b['name']: b for b in FO}                                                       # Bildversatz je Fokusfeld fürs Spiel: Dachtextur lagekorrigiert (src/c_zone.js)
-    json.dump({'quelle': 'Bildversatz der Dächer im Fokusbild je Meter Höhe über Boden, je 140-m-Feld (pipeline/kamine_lidar.py, Kantenvergleich Punktwolke swissSURFACE3D 2026 / Luftbild)',
-               'bilder': {n: {'zelle': round((FOn[n]['x1'] - FOn[n]['x0']) / 3, 2), 'k': {k: [round(c['kx'], 3), round(c['kz'], 3)] for k, c in v['neigung'].items() if c}} for n, v in prot.items() if n in FOn}},
-              open(os.path.join(ROOT, 'ort', 'neigung.json'), 'w'), ensure_ascii=False, indent=0)
+    ngp = os.path.join(ROOT, 'ort', 'neigung.json'); NG = json.load(open(ngp)) if os.path.exists(ngp) else {'bilder': {}}   # Einträge der Gemeindebilder (gemeinde_bilder.py) bleiben
+    NG['quelle'] = 'Bildversatz der Dächer im Luftbild je Meter Höhe über Boden, je 140-m-Feld (pipeline/kamine_lidar.py, Kantenvergleich Punktwolke swissSURFACE3D 2026 / Luftbild)'
+    NG['bilder'].update({n: {'zelle': round((FOn[n]['x1'] - FOn[n]['x0']) / 3, 2), 'k': {k: [round(c['kx'], 3), round(c['kz'], 3)] for k, c in v['neigung'].items() if c}} for n, v in prot.items() if n in FOn})
+    json.dump(NG, open(ngp, 'w'), ensure_ascii=False, indent=0)
     erg = {}
     for v in prot.values():
         for f in v['funde']:

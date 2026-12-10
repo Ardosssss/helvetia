@@ -209,9 +209,17 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Die Dächer tragen das Luftbild als Textur. Das Luftbild ist aber nicht senkrecht aufgenommen: Ein Dachpunkt liegt darin um k · Höhe über Boden versetzt, bei einem 12 m hohen Dach bis 3 m (siehe Kamine).
 - Bisher wurde die Textur ohne diesen Versatz aufgelegt. Dachfenster, Kamine, Modulfelder und Grate des Bildes lagen deshalb neben der Dachform, und die gemessenen 3D-Kamine und -Module standen doppelt.
 - Jetzt verschiebt das Spiel die Texturkoordinaten jeder Dachecke um k · (Höhe über dem Hausfuss). k gilt je 140-m-Feld des Fokusbilds und steht in `ort/neigung.json` (geschrieben von `pipeline/kamine_lidar.py`).
-- Nur für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Ausserhalb tragen die Dächer die 0,39-m-Ortsbilder; deren Befliegung ist nicht geprüft, die Textur bleibt dort unverändert.
+- Für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Für die übrige Gemeinde siehe «Luftbild 20 cm für die übrige Gemeinde».
 - In Gunzwil ist der Versatz nahe null (Ort fast senkrecht unter der Aufnahme), dort ändert sich nichts.
 - Geprüft für die Ortsbilder ausserhalb (`z/l_*.jpg`, 1 m je Pixel): Der Kantenvergleich mit der Punktwolke ergibt dort keinen verlässlichen Versatz (Werte am Rand des Suchbereichs, je Feld widersprüchlich, nicht passend zum 10-cm-Bild derselben Stelle). Bei 1 m je Pixel sind 1 bis 3 m Versatz zu wenig Bildpunkte. Deshalb keine Korrektur ausserhalb der Fokusflächen.
+
+## Luftbild 20 cm für die übrige Gemeinde (10.12.2026)
+
+- `pipeline/gemeinde_bilder.py`: 62 Kacheln à 420 × 420 m mit je mindestens 10 Häusern ausserhalb der fünf 10-cm-Fokusbilder. Sie decken 1462 von 1846 übrigen Häusern ab.
+- Quelle: SWISSIMAGE 10 cm (© swisstopo, offene Daten), neuestes Jahr je km-Kachel. Gelesen wird nur der Ausschnitt aus der COG-Datei, in der Übersichtsstufe 20 cm, umgerechnet wie die Fokusbilder. Je Kachel 2048 px, zusammen 56 MB.
+- 20 statt 10 cm, weil das Spiel im Umkreis der Kamera mehrere Bilder zugleich hält. Neu lädt es höchstens die 9 nächsten scharfen Bilder (Handy 4) und gibt weiter entfernte frei.
+- Gelände und Dächer bekommen dort 20 cm statt der 1-m-Ortsbilder. Die Dachtextur ist mit dem Bildversatz aus dem Kaminlauf lagekorrigiert (je 140-m-Feld; sonst Median im Umkreis von 600 m), Eintrag in `ort/neigung.json`.
+- Die Bilder liegen wie die Fokusbilder unter `z/` und nicht im Repository.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

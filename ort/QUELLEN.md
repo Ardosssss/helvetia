@@ -188,6 +188,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
         - 7 sind runde Aufbauten mit rundem Schatten, vermutlich Satellitenschüsseln.
         - 4 sind unklar.
         - Das liegt unter der Schwelle von 80 %. Deshalb wurde der Versuch nicht übernommen, und diese Häuser bekommen keinen Kamin.
+        - Nachgeprüft an denselben 60 Funden: Auch weitere Messwerte trennen die Fehlfunde nicht. Viele echte Kamine liegen 0,5 bis 0,7 m vom Grundrissrand, ebenso wie die Fehlfunde an Kanten. Die Höhe über Boden schliesst gleich viele echte Kamine aus wie Fehlfunde. Die runden Aufbauten gleichen den Kaminen in Punktzahl, Höhe über Dach, Ausdehnung und Helligkeit.
       - Wo kein Fund bestätigt ist, bleibt die Lage genähert. Ohne Gegenprobe im Bild wären an der Fläcke nur rund ein Drittel der Funde Kamine.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).

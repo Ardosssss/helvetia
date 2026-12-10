@@ -165,10 +165,16 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - Der Versatz wird jetzt je 140-m-Feld aus dem Vergleich der Kanten von Höhenmodell und Luftbild bestimmt. Felder ohne klares Ergebnis erhalten den Median der übrigen. In Gunzwil ist der Versatz nahe null, der Ort liegt fast senkrecht unter der Aufnahme.
     - Gegenprobe an der versetzten Stelle im Luftbild: heller Kopf (95-%-Wert mindestens 45 über dem Median der Umgebung), Kontrast (Streuung mindestens 30) und kein Grün (keine Pflanze).
     - Sichtprüfung mit Ausschnitten von 4 × 4 m um jeden Fund: Fläcke 13 von 15 sichtbaren Kaminen gefunden. Chappelhof (Regeln vorher festgelegt, unabhängige Probe): von 42 Funden mindestens 33 klar Kamine, 75 % der erkennbaren Kamine gefunden. Über alle fünf Flächen sind rund 85 % der 315 Funde im Bild klar Kamine. Die Fehlfunde sind meist Aufbauten und Brüstungen auf Flachdächern.
-    - Ergebnis: 315 Kamine auf 250 Häusern (Chappelhof 42, Beromünster 131, Gunzwil 47, Neudorf 63, Schwarzenbach 32). Sie ersetzen dort die genäherten Kamine.
+    - Ergebnis in den Fokusflächen: 315 Kamine auf 250 Häusern (Chappelhof 42, Beromünster 131, Gunzwil 47, Neudorf 63, Schwarzenbach 32). Sie ersetzen dort die genäherten Kamine.
     - Art: gemauert, wenn der Fund mindestens 50 cm gross ist oder nach der GWR-Regel. Höhe über dem Dach wie gemessen (0,5 bis 2,5 m). Breite 0,8 × Fundgrösse (40 bis 80 cm).
     - Auch Häuser ohne Feuerung im GWR erhalten einen gemessenen Kamin. Das sind oft alte Kamine bei Häusern, die heute mit einer Wärmepumpe heizen.
-    - Ausserhalb der Fokusflächen gibt es kein 10-cm-Luftbild im Spiel. Dort bleibt die Lage genähert. Ohne Gegenprobe im Bild wären an der Fläcke nur rund ein Drittel der Funde Kamine.
+    - Übrige Gemeinde (`kamine_lidar.py --nur-gemeinde`): 1755 Häuser in 468 Zellen von 140 m. Die Gegenprobe nutzt das neueste SWISSIMAGE 10 cm (swisstopo, OGD), gelesen als Ausschnitt aus den COG-Dateien (meist Befliegung 2024).
+      - Der Bildversatz wird je Zelle bestimmt. Er gilt als verlässlich, wenn der beste Versatz deutlich über dem Median aller geprüften Versätze liegt und nicht am Rand des Suchbereichs. Diese Regel gilt auch dort, wo der Ort fast senkrecht unter der Aufnahme liegt (Versatz nahe null). In 257 von 468 Zellen gilt das nicht; dort wird der Median der verlässlichen Zellen im Umkreis von 600 m verwendet.
+      - Ergebnis: 1353 Erhebungen, davon 464 im Bild bestätigt.
+      - Sichtprüfung: Von 60 bestätigten Funden sind nur rund zwei Drittel klar Kamine; die Fehlfunde sind Dachränder und Flachdachbrüstungen. Die Bildmerkmale trennen das nicht sauber.
+      - Deshalb gilt ausserhalb der Fokusflächen: Die Messung bestimmt nur die Lage eines Kamins, den das GWR belegt (Feuerung). Es kommen keine Kamine dazu, und es werden höchstens so viele gemessene Kamine übernommen, wie das GWR Feuerungen führt. In einer Stichprobe von 72 solchen Funden sind rund 80 % klar Kamine.
+      - Ergebnis im Spiel: Bei 180 Häusern steht der GWR-Kamin jetzt an der gemessenen Stelle.
+      - Wo kein Fund bestätigt ist, bleibt die Lage genähert. Ohne Gegenprobe im Bild wären an der Fläcke nur rund ein Drittel der Funde Kamine.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).
   - Ergebnis: 115 Aussengeräte, je 1 × 0,8 × 0,4 m, hellgrau mit Lüftergitter, auf einem Sockel.

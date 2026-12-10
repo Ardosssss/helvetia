@@ -43,21 +43,32 @@ def copc_url(e, n):
     return _copc[(e, n)]
 
 
-def punkte_grob(E0, N0, E1, N1, res=1.0):
+def vegetation_raster(fo, n, g, res=1.0):
+    """Vegetationshöhe über Boden auf dem Spielraster (n×n, Zelle g), kachelweise aus swissSURFACE3D gelesen:
+    je Zelle tiefster Bodenpunkt (Klasse 2) und höchster Vegetationspunkt (Klasse 3); die Punkte liegen nie alle zugleich im Speicher"""
     import laspy
-    X, Y, Z, C = [], [], [], []
+    x0, z0, x1, z1 = fo['x0'], fo['z0'], fo['x1'], fo['z1']
+    Es, Ns = lv(np.array([x0, x1, x0, x1]), np.array([z0, z0, z1, z1])); E0, E1, N0, N1 = Es.min() - 5, Es.max() + 5, Ns.min() - 5, Ns.max() + 5
+    T = np.full((n, n), np.inf, np.float32); V = np.full((n, n), -np.inf, np.float32); ok = False
     for e in range(int(E0 // 1000), int((E1 - 1e-6) // 1000) + 1):
-        for n in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
-            u = copc_url(e, n)
+        for nn in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
+            u = copc_url(e, nn)
             if not u: continue
             try:
                 with laspy.CopcReader.open(u) as rd:
-                    p = rd.query(laspy.copc.Bounds(mins=np.array([max(E0, e * 1000), max(N0, n * 1000)]), maxs=np.array([min(E1, e * 1000 + 1000), min(N1, n * 1000 + 1000)])), resolution=res)
+                    p = rd.query(laspy.copc.Bounds(mins=np.array([max(E0, e * 1000), max(N0, nn * 1000)]), maxs=np.array([min(E1, e * 1000 + 1000), min(N1, nn * 1000 + 1000)])), resolution=res)
             except Exception: continue
             c = np.array(p.classification); m = (c == 2) | (c == 3)
-            X.append(np.array(p.x)[m]); Y.append(np.array(p.y)[m]); Z.append(np.array(p.z)[m]); C.append(c[m])
-    if not X or sum(len(x) for x in X) == 0: return None
-    return np.concatenate(X), np.concatenate(Y), np.concatenate(Z), np.concatenate(C)
+            if not m.any(): continue
+            gx, gz = O.game(np.array(p.x)[m], np.array(p.y)[m]); z = np.array(p.z)[m].astype(np.float32); c = c[m]; del p
+            ix = ((gx - x0) / g).astype(int); iz = ((gz - z0) / g).astype(int); w = (ix >= 0) & (ix < n) & (iz >= 0) & (iz < n)
+            b = w & (c == 2); np.minimum.at(T, (iz[b], ix[b]), z[b]); v = w & (c == 3); np.maximum.at(V, (iz[v], ix[v]), z[v]); ok = True
+    if not ok: return None
+    fehl = ~np.isfinite(T)
+    if fehl.all(): return None
+    from scipy import ndimage
+    T = T[tuple(ndimage.distance_transform_edt(fehl, return_distances=False, return_indices=True))]; T = ndimage.uniform_filter(T, 3)
+    return np.where(np.isfinite(V), V - T, -1).astype(np.float32)
 
 
 def luftbild(x0, z0, x1, z1, W):
@@ -76,7 +87,7 @@ def luftbild(x0, z0, x1, z1, W):
             c0, r0 = int(round((a0 - E0) / r)), int(round((N1 - b1) / r)); w_, h_ = int(round((a1 - a0) / r)), int(round((b1 - b0) / r))
             if w_ < 1 or h_ < 1: continue
             with rasterio.open('/vsicurl/' + u) as ds:
-                d = ds.read(window=from_bounds(a0, b0, a1, b1, ds.transform), out_shape=(3, h_, w_))
+                d = ds.read(indexes=[1, 2, 3], window=from_bounds(a0, b0, a1, b1, ds.transform), out_shape=(3, h_, w_), boundless=True, fill_value=0)
             d = np.transpose(d, (1, 2, 0))[:ny - r0, :nx - c0]; A[r0:r0 + d.shape[0], c0:c0 + d.shape[1]] = d
     mc = O.fein((E - E0) / r - .5, W).astype(np.float32); mr = O.fein((N1 - N) / r - .5, W).astype(np.float32)
     A = cv2.GaussianBlur(A, (0, 0), .6)                                                     # Vorfilter gegen Treppen beim Verkleinern
@@ -84,14 +95,13 @@ def luftbild(x0, z0, x1, z1, W):
 
 
 def kronen(fo, W, px):
-    x0, z0, x1, z1 = fo['x0'], fo['z0'], fo['x1'], fo['z1']; g = 1.0
-    Es, Ns = lv(np.array([x0, x1, x0, x1]), np.array([z0, z0, z1, z1])); P = punkte_grob(Es.min() - 5, Ns.min() - 5, Es.max() + 5, Ns.max() + 5)
-    if P is None: return None
-    E, N, z, c = P; gx, gz = O.game(E, N); n = int(round((x1 - x0) / g))
-    HV, mv = O.baeume(gx, gz, z.astype(np.float32), c, fo, n, g)
+    g = 1.0; n = int(round((fo['x1'] - fo['x0']) / g))
+    HV = vegetation_raster(fo, n, g)
+    if HV is None: return None
+    HVk, mv = O.kronen_raster(HV, g)
     yy = ((np.arange(W) + .5) * px / g).astype(int).clip(0, n - 1)
     Mi = cv2.GaussianBlur(cv2.resize(mv.astype(np.float32), (W, W), interpolation=cv2.INTER_LINEAR), (0, 0), 1.0) > .5
-    return np.where(Mi, HV[yy][:, yy], 0).astype(np.float32)
+    return np.where(Mi, HVk[yy][:, yy], 0).astype(np.float32)
 
 
 def messen(fo, Hb, px, nfeld=6, g=.2):
@@ -141,7 +151,8 @@ def main():
     todo = [p for p in P if arg or p['id'] not in D]
     print('Orte', len(todo), flush=True)
     from concurrent.futures import ProcessPoolExecutor, as_completed
-    with ProcessPoolExecutor(pz) as ex:
+    import multiprocessing as mp
+    with ProcessPoolExecutor(pz, mp_context=mp.get_context('spawn'), max_tasks_per_child=1) as ex:
         fs = {ex.submit(ort, p): p['id'] for p in todo}
         for f in as_completed(fs):
             try: i, e = f.result()

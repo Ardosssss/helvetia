@@ -272,12 +272,21 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - So liegt jedes Dach im Orthofoto genau unter dem Spieldach. Die Dachtextur im Spiel sieht vorher (Bildversatz) und nachher (Orthofoto) gleich aus.
   - Bildversatz und Füllung wie bei den Fokusbildern (Saum 0,4 m, Übergang zwischen den 140-m-Feldern 6 m).
   - Baumkronen: swissSURFACE3D 2026, COPC-Bereichsabfrage in 0,7-m-Auflösung (rund 1,4 Mio. Punkte, 5 s je Kachel), nur Boden und Vegetation. Gleiche Regel wie in den Fokusbildern (8 bis 500 m², Wald bleibt).
+  - **Bildversatz neu gemessen (Dachkanten, `orthofoto.schaetze_k`):**
+    - 100 der 166 Kacheln hatten bisher Versatz 0. Das war keine Messung, sondern ein Rückfall: Der Kantenvergleich mit der Punktwolke fand dort keine deutliche Spitze.
+    - Neu: Kanten der Spieldächer (r/*.b3z, Gradient der Dachhöhe) gegen Kanten im Bild. Versatz in Schritten von 0,04, dann 0,01, Suchbereich ±0,4.
+    - Verlässlich ab 2500 Kantenpunkten je 140-m-Feld, Spitze 3,5 Standardabweichungen über dem Median aller Versätze, |k| höchstens 0,35: 296 von 551 Feldern.
+    - Ein Feld, das um mehr als 0,15 vom Median seiner Nachbarn (600 m) abweicht, gilt als Ausreisser. Übrige Felder: Median der verlässlichen im Umkreis von 600 m, sonst der alte Wert.
+    - Gegenprobe: Wo die alte Messung einen Wert hatte (84 Felder), liegt die neue im Mittel 0,02 (kx) bzw. 0,03 (kz) daneben.
+    - Sichtprüfung mit eingezeichneten Dachumrissen:
+      - In einer Kachel mit altem Wert 0 sitzen die Umrisse erst mit dem neuen Versatz auf den Dächern.
+      - In 4 Feldern mit der grössten Abweichung alt/neu (über 0,1) sitzt der neue Versatz auf den Dachkanten, der alte liegt südlich daneben.
+    - Jetzt haben nur noch 13 Kacheln Versatz 0.
+  - **Fehler behoben:** Das grobe Koordinatenraster (33 × 33) wurde mit verschobenen Ecken auf das Bild übertragen. Das Gelände unter den Dächern lag dadurch bis 1,5 % der Kachelbreite daneben (weniger als ein Bildpunkt Versatz). Behoben in `orthofoto.fein`.
   - 166 Kacheln:
-    - 100 mit Bildversatz null: unverändert.
-    - 2 ohne Bildversatz: unverändert.
-    - 19 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
-    - 45 als Orthofoto (`z/g_*_o.jpg`, zusammen 43 MB), davon 18 erst durch die Baumkronen. Dort sind im Mittel 0,5 % der Fläche verdeckter Boden, höchstens 2,1 %.
-  - Erster Lauf nur mit Gebäuden (27 Kacheln, 25 MB) war live; dieser Stand ersetzt ihn.
+    - 140 als Orthofoto (`z/g_*_o.jpg`, zusammen 131 MB). Dort sind im Mittel 0,6 % der Fläche verdeckter Boden, höchstens 3,7 %.
+    - 13 mit Versatz null und 13 mit Versatz unter einem Bildpunkt (verdeckter Boden unter 0,05 %): Original behalten.
+  - Frühere Stände (27 Kacheln nur Gebäude, dann 45 Kacheln mit Bäumen) waren live; dieser Stand ersetzt sie.
   - Prüfung dieses Stands (`pruefung_*_ortho_v3.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,90 m bzw. 1,37 m.
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.

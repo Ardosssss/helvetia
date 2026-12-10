@@ -68,6 +68,11 @@ def baeume(gx, gz, z, c, fo, n, g=G):
     """Baumkronen (Klasse 3, über 3 m, 8 bis 500 m²): je Krone eine Höhe (75%-Wert), damit die Krone als Ganzes verschoben wird"""
     T, ix, iz = gelaende(gx, gz, z, c, fo, n, g)
     s = c == 3; HV = np.full((n, n), -1., np.float32); np.maximum.at(HV, (iz[s], ix[s]), z[s] - T[iz[s], ix[s]])
+    return kronen_raster(HV, g)
+
+
+def kronen_raster(HV, g):
+    """Kronen aus dem Raster Vegetationshöhe über Boden (−1 = keine Vegetation)"""
     it = max(1, int(round(.6 / g)))
     m = HV > 3.0; m = ndimage.binary_closing(m, np.ones((3, 3)), iterations=it); m = ndimage.binary_opening(m, np.ones((3, 3)), iterations=max(1, it * 2 // 3))
     lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)) * g * g; m &= np.r_[False, (gr >= 8) & (gr <= 500)][lab]   # Einzelbäume und Gruppen; Wald bleibt, wie er im Bild ist

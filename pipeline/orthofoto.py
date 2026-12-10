@@ -25,6 +25,7 @@ Nach einem neuen Lauf von fokus.py muss dieses Skript erneut laufen.
   cd pipeline && python3 orthofoto.py [name ...]      ohne Namen: alle Fokusbilder mit Punktwolke
   python3 orthofoto.py --gemeinde                     20-cm-Gemeindekacheln: Dachhöhe aus den Spieldächern (r/*.b3z, swissBUILDINGS3D)
                                                       über swissALTI3D 2 m (COG-Ausschnitt, neuestes Jahr je km-Kachel);
+                                                      Baumkronen aus swissSURFACE3D 2026 (COPC-Bereichsabfrage, 0,7 m);
                                                       Kacheln mit Bildversatz null bleiben unverändert
 """
 import os, sys, json, time
@@ -40,12 +41,12 @@ G = .2
 ALTI = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items'
 
 
-def gelaende(gx, gz, z, c, fo, n):
-    ix = np.clip(((gx - fo['x0']) / G).astype(int), 0, n - 1); iz = np.clip(((gz - fo['z0']) / G).astype(int), 0, n - 1)
+def gelaende(gx, gz, z, c, fo, n, g=G):
+    ix = np.clip(((gx - fo['x0']) / g).astype(int), 0, n - 1); iz = np.clip(((gz - fo['z0']) / g).astype(int), 0, n - 1)
     s = c == 2; T = np.full((n, n), np.nan, np.float32); k = (iz * n + ix)[s]; o = np.lexsort((z[s], k)); k = k[o]; f = np.r_[True, k[1:] != k[:-1]]
     T.flat[k[f]] = z[s][o][f]                                                     # tiefster Bodenpunkt je Zelle
     idx = ndimage.distance_transform_edt(np.isnan(T), return_distances=False, return_indices=True)
-    return ndimage.uniform_filter(T[tuple(idx)], 9), ix, iz
+    return ndimage.uniform_filter(T[tuple(idx)], max(3, int(round(1.8 / g)) | 1)), ix, iz
 
 
 def gebaeude(gx, gz, z, c, fo, n):
@@ -63,12 +64,13 @@ def gebaeude(gx, gz, z, c, fo, n):
     return HB, m
 
 
-def baeume(gx, gz, z, c, fo, n):
-    """Baumkronen (Klasse 3, über 3 m, ab 8 m²): je Krone eine Höhe (75%-Wert), damit die Krone als Ganzes verschoben wird"""
-    T, ix, iz = gelaende(gx, gz, z, c, fo, n)
+def baeume(gx, gz, z, c, fo, n, g=G):
+    """Baumkronen (Klasse 3, über 3 m, 8 bis 500 m²): je Krone eine Höhe (75%-Wert), damit die Krone als Ganzes verschoben wird"""
+    T, ix, iz = gelaende(gx, gz, z, c, fo, n, g)
     s = c == 3; HV = np.full((n, n), -1., np.float32); np.maximum.at(HV, (iz[s], ix[s]), z[s] - T[iz[s], ix[s]])
-    m = HV > 3.0; m = ndimage.binary_closing(m, np.ones((3, 3)), iterations=3); m = ndimage.binary_opening(m, np.ones((3, 3)), iterations=2)
-    lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)); m &= np.r_[False, gr >= 200][lab]
+    it = max(1, int(round(.6 / g)))
+    m = HV > 3.0; m = ndimage.binary_closing(m, np.ones((3, 3)), iterations=it); m = ndimage.binary_opening(m, np.ones((3, 3)), iterations=max(1, it * 2 // 3))
+    lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)) * g * g; m &= np.r_[False, (gr >= 8) & (gr <= 500)][lab]   # Einzelbäume und Gruppen; Wald bleibt, wie er im Bild ist
     idx = ndimage.distance_transform_edt(~(HV > 0), return_distances=False, return_indices=True); HV = np.where(m, HV[tuple(idx)], 0)
     lab, nl = ndimage.label(m)
     hk = np.r_[0, ndimage.labeled_comprehension(HV, lab, np.arange(1, nl + 1), lambda v: np.percentile(v, 75), np.float32, 0)] if nl else np.zeros(1)
@@ -154,7 +156,38 @@ def hoehe_gemeinde(fo, W, px):
     m = Y > -1e8; Hg = np.zeros((W, W), np.float32)
     Hg[m] = gelaende_lv(El[m], Nl[m])                                                   # Gelände unter den Dachpixeln, 2-m-Raster bilinear
     Hi = np.where(m, Y - Hg, 0).astype(np.float32)
-    return np.where(Hi > .8, Hi, 0).astype(np.float32)
+    Hb = np.where(Hi > .8, Hi, 0).astype(np.float32)
+    Hv = kronen_gemeinde(fo, W, px)
+    return Hb if Hv is None else np.where(Hb > 0, Hb, Hv).astype(np.float32)
+
+
+def kronen_gemeinde(fo, W, px, g=.5):
+    """Baumkronen einer Gemeindekachel aus swissSURFACE3D 2026 (COPC, Bereichsabfrage in 0,7-m-Auflösung)"""
+    x0, z0, x1, z1 = fo['x0'], fo['z0'], fo['x1'], fo['z1']
+    Es, Ns = lv(np.array([x0, x1, x0, x1]), np.array([z0, z0, z1, z1])); E0, E1, N0, N1 = Es.min() - 5, Es.max() + 5, Ns.min() - 5, Ns.max() + 5
+    P = punkte_lv_grob(E0, N0, E1, N1)
+    if P is None: return None
+    E, N, z, c = P; gx, gz = game(E, N); n = int(round((x1 - x0) / g))
+    HV, mv = baeume(gx, gz, z.astype(np.float32), c, fo, n, g)
+    yy = ((np.arange(W) + .5) * px / g).astype(int).clip(0, n - 1)
+    Mi = cv2.GaussianBlur(cv2.resize(mv.astype(np.float32), (W, W), interpolation=cv2.INTER_LINEAR), (0, 0), 1.2) > .5
+    return np.where(Mi, HV[yy][:, yy], 0).astype(np.float32)
+
+
+def punkte_lv_grob(E0, N0, E1, N1, res=.7):
+    import laspy
+    X, Y, Z, C = [], [], [], []
+    for e in range(int(E0 // 1000), int((E1 - 1e-6) // 1000) + 1):
+        for n in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
+            k = f'{e}-{n}'
+            try: rd = laspy.CopcReader.open(f'https://data.geo.admin.ch/ch.swisstopo.swisssurface3d/swisssurface3d_2026_{k}/swisssurface3d_2026_{k}_2056_5728.copc.laz')
+            except Exception: continue
+            with rd:
+                p = rd.query(laspy.copc.Bounds(mins=np.array([max(E0, e * 1000), max(N0, n * 1000)]), maxs=np.array([min(E1, e * 1000 + 1000), min(N1, n * 1000 + 1000)])), resolution=res)
+            c = np.array(p.classification); m = (c == 2) | (c == 3)
+            X.append(np.array(p.x)[m]); Y.append(np.array(p.y)[m]); Z.append(np.array(p.z)[m]); C.append(c[m])
+    if not X or sum(len(x) for x in X) == 0: return None
+    return np.concatenate(X), np.concatenate(Y), np.concatenate(Z), np.concatenate(C)
 
 
 def rechne(I, Hi, ng, px):

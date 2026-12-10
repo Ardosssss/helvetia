@@ -11,6 +11,7 @@ Ablauf je Haus mit Modulfeldern (Feld 16 in ort/beromuenster.json, aus Leistung 
   Das Rechteck folgt den Achsen der Dachfläche (längs der Traufe, quer dazu).
 
   cd pipeline && python3 kamine_lidar.py && python3 solar_luftbild.py && python3 beromuenster.py --offline
+  python3 solar_luftbild.py --gemeinde     dazu die übrigen Häuser: SWISSIMAGE 10 cm, Bildversatz aus kamine_lidar.py --nur-gemeinde
 Ausgabe: data/beromuenster/solar_luftbild.json  {EGID: [[[x, y, z] × 4 Ecken], ...]} in Spielkoordinaten, y auf der Dachfläche
 """
 import os, sys, json, math
@@ -43,7 +44,7 @@ def flaechen(V, T):
         out.append(dict(n=n, P=P, p0=tris[0][0], flach=n[1] > .97))
     return out
 
-def felder_haus(V, T, k, g0, A, fo, sx, sz):
+def felder_haus(V, T, k, g0, A, fo, sx, sz, abb=None):
     Hh, W, _ = A.shape; felder = []
     for f in flaechen(V, T):
         n = f['n']
@@ -55,7 +56,8 @@ def felder_haus(V, T, k, g0, A, fo, sx, sz):
         if not len(us) or not len(vs): continue
         UU, VV = np.meshgrid(us, vs); inn = contains_xy(Q, UU, VV)
         X = UU * e[0] + VV * d[0]; Z = UU * e[1] + VV * d[1]; Y = f['p0'][1] - (n[0] * (X - f['p0'][0]) + n[2] * (Z - f['p0'][2])) / n[1]
-        c = ((X + k['kx'] * (Y - g0) - fo['x0']) * sx).astype(int); r = ((Z + k['kz'] * (Y - g0) - fo['z0']) * sz).astype(int)
+        if abb: c, r = abb(X, Y - g0, Z)
+        else: c = ((X + k['kx'] * (Y - g0) - fo['x0']) * sx).astype(int); r = ((Z + k['kz'] * (Y - g0) - fo['z0']) * sz).astype(int)
         ok = inn & (c >= 0) & (c < W) & (r >= 0) & (r < Hh); pix = np.zeros(UU.shape + (3,), np.uint8); pix[ok] = A[r[ok], c[ok]]
         R, G, B = (pix[..., i].astype(float) for i in range(3)); L = (R + G + B) / 3
         m = (L < 95) & (B >= R - 4) & (B >= G - 10) & ok
@@ -75,8 +77,43 @@ def felder_haus(V, T, k, g0, A, fo, sx, sz):
             felder.append(dict(ecken=ecken, flaeche=a, flach=bool(f['flach'])))
     return felder
 
+try: SOLL = json.load(open(os.path.join(CACHE, 'solar_soll.json')))                    # Fläche aus der Leistung (beromuenster.py)
+except Exception: SOLL = {}
+def soll(h): return SOLL.get(str(h[3])) or sum(flaeche_alt(q) for q in h[16])
 def flaeche_alt(q):
     P = np.array(q, float).reshape(4, 3) / 10; return float(np.linalg.norm(np.cross(P[1] - P[0], P[3] - P[0])))
+
+def gemeinde(H, FO, erg):
+    """Häuser ausserhalb der Fokusflächen: SWISSIMAGE 10 cm (COG-Ausschnitt), Bildversatz aus dem Kaminlauf (gemeinde.json, Zelle 140 m oder Median im Umkreis von 600 m)"""
+    from kamine_lidar import bild_lv, lv, verlaesslich
+    st = json.load(open(os.path.join(CACHE, 'gemeinde.json'))); gute = {}
+    for k_, v in st.items():
+        n_ = v.get('neigung') if verlaesslich(v.get('neigung')) else v.get('ersatz')
+        if n_: gute[tuple(map(int, k_.split('_')))] = n_
+    reg = {}; n_h = n_ok = 0
+    for key, L in H['haeuser'].items():
+        ix, iz = map(int, key.split('_'))
+        for h in L:
+            x = ix * 8000 + h[1] / 10; z = iz * 8000 + h[2] / 10
+            if not (len(h) > 16 and h[16]) or any(f['x0'] + 5 < x < f['x1'] - 5 and f['z0'] + 5 < z < f['z1'] - 5 for f in FO): continue
+            cx, cz = int(x // 140), int(z // 140); k = gute.get((cx, cz))
+            if not k:
+                nb = [n_ for (a, b), n_ in gute.items() if math.hypot(a - cx, b - cz) * 140 <= 600]
+                if not nb: continue
+                k = dict(kx=float(np.median([n_['kx'] for n_ in nb])), kz=float(np.median([n_['kz'] for n_ in nb])))
+            if key not in reg: reg[key] = lese_b3z(ix, iz)
+            if h[0] not in reg[key]: continue
+            V, T = reg[key][h[0]]; n_h += 1; g0 = V[:, 1].min(); hmax = V[:, 1].max() - g0
+            Es, Ns = lv(V[:, 0], V[:, 2]); E0 = Es.min() - 3 - abs(k['kx']) * hmax; E1 = Es.max() + 3 + abs(k['kx']) * hmax; N0 = Ns.min() - 3 - abs(k['kz']) * hmax; N1 = Ns.max() + 3 + abs(k['kz']) * hmax
+            try: A = bild_lv(E0, N0, E1, N1)
+            except Exception as e: print('  Haus', h[3], e); continue
+            def abb(X, hh, Z, k=k, E0=E0, N1=N1):
+                E, N = lv(X, Z); return ((np.asarray(E) + k['kx'] * hh - E0) / .1).astype(int), ((N1 - (np.asarray(N) - k['kz'] * hh)) / .1).astype(int)
+            fe = felder_haus(V, T, k, g0, A, None, 0, 0, abb)
+            soll_ = soll(h); ist = sum(f['flaeche'] for f in fe)
+            if fe and soll_ > 0 and .4 <= ist / soll_ <= 2.2: erg[str(h[3])] = [dict(ecken=f['ecken'], flach=f['flach']) for f in fe]; n_ok += 1
+            if n_h % 50 == 0: print('  Gemeinde', n_h, 'Häuser,', n_ok, 'gemessen', flush=True)
+    print('Gemeinde ausserhalb der Fokusflächen', dict(haeuser_mit_anlage=n_h, lage_gemessen=n_ok), flush=True)
 
 if __name__ == '__main__':
     H = json.load(open(os.path.join(ROOT, 'ort', 'beromuenster.json'))); prot = json.load(open(os.path.join(CACHE, 'protokoll.json')))
@@ -96,8 +133,9 @@ if __name__ == '__main__':
                 if not k: continue
                 V, T = reg[key][h[0]]; n_h += 1
                 fe = felder_haus(V, T, k, V[:, 1].min(), A, fo, sx, sz)
-                soll = sum(flaeche_alt(q) for q in h[16]); ist = sum(f['flaeche'] for f in fe)
-                if fe and soll > 0 and .4 <= ist / soll <= 2.2: erg[str(h[3])] = [dict(ecken=f['ecken'], flach=f['flach']) for f in fe]; n_ok += 1
+                soll_ = soll(h); ist = sum(f['flaeche'] for f in fe)
+                if fe and soll_ > 0 and .4 <= ist / soll_ <= 2.2: erg[str(h[3])] = [dict(ecken=f['ecken'], flach=f['flach']) for f in fe]; n_ok += 1
         bil[name] = dict(haeuser_mit_anlage=n_h, lage_gemessen=n_ok); print(name, bil[name], flush=True)
+    if '--gemeinde' in sys.argv: gemeinde(H, FO, erg)
     json.dump(erg, open(os.path.join(ROOT, 'data', 'beromuenster', 'solar_luftbild.json'), 'w'))
     print('Häuser mit gemessener Modullage', len(erg), 'Felder', sum(len(v) for v in erg.values()))

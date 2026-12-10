@@ -441,6 +441,7 @@ def solar(b, pv):
         out.append(ecken); f['frei'] -= w_ * h_
     return out
 BRENN = {'7520', '7530', '7540', '7541', '7542', '7543'}                                   # Gas, Heizöl, Holz (GWR-Energieträger)
+SOLAR_SOLL = {}
 try: SOLAR_LB = json.load(open(os.path.join(CACHE, 'solar_luftbild.json')))            # Modullage aus dem Luftbild (solar_luftbild.py): {EGID: [{ecken, flach}, ...]}
 except Exception: SOLAR_LB = {}
 try: KAMIN_LIDAR = json.load(open(os.path.join(CACHE, 'kamine_lidar.json')))          # gemessene Kamine (kamine_lidar.py): {EGID: [[x, z, Höhe über Dach, Grösse, Punkte], ...]}
@@ -671,6 +672,7 @@ for b in IM:
     rec = [b['p0'], b['bx'], b['bz'], eg, T_[0], laeden, bi['bew'] if bi else 0, gs, round(T_[6], 2), farbe[0], farbe[1], farbe[2] or (T_[7] if typ != 'neu' else None), beleg, walls]
     if eg in SCHILD_EGID: rec.append(SCHILD_EGID[eg]); BIL[teil]['Schriftzug nach Foto'] += 1
     sol = solar(b, PV[eg]) if eg in PV else []
+    if sol: SOLAR_SOLL[str(eg)] = round(sum(float(np.linalg.norm(np.cross(np.subtract(q[1], q[0]), np.subtract(q[3], q[0])))) for q in sol), 1)   # Fläche aus der Leistung (Prüfmass für solar_luftbild.py)
     if sol and str(eg) in SOLAR_LB:                                                      # Modullage aus dem lagekorrigierten 10-cm-Luftbild (solar_luftbild.py)
         hoch_ = .12 if PV[eg]['art'] != 'plantcat_9' else .04
         sol = [[(x_, y_ + hoch_ + (.25 if f_['flach'] else 0), z_) for x_, y_, z_ in f_['ecken']] for f_ in SOLAR_LB[str(eg)]]; beleg |= BELEG['solar_lage']; BIL[teil]['Solarmodule: Lage aus Luftbild'] += 1
@@ -722,6 +724,7 @@ out = {'v': 1, 'gemeinde': 'Beromünster LU (BFS 1081)', 'stand': bil['stand'],
        'felder': 'haeuser[region] = [b3z-Offset, bx dm, bz dm, EGID, Fenstertyp, Läden 0/1, Bauinventar 0/2/3, Geschosse GWR, Sockelhöhe m, Wandfarbe, Ladenfarbe, Sockelfarbe, Beleg-Bits, Wände(, Schriftzug oder 0, Grundriss)]; Grundriss = Ringe [x, y, z, ...] in dm ab (bx, by, bz), y = Wandoberkante unter dem Dach; Kante k zählt die Grundrisskanten Ring für Ring, sonst die Dachkanten der Regionsdatei; Wand = [Kante, Rolle (1 Brandmauer, 2 umgedreht, 4 Laden im EG, 8 Eingang), Achsen, Rand m, Geschosse unter der Traufe, Geschosshöhe m, Türen u m]; Solarmodule (Index 16) = Felder [x, y, z] * 4 in dm ab (bx, by, bz): oben links, oben rechts, unten rechts, unten links; Typen 6 garage, 7 unterstand (offen), 8 nebenbau; Haustechnik (Index 17) = [1 Kamin gemauert x, y0, z, y1, Breite cm | 2 Kaminrohr x, y0, z, y1 | 3 Wärmepumpe x, z, Winkel | 4 Kollektorfeld Ecken]',
        'haeuser': HAEUSER}
 s = json.dumps(out, ensure_ascii=False, separators=(',', ':')); open(os.path.join(ROOT, 'ort', 'beromuenster.json'), 'w', encoding='utf-8').write(s)
+json.dump(SOLAR_SOLL, open(os.path.join(CACHE, 'solar_soll.json'), 'w'))
 json.dump(bil, open(os.path.join(ROOT, 'ort', 'bilanz.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('geschrieben: ort/beromuenster.json', len(s) // 1024, 'KB |', {k: v.get('verbessert', 0) for k, v in BIL.items()})
 print(json.dumps(bil['ortsteile'], ensure_ascii=False, indent=1))

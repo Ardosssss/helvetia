@@ -236,20 +236,23 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Verdeckt ist der Boden unter der Strecke Hausfuss → versetztes Dach, also Fassade und Dach im Bild, mit einem Saum von 0,4 m.
   - Verdeckter Boden wird mit dem angrenzenden sichtbaren Boden gefüllt, über die Lochkante gespiegelt. Rasen bleibt Rasen, Belag bleibt Belag.
   - Gebäude geben keine Farbe ab. Sichtbarer Boden bleibt Pixel für Pixel das Original.
-  - Bäume werden nicht verschoben: Ihre Kronen in der Punktwolke sind zu unruhig, das Ergebnis war fleckig.
+  - Baumkronen (nur Fokusbilder): Klasse 3 über 3 m, Kronen ab 8 m². Jede Krone bekommt eine einzige Höhe (75-%-Wert) und wird als Ganzes verschoben.
+    - Grund: Ein erster Versuch mit der Höhe je Pixel war fleckig, weil die Kronen in der Punktwolke zu unruhig sind.
+    - So liegt die Krone im Bild unter dem 3D-Baum des Spiels. Die versetzte zweite Krone daneben (bei 10 bis 20 m hohen Bäumen 2 bis 6 m) ist mit Boden gefüllt.
+  - Dachteile, die im Bild hinter einem höheren Bauteil liegen (Kirchendach hinter dem Turm, tieferer Hallenteil), werden mit dem sichtbaren Dach daneben gespiegelt. Vorher wurde dort verwischt.
 - **Ergebnis:** `z/f_<name>_o.jpg`. In `ort/fokus.json` steht `datei` = Orthofoto, `datei_roh` = Originalbild und `ortho` = true.
   - Das Spiel nimmt für diese Bilder keinen Bildversatz mehr; die Dächer liegen schon an der wahren Stelle.
   - Kamine, Solar, Mauern, Kleinbauten und Fokusobjekte messen weiter im Originalbild.
   - Nach einem neuen Lauf von `fokus.py` muss `orthofoto.py` erneut laufen.
 - **Anteile:**
 
-  | Fokusbild | Gebäude | Boden verdeckt | Dach verdeckt (höheres Nachbarhaus, aus dem eigenen Dach gefüllt) |
+  | Fokusbild | Gebäude und Kronen | Boden verdeckt | Dach verdeckt (hinter höherem Bauteil, gespiegelt) |
   |---|---|---|---|
-  | Chappelhof | 18 % | 3,0 % | 0,18 % |
-  | Fläcke | 26 % | 4,3 % | 0,45 % |
-  | Gunzwil | 23 % | 1,0 % | 0,04 % |
-  | Neudorf | 21 % | 3,5 % | 0,24 % |
-  | Schwarzenbach | 14 % | 1,7 % | 0,10 % |
+  | Chappelhof | 22 % | 4,5 % | 0,22 % |
+  | Fläcke | 30 % | 6,0 % | 0,48 % |
+  | Gunzwil | 28 % | 1,7 % | 0,04 % |
+  | Neudorf | 24 % | 4,8 % | 0,26 % |
+  | Schwarzenbach | 18 % | 3,3 % | 0,12 % |
 - **Sichtprüfung** (Ausschnitte Chappelhof, Fläcke, Neudorf, Gunzwil, Original neben Orthofoto):
   - Die Fassaden auf dem Boden sind weg, Dachränder sitzen auf dem Hausfuss.
   - Die gefüllten Streifen tragen die Struktur des Nachbarbodens.
@@ -275,8 +278,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - 27 als Orthofoto (`z/g_*_o.jpg`, zusammen 25 MB). Dort sind im Mittel 0,4 % der Fläche verdeckter Boden, höchstens 1,5 %.
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
-  - Grenze: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben.
+  - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Baumkronen bleiben in den Gemeindekacheln, wie sie im Bild sind: Dort gibt es keine Punktwolke im Cache.
   - Prüfung (`pruefung_*_ortho_g.json`, alle 32 Orthofotos): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,01 m bzw. 1,40 m; 8,1 bzw. 1,7 Bilder/s. Damit drei Desktop-Fahrten mit Orthofoto: 5,7 m (Stocken an der Einmündung), 1,83 m, 1,40 m.
+- **Grenze steile Turmhelme:** Die Kirchturmspitze an der Fläcke ist zu steil für eine Umrechnung von oben: Die Höhe ändert sich auf 2 m um 20 m, und das Bild zeigt dort die Seitenflächen. Die Spitze bleibt unscharf. Der 3D-Turm des Spiels ist davon nicht betroffen.
+- Nachprüfung mit Kronen und gespiegelten Dachteilen: freie Kamera Chappelhof und Fläcke, 0 Seitenfehler.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
   - Drei Arten der Aufhellung versucht: Verstärkung je Farbkanal; Übertragung von Mittelwert und Streuung mit Entrauschen; eigene Behandlung von Rasen im Schatten.

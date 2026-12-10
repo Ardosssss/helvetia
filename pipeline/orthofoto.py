@@ -5,14 +5,14 @@ Das 10-cm-Luftbild (SWISSIMAGE) ist kein senkrechtes Bild. Dächer liegen darin 
 (k je 140-m-Feld gemessen, ort/neigung.json, pipeline/kamine_lidar.py). Neben jedem Haus liegt im Bild deshalb
 Dach und Fassade auf dem Boden, und das Spiel legt dieses Bild auf das Gelände.
 
-Verfahren (nur Gebäude; Bäume bleiben, wie sie im Bild sind):
+Verfahren (Gebäude; in den Fokusbildern auch Baumkronen, je Krone als Ganzes):
   1. Gebäudehöhe über Boden aus der Punktwolke swissSURFACE3D 2026 (Klasse 6, höchster Punkt je 0,2-m-Zelle),
      Boden (Klasse 2) als Geländemodell. Umriss geschlossen und geglättet, Flächen unter 4 m² weg.
      Randzellen (oft Fassadenpunkte, zu tief) bekommen die Dachhöhe der Nachbarzellen.
   2. Dachpixel p: Farbe aus dem Bild an p + k · h(p). Fassaden fallen damit weg.
   3. Sichtbarkeit: Jedes Gebäudepixel überdeckt im Bild die Strecke p → p + k · h(p) (Fassade + Dach).
-     Bodenpixel unter dieser Strecke sind im Bild verdeckt (Saum 0,4 m). Dachpixel, die ein höheres Nachbarhaus
-     um mehr als 1 m überdeckt, werden aus dem eigenen Dach gefüllt.
+     Bodenpixel unter dieser Strecke sind im Bild verdeckt (Saum 0,4 m). Dachpixel, die ein höherer Bauteil
+     um mehr als 1 m überdeckt, werden mit dem sichtbaren Dach daneben gefüllt (gespiegelt wie der Boden).
   4. Verdeckter Boden: der nächste sichtbare Boden wird über die Lochkante gespiegelt (Rasen bleibt Rasen,
      Belag bleibt Belag; Struktur statt Verwischen), leicht weichgezeichnet. Gebäude liefern keine Farbe.
   5. Sichtbarer Boden bleibt Pixel für Pixel das Original.
@@ -63,14 +63,28 @@ def gebaeude(gx, gz, z, c, fo, n):
     return HB, m
 
 
+def baeume(gx, gz, z, c, fo, n):
+    """Baumkronen (Klasse 3, über 3 m, ab 8 m²): je Krone eine Höhe (75%-Wert), damit die Krone als Ganzes verschoben wird"""
+    T, ix, iz = gelaende(gx, gz, z, c, fo, n)
+    s = c == 3; HV = np.full((n, n), -1., np.float32); np.maximum.at(HV, (iz[s], ix[s]), z[s] - T[iz[s], ix[s]])
+    m = HV > 3.0; m = ndimage.binary_closing(m, np.ones((3, 3)), iterations=3); m = ndimage.binary_opening(m, np.ones((3, 3)), iterations=2)
+    lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)); m &= np.r_[False, gr >= 200][lab]
+    idx = ndimage.distance_transform_edt(~(HV > 0), return_distances=False, return_indices=True); HV = np.where(m, HV[tuple(idx)], 0)
+    lab, nl = ndimage.label(m)
+    hk = np.r_[0, ndimage.labeled_comprehension(HV, lab, np.arange(1, nl + 1), lambda v: np.percentile(v, 75), np.float32, 0)] if nl else np.zeros(1)
+    return hk[lab].astype(np.float32), m
+
+
 def hoehe_fokus(fo, W, px):
-    """Gebäudehöhe über Boden je Bildpixel aus der Punktwolke (Fokusbilder)"""
-    d = np.load(os.path.join(LID, f"{fo['name']}.npz")); gx, gz = game(d['E'], d['N'])
-    n = int(round((fo['x1'] - fo['x0']) / G))
-    HB, m = gebaeude(gx, gz, d['z'].astype(np.float32), d['c'], fo, n)
-    yy = ((np.arange(W) + .5) * px / G).astype(int).clip(0, n - 1); Hi = HB[yy][:, yy]
-    Mi = cv2.GaussianBlur(cv2.resize(m.astype(np.float32), (W, W), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6) > .5
-    return np.where(Mi, Hi, 0).astype(np.float32)
+    """Höhe über Boden je Bildpixel aus der Punktwolke (Fokusbilder): Gebäude, dazu Baumkronen ausserhalb der Gebäude"""
+    d = np.load(os.path.join(LID, f"{fo['name']}.npz")); gx, gz = game(d['E'], d['N']); z = d['z'].astype(np.float32)
+    n = int(round((fo['x1'] - fo['x0']) / G)); yy = ((np.arange(W) + .5) * px / G).astype(int).clip(0, n - 1)
+    def auf(H, m, sig):
+        Mi = cv2.GaussianBlur(cv2.resize(m.astype(np.float32), (W, W), interpolation=cv2.INTER_LINEAR), (0, 0), sig) > .5
+        return np.where(Mi, H[yy][:, yy], 0).astype(np.float32)
+    HB, m = gebaeude(gx, gz, z, d['c'], fo, n); Hb = auf(HB, m, 1.6)
+    HV, mv = baeume(gx, gz, z, d['c'], fo, n); Hv = auf(HV, mv, 2.0)
+    return np.where(Hb > 0, Hb, Hv).astype(np.float32)
 
 
 _alti = {}
@@ -170,8 +184,13 @@ def rechne(I, Hi, ng, px):
     F = O.copy(); F[hr, hc] = I[m_r, m_c]; Fb = cv2.GaussianBlur(F, (0, 0), .8); F[hr, hc] = Fb[hr, hc]
     O = np.where(loch[..., None], F, O)
     O = np.where(((~B) & ~loch)[..., None], I, O)
-    dl = (B & ~dach_sicht).astype(np.uint8)
-    if dl.any(): O = cv2.inpaint(O, dl, 4, cv2.INPAINT_TELEA)
+    dl = B & ~dach_sicht                                                                  # im Bild verdeckte Dachteile (hinter höherem Bau): sichtbares Dach daneben spiegeln
+    if dl.any():
+        unb = ~(B & dach_sicht); qi, qj = ndimage.distance_transform_edt(unb, return_distances=False, return_indices=True)
+        hr, hc = np.nonzero(dl); q_r = qi[hr, hc]; q_c = qj[hr, hc]; del qi, qj
+        m_r = np.clip(2 * q_r - hr, 0, W - 1); m_c = np.clip(2 * q_c - hc, 0, W - 1)
+        ok = ~unb[m_r, m_c]; m_r = np.where(ok, m_r, q_r); m_c = np.where(ok, m_c, q_c)
+        F = O.copy(); F[hr, hc] = O[m_r, m_c]; Fb = cv2.GaussianBlur(F, (0, 0), .8); O[hr, hc] = Fb[hr, hc]
     return O, dict(gebaeude=round(float(B.mean()), 3), boden_verdeckt=round(float(loch.mean()), 3), dach_verdeckt=round(float(dl.mean()), 4))
 
 

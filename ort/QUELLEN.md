@@ -276,6 +276,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
   - Grenze: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben.
+  - Prüfung (`pruefung_*_ortho_g.json`, alle 32 Orthofotos): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,01 m bzw. 1,40 m; 8,1 bzw. 1,7 Bilder/s. Damit drei Desktop-Fahrten mit Orthofoto: 5,7 m (Stocken an der Einmündung), 1,83 m, 1,40 m.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
   - Drei Arten der Aufhellung versucht: Verstärkung je Farbkanal; Übertragung von Mittelwert und Streuung mit Entrauschen; eigene Behandlung von Rasen im Schatten.

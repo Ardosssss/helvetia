@@ -465,6 +465,12 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Desktop: Fahrt 2 von 2 Wegpunkten, 0 Kollisionen, grösste Abweichung 1,62 m (Streuung der Läufe bei Software-Grafik 1,4 bis 2,3 m). 9 von 9 Prüfwänden bei 0,42 m, 0 Seitenfehler.
 - Amtliche Vermessung (geodienste.ch): Für den Kanton Luzern verlangt der Datenbezug eine Freigabe, einen Vertrag und Gebühren (100 Franken/ha im Baugebiet, 4 Franken/ha übriges Gebiet, laut `info/services.json`). Deshalb nicht bezogen. Kostenpflichtige Quellen sind ausgeschlossen. Der freie WMS liefert nur Kartenbilder; daraus werden keine Daten abgeleitet.
 
+## Livegang Orthofotos (10.12.2026, mit Freigabe)
+
+- Datenspeicher (`pipeline/upload.py z`): genau die 32 neuen Orthofotos übertragen (5 × `z/f_*_o.jpg`, 27 × `z/g_*_o.jpg`, 49,2 MB). Öffentlicher Abruf aller 32 geprüft: MD5 identisch mit der lokalen Datei.
+- Live-Branches: `claude/spiel-import` und `claude/darstellung-bero-gunzwil` per Fast-Forward von 1f31db4 auf 970dffe (ohne Force-Push). `index.html` auf GitHub Pages ist identisch mit dem Arbeitsstand.
+- Live-Test auf https://ardosssss.github.io/helvetia/ mit freier Kamera (Chappelhof, Fläcke, Gemeindekachel südöstlich): Orthofotos aus dem Datenspeicher geladen, 0 Seitenfehler, keine Fehlantworten, 83 Anfragen an den Datenspeicher.
+
 ## Abdeckung (Lauf vom 8.12.2026)
 
 | Ortsteil | Spielgebäude | verbessert | Türen an GWR-Eingängen | Farbe nach Foto | Bauinventar | unverändert: Kleinbau / ohne Fensterwand / Kirche |

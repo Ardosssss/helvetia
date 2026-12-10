@@ -166,7 +166,7 @@ def grundrisse(F):
 def schreiben(F):
     from mauern import fahrbahn
     from shapely.geometry import Polygon
-    RD = fahrbahn(); out = []; n_regel = n_strasse = n_haus = n_silo = n_doppelt = 0
+    RD = fahrbahn(); out = []; n_regel = n_strasse = n_haus = n_silo = n_doppelt = n_ersetzt = 0
     FO = [b for b in json.load(open(os.path.join(ROOT, 'ort', 'fokus.json')))['bilder'] if b.get('art') != 'gemeinde']
     GP, GT = grundrisse([f for f in F if f['regel']])
     for f in F:
@@ -174,9 +174,16 @@ def schreiben(F):
         mx, mz = float(np.mean([e[0] for e in f['ecken']])), float(np.mean([e[1] for e in f['ecken']]))
         if 'zelle' in f and any(fo['x0'] < mx < fo['x1'] and fo['z0'] < mz < fo['z1'] for fo in FO): continue
         Q = Polygon(f['ecken']); nah = [GP[i] for i in GT.query(Q.buffer(2.0))]
-        if any(Q.intersects(g.buffer(1.0)) for g in nah): n_doppelt += 1; continue           # schon als Spielgebäude (Grundriss) vorhanden
-        if nah and min(Q.distance(g) for g in nah) < 2.0: f = dict(f, offen=True)
-        if 'zelle' in f and f['offen']: n_haus += 1; continue                               # übrige Gemeinde: nur freistehend
+        ueber = [g for g in nah if Q.intersects(g.buffer(1.0))]; ersetzt = None
+        if ueber:                                                                           # schon als Spielgebäude (Grundriss) vorhanden
+            e_ = np.array(f['ecken']); a2 = np.hypot(*(e_[1] - e_[0])); b2 = np.hypot(*(e_[2] - e_[1])); m_ = f['merkmale']; g = ueber[0]
+            rund = len(ueber) == 1 and 4 * math.pi * g.area / g.length ** 2 >= .9 and Q.centroid.distance(g.centroid) < 2.5
+            if rund and m_['A'] >= 45 and min(a2, b2) / max(a2, b2) >= .85 and .72 <= m_['fuell'] <= .86:   # runder Tank, im Spiel als Haus mit Fenstern: durch das Silo ersetzen
+                ersetzt = [round(g.centroid.x, 2), round(g.centroid.y, 2)]
+            else: n_doppelt += 1; continue
+        andere = [g for g in nah if not (ersetzt and g is ueber[0])]                             # das ersetzte Grundriss-Haus zählt nicht als Nachbar
+        if andere and min(Q.distance(g) for g in andere) < 2.0: f = dict(f, offen=True)
+        if 'zelle' in f and f['offen'] and not ersetzt: n_haus += 1; continue               # übrige Gemeinde: nur freistehend (runde Tanks mit rundem Grundriss ausgenommen)
         n_regel += 1
         if Polygon(f['ecken']).intersection(RD).area > .05 * Polygon(f['ecken']).area: n_strasse += 1; continue
         g = {k: v for k, v in f.items() if k not in ('merkmale', 'regel', 'pts', 'versatz')}
@@ -184,14 +191,15 @@ def schreiben(F):
         if m['A'] >= 45 and min(a_, b_) / max(a_, b_) >= .85 and .72 <= m['fuell'] <= .86:              # rund: Silo (Gülle- oder Wassertank); alle 6 im Bild geprüft
             for k in ('h', 'first', 'traufe', 'achse', 'offen'): g.pop(k, None)
             g.update(dach='silo', mitte=[round(mx, 2), round(mz, 2)], r=round(math.sqrt(m['A'] / math.pi), 2), hoehe=round(m['hoch'], 2)); n_silo += 1
+            if ersetzt: g['ersetzt'] = ersetzt; n_ersetzt += 1
         out.append(g)
     json.dump(dict(v=1, gemeinde='Beromünster (BFS 1081)' + (', Fokusflächen und freistehende Kleinbauten der übrigen Gemeinde' if GEMEINDE_OK else ', fünf Fokusflächen'),
                    quelle='Lage, Form, Dachform und Höhe: swissSURFACE3D 2026 (© swisstopo, OGD), Gebäudepunkte ohne Gebäude in swissBUILDINGS3D. '
                           'Dachfarbe: SWISSIMAGE 10 cm (© swisstopo, OGD), lagekorrigiert. Offen (näher als 2 m an einem Haus: Dach auf Pfosten) oder geschlossen genähert, '
                           'Wandfarbe genähert (pipeline/kleinbauten.py)',
-                   felder='bauten[] = {ecken [[x, z] x 4], achse Längsrichtung, dach flach|pult (h: Höhe über Boden je Ecke) | sattel (first, traufe) | silo (mitte, r, hoehe), farbe Dach, offen, fokus oder zelle}',
+                   felder='bauten[] = {ecken [[x, z] x 4], achse Längsrichtung, dach flach|pult (h: Höhe über Boden je Ecke) | sattel (first, traufe) | silo (mitte, r, hoehe; ersetzt = Mitte des runden Grundriss-Hauses, das das Spiel dafür weglässt), farbe Dach, offen, fokus oder zelle}',
                    bauten=out), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('Regel erfüllt', n_regel, '| doppelt mit Grundriss-Gebäude', n_doppelt, '| Gemeinde am Haus weggelassen', n_haus, '| auf Spielfahrbahn weggelassen', n_strasse, '| Silos', n_silo, '| ort/kleinbauten.json:', len(out))
+    print('Regel erfüllt', n_regel, '| doppelt mit Grundriss-Gebäude', n_doppelt, '| Gemeinde am Haus weggelassen', n_haus, '| auf Spielfahrbahn weggelassen', n_strasse, '| Silos', n_silo, '(davon ersetzen Grundriss-Haus', n_ersetzt, ')', '| ort/kleinbauten.json:', len(out))
 
 def main():
     MU = mauerflaeche()

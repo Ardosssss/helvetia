@@ -167,6 +167,8 @@ function strassenNachfuehren(R) { const x0 = R.x0 - .01, z0 = R.z0 - .01, x1 = R
       if (n) { P.needsUpdate = true; m.geometry.computeBoundingSphere(); } }); } }
 /* ============================================================ Regionen: Gebaeude, Wasser, Baeume auf echtem Gelaende */
 function decodeDem(b64) { const raw = atob(b64), out = new Float32Array(NL * NL); let p = 0; for (let r = 0; r < NL; r++) { let prev = 0; for (let c = 0; c < NL; c++) { let u = 0, sh = 0, b; do { b = raw.charCodeAt(p++); u |= (b & 127) << sh; sh += 7; } while (b & 128); prev += (u >>> 1) ^ -(u & 1); out[r * NL + c] = prev / 10; } } return out; }
+// Runde Tanks, die als Grundriss-Haus mit Fenstern gebaut würden: ersetzt durch das gemessene Silo (ort/kleinbauten.json, Feld ersetzt; pipeline/kleinbauten.py)
+const kbErsetzt = (typeof fetch === 'function' ? fetch('ort/kleinbauten.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => ((d && d.bauten) || []).filter(b => b.ersetzt).map(b => b.ersetzt));
 function regSeg(R, ax, az, bx, bz, h) { const S = R.segArr, id = S.length / 5; S.push(ax, az, bx, bz, h); const x0 = Math.floor(Math.min(ax, bx) / 24), x1 = Math.floor(Math.max(ax, bx) / 24), z0 = Math.floor(Math.min(az, bz) / 24), z1 = Math.floor(Math.max(az, bz) / 24); for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const k = GK(x, z); let a = R.segs.get(k); if (!a) R.segs.set(k, a = []); a.push(id); } }
 function collide(x, z, r, y) { hit.on = false; hit.top = -1e9; const cx = Math.floor(x / 24), cz = Math.floor(z / 24);
   for (const R of regions.values()) { if (!R.segs || x < R.x0 - 60 || x > R.x0 + REG + 60 || z < R.z0 - 60 || z > R.z0 + REG + 60) continue; const S = R.segArr;
@@ -204,7 +206,7 @@ async function buildRegion(R, d, b3, tr, ob) {
     if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(cx), Vv(cz), U(bx), Vv(bz)); } }
     else { o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(bx), Vv(bz), U(cx), Vv(cz)); } }
     o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); if (o === Rf) { const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); } };
-  const B = d.bld; let last = performance.now();
+  const B = d.bld, ERS = await kbErsetzt; let last = performance.now();
   for (let bi = 0; bi < B.length; bi++) {
     if ((bi & 255) === 0 && performance.now() - last > 14) { await tick(); last = performance.now(); if (R.dead) return; }
     const b = B[bi], h = b[0] / 10, ty = b[1] & 7, church = b[1] & 8, rf = b[2] / 10, base = b[3] / 10, bc = b[4], n = (b.length - 5) / 2; if (n < 3 || h <= base) continue;
@@ -213,6 +215,7 @@ async function buildRegion(R, d, b3, tr, ob) {
     for (let i = 0; i < n; i++) { const j = (i + 1) % n; S += xs[i] * zs[j] - xs[j] * zs[i]; }
     if (S > 0) { xs.reverse(); zs.reverse(); }
     const area = Math.abs(S) / 2; cx /= n; cz /= n; if (coarse && area < 22) continue;
+    if (ERS.length && ERS.some(([ex, ez]) => Math.abs(cx + x0 - ex) < 2.5 && Math.abs(cz + z0 - ez) < 2.5)) continue;   // runder Tank: das gemessene Silo (ort/kleinbauten.json) steht an seiner Stelle
     for (let i = 0; i < n; i += n > 8 ? 2 : 1) { const g = H(xs[i] + x0, zs[i] + z0); if (g < gmin) gmin = g; }
     const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = houseStyle(church ? 4 : ty, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0], x1b - x0b, z1b - z0b),
       Wl = obucket(c.w, st.up), G = obucket(c.gf, st.gf), wc = st.cu, sh = .9 + h2(b[6], b[5]) * .16, cr = wc[0] * sh, cg = wc[1] * sh, cb = wc[2] * sh, gcr = st.cg[0] * sh, gcg = st.cg[1] * sh, gcb = st.cg[2] * sh, sroof = st.roof;

@@ -331,10 +331,14 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - 1 (30,6 m²) ist ein Gartenhaus mit Walmdach. Deshalb gilt die Silo-Form erst ab 45 m².
   - Silos werden als Zylinder gezeigt: Höhe gemessen, Abdeckung in der Farbe aus dem Luftbild, Wand genähert.
 - Doppelt: Das Spiel baut auch Gebäude aus den Grundrissen der Regionsdateien (`r/*.json`, Feld `bld`). 14 Funde lagen auf einem solchen Gebäude und sind weggelassen, darunter 2 Silos.
-  - Dabei zeigte sich: Runde Tanks aus diesen Grundrissen stellt das Spiel als Haus mit Fenstern dar.
+  - Dabei zeigte sich: Runde Tanks aus diesen Grundrissen stellt das Spiel als Haus mit Fenstern und Satteldach dar.
+  - Ersatz statt Doppel: Ist der Grundriss rund (4πA/U² ≥ 0,9), deckt sich mit einem runden Silo-Fund (Mittelpunkte weniger als 2,5 m auseinander) und gibt es nur dieses eine Gebäude, dann bleibt das Silo. Der Eintrag trägt `ersetzt` mit der Mitte des Grundrisses.
+    - Das Spiel lässt beim Aufbau der Region dieses eine Grundriss-Haus weg (`src/c_zone.js`). Die Regionsdateien bleiben unverändert.
+    - Das betrifft 4 Tanks, alle im Bild geprüft: drei mit Zeltdach, einer offen.
+    - Für diese Tanks gilt die Regel «nur freistehend» nicht: Zwei unabhängige Quellen zeigen denselben runden Tank.
   - Liegt ein Fund näher als 2 m an einem solchen Gebäude, gilt er als «am Haus».
-- Übernommen in der übrigen Gemeinde: 90 freistehende Kleinbauten, davon 4 Silos.
-- Zusammen 177 Kleinbauten mit 3740 m²: 81 Pultdächer, 56 Flachdächer, 36 Satteldächer, 4 Silos. 51 davon offen.
+- Übernommen in der übrigen Gemeinde: 94 Kleinbauten, davon 8 Silos (4 ersetzen ein Grundriss-Haus).
+- Zusammen 181 Kleinbauten: 81 Pultdächer, 56 Flachdächer, 36 Satteldächer, 8 Silos. 51 davon offen.
 
 **Form**
 - Grundriss: das kleinste umschliessende Rechteck.

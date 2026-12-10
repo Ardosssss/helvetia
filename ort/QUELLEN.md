@@ -182,6 +182,12 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
       - Sichtprüfung: Von 60 bestätigten Funden sind nur rund zwei Drittel klar Kamine; die Fehlfunde sind Dachränder und Flachdachbrüstungen. Die Bildmerkmale trennen das nicht sauber.
       - Deshalb gilt ausserhalb der Fokusflächen: Die Messung bestimmt nur die Lage eines Kamins, den das GWR belegt (Feuerung). Es kommen keine Kamine dazu, und es werden höchstens so viele gemessene Kamine übernommen, wie das GWR Feuerungen führt. In einer Stichprobe von 72 solchen Funden sind rund 80 % klar Kamine.
       - Ergebnis im Spiel: Bei 180 Häusern steht der GWR-Kamin jetzt an der gemessenen Stelle.
+      - Versuch mit strengeren Regeln für Häuser ohne Feuerung im GWR (10.12.2026). Die Regeln wurden vorher festgelegt: mindestens 8 Punkte, Spitze 0,8 bis 2,6 m über dem Dach, Helligkeit im Bild mindestens 70. Das ergab 100 Funde. Davon wurden 60 zufällig gewählt und im Bild geprüft (Ausschnitt 4 × 4 m, um den Bildversatz verschoben):
+        - 41 sind klar Kamine (68 %).
+        - 8 sind Dachränder oder Kanten.
+        - 7 sind runde Aufbauten mit rundem Schatten, vermutlich Satellitenschüsseln.
+        - 4 sind unklar.
+        - Das liegt unter der Schwelle von 80 %. Deshalb wurde der Versuch nicht übernommen, und diese Häuser bekommen keinen Kamin.
       - Wo kein Fund bestätigt ist, bleibt die Lage genähert. Ohne Gegenprobe im Bild wären an der Fläcke nur rund ein Drittel der Funde Kamine.
 - **Wärmepumpen:**
   - Bedingung: Wärmepumpe (7410, 7411) mit Energieträger Luft (7501).

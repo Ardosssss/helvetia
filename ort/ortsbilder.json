@@ -23605,7 +23605,7 @@
  },
  "ZH": {
   "datei": "z/ZH_o.jpg",
-  "px": 2048,
+  "px": 4000,
   "k": {
    "zelle": 300.0,
    "k": {
@@ -24289,9 +24289,9 @@
   },
   "quelle": "SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)",
   "stat": {
-   "gebaeude": 0.24,
-   "boden_verdeckt": 0.022,
-   "dach_verdeckt": 0.0048,
+   "gebaeude": 0.248,
+   "boden_verdeckt": 0.027,
+   "dach_verdeckt": 0.0022,
    "felder_sicher": 6,
    "felder": 6,
    "einig": true,
@@ -24300,7 +24300,7 @@
     0.07
    ],
    "leer": 0.0,
-   "s": 331
+   "s": 648
   }
  },
  "l_adligenswil": {

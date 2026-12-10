@@ -211,6 +211,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Jetzt verschiebt das Spiel die Texturkoordinaten jeder Dachecke um k · (Höhe über dem Hausfuss). k gilt je 140-m-Feld des Fokusbilds und steht in `ort/neigung.json` (geschrieben von `pipeline/kamine_lidar.py`).
 - Nur für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Ausserhalb tragen die Dächer die 0,39-m-Ortsbilder; deren Befliegung ist nicht geprüft, die Textur bleibt dort unverändert.
 - In Gunzwil ist der Versatz nahe null (Ort fast senkrecht unter der Aufnahme), dort ändert sich nichts.
+- Geprüft für die Ortsbilder ausserhalb (`z/l_*.jpg`, 1 m je Pixel): Der Kantenvergleich mit der Punktwolke ergibt dort keinen verlässlichen Versatz (Werte am Rand des Suchbereichs, je Feld widersprüchlich, nicht passend zum 10-cm-Bild derselben Stelle). Bei 1 m je Pixel sind 1 bis 3 m Versatz zu wenig Bildpunkte. Deshalb keine Korrektur ausserhalb der Fokusflächen.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

@@ -215,8 +215,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 
 ## Luftbild 20 cm für die übrige Gemeinde (10.12.2026)
 
-- `pipeline/gemeinde_bilder.py`: 119 Kacheln à 420 × 420 m mit je mindestens 3 Häusern ausserhalb der fünf 10-cm-Fokusbilder (zuerst 62 Kacheln ab 10 Häusern, dann ergänzt um Weiler und Höfe). Sie decken 1788 von 1846 übrigen Häusern ab.
-- Quelle: SWISSIMAGE 10 cm (© swisstopo, offene Daten), neuestes Jahr je km-Kachel. Gelesen wird nur der Ausschnitt aus der COG-Datei, in der Übersichtsstufe 20 cm, umgerechnet wie die Fokusbilder. Je Kachel 2048 px, zusammen 107 MB.
+- `pipeline/gemeinde_bilder.py`: 166 Kacheln à 420 × 420 m, je mit mindestens einem Haus ausserhalb der fünf 10-cm-Fokusbilder (zuerst 62 Kacheln ab 10 Häusern, dann Weiler ab 3 Häusern, dann Einzelhöfe). Sie decken alle 1846 übrigen Häuser ab. Bei 2 abgelegenen Kacheln gibt es keinen Bildversatz im Umkreis von 600 m; dort bleibt die Dachtextur unkorrigiert.
+- Quelle: SWISSIMAGE 10 cm (© swisstopo, offene Daten), neuestes Jahr je km-Kachel. Gelesen wird nur der Ausschnitt aus der COG-Datei, in der Übersichtsstufe 20 cm, umgerechnet wie die Fokusbilder. Je Kachel 2048 px, zusammen 152 MB.
 - 20 statt 10 cm, weil das Spiel im Umkreis der Kamera mehrere Bilder zugleich hält. Neu lädt es höchstens die 9 nächsten scharfen Bilder (Handy 4) und gibt weiter entfernte frei.
 - Gelände und Dächer bekommen dort 20 cm statt der 1-m-Ortsbilder. Die Dachtextur ist mit dem Bildversatz aus dem Kaminlauf lagekorrigiert (je 140-m-Feld; sonst Median im Umkreis von 600 m), Eintrag in `ort/neigung.json`.
 - Die Bilder liegen wie die Fokusbilder unter `z/` und nicht im Repository.

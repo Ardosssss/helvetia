@@ -3,7 +3,7 @@
 
 Quelle: SWISSIMAGE 10 cm (© swisstopo, offene Daten), neuestes Jahr je km-Kachel, gelesen als Ausschnitt aus der COG-Datei
 (Bereichsabfrage, Übersichtsstufe 20 cm), auf Spielkoordinaten umgerechnet wie pipeline/fokus.py.
-Kacheln: 420 × 420 m auf dem Raster x // 420, z // 420 (Spielkoordinaten), mit mindestens 3 Häusern aus ort/beromuenster.json.
+Kacheln: 420 × 420 m auf dem Raster x // 420, z // 420 (Spielkoordinaten), mit mindestens einem Haus aus ort/beromuenster.json.
 Je Kachel 2048 px (20,5 cm). 20 statt 10 cm, weil das Spiel im Umkreis der Kamera mehrere solcher Bilder zugleich hält (Grafikspeicher).
 
 Bildversatz der Dächer (ort/neigung.json): je 140-m-Feld aus kamine_lidar.py --nur-gemeinde (data/beromuenster/lidar/gemeinde.json),
@@ -18,7 +18,7 @@ from PIL import Image
 from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kamine_lidar import bild_url, lv, verlaesslich, ROOT, CACHE
-W, N, MIN_H = 420.0, 2048, 3
+W, N, MIN_H = 420.0, 2048, 1
 
 def kacheln(H, FO):
     T = collections.Counter()

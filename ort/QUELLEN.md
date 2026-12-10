@@ -29,6 +29,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
+| Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -364,6 +365,19 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Bildvergleich vorher und nachher, freie Kamera: Gunzwil Hauptstrasse, Dorfstrasse und Chappelhof.
   - Freistehende Schöpfe stehen als geschlossene Bauten da.
   - Das Vordach über dem Trottoir in Gunzwil und ein Terrassendach im Chappelhof stehen auf Pfosten. Die Fassade dahinter bleibt sichtbar.
+
+## Bäche, Flüsse und Gräben (10.12.2026)
+
+`pipeline/gewaesser.py` schreibt `ort/gewaesser.json`. Die Regionsdateien enthalten nur Wasserflächen ab 120 m². Offene Bachläufe fehlten deshalb im Spiel, auch die Wyna im Kanal durch Beromünster.
+
+- Quelle: OpenStreetMap (ODbL), `waterway=river/stream/canal/ditch/drain` als Linien, Gebiet wie die übrige Umgebung (8,14 bis 8,24 °E, 47,16 bis 47,25 °N).
+- Eingedolte Abschnitte (`tunnel`, `covered=yes`, `location=underground`) sind weggelassen: 170 Linien.
+- Übernommen: 305 Linien, rund Bäche 69.7 km, Flüsse 7.2 km, Gräben 7.3 km.
+- Lagekontrolle: Über die 10-cm-Luftbilder der Fokusflächen gelegt, liegen die Linien auf den sichtbaren Gewässern, zum Beispiel auf dem Wynakanal in Beromünster und auf dem Bach im Wald bei Gunzwil.
+- Breite: aus dem OSM-Tag `width` bei 31 Linien (die Wyna 6 bis 8 m). Sonst genähert: Fluss 5 m, Kanal 3 m, Bach 1,2 m, Graben 0,6 m.
+- Darstellung: Wasserband 5 cm über dem Gelände, quer waagrecht, in Stücken von höchstens 2 m. Die Wasserfarbe ist genähert.
+- Wo ein Bach eine Strasse kreuzt, fehlt das Band auf der Fahrbahn (halbe Fahrbahnbreite plus Bachbreite plus 50 cm). Dort fliesst das Wasser unter der Strasse durch.
+- Nicht übernommen: Ufer und Bachbett als Geländeform; das Gelände bleibt swissALTI3D wie bisher.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

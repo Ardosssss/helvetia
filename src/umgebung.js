@@ -64,6 +64,20 @@ function umgKleinbau(c, out, b) {                                               
     umgTeile(out, px - c.x, 0, pz - c.z, 0)(UB(.12, y - y0, .12), '#8a8580', 0, (y + y0) / 2, 0); umgMauerSeg(seg, px - .06, pz, px + .06, pz, y); }
   const mk = A => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); g.computeVertexNormals(); return g; };
   if (D.length) out.push([mk(D), '#c2b8a6']); if (P.length) out.push([mk(P), umgFarbe(b.farbe, '#8f8a82')]); umgMauerKante(b, seg); }
+// Bäche, Flüsse und Gräben (ort/gewaesser.json, pipeline/gewaesser.py): Lage aus OpenStreetMap ohne eingedolte Abschnitte, Breite aus OSM
+// oder genähert je Art, Wasserfarbe genähert. Nicht auf Fahrbahnen: dort führt das Wasser unter der Strasse durch.
+const umgBachMat = new THREE.MeshPhongMaterial({ color: 0x4d6660, shininess: 70, specular: 0x5a666c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const umgGewaesser = (typeof fetch === 'function' ? fetch('ort/gewaesser.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => umgBereit.then(U => { if (!U || !d) return null;
+  for (const L of d.linien || []) for (let i = 0; i + 1 < L.p.length; i++) { const a = L.p[i], b = L.p[i + 1], c = U.zelle((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); (c.bach || (c.bach = [])).push([a[0], a[1], b[0], b[1], L.b]); }
+  U.n.gewaesser = (d.linien || []).length; for (const c of U.F.values()) if (c.ms && c.bach) umgFrei(c); return d; }));
+function umgBachBau(c, ms) { const P = [];                                             // Wasserband: Stücke von höchstens 2 m, quer waagrecht, 5 cm über dem Gelände
+  for (const [ax, az, bx, bz, w] of c.bach) { const L = Math.hypot(bx - ax, bz - az); if (L < .05) continue; const n = Math.ceil(L / 2), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz * w / 2, nz = ux * w / 2, e = Math.min(w / 2, .5);
+    for (let k = 0; k < n; k++) { const t0 = k / n * L - e, t1 = (k + 1) / n * L + e, x0 = ax + ux * t0, z0 = az + uz * t0, x1 = ax + ux * t1, z1 = az + uz * t1, r = nearRoad((x0 + x1) / 2, (z0 + z1) / 2, 99, 15);
+      if (r && r.d < r.rd.w / 2 + .5 + w / 2) continue;
+      const y0 = H(x0, z0) + .05, y1 = H(x1, z1) + .05, X0 = x0 - c.x, Z0 = z0 - c.z, X1 = x1 - c.x, Z1 = z1 - c.z;
+      P.push(X0 + nx, y0, Z0 + nz, X1 + nx, y1, Z1 + nz, X1 - nx, y1, Z1 - nz, X0 + nx, y0, Z0 + nz, X1 - nx, y1, Z1 - nz, X0 - nx, y0, Z0 - nz); } }
+  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, umgBachMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
 function umgMauerKante(m, seg) { const Rs = m.Rs || (m.Rs = new WeakSet()); for (const [R, a] of seg) { if (Rs.has(R)) continue; Rs.add(R); for (const s of a) regSeg(R, s[0], s[1], s[2], s[3], s[4]); } }   // je Region einmal
 function umgMauerSeg(seg, ax, az, bx, bz, top) { const R = regions.get(RK(Math.floor((ax + bx) / 2 / REG), Math.floor((az + bz) / 2 / REG))); if (!R || !R.segs) return; let a = seg.get(R); if (!a) seg.set(R, a = []); a.push([ax, az, bx, bz, top]); }
 function umgMauerLinie(c, out, m) {                                                    // OSM-Linie: Stücke von höchstens 2 m, Fuss im Gelände, Oberkante = Gelände + gemessene Höhe
@@ -258,6 +272,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (c.auto.length) { const T = [];                                                      // geparkte Autos (Fokusgebiet): Lage, Richtung und Farbe aus dem 10-cm-Luftbild, Modell genähert
     for (const q of c.auto) { const y = H(q.x, q.z), g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); T.push(g); umgAutoKante(q, y); }
     const m = new THREE.Mesh(umgVerbinde(T), vehMat); for (const g of T) g.dispose(); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
+  if (c.bach) umgBachBau(c, ms);
   for (const m of ms) scene.add(m); c.ms = ms; }
 function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
   for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }

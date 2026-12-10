@@ -139,7 +139,7 @@ const umgJson = u => (typeof fetch === 'function' ? fetch(u).then(r => r.ok ? r.
 // Bildversatz je Fokusfeld (ort/neigung.json, pipeline/kamine_lidar.py): Das Luftbild ist nicht senkrecht aufgenommen, Dächer liegen darin um k · Höhe versetzt
 const umgFokus = Promise.all([umgJson('ort/fokus.json'), umgJson('ort/neigung.json')]).then(([d, ng]) => {
   const dazu = () => { if (!IMGS.length) { setTimeout(dazu, 250); return; }     // erst nach der Grundkarte: IMGS[0] dient dem Gelände als Rückfall
-    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true; if (ng && ng.bilder && ng.bilder[b.name]) im.neig = ng.bilder[b.name];
+    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true; if (!b.ortho && ng && ng.bilder && ng.bilder[b.name]) im.neig = ng.bilder[b.name];   // Orthofoto (pipeline/orthofoto.py): Dächer schon an der wahren Stelle, kein Versatz
       for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
   dazu(); const B = (d && d.bilder) || [];
   // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos

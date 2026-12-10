@@ -12,7 +12,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); name = sy
 FP = os.path.join(ROOT, 'ort', 'fokus.json'); L = json.load(open(FP)); B = next(b for b in L['bilder'] if b['name'] == name)
 G = json.load(open(os.path.join(ROOT, 'pipeline', 'fokus_geprueft.json')))[name]
 Image.MAX_IMAGE_PIXELS = None
-a = np.asarray(Image.open(os.path.join(ROOT, B['datei'])).convert('RGB')).astype(np.int16); N = a.shape[0]; PX = N / (B['x1'] - B['x0'])
+a = np.asarray(Image.open(os.path.join(ROOT, B.get('datei_roh', B['datei']))).convert('RGB')).astype(np.int16); N = a.shape[0]; PX = N / (B['x1'] - B['x0'])
 def pix(x, z): return (x - B['x0']) * PX, (z - B['z0']) * PX                       # Bildpixel (Spalte, Zeile); oben = Norden = kleineres z
 def hexf(c): return '#%02x%02x%02x' % tuple(int(v) for v in np.clip(c, 0, 255))
 # Autos: Farbe = Median im inneren Teil (Dach, Motorhaube), Front/Heck zufällig aber fest

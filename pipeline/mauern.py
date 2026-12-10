@@ -87,7 +87,7 @@ def bild_farbe(pts):
     for x, z, h in pts:
         fo = next((f for f in FO if f.get('art') != 'gemeinde' and f['x0'] < x < f['x1'] and f['z0'] < z < f['z1']), None) or next((f for f in FO if f['x0'] < x < f['x1'] and f['z0'] < z < f['z1']), None)
         if not fo: continue
-        if fo['name'] not in _im: _im[fo['name']] = np.asarray(Image.open(os.path.join(ROOT, fo['datei'])).convert('RGB'))
+        if fo['name'] not in _im: _im[fo['name']] = np.asarray(Image.open(os.path.join(ROOT, fo.get('datei_roh', fo['datei']))).convert('RGB'))
         A = _im[fo['name']]; s = A.shape[1] / (fo['x1'] - fo['x0']); ng = NG.get(fo['name']); kx = kz = 0
         if ng:
             i = min(2, max(0, int((x - fo['x0']) // ng['zelle']))); j = min(2, max(0, int((z - fo['z0']) // ng['zelle']))); kx, kz = ng['k'].get(f'{i}_{j}', [0, 0])

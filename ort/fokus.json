@@ -3,7 +3,7 @@
  "bilder": [
   {
    "name": "chappelhof",
-   "datei": "z/f_chappelhof.jpg",
+   "datei": "z/f_chappelhof_o.jpg",
    "x0": -2323.7,
    "z0": -44067.5,
    "x1": -1903.7,
@@ -832,47 +832,57 @@
      ]
     ],
     "quelle": "Von Auge im Luftbild SWISSIMAGE 10 cm (2024, © swisstopo) erfasst und geprüft (pipeline/fokus_geprueft.json); Farben, Trampolin-Mitte und -Radius gemessen (pipeline/fokus_objekte.py). Automodell genähert."
-   }
+   },
+   "datei_roh": "z/f_chappelhof.jpg",
+   "ortho": true
   },
   {
    "name": "beromuenster",
-   "datei": "z/f_beromuenster.jpg",
+   "datei": "z/f_beromuenster_o.jpg",
    "x0": -2701.7,
    "z0": -44204.1,
    "x1": -2281.7,
    "z1": -43784.1,
    "px": 4096,
-   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)"
+   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)",
+   "datei_roh": "z/f_beromuenster.jpg",
+   "ortho": true
   },
   {
    "name": "gunzwil",
-   "datei": "z/f_gunzwil.jpg",
+   "datei": "z/f_gunzwil_o.jpg",
    "x0": -3675.1,
    "z0": -44775.4,
    "x1": -3255.1,
    "z1": -44355.4,
    "px": 4096,
-   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)"
+   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)",
+   "datei_roh": "z/f_gunzwil.jpg",
+   "ortho": true
   },
   {
    "name": "neudorf",
-   "datei": "z/f_neudorf.jpg",
+   "datei": "z/f_neudorf_o.jpg",
    "x0": -1377.5,
    "z0": -41054.3,
    "x1": -957.5,
    "z1": -40634.3,
    "px": 4096,
-   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)"
+   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)",
+   "datei_roh": "z/f_neudorf.jpg",
+   "ortho": true
   },
   {
    "name": "schwarzenbach",
-   "datei": "z/f_schwarzenbach.jpg",
+   "datei": "z/f_schwarzenbach_o.jpg",
    "x0": -1268.6,
    "z0": -47238.2,
    "x1": -848.6,
    "z1": -46818.2,
    "px": 4096,
-   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)"
+   "quelle": "SWISSIMAGE 10 cm, Befliegung 2024, © swisstopo (offene Daten), auf Spielkoordinaten umgerechnet (pipeline/fokus.py)",
+   "datei_roh": "z/f_schwarzenbach.jpg",
+   "ortho": true
   },
   {
    "name": "g_-17_-103",

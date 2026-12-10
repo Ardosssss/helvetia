@@ -101,7 +101,7 @@ def fokus(MU):
     NG = json.load(open(os.path.join(ROOT, 'ort', 'neigung.json')))['bilder']; out = []
     for fo in FO:
         name = fo['name']; d = np.load(os.path.join(ROOT, 'data', 'beromuenster', 'lidar', name + '.npz')); gx, gz = game(d['E'], d['N'])
-        A_img = np.asarray(Image.open(os.path.join(ROOT, fo['datei'])).convert('RGB')).astype(float); sI = A_img.shape[1] / (fo['x1'] - fo['x0']); ng = NG.get(name)
+        A_img = np.asarray(Image.open(os.path.join(ROOT, fo.get('datei_roh', fo['datei']))).convert('RGB')).astype(float); sI = A_img.shape[1] / (fo['x1'] - fo['x0']); ng = NG.get(name)
         def farben(Q, h):
             kx = kz = 0
             if ng:

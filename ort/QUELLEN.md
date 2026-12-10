@@ -25,7 +25,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Läden und Dienstleister (Lage, Art) | OpenStreetMap, lokaler Schweiz-Auszug `data/ch.osm.pbf`; nur `shop=*` (ohne Hofladen, Werkstatt) sowie Bank, Post, Apotheke, Café, Imbiss | Auszug vom 21.11.2026; Cache `data/beromuenster/osm_laeden.json` | © OpenStreetMap-Mitwirkende, Open Database License (ODbL). Im Spiel nur das Merkmal «Schaufenster im Erdgeschoss», keine Namen oder Logos. |
 | Farben und Schriftzüge nach Fotos | `stil/orte/beromuenster.json` (Commons, beromuenster.ch und weitere Fotoquellen je Eintrag) | wie dort angegeben | Fotos werden nur angesehen und verlinkt, nie ins Repository kopiert oder als Textur verwendet. Kein Google und kein Street View. |
 | Gemessene Grundrisse (Wandlinie) | swissBUILDINGS3D 3.0, Ebene «Floor» der FileGDB derselben Kacheln (Asset `…gdb.zip` neben `…citygml.zip`). Cache `data/beromuenster/floor/<kachel>.pkl`, die GDB wird nach dem Lesen gelöscht | wie oben (Items 2024) | wie swissBUILDINGS3D (OGD, «© swisstopo») |
-| Laser-Punktwolke (Kaminlage in den Fokusflächen) | swissSURFACE3D, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swisssurface3d`, Items `swisssurface3d_2026_<E>-<N>` (`.copc.laz`). Gelesen wird nur der Ausschnitt der fünf Fokusflächen (Bereichsabfrage). Cache `data/beromuenster/lidar/<fokus>.npz` | Befliegung 2026, Abruf 9.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
+| Laser-Punktwolke (Kaminlage und Orthofoto in den Fokusflächen) | swissSURFACE3D, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swisssurface3d`, Items `swisssurface3d_2026_<E>-<N>` (`.copc.laz`). Gelesen wird nur der Ausschnitt der fünf Fokusflächen (Bereichsabfrage). Cache `data/beromuenster/lidar/<fokus>.npz` | Befliegung 2026, Abruf 9.12.2026 | Offene Geodaten des Bundes (OGD), freie Nutzung mit Quellenangabe «© swisstopo» |
 | Solaranlagen (Leistung, Neigung, Ausrichtung, EGID) | BFE, Elektrizitätsproduktionsanlagen: STAC `ch.bfe.elektrizitaetsproduktionsanlagen`, CSV `…_2056.csv.zip` (Anlagen und Teilflächen). Cache `data/bfe/epa.csv.zip`, nach 30 Tagen neu | Abruf 9.12.2026 | opendata.swiss, Nutzungsbedingung «BY»: freie Nutzung mit Quellenangabe «Bundesamt für Energie BFE» |
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
@@ -223,6 +223,44 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Für die übrige Gemeinde siehe «Luftbild 20 cm für die übrige Gemeinde».
 - In Gunzwil ist der Versatz nahe null (Ort fast senkrecht unter der Aufnahme), dort ändert sich nichts.
 - Geprüft für die Ortsbilder ausserhalb (`z/l_*.jpg`, 1 m je Pixel): Der Kantenvergleich mit der Punktwolke ergibt dort keinen verlässlichen Versatz (Werte am Rand des Suchbereichs, je Feld widersprüchlich, nicht passend zum 10-cm-Bild derselben Stelle). Bei 1 m je Pixel sind 1 bis 3 m Versatz zu wenig Bildpunkte. Deshalb keine Korrektur ausserhalb der Fokusflächen.
+
+## Echtes Orthofoto für die fünf Fokusbilder (10.12.2026)
+
+- **Problem:** Das Spiel legt das Luftbild auch auf den Boden. Wegen des Bildversatzes liegen neben jedem Haus Dachrand und Fassade auf dem Boden. Bei einem 10 m hohen Haus ist dieser Streifen 1 bis 3 m breit.
+- **Verfahren:** `pipeline/orthofoto.py` (Umsetzung):
+  - Gebäudehöhe über Boden aus der Punktwolke swissSURFACE3D 2026: Klasse 6, höchster Punkt je 0,2-m-Zelle. Das Gelände kommt aus Klasse 2.
+  - Umriss geschlossen und geglättet; Flächen unter 4 m² fallen weg.
+  - Randzellen haben oft Fassadenpunkte und sind daher zu tief. Sie bekommen die Dachhöhe der Nachbarn.
+  - Jeder Dachpunkt nimmt seine Farbe vom Bildpunkt Lage + k · Höhe. k ist der gemessene Bildversatz je 140-m-Feld (`ort/neigung.json`).
+  - Verdeckt ist der Boden unter der Strecke Hausfuss → versetztes Dach, also Fassade und Dach im Bild, mit einem Saum von 0,4 m.
+  - Verdeckter Boden wird mit dem angrenzenden sichtbaren Boden gefüllt, über die Lochkante gespiegelt. Rasen bleibt Rasen, Belag bleibt Belag.
+  - Gebäude geben keine Farbe ab. Sichtbarer Boden bleibt Pixel für Pixel das Original.
+  - Bäume werden nicht verschoben: Ihre Kronen in der Punktwolke sind zu unruhig, das Ergebnis war fleckig.
+- **Ergebnis:** `z/f_<name>_o.jpg`. In `ort/fokus.json` steht `datei` = Orthofoto, `datei_roh` = Originalbild und `ortho` = true.
+  - Das Spiel nimmt für diese Bilder keinen Bildversatz mehr; die Dächer liegen schon an der wahren Stelle.
+  - Kamine, Solar, Mauern, Kleinbauten und Fokusobjekte messen weiter im Originalbild.
+  - Nach einem neuen Lauf von `fokus.py` muss `orthofoto.py` erneut laufen.
+- **Anteile:**
+
+  | Fokusbild | Gebäude | Boden verdeckt | Dach verdeckt (höheres Nachbarhaus, aus dem eigenen Dach gefüllt) |
+  |---|---|---|---|
+  | Chappelhof | 18 % | 3,0 % | 0,18 % |
+  | Fläcke | 26 % | 4,3 % | 0,45 % |
+  | Gunzwil | 23 % | 1,0 % | 0,04 % |
+  | Neudorf | 21 % | 3,5 % | 0,24 % |
+  | Schwarzenbach | 14 % | 1,7 % | 0,10 % |
+- **Sichtprüfung** (Ausschnitte Chappelhof, Fläcke, Neudorf, Gunzwil, Original neben Orthofoto):
+  - Die Fassaden auf dem Boden sind weg, Dachränder sitzen auf dem Hausfuss.
+  - Die gefüllten Streifen tragen die Struktur des Nachbarbodens.
+- **Grenzen:**
+  - Gespiegelt wird auch, was am Lochrand steht, etwa der Teil eines Autos.
+  - Wo der Umriss in der Punktwolke vom Bild abweicht, bleibt ein schmaler heller Rest der Dachkante.
+  - Was im Original wirklich unter dem Dachrand liegt (Sockel, Kies), ist nicht bekannt; die Füllung ist genähert.
+  - Die 20-cm-Gemeindebilder sind nicht umgerechnet; dort bleibt der Dachversatz auf dem Boden.
+- **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
+  - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
+  - Drei Arten der Aufhellung versucht: Verstärkung je Farbkanal; Übertragung von Mittelwert und Streuung mit Entrauschen; eigene Behandlung von Rasen im Schatten.
+  - Ergebnis: violettes Rauschen und helle Säume, später grau-violette Flecken auf Rasen. Das Bild war nicht besser als mit Schatten. Die Schatten bleiben.
 
 ## Luftbild 20 cm für die übrige Gemeinde (10.12.2026)
 

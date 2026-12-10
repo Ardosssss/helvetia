@@ -127,6 +127,16 @@ def messen(fo, Hb, px, nfeld=6, g=.2):
     return K
 
 
+def luecken(Out, I, i):
+    """Ausserhalb der SWISSIMAGE-Abdeckung (Ausland an der Grenze) bleibt das Bild schwarz: dort das bisherige Ortsbild einsetzen, weicher Übergang."""
+    m = (I.max(2) < 8).astype(np.uint8)
+    alt = os.path.join(ROOT, 'z', i + '.jpg')
+    if not m.any() or not os.path.exists(alt): return Out
+    W = Out.shape[0]; A = cv2.GaussianBlur(np.asarray(Image.open(alt).convert('RGB').resize((W, W), Image.LANCZOS)), (0, 0), 2.5)   # dort grob aufgelöst: Blockkanten glätten
+    w = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=3).astype(np.float32), (0, 0), 2.0)[..., None]
+    return (Out * (1 - w) + A * w).clip(0, 255).astype(np.uint8)
+
+
 def ort(p, alt=None):
     """alt: bestehender Eintrag in ortsbilder.json – dann wird der gemessene Versatz übernommen und nur das Bild neu gerechnet."""
     t = time.time(); x0, z0, x1, z1 = p['img']; fo = dict(name=p['id'], x0=x0, z0=z0, x1=x1, z1=z1); W = breite(p); px = (x1 - x0) / W
@@ -146,6 +156,7 @@ def ort(p, alt=None):
     Hv = kronen(fo, W, px)
     Hi = Hb if Hv is None else np.where(Hb > 0, Hb, Hv).astype(np.float32)
     Out, st = O.rechne(I, Hi, ng, px)
+    Out = luecken(Out, I, p['id'])
     aus = f"z/{p['id']}_o.jpg"; Image.fromarray(Out).save(os.path.join(ROOT, aus), quality=85, optimize=True)
     st.update(felder_sicher=len(gut), felder=len(K), einig=bool(einig), k=[round(mx, 3), round(mz, 3)], leer=round(float(leer), 4), s=int(time.time() - t))
     return p['id'], dict(datei=aus, px=W, k=ng, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)

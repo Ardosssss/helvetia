@@ -509,6 +509,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Live-Branches: `claude/spiel-import` und `claude/darstellung-bero-gunzwil` per Fast-Forward von 1f31db4 auf 970dffe (ohne Force-Push). `index.html` auf GitHub Pages ist identisch mit dem Arbeitsstand.
 - Live-Test auf https://ardosssss.github.io/helvetia/ mit freier Kamera (Chappelhof, Fläcke, Gemeindekachel südöstlich): Orthofotos aus dem Datenspeicher geladen, 0 Seitenfehler, keine Fehlantworten, 83 Anfragen an den Datenspeicher.
 - Zweiter Livegang (mit Freigabe): Orthofotos mit Einzelbäumen, 50 Bilder (5 Fokusbilder, 45 Gemeindekacheln). 49 übertragen (61,7 MB), eines war schon identisch. Öffentlicher Abruf aller 50 geprüft: MD5 identisch. Live-Branches per Fast-Forward von 6531e71 auf bfd9862. Live-Test: 0 Seitenfehler, 84 Anfragen an den Datenspeicher.
+- Dritter Livegang (12.12.2026, mit Freigabe): alle 183 Ortsbilder als Orthofoto und alle 140 Gemeindekacheln mit neu gemessenem Bildversatz, zusammen 323 Bilder (406,8 MB, in 121 s übertragen). Öffentlicher Abruf aller 323 geprüft: MD5 identisch. Live-Branches per Fast-Forward von 10ae2ed auf c5f8fd5. Live-Test mit freier Kamera (Fläcke, Gemeinde bei Sursee, Zürich, Ruswil): neue Ortsbilder, Gemeindekacheln und Fokusbild aus dem Datenspeicher geladen (Zürich in 4000 px), 146 Anfragen, 0 Seitenfehler, keine Fehlantwort.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

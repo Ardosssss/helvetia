@@ -32,6 +32,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
 | Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
+| Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
@@ -223,7 +224,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Jetzt verschiebt das Spiel die Texturkoordinaten jeder Dachecke um k · (Höhe über dem Hausfuss). k gilt je 140-m-Feld des Fokusbilds und steht in `ort/neigung.json` (geschrieben von `pipeline/kamine_lidar.py`).
 - Für die fünf 10-cm-Fokusbilder; dort ist der Versatz gemessen und mit Kaminen und Modulfeldern geprüft. Für die übrige Gemeinde siehe «Luftbild 20 cm für die übrige Gemeinde».
 - In Gunzwil ist der Versatz nahe null (Ort fast senkrecht unter der Aufnahme), dort ändert sich nichts.
-- Geprüft für die Ortsbilder ausserhalb (`z/l_*.jpg`, 1 m je Pixel): Der Kantenvergleich mit der Punktwolke ergibt dort keinen verlässlichen Versatz (Werte am Rand des Suchbereichs, je Feld widersprüchlich, nicht passend zum 10-cm-Bild derselben Stelle). Bei 1 m je Pixel sind 1 bis 3 m Versatz zu wenig Bildpunkte. Deshalb keine Korrektur ausserhalb der Fokusflächen.
+- Geprüft für die Ortsbilder ausserhalb (`z/l_*.jpg`, 1 m je Pixel): Der Kantenvergleich mit der Punktwolke ergibt dort keinen verlässlichen Versatz (Werte am Rand des Suchbereichs, je Feld widersprüchlich, nicht passend zum 10-cm-Bild derselben Stelle). Bei 1 m je Pixel sind 1 bis 3 m Versatz zu wenig Bildpunkte. Deshalb keine Korrektur ausserhalb der Fokusflächen. **Überholt am 11.12.2026:** Die Ortsbilder sind jetzt aus dem 10-cm-Bild neu gerechnet und dort in 20 cm gemessen, siehe «Ortsbilder als Orthofoto».
 
 ## Echtes Orthofoto für die fünf Fokusbilder (10.12.2026)
 
@@ -310,6 +311,27 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - Mit allen 119 Kacheln (Handy, `pruefung_handy_gbild119.json`): Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler, 134 Texturen, 6,5 Bilder/s.
 - Mit allen 166 Kacheln (`pruefung_*_gbild166.json`): Desktop und Handy je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler; Abweichung von der Fahrbahnachse 1,37 m bzw. 0,95 m; Bilder/s 1,4 bzw. 6,5 wie vorher. Desktop: 562 Zeichenaufrufe statt 393 und 537 000 statt 498 000 Dreiecke an der Fläcke, weil jedes nahe Bild eigene Boden- und Dachstücke hat. Handy: 165 Zeichenaufrufe wie vorher (höchstens 4 Bilder).
 - Vorschau (Artefakt): alle 166 Kacheln, für die Grenze von 256 MB je Version mit JPEG-Qualität 58 statt 85 neu gespeichert (gleiche Auflösung).
+
+## Ortsbilder als Orthofoto (11.12.2026)
+
+- **Bisher:** `z/<id>.jpg`, 1 m je Pixel. Die Dächer lagen im Bild um k · Höhe neben dem Hausfuss, ohne Korrektur (siehe «Dachtextur lagekorrigiert»).
+- **Neu:** `pipeline/ortsbilder.py` rechnet alle 183 Orte aus `w/places.json` neu aus SWISSIMAGE 10 cm. Es nimmt das neueste Jahr je km-Kachel und liest nur den Ausschnitt aus der COG-Datei.
+- **Auflösung:** mindestens 2048 px und mindestens 1 m je Pixel wie bisher, höchstens 4096 px. Das ist die Grenze für Desktop im Spiel; das Handy verkleinert weiter auf 2048 px wie bisher.
+  - 114 Dörfer: 2048 px, also 0,78 m statt 1 m je Pixel.
+  - 48 Orte mit 2400 px, 14 mit 3200 px, 6 mit 4000 px: gleich fein wie bisher, aber schärfer.
+  - 1 Ort mit 4,8 km Bildbreite: 4096 px (1,17 m). Das alte Bild hatte 4800 px, wurde im Spiel aber ebenfalls auf 4096 px verkleinert.
+  - Ein erster Durchgang mit fest 2048 px hätte die grossen Orte unschärfer gemacht (bis 2 m je Pixel). Er wurde in der Sichtprüfung bemerkt und für 66 Orte neu gerechnet.
+- **Bildversatz:** gemessen in den 6 Feldern à 300 m mit den meisten Dachkanten, in 20 cm. Es ist derselbe Kantenvergleich wie bei den Gemeindekacheln (Spieldächer über swissALTI3D).
+  - Ein Wert gilt für den ganzen Ort, und nur wenn mindestens 3 Felder verlässlich sind und übereinstimmen (Median-Abweichung höchstens 0,07 je Achse). Sonst bleibt das Bild, wie es aufgenommen ist.
+  - Korrigiert: 132 von 183 Orten. Median |k| 0,015 (Ost-West) und 0,045 (Nord-Süd), höchstens 0,105 und 0,185; ein 12 m hohes Dach rückt also um bis zu 2,2 m.
+  - Nicht korrigiert: 49 Orte mit widersprüchlichen Feldern, zum Beispiel bei mehreren Flugstreifen im Bild, und 2 Orte mit Versatz null.
+- **Orthofoto:** wie bei den Fokusbildern. Dächer und Einzelbäume (Kronen 8 bis 500 m²) kommen an die wahre Stelle, verdeckter Boden wird gespiegelt aufgefüllt. Wald bleibt wie im Bild. Im Mittel waren 0,35 % des Bodens verdeckt, höchstens 4,3 % (Winterthur).
+- **Grenzlücken:** Ausserhalb der SWISSIMAGE-Abdeckung bleibt das neue Bild schwarz. Dort kommt das bisherige Ortsbild hinein, weichgezeichnet, weil es dort grob ist. Das betrifft nur Rheinfelden: Die deutsche Seite macht 11 % des Bildes aus.
+- **Spiel:** `ort/ortsbilder.json` enthält je Ort Datei, Breite, Versatz und Messwerte. `initPlaces` nimmt `z/<id>_o.jpg`, sonst das alte Bild. Die Bilder liegen unter `z/` und nicht im Repository. Zusammen sind es 276 MB, bisher 152 MB. Geladen wird je Ort wie bisher.
+- **Sichtprüfung:**
+  - Vorher und nachher im Massstab 1:1 an Winterthur, Bern, Basel, Zürich, Luzern, Rheinfelden und 6 zufälligen Orten.
+  - Dächer auf dem Grundriss (in Bern zum Beispiel der Münsterturm), keine Säume, keine Nähte, keine schwarzen Flächen. Alle 183 Bilder wurden zusätzlich automatisch auf grosse schwarze Flächen geprüft: keine.
+- **Laufzeit:** etwa 5 Stunden mit 3 Prozessen, grosse Städte je etwa 10 Minuten und bis 3 GB Speicher. Abbrüche durch Verbindungsfehler (2 Orte) holt der nächste Lauf nach; er überspringt fertige Orte.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

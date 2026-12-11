@@ -271,16 +271,19 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (out.length) { const m = new THREE.Mesh(merge(out), zPropMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (wasser.length) { const m = new THREE.Mesh(merge(wasser), umgWasserMat); m.position.set(c.x, 0, c.z); m.receiveShadow = true; ms.push(m); }
   const strauch = c.busch.filter(b => !b[3]), hecke = c.busch.filter(b => b[3]);
+  const kante = c.kante ? null : [];                                                     // Sträucher und Hecken als Kollisionskanten, je Zelle einmal (umgBuschKante)
   if (strauch.length) { const im = new THREE.InstancedMesh(umgBuschGeo, umgBuschMat, strauch.length);
     strauch.forEach(([x, z, h], i) => { const r = Math.min(1.4, .5 + h * .28), y = H(x, z), s = h2(Math.round(x * 7), Math.round(z * 7));
-      im.setMatrixAt(i, TM(x - c.x, y - .12, z - c.z, r * (.85 + s * .3), Math.max(.6, h), r * (.85 + (1 - s) * .3), 0, s * TAU, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]); });
+      im.setMatrixAt(i, TM(x - c.x, y - .12, z - c.z, r * (.85 + s * .3), Math.max(.6, h), r * (.85 + (1 - s) * .3), 0, s * TAU, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]);
+      if (kante) kante.push([x, z, 0, r * .85, r * .85, y - .12 + Math.max(.6, h), 1]); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
   if (hecke.length) { const im = new THREE.InstancedMesh(umgHeckeGeo, umgBuschMat, hecke.length), G = new Map(), gk = (x, z) => Math.floor(x / 4) + ',' + Math.floor(z / 4);   // Hecken: geschnittene Blöcke entlang der Heckenlinie
     for (const b of hecke) { const k = gk(b[0], b[1]); let a = G.get(k); if (!a) G.set(k, a = []); a.push(b); }
     hecke.forEach(([x, z, h, art], i) => { let sxx = 0, sxz = 0, szz = 0, n = 0;                // Richtung: Hauptachse der Nachbarpunkte im Umkreis von 3,2 m
       for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const q of G.get((Math.floor(x / 4) + u) + ',' + (Math.floor(z / 4) + v)) || []) { const dx = q[0] - x, dz = q[1] - z; if (dx * dx + dz * dz > 10.24) continue; sxx += dx * dx; sxz += dx * dz; szz += dz * dz; n++; }
       const s = h2(Math.round(x * 7), Math.round(z * 7)), a = n > 1 ? .5 * Math.atan2(2 * sxz, sxx - szz) : s * TAU, L = n > 1 ? 2.3 : 1.5, hh = Math.max(.6, art === 2 ? 1.3 : h);
-      im.setMatrixAt(i, TM(x - c.x, H(x, z) - .08, z - c.z, L, hh, art === 2 ? .85 : 1.05, 0, -a, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]); });
+      im.setMatrixAt(i, TM(x - c.x, H(x, z) - .08, z - c.z, L, hh, art === 2 ? .85 : 1.05, 0, -a, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]);
+      if (kante) kante.push([x, z, a, L / 2, (art === 2 ? .85 : 1.05) / 2, H(x, z) - .08 + hh, 0]); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
   if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);
     c.blume.forEach(([x, z, r, f], i) => { const rr = Math.max(.3, Math.min(1.3, r)), s = h2(Math.round(x * 9), Math.round(z * 9)); im.setMatrixAt(i, TM(x - c.x, H(x, z) - .05, z - c.z, rr, .55 + s * .35, rr, 0, s * TAU, 0)); im.setColorAt(i, new THREE.Color(umgFarbe(f, '#c8503c'))); });
@@ -289,7 +292,22 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     for (const q of c.auto) { const y = H(q.x, q.z), g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); T.push(g); umgAutoKante(q, y); }
     const m = new THREE.Mesh(umgVerbinde(T), vehMat); for (const g of T) g.dispose(); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
   if (c.bach) umgBachBau(c, ms);
+  if (kante) c.kante = umgBuschKante(kante);
   for (const m of ms) scene.add(m); c.ms = ms; }
+// Sträucher (Achteck, 85 % des gezeichneten Radius) und Hecken (Block wie gezeichnet) als Kollisionskanten bis zur gezeichneten Höhe: nicht hindurch,
+// nur darüber klettern (Sprungtaste vor dem Busch, src/d_ent.js klettStart/mantelStart). Gilt auch für Autos. Je Region einmal; true, wenn alle eingetragen.
+function umgBuschKante(K) { let alle = true;
+  for (const [x, z, a, l, w, top, rund] of K) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || !R.segs) { alle = false; continue; }
+    const B = R.busch || (R.busch = new Map()), e = Math.max(l, w), f = [x, z, a, l, w, top, rund];      // Form merken: Landestelle beim Überklettern nicht in einem Busch (umgImBusch)
+    for (let gx = Math.floor((x - e) / 24); gx <= Math.floor((x + e) / 24); gx++) for (let gz = Math.floor((z - e) / 24); gz <= Math.floor((z + e) / 24); gz++) { const k = GK(gx, gz); let q = B.get(k); if (!q) B.set(k, q = []); q.push(f); }
+    if (rund) { for (let k = 0; k < 8; k++) { const a0 = k * TAU / 8, a1 = (k + 1) * TAU / 8; regSeg(R, x + Math.sin(a0) * l, z + Math.cos(a0) * l, x + Math.sin(a1) * l, z + Math.cos(a1) * l, top); } continue; }
+    const ux = Math.cos(a), uz = Math.sin(a), P = [[l, w], [l, -w], [-l, -w], [-l, w]].map(([p, q]) => [x + ux * p - uz * q, z + uz * p + ux * q]);   // Längsachse wie im Bild (Drehung −a um y)
+    for (let i = 0; i < 4; i++) regSeg(R, P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], top); }
+  return alle; }
+function umgImBusch(x, z, y) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))), q = R && R.busch && R.busch.get(GK(Math.floor(x / 24), Math.floor(z / 24))); if (!q) return false;
+  for (const [bx, bz, a, l, w, top, rund] of q) { if (y > top) continue; const dx = x - bx, dz = z - bz; if (rund) { if (dx * dx + dz * dz < (l + .3) * (l + .3)) return true; continue; }
+    const ux = Math.cos(a), uz = Math.sin(a); if (Math.abs(dx * ux + dz * uz) < l + .3 && Math.abs(-dx * uz + dz * ux) < w + .3) return true; }
+  return false; }
 function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
   for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
   return out; }

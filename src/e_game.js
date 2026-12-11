@@ -269,7 +269,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;

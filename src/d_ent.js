@@ -46,15 +46,15 @@ function spawnVehicle(kind, x, z, a, paint, opt) {
   if (t.heli) { v.rotor = new THREE.Mesh(rotorGeo, vehMat); v.rotor.position.set(0, 3.25, .2); g.add(v.rotor); }
   v.q.setFromAxisAngle(_v.set(0, 1, 0), a); g.quaternion.copy(v.q); v.y = ground(x, z, 1e9); g.position.set(x, v.y, z); scene.add(g); vehicles.push(v); return v;
 }
-function removeVehicle(v) { const i = vehicles.indexOf(v); if (i >= 0) vehicles.splice(i, 1); scene.remove(v.g); const b = blobs.indexOf(v.sh); if (b >= 0) blobs.splice(b, 1); }
+function removeVehicle(v) { const i = vehicles.indexOf(v); if (i >= 0) vehicles.splice(i, 1); scene.remove(v.g); if (v.eigen) v.g.children[0].geometry.dispose(); const b = blobs.indexOf(v.sh); if (b >= 0) blobs.splice(b, 1); }
 const _f = new THREE.Vector3(), _l = new THREE.Vector3(), _u = new THREE.Vector3(), _bm = new THREE.Matrix4(), _tq = new THREE.Quaternion();
 function updVehicle(v, dt, inp) {
   const T = v.t; if (T.heli) return updHeli(v, dt, inp);
-  const st = inp ? inp.ix : 0, thr = inp ? inp.iy : 0, hb = inp ? inp.hb : true;
+  const st = inp ? inp.ix : 0, thr = inp && !v.kaputt ? inp.iy : 0, hb = inp ? inp.hb : true;   // Totalschaden: Motor aus
   let fx = Math.sin(v.a), fz = Math.cos(v.a), vf = v.vx * fx + v.vz * fz;
   if (v.grounded) { const sp = Math.abs(vf); v.a -= st * T.turn * Math.min(1, sp / 5) / (1 + sp / 42) * dt * (vf >= 0 ? 1 : -1); fx = Math.sin(v.a); fz = Math.cos(v.a); }
   vf = v.vx * fx + v.vz * fz; let vl = -v.vx * fz + v.vz * fx;
-  const onRoad = !!nearRoad(v.x, v.z, 7, 11, false), maxS = T.max * (onRoad ? 1 : Math.max(T.off, .7));
+  const onRoad = !!nearRoad(v.x, v.z, 7, 11, false), maxS = T.max * (onRoad ? 1 : Math.max(T.off, .7)) * (1 - (v.schaden || 0) * .45);
   if (v.grounded) {
     if (thr > 0) vf += (vf < -0.5 ? T.brake : T.acc * (1 - Math.pow(clamp(vf / maxS, 0, 1), 2))) * thr * dt;
     else if (thr < 0) vf += (vf > 0.5 ? T.brake : T.acc * .6 * (1 - clamp(-vf / (maxS * .3), 0, 1))) * thr * dt;
@@ -67,11 +67,12 @@ function updVehicle(v, dt, inp) {
   const steps = clamp(Math.ceil(Math.hypot(v.vx, v.vz) * dt / .9), 1, 5), h = dt / steps; let nx = v.x, nz = v.z;
   for (let s = 0; s < steps; s++) {
     const px = nx, pz = nz; nx += v.vx * h; nz += v.vz * h;
-    for (const o of [T.L * .28, -T.L * .28]) { if (collide(nx + fx * o, nz + fz * o, T.rad * .8, v.y + .5)) { nx = hit.x - fx * o; nz = hit.z - fz * o; const vn = v.vx * hit.nx + v.vz * hit.nz; if (vn < 0) { v.vx -= vn * hit.nx * 1.25; v.vz -= vn * hit.nz * 1.25; v.vx *= .82; v.vz *= .82; if (vn < -6 && v.driver) bump(); } } }
+    for (const o of [T.L * .28, -T.L * .28]) { if (collide(nx + fx * o, nz + fz * o, T.rad * .8, v.y + .5, px + fx * o, pz + fz * o)) { nx = hit.x - fx * o; nz = hit.z - fz * o; const vn = v.vx * hit.nx + v.vz * hit.nz; if (vn < 0) { v.vx -= vn * hit.nx * 1.25; v.vz -= vn * hit.nz * 1.25; v.vx *= .82; v.vz *= .82; if (vn < -6 && v.driver) bump(); if (vn < -4) beschaedige(v, (-vn - 4) / 16, hit.x - hit.nx * T.rad * .8, hit.z - hit.nz * T.rad * .8, v.driver === chars[active]); } } }
     const wl = waterLevel(nx, nz), dep = wl > -1e8 ? wl - ground(nx, nz, v.y + 1) : 0, out = !insideCH(nx, nz);
     if (out || dep > 1.0) { if (v.driver === chars[active]) toast(dep > 1 ? 'Zu tief für dieses Fahrzeug.' : 'Landesgrenze – hier endet die Schweiz.'); v.vx *= -.3; v.vz *= -.3; nx = px; nz = pz; break; }
   }
-  for (const o of vehicles) { if (o === v) continue; const dx = nx - o.x, dz = nz - o.z, rr = T.rad + o.t.rad; if (Math.abs(dx) > rr || Math.abs(dz) > rr || Math.abs(o.y - v.y) > 3) continue; const d = Math.hypot(dx, dz); if (d < rr && d > .01) { const ux = dx / d, uz = dz / d; nx = o.x + ux * rr; nz = o.z + uz * rr; const vn = v.vx * ux + v.vz * uz; if (vn < 0) { v.vx -= vn * ux * 1.2; v.vz -= vn * uz * 1.2; if (!o.driver && !o.t.heli) { o.vx += vn * ux * .5; o.vz += vn * uz * .5; o.awake = true; } if (vn < -6 && v.driver) bump(); } } }
+  for (const o of vehicles) { if (o === v) continue; const dx = nx - o.x, dz = nz - o.z, rr = T.rad + o.t.rad; if (Math.abs(dx) > rr || Math.abs(dz) > rr || Math.abs(o.y - v.y) > 3) continue; const d = Math.hypot(dx, dz); if (d < rr && d > .01) { const ux = dx / d, uz = dz / d; nx = o.x + ux * rr; nz = o.z + uz * rr; const vn = v.vx * ux + v.vz * uz; if (vn < 0) { v.vx -= vn * ux * 1.2; v.vz -= vn * uz * 1.2; if (!o.driver && !o.t.heli) { o.vx += vn * ux * .5; o.vz += vn * uz * .5; o.awake = true; } if (vn < -6 && v.driver) bump();
+      if (vn < -3) { const st = (-vn - 3) / 14, mx = (nx + o.x) / 2, mz = (nz + o.z) / 2; beschaedige(v, st, mx, mz, v.driver === chars[active]); beschaedige(o, st, mx, mz, false); } } } }
   v.x = nx; v.z = nz;
   const g = ground(nx, nz, v.y + 1);
   if (v.y > g + 0.06) { v.vy -= 24 * dt; v.y += v.vy * dt; if (v.y <= g) { v.y = g; v.vy = 0; v.grounded = true; } else v.grounded = v.y - g < 0.3; }
@@ -190,8 +191,9 @@ function updChar(ch, dt, inp) {
   const acc = ch.swim ? 2.2 : !ch.grounded ? 1.2 : tx * ch.vx + tz * ch.vz < 0 ? 12 : mag > .05 ? (run ? 4.5 : 8) : 10;   // anlaufen, abbremsen; in der Luft kaum steuerbar
   ch.vx += (tx - ch.vx) * Math.min(1, dt * acc); ch.vz += (tz - ch.vz) * Math.min(1, dt * acc);
   if (Math.hypot(ch.vx, ch.vz) > .02) { let nx = ch.x + ch.vx * dt, nz = ch.z + ch.vz * dt;
-    if (collide(nx, nz, .42, ch.y + .3)) { const hx = hit.nx, hz = hit.nz; ch.wand = { nx: hx, nz: hz, top: hit.top, t: now }; nx = hit.x; nz = hit.z; const vn = ch.vx * hx + ch.vz * hz; if (vn < 0) { ch.vx -= vn * hx; ch.vz -= vn * hz; } }   // an der Wand entlang gleiten
-    for (const v of vehicles) { const dx = nx - v.x, dz = nz - v.z, rr = v.t.rad * .85 + .4; if (Math.abs(dx) > rr || Math.abs(dz) > rr || Math.abs(v.y - ch.y) > 2.5) continue; const d = Math.hypot(dx, dz); if (d < rr && d > .01) { nx = v.x + dx / d * rr; nz = v.z + dz / d * rr; } }
+    if (collide(nx, nz, .42, ch.y + .3, ch.x, ch.z)) { const hx = hit.nx, hz = hit.nz; ch.wand = { nx: hx, nz: hz, top: hit.top, t: now }; nx = hit.x; nz = hit.z; const vn = ch.vx * hx + ch.vz * hz; if (vn < 0) { ch.vx -= vn * hx; ch.vz -= vn * hz; } }   // an der Wand entlang gleiten
+    for (const v of vehicles) { if (Math.abs(v.y - ch.y) > 2.5 || (v.t.heli && !v.grounded)) continue; if (autoStoss(ch, nx, nz, v.x, v.z, v.a, v.y, v.kind, now)) { nx = _as.x; nz = _as.z; } }   // Autos als Rechteck (Länge, Breite)
+    for (const t of traffic) { if (!t.live || Math.abs(t.y - ch.y) > 2.5) continue; if (autoStoss(ch, nx, nz, t.x, t.z, t.a, t.y, t.kind, now)) { nx = _as.x; nz = _as.z; } }
     const pn = umgPoolAt(nx, nz), rand = pool && pool.rund ? !pn || !pn.rund : pn && pn.rund && !(pool && pool.rund);   // Rand eines Aufstellpools (1,15 m hoch): nur kletternd darüber
     if (rand && ch.y < (pn || pool).f + 1.15) { const P0 = pn || pool, dx = ch.x - P0.x, dz = ch.z - P0.z, d = Math.hypot(dx, dz) || 1, s0 = pn ? 1 : -1; ch.wand = { nx: dx / d * s0, nz: dz / d * s0, top: P0.f + 1.15, t: now }; ch.vx = ch.vz = 0; }
     else { const gn = boden(nx, nz, ch.y), stufe = ch.swim ? gn < wl + .7 : gn - ch.y < .55 || (!ch.grounded && gn < ch.y + .15);   // Bordstein, Stufe bis 0,55 m; aus dem Wasser an flachem Ufer
@@ -217,8 +219,11 @@ function klettStart(ch, now, boden) { const W = ch.wand, hoch = W.top - ch.y; if
   ch.a = Math.atan2(-W.nx, -W.nz); ch.vx = ch.vz = 0;
   if (hoch <= 1.4) { mantelStart(ch, W, boden); return; }                                      // niedrige Mauer, Zaun, Beckenrand: direkt hinauf oder hinüber
   ch.kl = { nx: W.nx, nz: W.nz, top: W.top, los: false }; ch.vy = 0; ch.grounded = false; }
-function mantelStart(ch, W, boden) { const x1 = ch.x - W.nx * .95, z1 = ch.z - W.nz * .95, ziel = boden(x1, z1, W.top + .5), fest = ziel >= W.top - .6;   // oben eine Fläche (Dach, breite Mauer): darauf stehen; sonst hinüber und hinunter
-  ch.mantel = { t: 0, x0: ch.x, z0: ch.z, y0: ch.y, x1, z1, top: W.top, y1: fest ? ziel : W.top, fest }; ch.kl = null; ch.vx = ch.vz = ch.vy = 0; ch.grounded = false; ch.a = Math.atan2(-W.nx, -W.nz); }
+function mantelStart(ch, W, boden) { let x1 = ch.x - W.nx * .95, z1 = ch.z - W.nz * .95; const ziel = boden(x1, z1, W.top + .5), fest = ziel >= W.top - .6;   // oben eine Fläche (Dach, breite Mauer): darauf stehen; sonst hinüber und hinunter
+  if (!fest) { let erst = null, gefunden = false; for (const d of [.95, 1.4, 1.9, 2.4, 2.9, 3.4, 3.9]) { const x = ch.x - W.nx * d, z = ch.z - W.nz * d, y = boden(x, z, W.top); if (collide(x, z, .42, y + .3) || !autoFrei(x, z, y) || umgImBusch(x, z, y + .3)) continue;   // hinüber: erst hinter Busch, Hecke oder Auto aufkommen
+      const k = kreuzungen(ch.x, ch.z, x, z, ch.y + .3); if (k >= 2 && k % 2 === 0) { x1 = x; z1 = z; erst = null; gefunden = true; break; } if (!erst) erst = [x, z]; }   // gerade Zahl Kanten gekreuzt: ausserhalb des Umrisses; sonst (offene Linie) erste freie Stelle
+    if (erst) { x1 = erst[0]; z1 = erst[1]; } else if (!gefunden) return false; }   // keine freie Stelle dahinter (dichtes Gebüsch): nicht hinüber
+  ch.mantel = { t: 0, x0: ch.x, z0: ch.z, y0: ch.y, x1, z1, top: W.top, y1: fest ? ziel : W.top, fest }; ch.kl = null; ch.vx = ch.vz = ch.vy = 0; ch.grounded = false; ch.a = Math.atan2(-W.nx, -W.nz); return true; }
 function klettern(ch, dt, inp, mx, mz, mag, run, now, boden) { const K = ch.kl, nx = K.nx, nz = K.nz, tx = -nz, tz = nx;   // an einer Wand: hinauf/hinunter (zur Wand hin/weg), seitwärts; Leertaste lässt los
   if (!inp || !inp.jump) K.los = true;
   if (inp && inp.jump && K.los) { ch.kl = null; ch.vx = nx * 2.2; ch.vz = nz * 2.2; ch.vy = 2.5; ch.grounded = false; return; }
@@ -227,7 +232,7 @@ function klettern(ch, dt, inp, mx, mz, mag, run, now, boden) { const K = ch.kl, 
   ch.y += dy; const g = boden(ch.x, ch.z, ch.y);
   if (ch.y <= g) { ch.y = g; if (hoch < 0) { ch.kl = null; ch.grounded = true; } }                // unten angekommen
   if (collide(ch.x - nx * .2, ch.z - nz * .2, .42, ch.y + 1.0) && hit.top > K.top) K.top = hit.top;
-  if (ch.kl && ch.y + 1.55 >= K.top) mantelStart(ch, K, boden);                                  // Hände über der Kante: hinaufziehen
+  if (ch.kl && ch.y + 1.55 >= K.top && !mantelStart(ch, K, boden)) { ch.kl = null; ch.vx = nx * 1.5; ch.vz = nz * 1.5; ch.vy = 0; ch.grounded = false; return; }   // oben, aber kein Platz dahinter: loslassen                                  // Hände über der Kante: hinaufziehen
   ch.klph += (Math.abs(dy) + Math.abs(ds)) * 4.5; ch.a = Math.atan2(-nx, -nz);
   if (ch.kl) { animHuman(ch.P, ch.ph, 0, false, false, { t: now, kl: true, klph: ch.klph }); ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = false; } }
 const AUA = ['Aua!', 'Spinnsch?!', 'He, was söll das?', 'Hilfe!', 'Lass mi in Rueh!', 'Bisch no ganz bache?'];
@@ -247,23 +252,62 @@ function exitVehicle(ch) { const v = ch.veh; if (v.t.heli && !v.grounded) { toas
   for (const s of [1, -1]) { const x = v.x + fz * off * s, z = v.z - fx * off * s; if (!collide(x, z, .45, v.y + .5) && insideCH(x, z)) { ch.x = x; ch.z = z; ok = true; break; } }
   if (!ok) { ch.x = v.x - fx * (v.t.L * .5 + 1.2); ch.z = v.z - fz * (v.t.L * .5 + 1.2); }
   ch.y = ground(ch.x, ch.z, v.y + 1); ch.a = v.a; ch.veh = null; v.driver = null; ch.P.g.visible = true; }
+/* ---------- Autos als Rechteck für die Figur (halbe Länge, halbe Breite, Höhe; aus den Modellen in vehGeo): nicht hindurch, flache Autos (bis 1,4 m) überklettern */
+const ABM = { sedan: [2.27, .92, 1.42], sport: [2.3, .97, 1.23], suv: [2.37, .99, 1.79], bus: [5.52, 1.27, 3.2], tractor: [1.95, .95, 2.6], heli: [4.6, 1.2, 2.4], van: [2.75, 1.05, 2.0] }, _as = { x: 0, z: 0 };
+function autoStoss(ch, nx, nz, cx, cz, a, y, kind, now) { const M = ABM[kind] || ABM.sedan, hl = M[0], hw = M[1], r = .42;
+  if (isNaN(a) || ch.y > y + M[2] - .3) return false; const dx = nx - cx, dz = nz - cz; if (Math.abs(dx) > hl + r + .1 || Math.abs(dz) > hl + r + .1) return false;
+  const fx = Math.sin(a), fz = Math.cos(a), u = dx * fx + dz * fz, w = dx * fz - dz * fx, cu = clamp(u, -hl, hl), cw = clamp(w, -hw, hw); let eu = u - cu, ew = w - cw, U, V; const d2 = eu * eu + ew * ew;
+  if (d2 >= r * r) return false;
+  if (d2 > 1e-8) { const d = Math.sqrt(d2); eu /= d; ew /= d; U = cu + eu * r; V = cw + ew * r; }
+  else { const pu = (ch.x - cx) * fx + (ch.z - cz) * fz, pw = (ch.x - cx) * fz - (ch.z - cz) * fx;      // mitten im Auto: auf die Seite, von der die Figur kommt
+    if (Math.abs(pu) - hl > Math.abs(pw) - hw) { eu = Math.sign(pu) || 1; ew = 0; U = eu * (hl + r); V = w; } else { eu = 0; ew = Math.sign(pw) || 1; U = u; V = ew * (hw + r); } }
+  _as.x = cx + U * fx + V * fz; _as.z = cz + U * fz - V * fx; const hx = eu * fx + ew * fz, hz = eu * fz - ew * fx;
+  if (ch.vx !== undefined) { ch.wand = { nx: hx, nz: hz, top: y + M[2], t: now }; const vn = ch.vx * hx + ch.vz * hz; if (vn < 0) { ch.vx -= vn * hx; ch.vz -= vn * hz; } } return true; }
+function autoFrei(x, z, y) { const q = { x, z, y }; for (const v of vehicles) if (!(v.t.heli && !v.grounded) && Math.abs(v.y - y) < 2.5 && autoStoss(q, x, z, v.x, v.z, v.a, v.y, v.kind, 0)) return false;
+  for (const t of traffic) if (t.live && Math.abs(t.y - y) < 2.5 && autoStoss(q, x, z, t.x, t.z, t.a, t.y, t.kind, 0)) return false; return true; }
+
+/* ---------- Schaden bei Zusammenstössen (ab 3 m/s, rund 11 km/h, Annäherungsgeschwindigkeit): Beule am Aufprallpunkt, Lack zerkratzt (grauer),
+   ab halbem Schaden Rauch aus dem Motorraum, ab 1 Totalschaden: fährt nicht mehr, Verkehrsauto bleibt als Wrack stehen. Stärke genähert: 50 km/h ≈ 0,8. */
+function beschaedige(o, staerke, wx, wz, wer) {
+  if (!(staerke > 0) || o.kind === 'heli') return; const now = performance.now(); if (o.stossT && now - o.stossT < 250) return; o.stossT = now;
+  const mesh = o.m || (o.g && o.g.children[0]); if (!mesh || !mesh.geometry) return;
+  if (!o.eigen) { mesh.geometry = mesh.geometry.clone(); o.eigen = true; }                     // eigene Geometrie (sonst teilen alle Autos gleicher Farbe die Beule)
+  const M = ABM[o.kind] || ABM.sedan, a = o.a || 0, fx = Math.sin(a), fz = Math.cos(a), dx = wx - o.x, dz = wz - o.z; let lz = dx * fx + dz * fz, lx = dx * fz - dz * fx;
+  const seite = Math.abs(lz) / M[0] < Math.abs(lx) / M[1]; lz = clamp(lz, -M[0], M[0]); lx = clamp(lx, -M[1], M[1]); if (seite) lx = Math.sign(lx || 1) * M[1]; else lz = Math.sign(lz || 1) * M[0];
+  const P = mesh.geometry.attributes.position, C = mesh.geometry.attributes.color, tief = Math.min(.4, staerke * .5), rho = .9 + Math.min(1, staerke) * .6, yI = Math.min(.75, M[2] * .5);
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), d = Math.hypot(x - lx, (y - yI) * .8, z - lz); if (d >= rho) continue; const f = (1 - d / rho) ** 2 * tief;
+    if (seite) P.setX(i, x - Math.sign(lx) * f); else P.setZ(i, z - Math.sign(lz) * f); P.setY(i, y - f * .25);
+    if (C) { const k = Math.min(1, .6 * f / Math.max(tief, .01)); C.setXYZ(i, C.getX(i) * (1 - k) + .42 * k, C.getY(i) * (1 - k) + .42 * k, C.getZ(i) * (1 - k) + .42 * k); } }
+  P.needsUpdate = true; if (C) C.needsUpdate = true;
+  o.schaden = Math.min(1, (o.schaden || 0) + staerke);
+  if (o.schaden >= 1 && !o.kaputt) { o.kaputt = true; if (wer) toast('Totalschaden – dieses Auto fährt nicht mehr.'); }
+  else if (wer && staerke > .12) toast(o.schaden > .5 ? 'Auto schwer beschädigt' : 'Auto beschädigt'); }
+const RAUCH = [], rauchTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(.6, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+let rauchT = 0;
+function updRauch(dt, px, pz) { rauchT -= dt;
+  if (rauchT <= 0) { rauchT = .12;
+    for (const L of [vehicles, traffic]) for (const o of L) { if (!(o.schaden > .45) || o.live === false || Math.hypot(o.x - px, o.z - pz) > 160 || Math.random() > o.schaden) continue;
+      let p = RAUCH.find(q => q.t >= 1); if (!p) { if (RAUCH.length >= 48) continue; p = { s: new THREE.Sprite(new THREE.SpriteMaterial({ map: rauchTex, color: 0x555555, transparent: true, depthWrite: false })), t: 1 }; scene.add(p.s); RAUCH.push(p); }
+      const M = ABM[o.kind] || ABM.sedan, fx = Math.sin(o.a || 0), fz = Math.cos(o.a || 0); p.x = o.x + fx * M[0] * .7 + (Math.random() - .5) * .4; p.z = o.z + fz * M[0] * .7 + (Math.random() - .5) * .4; p.y = o.y + M[2] * .7; p.t = 0; p.hell = o.kaputt ? .22 : .5; p.s.visible = true; } }
+  for (const p of RAUCH) { if (p.t >= 1) continue; p.t = Math.min(1, p.t + dt / 2.6); p.y += dt * 1.3; p.x += dt * .35; const sc = .8 + p.t * 2.6; p.s.position.set(p.x, p.y, p.z); p.s.scale.set(sc, sc, 1); p.s.material.opacity = (1 - p.t) * .75; p.s.material.color.setScalar(p.hell); if (p.t >= 1) p.s.visible = false; } }
 let lastBump = 0; function bump() { const n = performance.now(); if (n - lastBump > 500) { lastBump = n; thud(); } }
 
 /* ============================================================ Verkehr auf dem echten Strassennetz */
 const traffic = [], _ep = { x: 0, z: 0, tx: 0, tz: 1 }, peds = [];
-function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', m = new THREE.Mesh(vehGeo(kind, PAINT[r() * PAINT.length | 0]), vehMat); m.castShadow = true; const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, VT[kind].L * 1.25); sh.position.y = .07; m.add(sh); blobs.push(sh); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ m, kind, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
+function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, VT[kind].L * 1.25); sh.position.y = .07; m.add(sh); blobs.push(sh); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
 function resetNPC() { for (const t of traffic) { t.live = false; t.m.visible = false; } for (const p of peds) { p.live = false; p.P.g.visible = false; } }
-function placeTraffic(t, px, pz, first) { const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
+function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; return; } t.live = false; t.m.visible = false; }
 function updTraffic(dt, px, pz, pv) {
   for (const t of traffic) {
     if (!t.live) { if (Math.random() < .12) placeTraffic(t, px, pz, false); continue; }
     const rd = t.rd; if (!roadSets.has(rd.set)) { t.live = false; t.m.visible = false; continue; }
+    if (t.kaputt) { if (Math.hypot(px - t.x, pz - t.z) > 620) placeTraffic(t, px, pz, false); continue; }   // Wrack bleibt stehen
     roadPos(rd, t.s, _ep); let want = [28, 15, 14, 12, 8][rd.cls] * (.8 + t.want / 70); const lane = rd.fl & 2 ? 0 : Math.min(rd.w / 4, 1.7), dirx = _ep.tx * t.dir, dirz = _ep.tz * t.dir; t.x = _ep.x - dirz * lane; t.z = _ep.z + dirx * lane;
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
-    if (pv && d < pv.t.rad + t.t.rad && Math.abs(pv.y - t.y) < 3) { const ux = -dx / (d || 1), uz = -dz / (d || 1), vn = pv.vx * ux + pv.vz * uz; pv.x = t.x - ux * (pv.t.rad + t.t.rad); pv.z = t.z - uz * (pv.t.rad + t.t.rad); if (vn > 0) { pv.vx -= vn * ux * 1.3; pv.vz -= vn * uz * 1.3; if (vn > 5) bump(); } t.wait = 2; t.sp = 0; }
+    if (pv && d < pv.t.rad + t.t.rad && Math.abs(pv.y - t.y) < 3) { const ux = -dx / (d || 1), uz = -dz / (d || 1), vn = pv.vx * ux + pv.vz * uz; pv.x = t.x - ux * (pv.t.rad + t.t.rad); pv.z = t.z - uz * (pv.t.rad + t.t.rad); if (vn > 0) { pv.vx -= vn * ux * 1.3; pv.vz -= vn * uz * 1.3; if (vn > 5) bump(); if (vn > 3) { const st = (vn - 3) / 14, mx = (pv.x + t.x) / 2, mz = (pv.z + t.z) / 2; beschaedige(pv, st, mx, mz, true); beschaedige(t, st, mx, mz, false); } } t.wait = 2; t.sp = 0; }
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;
     if (t.s < 0 || t.s > rd.len) { const opts = nodeOpts(t.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));
       if (opts.length) { const o = opts[Math.random() * opts.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }

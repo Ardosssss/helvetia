@@ -170,14 +170,27 @@ function decodeDem(b64) { const raw = atob(b64), out = new Float32Array(NL * NL)
 // Runde Tanks, die als Grundriss-Haus mit Fenstern gebaut würden: ersetzt durch das gemessene Silo (ort/kleinbauten.json, Feld ersetzt; pipeline/kleinbauten.py)
 const kbErsetzt = (typeof fetch === 'function' ? fetch('ort/kleinbauten.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => ((d && d.bauten) || []).filter(b => b.ersetzt).map(b => b.ersetzt));
 function regSeg(R, ax, az, bx, bz, h) { const S = R.segArr, id = S.length / 5; S.push(ax, az, bx, bz, h); const x0 = Math.floor(Math.min(ax, bx) / 24), x1 = Math.floor(Math.max(ax, bx) / 24), z0 = Math.floor(Math.min(az, bz) / 24), z1 = Math.floor(Math.max(az, bz) / 24); for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const k = GK(x, z); let a = R.segs.get(k); if (!a) R.segs.set(k, a = []); a.push(id); } }
-function collide(x, z, r, y) { hit.on = false; hit.top = -1e9; const cx = Math.floor(x / 24), cz = Math.floor(z / 24);
+// (fx, fz): Lage vor dem Schritt. Dann schiebt eine Wand auf die Seite zurück, von der man kommt (Schritte sind kürzer als r: Figur 0,3 m bei r 0,42 m,
+// Fahrzeug höchstens 0,9 m bei r ab 1,2 m). Ohne vorige Lage auf die linke Seite (+o), wie bisher. Einzelne Wandstücke laufen verkehrt herum (gemessene
+// Grundrisse, Fläcke 28 von 817): dort schob die alte Regel die Figur ins Haus (Prüfung 11.12.2026: 13 von 28 Fläcke, 7 von 7 Gunzwil).
+function collide(x, z, r, y, fx, fz) { hit.on = false; hit.top = -1e9; const cx = Math.floor(x / 24), cz = Math.floor(z / 24), vor = fx !== undefined;
+  for (let pass = 0; pass < 3; pass++) { let rueck = false;       // bis dreimal: in spitzen Ecken schiebt eine Wand über die andere (Fläcke, Prüfung 11.12.2026)
   for (const R of regions.values()) { if (!R.segs || x < R.x0 - 60 || x > R.x0 + REG + 60 || z < R.z0 - 60 || z > R.z0 + REG + 60) continue; const S = R.segArr;
     for (let ax = cx - 1; ax <= cx + 1; ax++) for (let az = cz - 1; az <= cz + 1; az++) { const a = R.segs.get(GK(ax, az)); if (!a) continue;
-      for (let q = 0; q < a.length; q++) { const o = a[q] * 5; if (y > S[o + 4]) continue; const x1 = S[o], z1 = S[o + 1], dx = S[o + 2] - x1, dz = S[o + 3] - z1, l2 = dx * dx + dz * dz; const t = l2 > 0 ? clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1) : 0, px = x1 + dx * t, pz = z1 + dz * t; let ex = x - px, ez = z - pz; const d2 = ex * ex + ez * ez; if (d2 >= r * r) continue;
-        if (l2 > 0) { const l = Math.sqrt(l2), ox = -dz / l, oz = dx / l; if (ex * ox + ez * oz < 0 && t > 0 && t < 1) { ex = ox; ez = oz; } else if (d2 > 1e-8) { const d = Math.sqrt(d2); ex /= d; ez /= d; } else { ex = ox; ez = oz; } }
+      for (let q = 0; q < a.length; q++) { const o = a[q] * 5; if (y > S[o + 4]) continue; const x1 = S[o], z1 = S[o + 1], dx = S[o + 2] - x1, dz = S[o + 3] - z1, l2 = dx * dx + dz * dz; const t = l2 > 0 ? clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1) : 0, px = x1 + dx * t, pz = z1 + dz * t; let ex = x - px, ez = z - pz; const d2 = ex * ex + ez * ez; if (d2 >= r * r * .9999) continue;
+        if (l2 > 0) { const l = Math.sqrt(l2); let ox = -dz / l, oz = dx / l; if (vor && (fx - x1) * ox + (fz - z1) * oz < 0) { ox = -ox; oz = -oz; }
+          if (ex * ox + ez * oz < 0 && t > 0 && t < 1) { ex = ox; ez = oz; } else if (d2 > 1e-8) { const d = Math.sqrt(d2); ex /= d; ez /= d; } else { ex = ox; ez = oz; } }
         else if (d2 > 1e-8) { const d = Math.sqrt(d2); ex /= d; ez /= d; } else { ex = 1; ez = 0; }
-        x = px + ex * r; z = pz + ez * r; hit.on = true; hit.nx = ex; hit.nz = ez; if (S[o + 4] > hit.top) hit.top = S[o + 4]; } } }
+        x = px + ex * r; z = pz + ez * r; hit.on = true; rueck = true; hit.nx = ex; hit.nz = ez; if (S[o + 4] > hit.top) hit.top = S[o + 4]; } } }
+  if (!rueck) break; }
   hit.x = x; hit.z = z; return hit.on; }
+// Anzahl der Kollisionskanten (Oberkante über y) zwischen zwei Punkten: gerade = ausserhalb geschlossener Umrisse (Busch, Hecke, Mauer), ungerade = darin
+function kreuzungen(x0, z0, x1, z1, y) { let n = 0; const ga = Math.floor(Math.min(x0, x1) / 24), gb = Math.floor(Math.max(x0, x1) / 24), ha = Math.floor(Math.min(z0, z1) / 24), hb = Math.floor(Math.max(z0, z1) / 24), dx = x1 - x0, dz = z1 - z0, seen = new Set();
+  for (const R of regions.values()) { if (!R.segs || x0 < R.x0 - 60 || x0 > R.x0 + REG + 60 || z0 < R.z0 - 60 || z0 > R.z0 + REG + 60) continue; const S = R.segArr;
+    for (let gx = ga; gx <= gb; gx++) for (let gz = ha; gz <= hb; gz++) { const a = R.segs.get(GK(gx, gz)); if (!a) continue;
+      for (const id of a) { if (seen.has(id)) continue; seen.add(id); const o = id * 5; if (S[o + 4] < y) continue; const ex = S[o + 2] - S[o], ez = S[o + 3] - S[o + 1], den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) continue;
+        const t = ((S[o] - x0) * ez - (S[o + 1] - z0) * ex) / den, u = ((S[o] - x0) * dz - (S[o + 1] - z0) * dx) / den; if (t > 0 && t <= 1 && u >= 0 && u < 1) n++; } } }
+  return n; }
 function obb(xs, zs, n) { let best = null; for (let i = 0; i < n; i++) { const j = (i + 1) % n; let dx = xs[j] - xs[i], dz = zs[j] - zs[i]; const l = Math.hypot(dx, dz); if (l < .5) continue; dx /= l; dz /= l; let u0 = 1e18, u1 = -1e18, v0 = 1e18, v1 = -1e18; for (let k = 0; k < n; k++) { const u = xs[k] * dx + zs[k] * dz, v = -xs[k] * dz + zs[k] * dx; if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v; } const A = (u1 - u0) * (v1 - v0); if (!best || A < best.A) best = { A, dx, dz, u0, u1, v0, v1 }; }
   if (!best) return null; let { dx, dz, u0, u1, v0, v1 } = best, a = (u1 - u0) / 2, b = (v1 - v0) / 2; const uc = (u0 + u1) / 2, vc = (v0 + v1) / 2, cx = uc * dx - vc * dz, cz = uc * dz + vc * dx; if (b > a) { const t = a; a = b; b = t; const ndx = -dz, ndz = dx; dx = ndx; dz = ndz; } return { A: best.A, ux: dx, uz: dz, cx, cz, a, b }; }
 const tick = () => new Promise(r => setTimeout(r, 0));

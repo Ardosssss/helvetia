@@ -744,6 +744,52 @@ Gebiet: Quadrat 420 × 420 m um die Chappelhofstrasse (Mitte im Spiel x −2113,
 - **Gartenzäune:** nicht im Spiel.
 - **Gartenhäuschen und Folientunnel:** Folientunnel der Gärtnerei im Südwesten und Gartenhäuschen unter 10 m², soweit nicht in swissBUILDINGS3D.
 
+## Kollision: Gebäude, Autos, Sträucher und Hecken (11.12.2026)
+
+Wunsch: Die Figur soll nicht durch Autos und nicht in Gebäude gehen, durch Gebüsch nur kletternd. Bei einem Zusammenstoss soll ein Auto beschädigt sein.
+
+**Gebäude** (`src/c_zone.js`, `collide`)
+- Bestand gemessen mit `ort/test/kollision_gebaeude.js` im Umkreis von 160 m:
+  - Fläcke: 141 Bauten. Gunzwil: 62 Bauten. Luzern: 22 Bauten.
+  - Offene Bauten (Unterstände, Perrondächer) nicht gezählt.
+  - Kein geschlossenes Gebäude ohne Wände.
+- **Fehler:** `collide` schob immer auf die linke Seite eines Wandstücks. Einzelne Stücke laufen verkehrt herum, vor allem bei gemessenen Grundrissen: Fläcke 28 von 817, Gunzwil 7 von 412, Luzern 6 von 125. An diesen Stellen wurde die Figur ins Haus geschoben.
+- **Neu:** Die Wand schiebt auf die Seite zurück, auf der die Figur vor dem Schritt stand. Der Schritt ist kürzer als der Radius: Figur höchstens 0,3 m bei 0,42 m, Fahrzeug höchstens 0,9 m bei mindestens 1,2 m. Nach einer Verschiebung wird bis zu dreimal nachgeprüft, für spitze Ecken.
+- **Probe:** Die Figur rennt 3 s frontal auf 40 Wände und auf alle verkehrt laufenden Stücke zu. Gezählt wird, ob sie danach unter einem Dach hinter der Wandlinie steht.
+
+  | Ort | Alt | Neu |
+  |---|---|---|
+  | Fläcke | 6 von 68 | 1 von 68 |
+  | Gunzwil | 5 von 47 | 0 von 47 |
+  | Luzern | – | 0 von 46 |
+
+  Der eine Fall auf der Fläcke steht 0,42 m vor der Wand eines hohen Hausteils unter dessen Dach, wohl unter dem Dachvorsprung.
+
+**Autos** (`src/d_ent.js`, `autoStoss`)
+- Für die Figur sind geparkte und fahrende Autos, Verkehrsautos und Busse jetzt Rechtecke aus Länge, Breite und Höhe des Modells. Bisher waren es Kreise, und Verkehrsautos hatten gar keine Kollision.
+- Bis 1,4 m Höhe (Limousine, Sportwagen) springt die Figur darüber. Höhere Autos werden wie eine Wand erklettert.
+- Probe (`ort/test/kollision_autos.js`): geparktes Auto aus 12 Richtungen, Verkehrsauto aus 8 Richtungen. Die Figur bleibt jedes Mal 0,42 m vor der Karosserie. Seitlich darüber springen landet auf der anderen Seite.
+
+**Sträucher und Hecken** (`src/umgebung.js`, `umgBuschKante`)
+- Kollisionskanten in der gezeichneten Grösse:
+  - Strauch: Achteck mit 85 % des Radius.
+  - Hecke: Block wie gezeichnet.
+  - Höhe jeweils bis zur gezeichneten Oberkante. Das gilt auch für Autos.
+- Darüber kommt man nur mit der Sprungtaste. Gelandet wird erst hinter dem Hindernis: Es muss eine gerade Zahl von Kanten gekreuzt sein, und die Stelle darf in keinem Strauch liegen. Bisher wäre die Figur 0,95 m hinter der Kante gelandet, also mitten im Strauch.
+- Gibt es innerhalb von 3,9 m keine freie Stelle, etwa in dichtem Gebüsch, bricht der Sprung ab.
+- Probe:
+  - 25 Sträucher von 1,2 bis 2,9 m: alle blockiert.
+  - Darüber springen: 13 auf der anderen Seite, 12 abgebrochen (Nachbarsträucher dahinter), 0 im Strauch.
+  - Hecken: 64 Anläufe, alle blockiert.
+
+**Schaden** (`beschaedige`, `updRauch`)
+- Ab 3 m/s Annäherung (rund 11 km/h) bekommen beide Autos eine Beule am Aufprallpunkt und zerkratzten, graueren Lack. Das gilt Auto gegen Auto, Verkehrsauto und Wand.
+- Stärke genähert: (Geschwindigkeit − 3 m/s) / 14. 50 km/h ergibt etwa 0,5.
+- Ein beschädigtes Auto fährt langsamer, bis −45 %. Ab halbem Schaden raucht der Motorraum.
+- Ab 1 ist es Totalschaden: Das Auto fährt nicht mehr, ein Verkehrsauto bleibt als Wrack stehen, bis es ausser Sicht ist.
+- Probe: 50 km/h gegen die Flanke eines stehenden Autos ergibt 0,51 für beide. Danach 75 km/h: beide Totalschaden, Rauch sichtbar.
+- Genähert: Form der Beule, Schadensschwelle, Rauch. Nicht nach Messdaten.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

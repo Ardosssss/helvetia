@@ -29,7 +29,8 @@ def breite(p):
     return min(N_MAX, max(N_PX, int(round(p['img'][2] - p['img'][0]))))
 OJ = os.path.join(ROOT, 'ort', 'ortsbilder.json')
 SURF = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items'
-_copc = {}
+DOM = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d-raster/items'
+_copc = {}; _dom = {}
 
 
 def copc_url(e, n):
@@ -45,6 +46,58 @@ def copc_url(e, n):
                 if a['href'].endswith('.copc.laz') and (best is None or it['id'] > best[0]): best = (it['id'], a['href'])
         _copc[(e, n)] = best[1] if best else None
     return _copc[(e, n)]
+
+
+def dom_url(e, n):
+    """neuestes swissSURFACE3D-Raster-Item (Oberflächenmodell 0,5 m, COG) der km-Kachel"""
+    if (e, n) not in _dom:
+        import requests
+        lo, la = T4.transform(e * 1000 + 500, n * 1000 + 500); best = None
+        try: r = requests.get(DOM, params={'bbox': f'{lo},{la},{lo},{la}', 'limit': 50}, timeout=60).json()
+        except Exception: r = {}
+        for it in r.get('features', []):
+            if not it['id'].endswith(f'_{e}-{n}'): continue
+            for a in it['assets'].values():
+                if a['href'].endswith('_0.5_2056_5728.tif') and (best is None or it['id'] > best[0]): best = (it['id'], a['href'])
+        _dom[(e, n)] = best[1] if best else None
+    return _dom[(e, n)]
+
+
+def vegetation_dom(fo, n, g, Hb):
+    """Ersatz, wo swissSURFACE3D noch nicht als COPC vorliegt: Oberflächenmodell (swissSURFACE3D Raster, 1 m gemittelt)
+    minus Geländemodell (swissALTI3D) = Höhe über Boden; Gebäude (Spieldächer, 2 m Rand) ausgenommen. Was übrig bleibt und
+    über 3 m hoch ist, sind fast nur Bäume und Wald; es steht im Luftbild um k·h versetzt wie die Kronen."""
+    import rasterio
+    from rasterio.windows import from_bounds
+    from rasterio.enums import Resampling
+    from scipy import ndimage
+    x0, z0, x1, z1 = fo['x0'], fo['z0'], fo['x1'], fo['z1']
+    Es, Ns = lv(np.array([x0, x1, x0, x1]), np.array([z0, z0, z1, z1])); E0, E1, N0, N1 = np.floor(Es.min()) - 5, np.ceil(Es.max()) + 5, np.floor(Ns.min()) - 5, np.ceil(Ns.max()) + 5
+    nx, ny = int(E1 - E0), int(N1 - N0); S = np.full((ny, nx), np.nan, np.float32); T = np.full((ny, nx), np.nan, np.float32); ok = False
+    for e in range(int(E0 // 1000), int((E1 - 1e-6) // 1000) + 1):
+        for nn in range(int(N0 // 1000), int((N1 - 1e-6) // 1000) + 1):
+            a0, b0, a1, b1 = max(E0, e * 1000), max(N0, nn * 1000), min(E1, e * 1000 + 1000), min(N1, nn * 1000 + 1000)
+            c0, r0, w_, h_ = int(a0 - E0), int(N1 - b1), int(a1 - a0), int(b1 - b0)
+            if w_ < 1 or h_ < 1: continue
+            for u, A, rs in ((dom_url(e, nn), S, Resampling.average), (O.alti_url(e, nn), T, Resampling.bilinear)):
+                if not u: continue
+                try:
+                    with rasterio.open('/vsicurl/' + u) as ds:
+                        d = ds.read(1, window=from_bounds(a0, b0, a1, b1, ds.transform), out_shape=(h_, w_), resampling=rs, boundless=True, fill_value=np.nan).astype(np.float32)
+                except Exception: continue
+                d[d < -1000] = np.nan; A[r0:r0 + h_, c0:c0 + w_] = d; ok = ok or A is S
+    if not ok or np.isnan(T).all(): return None
+    for A in (S, T):
+        m = np.isnan(A)
+        if m.all(): return None
+        if m.any(): A[...] = A[tuple(ndimage.distance_transform_edt(m, return_distances=False, return_indices=True))]
+    ndom = S - T; del S, T
+    t = (np.arange(n) + .5) * g; gx, gz = np.meshgrid(x0 + t, z0 + t)                    # Spielraster (Zeilen nach Süden)
+    E, N = lv(gx.ravel(), gz.ravel()); del gx, gz
+    HV = ndimage.map_coordinates(ndom, [N1 - np.asarray(N) - .5, np.asarray(E) - E0 - .5], order=1, mode='nearest').reshape(n, n).astype(np.float32); del E, N, ndom
+    W = Hb.shape[0]; geb = cv2.resize((Hb > 0).astype(np.uint8), (n, n), interpolation=cv2.INTER_NEAREST) > 0
+    geb = ndimage.binary_dilation(geb, iterations=max(1, int(round(2.0 / g))))
+    return np.where(geb | (HV < 1.0), -1, HV).astype(np.float32)
 
 
 def vegetation_raster(fo, n, g, res=1.0):
@@ -98,14 +151,16 @@ def luftbild(x0, z0, x1, z1, W):
     return cv2.remap(A, mc, mr, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (A.sum(2) == 0).mean()
 
 
-def kronen(fo, W, px):
+def kronen(fo, W, px, Hb):
+    """Kronenhöhe je Bildpixel und Quelle: Punktwolke (COPC, neuestes Jahr), sonst Oberflächenmodell minus Gelände"""
     g = 1.0; n = int(round((fo['x1'] - fo['x0']) / g))
-    HV = vegetation_raster(fo, n, g)
-    if HV is None: return None
+    HV = vegetation_raster(fo, n, g); q = 'copc'
+    if HV is None: HV = vegetation_dom(fo, n, g, Hb); q = 'dom'
+    if HV is None: return None, None
     HVk, mv = O.kronen_raster(HV, g)
     yy = ((np.arange(W) + .5) * px / g).astype(int).clip(0, n - 1)
     Mi = cv2.GaussianBlur(cv2.resize(mv.astype(np.float32), (W, W), interpolation=cv2.INTER_LINEAR), (0, 0), 1.0) > .5
-    return np.where(Mi, HVk[yy][:, yy], 0).astype(np.float32)
+    return np.where(Mi, HVk[yy][:, yy], 0).astype(np.float32), q
 
 
 def messen(fo, Hb, px, nfeld=6, g=.2):
@@ -137,29 +192,44 @@ def luecken(Out, I, i):
     return (Out * (1 - w) + A * w).clip(0, 255).astype(np.uint8)
 
 
+def feld_k(L, H, px, n):
+    """Bildversatz je 300-m-Feld, gemessen im Ortsbild selbst (Kanten von Dächern und Baumkronen gegen das Luftbild).
+    SWISSIMAGE ist ein Mosaik aus Ost-West-Flugstreifen: quer zum Streifen (Nord-Süd) springt der Versatz von Streifen zu
+    Streifen (Sägezahn, in Emmen von −0,10 bis +0,16), längs des Streifens bleibt er fast gleich. Darum: sichere Messung
+    des Felds; sonst Mittel der sicheren Felder derselben Zeile (höchstens 3 Felder weit, nach Abstand gewichtet); sonst
+    eine mittelsichere Messung des Felds; sonst 0 (lieber unkorrigiert als in die falsche Richtung)."""
+    K = O.schaetze_k(L, H, px, ZELLE); k = {}; quelle = dict(sicher=0, zeile=0, mittel=0, null=0)
+    def mittel(v): return v and v['kanten'] >= 1000 and v['z'] >= 2.5 and abs(v['kx']) <= .3 and abs(v['kz']) <= .3
+    S = {key: v for key, v in K.items() if O.verlaesslich_k(v)}
+    for i in range(n):
+        for j in range(n):
+            key = f'{i}_{j}'; v = K.get(key)
+            if key in S: k[key] = [v['kx'], v['kz']]; quelle['sicher'] += 1; continue
+            nb = [(abs(i - a), S[f'{a}_{j}']) for a in range(max(0, i - 3), min(n, i + 4)) if f'{a}_{j}' in S]
+            if nb:
+                w = np.array([1.0 / d for d, _ in nb]); k[key] = [round(float((w * [u['kx'] for _, u in nb]).sum() / w.sum()), 3), round(float((w * [u['kz'] for _, u in nb]).sum() / w.sum()), 3)]; quelle['zeile'] += 1
+            elif mittel(v): k[key] = [v['kx'], v['kz']]; quelle['mittel'] += 1
+            else: k[key] = [0.0, 0.0]; quelle['null'] += 1
+    return k, quelle, K
+
+
 def ort(p, alt=None):
-    """alt: bestehender Eintrag in ortsbilder.json – dann wird der gemessene Versatz übernommen und nur das Bild neu gerechnet."""
+    """Ortsbild als Orthofoto; der Bildversatz wird je 300-m-Feld im Bild selbst gemessen (feld_k). alt wird nicht mehr gebraucht."""
     t = time.time(); x0, z0, x1, z1 = p['img']; fo = dict(name=p['id'], x0=x0, z0=z0, x1=x1, z1=z1); W = breite(p); px = (x1 - x0) / W
     I, leer = luftbild(x0, z0, x1, z1, W)
     Hb = O.hoehe_gemeinde(fo, W, px, baeume=False)
-    if alt:
-        a = alt['stat']; mx, mz = a['k']; einig = a['einig']; gut = [None] * a['felder_sicher']; K = [None] * a['felder']
-    else:
-        K = messen(fo, Hb, px) if Hb.any() else {}
-        gut = [v for v in K.values() if O.verlaesslich_k(v)]; mx = mz = 0.0; einig = False
-    if not alt and len(gut) >= 3:                                                                        # nur übereinstimmende Messungen: ein Versatz für den ganzen Ort
-        ax, az = np.array([v['kx'] for v in gut]), np.array([v['kz'] for v in gut]); mx, mz = float(np.median(ax)), float(np.median(az))
-        einig = np.median(np.abs(ax - mx)) <= .07 and np.median(np.abs(az - mz)) <= .07
-        if not einig: mx = mz = 0.0
-    n = int(round((x1 - x0) / ZELLE)); k = {f'{i}_{j}': [round(mx, 3), round(mz, 3)] for i in range(n) for j in range(n)}
-    ng = dict(zelle=ZELLE, k=k)
-    Hv = kronen(fo, W, px)
+    Hv, qv = kronen(fo, W, px, Hb)
     Hi = Hb if Hv is None else np.where(Hb > 0, Hb, Hv).astype(np.float32)
+    n = int(round((x1 - x0) / ZELLE))
+    k, qk, _ = feld_k(cv2.cvtColor(I, cv2.COLOR_RGB2GRAY).astype(np.float32), Hi, px, n)
+    ng = dict(zelle=ZELLE, k=k)
     Out, st = O.rechne(I, Hi, ng, px)
     Out = luecken(Out, I, p['id'])
     aus = f"z/{p['id']}_o.jpg"; Image.fromarray(Out).save(os.path.join(ROOT, aus), quality=85, optimize=True)
-    st.update(felder_sicher=len(gut), felder=len(K), einig=bool(einig), k=[round(mx, 3), round(mz, 3)], leer=round(float(leer), 4), s=int(time.time() - t))
-    return p['id'], dict(datei=aus, px=W, k=ng, wald=1, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)
+    ka = np.array(list(k.values()))
+    st.update(felder=n * n, felder_sicher=qk['sicher'], felder_zeile=qk['zeile'], felder_mittel=qk['mittel'], felder_null=qk['null'],
+              k_median=[round(float(np.median(ka[:, 0])), 3), round(float(np.median(ka[:, 1])), 3)], kz_spanne=round(float(ka[:, 1].max() - ka[:, 1].min()), 3), leer=round(float(leer), 4), s=int(time.time() - t))
+    return p['id'], dict(datei=aus, px=W, k=ng, kfeld=1, baeume=qv, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)
 
 
 def main():
@@ -169,12 +239,12 @@ def main():
     P = json.load(open(os.path.join(ROOT, 'w', 'places.json'))); P = [p for p in P if not arg or p['id'] in arg]
     D = json.load(open(OJ)) if os.path.exists(OJ) else {}
     todo = [p for p in P if arg or p['id'] not in D or D[p['id']]['px'] != breite(p)]   # neu oder in zu kleiner Breite gerechnet
-    if neu: todo = [p for p in P if p['id'] in D and D[p['id']]['stat']['k'] != [0.0, 0.0] and D[p['id']].get('wald') != 1]
+    if neu: todo = [p for p in P if not D.get(p['id'], {}).get('kfeld')]                 # noch ohne Versatz je Feld gerechnet
     print('Orte', len(todo), flush=True)
     from concurrent.futures import ProcessPoolExecutor, as_completed
     import multiprocessing as mp
     with ProcessPoolExecutor(pz, mp_context=mp.get_context('spawn'), max_tasks_per_child=1) as ex:
-        fs = {ex.submit(ort, p, None if arg else D.get(p['id'])): p['id'] for p in todo}
+        fs = {ex.submit(ort, p): p['id'] for p in todo}
         for f in as_completed(fs):
             try: i, e = f.result()
             except Exception as err: print(fs[f], 'Fehler', err, flush=True); continue

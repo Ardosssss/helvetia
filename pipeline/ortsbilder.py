@@ -31,6 +31,7 @@ OJ = os.path.join(ROOT, 'ort', 'ortsbilder.json')
 SURF = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d/items'
 DOM = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisssurface3d-raster/items'
 _copc = {}; _dom = {}
+MESS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ortsbilder_messung'); os.makedirs(MESS, exist_ok=True)
 
 
 def copc_url(e, n):
@@ -195,21 +196,37 @@ def luecken(Out, I, i):
 def feld_k(L, H, px, n):
     """Bildversatz je 300-m-Feld, gemessen im Ortsbild selbst (Kanten von Dächern und Baumkronen gegen das Luftbild).
     SWISSIMAGE ist ein Mosaik aus Ost-West-Flugstreifen: quer zum Streifen (Nord-Süd) springt der Versatz von Streifen zu
-    Streifen (Sägezahn, in Emmen von −0,10 bis +0,16), längs des Streifens bleibt er fast gleich. Darum: sichere Messung
-    des Felds; sonst Mittel der sicheren Felder derselben Zeile (höchstens 3 Felder weit, nach Abstand gewichtet); sonst
-    eine mittelsichere Messung des Felds; sonst 0 (lieber unkorrigiert als in die falsche Richtung)."""
-    K = O.schaetze_k(L, H, px, ZELLE); k = {}; quelle = dict(sicher=0, zeile=0, mittel=0, null=0)
-    def mittel(v): return v and v['kanten'] >= 1000 and v['z'] >= 2.5 and abs(v['kx']) <= .3 and abs(v['kz']) <= .3
-    S = {key: v for key, v in K.items() if O.verlaesslich_k(v)}
+    Streifen (Sägezahn, in Emmen von −0,12 bis +0,15), längs des Streifens bleibt er fast gleich. Geprüft an 12 Orten
+    (jedes sichere Feld weggelassen und vorhergesagt, 168 Felder): sichere Felder derselben Zeile bis 3 Felder weit treffen
+    im Median auf 0,027 (90 %: 0,05), ein Versatz für den ganzen Ort nur auf 0,06 (90 %: 0,16), keine Korrektur 0,07 (0,19);
+    Nachbarn quer zur Zeile (3×3) 0,065. Mittelsichere Messungen (z ≥ 2,5) weichen von der Zeilenvorhersage im Median 0,04 ab.
+    Reihenfolge je Feld: sicher (Ausreisser gegen die Zeile verworfen) – sichere Felder der Zeile – mittelsicher – mittelsichere
+    Felder der Zeile – 0 (lieber unkorrigiert als in die falsche Richtung).
+    Gemessen wird nur an den Dachkanten (H = Spieldächer): mit Baumkronen rasten 16 von 168 sicheren Feldern bei −0,30 bis −0,34
+    ein (Schattenkanten der Bäume, Orte AL, AR, TH), mit Dächern allein 1 von 106 über 0,2. Werte über 0,22 gelten als unplausibel
+    (gemessene Spanne in Emmen, Bern, Luzern, Zürich: −0,14 bis +0,19). Angewendet wird der Versatz auf Dächer und Bäume."""
+    K = O.schaetze_k(L, H, px, ZELLE); k = {}; quelle = dict(sicher=0, zeile=0, mittel=0, zeile_mittel=0, null=0, ausreisser=0)
+    KM = .22
+    def plausibel(v): return abs(v['kx']) <= KM and abs(v['kz']) <= KM
+    def mittel(v): return v and v['kanten'] >= 1000 and v['z'] >= 2.5 and plausibel(v)
+    def ij(key): return tuple(map(int, key.split('_')))
+    S = {ij(key): np.array([v['kx'], v['kz']]) for key, v in K.items() if O.verlaesslich_k(v) and plausibel(v)}
+    for c in list(S):                                                                    # Ausreisser: weicht um mehr als 0,1 von übereinstimmenden Nachbarn der Zeile ab
+        nb = np.array([w for (a, b), w in S.items() if b == c[1] and a != c[0] and abs(a - c[0]) <= 3])
+        if len(nb) >= 2 and (nb.max(0) - nb.min(0)).max() <= .06 and np.abs(S[c] - np.median(nb, 0)).max() > .1: S.pop(c); quelle['ausreisser'] += 1
+    M = {ij(key): np.array([v['kx'], v['kz']]) for key, v in K.items() if ij(key) not in S and mittel(v)}
+    def zeile(D, i, j):
+        nb = [(abs(a - i), w) for (a, b), w in D.items() if b == j and a != i and abs(a - i) <= 3]
+        if not nb: return None
+        w = np.array([1.0 / d for d, _ in nb]); return (w[:, None] * np.array([v for _, v in nb])).sum(0) / w.sum()
     for i in range(n):
         for j in range(n):
-            key = f'{i}_{j}'; v = K.get(key)
-            if key in S: k[key] = [v['kx'], v['kz']]; quelle['sicher'] += 1; continue
-            nb = [(abs(i - a), S[f'{a}_{j}']) for a in range(max(0, i - 3), min(n, i + 4)) if f'{a}_{j}' in S]
-            if nb:
-                w = np.array([1.0 / d for d, _ in nb]); k[key] = [round(float((w * [u['kx'] for _, u in nb]).sum() / w.sum()), 3), round(float((w * [u['kz'] for _, u in nb]).sum() / w.sum()), 3)]; quelle['zeile'] += 1
-            elif mittel(v): k[key] = [v['kx'], v['kz']]; quelle['mittel'] += 1
-            else: k[key] = [0.0, 0.0]; quelle['null'] += 1
+            if (i, j) in S: v, q = S[(i, j)], 'sicher'
+            elif (v := zeile(S, i, j)) is not None: q = 'zeile'
+            elif (i, j) in M: v, q = M[(i, j)], 'mittel'
+            elif (v := zeile(M, i, j)) is not None: q = 'zeile_mittel'
+            else: v, q = np.zeros(2), 'null'
+            k[f'{i}_{j}'] = [round(float(v[0]), 3), round(float(v[1]), 3)]; quelle[q] += 1
     return k, quelle, K
 
 
@@ -221,13 +238,14 @@ def ort(p, alt=None):
     Hv, qv = kronen(fo, W, px, Hb)
     Hi = Hb if Hv is None else np.where(Hb > 0, Hb, Hv).astype(np.float32)
     n = int(round((x1 - x0) / ZELLE))
-    k, qk, _ = feld_k(cv2.cvtColor(I, cv2.COLOR_RGB2GRAY).astype(np.float32), Hi, px, n)
+    k, qk, K = feld_k(cv2.cvtColor(I, cv2.COLOR_RGB2GRAY).astype(np.float32), Hb, px, n)
+    json.dump(K, open(os.path.join(MESS, p['id'] + '.json'), 'w'))                         # Messung je Feld (kx, kz, z, kanten) zur Nachprüfung
     ng = dict(zelle=ZELLE, k=k)
     Out, st = O.rechne(I, Hi, ng, px)
     Out = luecken(Out, I, p['id'])
     aus = f"z/{p['id']}_o.jpg"; Image.fromarray(Out).save(os.path.join(ROOT, aus), quality=85, optimize=True)
     ka = np.array(list(k.values()))
-    st.update(felder=n * n, felder_sicher=qk['sicher'], felder_zeile=qk['zeile'], felder_mittel=qk['mittel'], felder_null=qk['null'],
+    st.update(felder=n * n, **{'felder_' + q: c for q, c in qk.items()},
               k_median=[round(float(np.median(ka[:, 0])), 3), round(float(np.median(ka[:, 1])), 3)], kz_spanne=round(float(ka[:, 1].max() - ka[:, 1].min()), 3), leer=round(float(leer), 4), s=int(time.time() - t))
     return p['id'], dict(datei=aus, px=W, k=ng, kfeld=1, baeume=qv, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)
 

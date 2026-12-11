@@ -331,6 +331,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - **Sichtprüfung:**
   - Vorher und nachher im Massstab 1:1 an Winterthur, Bern, Basel, Zürich, Luzern, Rheinfelden und 6 zufälligen Orten.
   - Dächer auf dem Grundriss (in Bern zum Beispiel der Münsterturm), keine Säume, keine Nähte, keine schwarzen Flächen. Alle 183 Bilder wurden zusätzlich automatisch auf grosse schwarze Flächen geprüft: keine.
+- **Prüfung** (`pruefung_*_ortsbild.json`, mit allen 140 Gemeinde-Orthofotos und den neuen Ortsbildern):
+  - Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler.
+  - Abweichung von der Fahrbahnachse 0,85 m (Handy) und 1,37 m (Desktop); 10,2 bzw. 2,5 Bilder/s.
+  - Freie Kamera über Zürich (4000 px), Ruswil und Rheinfelden: Bilder geladen, 0 Seitenfehler.
 - **Laufzeit:** etwa 5 Stunden mit 3 Prozessen, grosse Städte je etwa 10 Minuten und bis 3 GB Speicher. Abbrüche durch Verbindungsfehler (2 Orte) holt der nächste Lauf nach; er überspringt fertige Orte.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)

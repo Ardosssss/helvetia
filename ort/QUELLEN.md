@@ -237,7 +237,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Verdeckt ist der Boden unter der Strecke Hausfuss → versetztes Dach, also Fassade und Dach im Bild, mit einem Saum von 0,4 m.
   - Verdeckter Boden wird mit dem angrenzenden sichtbaren Boden gefüllt, über die Lochkante gespiegelt. Rasen bleibt Rasen, Belag bleibt Belag.
   - Gebäude geben keine Farbe ab. Sichtbarer Boden bleibt Pixel für Pixel das Original.
-  - Baumkronen: Klasse 3 über 3 m, Einzelbäume und Gruppen von 8 bis 500 m². Jede Krone bekommt eine einzige Höhe (75-%-Wert) und wird als Ganzes verschoben. Wald (grössere Flächen) bleibt, wie er im Bild ist: Als Block verschoben entstanden blockige Flecken in den Kronenlücken, und im Spiel stehen dort ohnehin 3D-Bäume.
+  - Baumkronen: Klasse 3 über 3 m, Einzelbäume und Gruppen von 8 bis 500 m². Jede Krone bekommt eine einzige Höhe (75-%-Wert) und wird als Ganzes verschoben. Wald (grössere Flächen) blieb zuerst, wie er im Bild ist: Als Block verschoben entstanden blockige Flecken in den Kronenlücken. Seit dem 11.12.2026 wird er mit geglätteter Kronenhöhe verschoben, siehe «Wald an der wahren Stelle».
     - Grund: Ein erster Versuch mit der Höhe je Pixel war fleckig, weil die Kronen in der Punktwolke zu unruhig sind.
     - So liegt die Krone im Bild unter dem 3D-Baum des Spiels. Die versetzte zweite Krone daneben (bei 10 bis 20 m hohen Bäumen 2 bis 6 m) ist mit Boden gefüllt.
   - Dachteile, die im Bild hinter einem höheren Bauteil liegen (Kirchendach hinter dem Turm, tieferer Hallenteil), werden mit dem sichtbaren Dach daneben gespiegelt. Vorher wurde dort verwischt.
@@ -266,13 +266,14 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Handy: Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,30 m, 8,5 Bilder/s, 135 Texturen.
   - Desktop: dieselben Werte (2 von 2, 0 Kollisionen, 9 von 9, keine doppelte Geometrie, 0 Fehler), 1,7 Bilder/s.
   - Die Achsabweichung war bei der Desktop-Fahrt einmal 5,7 m: Das Auto stockte an der Einmündung zur Fläcke. Die Nachfahrt (`pruefung_desktop_ortho_fahrt2.json`) ergab 1,83 m, wie bei früheren Läufen (1,4 bis 2,3 m). Geometrie ändert das Orthofoto nicht.
+  - Nachtrag 11.12.2026: Seither 6 weitere Desktop-Fahrten mit Orthofotos (`_ortho_g`, `_ortho_baum`, `_ortho_v3`, `_ortsbild`, `_wald` und die Nachfahrt): 1,37 bis 1,83 m. Die 5,7 m kamen nicht wieder vor. Es war ein einmaliges Stocken der Testfahrt bei Software-Grafik (Chromium ohne Grafikkarte, 1,4 bis 2,5 Bilder/s), kein Fehler der Strasse oder der Bilder.
   - Freie Kamera an 7 Stellen (Chappelhof, Fläcke) vorher und nachher: 0 Seitenfehler.
 - **Orthofoto der Gemeindekacheln (20 cm):** `pipeline/orthofoto.py --gemeinde`.
   - Dort gibt es keine Punktwolke im Cache. Die Dachhöhe kommt aus den Dachdreiecken der Spielgebäude (`r/*.b3z`, swissBUILDINGS3D), je Bildpunkt gerastert.
   - Das Gelände darunter kommt aus swissALTI3D 2 m: neuestes Jahr je km-Kachel, nur der Ausschnitt als COG-Bereichsabfrage, bilinear.
   - So liegt jedes Dach im Orthofoto genau unter dem Spieldach. Die Dachtextur im Spiel sieht vorher (Bildversatz) und nachher (Orthofoto) gleich aus.
   - Bildversatz und Füllung wie bei den Fokusbildern (Saum 0,4 m, Übergang zwischen den 140-m-Feldern 6 m).
-  - Baumkronen: swissSURFACE3D 2026, COPC-Bereichsabfrage in 0,7-m-Auflösung (rund 1,4 Mio. Punkte, 5 s je Kachel), nur Boden und Vegetation. Gleiche Regel wie in den Fokusbildern (8 bis 500 m², Wald bleibt).
+  - Baumkronen: swissSURFACE3D 2026, COPC-Bereichsabfrage in 0,7-m-Auflösung (rund 1,4 Mio. Punkte, 5 s je Kachel), nur Boden und Vegetation. Gleiche Regel wie in den Fokusbildern (8 bis 500 m²; Wald seit 11.12.2026 mit geglätteter Höhe).
   - **Bildversatz neu gemessen (Dachkanten, `orthofoto.schaetze_k`):**
     - 100 der 166 Kacheln hatten bisher Versatz 0. Das war keine Messung, sondern ein Rückfall: Der Kantenvergleich mit der Punktwolke fand dort keine deutliche Spitze.
     - Neu: Kanten der Spieldächer (r/*.b3z, Gradient der Dachhöhe) gegen Kanten im Bild. Versatz in Schritten von 0,04, dann 0,01, Suchbereich ±0,4.
@@ -291,8 +292,15 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Prüfung dieses Stands (`pruefung_*_ortho_v3.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,90 m bzw. 1,37 m.
   - Sichtprüfung an 4 zufälligen Kacheln (je die Stelle mit der grössten Änderung): Dächer auf dem Hausfuss, Fassadenstreifen durch Boden ersetzt.
   - Freie Kamera an 2 Stellen vorher und nachher: 0 Seitenfehler.
-  - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Wald bleibt wie im Bild (siehe oben).
+  - Grenzen: Gebäude ohne swissBUILDINGS3D-Dach (nur OSM-Umriss) werden nicht verschoben. Wald siehe «Wald an der wahren Stelle».
   - Prüfung (`pruefung_*_ortho_g.json`, alle 32 Orthofotos): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 1,01 m bzw. 1,40 m; 8,1 bzw. 1,7 Bilder/s. Damit drei Desktop-Fahrten mit Orthofoto: 5,7 m (Stocken an der Einmündung), 1,83 m, 1,40 m.
+- **Wald an der wahren Stelle (11.12.2026):**
+  - Vorher lag der Wald im Bild um k · Kronenhöhe versetzt, bei 25 m hohen Bäumen und k = 0,2 um 5 m. Die 3D-Bäume des Spiels stehen aber an der wahren Stelle aus swissSURFACE3D. Am Waldrand lag deshalb ein dunkler Kronenstreifen auf Wiese oder Weg neben den 3D-Bäumen.
+  - Neu (`kronen_raster` in `pipeline/orthofoto.py`): Wald (zusammenhängende Kronen über 500 m², Lücken im Kronendach unter 300 m² gehören dazu) bekommt eine geglättete Kronenhöhe. Das ist das Mittel der Kronenhöhe im Umkreis von 2,5 m, nur über Wald gerechnet, damit der Waldrand die volle Höhe behält. Damit verschiebt sich der Wald stetig und ohne Flecken. Freigelegter Boden am Waldrand wird wie bei den Dächern gespiegelt aufgefüllt.
+  - Pilot an 2 Waldkacheln: Mit den Spielkronen als Vorlage passte der Waldrand im Bild vorher am besten bei k = (0,33, −0,01), mit schwachem Messsignal (z = 2,0). Nachher passt er bei k = 0 mit z = 4,1. Der Rest-Versatz ist also weg. Bei der zweiten Kachel ist der Dachversatz fast null, dort ändert sich der Wald kaum.
+  - Gemeindekacheln: alle neu gerechnet. 150 sind jetzt Orthofotos; 10 kamen dazu, weil der Wald dort mehr als einen Bildpunkt verschiebt. Die Fokusbilder enthalten keinen Wald über 500 m² und bleiben gleich.
+  - Sichtprüfung an 6 Kacheln (je die Stelle mit der grössten Änderung): Waldränder und Baumgruppen sitzen an der wahren Stelle. Wege und Wiese am Rand sind gespiegelt aufgefüllt. Im Nadelwald mit starkem Versatz wirken die Kronen leicht verzogen; am Boden verdecken die 3D-Bäume diese Stellen.
+  - Prüfung (`pruefung_*_wald.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 0,89 m bzw. 1,37 m.
 - **Grenze steile Turmhelme:** Die Kirchturmspitze an der Fläcke ist zu steil für eine Umrechnung von oben: Die Höhe ändert sich auf 2 m um 20 m, und das Bild zeigt dort die Seitenflächen. Die Spitze bleibt unscharf. Der 3D-Turm des Spiels ist davon nicht betroffen.
 - Nachprüfung mit Kronen und gespiegelten Dachteilen: freie Kamera Chappelhof und Fläcke, 0 Seitenfehler. Fahr- und Wandprüfung (`pruefung_*_ortho_baum.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,97 m bzw. 1,37 m.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
@@ -325,7 +333,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Ein Wert gilt für den ganzen Ort, und nur wenn mindestens 3 Felder verlässlich sind und übereinstimmen (Median-Abweichung höchstens 0,07 je Achse). Sonst bleibt das Bild, wie es aufgenommen ist.
   - Korrigiert: 132 von 183 Orten. Median |k| 0,015 (Ost-West) und 0,045 (Nord-Süd), höchstens 0,105 und 0,185; ein 12 m hohes Dach rückt also um bis zu 2,2 m.
   - Nicht korrigiert: 49 Orte mit widersprüchlichen Feldern, zum Beispiel bei mehreren Flugstreifen im Bild, und 2 Orte mit Versatz null.
-- **Orthofoto:** wie bei den Fokusbildern. Dächer und Einzelbäume (Kronen 8 bis 500 m²) kommen an die wahre Stelle, verdeckter Boden wird gespiegelt aufgefüllt. Wald bleibt wie im Bild. Im Mittel waren 0,35 % des Bodens verdeckt, höchstens 4,3 % (Winterthur).
+- **Orthofoto:** wie bei den Fokusbildern. Dächer und Einzelbäume (Kronen 8 bis 500 m²) kommen an die wahre Stelle, verdeckter Boden wird gespiegelt aufgefüllt. Wald seit 11.12.2026 ebenfalls (siehe «Wald an der wahren Stelle»). Im Mittel waren 0,35 % des Bodens verdeckt, höchstens 4,3 % (Winterthur).
 - **Grenzlücken:** Ausserhalb der SWISSIMAGE-Abdeckung bleibt das neue Bild schwarz. Dort kommt das bisherige Ortsbild hinein, weichgezeichnet, weil es dort grob ist. Das betrifft nur Rheinfelden: Die deutsche Seite macht 11 % des Bildes aus.
 - **Spiel:** `ort/ortsbilder.json` enthält je Ort Datei, Breite, Versatz und Messwerte. `initPlaces` nimmt `z/<id>_o.jpg`, sonst das alte Bild. Die Bilder liegen unter `z/` und nicht im Repository. Zusammen sind es 276 MB, bisher 152 MB. Geladen wird je Ort wie bisher.
 - **Sichtprüfung:**

@@ -790,6 +790,16 @@ Wunsch: Die Figur soll nicht durch Autos und nicht in Geb채ude gehen, durch Geb�
 - Probe: 50 km/h gegen die Flanke eines stehenden Autos ergibt 0,51 f체r beide. Danach 75 km/h: beide Totalschaden, Rauch sichtbar.
 - Gen채hert: Form der Beule, Schadensschwelle, Rauch. Nicht nach Messdaten.
 
+**Pr체fung** (`pruefung_*_kollision.json`)
+
+| Ger채t | Ziele | Kollisionen | Pr체fw채nde (bei 0,42 m) | Abweichung von der Achse | Bilder/s | Fehler |
+|---|---|---|---|---|---|---|
+| Handy | 2 von 2 | 0 | 9 von 9 | 0,93 m | 9 | 0 |
+| Desktop | 2 von 2 | 0 | 9 von 9 | 1,78 m | 1,8 | 0 |
+
+- Die Desktop-Achse liegt im bisherigen Bereich von 1,37 bis 1,83 m.
+- Desktop lief mit Software-Grafik, gleichzeitig mit dem Neulauf der Ortsbilder.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fl채cke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

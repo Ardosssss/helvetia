@@ -159,15 +159,17 @@ def ort(p, alt=None):
     Out = luecken(Out, I, p['id'])
     aus = f"z/{p['id']}_o.jpg"; Image.fromarray(Out).save(os.path.join(ROOT, aus), quality=85, optimize=True)
     st.update(felder_sicher=len(gut), felder=len(K), einig=bool(einig), k=[round(mx, 3), round(mz, 3)], leer=round(float(leer), 4), s=int(time.time() - t))
-    return p['id'], dict(datei=aus, px=W, k=ng, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)
+    return p['id'], dict(datei=aus, px=W, k=ng, wald=1, quelle='SWISSIMAGE 10 cm (neuestes Jahr, © swisstopo), Orthofoto (pipeline/ortsbilder.py)', stat=st)
 
 
 def main():
-    arg = sys.argv[1:]; pz = 3
+    arg = sys.argv[1:]; pz = 3; neu = '--neu' in arg                                       # --neu: alle Orte mit Bildversatz neu rechnen (gemessenen Versatz übernehmen)
+    if neu: arg.remove('--neu')
     if '--prozesse' in arg: i = arg.index('--prozesse'); pz = int(arg[i + 1]); del arg[i:i + 2]
     P = json.load(open(os.path.join(ROOT, 'w', 'places.json'))); P = [p for p in P if not arg or p['id'] in arg]
     D = json.load(open(OJ)) if os.path.exists(OJ) else {}
     todo = [p for p in P if arg or p['id'] not in D or D[p['id']]['px'] != breite(p)]   # neu oder in zu kleiner Breite gerechnet
+    if neu: todo = [p for p in P if p['id'] in D and D[p['id']]['stat']['k'] != [0.0, 0.0] and D[p['id']].get('wald') != 1]
     print('Orte', len(todo), flush=True)
     from concurrent.futures import ProcessPoolExecutor, as_completed
     import multiprocessing as mp

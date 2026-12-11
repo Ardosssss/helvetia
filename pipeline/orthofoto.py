@@ -71,15 +71,23 @@ def baeume(gx, gz, z, c, fo, n, g=G):
     return kronen_raster(HV, g)
 
 
-def kronen_raster(HV, g):
-    """Kronen aus dem Raster Vegetationshöhe über Boden (−1 = keine Vegetation)"""
+def kronen_raster(HV, g, sig=2.5):
+    """Kronen aus dem Raster Vegetationshöhe über Boden (−1 = keine Vegetation).
+    Einzelbäume und Gruppen (8 bis 500 m²): je Krone eine Höhe (75%-Wert), damit die Krone als Ganzes verschoben wird.
+    Wald (über 500 m², Lücken im Kronendach unter 300 m² zählen dazu): geglättete Kronenhöhe (Mittel im Umkreis von 2,5 m, nur über Wald),
+    damit der Wald stetig verschoben wird – mit einer Höhe je Fläche entstanden früher Flecken."""
     it = max(1, int(round(.6 / g)))
     m = HV > 3.0; m = ndimage.binary_closing(m, np.ones((3, 3)), iterations=it); m = ndimage.binary_opening(m, np.ones((3, 3)), iterations=max(1, it * 2 // 3))
-    lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)) * g * g; m &= np.r_[False, (gr >= 8) & (gr <= 500)][lab]   # Einzelbäume und Gruppen; Wald bleibt, wie er im Bild ist
-    idx = ndimage.distance_transform_edt(~(HV > 0), return_distances=False, return_indices=True); HV = np.where(m, HV[tuple(idx)], 0)
-    lab, nl = ndimage.label(m)
-    hk = np.r_[0, ndimage.labeled_comprehension(HV, lab, np.arange(1, nl + 1), lambda v: np.percentile(v, 75), np.float32, 0)] if nl else np.zeros(1)
-    return hk[lab].astype(np.float32), m
+    lab, nl = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, nl + 1)) * g * g
+    klein = m & np.r_[False, (gr >= 8) & (gr <= 500)][lab]; wald = m & np.r_[False, gr > 500][lab]
+    lh, nh = ndimage.label(~wald); gh = ndimage.sum(~wald, lh, range(1, nh + 1)) * g * g
+    wald |= np.r_[False, gh < 300][lh] & ~klein
+    idx = ndimage.distance_transform_edt(~(HV > 0), return_distances=False, return_indices=True); HVf = np.where(klein | wald, HV[tuple(idx)], 0).astype(np.float32)
+    lab, nl = ndimage.label(klein)
+    hk = np.r_[0, ndimage.labeled_comprehension(HVf, lab, np.arange(1, nl + 1), lambda v: np.percentile(v, 75), np.float32, 0)] if nl else np.zeros(1)
+    s = sig / g; num = cv2.GaussianBlur(np.where(wald, HVf, 0).astype(np.float32), (0, 0), s); den = cv2.GaussianBlur(wald.astype(np.float32), (0, 0), s)
+    H = np.where(klein, hk[lab], np.where(wald, num / np.maximum(den, 1e-3), 0)).astype(np.float32)
+    return H, klein | wald
 
 
 def hoehe_fokus(fo, W, px):
@@ -311,6 +319,15 @@ def neu_messen(L, NG, namen):
 def main():
     FJ = os.path.join(ROOT, 'ort', 'fokus.json'); L = json.load(open(FJ)); NG = json.load(open(os.path.join(ROOT, 'ort', 'neigung.json')))['bilder']
     arg = sys.argv[1:]
+    if arg[:1] == ['--alle-gemeinde']:                                                    # alle Gemeindekacheln neu, Bildversatz wie gemessen, parallel
+        pz = int(arg[1]) if len(arg) > 1 else 3; T = [b for b in L['bilder'] if b.get('art') == 'gemeinde' and b['name'] in NG and any(abs(u) + abs(v) > 0 for u, v in NG[b['name']]['k'].values())]
+        from concurrent.futures import ProcessPoolExecutor
+        import multiprocessing as mp
+        with ProcessPoolExecutor(pz, mp_context=mp.get_context('spawn'), max_tasks_per_child=4) as ex:
+            for b, (aus, roh, st) in zip(T, ex.map(ortho, T, [NG[b['name']] for b in T])):
+                if st['boden_verdeckt'] < .0005 and not b.get('ortho'): os.remove(os.path.join(ROOT, aus)); print(b['name'], 'ohne nennenswerte Änderung', st, flush=True); continue
+                b['datei'] = aus; b['datei_roh'] = roh; b['ortho'] = True; print(b['name'], st, flush=True)
+        json.dump(L, open(FJ, 'w'), ensure_ascii=False, indent=1); return
     if arg == ['--gemeinde']:
         namen = [b['name'] for b in L['bilder'] if b.get('art') == 'gemeinde']
         NG = neu_messen(L, NG, namen); json.dump({**json.load(open(os.path.join(ROOT, 'ort', 'neigung.json'))), 'bilder': NG}, open(os.path.join(ROOT, 'ort', 'neigung.json'), 'w'), ensure_ascii=False, indent=0)

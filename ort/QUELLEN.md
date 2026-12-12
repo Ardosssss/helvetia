@@ -305,6 +305,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Die steilen Helmflächen, 762 m², bekommen nur die Dachfarbe, kein Luftbild. Das Luftbild kommt nur auf Flächen mit Normalen-y ≥ 0,35.
   - Mit Luftbild texturiert sind oberhalb von 25 m nur 3,5 m².
   - Von oben und von der Seite liegt kein verschmierter Turmhelm auf dem Boden neben dem Turm.
+  - Seit 12.12.2026 bekommen Turmhelme oberhalb von 25 m gar kein Luftbild mehr, auch nicht die flachen Teile (`helmY` in `src/c_zone.js`), sondern die Dachfarbe.
+    - Als Turmhelm gilt ein Bau, dessen Flächen oberhalb von 25 m über Boden mehr als 5-mal so viel steile wie flache Fläche haben, mindestens 20 m² steil.
+    - Geprüft: Fläcke 1 von 4 Bauten über 25 m (Stiftskirche); Zürich-Innenstadt (1,5 km) 7 von 396, alle Kirchtürme.
+    - Hochhäuser mit flachem Dach (bis 4629 m² flach) sind nicht betroffen.
+    - Vorher/nachher an zwei Zürcher Türmen kaum ein Unterschied, keine Nebenwirkung an Nachbardächern.
 - Nachprüfung mit Kronen und gespiegelten Dachteilen: freie Kamera Chappelhof und Fläcke, 0 Seitenfehler. Fahr- und Wandprüfung (`pruefung_*_ortho_baum.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,97 m bzw. 1,37 m.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.

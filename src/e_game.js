@@ -305,6 +305,7 @@ async function boot(hot) {
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
     for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16);
     for (const [i, j] of index.lu) addImg(i * 25600, j * 25600, (i + 1) * 25600, (j + 1) * 25600, DATA + 'w/l_' + i + '_' + j + '.jpg', 1, 2, .4);
+    for (const [i, j] of index.fein || []) addImg(i * 6400, j * 6400, (i + 1) * 6400, (j + 1) * 6400, DATA + 'lb/f_' + i + '_' + j + '.jpg', 1, 2, .4).fein = true;   // Landschaft 1,56 m (pipeline/landbild_fein.py): gleiche Stufe wie w/l_, kleiner, also bevorzugt
     initPlaces(places, ortsbilder);
     await say('Lade Höhenmodell …'); await loadDEM(index.dem);
     regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);

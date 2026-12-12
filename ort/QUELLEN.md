@@ -615,7 +615,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Hochgeladen: 89 neue Landschaftskacheln (6,25 m, ganze Schweiz) und `w/index.json`, zusammen 307,6 MB, in 38 s übertragen.
   - Öffentlich per MD5 geprüft: alle 98 Kacheln und `index.json` identisch.
   - Live-Branches per Fast-Forward von a59fc1f auf ec8bb01, mit der Turmhelm-Regel.
-  - Live-Test zwischen Bern und Thun: neue Landschaft sichtbar, 0 Seitenfehler. Handy-Prüflauf vorher: 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler.
+  - Live-Test zwischen Bern und Thun: neue Landschaft sichtbar, 0 Seitenfehler.
+    - Nach 14 s lud rechts noch eine Nachbarkachel, nach 45 s war alles geladen.
+    - Schärfe im Vordergrund live wie lokal: Laplace-Varianz 109,5 gegen 109,7.
+  - Prüfläufe (`pruefung_*_landbild.json`): Handy und Desktop je 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler. Abweichung von der Achse 0,98 m bzw. 1,39 m.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

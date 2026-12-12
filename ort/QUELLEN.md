@@ -585,6 +585,8 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Öffentlicher Abruf aller 316 geprüft: MD5 identisch.
   - Live-Branches per Fast-Forward von d8092c0 auf 64d7d94. Damit ist auch die neue Kollision live.
   - Live-Test mit freier Kamera über St. Gallen, Emmen und Beromünster: die neuen Bilder `_o.jpg` geladen, 0 Seitenfehler.
+  - Prüfläufe mit diesem Stand (`pruefung_*_livegang4*.json`): Handy und Desktop je 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler.
+  - Abweichung von der Fahrbahnachse: Handy 0,95 m. Desktop im ersten Lauf 2,28 m, im zweiten Lauf 1,36 m, also Streuung der Software-Grafik.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

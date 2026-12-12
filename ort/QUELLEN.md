@@ -329,7 +329,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - 48 Orte mit 2400 px, 14 mit 3200 px, 6 mit 4000 px: gleich fein wie bisher, aber schärfer.
   - 1 Ort mit 4,8 km Bildbreite: 4096 px (1,17 m). Das alte Bild hatte 4800 px, wurde im Spiel aber ebenfalls auf 4096 px verkleinert.
   - Ein erster Durchgang mit fest 2048 px hätte die grossen Orte unschärfer gemacht (bis 2 m je Pixel). Er wurde in der Sichtprüfung bemerkt und für 66 Orte neu gerechnet.
-- **Bildversatz:** gemessen in den 6 Feldern à 300 m mit den meisten Dachkanten, in 20 cm. Es ist derselbe Kantenvergleich wie bei den Gemeindekacheln (Spieldächer über swissALTI3D).
+- **Bildversatz (erster Durchgang, überholt am 12.12.2026, siehe «Versatz je Feld»):** gemessen in den 6 Feldern à 300 m mit den meisten Dachkanten, in 20 cm. Es ist derselbe Kantenvergleich wie bei den Gemeindekacheln (Spieldächer über swissALTI3D).
   - Ein Wert gilt für den ganzen Ort, und nur wenn mindestens 3 Felder verlässlich sind und übereinstimmen (Median-Abweichung höchstens 0,07 je Achse). Sonst bleibt das Bild, wie es aufgenommen ist.
   - Korrigiert: 132 von 183 Orten. Median |k| 0,015 (Ost-West) und 0,045 (Nord-Süd), höchstens 0,105 und 0,185; ein 12 m hohes Dach rückt also um bis zu 2,2 m.
   - Nicht korrigiert: 49 Orte mit widersprüchlichen Feldern, zum Beispiel bei mehreren Flugstreifen im Bild, und 2 Orte mit Versatz null.
@@ -344,6 +344,52 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Abweichung von der Fahrbahnachse 0,85 m (Handy) und 1,37 m (Desktop); 10,2 bzw. 2,5 Bilder/s.
   - Freie Kamera über Zürich (4000 px), Ruswil und Rheinfelden: Bilder geladen, 0 Seitenfehler.
 - **Laufzeit:** etwa 5 Stunden mit 3 Prozessen, grosse Städte je etwa 10 Minuten und bis 3 GB Speicher. Abbrüche durch Verbindungsfehler (2 Orte) holt der nächste Lauf nach; er überspringt fertige Orte.
+
+### Ortsbilder: Versatz je Feld und Bäume überall (12.12.2026)
+
+- **Befund:** Ein Versatz für den ganzen Ort stimmt nicht. In Emmen zeigen die Dachkanten, je 300-m-Feld im Ortsbild selbst gemessen (1 m), einen Sägezahn quer zu den Ost-West-Flugstreifen von SWISSIMAGE:
+  - Nord-Süd-Versatz zeilenweise −0,05 / +0,05 / +0,13 / −0,10 / −0,02 / +0,10 / −0,08, längs der Zeile fast gleich.
+  - Das passt zur Aufnahme: 300 m quer zum Streifen ändern k um etwa 0,08, das entspricht rund 3700 m Flughöhe über Grund. Der Sprung zum nächsten Streifen beträgt etwa 0,23.
+  - Der bisherige Wert +0,105 war in rund der Hälfte der Felder falsch, teils mit falschem Vorzeichen.
+- **Wahl der Füllregel:** an 12 Orten geprüft. Jedes sichere Feld wurde weggelassen und aus den übrigen vorhergesagt, 168 Felder.
+
+  | Regel | Fehler Median | 90 % |
+  |---|---|---|
+  | Sichere Felder derselben Zeile (bis 3 Felder, nach Abstand gewichtet) | 0,027 | 0,05 |
+  | Ein Versatz für den ganzen Ort (bisher) | 0,06 | 0,16 |
+  | Keine Korrektur | 0,07 | 0,19 |
+  | Nachbarn quer zur Zeile (3×3) | 0,065 | 0,14 |
+
+  Mittelsichere Messungen (z ≥ 2,5, mindestens 1000 Kantenpixel) weichen von der Zeilenvorhersage im Median 0,04 ab.
+- **Regel je Feld** (`feld_k` in `pipeline/ortsbilder.py`), in dieser Reihenfolge:
+  1. Sichere eigene Messung (wie bei den Gemeindekacheln). Ausreisser werden verworfen: mehr als 0,1 neben mindestens zwei übereinstimmenden Nachbarn der Zeile.
+  2. Sichere Felder derselben Zeile.
+  3. Mittelsichere eigene Messung.
+  4. Mittelsichere Felder der Zeile.
+  5. Sonst 0.
+- **Gemessen nur an Dachkanten:** Mit Baumkronen rasteten 16 von 168 sicheren Feldern bei −0,30 bis −0,34 ein (Orte AL, AR, TH), vermutlich an den Schattenkanten der Bäume. Mit Dächern allein lag nur 1 von 106 über 0,2. Werte über 0,22 gelten als unplausibel. Angewendet wird der Versatz trotzdem auf Dächer und Bäume, denn die Schrägsicht verschiebt beide gleich.
+- **Bäume für alle Orte:** Für 72 Orte gibt es swissSURFACE3D nur als LAS-ZIP 2020, ohne COPC. Darunter sind 61 der 132 Orte, die bisher einen Versatz hatten; dort fehlte bisher jede Baumkorrektur.
+  - Neu: Höhe über Boden = swissSURFACE3D Raster (Oberflächenmodell 0,5 m, COG, auf 1 m gemittelt) minus swissALTI3D, Spielgebäude mit 2 m Rand ausgenommen.
+  - Unterschied: Das Modell ist von 2020, das Luftbild ist neuer. Gefällte oder neue Bäume liegen deshalb falsch.
+  - Bäume aus der Punktwolke: 111 Orte; aus dem Oberflächenmodell: 72 Orte.
+- **Ergebnis für alle 183 Orte** (8886 Felder):
+
+  | Quelle des Versatzes | Anteil |
+  |---|---|
+  | Sicher gemessen | 5 % |
+  | Aus der Zeile | 14 % |
+  | Mittelsicher | 21 % |
+  | Mittelsicher aus der Zeile | 30 % |
+  | Ohne Korrektur (keine Dächer messbar: Wiese, Wald, See) | 30 % |
+
+  - Die 45 bisher unkorrigierten Orte haben jetzt alle einen Versatz. Nur AP und Altwis bleiben ohne, dort sind keine Dächer messbar.
+  - Die Spanne des Nord-Süd-Versatzes je Ort liegt im Median bei 0,24.
+  - Messwerte je Feld: `pipeline/ortsbilder_messung/<ort>.json`.
+- **Sichtprüfung** mit den Umrissen der Spieldächer über vorher und nachher, je an der Stelle mit der grössten Änderung. Zürich Hauptbahnhof, Bern (2 Felder), St. Gallen (vorher unkorrigiert), Emmen, Winterthur (+0,185 → −0,18), AL, Basel:
+  - Die Dachtextur liegt jetzt im Umriss.
+  - Vorher ragten Dächer 2 bis 3 m über den Umriss, mit sichtbaren Fassadenstreifen daneben.
+  - Zwischen den Feldern gibt es keine Nähte (6 m weicher Übergang).
+- Keine schwarzen Flächen in den 183 Bildern. Zusammen 270 MB.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

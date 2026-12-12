@@ -416,6 +416,17 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
 - **Sichtprüfung:** Die deutsche Seite ist so scharf wie die Schweizer Seite, an der früheren Kante ist keine Naht zu sehen.
 - **Grenze:** Nördlich des Ausschnitts (2,4 km) gilt die allgemeine Stufe ausserhalb der Ortsbilder: Landeskacheln von 102,4 km, rund 25 m je Pixel (`w/n_*.jpg`), darunter das Landesbild mit 91 m je Pixel. Das ist gleich wie in der Schweizer Landschaft zwischen den Orten. Die Figur kommt dort nicht hin, das Spiel endet an der Landesgrenze.
 
+### Landschaft zwischen den Orten: 6,25 m für die ganze Schweiz (12.12.2026)
+
+- **Bisher:** Ausserhalb der Ortsbilder und der scharfen Strassenkacheln hatte die Landschaft 25 m je Pixel (`w/n_*.jpg`, 102,4 km). Nur der Kanton Luzern hatte 6,25 m (`w/l_*.jpg`, 9 Kacheln à 25,6 km, `nat.py` Stufe `lu14`).
+- **Neu:** `pipeline/landbild.py` erzeugt dieselbe 6,25-m-Ebene für die ganze Schweiz.
+  - Gebiet: Landesgrenze des Spiels (`BORDER` in `src/a_core.js`) plus 3 km.
+  - Ergebnis: 98 Kacheln, davon 89 neu, zusammen 324 MB.
+  - Quelle: SWISSIMAGE (© swisstopo, offene Daten) über WMTS, Zoomstufe 14, auf das Spielraster umgerechnet wie bisher.
+  - Ohne Zwischenspeicher der WMTS-Kacheln. Abgerufen: 289 Teilbilder je Kachel, 0 fehlend.
+  - `w/index.json`: Liste `lu` von 9 auf 98, sonst unverändert. Das Spiel lädt aus dieser Ebene wie bisher höchstens 3 Kacheln (Handy 1) und verkleinert sie auf dem Handy.
+- **Vergleich** zwischen Bern und Thun aus 350 m Höhe: Felder, Feldwege, Waldränder und Strassen sind jetzt zu erkennen, vorher waren sie verschwommen. 0 Seitenfehler.
+
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 
 `pipeline/strassenmoebel.py` liest den lokalen OSM-Auszug (`data/ch.osm.pbf`, ODbL) für das Gebiet der Gemeinde plus 300 m und schreibt `ort/moebel.json`. Die Lage stammt aus OSM. Form und Farbe sind genähert und folgen der üblichen Schweizer Ausführung.

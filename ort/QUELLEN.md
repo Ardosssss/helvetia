@@ -301,7 +301,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Gemeindekacheln: alle neu gerechnet. 150 sind jetzt Orthofotos; 10 kamen dazu, weil der Wald dort mehr als einen Bildpunkt verschiebt. Die Fokusbilder enthalten keinen Wald über 500 m² und bleiben gleich.
   - Sichtprüfung an 6 Kacheln (je die Stelle mit der grössten Änderung): Waldränder und Baumgruppen sitzen an der wahren Stelle. Wege und Wiese am Rand sind gespiegelt aufgefüllt. Im Nadelwald mit starkem Versatz wirken die Kronen leicht verzogen; am Boden verdecken die 3D-Bäume diese Stellen.
   - Prüfung (`pruefung_*_wald.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler. Abweichung von der Fahrbahnachse 0,89 m bzw. 1,37 m.
-- **Grenze steile Turmhelme:** Die Kirchturmspitze an der Fläcke ist zu steil für eine Umrechnung von oben: Die Höhe ändert sich auf 2 m um 20 m, und das Bild zeigt dort die Seitenflächen. Die Spitze bleibt unscharf. Der 3D-Turm des Spiels ist davon nicht betroffen.
+- **Grenze steile Turmhelme:** Die Kirchturmspitze an der Fläcke ist zu steil für eine Umrechnung von oben: Die Höhe ändert sich auf 2 m um 20 m, und das Bild zeigt dort die Seitenflächen. Die Spitze bleibt unscharf. Der 3D-Turm des Spiels ist davon nicht betroffen. Nachmessung am Turm der Stiftskirche (55 m, 12.12.2026):
+  - Die steilen Helmflächen, 762 m², bekommen nur die Dachfarbe, kein Luftbild. Das Luftbild kommt nur auf Flächen mit Normalen-y ≥ 0,35.
+  - Mit Luftbild texturiert sind oberhalb von 25 m nur 3,5 m².
+  - Von oben und von der Seite liegt kein verschmierter Turmhelm auf dem Boden neben dem Turm.
 - Nachprüfung mit Kronen und gespiegelten Dachteilen: freie Kamera Chappelhof und Fläcke, 0 Seitenfehler. Fahr- und Wandprüfung (`pruefung_*_ortho_baum.json`): Handy und Desktop je Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Fehler; Abweichung von der Fahrbahnachse 0,97 m bzw. 1,37 m.
 - **Nicht übernommen: Schatten aus dem Luftbild entfernen.**
   - Sonnenstand aus dem Bild gemessen: Schattenmaske aus dem 0,2-m-Höhenmodell, Suche über Azimut und Höhe. Bester Wert 106° / 42°.
@@ -406,6 +409,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Übergang weich auf wenigen Metern. Nur wo beide Quellen fehlen, bleibt das alte Ortsbild.
   - Gebäude auf der deutschen Seite hat das Spiel keine, deshalb gibt es dort keine Lagekorrektur.
 - **Sichtprüfung:** Die deutsche Seite ist so scharf wie die Schweizer Seite, an der früheren Kante ist keine Naht zu sehen.
+- **Grenze:** Nördlich des Ausschnitts (2,4 km) gilt die allgemeine Stufe ausserhalb der Ortsbilder: Landeskacheln von 102,4 km, rund 25 m je Pixel (`w/n_*.jpg`), darunter das Landesbild mit 91 m je Pixel. Das ist gleich wie in der Schweizer Landschaft zwischen den Orten. Die Figur kommt dort nicht hin, das Spiel endet an der Landesgrenze.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 
@@ -836,7 +840,7 @@ Wunsch: Die Figur soll nicht durch Autos und nicht in Gebäude gehen, durch Geb�
   | Gunzwil | 5 von 47 | 0 von 47 |
   | Luzern | – | 0 von 46 |
 
-  Der eine Fall auf der Fläcke steht 0,42 m vor der Wand eines hohen Hausteils unter dessen Dach, wohl unter dem Dachvorsprung.
+  Der eine Fall auf der Fläcke steht 0,42 m vor der Wand eines hohen Hausteils unter dessen Dach, 6,3 m über Boden. Nachmessung (12.12.2026, Kantenparität mit 16 Strahlen von 150 m Länge): 15 von 16 Strahlen kreuzen eine gerade Zahl von Wänden. Die Figur steht also ausserhalb jedes geschlossenen Grundrisses, unter dem Dachvorsprung. Der eine ungerade Strahl kreuzt vermutlich eine offene Linie wie einen Zaun; auch vom Startpunkt aus sind 3 von 16 Strahlen ungerade. Damit kommt die Figur auf der Fläcke in 0 von 68 Proben ins Haus.
 
 **Autos** (`src/d_ent.js`, `autoStoss`)
 - Für die Figur sind geparkte und fahrende Autos, Verkehrsautos und Busse jetzt Rechtecke aus Länge, Breite und Höhe des Modells. Bisher waren es Kreise, und Verkehrsautos hatten gar keine Kollision.

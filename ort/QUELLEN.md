@@ -840,7 +840,7 @@ Wunsch: Die Figur soll nicht durch Autos und nicht in Gebäude gehen, durch Geb�
   | Gunzwil | 5 von 47 | 0 von 47 |
   | Luzern | – | 0 von 46 |
 
-  Der eine Fall auf der Fläcke steht 0,42 m vor der Wand eines hohen Hausteils unter dessen Dach, 6,3 m über Boden. Nachmessung (12.12.2026, Kantenparität mit 16 Strahlen von 150 m Länge): 15 von 16 Strahlen kreuzen eine gerade Zahl von Wänden. Die Figur steht also ausserhalb jedes geschlossenen Grundrisses, unter dem Dachvorsprung. Der eine ungerade Strahl kreuzt vermutlich eine offene Linie wie einen Zaun; auch vom Startpunkt aus sind 3 von 16 Strahlen ungerade. Damit kommt die Figur auf der Fläcke in 0 von 68 Proben ins Haus.
+  Der eine Fall auf der Fläcke steht 0,42 m vor der Wand eines hohen Hausteils unter dessen Dach, 6,3 m über Boden. Nachmessung (12.12.2026, Kantenparität mit 16 Strahlen von 150 m Länge): 15 von 16 Strahlen kreuzen eine gerade Zahl von Wänden. Die Figur steht also ausserhalb jedes geschlossenen Grundrisses, unter dem Dachvorsprung. Der eine ungerade Strahl kreuzt vermutlich eine offene Linie wie einen Zaun; auch vom Startpunkt aus sind 3 von 16 Strahlen ungerade. Im Spiel bewegt geprüft: Von der Endlage aus rennt die Figur 4 s in 16 Richtungen und kommt in 9 Richtungen über 19 m weit, bis 23 m. In einem geschlossenen Raum wäre das nicht möglich. Damit kommt die Figur auf der Fläcke in 0 von 68 Proben ins Haus.
 
 **Autos** (`src/d_ent.js`, `autoStoss`)
 - Für die Figur sind geparkte und fahrende Autos, Verkehrsautos und Busse jetzt Rechtecke aus Länge, Breite und Höhe des Modells. Bisher waren es Kreise, und Verkehrsautos hatten gar keine Kollision.

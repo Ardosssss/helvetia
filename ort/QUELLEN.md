@@ -334,7 +334,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Korrigiert: 132 von 183 Orten. Median |k| 0,015 (Ost-West) und 0,045 (Nord-Süd), höchstens 0,105 und 0,185; ein 12 m hohes Dach rückt also um bis zu 2,2 m.
   - Nicht korrigiert: 49 Orte mit widersprüchlichen Feldern, zum Beispiel bei mehreren Flugstreifen im Bild, und 2 Orte mit Versatz null.
 - **Orthofoto:** wie bei den Fokusbildern. Dächer und Einzelbäume (Kronen 8 bis 500 m²) kommen an die wahre Stelle, verdeckter Boden wird gespiegelt aufgefüllt. Wald seit 11.12.2026 ebenfalls (siehe «Wald an der wahren Stelle»). Im Mittel waren 0,35 % des Bodens verdeckt, höchstens 4,3 % (Winterthur).
-- **Grenzlücken:** Ausserhalb der SWISSIMAGE-Abdeckung bleibt das neue Bild schwarz. Dort kommt das bisherige Ortsbild hinein, weichgezeichnet, weil es dort grob ist. Das betrifft nur Rheinfelden: Die deutsche Seite macht 11 % des Bildes aus.
+- **Grenzlücken:** Ausserhalb der SWISSIMAGE-Abdeckung bleibt das neue Bild schwarz. Das betrifft nur Rheinfelden: Die deutsche Seite macht 11 % des Bildes aus. Seit 12.12.2026 kommen dort die DOP20 Baden-Württemberg hinein (siehe unten); vorher war es das alte Ortsbild, weichgezeichnet.
 - **Spiel:** `ort/ortsbilder.json` enthält je Ort Datei, Breite, Versatz und Messwerte. `initPlaces` nimmt `z/<id>_o.jpg`, sonst das alte Bild. Die Bilder liegen unter `z/` und nicht im Repository. Zusammen sind es 276 MB, bisher 152 MB. Geladen wird je Ort wie bisher.
 - **Sichtprüfung:**
   - Vorher und nachher im Massstab 1:1 an Winterthur, Bern, Basel, Zürich, Luzern, Rheinfelden und 6 zufälligen Orten.
@@ -390,6 +390,22 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Vorher ragten Dächer 2 bis 3 m über den Umriss, mit sichtbaren Fassadenstreifen daneben.
   - Zwischen den Feldern gibt es keine Nähte (6 m weicher Übergang).
 - Keine schwarzen Flächen in den 183 Bildern. Zusammen 270 MB.
+
+### Rheinfelden: deutsche Seite aus den Orthophotos Baden-Württemberg (12.12.2026)
+
+- **Bisher:** Nördlich der Grenze im Rhein reicht SWISSIMAGE nicht hin. Dort lag das alte, grobe Ortsbild, weichgezeichnet, mit sichtbarer Kante (11 % des Bildes).
+- **Neu:** Digitale Orthophotos 20 cm Farbe des Landesamts für Geoinformation und Landentwicklung Baden-Württemberg (DOP20, «grenzscharf – Landesgrenze»).
+  - Lizenz: offene Daten, Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); so steht es in den Dienstangaben (AccessConstraints) und im INSPIRE-Metadatensatz.
+  - Quellenvermerk: «Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0», verändert (zugeschnitten, umgerechnet, Farben angeglichen). Er steht auch in der Quellenzeile des Spiels.
+  - Abruf: WMS `owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C`, Ebene `IMAGES_DOP_20_RGB`, Version 1.1.1 in EPSG:4326 (Länge vor Breite). Das Spielraster ist in Länge und Breite linear, deshalb sind keine Umrechnungsfehler zu erwarten.
+  - Anfragen über 2400 px liefert der Dienst leer. Deshalb werden 2×2 Kacheln in 0,5 m geholt und auf 1 m verkleinert. Zwischenspeicher: `data/dop_bw/`.
+  - Für diesen Host wurde die Netzwerkfreigabe der Umgebung erweitert (`owsproxy.lgl-bw.de`), mit Zustimmung.
+- **Einfügen** (`luecken` in `pipeline/ortsbilder.py`):
+  - Wo SWISSIMAGE fehlt, kommen die DOP20 hinein.
+  - Farben: je Kanal Quantile 1 bis 99 % auf der gemeinsamen Fläche an SWISSIMAGE angeglichen. SWISSIMAGE reicht ein Stück über die Grenze, die gemeinsame Fläche ist also gross.
+  - Übergang weich auf wenigen Metern. Nur wo beide Quellen fehlen, bleibt das alte Ortsbild.
+  - Gebäude auf der deutschen Seite hat das Spiel keine, deshalb gibt es dort keine Lagekorrektur.
+- **Sichtprüfung:** Die deutsche Seite ist so scharf wie die Schweizer Seite, an der früheren Kante ist keine Naht zu sehen.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

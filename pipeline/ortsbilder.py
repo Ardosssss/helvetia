@@ -183,14 +183,53 @@ def messen(fo, Hb, px, nfeld=6, g=.2):
     return K
 
 
-def luecken(Out, I, i):
-    """Ausserhalb der SWISSIMAGE-Abdeckung (Ausland an der Grenze) bleibt das Bild schwarz: dort das bisherige Ortsbild einsetzen, weicher Übergang."""
+DOP_BW = 'https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C'
+def dop_bw(x0, z0, x1, z1, W):
+    """Digitale Orthophotos 20 cm Baden-Württemberg (LGL, offene Daten, Datenlizenz Deutschland – Namensnennung 2.0, dl-de/by-2-0),
+    grenzscharf an der Landesgrenze. WMS 1.1.1 in EPSG:4326: das Spielraster ist in Länge/Breite linear, Zeilen nach Süden wie im Bild.
+    In Kacheln bis 2400 px (grössere Anfragen liefert der Dienst leer), in 0,5 m geholt und auf W×W verkleinert. RGBA, Alpha 0 ausserhalb BW.
+    Zwischenspeicher data/dop_bw/."""
+    lon0, lon1 = 8.225 + x0 / 76300, 8.225 + x1 / 76300; latN, latS = 46.81 - z0 / 111200, 46.81 - z1 / 111200
+    if lon1 < 7.5 or lon0 > 10.5 or latN < 47.5 or latS > 49.8: return None                 # nicht in Baden-Württemberg
+    import requests, io
+    ca = os.path.join(ROOT, 'data', 'dop_bw', f'{x0}_{z0}_{x1}_{z1}_{W}.png'); os.makedirs(os.path.dirname(ca), exist_ok=True)
+    if os.path.exists(ca): return np.asarray(Image.open(ca).convert('RGBA'))
+    n = max(1, int(np.ceil(2 * W / 2400))); k = int(np.ceil(2 * W / n)); A = np.zeros((n * k, n * k, 4), np.uint8)
+    for i in range(n):
+        for j in range(n):
+            bb = f'{lon0 + (lon1 - lon0) * i / n:.8f},{latN - (latN - latS) * (j + 1) / n:.8f},{lon0 + (lon1 - lon0) * (i + 1) / n:.8f},{latN - (latN - latS) * j / n:.8f}'
+            r = requests.get(DOP_BW, params=dict(SERVICE='WMS', VERSION='1.1.1', REQUEST='GetMap', LAYERS='IMAGES_DOP_20_RGB', STYLES='', SRS='EPSG:4326', BBOX=bb, WIDTH=k, HEIGHT=k, FORMAT='image/png', TRANSPARENT='TRUE'), timeout=300)
+            r.raise_for_status(); A[j * k:(j + 1) * k, i * k:(i + 1) * k] = np.asarray(Image.open(io.BytesIO(r.content)).convert('RGBA'))
+    D = np.asarray(Image.fromarray(A).resize((W, W), Image.LANCZOS)); Image.fromarray(D).save(ca); return D
+
+
+def angleichen(Q, Z, m):
+    """Farben von Q an Z angleichen (je Kanal Quantile 1..99 % auf der gemeinsamen Fläche m, stückweise linear)"""
+    if m.sum() < 5000: return Q
+    out = np.empty_like(Q, dtype=np.float32); p = np.linspace(1, 99, 50)
+    for c in range(3):
+        qa = np.percentile(Q[..., c][m], p); qz = np.percentile(Z[..., c][m], p); qa = np.maximum.accumulate(qa + np.arange(50) * 1e-3)
+        out[..., c] = np.interp(Q[..., c].astype(np.float32), qa, qz)
+    return out.clip(0, 255)
+
+
+def luecken(Out, I, i, fo=None):
+    """Ausserhalb der SWISSIMAGE-Abdeckung (Ausland an der Grenze) bleibt das Bild schwarz. Dort zuerst die Orthophotos des Nachbarlands
+    (Baden-Württemberg: DOP20 des LGL, Farben auf der Überlappung an SWISSIMAGE angeglichen), sonst das bisherige Ortsbild; weicher Übergang."""
     m = (I.max(2) < 8).astype(np.uint8)
+    if not m.any(): return Out
+    W = Out.shape[0]; F = np.zeros((W, W, 3), np.float32); hat = np.zeros((W, W), bool)
+    D = dop_bw(fo['x0'], fo['z0'], fo['x1'], fo['z1'], W) if fo else None
+    if D is not None:
+        da = D[..., 3] > 200; ov = da & (m == 0) & (cv2.erode(da.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0)   # gemeinsame Fläche, Rand weg
+        F[da] = angleichen(D[..., :3].astype(np.float32), Out.astype(np.float32), ov)[da]; hat |= da
     alt = os.path.join(ROOT, 'z', i + '.jpg')
-    if not m.any() or not os.path.exists(alt): return Out
-    W = Out.shape[0]; A = cv2.GaussianBlur(np.asarray(Image.open(alt).convert('RGB').resize((W, W), Image.LANCZOS)), (0, 0), 2.5)   # dort grob aufgelöst: Blockkanten glätten
+    if (~hat & (m > 0)).any() and os.path.exists(alt):
+        A = cv2.GaussianBlur(np.asarray(Image.open(alt).convert('RGB').resize((W, W), Image.LANCZOS)), (0, 0), 2.5).astype(np.float32)   # dort grob aufgelöst: Blockkanten glätten
+        F[~hat] = A[~hat]; hat[:] = True
+    if not hat.any(): return Out
     w = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=3).astype(np.float32), (0, 0), 2.0)[..., None]
-    return (Out * (1 - w) + A * w).clip(0, 255).astype(np.uint8)
+    return (Out * (1 - w) + F * w).clip(0, 255).astype(np.uint8)
 
 
 def feld_k(L, H, px, n):
@@ -242,7 +281,7 @@ def ort(p, alt=None):
     json.dump(K, open(os.path.join(MESS, p['id'] + '.json'), 'w'))                         # Messung je Feld (kx, kz, z, kanten) zur Nachprüfung
     ng = dict(zelle=ZELLE, k=k)
     Out, st = O.rechne(I, Hi, ng, px)
-    Out = luecken(Out, I, p['id'])
+    Out = luecken(Out, I, p['id'], fo)
     aus = f"z/{p['id']}_o.jpg"; Image.fromarray(Out).save(os.path.join(ROOT, aus), quality=85, optimize=True)
     ka = np.array(list(k.values()))
     st.update(felder=n * n, **{'felder_' + q: c for q, c in qk.items()},

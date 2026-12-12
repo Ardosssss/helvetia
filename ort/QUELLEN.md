@@ -587,6 +587,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Live-Test mit freier Kamera über St. Gallen, Emmen und Beromünster: die neuen Bilder `_o.jpg` geladen, 0 Seitenfehler.
   - Prüfläufe mit diesem Stand (`pruefung_*_livegang4*.json`): Handy und Desktop je 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler.
   - Abweichung von der Fahrbahnachse: Handy 0,95 m. Desktop im ersten Lauf 2,28 m, im zweiten Lauf 1,36 m, also Streuung der Software-Grafik.
+- Fünfter Livegang (12.12.2026, mit Freigabe):
+  - Hochgeladen: `z/RF_o.jpg`, Rheinfelden mit DOP20 Baden-Württemberg (1,8 MB). Öffentlich per MD5 geprüft.
+  - Live-Branches per Fast-Forward von 64d7d94 auf d0cb8b2. Damit ist der Quellenvermerk LGL in der Quellenzeile live.
+  - Live-Test mit freier Kamera über Rheinfelden: Bild geladen, deutsche Seite scharf, 0 Seitenfehler.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

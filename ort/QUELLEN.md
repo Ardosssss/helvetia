@@ -430,6 +430,7 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Erkannt an reinem Weiss ohne Struktur; Schnee hat Struktur und bleibt.
   - Gefüllt aus der Landesebene 25 m, sonst aus dem Landesbild 91 m, mit weichem Rand (`fuellen` in `landbild.py`). Leer bleiben höchstens 0,11 %, dort fehlt auch das alte Bild.
   - Der Wechsel der Auflösung an der Abdeckungsgrenze bleibt sichtbar.
+  - Hochgeladen mit Freigabe (12.12.2026): 13 gefüllte Kacheln (46,5 MB), öffentlich per MD5 geprüft.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

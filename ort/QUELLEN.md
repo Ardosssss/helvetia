@@ -611,6 +611,11 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Hochgeladen: `z/RF_o.jpg`, Rheinfelden mit DOP20 Baden-Württemberg (1,8 MB). Öffentlich per MD5 geprüft.
   - Live-Branches per Fast-Forward von 64d7d94 auf d0cb8b2. Damit ist der Quellenvermerk LGL in der Quellenzeile live.
   - Live-Test mit freier Kamera über Rheinfelden: Bild geladen, deutsche Seite scharf, 0 Seitenfehler.
+- Sechster Livegang (12.12.2026, mit Freigabe):
+  - Hochgeladen: 89 neue Landschaftskacheln (6,25 m, ganze Schweiz) und `w/index.json`, zusammen 307,6 MB, in 38 s übertragen.
+  - Öffentlich per MD5 geprüft: alle 98 Kacheln und `index.json` identisch.
+  - Live-Branches per Fast-Forward von a59fc1f auf ec8bb01, mit der Turmhelm-Regel.
+  - Live-Test zwischen Bern und Thun: neue Landschaft sichtbar, 0 Seitenfehler. Handy-Prüflauf vorher: 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

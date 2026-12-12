@@ -426,6 +426,10 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Ohne Zwischenspeicher der WMTS-Kacheln. Abgerufen: 289 Teilbilder je Kachel, 0 fehlend.
   - `w/index.json`: Liste `lu` von 9 auf 98, sonst unverändert. Das Spiel lädt aus dieser Ebene wie bisher höchstens 3 Kacheln (Handy 1) und verkleinert sie auf dem Handy.
 - **Vergleich** zwischen Bern und Thun aus 350 m Höhe: Felder, Feldwege, Waldränder und Strassen sind jetzt zu erkennen, vorher waren sie verschwommen. 0 Seitenfehler.
+- **Leere Stellen im Ausland:** Wo der WMTS ausserhalb der Schweiz kein Bild liefert, standen weisse Rechtecke. Gefunden in 5 Kacheln mit 0,1 bis 1,9 % der Fläche, am meisten an der Grenze zu Italien.
+  - Erkannt an reinem Weiss ohne Struktur; Schnee hat Struktur und bleibt.
+  - Gefüllt aus der Landesebene 25 m, sonst aus dem Landesbild 91 m, mit weichem Rand (`fuellen` in `landbild.py`). Leer bleiben höchstens 0,11 %, dort fehlt auch das alte Bild.
+  - Der Wechsel der Auflösung an der Abdeckungsgrenze bleibt sichtbar.
 
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 

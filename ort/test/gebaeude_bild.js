@@ -1,5 +1,6 @@
 // Gebäude im echten Spiel ansehen (Vorher/Nachher-Bilder für die Gebäudeprüfung)
 // node ort/test/gebaeude_bild.js index.html '[[x,z,blickrichtung_rad,neigung,zoom,"name"],...]' ausgabeordner
+// OHNE=lb/: Dateien unter diesem Pfad fehlen lassen (z. B. ohne Landschaft 1,56 m)
 // RDIR=/pfad: Regionsdateien r/*.b3z aus diesem Ordner statt aus r/ (z. B. Stand vor der Wandkorrektur)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), HTML = process.argv[2] || path.join(ROOT, 'index.html'), BASE = 'https://ardosssss.github.io/helvetia/';
@@ -8,7 +9,7 @@ const SICHT = JSON.parse(process.argv[3]), OUT = process.argv[4] || '.', RDIR = 
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 } }); const p = await ctx.newPage(); const W = [];
   await p.route(BASE + '**', r => { let u = new URL(r.request().url()).pathname.replace('/helvetia/', ''); if (!u) u = 'index.html';
     let f = u === 'index.html' ? HTML : path.join(ROOT, u); if (RDIR && /^r\/.*\.b3z$/.test(u)) f = path.join(RDIR, path.basename(u));
-    if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
+    if (!fs.existsSync(f) || (process.env.OHNE && u.startsWith(process.env.OHNE))) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: u.endsWith('.html') ? 'text/html' : u.endsWith('.json') ? 'application/json' : undefined }); });
   p.on('pageerror', e => W.push('PE ' + e.message));
   await p.goto(BASE + '?data=lokal', { timeout: 180000 }); await p.waitForSelector('#go:not([disabled])', { timeout: 300000 }); await p.click('#go'); await p.waitForTimeout(2000);

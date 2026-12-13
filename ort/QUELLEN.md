@@ -432,6 +432,22 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Der Wechsel der Auflösung an der Abdeckungsgrenze bleibt sichtbar.
   - Hochgeladen mit Freigabe (12.12.2026): 13 gefüllte Kacheln (46,5 MB), öffentlich per MD5 geprüft.
 
+### Landschaft zwischen den Orten: 1,56 m für die ganze Schweiz (13.12.2026)
+
+- **Neu:** `pipeline/landbild_fein.py` erzeugt eine vierte Stufe mit 1,56 m je Pixel.
+  - Kacheln von 6,4 km, 4096 Pixel. Gebiet: Landesgrenze des Spiels plus 1 km.
+  - Ergebnis: 1190 Kacheln, zusammen 3,46 GB, Ordner `lb/` im Datenspeicher.
+  - Quelle: SWISSIMAGE (© swisstopo, offene Daten) über WMTS, Zoomstufe 16, wie die 6,25-m-Stufe auf das Spielraster umgerechnet.
+  - Abgerufen: 332 520 Teilbilder, 0 fehlend.
+  - Leere Stellen im Ausland aus der 6,25-m-Stufe gefüllt. Betroffen: 18 Kacheln mit mehr als 0,1 % Fläche, höchstens 20 % (Grenze zu Italien).
+- **Hochladen:** In Paketen zu 40 Kacheln. Nach jedem Paket wurde jede Kachel öffentlich per MD5 geprüft und dann lokal gelöscht.
+- **Spiel:** Liste `fein` in `w/index.json`. Gleiche Stufe wie die 6,25-m-Kacheln; wo beide vorhanden sind, gewinnt die feinere.
+  - Geladen werden nur die nächsten Kacheln bis 4 km: Desktop 4, Handy 2.
+  - Ohne diese Grenze wollten die Geländestücke bis weit hinaus feine Kacheln, und dieselben Kacheln wurden immer wieder geladen. Probe über 80 s mit einem Ortswechsel von 6 km: vorher 26 Anfragen für 15 Kacheln, jetzt 7 Anfragen für 7 Kacheln.
+- **Prüfung:**
+  - Lokal mit den 100 Kacheln rund um Beromünster, aus dem eigenen Datenspeicher geholt.
+  - `pruefung_*_gebaeude.json`: Handy und Desktop je 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler.
+
 ## Strassenmöblierung aus OpenStreetMap (9.12.2026)
 
 `pipeline/strassenmoebel.py` liest den lokalen OSM-Auszug (`data/ch.osm.pbf`, ODbL) für das Gebiet der Gemeinde plus 300 m und schreibt `ort/moebel.json`. Die Lage stammt aus OSM. Form und Farbe sind genähert und folgen der üblichen Schweizer Ausführung.

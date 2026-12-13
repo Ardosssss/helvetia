@@ -1103,6 +1103,13 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Davon 15 438 Trinkbrunnen, 9795 Brunnen, 7138 Kirchen, 5707 Grenzsteine, 5428 Wegkreuze, 3582 Bildstöcke, 3438 Skulpturen.
 - Alte Objekte: 11 595 von 11 843 unverändert oder ergänzt. 247 IVS-Wegbegleiter sind durch dasselbe Objekt aus OSM ersetzt (gleiche Familie, weniger als 35 m entfernt; OSM ist genauer). Eine doppelte Kirche (Punkt und Gebäude) ist zusammengelegt.
 
+## Livegang 9 (13.12.2026)
+
+- Hochgeladen: 1006 Bodenkacheln `lb/` (gefüllt, 3,15 GB) und 766 Objektdateien `o/`, 1757 Dateien in 760 s.
+- Öffentliche MD5-Prüfung: 1772 von 1772 gleich.
+- Spielcode unverändert.
+- Live-Test auf GitHub Pages (Langnau, Lützelflüh mit Brunnen «Uli der Knecht», Ostermundigen): 0 Seitenfehler, 0 HTTP-Fehler. Alle angefragten Objektdateien liefern 200, auch in Regionen, die früher 404 lieferten.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

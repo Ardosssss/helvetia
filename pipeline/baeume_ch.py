@@ -7,6 +7,7 @@ spitzen als lokale Maxima (ab 3,5 m), Nadelbaum, wenn die Krone spitz ist. Unter
   der Daten). Probe Bern 2597-1194: 95 % der Bäume decken sich mit der vollen Auflösung (≤ 2 m), 6 % weniger Bäume.
 - Gebäude aus den Spielregionen (r/*.b3z und Grundrisse ohne Vermessungsdach aus r/*.json), 2 m Rand.
 - Farbprobe (nur Grünes oder Schatten, keine Kräne/Masten) aus den unveränderten Landschaftskacheln 1,56 m (data/lb_roh).
+- Zusätzlich gegen Fehlstellen: Krone mindestens 0,8 m über der Umgebung (7 m), nicht grau/weiss (Fels, Eis), unter 2350 m ü. M.
 - Regionen mit Bäumen aus trees.py (Kanton Luzern und Orte, volle Auflösung, Farbe 0,6 m) bleiben unverändert.
 Zwischenstand je Kilometerkachel in ../data/baeume/ (fortsetzbar). Ergebnis: ../r/{ix}_{iz}.trz, Index w/index.json (4. Feld).
   cd pipeline && python3 baeume_ch.py liste | probe E-N ... | lauf | schreiben"""
@@ -23,6 +24,7 @@ from geo import fetch, wx, wz, lon_of, lat_of, REG
 os.environ.setdefault('CURL_CA_BUNDLE', '/root/.ccr/ca-bundle.crt')
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_HTTP_MULTIRANGE='YES', GDAL_HTTP_MERGE_CONSECUTIVE_RANGES='YES', GDAL_HTTP_MAX_RETRY='4', GDAL_HTTP_RETRY_DELAY='2')
 D = '../data/'; OUT = D + 'baeume/'; LISTE = D + 'baeume_kacheln.json'; CH = 400; CAP = 2400
+BAUMGRENZE = 2350                                                                             # m ü. M.; darüber nur vereinzelte Lärchen/Arven
 TO84 = Transformer.from_crs(2056, 4326, always_xy=True); TO95 = Transformer.from_crs(4326, 2056, always_xy=True)
 
 
@@ -134,12 +136,15 @@ def kachel(key, T):
                     for q in px: cv2.fillConvexPoly(M, q, 1, shift=2)
     nd[ndimage.maximum_filter(M, 5) > 0] = 0
     sm = ndimage.gaussian_filter(nd, 1.0); mean5 = ndimage.uniform_filter(nd, 5); pk = ndimage.maximum_filter(nd, 3)
-    cand = (sm == ndimage.maximum_filter(sm, size=5)) & (sm >= 3.5) & (pk < 55) & (mean5 > .45 * pk)
+    relief = sm - ndimage.minimum_filter(sm, size=7)                                          # Krone hebt sich ab (flache Fehlstellen: Gletscher, Seen, Lücken im Geländemodell)
+    cand = (sm == ndimage.maximum_filter(sm, size=5)) & (sm >= 3.5) & (pk < 55) & (mean5 > .45 * pk) & (relief > .8) & (dtm1 < BAUMGRENZE)
     ys, xs = np.nonzero(cand)
     if len(ys):
         E = e * 1000 + xs + .5; N = n * 1000 + 1000 - ys - .5; lon, lat = TO84.transform(E, N); X = wx(np.asarray(lon)); Z = wz(np.asarray(lat))
         c = farbe(X, Z); r_, g_, b_ = c[:, 0].astype(int), c[:, 1].astype(int), c[:, 2].astype(int)
-        ok = (r_ < 0) | ((g_ >= r_ * .98) & (g_ >= b_)) | (r_ + g_ + b_ < 230)                     # nur Grünes oder Schatten
+        mx = np.maximum(np.maximum(r_, g_), b_); mn = np.minimum(np.minimum(r_, g_), b_)
+        grau = (mx - mn < 14) & (r_ + g_ + b_ > 260)                                              # Fels, Eis, Schnee, Beton
+        ok = (r_ < 0) | ((((g_ >= r_ * .98) & (g_ >= b_)) | (r_ + g_ + b_ < 230)) & ~grau)        # nur Grünes oder Schatten
         h = pk[ys, xs]; fir = (mean5[ys, xs] < .78 * h) & (h > 6)
         X, Z, h, fir = X[ok], Z[ok], h[ok], fir[ok]
     else: X = Z = h = np.zeros(0); fir = np.zeros(0, bool)

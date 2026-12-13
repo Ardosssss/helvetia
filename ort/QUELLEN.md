@@ -1103,6 +1103,40 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Davon 15 438 Trinkbrunnen, 9795 Brunnen, 7138 Kirchen, 5707 Grenzsteine, 5428 Wegkreuze, 3582 Bildstöcke, 3438 Skulpturen.
 - Alte Objekte: 11 595 von 11 843 unverändert oder ergänzt. 247 IVS-Wegbegleiter sind durch dasselbe Objekt aus OSM ersetzt (gleiche Familie, weniger als 35 m entfernt; OSM ist genauer). Eine doppelte Kirche (Punkt und Gebäude) ist zusammengelegt.
 
+## Genaue Landesgrenze (13.12.2026, noch nicht live)
+
+**Bisher:** `BORDER` in `src/a_core.js` hatte 145 Punkte und war etwa 2 km genau.
+- 539 km² Schweiz lagen ausserhalb, darunter der Klettgau und Ramsen (SH), Teile von Rheinfelden und Möhlin sowie Les Brenets. Dort lagen 14 203 GWR-Gebäude, wohin die Figur nicht gehen konnte.
+- 1074 km² Ausland lagen innerhalb, etwa Teile von Konstanz und Lörrach.
+
+**Neu** (`pipeline/grenze_genau.py`):
+- Quelle: äusserer Ring des Landesgebiets aus swissBOUNDARIES3D 1.5 (swisstopo, offene Daten), vereinfacht auf 40 m: 4738 Punkte, Länge und Breite auf 4 Nachkommastellen.
+- Abweichung der Fläche: 0,2 km². Ausserhalb liegen nur noch 49 GWR-Punkte.
+- Die Enklaven Büsingen und Campione bleiben innerhalb (ein Ring).
+- Prüfung im Spiel (`insideCH`): Kanten je 1-km-Band, 0,25 µs je Aufruf.
+- Alle 183 Orte liegen innerhalb.
+- Proben: Wilchingen, Ramsen, Rheinfelden und Campione liegen innerhalb; Konstanz, Lörrach und Annecy ausserhalb.
+
+**Daten für die neuen Grenzgebiete:**
+- Gebäudeabdeckung = bisherige Abdeckung plus genaue Grenze plus 500 m: 43 111 km², 772 Regionen (6 neu).
+- Gebäude in Grenznähe im Ausland bleiben, damit man sie von der Grenze aus sieht.
+- 144 Regionen neu gebaut (`ganze_schweiz.py`, 3 Pakete, 14 Minuten, 0 Fehler). Danach die Wandkorrektur: 82 991 von 217 162 Gebäuden geändert.
+- Landesstrassen (`n/`): Keine Datei mehr nötig, die Regionen decken jetzt alle Strassen aus dem Schweizer OSM-Auszug ab (`nat` leer).
+- 20 neue Landschaftskacheln 1,56 m (WMTS) für die Gebiete ausserhalb der alten Grenze. 385 Bodenkacheln neu gefüllt.
+- Kleinobjekte neu: 63 837 in 772 Dateien.
+
+**Prüfung (lokal, Software-Grafik):**
+- Wilchingen und Ramsen mit ganzen Dörfern.
+- Regression, Seitenfehler jeweils 0:
+
+  | | Handy | Desktop |
+  |---|---|---|
+  | Fahrten | 2/2 | 2/2 |
+  | Kollisionen | 0 | 0 |
+  | Abweichung von der Achse | 0,94 m | 1,88 m |
+  | Prüfwände | 9/9 | 9/9 |
+  | Doppelte Geometrie | 0 | 0 |
+
 ## Livegang 9 (13.12.2026)
 
 - Hochgeladen: 1006 Bodenkacheln `lb/` (gefüllt, 3,15 GB) und 766 Objektdateien `o/`, 1757 Dateien in 760 s.

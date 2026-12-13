@@ -10,10 +10,11 @@ fanden 434 von 441 Feldern keine Kanten; der Versatz ist hier höchstens etwa ei
 
 Die unveränderten Kacheln bleiben in data/lb_roh/ für die Dachfarben (regions.lb156). Herkunft: R2, solange dort die
 Originale liegen (MD5 wie in data/fein_fertig.json), sonst neu aus dem WMTS (landbild_fein.erzeugen).
-Gebäude aus r/*.b3z (Dreiecke der Dachflächen, je Gebäude die höchste Höhe über Gelände; unter 0,8 m nicht).
+Gebäude aus r/*.b3z (Dreiecke der Dachflächen, je Gebäude die höchste Höhe über Gelände; unter 0,8 m nicht) und die
+Gebäude ohne Vermessungsdach aus r/*.json (Grundriss, ohne schwebende Teile).
 
   cd pipeline && python3 landbild_ortho.py <i_j,...|alle> [--aus ORDNER]   (Standard ../lb/, Bilanz ../data/lb_ortho.json)"""
-import os, sys, json, math, zlib, time, hashlib, subprocess
+import os, sys, json, math, zlib, time, hashlib, subprocess, shutil
 import numpy as np, cv2
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
@@ -60,6 +61,11 @@ def gebaeude(ix, iz):
                     h = by + float(V[:, 1].max()) - gr
                     if h > .8: out.append((np.c_[bx + V[:, 0], bz + V[:, 2]][T], h))
                 q = t0 + nT * 3 + nE * 2 + nI * 2
+    pj = os.path.join(ROOT, 'r', f'{ix}_{iz}.json')                                           # Gebäude ohne Vermessungsdach (nur Grundriss)
+    if os.path.exists(pj):
+        for b in json.load(open(pj)).get('bld', []):
+            h, base = b[0] / 10, b[3] / 10
+            if h > .8 and base == 0 and len(b) >= 11: out.append((np.asarray(b[5:], np.float64).reshape(-1, 2) / 10 + [ix * REG, iz * REG], h))
     if len(_cache) > 12: _cache.clear()
     _cache[k] = out; return out
 
@@ -71,6 +77,7 @@ def hoehen(i, j, W):
             for tri, h in gebaeude(ix, iz):
                 if tri[..., 0].max() < x0 or tri[..., 0].min() > x0 + S or tri[..., 1].max() < z0 or tri[..., 1].min() > z0 + S: continue
                 pts = np.round((tri - [x0, z0]) / px * 4).astype(np.int32)                 # 2 Bit Unterpixel
+                if pts.ndim == 2: cv2.fillPoly(Hb, [pts], float(h), lineType=cv2.LINE_8, shift=2); continue    # Grundriss (Vieleck)
                 for t in pts: cv2.fillConvexPoly(Hb, t, float(h), lineType=cv2.LINE_8, shift=2)
     return Hb
 
@@ -98,7 +105,7 @@ def kachel(i, j, aus, rand=2):
     I = np.asarray(Image.open(src).convert('RGB')); W = I.shape[0]
     Hb = hoehen(i, j, W); B = Hb > 0
     if B.mean() < 1e-4:
-        speichern(I, aus, i, j); return dict(kachel=f'{i}_{j}', gebaeude=0, s=round(time.time() - t))
+        shutil.copy(src, os.path.join(aus, f'f_{i}_{j}.jpg')); return dict(kachel=f'{i}_{j}', gebaeude=0, s=round(time.time() - t))
     m = cv2.dilate(B.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rand + 1, 2 * rand + 1))) > 0
     F = fuellen(I, m)
     a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8)[..., None]                         # weicher Übergang am Rand

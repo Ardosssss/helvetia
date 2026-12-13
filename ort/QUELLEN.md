@@ -1067,6 +1067,15 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   | Fläcke | 589 Aufrufe, 0,44 Mio. Dreiecke, 4,0 Bilder/s | 158 Aufrufe, 0,19 Mio. Dreiecke, 12,0 Bilder/s |
 
 
+## Kleinobjekte für die ganze Schweiz (13.12.2026)
+
+**Bisher:** Brunnen, Wegkreuze, Bildstöcke, Denkmäler, Kirchen (Glockenstandorte) usw. nur in den 136 alten Regionen (`o/*.json`, 11 843 Objekte). Die übrigen 630 Regionen fragten `o/…json` vergeblich an (404, vom Spiel abgefangen).
+
+**Neu:** `pipeline/objekte.py` mit der Abdeckung ganze Schweiz neu gerechnet (gleiche Regeln, OSM-Auszug vom 21.11.2026, IVS-Wegbegleiter ASTRA, gepflegte Angaben aus `stil/objekte`).
+- 63 364 Objekte in 716 Regionen, eine Datei für jede der 766 Regionen (leere Liste, wo nichts steht), 5,1 MB.
+- Davon 15 438 Trinkbrunnen, 9795 Brunnen, 7138 Kirchen, 5707 Grenzsteine, 5428 Wegkreuze, 3582 Bildstöcke, 3438 Skulpturen.
+- Alte Objekte: 11 595 von 11 843 unverändert oder ergänzt. 247 IVS-Wegbegleiter sind durch dasselbe Objekt aus OSM ersetzt (gleiche Familie, weniger als 35 m entfernt; OSM ist genauer). Eine doppelte Kirche (Punkt und Gebäude) ist zusammengelegt.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

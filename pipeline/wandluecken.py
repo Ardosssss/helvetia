@@ -184,15 +184,17 @@ def flicken(U, p, ort=False):
 
 
 def region(ix, iz, schreiben, B, ortp=frozenset()):
-    dr, U = lesen(ix, iz); teile = []; neu_dr = []; off = 0; remap = {}
+    dr, U = lesen(ix, iz); teile = []; neu_dr = []; off = 0; remap = {}; gesehen = set(); B.setdefault('gleich_entfernt', 0)
     for c in dr:
         p = int(c[2]); stueck = []
         for _ in range(int(c[1])):
-            pe = gebaeude(U, p)[-1]; rec, z = flicken(U, p, p in ortp); B['n'] += 1; B['luecke_m'] += z['luecke']; B['doppelt_m'] += z['doppelt']; B['geschuetzt'] += z['geschuetzt']
+            pe = gebaeude(U, p)[-1]; key = U[p:pe].tobytes()
+            if key in gesehen and p not in ortp: B['gleich_entfernt'] += 1; p = pe; continue      # dasselbe Gebäude zweimal (flimmert): nur einmal behalten
+            gesehen.add(key); rec, z = flicken(U, p, p in ortp); B['n'] += 1; B['luecke_m'] += z['luecke']; B['doppelt_m'] += z['doppelt']; B['geschuetzt'] += z['geschuetzt']
             if rec is None: rec = U[p:pe]
             else: B['geaendert'] += 1
             remap[p] = off + sum(len(r) for r in stueck); stueck.append(rec); p = pe
-        n = sum(len(r) for r in stueck); neu_dr.append([int(c[0]), int(c[1]), off, n]); off += n; teile += stueck
+        n = sum(len(r) for r in stueck); neu_dr.append([int(c[0]), len(stueck), off, n]); off += n; teile += stueck
     if schreiben:
         pay = np.concatenate(teile).astype(np.uint16); hd = np.array([0x31443342, len(neu_dr)] + [v for d in neu_dr for v in d], np.uint32)
         open(os.path.join(ROOT, 'r', f'{ix}_{iz}.b3z'), 'wb').write(zlib.compress(hd.tobytes() + pay.tobytes(), 9))
@@ -200,7 +202,7 @@ def region(ix, iz, schreiben, B, ortp=frozenset()):
 
 
 def _arbeit(a):
-    f, schreiben, ortp = a; ix, iz = map(int, f.split('_')); B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0)
+    f, schreiben, ortp = a; ix, iz = map(int, f.split('_')); B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0, gleich_entfernt=0)
     return f, region(ix, iz, schreiben, B, ortp), B
 
 
@@ -208,7 +210,7 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     schreiben = '--schreiben' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
     files = [a for a in args[0].split(',')] if args else sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'r')) if f.endswith('.b3z'))
-    B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0); remaps = {}; je = {}
+    B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0, gleich_entfernt=0); remaps = {}; je = {}
     op = os.path.join(ROOT, 'ort', 'beromuenster.json'); O = json.load(open(op, encoding='utf-8')); ortp = {rk: frozenset(h[0] for h in lst) for rk, lst in O['haeuser'].items()}
     with ProcessPoolExecutor(max(1, min(4, os.cpu_count() or 1))) as ex:
         for k, (f, rm, b) in enumerate(ex.map(_arbeit, [(f, schreiben, ortp.get(f, frozenset())) for f in files])):

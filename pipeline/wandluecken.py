@@ -104,7 +104,7 @@ def flicken(U, p, ort=False):
     1) Lücken: Umriss-Stücke von Dachkanten, deren Mitte nicht am Umriss liegt, als Aussenwände anhängen.
     2) Doppelte Aussenwände (gleiche Stelle, gleiche Richtung): die tiefere bzw. spätere wird um das überdeckte Stück gekürzt
        (Kantennummer bleibt; ganz überdeckt = Länge 0, das Spiel lässt sie weg). Nicht bei geplanten Beromünster-Häusern."""
-    fl = int(U[p] >> 8); nV, nT, nE, nI, v0, t0, e0, i0, pe = gebaeude(U, p); Z = dict(luecke=0.0, doppelt=0.0)
+    fl = int(U[p] >> 8); nV, nT, nE, nI, v0, t0, e0, i0, pe = gebaeude(U, p); Z = dict(luecke=0.0, doppelt=0.0, geschuetzt=0)
     if fl & 1 or nT == 0 or nE == 0: return None, Z
     R = U[v0:t0].reshape(-1, 3).astype(np.float64); T = U[t0:e0].reshape(-1, 3); E = [tuple(map(int, e)) for e in U[e0:i0].reshape(-1, 2)]; I = U[i0:pe].reshape(-1, 2)
     VV = [r for r in R]                                                                         # Eckpunkte (×10, örtlich); neue hinten anhängen
@@ -114,18 +114,34 @@ def flicken(U, p, ort=False):
         if t > 1 - 1e-6: return b
         VV.append(np.round(VV[a] + (VV[b] - VV[a]) * t)); return len(VV) - 1
     cnt = Counter(); dritte = {}
-    for t in T:
+    for ti, t in enumerate(T):
         for k in range(3):
-            a, b, c = int(t[k]), int(t[(k + 1) % 3]), int(t[(k + 2) % 3]); key = (min(a, b), max(a, b)); cnt[key] += 1; dritte[key] = c
+            a, b, c = int(t[k]), int(t[(k + 1) % 3]), int(t[(k + 2) % 3]); key = (min(a, b), max(a, b)); cnt[key] += 1; dritte[key] = (c, ti)
     rand_e = [e for e, n in cnt.items() if n == 1]; V = R / 10.0; innen = {(int(a), int(b)): k for k, (a, b) in enumerate(I)}; ersetzI = {}; neuE = []
     try: rand, fp = umriss(V, T) if rand_e else (None, None)
     except Exception: rand = None
+    # Schutz vor fehlerhaften Rohdaten (z. B. Genf, aus FileGDB): Dreiecke, die sich stark überdecken oder als Spitzen
+    # weit hinausragen. Dort keine Wände ergänzen (sonst stehen Wandflossen unter den Fehlern). Saubere Dächer: Summe der
+    # Dreiecksflächen ≈ Grundfläche (Median 1,00); fehlerhafte: Genf bei 34 % der Gebäude über 1,3.
+    tri = shapely.polygons(V[T][:, :, [0, 2]]) if rand is not None else None
+    q_ = shapely.area(tri).sum() / fp.area if rand is not None else 0; pruefen = q_ > 1.05             # nur bei überlappenden Dreiecken einzeln prüfen
+    if q_ > 1.2: rand = None; Z['geschuetzt'] = 1
+    baum = shapely.STRtree(tri) if rand is not None else None
+    def ueberdeckt(ti):
+        A0 = shapely.area(tri[ti])
+        if A0 < 1e-6: return 1.0
+        q = [int(j) for j in baum.query(tri[ti]) if int(j) != ti]
+        return min(1.0, sum(shapely.area(shapely.intersection(tri[ti], tri[j])) for j in q) / A0) if q else 0.0
+    def spitz(ti):
+        P = V[T[ti]][:, [0, 2]]; L = max(np.hypot(*(P[k] - P[(k + 1) % 3])) for k in range(3)); return L > 0 and 2 * shapely.area(tri[ti]) / (L * L) < .02
     if rand is not None:
         for a, b in rand_e:
             if shapely.distance(fp.boundary, shapely.Point((V[a, 0] + V[b, 0]) / 2, (V[a, 2] + V[b, 2]) / 2)) < TOL: continue   # schon Aussenwand (Regel von regions.py)
             an, rest = stuecke((V[a, 0], V[a, 2]), (V[b, 0], V[b, 2]), rand)
             if not an: continue
-            c = dritte[(a, b)]; dx, dz = V[b, 0] - V[a, 0], V[b, 2] - V[a, 2]; L = math.hypot(dx, dz)
+            c, ti = dritte[(a, b)]
+            if pruefen and (spitz(ti) or ueberdeckt(ti) > .5): continue                       # Spitze oder Dreieck grösstenteils unter anderen
+            dx, dz = V[b, 0] - V[a, 0], V[b, 2] - V[a, 2]; L = math.hypot(dx, dz)
             if (V[c, 0] - V[a, 0]) * -dz + (V[c, 2] - V[a, 2]) * dx > 0: a, b = b, a; an = [(1 - s1, 1 - s0) for s0, s1 in an][::-1]; rest = [(1 - s1, 1 - s0) for s0, s1 in rest][::-1]   # Normale (-dz, dx) zeigt vom Dach weg
             for s0, s1 in ohne(an, bedeckt(m(a), m(b), [(m(x), m(y)) for x, y in E + neuE]), L, MINL):
                 neuE.append((punkt(a, b, s0), punkt(a, b, s1))); Z['luecke'] += (s1 - s0) * L
@@ -172,7 +188,7 @@ def region(ix, iz, schreiben, B, ortp=frozenset()):
     for c in dr:
         p = int(c[2]); stueck = []
         for _ in range(int(c[1])):
-            pe = gebaeude(U, p)[-1]; rec, z = flicken(U, p, p in ortp); B['n'] += 1; B['luecke_m'] += z['luecke']; B['doppelt_m'] += z['doppelt']
+            pe = gebaeude(U, p)[-1]; rec, z = flicken(U, p, p in ortp); B['n'] += 1; B['luecke_m'] += z['luecke']; B['doppelt_m'] += z['doppelt']; B['geschuetzt'] += z['geschuetzt']
             if rec is None: rec = U[p:pe]
             else: B['geaendert'] += 1
             remap[p] = off + sum(len(r) for r in stueck); stueck.append(rec); p = pe
@@ -184,7 +200,7 @@ def region(ix, iz, schreiben, B, ortp=frozenset()):
 
 
 def _arbeit(a):
-    f, schreiben, ortp = a; ix, iz = map(int, f.split('_')); B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0)
+    f, schreiben, ortp = a; ix, iz = map(int, f.split('_')); B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0)
     return f, region(ix, iz, schreiben, B, ortp), B
 
 
@@ -192,13 +208,13 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     schreiben = '--schreiben' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
     files = [a for a in args[0].split(',')] if args else sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'r')) if f.endswith('.b3z'))
-    B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0); remaps = {}; je = {}
+    B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0); remaps = {}; je = {}
     op = os.path.join(ROOT, 'ort', 'beromuenster.json'); O = json.load(open(op, encoding='utf-8')); ortp = {rk: frozenset(h[0] for h in lst) for rk, lst in O['haeuser'].items()}
     with ProcessPoolExecutor(max(1, min(4, os.cpu_count() or 1))) as ex:
         for k, (f, rm, b) in enumerate(ex.map(_arbeit, [(f, schreiben, ortp.get(f, frozenset())) for f in files])):
             remaps[f] = rm; je[f] = b
             for x in B: B[x] += b[x]
-            print(k + 1, len(files), f, b['n'], b['geaendert'], round(b['luecke_m']), round(b['doppelt_m']), flush=True)
+            print(k + 1, len(files), f, b['n'], b['geaendert'], round(b['luecke_m']), round(b['doppelt_m']), b['geschuetzt'], flush=True)
     if schreiben:
         fehl = 0
         for rk, lst in O['haeuser'].items():

@@ -8,6 +8,8 @@ spitzen als lokale Maxima (ab 3,5 m), Nadelbaum, wenn die Krone spitz ist. Unter
 - Gebäude aus den Spielregionen (r/*.b3z und Grundrisse ohne Vermessungsdach aus r/*.json), 2 m Rand.
 - Farbprobe (nur Grünes oder Schatten, keine Kräne/Masten) aus den unveränderten Landschaftskacheln 1,56 m (data/lb_roh).
 - Zusätzlich gegen Fehlstellen: Krone mindestens 0,8 m über der Umgebung (7 m), nicht grau/weiss (Fels, Eis), unter 2350 m ü. M.
+- Nadel/Laub nach dem Waldmischungsgrad LFI (BAFU, 10 m, Laubbaumanteil): die Kronenform-Regel erkennt in dichten Beständen
+  kaum Nadelbäume (Vallée de Joux: 4 % statt rund 90 %). Gilt auch für die Bäume aus trees.py (mischung_alt).
 - Regionen mit Bäumen aus trees.py (Kanton Luzern und Orte, volle Auflösung, Farbe 0,6 m) bleiben unverändert.
 Zwischenstand je Kilometerkachel in ../data/baeume/ (fortsetzbar). Ergebnis: ../r/{ix}_{iz}.trz, Index w/index.json (4. Feld).
   cd pipeline && python3 baeume_ch.py liste | probe E-N ... | lauf | schreiben"""
@@ -29,7 +31,9 @@ TO84 = Transformer.from_crs(2056, 4326, always_xy=True); TO95 = Transformer.from
 
 
 def ziel_regionen():
-    regs = {tuple(r) for r in json.load(open(D + 'regions.json'))}
+    """Regionen ohne Bäume aus trees.py (deren Dateien sind in data/trz_vor_mischung gesichert)"""
+    regs = {tuple(r) for r in json.load(open(D + 'regions.json'))}; alt = D + 'trz_vor_mischung/'
+    if os.path.isdir(alt): return regs - {tuple(map(int, f[:-4].split('_'))) for f in os.listdir(alt) if f.endswith('.trz')}
     return {r for r in regs if not os.path.exists(f'../r/{r[0]}_{r[1]}.trz')}
 
 
@@ -114,13 +118,31 @@ def lesen(url, overview=None, tries=4):
             time.sleep(2 + 3 * t)
 
 
+def raster_km(url, e, n, px):
+    """Randkachel (an der Landesgrenze beschnitten, teils ohne Übersicht): auf das volle Kilometerraster mit px Metern legen, Rest -9999"""
+    import rasterio
+    from rasterio.enums import Resampling
+    N = int(1000 / px); out = np.full((N, N), -9999, np.float32)
+    with rasterio.open('/vsicurl/' + url) as r:
+        l, b_, rr, t = r.bounds; w, h = int(round((rr - l) / px)), int(round((t - b_) / px))
+        if w < 1 or h < 1: return out
+        a = r.read(1, out_shape=(h, w), resampling=Resampling.average).astype(np.float32)
+    c0, r0 = int(round((l - e * 1000) / px)), int(round((n * 1000 + 1000 - t) / px))
+    ys, xs = slice(max(0, r0), min(N, r0 + h)), slice(max(0, c0), min(N, c0 + w))
+    out[ys, xs] = a[ys.start - r0:ys.stop - r0, xs.start - c0:xs.stop - c0]; return out
+
+
 def kachel(key, T):
     f = OUT + key + '.npz'
     if os.path.exists(f): return key, 'da'
     e, n = map(int, key.split('-'))
-    try: dsm = lesen(T['dsm'], 0); dtm = lesen(T['dtm'])
+    try:
+        try: dsm = lesen(T['dsm'], 0)
+        except Exception: dsm = raster_km(T['dsm'], e, n, 1)
+        if dsm.shape != (1000, 1000): dsm = raster_km(T['dsm'], e, n, 1)
+        dtm = lesen(T['dtm'])
+        if dtm.shape != (500, 500): dtm = raster_km(T['dtm'], e, n, 2)
     except Exception as ex: return key, 'Fehler ' + str(ex)[:120]
-    if dsm.shape != (1000, 1000) or dtm.shape != (500, 500): return key, f'Form {dsm.shape} {dtm.shape}'
     bad = dtm < -500; dtm[bad] = np.nan
     dtm1 = cv2.resize(dtm, (1000, 1000), interpolation=cv2.INTER_LINEAR)
     nd = dsm - dtm1; nd[(dsm < -500) | ~np.isfinite(nd)] = 0
@@ -168,26 +190,76 @@ def lauf():
     if fehl: print('Fehler', fehl[:10], flush=True); json.dump(fehl, open(D + 'baeume_fehler.json', 'w'))
 
 
+MISCH = D + 'wald/waldmischungsgrad_2056.tif'                                                 # Waldmischungsgrad LFI (BAFU, Sentinel-1/2, 10 m, Laubbaumanteil 0-100 %)
+
+
+def laubanteil(X, Z):
+    """Laubbaumanteil (0-1) am Ort jedes Baums (Spielkoordinaten); NaN ausserhalb des Rasters"""
+    import rasterio
+    with rasterio.open(MISCH) as r:
+        A = r.read(1); tr = r.transform
+    out = np.full(len(X), np.nan, np.float32)
+    for s0 in range(0, len(X), 5_000_000):
+        x, z = X[s0:s0 + 5_000_000], Z[s0:s0 + 5_000_000]; E, N = TO95.transform(lon_of(x), lat_of(z))
+        c = np.floor((np.asarray(E) - tr.c) / tr.a).astype(np.int64); r_ = np.floor((np.asarray(N) - tr.f) / tr.e).astype(np.int64)
+        ok = (c >= 0) & (c < A.shape[1]) & (r_ >= 0) & (r_ < A.shape[0]); v = np.full(len(x), -128, np.int16); v[ok] = A[r_[ok], c[ok]]
+        out[s0:s0 + len(x)] = np.where(v >= 0, v / 100.0, np.nan)
+    return out
+
+
+def nadel(X, Z, fir_alt, seed=11):
+    """Nadel/Laub nach dem Waldmischungsgrad: Nadelbaum mit Wahrscheinlichkeit 1 - Laubanteil; ohne Wert bleibt die Kronenform-Regel"""
+    p = laubanteil(X, Z); u = np.random.default_rng(seed).random(len(X))
+    return np.where(np.isnan(p), fir_alt, u >= p)
+
+
+def mischung_alt():
+    """Bäume aus trees.py (136 Regionen): Nadel/Laub nach dem Waldmischungsgrad, Kronenradius entsprechend (Verbreiterung im dichten Wald bleibt)"""
+    for g in sorted(glob.glob(D + 'trz_vor_mischung/*.trz')):                                    # aus der Sicherung lesen, nach r/ schreiben (wiederholbar)
+        f = '../r/' + os.path.basename(g); ix, iz = map(int, os.path.basename(f)[:-4].split('_')); raw = zlib.decompress(open(g, 'rb').read())
+        hd = np.frombuffer(raw, '<u4', 2); nC = int(hd[1]); dr = np.frombuffer(raw, '<u4', nC * 4, 8).reshape(nC, 4).copy(); U = np.frombuffer(raw, '<u2', offset=8 + nC * 16).astype(np.int64).copy()
+        x = np.empty(len(U) // 3); z = np.empty(len(U) // 3)
+        for ci_cj, n, off, _ in dr:
+            ci, cj = int(ci_cj) & 255, int(ci_cj) >> 8; k = slice(int(off) // 3, int(off) // 3 + int(n))
+            x[k] = ix * REG + ci * CH + U[int(off)::3][:int(n)] / 4; z[k] = iz * REG + cj * CH + U[int(off) + 1::3][:int(n)] / 4
+        w = U[2::3]; h = (w & 255) / 4; r = ((w >> 8) & 63) / 4; f_alt = (w >> 14) & 1
+        base = lambda hh, ff: np.where(ff, np.clip(.7 + .13 * hh, 1.2, 4.0), np.clip(.9 + .22 * hh, 1.6, 7.5))
+        grow = np.clip(r / base(h, f_alt.astype(bool)), 1.0, 1.6); f_neu = nadel(x, z, f_alt.astype(bool), seed=(ix + 500) * 1000 + iz + 500)
+        r_neu = base(h, f_neu) * grow
+        U[2::3] = np.minimum(255, np.round(h * 4).astype(int)) | (np.minimum(63, np.round(r_neu * 4).astype(int)) << 8) | (f_neu.astype(int) << 14)
+        open(f, 'wb').write(zlib.compress(np.array([0x31455254, nC], '<u4').tobytes() + dr.astype('<u4').tobytes() + U.astype('<u2').tobytes(), 9))
+        print(os.path.basename(f), len(h), 'Nadel', round(float(f_alt.mean()), 2), '->', round(float(f_neu.mean()), 2), flush=True)
+
+
 def schreiben():
-    Z = ziel_regionen(); trees = {}
-    for f in glob.glob(OUT + '*.npz'):
+    """Je Region eine .trz wie trees.py (400-m-Teile, höchstens CAP Bäume je Teil); alles mit Arrays (rund 90 Mio. Bäume)."""
+    Z = ziel_regionen(); xs, zs, hs, fs = [], [], [], []
+    for f in sorted(glob.glob(OUT + '*.npz')):
         a = np.load(f)
-        for x, z, h, fir in zip(a['x'], a['z'], a['h'], a['fir']):
-            k = (math.floor(x / REG), math.floor(z / REG))
-            if k in Z: trees.setdefault(k, []).append((float(x), float(z), float(h), bool(fir)))
-    rnd = random.Random(7); tot = 0; regs = set(); groesse = 0
-    for (ix, iz), L in sorted(trees.items()):
-        ch = {}
-        for x, z, h, fir in L: ch.setdefault((min(19, int((x - ix * REG) // CH)), min(19, int((z - iz * REG) // CH))), []).append((x, z, h, fir))
-        hd = [0x31455254, len(ch)]; pay = []; off = 0
-        for (ci, cj), C in sorted(ch.items()):
-            rnd.shuffle(C); grow = 1.0
-            if len(C) > CAP: grow = min(1.6, math.sqrt(len(C) / CAP)); C = C[:CAP]                  # dichter Wald: weniger, dafür breitere Kronen (wie trees.py)
-            for x, z, h, fir in C:
-                r = (min(4.0, max(1.2, .7 + .13 * h)) if fir else min(7.5, max(1.6, .9 + .22 * h))) * grow
-                pay += [min(1599, int((x - ix * REG - ci * CH) * 4)), min(1599, int((z - iz * REG - cj * CH) * 4)), min(255, round(h * 4)) | min(63, round(r * 4)) << 8 | (1 if fir else 0) << 14]
-            hd += [ci | cj << 8, len(C), off, 0]; off += len(C) * 3; tot += len(C)
-        b = zlib.compress(np.array(hd, dtype='<u4').tobytes() + np.array(pay, dtype='<u2').tobytes(), 9); open(f'../r/{ix}_{iz}.trz', 'wb').write(b); regs.add((ix, iz)); groesse += len(b)
+        if len(a['x']): xs.append(a['x'].astype(np.float64)); zs.append(a['z'].astype(np.float64)); hs.append(a['h'].astype(np.float32)); fs.append(a['fir'].astype(bool))
+    X = np.concatenate(xs); Zc = np.concatenate(zs); H = np.concatenate(hs); FI = np.concatenate(fs); del xs, zs, hs, fs
+    RX = np.floor(X / REG).astype(np.int32); RZ = np.floor(Zc / REG).astype(np.int32)
+    keep = np.array([(a, b) in Z for a, b in zip(RX, RZ)]) if len(X) < 1000 else np.isin(RX * 10000 + RZ, np.array([a * 10000 + b for a, b in Z]))
+    X, Zc, H, FI, RX, RZ = X[keep], Zc[keep], H[keep], FI[keep], RX[keep], RZ[keep]
+    FI = nadel(X, Zc, FI); print('Nadelbäume', round(float(FI.mean()), 3), flush=True)                    # Waldmischungsgrad LFI statt Kronenform
+    o = np.lexsort((RZ, RX)); X, Zc, H, FI, RX, RZ = X[o], Zc[o], H[o], FI[o], RX[o], RZ[o]
+    gk = RX.astype(np.int64) * 100000 + RZ; cut = np.flatnonzero(np.diff(gk)) + 1; starts = np.r_[0, cut]; ends = np.r_[cut, len(gk)]
+    rng = np.random.default_rng(7); tot = 0; regs = set(); groesse = 0
+    for s0, s1 in zip(starts, ends):
+        ix, iz = int(RX[s0]), int(RZ[s0]); x = X[s0:s1] - ix * REG; z = Zc[s0:s1] - iz * REG; h = H[s0:s1]; fi = FI[s0:s1]
+        ci = np.minimum(19, (x // CH).astype(int)); cj = np.minimum(19, (z // CH).astype(int)); ck = ci * 256 + cj
+        hd = [0x31455254, 0]; pay = []; off = 0
+        for c in np.unique(ck):                                                              # sortiert nach (ci, cj) wie trees.py
+            idx = np.flatnonzero(ck == c); idx = idx[rng.permutation(len(idx))]; grow = 1.0
+            if len(idx) > CAP: grow = min(1.6, math.sqrt(len(idx) / CAP)); idx = idx[:CAP]     # dichter Wald: weniger, dafür breitere Kronen
+            a_, b_ = int(c // 256), int(c % 256); hh = h[idx]; ff = fi[idx]
+            r = np.where(ff, np.clip(.7 + .13 * hh, 1.2, 4.0), np.clip(.9 + .22 * hh, 1.6, 7.5)) * grow
+            px = np.minimum(1599, ((x[idx] - a_ * CH) * 4).astype(int)); pz = np.minimum(1599, ((z[idx] - b_ * CH) * 4).astype(int))
+            w = np.minimum(255, np.round(hh * 4).astype(int)) | (np.minimum(63, np.round(r * 4).astype(int)) << 8) | (ff.astype(int) << 14)
+            pay.append(np.stack([px, pz, w], 1).reshape(-1)); hd += [a_ | b_ << 8, len(idx), off, 0]; off += len(idx) * 3; tot += len(idx)
+        hd[1] = (len(hd) - 2) // 4
+        b = zlib.compress(np.array(hd, dtype='<u4').tobytes() + np.concatenate(pay).astype('<u2').tobytes(), 9)
+        open(f'../r/{ix}_{iz}.trz', 'wb').write(b); regs.add((ix, iz)); groesse += len(b)
     ip = '../w/index.json'; idx = json.load(open(ip)); alt = sum(1 for r in idx['regions'] if len(r) > 3 and r[3])
     idx['regions'] = [[r[0], r[1], r[2] if len(r) > 2 else 0, 1 if (len(r) > 3 and r[3]) or (r[0], r[1]) in regs else 0] for r in idx['regions']]
     json.dump(idx, open(ip, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -202,4 +274,5 @@ if __name__ == '__main__':
         for k in sys.argv[2:]: t = time.time(); print(k, kachel(k, T[k]), round(time.time() - t, 1), 's', flush=True)
     elif a == 'lauf': lauf()
     elif a == 'schreiben': schreiben()
+    elif a == 'mischung_alt': mischung_alt()
     else: print(__doc__)

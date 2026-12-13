@@ -61,6 +61,7 @@ const zWaterMat = Object.assign(lakeMaterial(), { polygonOffset: true, polygonOf
 const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
 const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
+const firTint = [[.9, 1.25, .95], [.84, 1.17, .9], [.95, 1.3, 1], [.8, 1.12, .88]].map(v => new THREE.Color(...v)), _firC = new THREE.Color();   // Nadelbäume: Bild ist fast neutral grau (49/49/47) -> dunkles Fichtengrün (≈ 44/61/45, genähert)
 const treeAtlas = canvasTex(128, 64, g => {
   for (const x of [32, 96]) { g.fillStyle = '#594b36'; g.fillRect(x - 2, 23, 4, 40); }
   g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill();
@@ -397,7 +398,7 @@ function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : 3, old = 
   const ms = [zLeafGeo, zFirGeo].map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
     const bf = umgBaumFarbe(R, p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * (lod === 2 ? 1 : 1.3) * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone
-    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : bf ? bf.c : treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
+    ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : t ? (bf ? _firC.copy(firTint[(U[p] + U[p + 1]) & 3]).multiply(bf.c) : firTint[(U[p] + U[p + 1]) & 3]) : bf ? bf.c : treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
     if (!C.seg && lod === 2 && h > 5) regSeg(R, X, Z, X, Z, y + 5); }
   if (lod === 2) C.seg = true; C.ms = []; C.lod = lod;
   for (const m of ms) if (m) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.castShadow = lod === 2; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); }

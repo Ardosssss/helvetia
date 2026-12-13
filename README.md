@@ -89,7 +89,7 @@ Die folgenden Ordner entstehen durch die Pipeline und liegen im R2-Bucket (nicht
 | Pfad | Inhalt |
 |---|---|
 | `w/` | Landesdaten: Höhenmodell 100 m (`dem*.png`), Luftbilder Schweiz (`ortho.jpg`, `n_*.jpg`) und Kanton Luzern (`l_*.jpg`), Ortsliste, Index mit Tunnelportalen |
-| `r/` | 136 Regionen (je 8 × 8 km): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 305 000 Gebäude, Gebäudeart und Stockwerke aus dem eidg. Gebäuderegister, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone) im ganzen Kanton Luzern und in allen übrigen Orten (rund 6,2 Millionen Bäume in 136 Regionen) |
+| `r/` | 766 Regionen (je 8 × 8 km, ganze Schweiz): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 2,75 Millionen Gebäude, Gebäudeart und Stockwerke aus dem eidg. Gebäuderegister, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone) im ganzen Kanton Luzern und in allen übrigen Orten (rund 6,2 Millionen Bäume in 136 Regionen) |
 | `n/` | Hauptstrassen ausserhalb der Detailgebiete |
 | `f/` | echte Fotos mit GPS-Position (Wikimedia Commons) rund um Beromünster für die Fotoansicht, `index.json` mit Autor, Lizenz und Quelle |
 | `z/` | Luftbilder der 183 Orte (rund 1 m pro Pixel, auf das 800-m-Geländeraster ausgerichtet) und besonders scharfe 800-m-Kacheln `h_*.jpg` (0,4 m pro Pixel) für den ganzen Kanton Luzern und alle übrigen Orte (3423 Kacheln, rund 2,4 GB) |
@@ -133,6 +133,7 @@ python3 b3d_fetch.py       # Dachflächen aus den CityGML-Kacheln (rund 4,5 GB D
 python3 b3d_gdb.py         # Kacheln, die es nur als FileGDB gibt (Genf, Lausanne, Wallis, Graubünden)
 python3 gwr.py             # Gebäuderegister (BFS) der ganzen Schweiz: Gebäudeart, Baujahr, Stockwerke je Gebäude (rund 950 MB)
 python3 regions.py         # Regionen, Landesstrassen, Tunnel, Index (nur einzelne Regionen nachführen: python3 regions.py -7_-4 --landesstrassen)
+python3 ganze_schweiz.py abdeckung && python3 b3d_list.py && python3 ganze_schweiz.py plan && python3 ganze_schweiz.py lauf   # Gebäude ganze Schweiz in Paketen (statt regions.py für alles)
 python3 wandluecken.py --schreiben   # danach: fehlende Wandstücke an Anbauten ergänzen, doppelte Wände kürzen (passt ort/beromuenster.json an)
 python3 gebaeude_pruefung.py         # Prüfung aller Gebäude (Wände, Richtung, Höhe, Dachfarbe) -> ort/test/gebaeude_pruefung.json
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)

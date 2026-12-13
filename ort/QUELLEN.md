@@ -1002,9 +1002,62 @@ Wunsch: alle Dächer und Gebäude prüfen, ob sie wie in echt aussehen und richt
   | Handy | 2 von 2 | 0 | 9 von 9 | 0 | 0,93 m | 0 |
   | Desktop | 2 von 2 | 0 | 9 von 9 | 0 | 1,52 m | 0 |
 
-**Noch offen**
-- 3D-Gebäude gibt es nur in den 136 Regionen von je 8 × 8 km, rund ein Fünftel der Schweiz: die Städte und der Raum Luzern. Im übrigen Land stehen keine Häuser.
-- Fehlerhafte Rohdaten (Genf, Lausanne, Chur, Wallis, Solothurn): Dachspitzen und Fehlwände bleiben, bis die Rohdaten neu zerlegt sind.
+**Noch offen** (Stand nach diesem Abschnitt; erledigt im folgenden Abschnitt «Gebäude für die ganze Schweiz»)
+- 3D-Gebäude gab es nur in den 136 Regionen von je 8 × 8 km, rund ein Fünftel der Schweiz.
+- Fehlerhafte Rohdaten (Genf, Lausanne, Chur, Wallis, Solothurn): Dachspitzen und Fehlwände.
+
+## Gebäude für die ganze Schweiz (13.12.2026)
+
+Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen Land.
+
+**Bisher:** Gebäude nur in 136 Regionen und dort nur im Kanton Luzern und in Kreisen um die 183 Orte (`data/coverage.pkl`). Selbst in Bern stand nur das Zentrum, Genf war zu 16 % abgedeckt.
+
+**Neu:** Abdeckung ist die Landesgrenze des Spiels (`BORDER` in `src/a_core.js`) plus 500 m, 42 478 km².
+- 766 Regionen statt 136, davon 723 mit Gebäuden. Die übrigen liegen fast ganz im Ausland.
+- 2 750 518 Gebäude statt 304 973.
+- Datenmenge: Gebäudedateien `r/*.b3z` 511 MB, Regionsdateien `r/*.json` 263 MB.
+
+**Ablauf** (`pipeline/ganze_schweiz.py`, 14 Pakete zu höchstens 60 Regionen, fortsetzbar)
+- Je Paket:
+  - Gebäudekacheln laden und zerlegen: 1763 Kacheln CityGML, 1145 FileGDB. Sie bleiben in `data/b3d/t2`.
+  - Höhenkacheln swissALTI3D 2 m laden: 46 070 Kacheln. Bisher hatte das Höhenraster 25 m nur in der alten Abdeckung Feindaten, sonst das Landesraster 100 m.
+  - Landschaftskacheln 1,56 m aus dem eigenen Datenspeicher laden. Sie geben die Dachfarbe, wo es keine schärferen Bilder gibt (`lb156` in `regions.py`).
+  - `regions.py` für die Regionen des Pakets laufen lassen. Bei Einzelregionen lädt es nur die Gebäudekacheln, die sie berühren.
+  - Höhen- und Landschaftskacheln danach wieder löschen. Während ein Paket gebaut wird, lädt das Skript schon das nächste.
+  - Dauer: 4 bis 10 Minuten je Paket, ohne Fehler.
+- **Unverändert:** 10 Regionen, die schon ganz abgedeckt waren (Raum Luzern).
+- **Beromünster:** In den drei Regionen mit Fassadenplänen, die über den Kanton hinausreichen, blieb die Gebäudedatei, wie sie war. Die neu abgedeckten Gebäude kamen als zusätzliche Teile dazu: (-1,-7) 10 142, (-1,-6) 1865, (0,-6) 99. Die Startstellen der bestehenden Häuser bleiben so gleich, alle Fassadenpläne gelten weiter.
+- **Landesstrassen** (`n/`): neu berechnet. Weil die Regionen jetzt das ganze Land abdecken, bleiben 9 Dateien statt 30.
+- **Danach:** Wandkorrektur (`wandluecken.py`) über alle 723 Regionen.
+  - 947 710 Gebäude geändert, 1703 km Wand ergänzt, 3671 km doppelte Wand gekürzt.
+  - 74 546 Gebäude geschützt (fehlerhafte Rohdaten), 25 doppelte Gebäude entfernt.
+
+**FileGDB-Rohdaten repariert** (`pipeline/b3d_gdb.py`)
+- 36 % der Kacheln gibt es nur als FileGDB, vor allem Jahrgang 2020 und 2022.
+- Dort kommen die Dächer teils als TIN, teils als MultiPatch. GDAL wandelt MultiPatch in Dreiecke um.
+  - TIN ist sauber: Dreiecksfläche gleich Grundfläche.
+  - Bei MultiPatch liegen viele Flächen übereinander, in Genf bei 56 % der Gebäude, mit Höhenunterschieden im Median von 2,6 m.
+  - Ausserdem gibt es lange, dünne Splitterdreiecke. Sie ergaben die Spitzen und die Wände entlang der Spitzen.
+- **Neu:** Splitterdreiecke aus MultiPatch fallen weg: länger als 2 m und weniger als 2 % so hoch wie lang.
+  - Genfer Probekachel: 12 003 von 112 377 Dreiecken, 5,5 m² Grundfläche je Gebäude, keine Löcher im Dach.
+  - Die übereinanderliegenden Flächen bleiben. Sie sind unter dem höheren Dach unsichtbar. Sie wegzulassen gäbe Löcher, weil sie oft nur teilweise bedeckt sind.
+  - Die 35 alten FileGDB-Kacheln (Genf u. a.) wurden damit neu geladen.
+
+**Prüfung**
+- Alle Gebäude (`ort/test/gebaeude_pruefung.json`):
+  - Dachfarbe gemessen bei 99,998 %.
+  - Angehoben 16 % (Median 0,5 m, über 3 m bei 5377).
+  - Spielgelände mehr als 5 m neben dem echten Boden bei 0,4 %.
+  - 284 Gebäude mit entarteten Dreiecken, 244 mit mehrheitlich verkehrten Wänden, 38 fast doppelt.
+- Die 13 Gebäude über 120 m sind echt, etwa der Sendeturm St. Chrischona (246 m), Bantiger, Uetliberg und die Roche-Türme.
+- Bilder im Spiel: Bern, Sion, Lugano, St. Moritz, Zermatt, Langnau, Fläcke. Häuser mit Dach, Wänden und gemessener Dachfarbe; auf der Fläcke die Fassadenpläne wie zuvor; 0 Seitenfehler.
+- Zeichenaufwand Innenstadt Bern (jetzt mit allen 23 433 Häusern statt nur dem Zentrum), Software-Grafik:
+
+  | Ort | Desktop | Handy |
+  |---|---|---|
+  | Bern | 1414 Aufrufe, 0,97 Mio. Dreiecke, 2,0 Bilder/s | 373 Aufrufe, 0,40 Mio. Dreiecke, 9,4 Bilder/s |
+  | Fläcke | 589 Aufrufe, 0,44 Mio. Dreiecke, 4,0 Bilder/s | 158 Aufrufe, 0,19 Mio. Dreiecke, 12,0 Bilder/s |
+
 
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 

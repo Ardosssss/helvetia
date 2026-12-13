@@ -144,12 +144,25 @@ def hiro(x, z):
     a = hi_cache[k]
     if a is None: return None
     n = a.shape[0]; return a[min(n - 1, int((z - j * 800) / 800 * n)), min(n - 1, int((x - i * 800) / 800 * n))]
+lb_cache = {}
+def lb156(x, z):
+    """Farbe aus den Landschaftskacheln 1,56 m (lb/f_*.jpg, 6,4 km), falls vorhanden"""
+    i, j = math.floor(x / 6400), math.floor(z / 6400); k = (i, j)
+    if k not in lb_cache:
+        p = f'../lb/f_{i}_{j}.jpg'
+        if len(lb_cache) > 6: lb_cache.clear()
+        try: lb_cache[k] = np.asarray(Image.open(p).convert('RGB')) if os.path.exists(p) else None
+        except Exception: lb_cache[k] = None
+    a = lb_cache[k]
+    if a is None: return None
+    n = a.shape[0]; return a[min(n - 1, int((z - j * 6400) / 6400 * n)), min(n - 1, int((x - i * 6400) / 6400 * n))]
 def roofcol(pg):
     c = pg.centroid; pts = [(c.x, c.y)] + [((c.x + x) / 2, (c.y + y) / 2) for x, y in list(pg.exterior.coords)[:-1:max(1, (len(pg.exterior.coords) - 1) // 4)]]
     acc = []
     for x, z in pts:
         v = hiro(x, z)
         if v is None: v = z17(lon_of(x), lat_of(z))
+        if v is None: v = lb156(x, z)
         if v is None: v = lu14(x, z)
         if v is not None: acc.append(v)
     if not acc: return 0
@@ -322,7 +335,15 @@ def wall_edges(P, T, fp, inset, ft=None, me=-1):
     eo = np.column_stack([oa, ob]).ravel().tolist(); ei = np.column_stack([ea[keep], eb[keep]]).ravel().tolist()
     return eo, ei, extra
 B3 = defaultdict(list); seenb = set()
-for f in sorted(glob.glob('../data/b3d/t2/*.pkl')):
+_b3f = sorted(glob.glob('../data/b3d/t2/*.pkl'))
+if ONLY and os.path.exists('../data/b3d_tiles.json'):        # nur einzelne Regionen: nur die Gebäudekacheln laden, die sie berühren (Speicher)
+    _tl = json.load(open('../data/b3d_tiles.json')); _ob = [box(k[0] * REG - 500, k[1] * REG - 500, (k[0] + 1) * REG + 500, (k[1] + 1) * REG + 500) for k in ONLY]
+    def _beruehrt(f):
+        t = _tl.get(os.path.basename(f)[:-4])
+        if t is None: return True
+        bb = t['bbox']; b = box(wx(bb[0]), wz(bb[3]), wx(bb[2]), wz(bb[1])); return any(b.intersects(q) for q in _ob)
+    _b3f = [f for f in _b3f if _beruehrt(f)]
+for f in _b3f:
     for b in pickle.load(open(f, 'rb')):
         if b['id'] in seenb: continue
         V = b['V']; lon, lat = TR.transform(V[:, 0], V[:, 1]); x = (lon - LON_C) * KXM; z = -(lat - LAT_C) * KZM

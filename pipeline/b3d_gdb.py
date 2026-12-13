@@ -26,6 +26,14 @@ def rings(buf):
             for _ in range(n): geom()
         else: raise ValueError('WKB type %d' % t)
     geom(); return out
+def splitter(c):
+    """Dreieck aus der MultiPatch-Umwandlung, das als lange Spitze hinausragt (Genf u. a., Jahrgang 2020): länger als 2 m und
+    weniger als 2 % so hoch wie lang. Sonst entstehen im Spiel Wände entlang der Spitzen. Saubere TIN-Dächer bleiben unberührt."""
+    o = c[0]
+    if len(c) > 1 or len(o) not in (3, 4): return False
+    p = o[:3, :2]; L = max(float(np.hypot(*(p[k] - p[(k + 1) % 3]))) for k in range(3))
+    A = abs((p[1, 0] - p[0, 0]) * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * (p[1, 1] - p[0, 1])) / 2
+    return L > 2 and 2 * A / (L * L) < .02
 def work(item):
     key, t = item; p = OUT + key + '.pkl'
     if os.path.exists(p): return key, -1
@@ -42,8 +50,10 @@ def work(item):
             if wkb is None: continue
             kind = str(col['OBJEKTART'][q]) if 'OBJEKTART' in col else ''
             if SKIP.search(kind): continue
-            M = Mesh()
-            for c in rings(wkb): M.poly(c)
+            M = Mesh(); bo = '<' if wkb[0] == 1 else '>'; (gt,) = struct.unpack_from(bo + 'I', wkb, 1); tin = (gt & 0x0fffffff) % 1000 == 16
+            for c in rings(wkb):
+                if not tin and splitter(c): continue                                           # MultiPatch: lange, dünne Splitterdreiecke weglassen
+                M.poly(c)
             V, T = M.arrays()
             if len(T):
                 eg = col['EGID'][q] if 'EGID' in col else 0

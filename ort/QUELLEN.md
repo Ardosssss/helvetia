@@ -647,6 +647,14 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
   - Live-Test mit freier Kamera: Littauerboden und Schenkon mit Fassade, zwischen Bern und Thun die Landschaft 1,56 m, auf der Fläcke die Fassadenpläne wie zuvor.
     - 0 Seitenfehler, keine Fehlantworten.
     - 17 Anfragen nach Landschaftskacheln für 16 verschiedene über 4 Orte (rund 60 km).
+- Achter Livegang (13.12.2026, mit Freigabe): Gebäude für die ganze Schweiz.
+  - Hochgeladen: 1480 Regionsdateien `r/` (766 `*.json`, 723 `*.b3z`, zusammen 0,85 GB, in 491 s übertragen), 9 Landesstrassen-Dateien `n/` und `w/index.json`.
+  - Öffentlich per MD5 geprüft: alle 1657 Dateien in `r/`, `n/` und `w/` identisch.
+  - Live-Branches per Fast-Forward von b1c2bfb auf 6fdaa0e. Live ist damit `ort/beromuenster.json` mit den Startstellen zu den neuen Gebäudedateien.
+  - Live-Test mit freier Kamera in Bern, Zermatt, Langnau und auf der Fläcke:
+    - Häuser überall sichtbar, auf der Fläcke die Fassadenpläne wie zuvor.
+    - 0 Seitenfehler.
+    - Fehlantworten nur für Kleinobjekt-Dateien `o/` von Regionen, die keine haben (Langnau). Die gibt es nur für die 136 bisherigen Regionen. Das Spiel fängt das ab.
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

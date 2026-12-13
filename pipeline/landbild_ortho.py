@@ -57,8 +57,8 @@ def gebaeude(ix, iz):
                 nV, nT, nE, nI = (int(U[q + j]) for j in range(2, 6)); v0 = q + 12; t0 = v0 + nV * 3
                 bx = (U[q + 6] + U[q + 7] * 65536 - 100000) / 10 + ix * REG; bz = (U[q + 8] + U[q + 9] * 65536 - 100000) / 10 + iz * REG; by = U[q + 10] / 10; gr = U[q + 11] / 10
                 V = U[v0:t0].reshape(-1, 3) / 10.0; T = U[t0:t0 + nT * 3].reshape(-1, 3)
-                if nT and gr:
-                    h = by + float(V[:, 1].max()) - gr
+                if nT:
+                    h = by + float(V[:, 1].max()) - gr if gr else float(V[:, 1].max() - V[:, 1].min()) + 3    # ohne Geländepunkt (viele FileGDB-Kacheln): Dachhöhe + 3 m
                     if h > .8: out.append((np.c_[bx + V[:, 0], bz + V[:, 2]][T], h))
                 q = t0 + nT * 3 + nE * 2 + nI * 2
     pj = os.path.join(ROOT, 'r', f'{ix}_{iz}.json')                                           # Gebäude ohne Vermessungsdach (nur Grundriss)

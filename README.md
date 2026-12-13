@@ -133,6 +133,8 @@ python3 b3d_fetch.py       # Dachflächen aus den CityGML-Kacheln (rund 4,5 GB D
 python3 b3d_gdb.py         # Kacheln, die es nur als FileGDB gibt (Genf, Lausanne, Wallis, Graubünden)
 python3 gwr.py             # Gebäuderegister (BFS) der ganzen Schweiz: Gebäudeart, Baujahr, Stockwerke je Gebäude (rund 950 MB)
 python3 regions.py         # Regionen, Landesstrassen, Tunnel, Index (nur einzelne Regionen nachführen: python3 regions.py -7_-4 --landesstrassen)
+python3 wandluecken.py --schreiben   # danach: fehlende Wandstücke an Anbauten ergänzen, doppelte Wände kürzen (passt ort/beromuenster.json an)
+python3 gebaeude_pruefung.py         # Prüfung aller Gebäude (Wände, Richtung, Höhe, Dachfarbe) -> ort/test/gebaeude_pruefung.json
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/
 python3 kantone.py         # Kantonsraster für das Ortsbild (swissBOUNDARIES3D) -> media/kantone.png

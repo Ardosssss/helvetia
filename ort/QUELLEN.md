@@ -922,6 +922,83 @@ Wunsch: Die Figur soll nicht durch Autos und nicht in Gebäude gehen, durch Geb�
 - Die Desktop-Achse liegt im bisherigen Bereich von 1,37 bis 1,83 m.
 - Desktop lief mit Software-Grafik, gleichzeitig mit dem Neulauf der Ortsbilder.
 
+## Gebäudeprüfung: Wände, Dächer, Höhen (13.12.2026)
+
+Wunsch: alle Dächer und Gebäude prüfen, ob sie wie in echt aussehen und richtig gezeichnet werden.
+
+**Prüfung über alle Gebäude** (`pipeline/gebaeude_pruefung.py`, Ergebnis `ort/test/gebaeude_pruefung.json`)
+- Liest alle 136 Regionen `r/*.b3z` so, wie das Spiel sie baut (`b3Build`): 304 973 Gebäude.
+- Dach: Jedes Gebäude hat Dachflächen. Die Dachfarbe ist bei 304 938 gemessen (99,99 %), sonst eine Ersatzfarbe.
+- Höhe:
+  - Das Spiel hebt 42 218 Gebäude an, weil ihre Traufe sonst weniger als 2,1 m über dem Spielgelände läge.
+  - Anhebung im Median 0,6 m, über 1 m bei 10 439, über 3 m bei 1639. Ursache ist meist das 25-m-Höhenraster des Spiels an Hängen.
+  - Bei 4532 Gebäuden weicht das Spielgelände mehr als 5 m vom echten Boden ab.
+  - Die zwei Gebäude über 120 m sind echt: Roche-Türme in Basel, 205 und 178 m.
+- Weitere Befunde:
+  - 62 Gebäude mit überwiegend entarteten Dreiecken.
+  - 17 Gebäude, deren Wände mehrheitlich ins Dach zeigen.
+  - 10 Gebäude doppelt an fast gleicher Stelle, aber nicht ganz gleich.
+  - Diese bleiben unverändert.
+
+**Fehler 1: fehlende Wandstücke an Anbauten**
+- Ursache in `pipeline/regions.py` (`wall_edges`): Eine Dachkante wird nur Aussenwand, wenn ihre Mitte am Gebäudeumriss liegt.
+- Läuft eine lange Dachkante an einem Anbau vorbei, liegt die Mitte am Anbau. Dann bekommt die ganze Kante keine Wand, auch die Stücke links und rechts des Anbaus.
+- Im Spiel sah man dort unter das Dach ins Haus, bei Hallen über die ganze Länge. Beispiel Littauerboden: Seite von 121 m ohne Wand. Man konnte auch hineinlaufen.
+- Ebenso: Stufenwände (höherer Hausteil über tieferem Dach), die zugleich am Umriss liegen, reichten nur bis knapp unter das tiefste Dach, nicht bis zum Boden.
+
+**Fehler 2: doppelte Wände**
+- Wo zwei Dachteile dieselbe Umrisskante haben, entstanden zwei gleich hohe Wände an derselben Stelle. Sie flimmern im Spiel.
+- Betroffen: 86 211 Gebäude mit zusammen 532 km.
+- Dazu kommen 3 Gebäude, die zweimal genau gleich in den Daten standen.
+
+**Korrektur** (`pipeline/wandluecken.py`, die Regionen werden nicht neu gerechnet)
+- **Lücken:** Die Stücke der Dachkante, die am Umriss liegen (≤ 9 cm, wie in `regions.py`), kommen als Aussenwände dazu.
+  - Ohne Dachvorsprung, weil die Nachbarwände am Stoss auch nicht zurückversetzt sind.
+  - Löcher im Umriss unter 1 m² (Spalten zwischen Dachteilen) bekommen keine Wand.
+- **Doppelte Wände:** Die tiefere, bei gleicher Höhe die spätere, wird um das überdeckte Stück gekürzt. Ist sie ganz überdeckt, hat sie die Länge 0 und das Spiel lässt sie weg.
+- **Stufenwände vor einer Aussenwand:**
+  - Verdeckt von einer gleich hohen oder höheren: Sie fällt weg.
+  - Höher als die Aussenwand: Sie wird selbst Aussenwand bis zum Boden.
+- **Schutz vor fehlerhaften Rohdaten:**
+  - Vor allem in Genf, aber auch in Lausanne, Chur, im Wallis und in Solothurn überlappen sich Dachdreiecke stark oder ragen als lange Spitzen hinaus. Genf: 34 % der Gebäude mit mehr als 1,3-facher Dreiecksfläche, saubere Regionen unter 1 %.
+  - Dort keine neuen Wände, sonst stünden Wandflossen unter den Fehlern: Gebäude über 1,2-fach ganz, über 1,05-fach je Dreieck (Spitzen und Dreiecke, die grösstenteils unter anderen liegen).
+  - Geschützt: 10 289 Gebäude. Ihre schon vorhandenen Fehlwände bleiben. Eine Behebung bräuchte neu zerlegte Rohdaten.
+- **Nummern bleiben:**
+  - Vorhandene Eckpunkte und Wände behalten ihre Nummer, neue kommen hinten dazu. Die Fassadenpläne für Beromünster zählen Wände nach Nummer.
+  - Bei geplanten Beromünster-Häusern wird nur ergänzt, nicht gekürzt.
+  - Weil die Datensätze länger werden, verschieben sich die Startstellen der folgenden Gebäude. Die Tabelle alt → neu ist in `ort/beromuenster.json` übernommen, alle Häuser wurden gefunden.
+- **Läufe:** zwei Durchgänge.
+  - Erster Durchgang: 126 298 Gebäude geändert, 255 km Wand ergänzt, 596 km doppelte Wand gekürzt.
+  - Zweiter Durchgang (zuvor angehängte Reststücke): 24 535 Gebäude, 0,2 km ergänzt, 13,7 km gekürzt.
+
+**Ergebnis** (`ort/test/gebaeude_wandkorrektur.json`, alle geschlossenen Gebäude mit Wänden)
+
+| Messung | vorher | nachher |
+|---|---|---|
+| Gebäude mit mehr als 1 m Umriss ohne Wand (Probe alle 0,5 m, keine Wand näher als 1,3 m) | 17 399 | 5534 |
+| Umriss ohne Wand | 120,3 km | 52,6 km |
+| Aussenwand doppelt über Aussenwand (gleiche Richtung, ≤ 12 cm) | 532,3 km | 8,9 km |
+| Aussenwand doppelt über Stufenwand | 77,7 km | 0,6 km |
+| Gebäude mit doppelten Wänden | 86 211 | 4350 |
+
+- Keine Region ist schlechter geworden.
+- Der grösste Teil der übrigen Lücken liegt in den geschützten Gebäuden: Genf allein 25,5 km.
+- Nach innen zeigende Wände: Luzern vorher 0,92 %, nachher 0,79 % der Wandlänge. Die Korrektur fügt keine verkehrten Wände hinzu.
+- Bilder im Spiel (`ort/test/gebaeude_bild.js`, gleicher Blick vorher und nachher):
+  - Littauerboden und Schenkon: Vorher sah man unter dem Dach quer durch das Gebäude, jetzt steht die Fassade.
+  - Bauernhaus bei Beromünster: Anbau-Stoss geschlossen.
+- Kollision: Die neuen Wände sind auch Kollisionswände. Man kann dort nicht mehr ins Haus laufen.
+- Prüfläufe (`pruefung_*_gebaeude.json`):
+
+  | Gerät | Ziele | Kollisionen | Prüfwände (bei 0,42 m) | doppelte Geometrie | Abweichung von der Achse | Fehler |
+  |---|---|---|---|---|---|---|
+  | Handy | 2 von 2 | 0 | 9 von 9 | 0 | 0,93 m | 0 |
+  | Desktop | 2 von 2 | 0 | 9 von 9 | 0 | 1,52 m | 0 |
+
+**Noch offen**
+- 3D-Gebäude gibt es nur in den 136 Regionen von je 8 × 8 km, rund ein Fünftel der Schweiz: die Städte und der Raum Luzern. Im übrigen Land stehen keine Häuser.
+- Fehlerhafte Rohdaten (Genf, Lausanne, Chur, Wallis, Solothurn): Dachspitzen und Fehlwände bleiben, bis die Rohdaten neu zerlegt sind.
+
 ## Tests (8.12.2026, `ort/test/pruefung.js`, Chromium mit Software-Grafik)
 
 **Testfahrt** von der Luzernerstrasse bis zum Ende der Luzernerstrasse, dann die Fläcke hinauf bis zum Westende. Ergebnisse: `pruefung_*_fahrt.json`.

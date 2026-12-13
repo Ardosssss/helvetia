@@ -1,0 +1,2470 @@
+{
+"summe": {
+"vorher": {
+"gebaeude": 298139,
+"luecke_haeuser": 17399,
+"luecke_m": 120259.5,
+"doppelt_aa_m": 532255.8,
+"doppelt_ai_m": 77717.6,
+"doppelt_haeuser": 86211
+},
+"nachher": {
+"gebaeude": 298136,
+"luecke_haeuser": 5534,
+"luecke_m": 52583.5,
+"doppelt_aa_m": 8883.6,
+"doppelt_ai_m": 562.8000000000001,
+"doppelt_haeuser": 4350
+}
+},
+"regionen": {
+"-10_-5": {
+"vorher": {
+"gebaeude": 9815,
+"luecke_haeuser": 276,
+"luecke_m": 1722.5,
+"doppelt_aa_m": 21212.0,
+"doppelt_ai_m": 2635.8,
+"doppelt_haeuser": 3649
+},
+"nachher": {
+"gebaeude": 9815,
+"luecke_haeuser": 55,
+"luecke_m": 461.0,
+"doppelt_aa_m": 223.2,
+"doppelt_ai_m": 6.4,
+"doppelt_haeuser": 170
+}
+},
+"-10_0": {
+"vorher": {
+"gebaeude": 28,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 131.7,
+"doppelt_ai_m": 2.1,
+"doppelt_haeuser": 14
+},
+"nachher": {
+"gebaeude": 28,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-11_-1": {
+"vorher": {
+"gebaeude": 415,
+"luecke_haeuser": 17,
+"luecke_m": 71.0,
+"doppelt_aa_m": 549.1,
+"doppelt_ai_m": 127.7,
+"doppelt_haeuser": 96
+},
+"nachher": {
+"gebaeude": 415,
+"luecke_haeuser": 4,
+"luecke_m": 18.5,
+"doppelt_aa_m": 4.4,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 5
+}
+},
+"-11_-2": {
+"vorher": {
+"gebaeude": 1273,
+"luecke_haeuser": 41,
+"luecke_m": 205.0,
+"doppelt_aa_m": 2270.2,
+"doppelt_ai_m": 236.1,
+"doppelt_haeuser": 445
+},
+"nachher": {
+"gebaeude": 1273,
+"luecke_haeuser": 7,
+"luecke_m": 72.0,
+"doppelt_aa_m": 21.9,
+"doppelt_ai_m": 1.4,
+"doppelt_haeuser": 17
+}
+},
+"-11_-8": {
+"vorher": {
+"gebaeude": 353,
+"luecke_haeuser": 5,
+"luecke_m": 15.5,
+"doppelt_aa_m": 298.1,
+"doppelt_ai_m": 52.9,
+"doppelt_haeuser": 93
+},
+"nachher": {
+"gebaeude": 353,
+"luecke_haeuser": 1,
+"luecke_m": 5.0,
+"doppelt_aa_m": 2.4,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 2
+}
+},
+"-11_-9": {
+"vorher": {
+"gebaeude": 1524,
+"luecke_haeuser": 39,
+"luecke_m": 298.0,
+"doppelt_aa_m": 1724.4,
+"doppelt_ai_m": 218.0,
+"doppelt_haeuser": 383
+},
+"nachher": {
+"gebaeude": 1524,
+"luecke_haeuser": 3,
+"luecke_m": 61.5,
+"doppelt_aa_m": 31.0,
+"doppelt_ai_m": 12.8,
+"doppelt_haeuser": 20
+}
+},
+"-11_0": {
+"vorher": {
+"gebaeude": 2480,
+"luecke_haeuser": 80,
+"luecke_m": 592.0,
+"doppelt_aa_m": 2597.7,
+"doppelt_ai_m": 463.2,
+"doppelt_haeuser": 621
+},
+"nachher": {
+"gebaeude": 2480,
+"luecke_haeuser": 10,
+"luecke_m": 160.5,
+"doppelt_aa_m": 35.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 26
+}
+},
+"-11_3": {
+"vorher": {
+"gebaeude": 409,
+"luecke_haeuser": 5,
+"luecke_m": 18.5,
+"doppelt_aa_m": 433.3,
+"doppelt_ai_m": 31.4,
+"doppelt_haeuser": 83
+},
+"nachher": {
+"gebaeude": 409,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 6.1,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 3
+}
+},
+"-11_9": {
+"vorher": {
+"gebaeude": 815,
+"luecke_haeuser": 137,
+"luecke_m": 1017.0,
+"doppelt_aa_m": 2370.1,
+"doppelt_ai_m": 340.6,
+"doppelt_haeuser": 276
+},
+"nachher": {
+"gebaeude": 815,
+"luecke_haeuser": 107,
+"luecke_m": 837.0,
+"doppelt_aa_m": 14.6,
+"doppelt_ai_m": 2.0,
+"doppelt_haeuser": 11
+}
+},
+"-12_-9": {
+"vorher": {
+"gebaeude": 622,
+"luecke_haeuser": 12,
+"luecke_m": 75.0,
+"doppelt_aa_m": 426.9,
+"doppelt_ai_m": 34.0,
+"doppelt_haeuser": 115
+},
+"nachher": {
+"gebaeude": 622,
+"luecke_haeuser": 1,
+"luecke_m": 1.5,
+"doppelt_aa_m": 5.7,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 8
+}
+},
+"-12_9": {
+"vorher": {
+"gebaeude": 575,
+"luecke_haeuser": 42,
+"luecke_m": 168.5,
+"doppelt_aa_m": 968.6,
+"doppelt_ai_m": 119.6,
+"doppelt_haeuser": 163
+},
+"nachher": {
+"gebaeude": 575,
+"luecke_haeuser": 36,
+"luecke_m": 137.5,
+"doppelt_aa_m": 8.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 8
+}
+},
+"-13_-3": {
+"vorher": {
+"gebaeude": 2098,
+"luecke_haeuser": 82,
+"luecke_m": 491.5,
+"doppelt_aa_m": 3564.8,
+"doppelt_ai_m": 452.4,
+"doppelt_haeuser": 638
+},
+"nachher": {
+"gebaeude": 2098,
+"luecke_haeuser": 19,
+"luecke_m": 117.5,
+"doppelt_aa_m": 34.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 29
+}
+},
+"-13_1": {
+"vorher": {
+"gebaeude": 637,
+"luecke_haeuser": 25,
+"luecke_m": 215.0,
+"doppelt_aa_m": 752.7,
+"doppelt_ai_m": 98.8,
+"doppelt_haeuser": 170
+},
+"nachher": {
+"gebaeude": 637,
+"luecke_haeuser": 2,
+"luecke_m": 14.0,
+"doppelt_aa_m": 7.5,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 5
+}
+},
+"-13_5": {
+"vorher": {
+"gebaeude": 1097,
+"luecke_haeuser": 72,
+"luecke_m": 286.0,
+"doppelt_aa_m": 7246.7,
+"doppelt_ai_m": 636.2,
+"doppelt_haeuser": 452
+},
+"nachher": {
+"gebaeude": 1097,
+"luecke_haeuser": 23,
+"luecke_m": 97.0,
+"doppelt_aa_m": 36.6,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 30
+}
+},
+"-14_-1": {
+"vorher": {
+"gebaeude": 1263,
+"luecke_haeuser": 45,
+"luecke_m": 268.5,
+"doppelt_aa_m": 2446.3,
+"doppelt_ai_m": 147.0,
+"doppelt_haeuser": 346
+},
+"nachher": {
+"gebaeude": 1263,
+"luecke_haeuser": 8,
+"luecke_m": 101.5,
+"doppelt_aa_m": 19.6,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 11
+}
+},
+"-14_-4": {
+"vorher": {
+"gebaeude": 815,
+"luecke_haeuser": 35,
+"luecke_m": 199.0,
+"doppelt_aa_m": 1117.0,
+"doppelt_ai_m": 191.4,
+"doppelt_haeuser": 198
+},
+"nachher": {
+"gebaeude": 815,
+"luecke_haeuser": 6,
+"luecke_m": 66.5,
+"doppelt_aa_m": 19.2,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 16
+}
+},
+"-14_-5": {
+"vorher": {
+"gebaeude": 3519,
+"luecke_haeuser": 121,
+"luecke_m": 834.5,
+"doppelt_aa_m": 7967.4,
+"doppelt_ai_m": 843.0,
+"doppelt_haeuser": 1015
+},
+"nachher": {
+"gebaeude": 3519,
+"luecke_haeuser": 22,
+"luecke_m": 266.0,
+"doppelt_aa_m": 66.3,
+"doppelt_ai_m": 2.8,
+"doppelt_haeuser": 36
+}
+},
+"-15_-4": {
+"vorher": {
+"gebaeude": 1406,
+"luecke_haeuser": 74,
+"luecke_m": 514.0,
+"doppelt_aa_m": 1710.5,
+"doppelt_ai_m": 268.4,
+"doppelt_haeuser": 331
+},
+"nachher": {
+"gebaeude": 1406,
+"luecke_haeuser": 10,
+"luecke_m": 61.0,
+"doppelt_aa_m": 15.0,
+"doppelt_ai_m": 5.9,
+"doppelt_haeuser": 12
+}
+},
+"-15_3": {
+"vorher": {
+"gebaeude": 52,
+"luecke_haeuser": 2,
+"luecke_m": 6.0,
+"doppelt_aa_m": 28.2,
+"doppelt_ai_m": 24.2,
+"doppelt_haeuser": 8
+},
+"nachher": {
+"gebaeude": 52,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-15_4": {
+"vorher": {
+"gebaeude": 54,
+"luecke_haeuser": 1,
+"luecke_m": 1.5,
+"doppelt_aa_m": 89.8,
+"doppelt_ai_m": 6.8,
+"doppelt_haeuser": 11
+},
+"nachher": {
+"gebaeude": 54,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-16_3": {
+"vorher": {
+"gebaeude": 2307,
+"luecke_haeuser": 146,
+"luecke_m": 1315.5,
+"doppelt_aa_m": 14527.7,
+"doppelt_ai_m": 1315.9,
+"doppelt_haeuser": 747
+},
+"nachher": {
+"gebaeude": 2307,
+"luecke_haeuser": 59,
+"luecke_m": 642.5,
+"doppelt_aa_m": 40.6,
+"doppelt_ai_m": 1.5,
+"doppelt_haeuser": 28
+}
+},
+"-16_4": {
+"vorher": {
+"gebaeude": 2781,
+"luecke_haeuser": 199,
+"luecke_m": 1353.0,
+"doppelt_aa_m": 21072.6,
+"doppelt_ai_m": 1411.6,
+"doppelt_haeuser": 1040
+},
+"nachher": {
+"gebaeude": 2781,
+"luecke_haeuser": 78,
+"luecke_m": 624.0,
+"doppelt_aa_m": 117.9,
+"doppelt_ai_m": 5.4,
+"doppelt_haeuser": 100
+}
+},
+"-1_-10": {
+"vorher": {
+"gebaeude": 2037,
+"luecke_haeuser": 115,
+"luecke_m": 566.5,
+"doppelt_aa_m": 4435.0,
+"doppelt_ai_m": 251.8,
+"doppelt_haeuser": 654
+},
+"nachher": {
+"gebaeude": 2037,
+"luecke_haeuser": 14,
+"luecke_m": 59.0,
+"doppelt_aa_m": 32.6,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 18
+}
+},
+"-1_-2": {
+"vorher": {
+"gebaeude": 85,
+"luecke_haeuser": 2,
+"luecke_m": 9.5,
+"doppelt_aa_m": 58.7,
+"doppelt_ai_m": 6.3,
+"doppelt_haeuser": 10
+},
+"nachher": {
+"gebaeude": 85,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.5,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 1
+}
+},
+"-1_-3": {
+"vorher": {
+"gebaeude": 1532,
+"luecke_haeuser": 61,
+"luecke_m": 254.0,
+"doppelt_aa_m": 958.1,
+"doppelt_ai_m": 127.0,
+"doppelt_haeuser": 239
+},
+"nachher": {
+"gebaeude": 1532,
+"luecke_haeuser": 10,
+"luecke_m": 49.0,
+"doppelt_aa_m": 13.1,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 9
+}
+},
+"-1_-4": {
+"vorher": {
+"gebaeude": 5287,
+"luecke_haeuser": 360,
+"luecke_m": 1796.5,
+"doppelt_aa_m": 6222.6,
+"doppelt_ai_m": 921.3,
+"doppelt_haeuser": 1268
+},
+"nachher": {
+"gebaeude": 5287,
+"luecke_haeuser": 45,
+"luecke_m": 231.0,
+"doppelt_aa_m": 74.1,
+"doppelt_ai_m": 2.3,
+"doppelt_haeuser": 59
+}
+},
+"-1_-5": {
+"vorher": {
+"gebaeude": 5020,
+"luecke_haeuser": 324,
+"luecke_m": 1583.5,
+"doppelt_aa_m": 7463.8,
+"doppelt_ai_m": 689.3,
+"doppelt_haeuser": 1263
+},
+"nachher": {
+"gebaeude": 5020,
+"luecke_haeuser": 50,
+"luecke_m": 268.5,
+"doppelt_aa_m": 110.0,
+"doppelt_ai_m": 1.3,
+"doppelt_haeuser": 73
+}
+},
+"-1_-6": {
+"vorher": {
+"gebaeude": 5019,
+"luecke_haeuser": 294,
+"luecke_m": 1477.0,
+"doppelt_aa_m": 7802.2,
+"doppelt_ai_m": 870.6,
+"doppelt_haeuser": 1242
+},
+"nachher": {
+"gebaeude": 5019,
+"luecke_haeuser": 43,
+"luecke_m": 210.5,
+"doppelt_aa_m": 4259.9,
+"doppelt_ai_m": 321.6,
+"doppelt_haeuser": 707
+}
+},
+"-1_-7": {
+"vorher": {
+"gebaeude": 840,
+"luecke_haeuser": 29,
+"luecke_m": 177.0,
+"doppelt_aa_m": 1273.9,
+"doppelt_ai_m": 189.6,
+"doppelt_haeuser": 219
+},
+"nachher": {
+"gebaeude": 840,
+"luecke_haeuser": 6,
+"luecke_m": 51.5,
+"doppelt_aa_m": 29.6,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 13
+}
+},
+"-20_8": {
+"vorher": {
+"gebaeude": 7612,
+"luecke_haeuser": 2202,
+"luecke_m": 30181.0,
+"doppelt_aa_m": 30418.0,
+"doppelt_ai_m": 4962.8,
+"doppelt_haeuser": 3210
+},
+"nachher": {
+"gebaeude": 7612,
+"luecke_haeuser": 1925,
+"luecke_m": 25540.5,
+"doppelt_aa_m": 115.1,
+"doppelt_ai_m": 5.7,
+"doppelt_haeuser": 84
+}
+},
+"-21_8": {
+"vorher": {
+"gebaeude": 218,
+"luecke_haeuser": 51,
+"luecke_m": 621.5,
+"doppelt_aa_m": 702.2,
+"doppelt_ai_m": 124.4,
+"doppelt_haeuser": 84
+},
+"nachher": {
+"gebaeude": 218,
+"luecke_haeuser": 47,
+"luecke_m": 549.5,
+"doppelt_aa_m": 6.9,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 5
+}
+},
+"-2_-1": {
+"vorher": {
+"gebaeude": 1063,
+"luecke_haeuser": 27,
+"luecke_m": 97.0,
+"doppelt_aa_m": 904.5,
+"doppelt_ai_m": 132.3,
+"doppelt_haeuser": 191
+},
+"nachher": {
+"gebaeude": 1063,
+"luecke_haeuser": 3,
+"luecke_m": 8.0,
+"doppelt_aa_m": 8.9,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 9
+}
+},
+"-2_-2": {
+"vorher": {
+"gebaeude": 1183,
+"luecke_haeuser": 55,
+"luecke_m": 288.5,
+"doppelt_aa_m": 1400.2,
+"doppelt_ai_m": 235.7,
+"doppelt_haeuser": 251
+},
+"nachher": {
+"gebaeude": 1183,
+"luecke_haeuser": 7,
+"luecke_m": 82.5,
+"doppelt_aa_m": 14.6,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 12
+}
+},
+"-2_-3": {
+"vorher": {
+"gebaeude": 3646,
+"luecke_haeuser": 176,
+"luecke_m": 768.5,
+"doppelt_aa_m": 4536.0,
+"doppelt_ai_m": 708.7,
+"doppelt_haeuser": 886
+},
+"nachher": {
+"gebaeude": 3646,
+"luecke_haeuser": 36,
+"luecke_m": 161.0,
+"doppelt_aa_m": 61.7,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 52
+}
+},
+"-2_-4": {
+"vorher": {
+"gebaeude": 4423,
+"luecke_haeuser": 268,
+"luecke_m": 1333.0,
+"doppelt_aa_m": 4829.2,
+"doppelt_ai_m": 704.0,
+"doppelt_haeuser": 969
+},
+"nachher": {
+"gebaeude": 4423,
+"luecke_haeuser": 46,
+"luecke_m": 214.0,
+"doppelt_aa_m": 48.6,
+"doppelt_ai_m": 1.0,
+"doppelt_haeuser": 44
+}
+},
+"-2_-5": {
+"vorher": {
+"gebaeude": 5997,
+"luecke_haeuser": 421,
+"luecke_m": 2223.5,
+"doppelt_aa_m": 7538.7,
+"doppelt_ai_m": 1183.4,
+"doppelt_haeuser": 1443
+},
+"nachher": {
+"gebaeude": 5997,
+"luecke_haeuser": 56,
+"luecke_m": 406.5,
+"doppelt_aa_m": 64.2,
+"doppelt_ai_m": 1.6,
+"doppelt_haeuser": 51
+}
+},
+"-2_-6": {
+"vorher": {
+"gebaeude": 7723,
+"luecke_haeuser": 510,
+"luecke_m": 3021.0,
+"doppelt_aa_m": 11001.0,
+"doppelt_ai_m": 1390.7,
+"doppelt_haeuser": 1868
+},
+"nachher": {
+"gebaeude": 7723,
+"luecke_haeuser": 81,
+"luecke_m": 530.5,
+"doppelt_aa_m": 91.1,
+"doppelt_ai_m": 9.2,
+"doppelt_haeuser": 76
+}
+},
+"-2_-7": {
+"vorher": {
+"gebaeude": 326,
+"luecke_haeuser": 25,
+"luecke_m": 157.0,
+"doppelt_aa_m": 551.2,
+"doppelt_ai_m": 62.8,
+"doppelt_haeuser": 74
+},
+"nachher": {
+"gebaeude": 326,
+"luecke_haeuser": 2,
+"luecke_m": 7.0,
+"doppelt_aa_m": 1.6,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 0
+}
+},
+"-2_-8": {
+"vorher": {
+"gebaeude": 755,
+"luecke_haeuser": 34,
+"luecke_m": 144.0,
+"doppelt_aa_m": 768.8,
+"doppelt_ai_m": 141.2,
+"doppelt_haeuser": 200
+},
+"nachher": {
+"gebaeude": 755,
+"luecke_haeuser": 4,
+"luecke_m": 76.5,
+"doppelt_aa_m": 11.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 5
+}
+},
+"-2_-9": {
+"vorher": {
+"gebaeude": 3439,
+"luecke_haeuser": 190,
+"luecke_m": 1052.5,
+"doppelt_aa_m": 7362.7,
+"doppelt_ai_m": 919.1,
+"doppelt_haeuser": 1166
+},
+"nachher": {
+"gebaeude": 3439,
+"luecke_haeuser": 34,
+"luecke_m": 218.0,
+"doppelt_aa_m": 65.3,
+"doppelt_ai_m": 2.3,
+"doppelt_haeuser": 57
+}
+},
+"-2_0": {
+"vorher": {
+"gebaeude": 61,
+"luecke_haeuser": 1,
+"luecke_m": 19.5,
+"doppelt_aa_m": 54.2,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 6
+},
+"nachher": {
+"gebaeude": 61,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-3_-1": {
+"vorher": {
+"gebaeude": 768,
+"luecke_haeuser": 12,
+"luecke_m": 71.5,
+"doppelt_aa_m": 714.2,
+"doppelt_ai_m": 39.2,
+"doppelt_haeuser": 137
+},
+"nachher": {
+"gebaeude": 768,
+"luecke_haeuser": 2,
+"luecke_m": 27.5,
+"doppelt_aa_m": 5.7,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 3
+}
+},
+"-3_-2": {
+"vorher": {
+"gebaeude": 2532,
+"luecke_haeuser": 131,
+"luecke_m": 541.5,
+"doppelt_aa_m": 3324.6,
+"doppelt_ai_m": 417.8,
+"doppelt_haeuser": 591
+},
+"nachher": {
+"gebaeude": 2532,
+"luecke_haeuser": 26,
+"luecke_m": 129.5,
+"doppelt_aa_m": 37.8,
+"doppelt_ai_m": 3.1,
+"doppelt_haeuser": 32
+}
+},
+"-3_-3": {
+"vorher": {
+"gebaeude": 889,
+"luecke_haeuser": 32,
+"luecke_m": 138.0,
+"doppelt_aa_m": 805.7,
+"doppelt_ai_m": 121.3,
+"doppelt_haeuser": 183
+},
+"nachher": {
+"gebaeude": 889,
+"luecke_haeuser": 3,
+"luecke_m": 7.5,
+"doppelt_aa_m": 10.2,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 9
+}
+},
+"-3_-4": {
+"vorher": {
+"gebaeude": 2852,
+"luecke_haeuser": 158,
+"luecke_m": 677.5,
+"doppelt_aa_m": 2351.7,
+"doppelt_ai_m": 367.5,
+"doppelt_haeuser": 516
+},
+"nachher": {
+"gebaeude": 2852,
+"luecke_haeuser": 27,
+"luecke_m": 113.5,
+"doppelt_aa_m": 28.4,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 18
+}
+},
+"-3_-5": {
+"vorher": {
+"gebaeude": 5306,
+"luecke_haeuser": 347,
+"luecke_m": 1692.5,
+"doppelt_aa_m": 5983.2,
+"doppelt_ai_m": 719.6,
+"doppelt_haeuser": 1137
+},
+"nachher": {
+"gebaeude": 5306,
+"luecke_haeuser": 38,
+"luecke_m": 199.0,
+"doppelt_aa_m": 58.8,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 49
+}
+},
+"-3_-6": {
+"vorher": {
+"gebaeude": 5992,
+"luecke_haeuser": 404,
+"luecke_m": 2497.5,
+"doppelt_aa_m": 7185.1,
+"doppelt_ai_m": 967.3,
+"doppelt_haeuser": 1283
+},
+"nachher": {
+"gebaeude": 5992,
+"luecke_haeuser": 54,
+"luecke_m": 465.0,
+"doppelt_aa_m": 58.7,
+"doppelt_ai_m": 2.0,
+"doppelt_haeuser": 42
+}
+},
+"-3_-7": {
+"vorher": {
+"gebaeude": 2241,
+"luecke_haeuser": 154,
+"luecke_m": 2278.0,
+"doppelt_aa_m": 3176.7,
+"doppelt_ai_m": 252.1,
+"doppelt_haeuser": 528
+},
+"nachher": {
+"gebaeude": 2238,
+"luecke_haeuser": 25,
+"luecke_m": 1522.5,
+"doppelt_aa_m": 11.5,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 4
+}
+},
+"-3_-8": {
+"vorher": {
+"gebaeude": 1069,
+"luecke_haeuser": 20,
+"luecke_m": 103.0,
+"doppelt_aa_m": 875.6,
+"doppelt_ai_m": 130.0,
+"doppelt_haeuser": 270
+},
+"nachher": {
+"gebaeude": 1069,
+"luecke_haeuser": 4,
+"luecke_m": 15.0,
+"doppelt_aa_m": 11.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+}
+},
+"-3_0": {
+"vorher": {
+"gebaeude": 98,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 20.1,
+"doppelt_ai_m": 2.6,
+"doppelt_haeuser": 6
+},
+"nachher": {
+"gebaeude": 98,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-3_6": {
+"vorher": {
+"gebaeude": 1754,
+"luecke_haeuser": 194,
+"luecke_m": 1231.0,
+"doppelt_aa_m": 4702.9,
+"doppelt_ai_m": 427.6,
+"doppelt_haeuser": 564
+},
+"nachher": {
+"gebaeude": 1754,
+"luecke_haeuser": 168,
+"luecke_m": 1081.0,
+"doppelt_aa_m": 34.3,
+"doppelt_ai_m": 21.8,
+"doppelt_haeuser": 34
+}
+},
+"-4_-1": {
+"vorher": {
+"gebaeude": 781,
+"luecke_haeuser": 36,
+"luecke_m": 138.0,
+"doppelt_aa_m": 1411.7,
+"doppelt_ai_m": 155.6,
+"doppelt_haeuser": 224
+},
+"nachher": {
+"gebaeude": 781,
+"luecke_haeuser": 8,
+"luecke_m": 38.5,
+"doppelt_aa_m": 14.7,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+}
+},
+"-4_-2": {
+"vorher": {
+"gebaeude": 452,
+"luecke_haeuser": 18,
+"luecke_m": 94.5,
+"doppelt_aa_m": 473.9,
+"doppelt_ai_m": 40.8,
+"doppelt_haeuser": 87
+},
+"nachher": {
+"gebaeude": 452,
+"luecke_haeuser": 1,
+"luecke_m": 6.5,
+"doppelt_aa_m": 3.4,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 2
+}
+},
+"-4_-3": {
+"vorher": {
+"gebaeude": 6,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 10.6,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 1
+},
+"nachher": {
+"gebaeude": 6,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-4_-4": {
+"vorher": {
+"gebaeude": 426,
+"luecke_haeuser": 31,
+"luecke_m": 235.5,
+"doppelt_aa_m": 325.0,
+"doppelt_ai_m": 76.5,
+"doppelt_haeuser": 73
+},
+"nachher": {
+"gebaeude": 426,
+"luecke_haeuser": 8,
+"luecke_m": 77.0,
+"doppelt_aa_m": 4.1,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 3
+}
+},
+"-4_-5": {
+"vorher": {
+"gebaeude": 1191,
+"luecke_haeuser": 71,
+"luecke_m": 341.5,
+"doppelt_aa_m": 1105.3,
+"doppelt_ai_m": 125.3,
+"doppelt_haeuser": 202
+},
+"nachher": {
+"gebaeude": 1191,
+"luecke_haeuser": 7,
+"luecke_m": 44.5,
+"doppelt_aa_m": 9.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 10
+}
+},
+"-4_-6": {
+"vorher": {
+"gebaeude": 2447,
+"luecke_haeuser": 164,
+"luecke_m": 811.5,
+"doppelt_aa_m": 2487.0,
+"doppelt_ai_m": 437.0,
+"doppelt_haeuser": 479
+},
+"nachher": {
+"gebaeude": 2447,
+"luecke_haeuser": 25,
+"luecke_m": 99.0,
+"doppelt_aa_m": 22.2,
+"doppelt_ai_m": 1.1,
+"doppelt_haeuser": 21
+}
+},
+"-4_-7": {
+"vorher": {
+"gebaeude": 27,
+"luecke_haeuser": 2,
+"luecke_m": 4.0,
+"doppelt_aa_m": 27.2,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 7
+},
+"nachher": {
+"gebaeude": 27,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-4_-8": {
+"vorher": {
+"gebaeude": 2389,
+"luecke_haeuser": 93,
+"luecke_m": 629.0,
+"doppelt_aa_m": 3024.5,
+"doppelt_ai_m": 527.6,
+"doppelt_haeuser": 689
+},
+"nachher": {
+"gebaeude": 2389,
+"luecke_haeuser": 12,
+"luecke_m": 50.0,
+"doppelt_aa_m": 26.4,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 18
+}
+},
+"-4_1": {
+"vorher": {
+"gebaeude": 3729,
+"luecke_haeuser": 195,
+"luecke_m": 865.5,
+"doppelt_aa_m": 8422.5,
+"doppelt_ai_m": 1024.6,
+"doppelt_haeuser": 1274
+},
+"nachher": {
+"gebaeude": 3729,
+"luecke_haeuser": 58,
+"luecke_m": 260.0,
+"doppelt_aa_m": 68.9,
+"doppelt_ai_m": 4.7,
+"doppelt_haeuser": 72
+}
+},
+"-5_-10": {
+"vorher": {
+"gebaeude": 2938,
+"luecke_haeuser": 145,
+"luecke_m": 787.0,
+"doppelt_aa_m": 4269.7,
+"doppelt_ai_m": 539.5,
+"doppelt_haeuser": 938
+},
+"nachher": {
+"gebaeude": 2938,
+"luecke_haeuser": 27,
+"luecke_m": 189.5,
+"doppelt_aa_m": 60.3,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 32
+}
+},
+"-5_-11": {
+"vorher": {
+"gebaeude": 1528,
+"luecke_haeuser": 59,
+"luecke_m": 316.0,
+"doppelt_aa_m": 5565.8,
+"doppelt_ai_m": 293.9,
+"doppelt_haeuser": 678
+},
+"nachher": {
+"gebaeude": 1528,
+"luecke_haeuser": 10,
+"luecke_m": 51.5,
+"doppelt_aa_m": 40.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 29
+}
+},
+"-5_10": {
+"vorher": {
+"gebaeude": 828,
+"luecke_haeuser": 75,
+"luecke_m": 458.5,
+"doppelt_aa_m": 455.7,
+"doppelt_ai_m": 125.5,
+"doppelt_haeuser": 122
+},
+"nachher": {
+"gebaeude": 828,
+"luecke_haeuser": 60,
+"luecke_m": 377.0,
+"doppelt_aa_m": 13.9,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+}
+},
+"-5_11": {
+"vorher": {
+"gebaeude": 496,
+"luecke_haeuser": 24,
+"luecke_m": 95.0,
+"doppelt_aa_m": 264.2,
+"doppelt_ai_m": 55.8,
+"doppelt_haeuser": 68
+},
+"nachher": {
+"gebaeude": 496,
+"luecke_haeuser": 19,
+"luecke_m": 73.5,
+"doppelt_aa_m": 6.4,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 7
+}
+},
+"-6_-10": {
+"vorher": {
+"gebaeude": 1695,
+"luecke_haeuser": 65,
+"luecke_m": 281.0,
+"doppelt_aa_m": 1888.9,
+"doppelt_ai_m": 156.8,
+"doppelt_haeuser": 439
+},
+"nachher": {
+"gebaeude": 1695,
+"luecke_haeuser": 12,
+"luecke_m": 79.5,
+"doppelt_aa_m": 21.9,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 14
+}
+},
+"-6_-11": {
+"vorher": {
+"gebaeude": 5558,
+"luecke_haeuser": 191,
+"luecke_m": 1107.0,
+"doppelt_aa_m": 7727.6,
+"doppelt_ai_m": 1127.0,
+"doppelt_haeuser": 1512
+},
+"nachher": {
+"gebaeude": 5558,
+"luecke_haeuser": 45,
+"luecke_m": 335.0,
+"doppelt_aa_m": 49.0,
+"doppelt_ai_m": 1.3,
+"doppelt_haeuser": 44
+}
+},
+"-6_-4": {
+"vorher": {
+"gebaeude": 3001,
+"luecke_haeuser": 101,
+"luecke_m": 552.0,
+"doppelt_aa_m": 3636.0,
+"doppelt_ai_m": 452.3,
+"doppelt_haeuser": 761
+},
+"nachher": {
+"gebaeude": 3001,
+"luecke_haeuser": 20,
+"luecke_m": 148.0,
+"doppelt_aa_m": 36.6,
+"doppelt_ai_m": 3.3,
+"doppelt_haeuser": 31
+}
+},
+"-6_0": {
+"vorher": {
+"gebaeude": 4794,
+"luecke_haeuser": 168,
+"luecke_m": 927.0,
+"doppelt_aa_m": 8281.1,
+"doppelt_ai_m": 1056.1,
+"doppelt_haeuser": 1368
+},
+"nachher": {
+"gebaeude": 4794,
+"luecke_haeuser": 40,
+"luecke_m": 255.5,
+"doppelt_aa_m": 60.0,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 43
+}
+},
+"-7_-11": {
+"vorher": {
+"gebaeude": 9670,
+"luecke_haeuser": 348,
+"luecke_m": 2072.5,
+"doppelt_aa_m": 21065.0,
+"doppelt_ai_m": 3930.4,
+"doppelt_haeuser": 3704
+},
+"nachher": {
+"gebaeude": 9670,
+"luecke_haeuser": 106,
+"luecke_m": 808.5,
+"doppelt_aa_m": 89.6,
+"doppelt_ai_m": 5.0,
+"doppelt_haeuser": 58
+}
+},
+"-7_-4": {
+"vorher": {
+"gebaeude": 515,
+"luecke_haeuser": 14,
+"luecke_m": 32.0,
+"doppelt_aa_m": 558.5,
+"doppelt_ai_m": 22.3,
+"doppelt_haeuser": 116
+},
+"nachher": {
+"gebaeude": 515,
+"luecke_haeuser": 7,
+"luecke_m": 19.0,
+"doppelt_aa_m": 2.1,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 2
+}
+},
+"-7_-6": {
+"vorher": {
+"gebaeude": 2745,
+"luecke_haeuser": 130,
+"luecke_m": 681.0,
+"doppelt_aa_m": 10799.9,
+"doppelt_ai_m": 876.4,
+"doppelt_haeuser": 907
+},
+"nachher": {
+"gebaeude": 2745,
+"luecke_haeuser": 32,
+"luecke_m": 184.5,
+"doppelt_aa_m": 92.8,
+"doppelt_ai_m": 5.9,
+"doppelt_haeuser": 76
+}
+},
+"-7_-9": {
+"vorher": {
+"gebaeude": 1507,
+"luecke_haeuser": 58,
+"luecke_m": 291.5,
+"doppelt_aa_m": 2223.6,
+"doppelt_ai_m": 324.0,
+"doppelt_haeuser": 362
+},
+"nachher": {
+"gebaeude": 1507,
+"luecke_haeuser": 7,
+"luecke_m": 19.5,
+"doppelt_aa_m": 13.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 10
+}
+},
+"-8_-2": {
+"vorher": {
+"gebaeude": 6375,
+"luecke_haeuser": 195,
+"luecke_m": 1099.5,
+"doppelt_aa_m": 6935.7,
+"doppelt_ai_m": 2126.5,
+"doppelt_haeuser": 1591
+},
+"nachher": {
+"gebaeude": 6375,
+"luecke_haeuser": 57,
+"luecke_m": 324.5,
+"doppelt_aa_m": 81.1,
+"doppelt_ai_m": 4.8,
+"doppelt_haeuser": 57
+}
+},
+"-8_-3": {
+"vorher": {
+"gebaeude": 2789,
+"luecke_haeuser": 75,
+"luecke_m": 550.0,
+"doppelt_aa_m": 4116.5,
+"doppelt_ai_m": 780.5,
+"doppelt_haeuser": 552
+},
+"nachher": {
+"gebaeude": 2789,
+"luecke_haeuser": 13,
+"luecke_m": 64.5,
+"doppelt_aa_m": 27.1,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 25
+}
+},
+"-8_-9": {
+"vorher": {
+"gebaeude": 5,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+},
+"nachher": {
+"gebaeude": 5,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"-9_-8": {
+"vorher": {
+"gebaeude": 2238,
+"luecke_haeuser": 76,
+"luecke_m": 404.0,
+"doppelt_aa_m": 3119.5,
+"doppelt_ai_m": 284.6,
+"doppelt_haeuser": 588
+},
+"nachher": {
+"gebaeude": 2238,
+"luecke_haeuser": 12,
+"luecke_m": 62.0,
+"doppelt_aa_m": 27.4,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 26
+}
+},
+"-9_7": {
+"vorher": {
+"gebaeude": 548,
+"luecke_haeuser": 63,
+"luecke_m": 375.5,
+"doppelt_aa_m": 812.9,
+"doppelt_ai_m": 123.2,
+"doppelt_haeuser": 156
+},
+"nachher": {
+"gebaeude": 548,
+"luecke_haeuser": 52,
+"luecke_m": 264.5,
+"doppelt_aa_m": 8.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 5
+}
+},
+"-9_8": {
+"vorher": {
+"gebaeude": 1296,
+"luecke_haeuser": 255,
+"luecke_m": 2027.5,
+"doppelt_aa_m": 3331.2,
+"doppelt_ai_m": 382.0,
+"doppelt_haeuser": 473
+},
+"nachher": {
+"gebaeude": 1296,
+"luecke_haeuser": 210,
+"luecke_m": 1533.5,
+"doppelt_aa_m": 27.4,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 23
+}
+},
+"0_-1": {
+"vorher": {
+"gebaeude": 701,
+"luecke_haeuser": 38,
+"luecke_m": 172.0,
+"doppelt_aa_m": 925.4,
+"doppelt_ai_m": 102.3,
+"doppelt_haeuser": 161
+},
+"nachher": {
+"gebaeude": 701,
+"luecke_haeuser": 12,
+"luecke_m": 39.5,
+"doppelt_aa_m": 8.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 6
+}
+},
+"0_-10": {
+"vorher": {
+"gebaeude": 3072,
+"luecke_haeuser": 179,
+"luecke_m": 872.5,
+"doppelt_aa_m": 7900.8,
+"doppelt_ai_m": 831.9,
+"doppelt_haeuser": 1165
+},
+"nachher": {
+"gebaeude": 3072,
+"luecke_haeuser": 34,
+"luecke_m": 204.0,
+"doppelt_aa_m": 62.8,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 54
+}
+},
+"0_-2": {
+"vorher": {
+"gebaeude": 1357,
+"luecke_haeuser": 59,
+"luecke_m": 497.5,
+"doppelt_aa_m": 3783.7,
+"doppelt_ai_m": 354.2,
+"doppelt_haeuser": 487
+},
+"nachher": {
+"gebaeude": 1357,
+"luecke_haeuser": 9,
+"luecke_m": 64.5,
+"doppelt_aa_m": 31.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 22
+}
+},
+"0_-3": {
+"vorher": {
+"gebaeude": 3653,
+"luecke_haeuser": 169,
+"luecke_m": 865.5,
+"doppelt_aa_m": 6437.5,
+"doppelt_ai_m": 591.7,
+"doppelt_haeuser": 1018
+},
+"nachher": {
+"gebaeude": 3653,
+"luecke_haeuser": 23,
+"luecke_m": 135.5,
+"doppelt_aa_m": 35.4,
+"doppelt_ai_m": 3.0,
+"doppelt_haeuser": 33
+}
+},
+"0_-4": {
+"vorher": {
+"gebaeude": 18660,
+"luecke_haeuser": 1063,
+"luecke_m": 7019.0,
+"doppelt_aa_m": 28266.4,
+"doppelt_ai_m": 4778.4,
+"doppelt_haeuser": 4936
+},
+"nachher": {
+"gebaeude": 18660,
+"luecke_haeuser": 147,
+"luecke_m": 1054.0,
+"doppelt_aa_m": 247.6,
+"doppelt_ai_m": 6.5,
+"doppelt_haeuser": 208
+}
+},
+"0_-5": {
+"vorher": {
+"gebaeude": 7428,
+"luecke_haeuser": 527,
+"luecke_m": 2628.0,
+"doppelt_aa_m": 10813.1,
+"doppelt_ai_m": 1219.0,
+"doppelt_haeuser": 1901
+},
+"nachher": {
+"gebaeude": 7428,
+"luecke_haeuser": 62,
+"luecke_m": 463.5,
+"doppelt_aa_m": 106.1,
+"doppelt_ai_m": 18.5,
+"doppelt_haeuser": 87
+}
+},
+"0_-6": {
+"vorher": {
+"gebaeude": 5215,
+"luecke_haeuser": 332,
+"luecke_m": 1684.5,
+"doppelt_aa_m": 6338.7,
+"doppelt_ai_m": 830.0,
+"doppelt_haeuser": 1256
+},
+"nachher": {
+"gebaeude": 5215,
+"luecke_haeuser": 54,
+"luecke_m": 349.5,
+"doppelt_aa_m": 76.9,
+"doppelt_ai_m": 5.3,
+"doppelt_haeuser": 64
+}
+},
+"0_-7": {
+"vorher": {
+"gebaeude": 1607,
+"luecke_haeuser": 52,
+"luecke_m": 206.0,
+"doppelt_aa_m": 2686.4,
+"doppelt_ai_m": 160.7,
+"doppelt_haeuser": 468
+},
+"nachher": {
+"gebaeude": 1607,
+"luecke_haeuser": 9,
+"luecke_m": 36.0,
+"doppelt_aa_m": 34.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 24
+}
+},
+"10_-8": {
+"vorher": {
+"gebaeude": 908,
+"luecke_haeuser": 20,
+"luecke_m": 60.5,
+"doppelt_aa_m": 2207.1,
+"doppelt_ai_m": 231.4,
+"doppelt_haeuser": 414
+},
+"nachher": {
+"gebaeude": 908,
+"luecke_haeuser": 5,
+"luecke_m": 17.0,
+"doppelt_aa_m": 31.3,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 27
+}
+},
+"10_-9": {
+"vorher": {
+"gebaeude": 3297,
+"luecke_haeuser": 127,
+"luecke_m": 742.5,
+"doppelt_aa_m": 5702.7,
+"doppelt_ai_m": 1258.0,
+"doppelt_haeuser": 1181
+},
+"nachher": {
+"gebaeude": 3297,
+"luecke_haeuser": 31,
+"luecke_m": 238.5,
+"doppelt_aa_m": 67.1,
+"doppelt_ai_m": 1.1,
+"doppelt_haeuser": 53
+}
+},
+"11_-8": {
+"vorher": {
+"gebaeude": 1824,
+"luecke_haeuser": 30,
+"luecke_m": 132.0,
+"doppelt_aa_m": 4616.2,
+"doppelt_ai_m": 327.0,
+"doppelt_haeuser": 767
+},
+"nachher": {
+"gebaeude": 1824,
+"luecke_haeuser": 12,
+"luecke_m": 67.0,
+"doppelt_aa_m": 51.9,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 46
+}
+},
+"11_-9": {
+"vorher": {
+"gebaeude": 2312,
+"luecke_haeuser": 71,
+"luecke_m": 399.5,
+"doppelt_aa_m": 4028.8,
+"doppelt_ai_m": 609.7,
+"doppelt_haeuser": 748
+},
+"nachher": {
+"gebaeude": 2312,
+"luecke_haeuser": 17,
+"luecke_m": 134.0,
+"doppelt_aa_m": 49.0,
+"doppelt_ai_m": 2.6,
+"doppelt_haeuser": 42
+}
+},
+"12_-1": {
+"vorher": {
+"gebaeude": 3292,
+"luecke_haeuser": 377,
+"luecke_m": 3226.0,
+"doppelt_aa_m": 6204.9,
+"doppelt_ai_m": 913.6,
+"doppelt_haeuser": 953
+},
+"nachher": {
+"gebaeude": 3292,
+"luecke_haeuser": 308,
+"luecke_m": 2676.0,
+"doppelt_aa_m": 29.1,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 21
+}
+},
+"15_0": {
+"vorher": {
+"gebaeude": 864,
+"luecke_haeuser": 172,
+"luecke_m": 1001.5,
+"doppelt_aa_m": 977.9,
+"doppelt_ai_m": 170.5,
+"doppelt_haeuser": 197
+},
+"nachher": {
+"gebaeude": 864,
+"luecke_haeuser": 136,
+"luecke_m": 797.0,
+"doppelt_aa_m": 8.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 7
+}
+},
+"15_4": {
+"vorher": {
+"gebaeude": 588,
+"luecke_haeuser": 113,
+"luecke_m": 784.5,
+"doppelt_aa_m": 1372.0,
+"doppelt_ai_m": 170.7,
+"doppelt_haeuser": 206
+},
+"nachher": {
+"gebaeude": 588,
+"luecke_haeuser": 101,
+"luecke_m": 739.0,
+"doppelt_aa_m": 10.8,
+"doppelt_ai_m": 0.6,
+"doppelt_haeuser": 13
+}
+},
+"1_-1": {
+"vorher": {
+"gebaeude": 1036,
+"luecke_haeuser": 49,
+"luecke_m": 221.0,
+"doppelt_aa_m": 1283.6,
+"doppelt_ai_m": 158.1,
+"doppelt_haeuser": 248
+},
+"nachher": {
+"gebaeude": 1036,
+"luecke_haeuser": 5,
+"luecke_m": 31.5,
+"doppelt_aa_m": 15.5,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 14
+}
+},
+"1_-2": {
+"vorher": {
+"gebaeude": 66,
+"luecke_haeuser": 6,
+"luecke_m": 22.5,
+"doppelt_aa_m": 95.5,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 17
+},
+"nachher": {
+"gebaeude": 66,
+"luecke_haeuser": 1,
+"luecke_m": 1.5,
+"doppelt_aa_m": 0.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"1_-3": {
+"vorher": {
+"gebaeude": 2678,
+"luecke_haeuser": 162,
+"luecke_m": 776.5,
+"doppelt_aa_m": 5536.4,
+"doppelt_ai_m": 841.5,
+"doppelt_haeuser": 931
+},
+"nachher": {
+"gebaeude": 2678,
+"luecke_haeuser": 21,
+"luecke_m": 136.0,
+"doppelt_aa_m": 41.4,
+"doppelt_ai_m": 3.5,
+"doppelt_haeuser": 38
+}
+},
+"1_-4": {
+"vorher": {
+"gebaeude": 10263,
+"luecke_haeuser": 563,
+"luecke_m": 2682.5,
+"doppelt_aa_m": 20468.1,
+"doppelt_ai_m": 1895.8,
+"doppelt_haeuser": 3129
+},
+"nachher": {
+"gebaeude": 10263,
+"luecke_haeuser": 92,
+"luecke_m": 603.0,
+"doppelt_aa_m": 152.4,
+"doppelt_ai_m": 3.1,
+"doppelt_haeuser": 111
+}
+},
+"1_-5": {
+"vorher": {
+"gebaeude": 4365,
+"luecke_haeuser": 325,
+"luecke_m": 2783.0,
+"doppelt_aa_m": 7365.1,
+"doppelt_ai_m": 585.5,
+"doppelt_haeuser": 1130
+},
+"nachher": {
+"gebaeude": 4365,
+"luecke_haeuser": 47,
+"luecke_m": 847.0,
+"doppelt_aa_m": 52.7,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 46
+}
+},
+"1_-6": {
+"vorher": {
+"gebaeude": 45,
+"luecke_haeuser": 7,
+"luecke_m": 38.0,
+"doppelt_aa_m": 29.7,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+},
+"nachher": {
+"gebaeude": 45,
+"luecke_haeuser": 3,
+"luecke_m": 22.0,
+"doppelt_aa_m": 0.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 0
+}
+},
+"2_-3": {
+"vorher": {
+"gebaeude": 831,
+"luecke_haeuser": 35,
+"luecke_m": 161.0,
+"doppelt_aa_m": 1117.8,
+"doppelt_ai_m": 87.3,
+"doppelt_haeuser": 194
+},
+"nachher": {
+"gebaeude": 831,
+"luecke_haeuser": 3,
+"luecke_m": 34.5,
+"doppelt_aa_m": 7.9,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 5
+}
+},
+"2_-4": {
+"vorher": {
+"gebaeude": 1035,
+"luecke_haeuser": 41,
+"luecke_m": 133.5,
+"doppelt_aa_m": 1467.6,
+"doppelt_ai_m": 201.8,
+"doppelt_haeuser": 289
+},
+"nachher": {
+"gebaeude": 1035,
+"luecke_haeuser": 5,
+"luecke_m": 15.0,
+"doppelt_aa_m": 18.6,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 17
+}
+},
+"2_-5": {
+"vorher": {
+"gebaeude": 2061,
+"luecke_haeuser": 113,
+"luecke_m": 535.5,
+"doppelt_aa_m": 3357.1,
+"doppelt_ai_m": 434.3,
+"doppelt_haeuser": 631
+},
+"nachher": {
+"gebaeude": 2061,
+"luecke_haeuser": 18,
+"luecke_m": 94.5,
+"doppelt_aa_m": 28.3,
+"doppelt_ai_m": 4.0,
+"doppelt_haeuser": 28
+}
+},
+"2_-6": {
+"vorher": {
+"gebaeude": 1329,
+"luecke_haeuser": 101,
+"luecke_m": 873.5,
+"doppelt_aa_m": 2469.4,
+"doppelt_ai_m": 441.5,
+"doppelt_haeuser": 383
+},
+"nachher": {
+"gebaeude": 1329,
+"luecke_haeuser": 12,
+"luecke_m": 153.5,
+"doppelt_aa_m": 20.9,
+"doppelt_ai_m": 1.3,
+"doppelt_haeuser": 7
+}
+},
+"2_-8": {
+"vorher": {
+"gebaeude": 4146,
+"luecke_haeuser": 149,
+"luecke_m": 1186.0,
+"doppelt_aa_m": 3625.1,
+"doppelt_ai_m": 3760.1,
+"doppelt_haeuser": 1296
+},
+"nachher": {
+"gebaeude": 4146,
+"luecke_haeuser": 23,
+"luecke_m": 249.0,
+"doppelt_aa_m": 105.3,
+"doppelt_ai_m": 12.7,
+"doppelt_haeuser": 85
+}
+},
+"2_-9": {
+"vorher": {
+"gebaeude": 577,
+"luecke_haeuser": 14,
+"luecke_m": 89.5,
+"doppelt_aa_m": 491.0,
+"doppelt_ai_m": 751.2,
+"doppelt_haeuser": 172
+},
+"nachher": {
+"gebaeude": 577,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 6.7,
+"doppelt_ai_m": 1.8,
+"doppelt_haeuser": 6
+}
+},
+"3_-1": {
+"vorher": {
+"gebaeude": 833,
+"luecke_haeuser": 39,
+"luecke_m": 191.5,
+"doppelt_aa_m": 1586.7,
+"doppelt_ai_m": 168.6,
+"doppelt_haeuser": 296
+},
+"nachher": {
+"gebaeude": 833,
+"luecke_haeuser": 4,
+"luecke_m": 29.0,
+"doppelt_aa_m": 14.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+}
+},
+"3_-13": {
+"vorher": {
+"gebaeude": 2895,
+"luecke_haeuser": 99,
+"luecke_m": 512.0,
+"doppelt_aa_m": 4239.7,
+"doppelt_ai_m": 466.7,
+"doppelt_haeuser": 895
+},
+"nachher": {
+"gebaeude": 2895,
+"luecke_haeuser": 17,
+"luecke_m": 142.0,
+"doppelt_aa_m": 28.5,
+"doppelt_ai_m": 1.0,
+"doppelt_haeuser": 17
+}
+},
+"3_-2": {
+"vorher": {
+"gebaeude": 415,
+"luecke_haeuser": 17,
+"luecke_m": 85.5,
+"doppelt_aa_m": 1115.5,
+"doppelt_ai_m": 60.6,
+"doppelt_haeuser": 153
+},
+"nachher": {
+"gebaeude": 415,
+"luecke_haeuser": 2,
+"luecke_m": 13.5,
+"doppelt_aa_m": 19.3,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 10
+}
+},
+"3_-3": {
+"vorher": {
+"gebaeude": 170,
+"luecke_haeuser": 10,
+"luecke_m": 41.5,
+"doppelt_aa_m": 259.3,
+"doppelt_ai_m": 49.1,
+"doppelt_haeuser": 48
+},
+"nachher": {
+"gebaeude": 170,
+"luecke_haeuser": 2,
+"luecke_m": 4.0,
+"doppelt_aa_m": 1.9,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 1
+}
+},
+"3_-4": {
+"vorher": {
+"gebaeude": 22,
+"luecke_haeuser": 1,
+"luecke_m": 2.0,
+"doppelt_aa_m": 23.9,
+"doppelt_ai_m": 5.6,
+"doppelt_haeuser": 6
+},
+"nachher": {
+"gebaeude": 22,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 1.1,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 1
+}
+},
+"3_-8": {
+"vorher": {
+"gebaeude": 5390,
+"luecke_haeuser": 204,
+"luecke_m": 1307.5,
+"doppelt_aa_m": 4628.3,
+"doppelt_ai_m": 5918.4,
+"doppelt_haeuser": 1762
+},
+"nachher": {
+"gebaeude": 5390,
+"luecke_haeuser": 38,
+"luecke_m": 324.5,
+"doppelt_aa_m": 140.8,
+"doppelt_ai_m": 12.7,
+"doppelt_haeuser": 105
+}
+},
+"3_-9": {
+"vorher": {
+"gebaeude": 791,
+"luecke_haeuser": 24,
+"luecke_m": 74.0,
+"doppelt_aa_m": 498.3,
+"doppelt_ai_m": 1296.3,
+"doppelt_haeuser": 277
+},
+"nachher": {
+"gebaeude": 791,
+"luecke_haeuser": 8,
+"luecke_m": 28.5,
+"doppelt_aa_m": 10.3,
+"doppelt_ai_m": 4.1,
+"doppelt_haeuser": 12
+}
+},
+"3_2": {
+"vorher": {
+"gebaeude": 595,
+"luecke_haeuser": 33,
+"luecke_m": 156.0,
+"doppelt_aa_m": 1118.0,
+"doppelt_ai_m": 167.6,
+"doppelt_haeuser": 201
+},
+"nachher": {
+"gebaeude": 595,
+"luecke_haeuser": 3,
+"luecke_m": 5.5,
+"doppelt_aa_m": 12.7,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 9
+}
+},
+"4_-1": {
+"vorher": {
+"gebaeude": 351,
+"luecke_haeuser": 25,
+"luecke_m": 171.0,
+"doppelt_aa_m": 962.7,
+"doppelt_ai_m": 76.7,
+"doppelt_haeuser": 128
+},
+"nachher": {
+"gebaeude": 351,
+"luecke_haeuser": 6,
+"luecke_m": 36.5,
+"doppelt_aa_m": 21.5,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 11
+}
+},
+"4_-10": {
+"vorher": {
+"gebaeude": 5349,
+"luecke_haeuser": 195,
+"luecke_m": 1363.5,
+"doppelt_aa_m": 6801.9,
+"doppelt_ai_m": 1056.1,
+"doppelt_haeuser": 1457
+},
+"nachher": {
+"gebaeude": 5349,
+"luecke_haeuser": 26,
+"luecke_m": 223.5,
+"doppelt_aa_m": 79.0,
+"doppelt_ai_m": 5.3,
+"doppelt_haeuser": 64
+}
+},
+"4_-13": {
+"vorher": {
+"gebaeude": 548,
+"luecke_haeuser": 23,
+"luecke_m": 153.5,
+"doppelt_aa_m": 472.2,
+"doppelt_ai_m": 82.0,
+"doppelt_haeuser": 127
+},
+"nachher": {
+"gebaeude": 548,
+"luecke_haeuser": 3,
+"luecke_m": 9.0,
+"doppelt_aa_m": 5.9,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 4
+}
+},
+"4_-2": {
+"vorher": {
+"gebaeude": 35,
+"luecke_haeuser": 1,
+"luecke_m": 4.0,
+"doppelt_aa_m": 108.2,
+"doppelt_ai_m": 4.0,
+"doppelt_haeuser": 17
+},
+"nachher": {
+"gebaeude": 35,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 0.3,
+"doppelt_ai_m": 0.7,
+"doppelt_haeuser": 1
+}
+},
+"4_-3": {
+"vorher": {
+"gebaeude": 1381,
+"luecke_haeuser": 71,
+"luecke_m": 413.5,
+"doppelt_aa_m": 2203.8,
+"doppelt_ai_m": 288.3,
+"doppelt_haeuser": 449
+},
+"nachher": {
+"gebaeude": 1381,
+"luecke_haeuser": 15,
+"luecke_m": 95.5,
+"doppelt_aa_m": 23.4,
+"doppelt_ai_m": 0.8,
+"doppelt_haeuser": 23
+}
+},
+"4_-4": {
+"vorher": {
+"gebaeude": 275,
+"luecke_haeuser": 7,
+"luecke_m": 55.5,
+"doppelt_aa_m": 296.0,
+"doppelt_ai_m": 22.1,
+"doppelt_haeuser": 70
+},
+"nachher": {
+"gebaeude": 275,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 6.6,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 4
+}
+},
+"4_-5": {
+"vorher": {
+"gebaeude": 1137,
+"luecke_haeuser": 69,
+"luecke_m": 440.5,
+"doppelt_aa_m": 2378.6,
+"doppelt_ai_m": 297.5,
+"doppelt_haeuser": 463
+},
+"nachher": {
+"gebaeude": 1137,
+"luecke_haeuser": 10,
+"luecke_m": 77.0,
+"doppelt_aa_m": 27.6,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 24
+}
+},
+"5_-5": {
+"vorher": {
+"gebaeude": 505,
+"luecke_haeuser": 21,
+"luecke_m": 132.5,
+"doppelt_aa_m": 1186.3,
+"doppelt_ai_m": 122.2,
+"doppelt_haeuser": 183
+},
+"nachher": {
+"gebaeude": 505,
+"luecke_haeuser": 5,
+"luecke_m": 75.0,
+"doppelt_aa_m": 15.2,
+"doppelt_ai_m": 1.0,
+"doppelt_haeuser": 14
+}
+},
+"5_-6": {
+"vorher": {
+"gebaeude": 1170,
+"luecke_haeuser": 65,
+"luecke_m": 429.0,
+"doppelt_aa_m": 1717.1,
+"doppelt_ai_m": 311.4,
+"doppelt_haeuser": 342
+},
+"nachher": {
+"gebaeude": 1170,
+"luecke_haeuser": 11,
+"luecke_m": 83.5,
+"doppelt_aa_m": 13.9,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 10
+}
+},
+"5_8": {
+"vorher": {
+"gebaeude": 2428,
+"luecke_haeuser": 146,
+"luecke_m": 688.0,
+"doppelt_aa_m": 3788.2,
+"doppelt_ai_m": 401.1,
+"doppelt_haeuser": 727
+},
+"nachher": {
+"gebaeude": 2428,
+"luecke_haeuser": 26,
+"luecke_m": 168.5,
+"doppelt_aa_m": 40.2,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 35
+}
+},
+"5_9": {
+"vorher": {
+"gebaeude": 98,
+"luecke_haeuser": 10,
+"luecke_m": 66.0,
+"doppelt_aa_m": 221.3,
+"doppelt_ai_m": 7.3,
+"doppelt_haeuser": 18
+},
+"nachher": {
+"gebaeude": 98,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 1.3,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 2
+}
+},
+"6_-11": {
+"vorher": {
+"gebaeude": 3788,
+"luecke_haeuser": 193,
+"luecke_m": 959.0,
+"doppelt_aa_m": 5270.2,
+"doppelt_ai_m": 577.0,
+"doppelt_haeuser": 1040
+},
+"nachher": {
+"gebaeude": 3788,
+"luecke_haeuser": 21,
+"luecke_m": 90.5,
+"doppelt_aa_m": 49.1,
+"doppelt_ai_m": 1.0,
+"doppelt_haeuser": 39
+}
+},
+"6_11": {
+"vorher": {
+"gebaeude": 2485,
+"luecke_haeuser": 138,
+"luecke_m": 822.5,
+"doppelt_aa_m": 9577.8,
+"doppelt_ai_m": 774.2,
+"doppelt_haeuser": 1067
+},
+"nachher": {
+"gebaeude": 2485,
+"luecke_haeuser": 23,
+"luecke_m": 137.5,
+"doppelt_aa_m": 81.7,
+"doppelt_ai_m": 3.5,
+"doppelt_haeuser": 70
+}
+},
+"7_-10": {
+"vorher": {
+"gebaeude": 2419,
+"luecke_haeuser": 80,
+"luecke_m": 591.5,
+"doppelt_aa_m": 3256.2,
+"doppelt_ai_m": 538.9,
+"doppelt_haeuser": 723
+},
+"nachher": {
+"gebaeude": 2419,
+"luecke_haeuser": 11,
+"luecke_m": 143.0,
+"doppelt_aa_m": 41.0,
+"doppelt_ai_m": 3.5,
+"doppelt_haeuser": 30
+}
+},
+"7_-4": {
+"vorher": {
+"gebaeude": 1164,
+"luecke_haeuser": 50,
+"luecke_m": 152.0,
+"doppelt_aa_m": 2413.0,
+"doppelt_ai_m": 141.5,
+"doppelt_haeuser": 390
+},
+"nachher": {
+"gebaeude": 1164,
+"luecke_haeuser": 5,
+"luecke_m": 16.0,
+"doppelt_aa_m": 20.2,
+"doppelt_ai_m": 0.5,
+"doppelt_haeuser": 14
+}
+},
+"7_-5": {
+"vorher": {
+"gebaeude": 491,
+"luecke_haeuser": 13,
+"luecke_m": 56.5,
+"doppelt_aa_m": 877.4,
+"doppelt_ai_m": 115.4,
+"doppelt_haeuser": 192
+},
+"nachher": {
+"gebaeude": 491,
+"luecke_haeuser": 2,
+"luecke_m": 11.0,
+"doppelt_aa_m": 11.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 11
+}
+},
+"7_-9": {
+"vorher": {
+"gebaeude": 97,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 302.5,
+"doppelt_ai_m": 21.4,
+"doppelt_haeuser": 40
+},
+"nachher": {
+"gebaeude": 97,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 1.5,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 1
+}
+},
+"7_11": {
+"vorher": {
+"gebaeude": 371,
+"luecke_haeuser": 23,
+"luecke_m": 252.0,
+"doppelt_aa_m": 1644.8,
+"doppelt_ai_m": 115.2,
+"doppelt_haeuser": 119
+},
+"nachher": {
+"gebaeude": 371,
+"luecke_haeuser": 2,
+"luecke_m": 7.0,
+"doppelt_aa_m": 8.8,
+"doppelt_ai_m": 0.3,
+"doppelt_haeuser": 6
+}
+},
+"7_8": {
+"vorher": {
+"gebaeude": 2760,
+"luecke_haeuser": 118,
+"luecke_m": 776.5,
+"doppelt_aa_m": 5025.9,
+"doppelt_ai_m": 476.6,
+"doppelt_haeuser": 838
+},
+"nachher": {
+"gebaeude": 2760,
+"luecke_haeuser": 23,
+"luecke_m": 116.0,
+"doppelt_aa_m": 52.3,
+"doppelt_ai_m": 1.0,
+"doppelt_haeuser": 47
+}
+},
+"8_-4": {
+"vorher": {
+"gebaeude": 1958,
+"luecke_haeuser": 76,
+"luecke_m": 424.5,
+"doppelt_aa_m": 5252.1,
+"doppelt_ai_m": 390.8,
+"doppelt_haeuser": 813
+},
+"nachher": {
+"gebaeude": 1958,
+"luecke_haeuser": 20,
+"luecke_m": 144.0,
+"doppelt_aa_m": 42.9,
+"doppelt_ai_m": 2.0,
+"doppelt_haeuser": 42
+}
+},
+"8_-5": {
+"vorher": {
+"gebaeude": 452,
+"luecke_haeuser": 30,
+"luecke_m": 134.0,
+"doppelt_aa_m": 1043.1,
+"doppelt_ai_m": 82.9,
+"doppelt_haeuser": 149
+},
+"nachher": {
+"gebaeude": 452,
+"luecke_haeuser": 5,
+"luecke_m": 27.0,
+"doppelt_aa_m": 6.0,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 5
+}
+},
+"9_-8": {
+"vorher": {
+"gebaeude": 226,
+"luecke_haeuser": 5,
+"luecke_m": 68.5,
+"doppelt_aa_m": 493.9,
+"doppelt_ai_m": 99.7,
+"doppelt_haeuser": 108
+},
+"nachher": {
+"gebaeude": 226,
+"luecke_haeuser": 1,
+"luecke_m": 39.5,
+"doppelt_aa_m": 11.0,
+"doppelt_ai_m": 0.6,
+"doppelt_haeuser": 12
+}
+},
+"9_-9": {
+"vorher": {
+"gebaeude": 251,
+"luecke_haeuser": 14,
+"luecke_m": 96.0,
+"doppelt_aa_m": 658.8,
+"doppelt_ai_m": 105.5,
+"doppelt_haeuser": 101
+},
+"nachher": {
+"gebaeude": 251,
+"luecke_haeuser": 0,
+"luecke_m": 0.0,
+"doppelt_aa_m": 7.8,
+"doppelt_ai_m": 0.0,
+"doppelt_haeuser": 7
+}
+}
+}
+}

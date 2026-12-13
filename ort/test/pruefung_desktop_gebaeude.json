@@ -1,0 +1,296 @@
+{
+ "ger": "desktop",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 391.6,
+  "weg_m": 291,
+  "vmax": 10.1,
+  "abAchseMax": 1.36,
+  "kollisionsproben": 0,
+  "proben": 183,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2317.3,
+    -44032.8,
+    9.16,
+    0
+   ],
+   [
+    -2329.5,
+    -44037.5,
+    8.44,
+    0
+   ],
+   [
+    -2344.6,
+    -44043.4,
+    9.04,
+    0
+   ],
+   [
+    -2360.7,
+    -44049.5,
+    8.49,
+    0
+   ],
+   [
+    -2377.3,
+    -44055.9,
+    8.07,
+    0
+   ],
+   [
+    -2393,
+    -44062,
+    7.61,
+    0.04
+   ],
+   [
+    -2408.9,
+    -44068.2,
+    9.23,
+    0.13
+   ],
+   [
+    -2423.6,
+    -44074.7,
+    8.55,
+    0.06
+   ],
+   [
+    -2437.5,
+    -44082.7,
+    8.83,
+    0.16
+   ],
+   [
+    -2450.6,
+    -44091.6,
+    7.86,
+    0.14
+   ],
+   [
+    -2465.2,
+    -44097.3,
+    10.1,
+    1.32
+   ],
+   [
+    -2481.4,
+    -44097,
+    7.01,
+    0.86
+   ],
+   [
+    -2497,
+    -44093.1,
+    6.68,
+    0.72
+   ],
+   [
+    -2512.6,
+    -44089.3,
+    6.74,
+    0.62
+   ],
+   [
+    -2528.1,
+    -44084.4,
+    7.01,
+    0.89
+   ],
+   [
+    -2543.4,
+    -44079.2,
+    7.79,
+    0.85
+   ],
+   [
+    -2558.9,
+    -44074.2,
+    7.75,
+    0.88
+   ],
+   [
+    -2573.6,
+    -44068.9,
+    7.46,
+    0.35
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 1.8,
+  "frameMs": {
+   "median": 549.9,
+   "p95": 616.7
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 592,
+  "dreiecke": 529757,
+  "texturen": 180,
+  "geometrien": 1523
+ },
+ "fehler": [
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

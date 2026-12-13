@@ -1137,6 +1137,40 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   | Prüfwände | 9/9 | 9/9 |
   | Doppelte Geometrie | 0 | 0 |
 
+## Echte Bäume für die ganze Schweiz (13.12.2026, noch nicht live)
+
+**Bisher:** Einzelbäume nur in 136 Regionen (Kanton Luzern und die Orte, `trees.py`). Sonst war Wald nur eine Fläche mit Luftbild.
+
+**Neu** (`pipeline/baeume_ch.py`): 86,7 Mio. Bäume in 608 weiteren Regionen, 744 Regionen haben jetzt echte Bäume, 428 MB `r/*.trz`.
+
+**Verfahren** wie `trees.py`: Oberflächenmodell minus Geländemodell, Gebäude ausgespart, Kronenspitzen als lokale Maxima ab 3,5 m.
+- Quellen: swissSURFACE3D Raster, swissALTI3D 2 m.
+- Oberflächenmodell nur in der 1-m-Stufe des COG, per HTTP-Bereichsabfrage gelesen. Das sind rund 140 statt 570 GB.
+  - Probe Bern 2597-1194: 95 % der Bäume decken sich mit der vollen Auflösung (≤ 2 m), 6 % weniger Bäume.
+  - 35 277 Kilometerkacheln, 1 h 42 min mit 10 Prozessen.
+  - An der Landesgrenze sind Kacheln beschnitten. Sie werden aufs volle Raster gelegt.
+- Gebäude aus den Spielregionen, Farbprobe aus den unveränderten Landschaftskacheln 1,56 m.
+
+**Gegen Fehlstellen** (zuerst bis 192 000 «Bäume» je km² auf Gletschern und Seen, wo Oberflächen- und Geländemodell abweichen):
+- Die Krone muss sich um mindestens 0,8 m von der Umgebung (7 m) abheben.
+- Grau und Weiss zählen nicht (Fels, Eis, Schnee, Beton).
+- Baumgrenze 2350 m ü. M.
+- Sichtprobe Vallée de Joux und Alpweide: Bäume nur im Wald und auf den Baumgruppen, keine auf Wasser oder Weide.
+
+**Nadel/Laub:** nach dem Waldmischungsgrad LFI (BAFU, aus Sentinel-1/2, 10 m Raster, Laubbaumanteil je Zelle; opendata.swiss «BY», Quelle BAFU; Stand 31.10.2023).
+- Die bisherige Regel nach der Kronenform erkannte in dichten Beständen kaum Nadelbäume, auch bei voller Auflösung (Vallée de Joux: 4 %).
+- Neu ist jeder Baum mit der Wahrscheinlichkeit 1 − Laubanteil am Ort ein Nadelbaum. Landesweit sind es 58,5 % Nadelbäume.
+- Proben: Laubanteil Vallée de Joux 9 %, Emmental 31 %, Tessin 85 %, Sihlwald 42 %.
+- Das gilt auch für die 136 bisherigen Regionen (Sicherung in `data/trz_vor_mischung`). Der Kronenradius ist angepasst, die Verbreiterung im dichten Wald bleibt.
+- Im Spiel ist das Nadelbaumbild fast neutral grau (49/49/47) und wirkte grauviolett. Es hat jetzt einen dunkelgrünen Fichtenton (genähert).
+
+**Bildrate** (Software-Grafik, gleiche Ansicht ohne und mit neuen Bäumen):
+
+| Ort | Desktop | Handy |
+|---|---|---|
+| Emmental | 3,3 → 2,2 Bilder/s, Dreiecke 185 000 → 281 000 | 8,7 → 7,3 Bilder/s |
+| Vallée de Joux (dichter Wald) | 3,3 → 1,2 Bilder/s, Dreiecke 133 000 → 341 000 | 8,2 → 6,0 Bilder/s |
+
 ## Livegang 9 (13.12.2026)
 
 - Hochgeladen: 1006 Bodenkacheln `lb/` (gefüllt, 3,15 GB) und 766 Objektdateien `o/`, 1757 Dateien in 760 s.

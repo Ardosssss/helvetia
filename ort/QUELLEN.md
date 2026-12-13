@@ -1103,7 +1103,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Davon 15 438 Trinkbrunnen, 9795 Brunnen, 7138 Kirchen, 5707 Grenzsteine, 5428 Wegkreuze, 3582 Bildstöcke, 3438 Skulpturen.
 - Alte Objekte: 11 595 von 11 843 unverändert oder ergänzt. 247 IVS-Wegbegleiter sind durch dasselbe Objekt aus OSM ersetzt (gleiche Familie, weniger als 35 m entfernt; OSM ist genauer). Eine doppelte Kirche (Punkt und Gebäude) ist zusammengelegt.
 
-## Genaue Landesgrenze (13.12.2026, noch nicht live)
+## Genaue Landesgrenze (13.12.2026)
 
 **Bisher:** `BORDER` in `src/a_core.js` hatte 145 Punkte und war etwa 2 km genau.
 - 539 km² Schweiz lagen ausserhalb, darunter der Klettgau und Ramsen (SH), Teile von Rheinfelden und Möhlin sowie Les Brenets. Dort lagen 14 203 GWR-Gebäude, wohin die Figur nicht gehen konnte.
@@ -1137,7 +1137,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   | Prüfwände | 9/9 | 9/9 |
   | Doppelte Geometrie | 0 | 0 |
 
-## Echte Bäume für die ganze Schweiz (13.12.2026, noch nicht live)
+## Echte Bäume für die ganze Schweiz (13.12.2026)
 
 **Bisher:** Einzelbäume nur in 136 Regionen (Kanton Luzern und die Orte, `trees.py`). Sonst war Wald nur eine Fläche mit Luftbild.
 
@@ -1170,6 +1170,29 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 |---|---|---|
 | Emmental | 3,3 → 2,2 Bilder/s, Dreiecke 185 000 → 281 000 | 8,7 → 7,3 Bilder/s |
 | Vallée de Joux (dichter Wald) | 3,3 → 1,2 Bilder/s, Dreiecke 133 000 → 341 000 | 8,2 → 6,0 Bilder/s |
+
+## Livegang 10 (13.12.2026)
+
+- Daten: 1082 Dateien, 750 MB in 354 s.
+  - 744 Baumdateien, 144 Regionsdateien, 67 Gebäudedateien, 81 Bodenkacheln, 45 Objektdateien, Index.
+  - Öffentliche MD5-Prüfung: 1082 von 1082 gleich.
+  - Datenspeicher danach rund 8,8 GB.
+- Spielcode: beide Live-Branches auf a196617 (genaue Landesgrenze, dunkelgrüne Nadelbäume).
+- Prüfläufe vorher (`ort/test/pruefung_*_lg10.json`), Seitenfehler jeweils 0:
+
+  | | Handy | Desktop |
+  |---|---|---|
+  | Fahrten | 2/2 | 2/2 |
+  | Kollisionen | 0 | 0 |
+  | Abweichung von der Achse | 0,81 m | 1,57 m |
+  | Prüfwände | 9/9 | 9/9 |
+
+- Live-Test auf GitHub Pages: 0 Seitenfehler, 0 HTTP-Fehler.
+  - Wilchingen (Klettgau) erreichbar und bebaut.
+  - Vallée de Joux mit Fichtenwald.
+  - Emmental mit Waldrändern aus Einzelbäumen.
+  - Alle Objektdateien liefern 200.
+- Noch offen: Ein Teil der Kacheln von swissBUILDINGS3D wird nur im neuesten Jahrgang geladen. Dieser deckt oft nur einen frisch beflogenen Streifen ab, etwa am Südufer des Neuenburgersees. Dort stehen dann nur OSM-Grundrisse ohne vermessenes Dach.
 
 ## Livegang 9 (13.12.2026)
 

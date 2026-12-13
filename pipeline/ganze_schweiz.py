@@ -93,15 +93,17 @@ def alti_laden(regs):
 
 # ---------------------------------------------------------------- Landschaftskacheln 1,56 m (Dachfarbe, aus dem eigenen Datenspeicher)
 def lb_laden(regs):
-    fein = {tuple(v) for v in json.load(open('../w/index.json')).get('fein', [])}; S = 6400; neu = []
+    """Unveränderte 1,56-m-Kacheln für die Dachfarbe (regions.lb156) nach data/lb_roh/: aus R2, solange dort noch die
+    Originale liegen (MD5 wie in data/fein_fertig.json), sonst neu aus dem WMTS (landbild_ortho.roh)"""
+    import landbild_ortho as LO
+    fein = {tuple(v) for v in json.load(open('../w/index.json')).get('fein', [])}; S = 6400
     want = {(i, j) for k in regs for i in range(math.floor(k[0] * REG / S), math.floor(((k[0] + 1) * REG - 1) / S) + 1) for j in range(math.floor(k[1] * REG / S), math.floor(((k[1] + 1) * REG - 1) / S) + 1)} & fein
     def dl(t):
-        f = f'lb/f_{t[0]}_{t[1]}.jpg'
+        f = f'data/lb_roh/f_{t[0]}_{t[1]}.jpg'
         if os.path.exists('../' + f): return None
-        r = subprocess.run(['curl', '-sf', '-o', '../' + f, R2 + f]); return f if r.returncode == 0 else None
-    os.makedirs('../lb', exist_ok=True)
-    with ThreadPoolExecutor(8) as ex: neu = [f for f in ex.map(dl, sorted(want)) if f]
-    return neu, {f'lb/f_{i}_{j}.jpg' for i, j in want}
+        return f if LO.roh(*t) else None
+    with ThreadPoolExecutor(4) as ex: neu = [f for f in ex.map(dl, sorted(want)) if f]
+    return neu, {f'data/lb_roh/f_{i}_{j}.jpg' for i, j in want}
 
 
 # ---------------------------------------------------------------- Gebäudekacheln

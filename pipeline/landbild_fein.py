@@ -45,10 +45,11 @@ def fuellen(o, i, j):
 def liste():
     ch = LB.grenze().buffer(-2000); x0, z0, x1, z1 = ch.bounds                               # grenze() hat 3 km Rand, hier 1 km
     return [(i, j) for j in range(math.floor(z0 / S), math.floor(z1 / S) + 1) for i in range(math.floor(x0 / S), math.floor(x1 / S) + 1) if ch.intersects(box(i * S, j * S, (i + 1) * S, (j + 1) * S))]
-def erzeugen(i, j):
+def erzeugen(i, j, ordner=None):
+    """ordner: Zielordner (Standard lb/); landbild_ortho.py legt hier die unveränderten Kacheln für die Dachfarben ab"""
     o, miss, n = kachel(i, j)
     if (o.min(2) > 250).mean() > .97: return None, miss, n, 0
-    o, l0 = fuellen(o, i, j); out = OUT + f'f_{i}_{j}.jpg'
+    o, l0 = fuellen(o, i, j); out = os.path.join(ordner or OUT, f'f_{i}_{j}.jpg')
     Image.fromarray(o).save(out + '.tmp', 'JPEG', quality=74, optimize=True, progressive=True); os.replace(out + '.tmp', out); return out, miss, n, l0
 def main():
     os.makedirs(OUT, exist_ok=True); T = liste(); D = json.load(open(FERTIG)) if os.path.exists(FERTIG) else {}

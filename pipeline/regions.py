@@ -146,10 +146,11 @@ def hiro(x, z):
     n = a.shape[0]; return a[min(n - 1, int((z - j * 800) / 800 * n)), min(n - 1, int((x - i * 800) / 800 * n))]
 lb_cache = {}
 def lb156(x, z):
-    """Farbe aus den Landschaftskacheln 1,56 m (lb/f_*.jpg, 6,4 km), falls vorhanden"""
+    """Farbe aus den Landschaftskacheln 1,56 m (6,4 km), falls vorhanden. Unveränderte Kacheln aus data/lb_roh/: im Spielordner
+    lb/ sind Grundrisse und 3 m Rand mit Boden gefüllt (landbild_ortho.py), dort gäbe es keine Dachfarbe mehr."""
     i, j = math.floor(x / 6400), math.floor(z / 6400); k = (i, j)
     if k not in lb_cache:
-        p = f'../lb/f_{i}_{j}.jpg'
+        p = f'../data/lb_roh/f_{i}_{j}.jpg'
         if len(lb_cache) > 6: lb_cache.clear()
         try: lb_cache[k] = np.asarray(Image.open(p).convert('RGB')) if os.path.exists(p) else None
         except Exception: lb_cache[k] = None

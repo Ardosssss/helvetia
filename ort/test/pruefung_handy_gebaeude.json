@@ -1,0 +1,302 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 72.694,
+  "weg_m": 290,
+  "vmax": 11.49,
+  "abAchseMax": 1.27,
+  "kollisionsproben": 0,
+  "proben": 242,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.5,
+    -44029.8,
+    6.49,
+    0
+   ],
+   [
+    -2314.6,
+    -44031.8,
+    8.99,
+    0
+   ],
+   [
+    -2320.1,
+    -44033.9,
+    10.12,
+    0
+   ],
+   [
+    -2324.2,
+    -44035.5,
+    7.94,
+    0
+   ],
+   [
+    -2329.8,
+    -44037.6,
+    8.42,
+    0
+   ],
+   [
+    -2336.5,
+    -44040.2,
+    9.57,
+    0
+   ],
+   [
+    -2345,
+    -44043.5,
+    8.98,
+    0
+   ],
+   [
+    -2355.2,
+    -44047.4,
+    8.75,
+    0
+   ],
+   [
+    -2364,
+    -44050.8,
+    7.34,
+    0
+   ],
+   [
+    -2370.6,
+    -44053.4,
+    8.95,
+    0
+   ],
+   [
+    -2386.6,
+    -44059.6,
+    8.6,
+    0
+   ],
+   [
+    -2402.3,
+    -44065.6,
+    8.42,
+    0
+   ],
+   [
+    -2418,
+    -44072.2,
+    10.75,
+    0.02
+   ],
+   [
+    -2430.7,
+    -44078.8,
+    7.41,
+    0.2
+   ],
+   [
+    -2444.9,
+    -44087.5,
+    7.8,
+    0.19
+   ],
+   [
+    -2459.6,
+    -44096.6,
+    8.43,
+    0.64
+   ],
+   [
+    -2473.1,
+    -44098.2,
+    2.79,
+    0.32
+   ],
+   [
+    -2482.9,
+    -44097.7,
+    8.2,
+    0.2
+   ],
+   [
+    -2496.8,
+    -44093.8,
+    9.63,
+    0.14
+   ],
+   [
+    -2511.7,
+    -44088.9,
+    7.48,
+    0.02
+   ],
+   [
+    -2525.8,
+    -44084.2,
+    8.55,
+    0
+   ],
+   [
+    -2542.4,
+    -44078.7,
+    8.66,
+    0.01
+   ],
+   [
+    -2558.8,
+    -44073.3,
+    11.09,
+    0
+   ],
+   [
+    -2575.4,
+    -44068.2,
+    7.38,
+    0.18
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 9.5,
+  "frameMs": {
+   "median": 100,
+   "p95": 150.1
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 177,
+  "dreiecke": 287800,
+  "texturen": 135,
+  "geometrien": 833
+ },
+ "fehler": [
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "CE Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

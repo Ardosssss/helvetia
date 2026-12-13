@@ -1079,7 +1079,14 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Schatten (Helligkeit unter 60) zählen nicht als Quelle. Erster Versuch ohne diese Regel: In der Berner Altstadt wurden Gassen und Höfe schwarz.
 - Kacheln ohne Gebäude bleiben unverändert.
 - Die unveränderten Kacheln liegen in `data/lb_roh/`. Daraus misst `regions.py` weiter die Dachfarbe (`lb156`). Im Datenspeicher gibt es danach nur die gefüllten Kacheln. Darum holt `ganze_schweiz.py` die Originale nur, wenn ihre MD5-Summe zu `data/fein_fertig.json` passt, sonst neu aus dem WMTS.
-- 1190 Kacheln, 0 Fehler, 44 Minuten mit 4 Prozessen. Gebäude bedecken im Mittel 1,2 % einer Kachel, gefüllt werden 2,0 %, höchstens 28 %.
+- Gebäude ohne Geländepunkt (`gr` = 0, viele FileGDB-Kacheln, etwa im Wallis) zählen mit. Ein erster Lauf hatte sie übersehen.
+- 1190 Kacheln, 0 Fehler, 54 Minuten mit 4 Prozessen. Gebäude bedecken im Mittel 1,5 % einer Kachel, gefüllt werden 2,6 %, höchstens 30 %. 184 Kacheln ohne Gebäude bleiben unverändert, 1006 sind geändert (3,15 GB).
+
+**Gegenprobe Gebäude mit dem GWR** (3,18 Mio. Gebäudepunkte, eidg. Gebäude- und Wohnungsregister):
+- 92,8 % der GWR-Punkte liegen in einem Spielgebäude oder höchstens 3 m daneben. Im Median sind es 94 % je Region, nur 8 von 612 Regionen liegen unter 80 %.
+- Der Rest sind vor allem Punkte ohne Haus: projektierte oder unterirdische Bauten und Kleinbauten.
+- Rund 7100 Gebäude liegen ausserhalb der Spielgrenze. Die Landesgrenze im Spiel (`BORDER`, 145 Punkte) ist stark vereinfacht. Ausserhalb liegen der Klettgau und Ramsen (SH), Teile von Rheinfelden und Möhlin sowie Les Brenets. Dorthin kann die Figur nicht gehen.
+- Gegenüber der genauen Grenze (swissBOUNDARIES3D) liegen 539 km² Schweiz ausserhalb der Spielgrenze und 1074 km² Ausland innerhalb. Das ist noch offen.
 
 **Vergleich im Spiel** (lokal, Software-Grafik, Mittag):
 - Langnau von oben: deutlich weniger weisse Flecken neben den Häusern, der Boden ist grauer.

@@ -640,6 +640,13 @@ Anlass waren drei Street-View-Aufnahmen (Chappelhof 2, Fläcke, Huebmattstrasse)
     - Nach 14 s lud rechts noch eine Nachbarkachel, nach 45 s war alles geladen.
     - Schärfe im Vordergrund live wie lokal: Laplace-Varianz 109,5 gegen 109,7.
   - Prüfläufe (`pruefung_*_landbild.json`): Handy und Desktop je 2 von 2 Zielen, 0 Kollisionen, 9 von 9 Prüfwänden, 0 Fehler. Abweichung von der Achse 0,98 m bzw. 1,39 m.
+- Siebter Livegang (13.12.2026, mit Freigabe):
+  - Hochgeladen: alle 136 Regionen `r/*.b3z` mit der Wandkorrektur (69,4 MB, in 46 s übertragen). Dazu `w/index.json` mit der Liste `fein` der 1190 Landschaftskacheln 1,56 m; die Kacheln selbst waren schon geprüft im Datenspeicher.
+  - Öffentlich per MD5 geprüft: alle 136 Regionen und `index.json` identisch.
+  - Live-Branches per Fast-Forward von aefd195 auf c2a2431. Live sind damit die Ebene 1,56 m mit begrenztem Laden und die angepassten Startstellen in `ort/beromuenster.json`.
+  - Live-Test mit freier Kamera: Littauerboden und Schenkon mit Fassade, zwischen Bern und Thun die Landschaft 1,56 m, auf der Fläcke die Fassadenpläne wie zuvor.
+    - 0 Seitenfehler, keine Fehlantworten.
+    - 17 Anfragen nach Landschaftskacheln für 16 verschiedene über 4 Orte (rund 60 km).
 
 ## Abdeckung (Lauf vom 8.12.2026)
 

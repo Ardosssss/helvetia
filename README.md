@@ -136,6 +136,8 @@ python3 regions.py         # Regionen, Landesstrassen, Tunnel, Index (nur einzel
 python3 ganze_schweiz.py abdeckung && python3 b3d_list.py && python3 ganze_schweiz.py plan && python3 ganze_schweiz.py lauf   # Gebäude ganze Schweiz in Paketen (statt regions.py für alles)
 python3 wandluecken.py --schreiben   # danach: fehlende Wandstücke an Anbauten ergänzen, doppelte Wände kürzen (passt ort/beromuenster.json an)
 python3 gebaeude_pruefung.py         # Prüfung aller Gebäude (Wände, Richtung, Höhe, Dachfarbe) -> ort/test/gebaeude_pruefung.json
+python3 landbild_ortho.py alle       # Landschaft 1,56 m: Grundriss + 3 m mit Boden füllen (Originale in data/lb_roh für die Dachfarbe)
+python3 objekte.py                   # Kleinobjekte (Brunnen, Kreuze, Kirchen …) für alle Regionen -> o/
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/
 python3 kantone.py         # Kantonsraster für das Ortsbild (swissBOUNDARIES3D) -> media/kantone.png

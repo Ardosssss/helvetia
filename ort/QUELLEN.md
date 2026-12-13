@@ -1029,7 +1029,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Je Paket:
   - Gebäudekacheln laden und zerlegen: 1763 Kacheln CityGML, 1145 FileGDB. Sie bleiben in `data/b3d/t2`.
   - Höhenkacheln swissALTI3D 2 m laden: 46 070 Kacheln. Bisher hatte das Höhenraster 25 m nur in der alten Abdeckung Feindaten, sonst das Landesraster 100 m.
-  - Landschaftskacheln 1,56 m aus dem eigenen Datenspeicher laden. Sie geben die Dachfarbe, wo es keine schärferen Bilder gibt (`lb156` in `regions.py`).
+  - Landschaftskacheln 1,56 m laden (unverändert, `data/lb_roh/`). Sie geben die Dachfarbe, wo es keine schärferen Bilder gibt (`lb156` in `regions.py`).
   - `regions.py` für die Regionen des Pakets laufen lassen. Bei Einzelregionen lädt es nur die Gebäudekacheln, die sie berühren.
   - Höhen- und Landschaftskacheln danach wieder löschen. Während ein Paket gebaut wird, lädt das Skript schon das nächste.
   - Dauer: 4 bis 10 Minuten je Paket, ohne Fehler.
@@ -1066,6 +1066,26 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   | Bern | 1414 Aufrufe, 0,97 Mio. Dreiecke, 2,0 Bilder/s | 373 Aufrufe, 0,40 Mio. Dreiecke, 9,4 Bilder/s |
   | Fläcke | 589 Aufrufe, 0,44 Mio. Dreiecke, 4,0 Bilder/s | 158 Aufrufe, 0,19 Mio. Dreiecke, 12,0 Bilder/s |
 
+
+## Boden neben den Häusern ohne Dachfarbe (Landschaft 1,56 m, 13.12.2026)
+
+**Befund:** In Orten ohne eigenes Ortsbild (zum Beispiel Langnau, Ostermundigen, Dörfer) liegt neben den 3D-Häusern weisse oder rote Farbe auf dem Boden, aus der Nähe wie Schnee.
+- Ursache: SWISSIMAGE mit 1,56 m je Pixel (`lb/`, WMTS Zoom 16) zeigt die Dächer unscharf. Dachfarbe läuft 3 bis 5 m auf den Boden neben dem Haus. Im Spiel wird ein Pixel rund 28-fach vergrössert.
+- Ein echtes Orthofoto wie bei den Ortsbildern ging nicht. Die Messung des Dachversatzes (`ortsbilder.feld_k`) fand in Langnau bei 434 von 441 Feldern keine Kanten. Grundriss und Bild liegen höchstens etwa einen Pixel auseinander.
+
+**Neu** (`pipeline/landbild_ortho.py`):
+- Grundriss jedes Gebäudes plus 2 Pixel (3,1 m) aus dem freien Boden daneben füllen. Verfahren: gewichtetes Mittel, grob nach fein, mit weichem Saum.
+- Gebäude: Dachdreiecke aus `r/*.b3z` und Grundrisse ohne Vermessungsdach aus `r/*.json`.
+- Schatten (Helligkeit unter 60) zählen nicht als Quelle. Erster Versuch ohne diese Regel: In der Berner Altstadt wurden Gassen und Höfe schwarz.
+- Kacheln ohne Gebäude bleiben unverändert.
+- Die unveränderten Kacheln liegen in `data/lb_roh/`. Daraus misst `regions.py` weiter die Dachfarbe (`lb156`). Im Datenspeicher gibt es danach nur die gefüllten Kacheln. Darum holt `ganze_schweiz.py` die Originale nur, wenn ihre MD5-Summe zu `data/fein_fertig.json` passt, sonst neu aus dem WMTS.
+- 1190 Kacheln, 0 Fehler, 44 Minuten mit 4 Prozessen. Gebäude bedecken im Mittel 1,2 % einer Kachel, gefüllt werden 2,0 %, höchstens 28 %.
+
+**Vergleich im Spiel** (lokal, Software-Grafik, Mittag):
+- Langnau von oben: deutlich weniger weisse Flecken neben den Häusern, der Boden ist grauer.
+- Ostermundigen: keine Verschlechterung, neben den Wohnblöcken etwas sauberer.
+- Auf Strassenhöhe ist der Unterschied klein.
+- Die Ortsbilder (183 Orte) und die Gemeindebilder haben schon ein eigenes Orthofoto. Dort ändert sich nichts.
 
 ## Kleinobjekte für die ganze Schweiz (13.12.2026)
 

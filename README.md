@@ -89,7 +89,7 @@ Die folgenden Ordner entstehen durch die Pipeline und liegen im R2-Bucket (nicht
 | Pfad | Inhalt |
 |---|---|
 | `w/` | Landesdaten: Höhenmodell 100 m (`dem*.png`), Luftbilder Schweiz (`ortho.jpg`, `n_*.jpg`) und Kanton Luzern (`l_*.jpg`), Ortsliste, Index mit Tunnelportalen |
-| `r/` | 766 Regionen (je 8 × 8 km, ganze Schweiz): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 2,75 Millionen Gebäude, Gebäudeart und Stockwerke aus dem eidg. Gebäuderegister, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone) im ganzen Kanton Luzern und in allen übrigen Orten (rund 6,2 Millionen Bäume in 136 Regionen) |
+| `r/` | 772 Regionen (je 8 × 8 km, ganze Schweiz bis zur genauen Landesgrenze): `*.json` mit Strassen, Wasser, Bäumen, Höhenraster 25 m und den Gebäuden ohne Vermessungsdach; `*.b3z` mit den echten Dachformen (swissBUILDINGS3D, rund 2,75 Millionen Gebäude, Gebäudeart und Stockwerke aus dem eidg. Gebäuderegister, komprimiertes Binärformat, siehe `pipeline/regions.py`); `*.trz` mit echten Bäumen (Standort, Höhe, Krone, Nadel/Laub nach dem Waldmischungsgrad LFI), rund 93 Millionen Bäume in 744 Regionen (Kanton Luzern und Orte aus `trees.py`, übrige Schweiz aus `baeume_ch.py`) |
 | `n/` | Hauptstrassen ausserhalb der Detailgebiete |
 | `f/` | echte Fotos mit GPS-Position (Wikimedia Commons) rund um Beromünster für die Fotoansicht, `index.json` mit Autor, Lizenz und Quelle |
 | `z/` | Luftbilder der 183 Orte (rund 1 m pro Pixel, auf das 800-m-Geländeraster ausgerichtet) und besonders scharfe 800-m-Kacheln `h_*.jpg` (0,4 m pro Pixel) für den ganzen Kanton Luzern und alle übrigen Orte (3423 Kacheln, rund 2,4 GB) |
@@ -138,6 +138,8 @@ python3 wandluecken.py --schreiben   # danach: fehlende Wandstücke an Anbauten 
 python3 gebaeude_pruefung.py         # Prüfung aller Gebäude (Wände, Richtung, Höhe, Dachfarbe) -> ort/test/gebaeude_pruefung.json
 python3 landbild_ortho.py alle       # Landschaft 1,56 m: Grundriss + 3 m mit Boden füllen (Originale in data/lb_roh für die Dachfarbe)
 python3 objekte.py                   # Kleinobjekte (Brunnen, Kreuze, Kirchen …) für alle Regionen -> o/
+python3 grenze_genau.py --schreiben  # Landesgrenze im Spiel aus swissBOUNDARIES3D (BORDER in src/a_core.js)
+python3 baeume_ch.py liste && python3 baeume_ch.py lauf && python3 baeume_ch.py schreiben   # echte Bäume übrige Schweiz (swissSURFACE3D 1 m, Waldmischungsgrad LFI)
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/
 python3 kantone.py         # Kantonsraster für das Ortsbild (swissBOUNDARIES3D) -> media/kantone.png

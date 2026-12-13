@@ -88,7 +88,7 @@ def alti_laden(regs):
     neu = [(key, h) for key, (y, h) in items.items() if not os.path.exists(D + 'alti/' + key + '.tif')]
     def dl(t): return t[0] if fetch(t[1], D + 'alti/' + t[0] + '.tif') else None
     with ThreadPoolExecutor(8) as ex: ok = [k for k in ex.map(dl, neu) if k]
-    return ok, len(items)
+    return ok, set(items)
 
 
 # ---------------------------------------------------------------- Landschaftskacheln 1,56 m (Dachfarbe, aus dem eigenen Datenspeicher)
@@ -101,7 +101,7 @@ def lb_laden(regs):
         r = subprocess.run(['curl', '-sf', '-o', '../' + f, R2 + f]); return f if r.returncode == 0 else None
     os.makedirs('../lb', exist_ok=True)
     with ThreadPoolExecutor(8) as ex: neu = [f for f in ex.map(dl, sorted(want)) if f]
-    return neu
+    return neu, {f'lb/f_{i}_{j}.jpg' for i, j in want}
 
 
 # ---------------------------------------------------------------- Gebäudekacheln
@@ -150,30 +150,44 @@ def ort_anhaengen(k, alt_b3z):
     return anz
 
 
+def holen(regs):
+    t0 = time.time(); a, g, nb, fehl = b3d_laden(regs)
+    alti_neu, alti_bed = alti_laden(regs); lb_neu, lb_bed = lb_laden(regs)
+    return dict(txt=f'  Gebäudekacheln: {a} CityGML, {g} FileGDB, {nb} Gebäude, Fehler {fehl[:5]}; Höhenkacheln {len(alti_bed)}, neu {len(alti_neu)}; Landschaftskacheln {len(lb_neu)} neu; {round(time.time() - t0)} s',
+                alti_neu=alti_neu, alti_bed=alti_bed, lb_neu=lb_neu, lb_bed=lb_bed)
+
+
 def lauf(nmax):
+    """Pakete abarbeiten. Während regions.py ein Paket baut, werden die Daten des nächsten schon geladen.
+    Selbst geladene Höhen- und Landschaftskacheln werden gelöscht, sobald kein laufendes oder folgendes Paket sie braucht."""
     P = json.load(open(D + 'gs_plan.json'))['pakete']; fp = D + 'gs_fertig.json'; fertig = json.load(open(fp)) if os.path.exists(fp) else []
-    for n, regs in enumerate(P):
-        if n in fertig: continue
-        if nmax <= 0: break
-        nmax -= 1; regs = [tuple(k) for k in regs]; t0 = time.time()
-        print(f'== Paket {n + 1}/{len(P)}: {len(regs)} Regionen', flush=True)
-        a, g, nb, fehl = b3d_laden(regs); print(f'  Gebäudekacheln: {a} CityGML, {g} FileGDB, {nb} Gebäude, Fehler {fehl[:5]}', round(time.time() - t0), 's', flush=True)
-        alti_neu, alti_n = alti_laden(regs); print(f'  Höhenkacheln: {alti_n}, neu geladen {len(alti_neu)}', round(time.time() - t0), 's', flush=True)
-        lb_neu = lb_laden(regs); print(f'  Landschaftskacheln für Dachfarbe: {len(lb_neu)} geladen', flush=True)
+    offen = [n for n in range(len(P)) if n not in fertig][:nmax]
+    if not offen: print('nichts zu tun'); return
+    eigen_alti, eigen_lb = set(), set(); bereit = holen([tuple(k) for k in P[offen[0]]])
+    for q, n in enumerate(offen):
+        regs = [tuple(k) for k in P[n]]; t0 = time.time(); h = bereit
+        print(f'== Paket {n + 1}/{len(P)}: {len(regs)} Regionen', flush=True); print(h['txt'], flush=True)
+        eigen_alti |= set(h['alti_neu']); eigen_lb |= set(h['lb_neu'])
         os.makedirs(D + 'gs_ort_alt', exist_ok=True); ortp = [k for k in regs if k in ORT]
         for k in ortp: shutil.copy(f'../r/{k[0]}_{k[1]}.b3z', D + f'gs_ort_alt/{k[0]}_{k[1]}.b3z')
         arg = ','.join(f'{k[0]}_{k[1]}' for k in regs)
-        r = subprocess.run([sys.executable, 'regions.py', arg], stdout=open(D + f'gs_regions_{n}.log', 'w'), stderr=subprocess.STDOUT, env=dict(os.environ, JOBS='4'))
-        if r.returncode != 0:
+        proc = subprocess.Popen([sys.executable, 'regions.py', arg], stdout=open(D + f'gs_regions_{n}.log', 'w'), stderr=subprocess.STDOUT, env=dict(os.environ, JOBS='4'))
+        nxt = offen[q + 1] if q + 1 < len(offen) else None
+        bereit = holen([tuple(k) for k in P[nxt]]) if nxt is not None else None        # gleichzeitig: Daten des nächsten Pakets
+        if proc.wait() != 0:
             for k in ortp: shutil.copy(D + f'gs_ort_alt/{k[0]}_{k[1]}.b3z', f'../r/{k[0]}_{k[1]}.b3z')
             print('  regions.py FEHLER, siehe', D + f'gs_regions_{n}.log', flush=True); sys.exit(1)
         for k in ortp: print('  Beromünster', k, 'angehängt', ort_anhaengen(k, D + f'gs_ort_alt/{k[0]}_{k[1]}.b3z'), flush=True)
-        for key in alti_neu:
+        if bereit: eigen_alti |= set(bereit['alti_neu']); eigen_lb |= set(bereit['lb_neu'])
+        noch_a = bereit['alti_bed'] if bereit else set(); noch_l = bereit['lb_bed'] if bereit else set()
+        for key in [x for x in eigen_alti if x not in noch_a]:
             try: os.remove(D + 'alti/' + key + '.tif')
             except OSError: pass
-        for f in lb_neu:
+            eigen_alti.discard(key)
+        for f in [x for x in eigen_lb if x not in noch_l]:
             try: os.remove('../' + f)
             except OSError: pass
+            eigen_lb.discard(f)
         fertig.append(n); json.dump(fertig, open(fp, 'w'))
         print(f'  Paket {n + 1} fertig in {round(time.time() - t0)} s; Speicher frei {shutil.disk_usage("..").free // 2**30} GB', flush=True)
 

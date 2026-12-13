@@ -210,6 +210,7 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     schreiben = '--schreiben' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
     files = [a for a in args[0].split(',')] if args else sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'r')) if f.endswith('.b3z'))
+    files = [f for f in files if os.path.exists(os.path.join(ROOT, 'r', f + '.b3z'))]                # Regionen ohne Gebäude haben keine Datei
     B = dict(n=0, geaendert=0, luecke_m=0.0, doppelt_m=0.0, geschuetzt=0, gleich_entfernt=0); remaps = {}; je = {}
     op = os.path.join(ROOT, 'ort', 'beromuenster.json'); O = json.load(open(op, encoding='utf-8')); ortp = {rk: frozenset(h[0] for h in lst) for rk, lst in O['haeuser'].items()}
     with ProcessPoolExecutor(max(1, min(4, os.cpu_count() or 1))) as ex:

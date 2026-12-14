@@ -273,7 +273,7 @@ def aufraeumen(regs):
     for ix, iz in regs:
         f = f'../r/{ix}_{iz}.trz'
         if not os.path.exists(f): continue
-        M = np.zeros((REG, REG), np.uint8)
+        RG = int(REG); M = np.zeros((RG, RG), np.uint8)
         for t, h in L.gebaeude(ix, iz):
             px = np.round((t - [ix * REG, iz * REG]) * 4).astype(np.int32)
             if px.ndim == 2: cv2.fillPoly(M, [px], 1, shift=2)
@@ -284,7 +284,7 @@ def aufraeumen(regs):
         hd = [0x31455254, 0]; pay = []; off = 0; n0 = len(U)
         for cc, n, o, _ in dr:
             ci, cj = int(cc) & 255, int(cc) >> 8; T = U[int(o) // 3:int(o) // 3 + int(n)]
-            x = (ci * CH + T[:, 0] / 4).astype(int).clip(0, REG - 1); z = (cj * CH + T[:, 1] / 4).astype(int).clip(0, REG - 1); T = T[M[z, x] == 0]
+            x = (ci * CH + T[:, 0] / 4).astype(int).clip(0, RG - 1); z = (cj * CH + T[:, 1] / 4).astype(int).clip(0, RG - 1); T = T[M[z, x] == 0]
             if len(T): pay.append(T.reshape(-1)); hd += [int(cc), len(T), off, 0]; off += len(T) * 3
         hd[1] = (len(hd) - 2) // 4; n1 = off // 3; weg += n0 - n1
         if n1 != n0: open(f, 'wb').write(zlib.compress(np.array(hd, '<u4').tobytes() + (np.concatenate(pay).astype('<u2').tobytes() if pay else b''), 9))

@@ -1210,6 +1210,19 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Zürcher Fassaden aus dem KGS-Inventar und Wahrzeichen im ganzen Land (14.12.2026, noch nicht live)
+
+- Die Bilder von Google Street View sind ausgeschlossen. Eine zulässige Quelle sind die Fotos des Kulturgüterschutz-Inventars (BABS, KGS, offene Bundesdaten).
+- 16 weitere Zürcher Bauten mit Fassadenfarbe, Läden und Dach in `stil/kantone/zh.json` (jetzt 46 Wahrzeichen im Kanton):
+  - Metropol, Amtshäuser/Urania, ehemalige Augenklinik, Haus zum Rechberg, Crédit Suisse am Paradeplatz, Alte Kantonsschule, Bahnhof Stadelhofen, Trülle, Haus zum Kiel, Sonnenhof, Kongresshaus, Leuenhof/St. Peterhof, Schulhaus Hirschengraben, Villa Wegmann, Jelmoli, Haus zum Brunnenhof.
+  - Die Farben sind aus den besonnten Teilen der KGS-Fotos abgelesen (Sicherheit «mittel», genähert).
+  - Eine automatische Messung aus Bildausschnitten war unbrauchbar: Schatten, Himmel im Ausschnitt.
+  - Nicht übernommen: Stockargut (Foto schwarz-weiss) sowie Innen- und Detailaufnahmen.
+- `media/stil.json` neu gebaut: 1919 statt 1727 Wahrzeichen liegen auf Spielgebäuden.
+  - Seit dem Gebäudeausbau auf die ganze Schweiz liegen rund 190 bestehende Wahrzeichen im ganzen Land auf Gebäuden, live waren sie bisher ohne Wirkung.
+  - 3 Einträge haben sich durch neu gebaute Gebäude minimal verschoben (Temple de la Fusterie, Villa Charlottenfels, Hôtel de Ville Lausanne), sie gelten weiter.
+- Im Spiel (lokal): Die Anzeige nennt die neuen Zürcher Bauten, das rote Haus zum Brunnenhof steht in der Brunngasse.
+
 ## Livegang 12 (14.12.2026)
 
 - Nur Spielcode: beide Live-Branches auf 095cada (Bäume mittel/fern mit 2 Flächen).

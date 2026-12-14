@@ -1171,7 +1171,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 | Emmental | 3,3 → 2,2 Bilder/s, Dreiecke 185 000 → 281 000 | 8,7 → 7,3 Bilder/s |
 | Vallée de Joux (dichter Wald) | 3,3 → 1,2 Bilder/s, Dreiecke 133 000 → 341 000 | 8,2 → 6,0 Bilder/s |
 
-## Ältere Jahrgänge von swissBUILDINGS3D (14.12.2026, noch nicht live)
+## Ältere Jahrgänge von swissBUILDINGS3D (14.12.2026)
 
 **Befund:**
 - swisstopo veröffentlicht je Kachel mehrere Jahrgänge. `b3d_list.py` nimmt nur den neuesten.
@@ -1194,6 +1194,23 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Volle Dichte nur bis 450 m (Handy 300 m), bis 900 m (600 m) jeder zweite Baum mit 15 % breiterer Krone, weiter weg wie bisher jeder dritte.
 - Im dichten Wald 13 % weniger Dreiecke, optisch kaum ein Unterschied.
 - Mit Software-Grafik bleibt die Bildrate gleich. Sie hängt an der Pixelfüllung der Baumbilder. Auf echter Grafik ist sie nicht gemessen.
+
+## Livegang 11 (14.12.2026)
+
+- Daten: 684 Dateien, 929 MB in 237 s.
+  - 170 Gebäudedateien, 194 Regionsdateien, 119 Baumdateien, 201 Bodenkacheln.
+  - Öffentliche MD5-Prüfung: 684 von 684 gleich.
+- Spielcode: beide Live-Branches auf 17143d7 (mittlere Abstufung der Bäume).
+- Prüfläufe vorher (`ort/test/pruefung_*_lg11*.json`), Seitenfehler jeweils 0:
+
+  | | Handy | Desktop |
+  |---|---|---|
+  | Fahrten | 2/2 | 2/2 |
+  | Kollisionen | 0 | 0 |
+  | Abweichung von der Achse | 2,42 m, Wiederholung 0,99 m | 1,41 m |
+  | Prüfwände | 9/9 | 9/9 |
+
+- Live-Test auf GitHub Pages (Payerne, Cudrefin, Vallée de Joux): 0 Seitenfehler, 0 HTTP-Fehler, echte Dachformen in Payerne und Cudrefin.
 
 ## Livegang 10 (13.12.2026)
 

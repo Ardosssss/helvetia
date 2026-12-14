@@ -1210,6 +1210,50 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Weniger Ruckler beim Nachladen (14.12.2026)
+
+Die langen Einzelbilder beim schnellen Fahren kamen vor allem von Arbeiten im Hauptthread, wenn neue Daten fertig wurden. Gemessen mit einem CPU-Profil und mit Zeitmessung je Aufruf, Flug 30 s mit 60 m/s, lokal.
+
+- **Luftbilder** (`src/b_world.js`):
+  - Problem: Ist ein neues Bild (bis 4096 px) geladen, wurde es bisher im Hauptthread dekodiert, für den Farbauszug verkleinert und ausgelesen; die Minikarte zeichnete direkt aus dem grossen Bild.
+  - Lösung: Der Browser bereitet jetzt im Hintergrund drei Fassungen vor (`createImageBitmap`):
+    - die Textur, gespiegelt und höchstens so gross wie die Grafik erlaubt,
+    - eine Minikarte mit 1024 px,
+    - den Farbauszug.
+  - Das Bild für die Textur wird nach dem Hochladen freigegeben.
+  - Kann ein Browser das Spiegeln oder Verkleinern nicht, gilt der bisherige Weg (wird beim Start geprüft).
+- **Gebäude** (`src/c_zone.js`):
+  - Problem: Ein Gebäudeblock (Chunk) wurde bisher in einem Stück gebaut.
+  - Jetzt: ein Haus je Schritt, höchstens etwa 7 ms je Bild. Auch die Meshes entstehen in Schritten.
+  - Die alten Meshes bleiben sichtbar, bis der neue Block fertig ist, dann wird auf einmal getauscht.
+  - Kollisionswände werden je Block einheitlich eingetragen.
+- **Messung Luftbilder** (CPU-Profil, Summe im Flug):
+
+| | vorher Emmental | nachher Emmental | vorher Fläcke | nachher Fläcke |
+|---|---|---|---|---|
+| Bild fertigstellen (`imgReady`) | 213 ms | 31 ms | 190 ms | 12 ms |
+| Bildpunkte auslesen | 211 ms | 14 ms | 391 ms | 51 ms |
+| Minikarte | 65 ms | 31 ms | 113 ms | 31 ms |
+| Farbe für Wiesen | 5 ms | 10 ms | 204 ms | 36 ms |
+
+- **Messung einzelne Aufrufe** (längster Wert im Flug):
+
+| | vorher | nachher |
+|---|---|---|
+| Fläcke: Gebäude je Bild | 33 ms | 11 ms |
+| Fläcke: ganzer Nachlade-Schritt je Bild | 48 ms (22 Bilder über 16 ms) | 19 ms (2 Bilder über 16 ms) |
+| Zürich: ganzer Nachlade-Schritt je Bild | 39 ms | 20 ms |
+
+- Das Hochladen der Texturen auf die Grafikkarte bleibt im Hauptthread. Das lässt sich im Browser nicht verlagern.
+- **Bildvergleich** vorher/nachher (Fläcke, Emmental, Zürich, Chappelhof, dazu Handy mit 2048-px-Texturen):
+  - Luftbilder richtig herum, Dächer und Minikarte gleich.
+  - Mittlere Abweichung 0,1 bis 0,9 Grauwerte (fahrende Autos, Tageszeit).
+  - Nach dem schrittweisen Gebäudeaufbau sind alle Gebäude vorhanden (Fläcke, Zürich, Chappelhof; Abweichung 0,1 bis 1,2 Grauwerte).
+- **Regression** (`pruefung_handy_lg16.json`, `pruefung_desktop_lg16.json`, `pruefung_desktop_lg16b.json`):
+  - Handy: Wegpunkte 2 von 2, 0 Kollisionen, Achse 0,90 m, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Seitenfehler.
+  - Desktop, erster Lauf: 1 von 2 Wegpunkten. Ein Postauto aus dem Zufallsverkehr stand quer an der Fläcke und blockierte das Testauto (Bild der Fahrt); 0 Kollisionen, 9 von 9 Prüfwänden, keine doppelte Geometrie, 0 Seitenfehler.
+  - Desktop, Wiederholung der Fahrt: Wegpunkte 2 von 2, 0 Kollisionen, Achse 1,68 m.
+
 ## Livegang 15 (14.12.2026)
 
 - Beide Live-Branches auf cd8b795: ferne Bäume stärker ausgedünnt, 25 Zürcher Fassaden aus Commons-Fotos (Sicherheit «tief»), `media/stil.json` mit 1968 Wahrzeichen. Kein Upload auf R2 nötig.

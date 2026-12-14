@@ -1210,6 +1210,26 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Rechenzeit je Bild und Grenzen der Fotoquellen (14.12.2026)
+
+**Hauptprozessor-Zeit je Bild** (`ort/test/cpu_bild.js`): Gemessen wird die Zeit der Spiel-Rückrufe je Bild (Spiellogik und Übergabe der Zeichenbefehle), ohne das Zeichnen selbst, das auf echten Geräten die Grafikkarte übernimmt. Desktop-Ansicht, lokal:
+
+| Ort | Median | 95 % | Zeichenaufrufe | Dreiecke |
+|---|---|---|---|---|
+| Jura, dichter Wald | 13,9 ms | 64 ms | 171 | 258 000 |
+| Emmental | 14,7 ms | 21,5 ms | 486 | 244 000 |
+| Fläcke | 18,6 ms | Nachladen | 808 | 552 000 |
+| Zürich, Brunngasse | 34,3 ms | 46,5 ms | 1144 | 1,15 Mio. |
+
+- Im Wald begrenzt der Prozessor nicht: rund 14 ms je Bild, also etwa 70 Bilder/s auf diesem Prozessor. Die 1 bis 1,5 Bilder/s mit Software-Grafik kommen vom Zeichnen ohne Grafikkarte.
+- Am schwersten ist die Zürcher Altstadt mit vielen Zeichenaufrufen.
+- Eine Messung auf echter Grafik ist in dieser Umgebung nicht möglich. Dafür gibt es die Anzeige `?fps` im Spiel.
+
+**Fotoquellen für Zürcher Fassaden:**
+- Das KGS-Inventar ist mit 42 verwendbaren Bauten weitgehend ausgeschöpft: 142 Objekte im Stadtgebiet, 61 mit Foto, der Rest sind Archive, Parks, Sammlungen oder Innenaufnahmen.
+- Wikimedia Commons: Dateititel mit Strasse und Hausnummer sind in Zürich selten, die Suchtreffer betreffen meist Basel oder deutsche Orte, oder die Zahl ist ein Datum. Zürcher Strassenfotos (zum Beispiel «Spiegelgasse Zürich 2022-09-24») zeigen ganze Gassen, ohne dass sich ein Haus sicher zuordnen lässt.
+- Übrige Häuser behalten die belegte Farbpalette ihres Bereichs (Altstadt Zürich usw.). Eigene Fotos mit GPS und Blickrichtung wären die nächste Quelle.
+
 ## Zürcher Fassaden, zweite Runde: ganze Stadt (14.12.2026, Livegang 14)
 
 - Alle 142 KGS-Objekte im Stadtgebiet abgefragt. 61 Gebäude haben ein Foto und noch keinen Eintrag, davon sind 30 ausgewählt. Archive, Sammlungen, Parks, Schiffe und Fundstellen zählen nicht.

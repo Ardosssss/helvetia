@@ -1210,6 +1210,80 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Zürcher Fassaden aus Commons-Fotos mit Adresse im Titel, ganze Stadt (14.12.2026)
+
+Fortsetzung der Altstadt-Runde für die ganze Stadt Zürich.
+
+- **Suche:** 18 617 Commons-Dateien mit Koordinaten (Raster von Suchkreisen à 500 m über das Stadtgebiet).
+  - 564 Titel mit Strasse und Hausnummer, freier Lizenz (CC BY, CC BY-SA, CC0, gemeinfrei) und Aufnahme ab 2010.
+  - 183 davon stimmen genau mit einer amtlichen Adresse (GWR) im Umkreis von 250 m um den Aufnahmeort überein.
+- **Strenger Filter gegen Bildnummern:** Viele Titel wie «Aehrenweg 1», «Aehrenweg 3» sind Bildnummern einer Strassenserie und zeigen einen Weg oder ein Schachspiel statt des Hauses. Verworfen wurde deshalb:
+  - jede Serie desselben Urhebers mit kleinen Nummern auf derselben Strasse,
+  - Nummern mit führender Null,
+  - Adressen mehr als 60 m vom Aufnahmeort entfernt.
+  - Es blieben 62.
+- **Prüfung je Haus** wie in der Altstadt-Runde:
+  - Das Spielhaus muss genau einem GWR-Gebäude entsprechen. Affolternstrasse 42 umfasst drei Gebäude und ist weggelassen.
+  - Häuser mit einem bestehenden Eintrag bleiben (Zunfthaus zur Meisen).
+- **Fotos angesehen:** 46 zeigen das Haus brauchbar. Weggelassen sind:
+  - Brunnen und Reliefs: Bocklerstrasse 13, Gartenhofstrasse 1, Kronenstrasse 10, Naglerwiesenstrasse 2, Zollikerstrasse 137.
+  - Innenräume und Bücherschränke: Badenerstrasse 171 und 549, Sädlenweg 8, Kirchenackerweg 19.
+  - Detailbilder: Seestrasse 201, Hohlstrasse 489, Altstetterstrasse 109.
+- **Farben** von Auge aus den besonnten Teilen, genähert, Sicherheit «tief». Bei Büro- und Wohnblock-Fassaden färbt die Wandfarbe die Foto-Textur.
+  - Schwamendingenstrasse 10 ist weiss eingetragen: Die karminroten Fensterbänder des Hauses lassen sich mit den Fassadenarten nicht darstellen; ganz rot sah es falsch aus.
+- **Fotos** werden nur angesehen und verlinkt, nicht kopiert.
+- **Ergebnis:** 46 neue Einträge, Kanton Zürich jetzt 143 Wahrzeichen, landesweit 2014 auf Spielgebäuden.
+- **Im Spiel (lokal, vorher/nachher):** Die Hochhäuser an der Luegislandstrasse sind blaugrau statt ocker. 0 Seitenfehler.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Albisriederstrasse 166 | Albisriederstrasse 166 | modern, Wand #dcd2be | [Foto](https://commons.wikimedia.org/wiki/File:Albisriederstrasse_166.JPG) · Tschubby · CC BY-SA 3.0 · 2025 |
+| Apollostrasse 8 | Apollostrasse 8 | gruenderzeit, Wand #a89b85 | [Foto](https://commons.wikimedia.org/wiki/File:Apollostrasse_8_in_Z%C3%BCrich.jpg) · Balise42 · CC BY 4.0 · 2023 |
+| Ausserdorfstrasse 19 | Ausserdorfstrasse 19 | riegel, Wand #f1efea, Läden #3b6b45 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Ausserdorfstrasse_19-21.jpg) · Balise42 · CC BY 4.0 · 2024 |
+| Badenerstrasse 575 | Badenerstrasse 575, Badenerstrasse 575a, Badenerstrasse 581 | modern, Wand #8c835f | [Foto](https://commons.wikimedia.org/wiki/File:Badenerstrasse_575-581_in_Z%C3%BCrich.jpg) · Balise42 · CC BY 4.0 · 2023 |
+| Badenerstrasse 580 | Badenerstrasse 580 | modern, Wand #eceae5 | [Foto](https://commons.wikimedia.org/wiki/File:Badenerstrasse_580_in_Z%C3%BCrich.jpg) · Balise42 · CC BY 4.0 · 2023 |
+| Badenerstrasse 75 | Badenerstrasse 75 | gruenderzeit, Wand #ead9ab | [Foto](https://commons.wikimedia.org/wiki/File:Badenerstrasse_75_in_Z%C3%BCrich.jpg) · Balise42 · CC BY 4.0 · 2025 |
+| Binzmühlestrasse 14 | Allmannstrasse 5, Binzmühlestrasse 14 | buero, Wand #c8cbcd | [Foto](https://commons.wikimedia.org/wiki/File:Binzm%C3%BChlestrasse_14.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Eggbühlstrasse 25 | Eggbühlstrasse 25 | buero, Wand #d8dbde | [Foto](https://commons.wikimedia.org/wiki/File:Eggb%C3%BChlstrasse_25.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Fröhlichstrasse 28 | Fröhlichstrasse 28 | gruenderzeit, Wand #e6d6a4 | [Foto](https://commons.wikimedia.org/wiki/File:Fr%C3%B6hlichstrasse_28.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Genossenschaftsstrasse 13 | Genossenschaftsstrasse 13 | modern, Wand #b8b8b4 | [Foto](https://commons.wikimedia.org/wiki/File:Genossenschaftsstrasse_13.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Glaubtenstrasse 34 | Glaubtenstrasse 34 | modern, Wand #e3e4e4 | [Foto](https://commons.wikimedia.org/wiki/File:Glaubtenstrasse_34.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Gutstrasse 158 | Gutstrasse 158 | wohnblock, Wand #e8e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Gutstrasse_158_162.jpg) · Ralph Plennert · CC BY-SA 4.0 · 2024 |
+| Hagenholzstrasse 94 | Hagenholzstrasse 94 | modern, Wand #a8aaaa | [Foto](https://commons.wikimedia.org/wiki/File:Hagenholzstrasse_94-102.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Hardstrasse 223 | Hardstrasse 221, Hardstrasse 223, Zahnradstrasse 11 | buero, Wand #d8d7d2 | [Foto](https://commons.wikimedia.org/wiki/File:Hardstrasse_223.jpg) · Tschubby · CC BY-SA 3.0 · 2021 |
+| Heinrichstrasse 237 | Heinrichstrasse 235, Heinrichstrasse 237, Heinrichstrasse 239 | modern, Wand #d5a0a2 | [Foto](https://commons.wikimedia.org/wiki/File:Heinrichstrasse_237.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Herostrasse 12 | Herostrasse 12 | buero, Wand #575b5f | [Foto](https://commons.wikimedia.org/wiki/File:Herostrasse_12.jpg) · Ralph Plennert · CC BY-SA 4.0 · 2022 |
+| Jungstrasse 9 | Jungstrasse 9 | putz_glatt, Wand #c8b38e | [Foto](https://commons.wikimedia.org/wiki/File:Jungstrasse_9_Z%C3%BCrich.jpeg) · Albinfo · CC BY-SA 4.0 · 2022 |
+| Käferholzstrasse 194 | Käferholzstrasse 190, Käferholzstrasse 192, Käferholzstrasse 194, Käferholzstrasse 196, Käferholzstrasse 198 | putz_glatt, Wand #bead91 | [Foto](https://commons.wikimedia.org/wiki/File:K%C3%A4ferholzstrasse_194.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Käferholzstrasse 34 | Käferholzstrasse 34 | modern, Wand #6e5e6b | [Foto](https://commons.wikimedia.org/wiki/File:K%C3%A4ferholzstrasse_34-38.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Langwiesstrasse 30 | Langwiesstrasse 30 | putz_glatt, Wand #ebeae4 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich-Oerlikon_Langwiesstrasse_30.JPG) · JoachimKohler-HB · CC BY-SA 3.0 · 2013 |
+| Limmatstrasse 270 | Limmatstrasse 270 | backstein, Wand #9a4a3a | [Foto](https://commons.wikimedia.org/wiki/File:Escher_Wyss_-_Migros_Museum_f%C3%BCr_Gegenwartskunst_-_Limmatstrasse_270_(Umbau_L%C3%B6wenbr%C3%A4u_Areal).jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Luegislandstrasse 134 | Luegislandstrasse 134 | wohnblock, Wand #c6c9cb | [Foto](https://commons.wikimedia.org/wiki/File:Luegislandstrasse_134.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Luegislandstrasse 144 | Luegislandstrasse 144 | wohnblock, Wand #99a5b1 | [Foto](https://commons.wikimedia.org/wiki/File:Luegislandstrasse_144.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Luegislandstrasse 154 | Luegislandstrasse 154 | wohnblock, Wand #9aa7b5 | [Foto](https://commons.wikimedia.org/wiki/File:Luegislandstrasse_154.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Nansenstrasse 16 | Hofwiesenstrasse 370, Nansenstrasse 16 | buero, Wand #cec6b4 | [Foto](https://commons.wikimedia.org/wiki/File:Nansenstrasse_16.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Regensdorferstrasse 15a | Regensdorferstrasse 15a | schindel, Wand #c2c4c6 | [Foto](https://commons.wikimedia.org/wiki/File:Kindergarten_Regensdorferstrasse_15a.jpg) · Tschubby · CC BY-SA 3.0 · 2024 |
+| Riedhofweg 4 | Riedhofweg 4 | modern, Wand #c7beac | [Foto](https://commons.wikimedia.org/wiki/File:Riedhofweg_4.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Schaffhauserstrasse 354 | Schaffhauserstrasse 354 | putz_glatt, Wand #ced1ce | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhauserstrasse_354.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Schaffhauserstrasse 561 | Schaffhauserstrasse 561 | modern, Wand #a78f78 | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhauserstrasse_561-565.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Schaffhauserstrasse 581 | Schaffhauserstrasse 581 | modern, Wand #ae8c6c | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhauserstrasse_581-585.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Schmelzbergstrasse 4 | Schmelzbergstrasse 4 | buero, Wand #d7d7d1 | [Foto](https://commons.wikimedia.org/wiki/File:Schmelzbergstrasse_4.jpg) · Tschubby · CC BY-SA 3.0 · 2021 |
+| Schmelzbergstrasse 6 | Schmelzbergstrasse 4a, Schmelzbergstrasse 6 | buero, Wand #d2d0c8 | [Foto](https://commons.wikimedia.org/wiki/File:Schmelzbergstrasse_6.jpg) · Tschubby · CC BY-SA 3.0 · 2021 |
+| Schwamendingenstrasse 10 | Schaffhauserstrasse 330, Schaffhauserstrasse 336, Schwamendingenstrasse 10 | buero, Wand #e9e7e3 | [Foto](https://commons.wikimedia.org/wiki/File:Schwamendingenstrasse_10.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Schärenmoosstrasse 80 | Schärenmoosstrasse 80 | buero, Wand #8e7c73 | [Foto](https://commons.wikimedia.org/wiki/File:Sch%C3%A4renmoosstrasse_80.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Seestrasse 39 | Seestrasse 39 | gruenderzeit, Wand #e2d7b7 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Seestrasse_39_-_41_2013-06-11_um_11-54-01.jpg) · Lukask · CC BY-SA 3.0 · 2013 |
+| Selnaustrasse 16 | Selnaustrasse 16 | buero, Wand #c8cdd2 | [Foto](https://commons.wikimedia.org/wiki/File:Selnaustrasse_16.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Sihlstrasse 97 | Selnaustrasse 33, Sihlstrasse 97 | gruenderzeit, Wand #d6b266 | [Foto](https://commons.wikimedia.org/wiki/File:Sihlstrasse_97.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Sonneggstrasse 5 | Clausiusstrasse 26, Clausiusstrasse 28, Sonneggstrasse 5 | sandstein, Wand #a5a49b | [Foto](https://commons.wikimedia.org/wiki/File:Sonneggstrasse_5.jpg) · Tschubby · CC BY-SA 3.0 · 2021 |
+| Stockerstrasse 25 | Dreikönigstrasse 31, Dreikönigstrasse 31a, Dreikönigstrasse 33, Gotthardstrasse 38, Gotthardstrasse 40, Stockerstrasse 23, Stockerstrasse 25, Tödistrasse 26 | buero, Wand #cecbc4 | [Foto](https://commons.wikimedia.org/wiki/File:Stockerstrasse_25_Z%C3%BCrich.jpeg) · Albinfo · CC BY-SA 4.0 · 2022 |
+| Südstrasse 18 | Südstrasse 18 | putz, Wand #e0d598, Läden #5e7e49 | [Foto](https://commons.wikimedia.org/wiki/File:20200510_1743_Brunnen_S%C3%BCdstrasse_18,_Z%C3%BCrich.jpg) · Ralfhauser · CC BY-SA 4.0 · 2020 |
+| Tannenstrasse 3 | Tannenstrasse 3 | buero, Wand #5f4c3e | [Foto](https://commons.wikimedia.org/wiki/File:Tannenstrasse_3.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Thurgauerstrasse 66 | Thurgauerstrasse 66 | buero, Wand #4c5b74 | [Foto](https://commons.wikimedia.org/wiki/File:Thurgauerstrasse_66.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Unterfeldstrasse 1 | Unterfeldstrasse 1 | wohnblock, Wand #c8b795 | [Foto](https://commons.wikimedia.org/wiki/File:Unterfeldstrasse_1.jpg) · Tschubby · CC BY-SA 3.0 · 2020 |
+| Wehntalerstrasse 600 | Wehntalerstrasse 600 | modern, Wand #bcbebe | [Foto](https://commons.wikimedia.org/wiki/File:Wehntalerstrasse_600-608.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Wehntalerstrasse 620 | Wehntalerstrasse 620 | modern, Wand #d8d9d7 | [Foto](https://commons.wikimedia.org/wiki/File:Wehntalerstrasse_620-628.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Zwinglistrasse 32 | Zwinglistrasse 32 | gruenderzeit, Wand #daac9c | [Foto](https://commons.wikimedia.org/wiki/File:Zwinglistrasse_32_Z%C3%BCrich.jpeg) · Albinfo · CC BY-SA 4.0 · 2022 |
+
 ## Livegang 16 (14.12.2026)
 
 - Beide Live-Branches auf 842ff24: Luftbilder im Hintergrund vorbereitet, Gebäude-Chunks in Schritten aufgebaut. Kein Upload auf R2 nötig.

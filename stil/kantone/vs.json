@@ -1315,6 +1315,54 @@
    "notiz": "ehemaliges Bürgerspital (18. Jh.) an der Rue de l'Hôpital: lachsrosa verputzter Barockbau um einen Hof, graue Läden, Mansarddach aus Schiefer, rötlicher Uhrturm",
    "foto": "https://commons.wikimedia.org/wiki/File:Ancien_h%C3%B4pital.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Avenue de Tourbillon 29",
+   "lat": 46.229378,
+   "lon": 7.363535,
+   "fassade": "putz",
+   "wand": "#d97a74",
+   "laeden": "#e8e8e4",
+   "dach": null,
+   "notiz": "Wohnhaus, rosarot, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Avenue_de_Tourbillon_29,_Sion.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Vissigen 110",
+   "lat": 46.236553,
+   "lon": 7.374032,
+   "fassade": "modern",
+   "wand": "#e8e9e8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnbau, weiss, blaue Storen (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sion_-_Route_de_Vissigen_110.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue des Châteaux 39",
+   "lat": 46.234909,
+   "lon": 7.363259,
+   "fassade": "putz",
+   "wand": "#c9bfb6",
+   "laeden": "#3a7a6a",
+   "dach": null,
+   "notiz": "Altstadthaus, graubeige, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sion_-_Rue_des_Ch%C3%A2teaux_39.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue des Châteaux 41",
+   "lat": 46.234924,
+   "lon": 7.363345,
+   "fassade": "putz",
+   "wand": "#ecebe7",
+   "laeden": "#b0302c",
+   "dach": null,
+   "notiz": "Altstadthaus, weiss, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sion_-_Rue_des_Ch%C3%A2teaux_41.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1245,6 +1245,30 @@
    "notiz": "gelb, graue Läden, Arkaden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Feel free to use my photos, but please mention me as the author and if you want , CC BY-SA 3.0 at, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Via_Pessina_12,_Lugano_1.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via alla Ramogna 2",
+   "lat": 46.171211,
+   "lon": 8.79973,
+   "fassade": "gruenderzeit",
+   "wand": "#d3d3c8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadthaus, hell graugrün (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: User:Mattes, CC BY 3.0 de, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:CHE_%E2%80%94_TI_%E2%80%94_Distretto_di_Locarno_%E2%80%94_Comune_di_Locarno_%E2%80%94_Via_alla_Ramogna_2_(Standseilbahn_Funicolare_Locarno_%E2%86%90%E2%86%92_Madonna_del_Sasso_%C2%B7_Talstation)_Mattes_2022-07-25.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via della Pace 6",
+   "lat": 46.168114,
+   "lon": 8.798485,
+   "fassade": "gruenderzeit",
+   "wand": "#cfc0a2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Palazzo, beiger Stein (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: User:Mattes, CC BY 3.0 de, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:CHE_%E2%80%94_TI_%E2%80%94_Distretto_di_Locarno_%E2%80%94_Comune_di_Locarno_%E2%80%94_Via_della_pace_6_(Palazzo_del_Pretorio_%C2%B7_Aussenansicht)_Mattes_2022-07-25.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

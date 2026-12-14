@@ -1143,6 +1143,42 @@
    "notiz": "barocke Klosteranlage am Rhein: weiss verputzt mit ockergelben Läden, Kirche mit rot-weissem Zwiebelturm",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05213_0015.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Rebstrasse 4",
+   "lat": 47.553947,
+   "lon": 8.892347,
+   "fassade": "backstein",
+   "wand": "#c0603f",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa, roter Backstein (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rebstrasse_4_In_Frauenfeld.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Walzmühlestrasse 16",
+   "lat": 47.551617,
+   "lon": 8.892184,
+   "fassade": "riegel",
+   "wand": "#ece9e2",
+   "laeden": "#2f5a45",
+   "dach": null,
+   "notiz": "Riegelhaus, weiss mit rotbraunem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Walzm%C3%BChlestrasse_16_in_Frauenfeld.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Walzmühlestrasse 6",
+   "lat": 47.552643,
+   "lon": 8.892051,
+   "fassade": "riegel",
+   "wand": "#ece9e2",
+   "laeden": "#2f5a45",
+   "dach": null,
+   "notiz": "Riegelhaus, weiss mit rotbraunem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Walzm%C3%BChlestrasse_6_in_Frauenfeld.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

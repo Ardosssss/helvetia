@@ -783,6 +783,66 @@
    "notiz": "Altstadthaus, hell graugrün, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: SneezyCerritus, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_Weberngasse_4_,Solothurn.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptgasse 33",
+   "lat": 47.349876,
+   "lon": 7.902641,
+   "fassade": "gruenderzeit",
+   "wand": "#c8d2b4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Eckhaus mit Turm, blassgrün, Steinerdgeschoss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Hauptgasse_33_Olten.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchgasse 9",
+   "lat": 47.349792,
+   "lon": 7.901832,
+   "fassade": "altstadt_laeden",
+   "wand": "#ebebe8",
+   "laeden": "#9a9ea0",
+   "dach": null,
+   "notiz": "Altstadthaus, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Kirchgasse_9.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Klosterplatz 7",
+   "lat": 47.350254,
+   "lon": 7.904213,
+   "fassade": "gruenderzeit",
+   "wand": "#d8cfcb",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadthaus, graurosa, Treppengiebel (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Klosterplatz_7.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Klosterplatz 9",
+   "lat": 47.350266,
+   "lon": 7.904058,
+   "fassade": "gruenderzeit",
+   "wand": "#e6e4d2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadthaus, elfenbein, graue Steingliederung (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Klosterplatz_9.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Marktgasse 35",
+   "lat": 47.349594,
+   "lon": 7.903302,
+   "fassade": "altstadt_laeden",
+   "wand": "#ecebe6",
+   "laeden": "#b8412e",
+   "dach": null,
+   "notiz": "Altstadthaus, weiss, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Marktgasse_35_Olten.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1233,6 +1233,79 @@
    "notiz": "Häuserzeile aus gelbem Neuenburger Kalkstein, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Rue_Coulon_6_ff._%C3%A0_Neuch%C3%A2tel_(2016).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Promenade 11",
+   "lat": 47.101673,
+   "lon": 6.832785,
+   "fassade": "romand",
+   "wand": "#e1e2e2",
+   "laeden": "#8f9496",
+   "dach": null,
+   "notiz": "Stadthaus, hellgrau, graue Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_de_la_Promenade_11,_La_Chaux-de-Fonds.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Promenade 13",
+   "lat": 47.101482,
+   "lon": 6.832981,
+   "fassade": "romand",
+   "wand": "#e2cdbd",
+   "laeden": "#7a4a3e",
+   "dach": null,
+   "sockel": "#b0aa9c",
+   "notiz": "Stadthaus, blassrosa, braune Läden, Steinsockel (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohlerBremen, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_de_la_Promenade_13,_La_Chaux-de-Fonds.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Doubs 155",
+   "lat": 47.100719,
+   "lon": 6.818631,
+   "fassade": "romand",
+   "wand": "#ecdba8",
+   "laeden": "#8a3a30",
+   "dach": null,
+   "notiz": "Stadthaus, blassgelb, rotbraune Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Doubs_155,_La_Chaux-de-Fonds_NE_(2018).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Parc 137",
+   "lat": 47.09623,
+   "lon": 6.817232,
+   "fassade": "gruenderzeit",
+   "wand": "#e3e5e6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohn- und Fabrikbau, weiss und hellgrau (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohlerBremen, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Parc_137_in_La_Chaux-de-Fonds.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Progrès 35",
+   "lat": 47.103794,
+   "lon": 6.825729,
+   "fassade": "romand",
+   "wand": "#e4dcc0",
+   "laeden": "#3a3a36",
+   "dach": null,
+   "notiz": "Schulhaus, cremefarben, dunkle Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:La_Chaux_de_Fonds_-_Rue_du_Progr%C3%A8s_35.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Progrès 57",
+   "lat": 47.102749,
+   "lon": 6.823509,
+   "fassade": "romand",
+   "wand": "#e3a85c",
+   "laeden": "#8a4a2a",
+   "dach": null,
+   "notiz": "Wohnhaus, ocker mit weissen Bändern, braune Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Progr%C3%A8s_57,_La_Chaux-de-Fonds_NE_(2018).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1210,6 +1210,59 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Commons-Fotos in sechs kleineren Städten (14.12.2026)
+
+Gleiches Verfahren wie für die neun Städte davor. Untersucht wurden zwölf Städte. In Baden, Rapperswil-Jona, Wil, Bellinzona, Vevey und Montreux tragen kaum Commons-Fotos eine Hausnummer im Titel, dort entstand kein Eintrag.
+
+| Stadt | Commons-Dateien | Titel mit Adresse (frei, ab 2010) | amtlich bestätigt | Spielhäuser | brauchbar und eingetragen |
+|---|---|---|---|---|---|
+| La Chaux-de-Fonds | 362 | 20 | 15 | 10 | 6 |
+| Olten | 1685 | 18 | 12 | 8 | 5 |
+| Yverdon-les-Bains | 637 | 32 | 22 | 8 | 4 |
+| Sion | 945 | 12 | 8 | 6 | 4 |
+| Frauenfeld | 143 | 7 | 4 | 3 | 3 |
+| Locarno | 861 | 10 | 6 | 4 | 2 |
+
+- **Fotos weggelassen**, wenn sie keine Fassade zeigen oder das Haus nicht klar ist:
+  - Türen und Portale, Baugerüste, Häuserzeilen;
+  - ein Industrieblick und ein Torausschnitt;
+  - in Olten ein stark nachbearbeitetes Foto, weil die Farben darauf nicht verlässlich sind.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Einfügen:** Die Einträge sind als Text eingefügt, die Formatierung der Kantonsdateien bleibt erhalten. Es gibt nur Ergänzungen.
+- **Ergebnis:**
+  - 24 neue Einträge in `stil/kantone/{vd,ne,so,vs,ti,tg}.json`. Landesweit sind es jetzt 2402 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 24 neu, 0 geändert, 0 entfallen.
+  - Keine zwei Einträge auf demselben Spielhaus.
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Nachprüfung Solothurn** (live, Schmiedengasse 1 aus der Nähe): Die Ortsanzeige nennt das Haus, der Eintrag greift also im Spiel.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Rue de la Promenade 11 (La Chaux-de-Fonds) | Rue de la Promenade 11 | romand, Wand #e1e2e2, Läden #8f9496 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_la_Promenade_11,_La_Chaux-de-Fonds.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Rue de la Promenade 13 (La Chaux-de-Fonds) | Rue de la Promenade 13 | romand, Wand #e2cdbd, Läden #7a4a3e, Sockel #b0aa9c | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_la_Promenade_13,_La_Chaux-de-Fonds.jpg) · JoachimKohlerBremen · CC BY-SA 4.0 · 2018 |
+| Rue du Doubs 155 (La Chaux-de-Fonds) | Rue du Doubs 155 | romand, Wand #ecdba8, Läden #8a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Doubs_155,_La_Chaux-de-Fonds_NE_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Rue du Parc 137 (La Chaux-de-Fonds) | Rue du Parc 137 | gruenderzeit, Wand #e3e5e6 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Parc_137_in_La_Chaux-de-Fonds.jpg) · JoachimKohlerBremen · CC BY-SA 4.0 · 2018 |
+| Rue du Progrès 35 (La Chaux-de-Fonds) | Rue du Progrès 35 | romand, Wand #e4dcc0, Läden #3a3a36 | [Foto](https://commons.wikimedia.org/wiki/File:La_Chaux_de_Fonds_-_Rue_du_Progr%C3%A8s_35.jpg) · Hadi · CC BY-SA 4.0 · 2025 |
+| Rue du Progrès 57 (La Chaux-de-Fonds) | Rue du Progrès 57 | romand, Wand #e3a85c, Läden #8a4a2a | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Progr%C3%A8s_57,_La_Chaux-de-Fonds_NE_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptgasse 33 (Olten) | Hauptgasse 33 | gruenderzeit, Wand #c8d2b4 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Hauptgasse_33_Olten.jpg) · Fundriver · CC BY-SA 3.0 ch · 2022 |
+| Kirchgasse 9 (Olten) | Kirchgasse 9 | altstadt_laeden, Wand #ebebe8, Läden #9a9ea0 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Kirchgasse_9.jpg) · Fundriver · CC BY-SA 3.0 ch · 2022 |
+| Klosterplatz 7 (Olten) | Klosterplatz 7 | gruenderzeit, Wand #d8cfcb | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Klosterplatz_7.jpg) · Fundriver · CC BY-SA 3.0 ch · 2022 |
+| Klosterplatz 9 (Olten) | Klosterplatz 9 | gruenderzeit, Wand #e6e4d2 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Klosterplatz_9.jpg) · Fundriver · CC BY-SA 3.0 ch · 2022 |
+| Marktgasse 35 (Olten) | Marktgasse 35 | altstadt_laeden, Wand #ecebe6, Läden #b8412e | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Marktgasse_35_Olten.jpg) · Fundriver · CC BY-SA 3.0 ch · 2022 |
+| Rue du Collège 10 (Yverdon) | Rue du Collège 10 | romand, Wand #e9e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Coll%C3%A8ge_10,_8_ff._%C3%A0_Yverdon-les-Bains_VD_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue du Collège 12 (Yverdon) | Rue du Collège 12, Rue du Collège 14 | romand, Wand #d8cdb8, Läden #a33a45 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Coll%C3%A8ge_12_%C3%A0_Yverdon-les-Bains_VD_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue du Lac 41 (Yverdon) | Rue du Lac 41 | romand, Wand #a9bccb | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_Londres,_Rue_du_Lac_41,_Yverdon-les-Bains_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue du Lac 7 (Yverdon) | Rue du Lac 7, Rue du Lac 7.1 | romand, Wand #ebe3cf, Läden #e8e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Lac_7_%C3%A0_Yverdon-les-Bains_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Avenue de Tourbillon 29 (Sion) | Avenue de Tourbillon 29 | putz, Wand #d97a74, Läden #e8e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Avenue_de_Tourbillon_29,_Sion.jpg) · Tiia Monto · CC BY-SA 3.0 · 2019 |
+| Route de Vissigen 110 (Sion) | Route de Vissigen 110 | modern, Wand #e8e9e8 | [Foto](https://commons.wikimedia.org/wiki/File:Sion_-_Route_de_Vissigen_110.jpg) · Tiia Monto · CC BY-SA 3.0 · 2019 |
+| Rue des Châteaux 39 (Sion) | Rue des Châteaux 39 | putz, Wand #c9bfb6, Läden #3a7a6a | [Foto](https://commons.wikimedia.org/wiki/File:Sion_-_Rue_des_Ch%C3%A2teaux_39.jpg) · Tiia Monto · CC BY-SA 3.0 · 2019 |
+| Rue des Châteaux 41 (Sion) | Rue des Châteaux 41 | putz, Wand #ecebe7, Läden #b0302c | [Foto](https://commons.wikimedia.org/wiki/File:Sion_-_Rue_des_Ch%C3%A2teaux_41.jpg) · Tiia Monto · CC BY-SA 3.0 · 2019 |
+| Rebstrasse 4 (Frauenfeld) | Rebstrasse 4 | backstein, Wand #c0603f | [Foto](https://commons.wikimedia.org/wiki/File:Rebstrasse_4_In_Frauenfeld.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Walzmühlestrasse 16 (Frauenfeld) | Walzmühlestrasse 16 | riegel, Wand #ece9e2, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Walzm%C3%BChlestrasse_16_in_Frauenfeld.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Walzmühlestrasse 6 (Frauenfeld) | Walzmühlestrasse 6 | riegel, Wand #ece9e2, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Walzm%C3%BChlestrasse_6_in_Frauenfeld.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Via alla Ramogna 2 (Locarno) | Via alla Ramogna 2, Via alla Ramogna 4 | gruenderzeit, Wand #d3d3c8 | [Foto](https://commons.wikimedia.org/wiki/File:CHE_%E2%80%94_TI_%E2%80%94_Distretto_di_Locarno_%E2%80%94_Comune_di_Locarno_%E2%80%94_Via_alla_Ramogna_2_(Standseilbahn_Funicolare_Locarno_%E2%86%90%E2%86%92_Madonna_del_Sasso_%C2%B7_Talstation)_Mattes_2022-07-25.jpg) · User:Mattes · CC BY 3.0 de · 2022 |
+| Via della Pace 6 (Locarno) | Via della Pace 6 | gruenderzeit, Wand #cfc0a2 | [Foto](https://commons.wikimedia.org/wiki/File:CHE_%E2%80%94_TI_%E2%80%94_Distretto_di_Locarno_%E2%80%94_Comune_di_Locarno_%E2%80%94_Via_della_pace_6_(Palazzo_del_Pretorio_%C2%B7_Aussenansicht)_Mattes_2022-07-25.jpg) · User:Mattes · CC BY 3.0 de · 2022 |
+
 ## Livegang 22 (14.12.2026)
 
 - Beide Live-Branches stehen auf 899e318. Neu sind 144 Fassaden aus Commons-Fotos:

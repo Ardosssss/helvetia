@@ -1285,6 +1285,54 @@
       "notiz": "hellgrau-weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Chemin_du_Cerisier_1_(vue_est).jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Collège 10",
+      "lat": 46.779606,
+      "lon": 6.637984,
+      "fassade": "romand",
+      "wand": "#e9e8e4",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Altstadthaus, weiss, gelbe Kalksteingewände (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Coll%C3%A8ge_10,_8_ff._%C3%A0_Yverdon-les-Bains_VD_(2026).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Collège 12",
+      "lat": 46.779488,
+      "lon": 6.63796,
+      "fassade": "romand",
+      "wand": "#d8cdb8",
+      "laeden": "#a33a45",
+      "dach": null,
+      "notiz": "Altstadthaus, beige, gelber Kalkstein, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Coll%C3%A8ge_12_%C3%A0_Yverdon-les-Bains_VD_(2026).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Lac 41",
+      "lat": 46.779915,
+      "lon": 6.638595,
+      "fassade": "romand",
+      "wand": "#a9bccb",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Stadthaus, hellblau, gelbe Kalksteingewände (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Londres,_Rue_du_Lac_41,_Yverdon-les-Bains_(2026).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Lac 7",
+      "lat": 46.779125,
+      "lon": 6.639989,
+      "fassade": "romand",
+      "wand": "#ebe3cf",
+      "laeden": "#e8e8e4",
+      "dach": null,
+      "notiz": "Stadthaus, cremefarben, gelbe Kalksteinlisenen, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Lac_7_%C3%A0_Yverdon-les-Bains_(2026).jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

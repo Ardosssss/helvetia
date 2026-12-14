@@ -1070,6 +1070,79 @@
    "notiz": "typisches Luzerner Bauernhaus: Holzbau auf weissem Sockel, Klebdächer über den Fensterreihen, steiles Dach mit Gerschild, rot-weiss geflammte Läden",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03874_0001.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Hirschenplatz 7",
+   "lat": 47.052258,
+   "lon": 8.305349,
+   "fassade": "bemalt",
+   "wand": "#ddd6c6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus mit Fassadenmalerei auf hellem Grund, Treppengiebel, Erker (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Hirschenplatz_7.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kasernenplatz 2",
+   "lat": 47.051311,
+   "lon": 8.300608,
+   "fassade": "riegel_dunkel",
+   "wand": "#ece9e1",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Riegelbau, weiss mit dunkelbraunem Fachwerk, Laden im Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Kasernenplatz_2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stadthofstrasse 14",
+   "lat": 47.055901,
+   "lon": 8.312541,
+   "fassade": "riegel",
+   "wand": "#efece6",
+   "laeden": "#3f6a52",
+   "dach": null,
+   "notiz": "Riegelbau, weiss mit rotem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Stadthofstrasse_14.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stiftstrasse 5",
+   "lat": 47.055286,
+   "lon": 8.312775,
+   "fassade": "riegel",
+   "wand": "#efebe4",
+   "laeden": "#3f6a52",
+   "dach": null,
+   "notiz": "Riegelbau, weiss mit rotem Fachwerk (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Stiftstrasse_5.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stiftstrasse 8",
+   "lat": 47.055305,
+   "lon": 8.312928,
+   "fassade": "riegel",
+   "wand": "#efebe4",
+   "laeden": "#3f6a52",
+   "dach": null,
+   "notiz": "Riegelbau, weiss mit rotem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lucerne_Stiftstrasse_8.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weinmarkt 8",
+   "lat": 47.051811,
+   "lon": 8.304339,
+   "fassade": "altstadt_laeden",
+   "wand": "#e9e8e2",
+   "laeden": "#6d7d6a",
+   "dach": null,
+   "sockel": "#8f9a88",
+   "notiz": "Hotel Krone, hellgrau, graugrüne Gliederung und Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Weinmarkt_8_in_Luzern.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

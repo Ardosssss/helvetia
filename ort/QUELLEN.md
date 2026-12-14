@@ -1210,6 +1210,43 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Luzerner Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für Bern, angewendet auf die Stadt Luzern.
+
+- **Suche:**
+  - 6341 Commons-Dateien mit Koordinaten im Stadtgebiet.
+  - 57 Titel mit Strasse und Hausnummer, davon 52 mit freier Lizenz und Aufnahme ab 2010.
+  - 23 Adressen amtlich bestätigt (GWR).
+  - Nach dem Filter gegen Bildnummern und mit höchstens 60 m Abstand zum Aufnahmeort blieben 17.
+- **Zuordnung:**
+  - 17 Spielhäuser.
+  - Franziskanerplatz 14 ist nicht eingetragen: das Haus liegt neben der Franziskanerkirche (12-m-Kirchenregel).
+- **Fotos angesehen:** 16. Weggelassen sind:
+  - Gassenansichten, auf denen das Haus nicht klar ist: Bahnhofstrasse 22 und 30, Brandgässli 5, Kapellgasse 28.
+  - Hirschenplatz 1: zwei bemalte Häuser im Bild.
+  - Zentralstrasse 28: nur ein Ausschnitt des Giebels.
+- **Nach dem Eintragen zurückgenommen:**
+  - Hirschenplatz 12 sowie Weinmarkt 3, 4 und 5 überdeckten gepflegte Einträge aus `stil/orte/luzern.json`: das Göldinhaus, das Hotel Metzgern und das Pfyffer-Bell-Haus.
+  - Weinmarkt 3 und 4 lagen sogar auf demselben Spielhaus.
+  - Die gepflegten Einträge bleiben unverändert.
+  - Das Zuordnungswerkzeug zählt gepflegte Ortsdateien jetzt ebenfalls als «schon belegt».
+  - Eine Gegenprüfung aller Einträge aus dieser und der Berner Runde fand sonst keine Überdeckung mit bestehenden Einträgen.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 6 neue Einträge in `stil/kantone/lu.json`. Der Kanton Luzern hat dort jetzt 34 Wahrzeichen, landesweit sind es 2151 auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 6 neu, 0 geändert, 0 entfallen.
+  - Unverändert 720 automatisch erkannte Kirchen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Hirschenplatz 7 | Hirschenplatz 7 | bemalt, Wand #ddd6c6 | [Foto](https://commons.wikimedia.org/wiki/File:Lucerne_Hirschenplatz_7.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Kasernenplatz 2 | Kasernenplatz 2 | riegel_dunkel, Wand #ece9e1 | [Foto](https://commons.wikimedia.org/wiki/File:Lucerne_Kasernenplatz_2.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Stadthofstrasse 14 | Stadthofstrasse 14 | riegel, Wand #efece6, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Lucerne_Stadthofstrasse_14.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Stiftstrasse 5 | Stiftstrasse 5 | riegel, Wand #efebe4, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Lucerne_Stiftstrasse_5.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Stiftstrasse 8 | Stiftstrasse 8 | riegel, Wand #efebe4, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Lucerne_Stiftstrasse_8.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Weinmarkt 8 | Weinmarkt 8 | altstadt_laeden, Wand #e9e8e2, Läden #6d7d6a, Sockel #8f9a88 | [Foto](https://commons.wikimedia.org/wiki/File:Weinmarkt_8_in_Luzern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+
 ## Berner Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für Zürich und Basel, angewendet auf Bern. Das Suchgebiet reicht bis Muri bei Bern.

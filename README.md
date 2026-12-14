@@ -138,6 +138,7 @@ python3 wandluecken.py --schreiben   # danach: fehlende Wandstücke an Anbauten 
 python3 gebaeude_pruefung.py         # Prüfung aller Gebäude (Wände, Richtung, Höhe, Dachfarbe) -> ort/test/gebaeude_pruefung.json
 python3 landbild_ortho.py alle       # Landschaft 1,56 m: Grundriss + 3 m mit Boden füllen (Originale in data/lb_roh für die Dachfarbe)
 python3 objekte.py                   # Kleinobjekte (Brunnen, Kreuze, Kirchen …) für alle Regionen -> o/
+python3 b3d_jahre.py kandidaten && python3 b3d_jahre.py laden && python3 b3d_jahre.py mischen && python3 b3d_jahre.py plan && python3 ganze_schweiz.py lauf   # ältere Gebäudejahrgänge ergänzen
 python3 grenze_genau.py --schreiben  # Landesgrenze im Spiel aus swissBOUNDARIES3D (BORDER in src/a_core.js)
 python3 baeume_ch.py liste && python3 baeume_ch.py lauf && python3 baeume_ch.py schreiben   # echte Bäume übrige Schweiz (swissSURFACE3D 1 m, Waldmischungsgrad LFI)
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)

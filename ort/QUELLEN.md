@@ -1171,6 +1171,30 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 | Emmental | 3,3 → 2,2 Bilder/s, Dreiecke 185 000 → 281 000 | 8,7 → 7,3 Bilder/s |
 | Vallée de Joux (dichter Wald) | 3,3 → 1,2 Bilder/s, Dreiecke 133 000 → 341 000 | 8,2 → 6,0 Bilder/s |
 
+## Ältere Jahrgänge von swissBUILDINGS3D (14.12.2026, noch nicht live)
+
+**Befund:**
+- swisstopo veröffentlicht je Kachel mehrere Jahrgänge. `b3d_list.py` nimmt nur den neuesten.
+- Der neueste enthält oft nur den neu beflogenen Streifen. Beispiele: Payerne (1184-41) mit 27 von 2682 GWR-Gebäuden mit Dach, 1176-11 mit 2 von 2181.
+- Landesweit hatten 85,5 % der GWR-Gebäude ein vermessenes Dach. In 326 Kacheln waren es unter 80 %, dort standen nur OSM-Grundrisse oder gar nichts.
+
+**Neu** (`pipeline/b3d_jahre.py`):
+- In 294 Kacheln mit mehreren Jahrgängen die älteren Jahrgänge laden: 362 Dateien, FileGDB oder CityGML.
+- Zusammenführen vom neuesten zum ältesten Jahrgang. Ein älteres Gebäude kommt nur dazu, wenn:
+  - es kein neueres Gebäude überdeckt (mehr als 10 % seiner Fläche), und
+  - entweder seine EGID im GWR steht und im Neueren fehlt, oder es ausserhalb des neu beflogenen Gebiets liegt (40 m um die neueren Gebäude).
+  - So kommen abgebrochene Häuser im neu beflogenen Gebiet nicht zurück.
+- Ergebnis: 26 530 Gebäude dazu, zum Beispiel Payerne 1958 und 1176-11 1661. Die Originale liegen in `data/b3d/t2_vor_jahre/`.
+- 302 Regionen neu gebaut (6 Pakete, 0 Fehler). Danach die Wandkorrektur: 438 127 von 1 211 272 Gebäuden geändert.
+- 2385 Bäume entfernt, die jetzt in einem Gebäude stünden. 750 Bodenkacheln neu gefüllt.
+- Gegenprobe mit dem GWR: Gebäude mit vermessenem Dach 85,5 % → 86,4 %. Kacheln unter 80 %: 326 → 255. Fehlende Dächer dort: 89 600 → 50 700. Der Rest kommt in keinem Jahrgang vor, meist kleine Nebenbauten.
+- Bild im Spiel (Payerne, Cudrefin): statt einfacher Klötze aus OSM-Grundrissen echte Dachformen mit gemessener Dachfarbe, auch die Kirche.
+
+**Bäume, Abstufung nach Entfernung:**
+- Volle Dichte nur bis 450 m (Handy 300 m), bis 900 m (600 m) jeder zweite Baum mit 15 % breiterer Krone, weiter weg wie bisher jeder dritte.
+- Im dichten Wald 13 % weniger Dreiecke, optisch kaum ein Unterschied.
+- Mit Software-Grafik bleibt die Bildrate gleich. Sie hängt an der Pixelfüllung der Baumbilder. Auf echter Grafik ist sie nicht gemessen.
+
 ## Livegang 10 (13.12.2026)
 
 - Daten: 1082 Dateien, 750 MB in 354 s.

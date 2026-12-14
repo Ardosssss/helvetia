@@ -1210,6 +1210,65 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Bieler Fassaden aus Commons-Fotos mit zweisprachiger Adresse (14.12.2026)
+
+Biel/Bienne führt die Strassen amtlich zweisprachig, zum Beispiel «Rue Centrale / Zentralstrasse 12». Die Commons-Titel nennen meist nur einen der beiden Namen. Die amtliche Prüfung vergleicht den Titel jetzt mit jedem Teil des zweisprachigen Namens. Dadurch steigt die Zahl der bestätigten Adressen von 1 auf 88.
+
+- **Suche:**
+  - 926 Commons-Dateien, 98 Titel mit Adresse, frei und ab 2010.
+  - Die meisten Fotos stammen aus einer Serie der Altstadt (Cmdr Zod).
+  - 88 Adressen amtlich bestätigt, davon 48 nach dem Filter.
+- **Zuordnung:**
+  - 38 Spielhäuser.
+  - Weggefallen:
+    - Mehrere Altstadthäuser an der Schmiedengasse und der Collègegasse: kein eindeutiger Adresspunkt.
+    - Drei Blöcke mit je drei GWR-Gebäuden.
+    - Untergasse 19: neben der Stadtkirche (12-m-Kirchenregel).
+  - Gepflegte Einträge aus `stil/orte/biel.json` gelten als belegt.
+- **Fotos angesehen:** 38, davon 32 brauchbar. Weggelassen sind:
+  - ein Baugerüst, eine Tür und eine Grotte im Innenraum;
+  - zwei Häuserzeilen, auf denen das Haus nicht klar ist (Diamantstrasse 6, Seevorstadt 32);
+  - eine Doppelansicht (Mittelstrasse 11).
+- **Nach dem Eintragen zurückgenommen:** Gerbergasse 45 und Untergasse 41. Sie lagen auf demselben Spielhaus wie Gerbergasse 43 bzw. Untergasse 39, das jeweils zwei schmale Häuser umfasst.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 30 neue Einträge in `stil/kantone/be.json`. Landesweit sind es jetzt 2378 Wahrzeichen auf Spielgebäuden.
+  - Keine zwei Einträge auf demselben Spielhaus.
+  - Unverändert 720 automatisch erkannte Kirchen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Freiestrasse / Rue Franche 14 | Rue Franche 14 | gruenderzeit, Wand #dc955d, Sockel #a8a8a4 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Freiestrasse_14.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Rue des Tanneurs / Gerbergasse 33 | Rue Basse 52, Rue des Tanneurs 33 | altstadt, Wand #b8b597 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Gerbergasse_33.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue des Tanneurs / Gerbergasse 35 | Rue Basse 54, Rue des Tanneurs 35 | altstadt, Wand #cfcfcb | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Gerbergasse_35-37.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue des Tanneurs / Gerbergasse 41 | Rue Basse 60, Rue des Tanneurs 41 | altstadt, Wand #eaeae6 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Gerbergasse_41.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue des Tanneurs / Gerbergasse 43 | Rue Basse 62, Rue des Tanneurs 43, Rue des Tanneurs 45 | altstadt_laeden, Wand #e2cf8f, Läden #2f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Gerbergasse_43.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue des Tanneurs / Gerbergasse 47 | Rue des Tanneurs 47 | altstadt, Wand #d67b6b | [Foto](https://commons.wikimedia.org/wiki/File:Gerbergasse_47_Jurastrasse_2.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Faubourg du Jura / Juravorstadt 18 | Faubourg du Jura 18 | putz, Wand #a4645f, Läden #5a7a5a | [Foto](https://commons.wikimedia.org/wiki/File:Juravorstadt_18_20.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Kontrollstrasse / Rue du Contrôle 12 | Rue du Contrôle 12 | gruenderzeit, Wand #e2dbd3 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Kontrollstrasse_12_Alexander-Sch%C3%B6ni-Strasse_17.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Libellenweg / Chemin des Libellules 2 | Chemin des Libellules 2 | schindel, Wand #c8c8c3, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Libellenweg_2_4_6_8_10_12_14.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Madretschstrasse / Rue de Madretsch 108 | Rue de Madretsch 108, Rue de Madretsch 108a | wohnblock, Wand #d9dde0 | [Foto](https://commons.wikimedia.org/wiki/File:Madretschstrasse_108.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Rue du Milieu / Mittelstrasse 27 | Rue du Milieu 27, Rue du Milieu 27a | gruenderzeit, Wand #d6cba7 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Mittelstrasse_27.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue de Nidau / Nidaugasse 28 | Rue de Nidau 28, Rue de Nidau 34 | putz_glatt, Wand #c79f66 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Nidaugasse_28.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Obergässli / Ruelle du Haut 3 | Ruelle du Haut 3, Römergässli 2, Römergässli 4 | altstadt, Wand #c6bb97 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Oberg%C3%A4ssli_3_R%C3%B6merg%C3%A4ssli_2.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue des Pianos / Pianostrasse 30 | Rue des Pianos 30 | backstein, Wand #c0704e | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Pianostrasse_30.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Schmiedengasse / Rue des Maréchaux 11 | Rue des Maréchaux 11, Ruelle de l'Hôtel-de-Ville 2 | altstadt, Wand #c9a14f | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Rathausgaessli_2_Schmiedengasse_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Schmiedengasse / Rue des Maréchaux 12 | Rue des Maréchaux 12 | altstadt, Wand #c7cbcf | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Schmiedengasse_12.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Schmiedengasse / Rue des Maréchaux 13 | Rue des Maréchaux 13, Ruelle de l'Église 1 | altstadt, Wand #c06c4e | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Schmiedengasse_13.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Schmiedengasse / Rue des Maréchaux 16 | Rue des Maréchaux 14, Rue des Maréchaux 16 | altstadt, Wand #ecebe5 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Schmiedengasse_16.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Schmiedengasse / Rue des Maréchaux 6 | Rue des Maréchaux 6, Rue du Canal 5 | altstadt_laeden, Wand #e6dcb8, Läden #a8aeb0 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Schmiedengasse_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Schmiedengasse / Rue des Maréchaux 9 | Rue des Maréchaux 9, Ruelle de l'Hôtel-de-Ville 1 | altstadt_laeden, Wand #a3a382, Läden #3a5a48 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Rathausgaessli_1_Schmiedengasse_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 27 | Rue Basse 27, Rue Basse 29 | altstadt, Wand #e9e9e6 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_27.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 29 | Rue Basse 29 | altstadt_laeden, Wand #dfa79a, Läden #b8bcbc | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_29.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 33 | Rue Basse 33, Rue Basse 35 | altstadt_laeden, Wand #6f8a6a, Läden #7d8a5a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_33.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 35 | Rue Basse 35 | altstadt_laeden, Wand #e6dcb0, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_35.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 37 | Rue Basse 37 | altstadt_laeden, Wand #b9746a, Läden #c8c8c4 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_37.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 39 | Rue Basse 39, Rue Basse 41 | altstadt_laeden, Wand #e2be5e, Läden #9aa09a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_39.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 43 | Rue Basse 43 | altstadt_laeden, Wand #d9a35c, Läden #2f7a8a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_43.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue Basse / Untergasse 47 | Rue Basse 47 | altstadt_laeden, Wand #b9a376, Läden #2f5a52 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergasse_47.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Rue du Viaduc / Viaduktstrasse 10 | Rue du Viaduc 10 | putz, Wand #ecebe5, Läden #5a6a4a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Viaduktstrasse_10.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Rue Centrale / Zentralstrasse 46 | Rue Centrale 46 | gruenderzeit, Wand #b2b2ab | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Zentralstrasse_46.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+
 ## Fassaden aus Commons-Fotos in neun weiteren Städten (14.12.2026)
 
 Gleiches Verfahren wie für Genf und Lausanne, mit der Titelsuche für deutsche, französische und italienische Adressen (Via, Piazza usw.). Gepflegte Ortsdateien und bestehende Einträge gelten als «schon belegt». Die 12-m-Kirchenregel gilt.
@@ -1236,7 +1295,7 @@ Gleiches Verfahren wie für Genf und Lausanne, mit der Titelsuche für deutsche,
   - Häuserzeilen und Strassenansichten;
   - verdeckte Häuser und eine leere Parzelle;
   - in Aarau ein Schwarzweissfoto, weil die Farbe daraus nicht ablesbar ist.
-- **Biel:** Die Titel nennen meist die deutschen Strassennamen. Das amtliche Verzeichnis führt die Adressen dort oft französisch oder zweisprachig. Deshalb wurde nur eine Adresse bestätigt; das soll in einer eigenen Runde verbessert werden.
+- **Biel:** Die Titel nennen meist nur einen Strassennamen, das amtliche Verzeichnis beide Sprachen. Deshalb wurde hier nur eine Adresse bestätigt. Das ist im Abschnitt «Bieler Fassaden» behoben.
 - **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
 - **Ergebnis:**
   - 114 neue Einträge in `stil/kantone/{fr,be,so,sh,zg,ag,ti,gr,ne}.json`. Landesweit sind es jetzt 2348 Wahrzeichen auf Spielgebäuden.

@@ -1210,6 +1210,18 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Zürcher Fassaden, zweite Runde: ganze Stadt (14.12.2026, noch nicht live)
+
+- Alle 142 KGS-Objekte im Stadtgebiet abgefragt. 61 Gebäude haben ein Foto und noch keinen Eintrag, davon sind 30 ausgewählt. Archive, Sammlungen, Parks, Schiffe und Fundstellen zählen nicht.
+- 26 übernommen, Farben aus den besonnten Teilen der KGS-Fotos (Sicherheit «mittel», genähert). Darunter:
+  - Kirchen: Felix und Regula, Neumünster, Kreuzkirche.
+  - Bauten: Krematorium Sihlfeld, Schlachthof, Museum für Gestaltung, Muraltengut, Sternwarte der ETH, Kaserne, Tramdepot Burgwies, Weisses Schloss, Doldertalhäuser, Schiffbauhalle, Freigut, Wehrlimühle.
+  - Villen: Rieter, Wesendonck, Bleuler, Egli, Patumbah, Schönbühl.
+- Nicht übernommen: Bahnhof Enge (schwarz-weisses Luftbild), Haus Konstruktiv (Innenaufnahme), Belvoirpark (nur der Weiher), Pavillon Le Corbusier (zu bunt für die Fassadenarten).
+- Kanton Zürich jetzt 72 Wahrzeichen, landesweit 1943 auf Spielgebäuden.
+- Die bisher nur automatisch als Kirche erkannte Kreuzkirche hat jetzt den genaueren Eintrag.
+- Im Spiel (lokal): Villa Patumbah orange-brauner Backstein, Wehrlimühle roter Backstein mit Schlot, Weisses Schloss crèmefarbener Sandstein, Kaserne grau-brauner Sandstein.
+
 ## Zürcher Fassaden aus dem KGS-Inventar und Wahrzeichen im ganzen Land (14.12.2026, Livegang 13)
 
 - Die Bilder von Google Street View sind ausgeschlossen. Eine zulässige Quelle sind die Fotos des Kulturgüterschutz-Inventars (BABS, KGS, offene Bundesdaten).

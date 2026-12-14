@@ -1210,6 +1210,12 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 15 (14.12.2026)
+
+- Beide Live-Branches auf cd8b795: ferne Bäume stärker ausgedünnt, 25 Zürcher Fassaden aus Commons-Fotos (Sicherheit «tief»), `media/stil.json` mit 1968 Wahrzeichen. Kein Upload auf R2 nötig.
+- Die Live-Seite liefert den neuen Baumcode und die neue `media/stil.json`.
+- Live-Test (Weinplatz, Spiegelgasse, Jura, Emmental): 0 Seitenfehler, 0 HTTP-Fehler, alle Objektdateien 200. Die Ortsanzeige am Weinplatz nennt «Hotel zum Storchen».
+
 ## Ferne Bäume stärker ausgedünnt (14.12.2026)
 
 Rückmeldung vom echten Gerät: «Ruckelt im Wald». Gewählt wurde: Bäume in der Ferne stärker ausdünnen.

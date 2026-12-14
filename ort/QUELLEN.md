@@ -1210,6 +1210,65 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Basler Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für Zürich (Abschnitt «ganze Stadt»), angewendet auf Basel.
+
+- **Suche:**
+  - 7617 Commons-Dateien mit Koordinaten im Stadtgebiet.
+  - 179 Titel mit Strasse und Hausnummer, freier Lizenz und Aufnahme ab 2010. Für Basel sind zusätzlich Strassennamen auf -vorstadt, -sprung, -gässlein usw. erfasst.
+  - 74 Adressen amtlich bestätigt (GWR).
+  - Nach dem Filter gegen Bildnummern und mit höchstens 60 m Abstand zum Aufnahmeort blieben 53.
+- **Zuordnung:**
+  - 49 eindeutige Spielhäuser.
+  - Bestehende Einträge bleiben unverändert: Synagoge, Martinskirche, Theodorskirche, Blaues Haus.
+- **Fotos angesehen:** 35 brauchbar. Weggelassen sind:
+  - Velos, Ladesäule, Stolperstein, Briefkasten, Brunnen und Türdetails;
+  - Strassenansichten, auf denen das Haus nicht klar ist (Klybeckstrasse 74, Petersplatz 20, Rheinsprung 8 und 21, Wettsteinplatz 6);
+  - der Leonhardskirchen-Komplex (drei Adressen auf einem Spielhaus).
+- **Nach dem Eintragen zurückgenommen:**
+  - Steinenberg 4 und Theodorskirchplatz 7 lagen direkt neben der Barfüsserkirche und der Kartäuserkirche. Dort schaltet ein Eintrag die automatische Kirchenerkennung ab (12-m-Regel in `pipeline/stil.py`), deshalb sind beide wieder entfernt.
+  - Feierabendstrasse 66 ist die Kirche Sacré-Cœur. Sie trägt jetzt den Kirchennamen mit der Farbe aus dem Foto (grauer Beton statt des allgemeinen Kirchenweiss).
+- **Farben** von Auge aus besonnten Teilen, genähert, Sicherheit «tief». Fotos werden nur verlinkt, nicht kopiert.
+- **Ergebnis:** 33 neue Einträge in `stil/kantone/bs.json`, Basel-Stadt jetzt 63 Wahrzeichen, landesweit 2046 auf Spielgebäuden. Gegenüber dem bisherigen `media/stil.json`: 32 neu, 1 geändert (Sacré-Cœur), keiner entfallen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Aeschenvorstadt 15 | Aeschenvorstadt 15 | altstadt_laeden, Wand #9da79d, Läden #7d8b80 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Zum_Raben_-_Aeschenvorstadt_15_Basel.jpg) · Stephane Olivier Vuille · CC BY-SA 3.0 · 2011 |
+| Augustinergasse 13 | Augustinergasse 13 | altstadt_laeden, Wand #eeeeeb, Läden #7a4537 | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse_13_in_Basel_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Centralbahnstrasse 7 | Centralbahnstrasse 7 | gruenderzeit, Wand #cdc1a6 | [Foto](https://commons.wikimedia.org/wiki/File:Centralbahnstrasse_7.jpg) · Boubloub · CC BY-SA 4.0 · 2023 |
+| Paroisse du Sacré-Cœur (Feierabendstrasse 66) | Feierabendstrasse 66 | kirche, Wand #a8a8a1 | [Foto](https://commons.wikimedia.org/wiki/File:Feierabendstrasse_66,_Basel,_Switzerland_-_panoramio.jpg) · M.Strīķis · CC BY-SA 3.0 · 2011 |
+| Gellertstrasse 25 | Gellertstrasse 25 | backstein, Wand #a4523f | [Foto](https://commons.wikimedia.org/wiki/File:Villa,_Gellertstrasse_25.jpg) · TI1880 · CC BY-SA 4.0 · 2019 |
+| Gellertstrasse 27 | Gellertstrasse 27 | gruenderzeit, Wand #c8ccb5 | [Foto](https://commons.wikimedia.org/wiki/File:Villa,_Gellertstrasse_27.jpg) · TI1880 · CC BY-SA 4.0 · 2019 |
+| Grenzacherstrasse 206 | Grenzacherstrasse 206 | gruenderzeit, Wand #ede8db | [Foto](https://commons.wikimedia.org/wiki/File:Solitude_(Grenzacherstrasse_206).jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Grenzacherstrasse 30 | Grenzacherstrasse 30 | gruenderzeit, Wand #d4c7ae | [Foto](https://commons.wikimedia.org/wiki/File:Grenzacherstrasse_30%E2%80%9334.jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Hardstrasse 36 | Hardstrasse 34, Hardstrasse 36 | backstein, Wand #a54a3a | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%A4user_Sevogelplatz_(Hardstrasse_36).jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Hechtliacker 44 | Hechtliacker 44 | wohnblock, Wand #cec5b2 | [Foto](https://commons.wikimedia.org/wiki/File:Hechtliacker_44.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Heuberg 28 | Heuberg 28, Leonhardsgraben 45 | altstadt_laeden, Wand #ebeae5, Läden #4c795a | [Foto](https://commons.wikimedia.org/wiki/File:Heuberg_28,_Basel,_Switzerland_-_panoramio.jpg) · M.Strīķis · CC BY-SA 3.0 · 2011 |
+| Heuberg 33 | Heuberg 33 | altstadt_laeden, Wand #b8af9f, Läden #2f6b4c | [Foto](https://commons.wikimedia.org/wiki/File:Heuberg_33,_Leonhardsberg_15_Basel_20230531_0190.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Heuberg 42 | Heuberg 42, Leonhardsgraben 59 | bemalt, Wand #c6b79b | [Foto](https://commons.wikimedia.org/wiki/File:Heuberg_42_Basel_20230531_0185.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Heuberg 44 | Heuberg 44 | bemalt, Wand #c6b79b | [Foto](https://commons.wikimedia.org/wiki/File:Heuberg_44_Basel_20230531_0186.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Kannenfeldplatz 19 | Kannenfeldplatz 19 | putz, Wand #e2b08e | [Foto](https://commons.wikimedia.org/wiki/File:Kannenfeldplatz_19,_Transformatorenhaus_Basel_20230531_0031.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Lehenmattstrasse 280 | Lehenmattstrasse 280 | wohnblock, Wand #e8eae7 | [Foto](https://commons.wikimedia.org/wiki/File:Lehenmattstrasse_280-282.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Leonhardsberg 15 | Leonhardsberg 15 | altstadt_laeden, Wand #d2cec6, Läden #2f6b4c | [Foto](https://commons.wikimedia.org/wiki/File:Leonhardsberg_15,_Leonhardskirchplatz_2_Basel_20230531_0192.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Lindenberg 12 | Lindenberg 12 | altstadt_laeden, Wand #efeeeb, Läden #60748a | [Foto](https://commons.wikimedia.org/wiki/File:Lindenberg_12.jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Martinsgasse 2 | Martinsgasse 2, Martinsgasse 4 | altstadt, Wand #d8ccb5 | [Foto](https://commons.wikimedia.org/wiki/File:Basler_Staatsarchiv,_Martinsgasse_2_-_panoramio.jpg) · M.Strīķis · CC BY-SA 3.0 · 2011 |
+| Münsterplatz 2 | Münsterplatz 2 | gruenderzeit, Wand #dbdbd3 | [Foto](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Haus_zur_St._Johanns-Kapelle,_M%C3%BCnsterplatz_2,_Basel,_Switzerland_julesvernex2.jpg) · Jules Verne Times Two · CC BY-SA 4.0 · 2024 |
+| Petersplatz 12 | Petersplatz 12 | gruenderzeit, Wand #e8ebee | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Petersplatz_12.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Rebgasse 19 | Rebgasse 19 | altstadt_laeden, Wand #d5d3cb, Läden #7e996b | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Speiser-Hauser_(Rebgasse_19).jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Rebgasse 30 | Rebgasse 30, Rebgasse 32 | altstadt_laeden, Wand #cac2b4, Läden #5c7085 | [Foto](https://commons.wikimedia.org/wiki/File:Reformiertes_Pfarrhaus,_Rebgasse_30,_Basel.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Rebgasse 38 | Rebgasse 38 | altstadt_laeden, Wand #f0efeb, Läden #3d694a | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zur_alten_Trotte_(Rebgasse_38).jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Rheinsprung 11 | Rheinsprung 11, Rheinsprung 9 | putz_glatt, Wand #e5dfcb | [Foto](https://commons.wikimedia.org/wiki/File:Rheinsprung_11_Basel_20230531_0009.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Rheinsprung 12 | Martinskirchplatz 2, Martinskirchplatz 3, Rheinsprung 12 | riegel, Wand #ece4d4, Läden #6b8a5f | [Foto](https://commons.wikimedia.org/wiki/File:Rheinsprung_12_Basel_20230531_0018.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Rheinsprung 14 | Rheinsprung 14 | altstadt_laeden, Wand #eeedea, Läden #5f8a5a | [Foto](https://commons.wikimedia.org/wiki/File:Rheinsprung_14_Basel_20230531_0010.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Rheinsprung 7 | Rheinsprung 7 | altstadt_laeden, Wand #e7e6e2, Läden #4f7a4e | [Foto](https://commons.wikimedia.org/wiki/File:Rheinsprung_7_Basel_20230531_0019.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Schulgasse 16 | Schulgasse 16 | putz, Wand #d8cab2, Läden #b44f3b | [Foto](https://commons.wikimedia.org/wiki/File:Kleinh%C3%BCningen_Schulgasse_16.jpg) · Hadi · CC0 · 2022 |
+| Schwarzwaldallee 171 | Riehenstrasse 183, Schwarzwaldallee 171 | gruenderzeit, Wand #e1d7be | [Foto](https://commons.wikimedia.org/wiki/File:Basel,_Schwarzwaldallee_171.jpg) · Keimzelle · CC BY-SA 4.0 · 2016 |
+| Sevogelplatz 1 | Sevogelplatz 1 | gruenderzeit, Wand #cec5b2 | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%A4user_Sevogelplatz_1_und_2.jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Sevogelstrasse 49 | Sevogelstrasse 49 | gruenderzeit, Wand #d0c19f | [Foto](https://commons.wikimedia.org/wiki/File:Villa_am_Sevogelplatz,_Sevogelstrasse_49,_Basel,_Schweiz.jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Spalengraben 15 | Spalengraben 15 | putz_glatt, Wand #d1d0ca | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-14_Spalengraben_15.jpg) · User:Mattes · CC BY-SA 2.0 · 2012 |
+
+
 ## Livegang 17 (14.12.2026)
 
 - Beide Live-Branches auf 1162935: 46 weitere Zürcher Fassaden aus der ganzen Stadt. Nur Stildaten (`stil/kantone/zh.json`, `media/stil.json`), kein Spielcode, kein Upload auf R2.

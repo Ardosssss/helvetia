@@ -1210,6 +1210,19 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 20 (14.12.2026)
+
+- Beide Live-Branches stehen auf 855eef7:
+  - 60 Winterthurer Fassaden aus Commons-Fotos;
+  - 2 St. Galler Fassaden aus Commons-Fotos.
+- Geändert sind nur Stildaten (`stil/kantone/zh.json`, `stil/kantone/sg.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2213 Wahrzeichen.
+- Live-Test an der Technikumstrasse und der Einfangstrasse in Winterthur:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 16 von 17 Luftbildern über den Hintergrundweg.
+- Das Eckhaus Einfangstrasse 14 erscheint live orangerot.
+
 ## St. Galler Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für Winterthur.

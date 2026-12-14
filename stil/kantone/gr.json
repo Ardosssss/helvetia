@@ -1227,6 +1227,30 @@
    "notiz": "karolingisches Kloster (UNESCO-Welterbe): weiss verputzte Kirche und Konventbauten, Glockenturm und Plantaturm, graue Dächer; Klosterkirche selbst wird als Kirche erkannt",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03118_0016.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Kurfirstenstrasse 18",
+   "lat": 46.858551,
+   "lon": 9.519871,
+   "fassade": "wohnblock",
+   "wand": "#e6e9ec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnhochhaus, weiss und hellblau (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tschubby, CC BY-SA 3.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kurfirstenstrasse_18.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Poststrasse 37",
+   "lat": 46.848694,
+   "lon": 9.532396,
+   "fassade": "altstadt_laeden",
+   "wand": "#e9e8e3",
+   "laeden": "#8a8e8c",
+   "dach": null,
+   "notiz": "Eckhaus mit Erkerturm, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chur_-_Poststrasse_37.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

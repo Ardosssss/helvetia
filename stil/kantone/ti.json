@@ -1209,6 +1209,42 @@
    "notiz": "Landvogteihaus (17. Jh.): weiss verputzte Fassade über und über mit gemalten Wappen der Landvögte, Steinplattendach; ausserhalb der Spielgebäude (KGS-Koordinate)",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_05401_0008.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Via Nassa 17",
+   "lat": 46.001923,
+   "lon": 8.949696,
+   "fassade": "mediterran",
+   "wand": "#e3c87a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadthaus, gelb mit Stuck (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Feel free to use my photos, but please mention me as the author and if you want , CC BY-SA 3.0 at, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_Nassa_17_in_Lugano.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Nassa 31",
+   "lat": 46.000366,
+   "lon": 8.949373,
+   "fassade": "gruenderzeit",
+   "wand": "#c8a483",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Eckhaus mit Rundturm, beigeocker mit Ziegelbändern (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Feel free to use my photos, but please mention me as the author and if you want , CC BY-SA 3.0 at, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_Nassa_31_Lugano_1.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Pessina 12",
+   "lat": 46.00423,
+   "lon": 8.950459,
+   "fassade": "mediterran",
+   "wand": "#e7b83c",
+   "laeden": "#b9b5aa",
+   "dach": null,
+   "notiz": "gelb, graue Läden, Arkaden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Feel free to use my photos, but please mention me as the author and if you want , CC BY-SA 3.0 at, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_Pessina_12,_Lugano_1.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

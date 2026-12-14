@@ -1174,6 +1174,54 @@
    "notiz": "Spinnerei von 1828 an der Reuss: lange crèmefarbene Fabrikbauten mit regelmässigen Fensterreihen und roten Walmdächern",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00287_0001.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Küttigerstrasse 24",
+   "lat": 47.397747,
+   "lon": 8.041189,
+   "fassade": "putz",
+   "wand": "#d9c78a",
+   "laeden": "#8a2f3a",
+   "dach": null,
+   "notiz": "gelb, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: PantaRhei, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_K%C3%BCttigerstrasse_24_Flohmarkt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Laurenzenvorstadt 107",
+   "lat": 47.394394,
+   "lon": 8.052676,
+   "fassade": "putz",
+   "wand": "#e8e8e4",
+   "laeden": "#9aa0a6",
+   "dach": null,
+   "notiz": "klassizistische Villa, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_-_Laurenzenvorstadt_107_(%22S%C3%A4ulenhaus%22).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Metzgergasse 2",
+   "lat": 47.393208,
+   "lon": 8.044392,
+   "fassade": "gruenderzeit",
+   "wand": "#a8443e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Eckhaus mit Treppengiebel, rot (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Krzysztof Golik, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Metzgergasse_2_in_Aarau_(2).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stritengässli 23",
+   "lat": 47.392071,
+   "lon": 8.040096,
+   "fassade": "backstein",
+   "wand": "#cdb07a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa, gelber Backstein, Turm aus rotem Backstein (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Striteng%C3%A4ssli_23_in_Aarau.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

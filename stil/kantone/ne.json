@@ -1221,6 +1221,18 @@
    "notiz": "Uhrenfabrik (ab 1865) am Hang von Le Locle, lange hell verputzte Fabrikbauten mit dichten Fensterreihen",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_10114_0002.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Rue Coulon 6",
+   "lat": 46.993553,
+   "lon": 6.938074,
+   "fassade": "kalkstein",
+   "wand": "#d9b871",
+   "laeden": "#9a3a3a",
+   "dach": null,
+   "notiz": "Häuserzeile aus gelbem Neuenburger Kalkstein, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_Coulon_6_ff._%C3%A0_Neuch%C3%A2tel_(2016).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

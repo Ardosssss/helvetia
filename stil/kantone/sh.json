@@ -1093,6 +1093,90 @@
    "notiz": "Noch keine Spielgebäude hier: Koordinate aus Wikidata (Q2245256), beim Ausbau prüfen. Turmhaus aus hellem Bruchstein auf der Insel im Rheinfallbecken, Walmdach",
    "foto": "https://commons.wikimedia.org/wiki/File:Rheinfall_-_Schloss_W%C3%B6rth_IMG_3770.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Herrenacker 11",
+   "lat": 47.69524,
+   "lon": 8.632693,
+   "fassade": "altstadt",
+   "wand": "#ebeae5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Herrenacker_11.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Safrangasse 8",
+   "lat": 47.697395,
+   "lon": 8.635195,
+   "fassade": "altstadt",
+   "wand": "#e2d7bf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus mit Erker, cremebeige (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Safrangasse_8,_Hauses_%22zur_Freudenfels%22_%26_Brunnen_am_Platz_in_Schaffhausen_(2021).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 26",
+   "lat": 47.696205,
+   "lon": 8.637142,
+   "fassade": "altstadt",
+   "wand": "#ecebe7",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus mit Stuck und Erkern, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_26-28.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 37",
+   "lat": 47.696075,
+   "lon": 8.636502,
+   "fassade": "altstadt",
+   "wand": "#ebebe6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus mit Erkern, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_37-39.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 39",
+   "lat": 47.696083,
+   "lon": 8.636414,
+   "fassade": "altstadt",
+   "wand": "#e9e9e5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Ymblanter, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_39_2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 61",
+   "lat": 47.696239,
+   "lon": 8.635174,
+   "fassade": "altstadt",
+   "wand": "#ebeae6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Eckhaus mit grauem Erkerturm, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Zunfthaus_Schmiedstube%22,_Vordergasse_61_in_Schaffhausen_(2021).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Webergasse 2",
+   "lat": 47.698345,
+   "lon": 8.636697,
+   "fassade": "altstadt",
+   "wand": "#e5d19a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus, gelb, Kalksteinecke (Ausschnitt) (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Geldmangel%22,_Webergasse_2_in_Schaffhausen_(2021).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

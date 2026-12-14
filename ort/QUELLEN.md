@@ -1210,6 +1210,158 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Commons-Fotos in neun weiteren Städten (14.12.2026)
+
+Gleiches Verfahren wie für Genf und Lausanne, mit der Titelsuche für deutsche, französische und italienische Adressen (Via, Piazza usw.). Gepflegte Ortsdateien und bestehende Einträge gelten als «schon belegt». Die 12-m-Kirchenregel gilt.
+
+| Stadt | Commons-Dateien | Titel mit Adresse (frei, ab 2010) | amtlich bestätigt | nach Filter | Spielhäuser | brauchbar und eingetragen |
+|---|---|---|---|---|---|---|
+| Freiburg | 1870 | 345 | 111 | 63 | 60 | 52 |
+| Thun | 918 | 206 | 78 | 34 | 29 | 28 |
+| Solothurn | 914 | 69 | 46 | 32 | 15 | 10 |
+| Schaffhausen | 536 | 19 | 14 | 14 | 13 | 7 |
+| Zug | 1014 | 18 | 14 | 10 | 8 | 7 |
+| Aarau | 153 | 12 | 9 | 8 | 6 | 4 |
+| Lugano | 1092 | 21 | 11 | 9 | 5 | 3 |
+| Chur | 674 | 23 | 19 | 6 | 3 | 2 |
+| Neuenburg | 1382 | 8 | 3 | 1 | 1 | 1 |
+| Biel | 926 | 98 | 1 | 0 | 0 | 0 |
+
+- **Nicht eingetragen** (Auswahl der Gründe):
+  - Kirchenregel: Église des Cordeliers in Freiburg; Stadtkirche Thun, Schlossberg 14, 16 und 17; Franziskaner- und Jesuitenkirche sowie die St.-Ursen-Kathedrale in Solothurn; St. Johann in Schaffhausen; Cattedrale di San Lorenzo, Santa Maria degli Angioli und Sant'Antonio Abate in Lugano.
+  - Solothurn: Viele Altstadthäuser liegen als Block mit drei bis elf GWR-Gebäuden auf einem Spielhaus.
+  - Schon belegt: Hofstettenstrasse 14 in Thun, Bahnhofstrasse 25 in Chur, Gotthardstrasse 31 und Kolinplatz 15 in Zug, Rathausgasse 1 in Aarau.
+- **Fotos weggelassen**, wenn sie keine Fassade zeigen oder das Haus nicht klar ist:
+  - Wirtshausschilder, Wappen, Türen, Erker- und Giebelausschnitte;
+  - Häuserzeilen und Strassenansichten;
+  - verdeckte Häuser und eine leere Parzelle;
+  - in Aarau ein Schwarzweissfoto, weil die Farbe daraus nicht ablesbar ist.
+- **Biel:** Die Titel nennen meist die deutschen Strassennamen. Das amtliche Verzeichnis führt die Adressen dort oft französisch oder zweisprachig. Deshalb wurde nur eine Adresse bestätigt; das soll in einer eigenen Runde verbessert werden.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 114 neue Einträge in `stil/kantone/{fr,be,so,sh,zg,ag,ti,gr,ne}.json`. Landesweit sind es jetzt 2348 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 114 neu, 0 geändert, 0 entfallen.
+  - Keine zwei Einträge auf demselben Spielhaus.
+  - Unverändert 720 automatisch erkannte Kirchen.
+  - Die Kantonsdateien sind nur ergänzt. In `so.json` sind die Einträge als Text eingefügt, damit die bestehende Formatierung erhalten bleibt.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Avenue Jean-Gambach 9 | Avenue Jean-Gambach 9 | putz, Wand #e6e2d3 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_Jean-Gambach_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Avenue du Midi 25 | Avenue du Midi 25 | putz_glatt, Wand #e0bf7c | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Midi_25-9_1K4A9451.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Midi 29 | Avenue du Midi 29 | putz_glatt, Wand #eeede8 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Midi_29_1K4A9455.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Midi 33 | Avenue du Midi 33 | putz_glatt, Wand #e5d6b0 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Midi_33_1K4A9463.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Midi 35 | Avenue du Midi 35 | putz_glatt, Wand #e6d3a5 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Midi_35_1K4A9469.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Midi 4 | Avenue du Midi 4 | buero, Wand #c9cbcc | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Midi_4_1K4A9459.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Boulevard de Pérolles 10 | Boulevard de Pérolles 10 | gruenderzeit, Wand #c1b7a1 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_10,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 12 | Boulevard de Pérolles 12 | gruenderzeit, Wand #e0d9c8 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_12,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 13 | Boulevard de Pérolles 13 | putz_glatt, Wand #c8946a | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_13,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 14 | Boulevard de Pérolles 14 | gruenderzeit, Wand #ddd6c4 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_14,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 16 | Boulevard de Pérolles 16 | gruenderzeit, Wand #cfc6b4 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_16,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 19 | Boulevard de Pérolles 19 | gruenderzeit, Wand #ecd8c8 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_19,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 20 | Boulevard de Pérolles 20 | putz_glatt, Wand #ecebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_20,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 21 | Boulevard de Pérolles 21 | gruenderzeit, Wand #ead6b8 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_21,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 22 | Boulevard de Pérolles 22 | putz_glatt, Wand #cfccc4 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_22,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 24 | Boulevard de Pérolles 24 | putz_glatt, Wand #d2cfc8 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_24,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 26 | Boulevard de Pérolles 26 | gruenderzeit, Wand #e3cf86 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_26,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 28 | Boulevard de Pérolles 28 | backstein, Wand #a9584a | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_28,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 4 | Boulevard de Pérolles 4 | gruenderzeit, Wand #e6dcbd | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_4,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 6 | Boulevard de Pérolles 6 | gruenderzeit, Wand #d2c3a3 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_6,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Boulevard de Pérolles 8 | Boulevard de Pérolles 8 | gruenderzeit, Wand #bfb59f | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_de_P%C3%A9rolles_8,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Chemin des Kybourg 10 | Chemin des Kybourg 10 | modern, Wand #d9d8d4 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Chemin_des_Kybourg_10_1K4A9242.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Chemin du Windig 312 | Chemin du Windig 312 | putz, Wand #e7e2d2, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Chemin_du_Windig_312_1K4A5573.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Passage du Cardinal 9 | Passage du Cardinal 7, Passage du Cardinal 9 | industrie, Wand #c4a265 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Passage_du_Cardinal_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Place du Petit-Paradis 1 | Place du Petit-Paradis 1 | sandstein, Wand #b8b294 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Place_du_Petit-Paradis_1.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Place du Petit-Saint-Jean 7 | Place du Petit-Saint-Jean 7 | sandstein, Wand #b0a990 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Place_du_Petit-Sain-Jean_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Route de Berne 10 | Route de Berne 10 | gruenderzeit, Wand #e9e7e1 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Route_de_Berne_10_1K4A5207.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Route de Berne 10a | Route de Berne 10a | modern, Wand #a3a39f | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Route_de_Berne_10a_1K4A5195.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Route de Berne 10b | Route de Berne 10b | modern, Wand #8f8f8c | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Route_de_Berne_10b_1K4A5204.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Route de la Gruyère 10 | Route de la Gruyère 10 | wohnblock, Wand #a19e98 | [Foto](https://commons.wikimedia.org/wiki/File:Route_de_la_Gruy%C3%A8re_10.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Route des Arsenaux 20 | Route des Arsenaux 20 | modern, Wand #cfc8b8 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Route_des_Arsenaux_20-28_1K4A2675.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue Frédéric-Chaillet 7 | Rue Frédéric-Chaillet 7 | wohnblock, Wand #d8cba0 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_Frederic_Chaillet_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue Georges-Jordil 5 | Rue Georges-Jordil 5 | putz_glatt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Georges-Jordil_5_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Hans-Geiler 1 | Rue Hans-Geiler 1 | putz_glatt, Wand #e6dcc5 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Hans-Geiler_1_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Jean-Grimoux 22 | Rue Jean-Grimoux 22 | gruenderzeit, Wand #a8343a | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Jean-Grimoux_22_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Jean-Grimoux 24 | Rue Jean-Grimoux 24 | gruenderzeit, Wand #e9e6dc | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Jean-Grimoux_24-26_(Fribourg).jpg) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Jean-Grimoux 26 | Rue Jean-Grimoux 26 | gruenderzeit, Wand #e8e5dc | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Jean-Grimoux_26_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Jean-Grimoux 28 | Rue Jean-Grimoux 28 | gruenderzeit, Wand #ebe9e2 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Jean-Grimoux_28_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Louis-Chollet 7 | Rue Louis-Chollet 7 | putz, Wand #e7dfcc, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Louis-Chollet_7,_Fribourg.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue Louis-Chollet 9 | Rue Louis-Chollet 9 | putz, Wand #e9e8e3, Läden #9aa09a, Sockel #8a7f6e | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Louis-Chollet_9_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue Marcello 2 | Rue Marcello 2 | putz, Wand #e2e2df, Läden #c3cdd6 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Marcello_2_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue Pierre-Aeby 12 | Rue Pierre-Aeby 12 | sandstein, Wand #b3ad92 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_Pierre-Aeby_12.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue d'Or 5 | Rue d'Or 5 | altstadt, Wand #ebeae5, Sockel #a8a293 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_d_Or_5_Haus_Techtermann_und_ehemaliger_Gasthof_zum_Hirschen.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue de Romont 5 | Rue de Romont 5 | sandstein, Wand #c8bea4 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_Romont_5_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue de Zaehringen 2 | Rue de Zaehringen 2 | altstadt, Wand #dcd4bc | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_Zaehringen_2_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue de l'Industrie 9 | Rue de l'Industrie 9 | modern, Wand #9fa1a3 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_l%27Industrie_9_1K4A2703.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue de la Grand-Fontaine 7 | Rue de la Grand-Fontaine 7 | sandstein, Wand #a9a596 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Grande-Fontaine_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue de la Samaritaine 18 | Rue de la Samaritaine 18 | altstadt, Wand #bcb5a5 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Samaritaine_18_Gotisches_Haus_des_Gerbers_Nicolas_Reyff.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue des Ecoles 11 | Rue des Ecoles 11 | gruenderzeit, Wand #c8b57e | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_des_Ecoles_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Rue des Epouses 14 | Rue des Epouses 14 | sandstein, Wand #bdb59f | [Foto](https://commons.wikimedia.org/wiki/File:Rue_des_%C3%89pouses_14_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue des Epouses 6 | Rue des Epouses 6 | sandstein, Wand #b0ab98 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_des_%C3%89pouses_6_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Ruelle de Notre-Dame 2 | Ruelle de Notre-Dame 2 | sandstein, Wand #a8a284 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Ruelle_de_Notre-Dame_2.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Bahnhofstrasse 6 | Bahnhofstrasse 6 | gruenderzeit, Wand #aaac9f | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Bahnhofstrasse_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Blümlimattweg 7 | Blümlimattweg 7 | putz, Wand #e3dcc2, Läden #5a8a5a | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Bl%C3%BCmlimattweg_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Freienhofgasse 16 | Freienhofgasse 16 | altstadt, Wand #b8bcb1 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Freienhofgasse_16.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Freienhofgasse 18 | Freienhofgasse 18 | altstadt_laeden, Wand #ebeae5, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Freienhofgasse_18.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Freienhofgasse 20 | Freienhofgasse 20 | altstadt, Wand #e9e7e0 | [Foto](https://commons.wikimedia.org/wiki/File:Freienhofgasse_20_(Haus_Rosengarten)_in_Thun_BE_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Freienhofgasse 5 | Freienhofgasse 5 | gruenderzeit, Wand #8f9291 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Freienhofgasse_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Gerberngasse 4 | Gerberngasse 4 | gruenderzeit, Wand #d2cfc2 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Gerberngasse_4_Front.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Gerberngasse 7 | Gerberngasse 7 | laube, Wand #c8ccc8 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Gerberngasse_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Gerberngasse 9 | Gerberngasse 9 | laube, Wand #d9cbbd | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Gerberngasse_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Gewerbestrasse 4 | Gewerbestrasse 4 | putz, Wand #cfd0cc, Läden #8a8e8c | [Foto](https://commons.wikimedia.org/wiki/File:Gesch%C3%A4fts-_und_Lagerhaus_Gewerbestrasse_4_Thun.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Hofstettenstrasse 12 | Hofstettenstrasse 12 | putz, Wand #e3c6bb, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Hofstettenstrasse_12.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Hofstettenstrasse 33 | Hofstettenstrasse 33 | putz, Wand #e6dcb0, Läden #3a4a40 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Hofstettenstrasse_33.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Hofstettenstrasse 51a | Hofstettenstrasse 51a | putz, Wand #e2dccb, Läden #8a8a80 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Hofstettenstrasse_51a.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Kasernenstrasse 25 | Kasernenstrasse 25 | putz, Wand #c9b45a, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Mehrfamilienhaus_mit_Laden_Kasernenstrasse_25_Thun.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Kasernenstrasse 45 | Kasernenstrasse 45 | putz, Wand #e6e4d8, Läden #2f6a45 | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_Milit%C3%A4rgarten_Kasernenstrasse_45_Thun.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Kasernenstrasse 47 | Kasernenstrasse 47 | holz_hell, Wand #d6d3c6 | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant-K%C3%BCche_Kasernenstrasse_47_Thun.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Marktgasse 3 | Marktgasse 3 | altstadt, Wand #d7cba3 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Marktgasse_3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Marktgasse 5 | Marktgasse 5 | altstadt_laeden, Wand #dfa97a, Läden #5a7a4a | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Marktgasse_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Marktgasse 6 | Marktgasse 6 | altstadt_laeden, Wand #e2c47a, Läden #3a6a6a | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Marktgasse_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Panoramastrasse 4 | Panoramastrasse 4 | putz, Wand #e4cf98, Läden #e8e8e2 | [Foto](https://commons.wikimedia.org/wiki/File:Panoramastrasse_4_in_Thun_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Rathausplatz 4 | Rathausplatz 4, Rathausplatz 5, Untere Hauptgasse 5 | altstadt_laeden, Wand #ebe9e3, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Rathausplatz_4-Untere_Hauptgasse_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Rathausplatz 5 | Rathausplatz 5 | altstadt, Wand #ebeae5 | [Foto](https://commons.wikimedia.org/wiki/File:2024-Thun_Rathausplatz_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Scherzligweg 32 | Scherzligweg 32 | putz, Wand #d9c6b5, Läden #6e2a35 | [Foto](https://commons.wikimedia.org/wiki/File:Scherzligweg_32_in_Thun_BE_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Schlossberg 11 | Schlossberg 11 | putz, Wand #ebe9e2, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Schlossberg_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Schlossberg 20 | Schlossberg 20 | putz, Wand #ebeae6, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Schlossberg_20.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Schlossberg 3 | Schlossberg 3 | stein, Wand #a8a090 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Schlossberg_3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Schlossberg 9 | Schlossberg 9 | putz, Wand #e6e2d3, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Schlossberg_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Stockhornstrasse 12 | Stockhornstrasse 12 | putz, Wand #e1dcb8, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_mit_Laden_Stockhornstrasse_12_Thun.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Berntorstrasse 10 | Berntorstrasse 10 | altstadt_laeden, Wand #dcdcd8, Läden #9aa0a0 | [Foto](https://commons.wikimedia.org/wiki/File:Berntorstrasse_10_-_6_in_Solothurn_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Friedhofgasse 11 | Friedhofgasse 11 | altstadt_laeden, Wand #ecebe6, Läden #2f5a45, Sockel #b9b5aa | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Friedhofgasse_11_2.jpg) · SneezyCerritus · CC BY-SA 4.0 · 2025 |
+| Friedhofplatz 18 | Friedhofplatz 18 | altstadt_laeden, Wand #e6e5e2, Läden #b8bcbc | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Friedhofplatz_18.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Gurzelngasse 4 | Gurzelngasse 4 | altstadt, Wand #e2bcb2 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Gurzelngasse_4.jpg) · SneezyCerritus · CC BY-SA 4.0 · 2025 |
+| Hauptgasse 29 | Hauptgasse 29, Hauptgasse 31 | altstadt_laeden, Wand #e7e3c3, Läden #2a4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Hauptgasse_29.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Kreuzackerquai 2 | Kreuzackerquai 2 | putz, Wand #e4d8d1, Läden #b0302c | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Kreuzackerquai_2.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Ritterquai 6 | Ritterquai 6 | altstadt_laeden, Wand #e4dbb4, Läden #3f5a40 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Ritterquai_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Schaalgasse 2 | Schaalgasse 2 | altstadt_laeden, Wand #c8bca8, Läden #c8cccc | [Foto](https://commons.wikimedia.org/wiki/File:Schaalgasse_2_in_Solothurn.jpg) · Krzysztof Golik · CC BY-SA 4.0 · 2020 |
+| Schmiedengasse 1 | Schmiedengasse 1, Stalden 39 | altstadt_laeden, Wand #e2b5a6, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Schmiedengasse_1.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2025 |
+| Weberngasse 4 | Weberngasse 4 | altstadt_laeden, Wand #d3d6cc, Läden #3f5a40 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Weberngasse_4_,Solothurn.jpg) · SneezyCerritus · CC BY-SA 4.0 · 2025 |
+| Herrenacker 11 | Herrenacker 11 | altstadt, Wand #ebeae5 | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhausen_Herrenacker_11.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Safrangasse 8 | Safrangasse 8 | altstadt, Wand #e2d7bf | [Foto](https://commons.wikimedia.org/wiki/File:Safrangasse_8,_Hauses_%22zur_Freudenfels%22_%26_Brunnen_am_Platz_in_Schaffhausen_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Vordergasse 26 | Vordergasse 26 | altstadt, Wand #ecebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_26-28.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Vordergasse 37 | Vordergasse 37 | altstadt, Wand #ebebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_37-39.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Vordergasse 39 | Vordergasse 39 | altstadt, Wand #e9e9e5 | [Foto](https://commons.wikimedia.org/wiki/File:Schaffhausen_Vordergasse_39_2.jpg) · Ymblanter · CC BY-SA 4.0 · 2020 |
+| Vordergasse 61 | Vordergasse 59, Vordergasse 61 | altstadt, Wand #ebeae6 | [Foto](https://commons.wikimedia.org/wiki/File:%22Zunfthaus_Schmiedstube%22,_Vordergasse_61_in_Schaffhausen_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Webergasse 2 | Webergasse 2 | altstadt, Wand #e5d19a | [Foto](https://commons.wikimedia.org/wiki/File:%22Geldmangel%22,_Webergasse_2_in_Schaffhausen_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Dorfstrasse 9 | Dorfstrasse 9 | riegel, Wand #efede6, Läden #1f7a8a | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_9_in_Zug_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Fischmarkt 11 | Fischmarkt 11 | altstadt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Fischmarkt_11_in_Zug_ZG_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Kolinplatz 4 | Kolinplatz 4 | gruenderzeit, Wand #e1e1dd | [Foto](https://commons.wikimedia.org/wiki/File:Zuger_Polizei,_Kolinplatz_4,_Zug.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Landsgemeindeplatz 4 | Landsgemeindeplatz 4 | altstadt_laeden, Wand #ece7b4, Läden #ecece8, Sockel #a8adb0 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Landsgemeindeplatz_4,_Zug.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Löberenstrasse 5 | Löberenstrasse 5 | putz, Wand #ecebe6, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:L%C3%B6berenstrasse_5_in_Zug_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Terrassenweg 1c | Rothusweg 11a, Rothusweg 11a.1, Terrassenweg 1a, Terrassenweg 1ab.1, Terrassenweg 1b, Terrassenweg 1c, Terrassenweg 1d, Terrassenweg 1d.1, Terrassenweg 1e, Terrassenweg 1e.1 | modern, Wand #8a8e8c | [Foto](https://commons.wikimedia.org/wiki/File:Terrassenhaus,_Terrassenweg_1c.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Zugerbergstrasse 2 | Zugerbergstrasse 2 | riegel, Wand #e8e6df, Läden #b0302c | [Foto](https://commons.wikimedia.org/wiki/File:Zugerbergstrasse_2_in_Zug_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Küttigerstrasse 24 | Küttigerstrasse 24 | putz, Wand #d9c78a, Läden #8a2f3a | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_K%C3%BCttigerstrasse_24_Flohmarkt.jpg) · PantaRhei · CC BY-SA 4.0 · 2016 |
+| Laurenzenvorstadt 107 | Laurenzenvorstadt 107 | putz, Wand #e8e8e4, Läden #9aa0a6 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_-_Laurenzenvorstadt_107_(%22S%C3%A4ulenhaus%22).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Metzgergasse 2 | Metzgergasse 2, Metzgergasse 2.1 | gruenderzeit, Wand #a8443e | [Foto](https://commons.wikimedia.org/wiki/File:Metzgergasse_2_in_Aarau_(2).jpg) · Krzysztof Golik · CC BY-SA 4.0 · 2020 |
+| Stritengässli 23 | Stritengässli 23 | backstein, Wand #cdb07a | [Foto](https://commons.wikimedia.org/wiki/File:Striteng%C3%A4ssli_23_in_Aarau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Via Nassa 17 | Via Nassa 17 | mediterran, Wand #e3c87a | [Foto](https://commons.wikimedia.org/wiki/File:Via_Nassa_17_in_Lugano.JPG) · Feel free to use my photos, but please mention me as the author and if you want  · CC BY-SA 3.0 at · 2012 |
+| Via Nassa 31 | Via Nassa 31 | gruenderzeit, Wand #c8a483 | [Foto](https://commons.wikimedia.org/wiki/File:Via_Nassa_31_Lugano_1.JPG) · Feel free to use my photos, but please mention me as the author and if you want  · CC BY-SA 3.0 at · 2012 |
+| Via Pessina 12 | Via Pessina 12 | mediterran, Wand #e7b83c, Läden #b9b5aa | [Foto](https://commons.wikimedia.org/wiki/File:Via_Pessina_12,_Lugano_1.JPG) · Feel free to use my photos, but please mention me as the author and if you want  · CC BY-SA 3.0 at · 2012 |
+| Kurfirstenstrasse 18 | Kurfirstenstrasse 18 | wohnblock, Wand #e6e9ec | [Foto](https://commons.wikimedia.org/wiki/File:Kurfirstenstrasse_18.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Poststrasse 37 | Poststrasse 37 | altstadt_laeden, Wand #e9e8e3, Läden #8a8e8c | [Foto](https://commons.wikimedia.org/wiki/File:Chur_-_Poststrasse_37.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Rue Coulon 6 | Rue Coulon 6 | kalkstein, Wand #d9b871, Läden #9a3a3a | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Coulon_6_ff._%C3%A0_Neuch%C3%A2tel_(2016).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+
 ## Livegang 21 (14.12.2026)
 
 - Beide Live-Branches stehen auf 872be84:

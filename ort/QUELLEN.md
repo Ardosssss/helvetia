@@ -1210,6 +1210,19 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 19 (14.12.2026)
+
+- Beide Live-Branches stehen auf 3323ff3:
+  - 99 Berner Fassaden aus Commons-Fotos;
+  - 6 Luzerner Fassaden aus Commons-Fotos.
+- Geändert sind nur Stildaten (`stil/kantone/be.json`, `stil/kantone/lu.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2151 Wahrzeichen.
+- Live-Test an der Monbijoustrasse und der Marienstrasse in Bern sowie an der Stadthofstrasse in Luzern:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 25 von 26 Luftbildern über den Hintergrundweg.
+- Das Eckhaus Monbijoustrasse 20 erscheint live als Stadthaus in hellem Rötlich.
+
 ## Luzerner Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für Bern, angewendet auf die Stadt Luzern.

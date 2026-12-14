@@ -1210,6 +1210,12 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 18 (14.12.2026)
+
+- Beide Live-Branches auf c37d133: 33 Basler Fassaden aus Commons-Fotos. Nur Stildaten (`stil/kantone/bs.json`, `media/stil.json`), kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` (2046 Wahrzeichen).
+- Live-Test (Rheinsprung, Heuberg, Rebgasse): 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler, Objektdateien 200; 22 Luftbilder über den Hintergrundweg.
+
 ## Basler Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für Zürich (Abschnitt «ganze Stadt»), angewendet auf Basel.

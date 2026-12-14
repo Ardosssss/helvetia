@@ -1210,7 +1210,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
-## Zürcher Fassaden aus dem KGS-Inventar und Wahrzeichen im ganzen Land (14.12.2026, noch nicht live)
+## Zürcher Fassaden aus dem KGS-Inventar und Wahrzeichen im ganzen Land (14.12.2026, Livegang 13)
 
 - Die Bilder von Google Street View sind ausgeschlossen. Eine zulässige Quelle sind die Fotos des Kulturgüterschutz-Inventars (BABS, KGS, offene Bundesdaten).
 - 16 weitere Zürcher Bauten mit Fassadenfarbe, Läden und Dach in `stil/kantone/zh.json` (jetzt 46 Wahrzeichen im Kanton):
@@ -1222,6 +1222,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Seit dem Gebäudeausbau auf die ganze Schweiz liegen rund 190 bestehende Wahrzeichen im ganzen Land auf Gebäuden, live waren sie bisher ohne Wirkung.
   - 3 Einträge haben sich durch neu gebaute Gebäude minimal verschoben (Temple de la Fusterie, Villa Charlottenfels, Hôtel de Ville Lausanne), sie gelten weiter.
 - Im Spiel (lokal): Die Anzeige nennt die neuen Zürcher Bauten, das rote Haus zum Brunnenhof steht in der Brunngasse.
+- Livegang 13: beide Live-Branches auf febd1b3. Die Live-Seite liefert die neue `media/stil.json` mit 1919 Wahrzeichen. Live-Test Zürich (Hirschengraben, Brunngasse, Paradeplatz): 0 Seitenfehler, 0 HTTP-Fehler.
 
 ## Livegang 12 (14.12.2026)
 

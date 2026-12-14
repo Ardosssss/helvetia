@@ -817,11 +817,11 @@ loadImage('media/baeume.webp').then(image => {
   treeAtlas.dispose();
 }).catch(() => {});
 
-function treeCrown(pine) {
+function treeCrown(pine, planes = 3) {   // planes: gekreuzte Flächen je Baum (nah 3, mittel/fern 2: weniger Überzeichnung im dichten Wald)
   const pos = [], normal = [], uv = [], idx = [], height = pine ? 9.2 : 8.2;
   const u = pine ? .5 : 0;
-  for (let i = 0; i < 3; i++) {
-    const angle = i * Math.PI / 3, dx = Math.cos(angle), dz = Math.sin(angle);
+  for (let i = 0; i < planes; i++) {
+    const angle = i * Math.PI / planes, dx = Math.cos(angle), dz = Math.sin(angle);
     const radius = height / 2, base = pos.length / 3;
     pos.push(-radius*dx,0,-radius*dz, radius*dx,0,radius*dz,
              radius*dx,height,radius*dz, -radius*dx,height,-radius*dz);
@@ -832,7 +832,7 @@ function treeCrown(pine) {
   }
   return geo({position: pos, normal, uv}, idx);
 }
-const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true);
+const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true), zLeafGeo2 = treeCrown(false, 2), zFirGeo2 = treeCrown(true, 2);
 /* Wandfarben je Fassadenart; Wohnhaeuser und Altstadt wie in Beromuenster auch weiss, lachsrosa, blassgruen */
 const WALLC = [[0xf4efe4, 0xefe2c8, 0xf2d9c4, 0xe7e9e2, 0xf7f3ea, 0xe9d6b8, 0xdfd3c2, 0xf6f4ef, 0xeac3b2, 0xd8e0cc], [0xe6ddcb, 0xd9cdb8, 0xe9e4d9, 0xcfc7b8, 0xe2cdb4, 0xd4d7d6], [0xc9d2d8, 0xb9c2c9, 0xd9dcdc, 0xaab6bf, 0xe3e3df], [0xb9bbb8, 0xa9aba9, 0xc9c5ba, 0x9aa3a6], [0xd9cfb8, 0xcfc6ae, 0xe3dccb, 0xc4b89c, 0xf3f0ea, 0xe6bba9, 0xd6dfcb, 0xf0e6d2], [0xffffff, 0xe6d2bc, 0xd9c2a6, 0xf2e2cc], [0xf6f6f3, 0xeceae4, 0xe2e0da, 0xd4d6d6, 0xf3eee4, 0xbfc2c4], [0xffffff, 0xeadccb, 0xd9c6b0, 0xc9b8a4]].map(a => a.map(C3));
 const ROOFC = { tile: [0x8a4a35, 0x7a3f30, 0x6b4a3f, 0x93553c, 0x5f4a44, 0x7d5a48].map(C3), flat: [0x8c8f91, 0x9a9a94, 0x7d8286, 0xa5a59c, 0x6f7a6c].map(C3), metal: [0xaab0b3, 0x9aa1a5, 0xb9b6ad].map(C3), old: [0x6b5a4f, 0x5a6f63, 0x4f5a60].map(C3) };
@@ -1139,7 +1139,7 @@ function trInit(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x3
 function trFree(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
 function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 3, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.3, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder dritte, Kronen breiter
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
-  const ms = [zLeafGeo, zFirGeo].map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
+  const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
     const bf = umgBaumFarbe(R, p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * wide * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone
     ms[t].setMatrixAt(k[t], TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0)); ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : t ? (bf ? _firC.copy(firTint[(U[p] + U[p + 1]) & 3]).multiply(bf.c) : firTint[(U[p] + U[p + 1]) & 3]) : bf ? bf.c : treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
@@ -1155,7 +1155,7 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 300 : 450, rm = coars
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
   if (!_trq.length) return; _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
   for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } }
-function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
+function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;
   const R = { ix, iz, x0: ix * REG, z0: iz * REG, state: 'loading', g: new THREE.Group(), hc: null, dem: null, wm: null, set: null, far: [], parked: [], spawned: false }; regions.set(k, R); regBusy++;

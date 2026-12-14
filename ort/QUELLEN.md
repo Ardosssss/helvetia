@@ -1190,10 +1190,25 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Gegenprobe mit dem GWR: Gebäude mit vermessenem Dach 85,5 % → 86,4 %. Kacheln unter 80 %: 326 → 255. Fehlende Dächer dort: 89 600 → 50 700. Der Rest kommt in keinem Jahrgang vor, meist kleine Nebenbauten.
 - Bild im Spiel (Payerne, Cudrefin): statt einfacher Klötze aus OSM-Grundrissen echte Dachformen mit gemessener Dachfarbe, auch die Kirche.
 
+**Neuenburgersee:** Am Süd- und Ostufer stieg der Anteil der Gebäude mit vermessenem Dach auf das übliche Landesniveau um 85 %:
+
+| Kachel | Ort | vorher | nachher |
+|---|---|---|---|
+| 1164-42 | Südufer | 11 % | 90 % |
+| 1165-13 | Südufer | 9 % | 87 % |
+| 1165-31 | Südufer | 14 % | 83 % |
+| 1183-44 | Südufer | 11 % | 89 % |
+| 1184-21 | Payerne | 31 % | 84 % |
+| 1184-41 | Payerne | 1 % | 92 % |
+| 1184-42 | | 41 % | 85 % |
+
 **Bäume, Abstufung nach Entfernung:**
 - Volle Dichte nur bis 450 m (Handy 300 m), bis 900 m (600 m) jeder zweite Baum mit 15 % breiterer Krone, weiter weg wie bisher jeder dritte.
 - Im dichten Wald 13 % weniger Dreiecke, optisch kaum ein Unterschied.
 - Mit Software-Grafik bleibt die Bildrate gleich. Sie hängt an der Pixelfüllung der Baumbilder. Auf echter Grafik ist sie nicht gemessen.
+- Danach (14.12., noch nicht live): In mittlerer und grosser Entfernung 2 statt 3 gekreuzte Flächen je Baum. Optisch kein Unterschied, nochmals 13 % weniger Dreiecke.
+  - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
+  - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
 ## Livegang 11 (14.12.2026)
 

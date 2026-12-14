@@ -1210,6 +1210,19 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 22 (14.12.2026)
+
+- Beide Live-Branches stehen auf 899e318. Neu sind 144 Fassaden aus Commons-Fotos:
+  - Freiburg 52, Biel 30, Thun 28, Solothurn 10;
+  - Schaffhausen 7, Zug 7, Aarau 4, Lugano 3, Chur 2, Neuenburg 1.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2378 Wahrzeichen.
+- Live-Test am Boulevard de Pérolles in Freiburg und an der Untergasse in Biel:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 24 von 25 Luftbildern über den Hintergrundweg.
+- Die Bieler Altstadt zeigt die farbigen Häuser, zum Beispiel ein rotes Haus an der Untergasse.
+
 ## Bieler Fassaden aus Commons-Fotos mit zweisprachiger Adresse (14.12.2026)
 
 Biel/Bienne führt die Strassen amtlich zweisprachig, zum Beispiel «Rue Centrale / Zentralstrasse 12». Die Commons-Titel nennen meist nur einen der beiden Namen. Die amtliche Prüfung vergleicht den Titel jetzt mit jedem Teil des zweisprachigen Namens. Dadurch steigt die Zahl der bestätigten Adressen von 1 auf 88.

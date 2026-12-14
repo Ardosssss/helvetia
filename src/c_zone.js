@@ -393,7 +393,7 @@ const regTR = new Set();
 function trInit(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x31455254) return; const nC = h[1], dir = new Uint32Array(buf, 8, nC * 4), U = new Uint16Array(buf, 8 + nC * 16), ch = []; R.trCells = new Set();
   for (let i = 0; i < nC; i++) { const ci = dir[i * 4] & 255, cj = dir[i * 4] >> 8; R.trCells.add(ci + ',' + cj); ch.push({ x0: ci * 400, z0: cj * 400, x: (ci + .5) * 400 + R.x0, z: (cj + .5) * 400 + R.z0, n: dir[i * 4 + 1], off: dir[i * 4 + 2], ms: null, lod: 0, seg: false }); } R.tr = { U, ch }; }
 function trFree(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
-function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 3, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.3, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder dritte, Kronen breiter
+function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 5, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.55, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder fünfte, Kronen breiter (Waldfläche zeigt das Luftbild)
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
   const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
@@ -404,7 +404,7 @@ function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1
   for (const m of ms) if (m) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.castShadow = lod === 2; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); }
   if (old) { for (const m of old) { R.g.remove(m); m.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); } }
 const _trq = [];
-function updTrees(px, pz, lim, sync) { const rn = coarse ? 300 : 450, rm = coarse ? 600 : 900, rb = sync ? sync : Math.min(lim + 300, coarse ? 1100 : 2000); _trq.length = 0;   // dichter Wald (Bäume ganze Schweiz): voll nur bis rn, bis rm jeder zweite
+function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coarse ? 450 : 700, rb = sync ? sync : Math.min(lim + 300, coarse ? 900 : 1600); _trq.length = 0;   // dichter Wald (Bäume ganze Schweiz): voll nur bis rn, bis rm jeder zweite
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr) continue; if (Math.hypot(clamp(px, R.x0, R.x0 + REG) - px, clamp(pz, R.z0, R.z0 + REG) - pz) > rb + 900) { if (!sync) for (const C of R.tr.ch) if (C.ms) trFree(R, C); continue; }
     for (const C of R.tr.ch) { const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < rn ? 2 : d < rm ? 1 : 3) : 0;
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }

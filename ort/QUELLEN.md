@@ -1210,6 +1210,86 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Ferne Bäume stärker ausgedünnt (14.12.2026)
+
+Rückmeldung vom echten Gerät: «Ruckelt im Wald». Gewählt wurde: Bäume in der Ferne stärker ausdünnen.
+
+- **Neue Abstufung** (`src/c_zone.js`, `updTrees`/`trBuild`):
+  - Desktop: voll bis 350 m (vorher 450), jeder zweite bis 700 m (900), dahinter jeder fünfte mit 1,55-fach breiteren Kronen (vorher jeder dritte, 1,3-fach), Bäume bis höchstens 1600 m (2000).
+  - Handy: 220 / 450 / 900 m (vorher 300 / 600 / 1100).
+  - Die Waldfläche in der Ferne zeigt weiterhin das Luftbild.
+- **Messung** (`ort/test/wald_ab.js`, lokal, Software-Grafik): sichtbare Baum-Instanzen und Dreiecke im Standbild, Hauptprozessor-Zeit beim Flug mit 25 m/s.
+
+| Ort | Gerät | Bäume vorher → nachher | Dreiecke vorher → nachher | Bildzeit Standbild (Median) |
+|---|---|---|---|---|
+| Jura | Desktop | 25 343 → 11 650 (−54 %) | 264 000 → 193 000 | 933 → 967 ms |
+| Emmental | Desktop | 16 405 → 6 357 (−61 %) | 243 000 → 211 000 | 483 → 450 ms |
+| Fläcke | Desktop | 5 858 → 2 213 (−62 %) | 547 000 → 533 000 | 550 → 567 ms |
+| Jura | Handy | 9 113 → 4 997 (−45 %) | 113 000 → 93 000 | 400 → 317 ms (−21 %) |
+| Emmental | Handy | 4 390 → 1 830 (−58 %) | 74 000 → 67 000 | 133 → 117 ms |
+| Fläcke | Handy | 1 487 → 781 (−47 %) | 269 000 → 267 000 | 133 → 117 ms |
+
+- Mit Software-Grafik dominiert auf dem Desktop das Zeichnen des Geländes; deshalb ändert sich dort die Bildzeit kaum, obwohl es halb so viele Bäume sind. Auf einer echten Grafikkarte zählen die gesparten, mit Alphatest gezeichneten Kronenflächen mehr.
+- **Flug mit 25 m/s:** Hauptprozessor-Zeit je Bild Median 8–13 ms, unverändert. Einzelne lange Bilder (bis 230–270 ms im Emmental) kommen vom Nachladen und von der Kartenzeichnung, nicht von den Bäumen; sie treten vorher und nachher gleich auf (CPU-Profil).
+- **Bildvergleich** Jura und Emmental: Der Nahbereich ist unverändert. Ferne Waldränder sind etwas lichter, der Wald wirkt weiterhin geschlossen.
+- Eine Messung auf echter Grafik bleibt dem Gerät des Nutzers vorbehalten (`?fps`).
+
+## Zürcher Fassaden aus freien Commons-Strassenfotos (14.12.2026)
+
+Auf Wunsch: freie Strassenfotos von Wikimedia Commons nutzen, Häuser nur grob zugeordnet und als unsicher markiert.
+
+- **Suche:** 3668 Commons-Dateien mit Koordinaten im Umkreis der Altstadt (8 Suchkreise à 220 m). Nur freie Lizenzen (CC BY, CC BY-SA, CC0, gemeinfrei), Aufnahme ab 2010 (Blickrichtungs-Zuordnung ab 2012), Bild mindestens 800 px breit.
+- **Zuordnung, drei Wege:**
+  - Adresse im Dateititel (z. B. «Spiegelgasse 14»): Lage aus dem amtlichen Adressverzeichnis (GWR, geo.admin.ch-Adresssuche).
+  - Hausname im Titel (z. B. «Haus zum Rech»): Lage aus dem OpenStreetMap-Hausnamen, mit der GWR-Adresse abgeglichen.
+  - Sonst Aufnahmeort plus Blickrichtung aus der Commons-Vorlage: Mittelstrahl des Bildes bis zum ersten Spielhaus (5–45 m). 1108 Fotos haben eine Blickrichtung, 76 trafen ein Haus, aber die meisten zeigen Innenräume, Plakate, Ausstellungen oder Autofahrten; nur 4 waren brauchbar.
+- **Prüfung je Haus:** Das Spielhaus muss genau ein GWR-Gebäude sein (geo.admin.ch, Gebäude- und Wohnungsregister). Ein GWR-Gebäude kann mehrere Hauseingänge haben, die dann alle die Farbe erhalten. Der Punkt im Eintrag ist so gewählt, dass `stil.py` genau dieses Haus trifft. Häuser mit KGS-Eintrag bleiben unverändert.
+- **Farben:** von Auge aus den besonnten Teilen der Fotos abgelesen, genähert. Sicherheit «tief», weil Aufnahmejahr, Licht und Zuordnung unsicher sind.
+- **Fotos** werden nur angesehen und verlinkt, nicht ins Repository kopiert und nicht als Textur verwendet. Vorschaubilder lagen nur in einem temporären Ordner.
+- **Verworfen:**
+  - Augustinergasse 15: im Spiel kein eigenes Haus, der Punkt trifft einen Block mit anderen Adressen.
+  - Haus zum Loch: Treffer erst nach 48 m.
+  - Haus zur Sul: Spielhaus 49 × 50 m, viel grösser als das Haus im Foto.
+  - Fraumünster-Kreuzgang: Strahl trifft das Nachbarhaus.
+  - Napfplatz: dasselbe GWR-Gebäude wie Napfgasse 1.
+  - Kirchgasse 16/18 und Münstergasse 19/Napfgasse 1 zeigen zwei Häuser. Kirchgasse ist weggelassen; bei Münstergasse 19 und Napfgasse 1 ist links und rechts nur aus der Reihenfolge im Titel geschlossen.
+  - Weggelassen, weil die Lage nicht belegt ist: Haus zum Brunnenturm, Zum Thor, Zum Zipfelhaus, Haus zum Roten Gatter, Haus zum Leoparden.
+  - Weggelassen, weil das Bild nicht reicht: Nachtaufnahmen (Zunfthaus zur Waag, Augustinergasse 24) und Detailbilder (Storchengasse 19).
+- **Ergebnis:** 25 neue Einträge in `stil/kantone/zh.json`. Der Kanton Zürich hat jetzt 97 Wahrzeichen, landesweit 1968 auf Spielgebäuden.
+- **Im Spiel (lokal, vorher/nachher):**
+  - Hotel zum Storchen jetzt blassrosa statt ocker.
+  - Weinplatz 10 weiss mit schiefergrauen Läden.
+  - Münstergasse 19 schiefergrau-grün.
+  - 0 Seitenfehler.
+
+| Eintrag | GWR-Adressen des Spielhauses | Lage aus | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|---|
+| Haus zur Glocke | Glockengasse 9 | Adresse (GWR) | gruenderzeit, Wand #eeebe3 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zur_Glocke,_Glockengasse_9_in_Z%C3%BCrich_(2013).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2013 |
+| Karl der Grosse | Kirchgasse 14, Oberdorfstrasse 36 | Adresse (GWR) | putz_glatt, Wand #e8b894 | [Foto](https://commons.wikimedia.org/wiki/File:Kirchgasse_14.jpg) · Tiia Monto · CC BY-SA 3.0 · 2020 |
+| Limmatquai 64–66 | Limmatquai 64, Limmatquai 66, Schneggengasse 8 | Adresse (GWR) | sandstein, Wand #b4ac9e | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_Limmatquai_64-66.jpg) · JoachimKohler-HB · CC BY-SA 3.0 · 2013 |
+| Münstergasse 15 (Bodega Española) | Münstergasse 13, Münstergasse 15 | Adresse (GWR) | altstadt, Wand #d58b76 | [Foto](https://commons.wikimedia.org/wiki/File:Bodega_Espaniola,_M%C3%BCnstergasse_15_in_Z%C3%BCrich.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Münstergasse 19 | Münstergasse 19 | Adresse (GWR) | altstadt, Wand #6f7e7d | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BCnstergasse_19_und_Napfgasse_1_in_Z%C3%BCrich.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Napfgasse 1 | Münstergasse 24, Napfgasse 1, Napfgasse 3, Napfgasse 5, Spiegelgasse 2 | Adresse (GWR) | altstadt_laeden, Wand #c3c4c2, Läden #6e8f80 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BCnstergasse_19_und_Napfgasse_1_in_Z%C3%BCrich.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Zum Affen | Münsterhof 14, Münsterhof 15 | Adresse (GWR) | altstadt_laeden, Wand #ece0b2, Läden #8f9396 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BCnsterhof_14_(Zum_Affen)_in_Z%C3%BCrich_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Napfgasse 6 | Napfgasse 6 | Adresse (GWR) | altstadt_laeden, Wand #eeede8, Läden #8fb1cc | [Foto](https://commons.wikimedia.org/wiki/File:Napfgasse_6,_4_%263_in_Z%C3%BCrich.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Theater am Neumarkt | Neumarkt 5 | Adresse (GWR) | altstadt, Wand #e8e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Neumarkt_5,_Theater_am_Neumarkt,_Z%C3%BCrich.jpeg) · Lantus · CC BY-SA 3.0 · 2015 |
+| Haus zum Bracken | Oberdorfstrasse 17, Oberdorfstrasse 19 | Adresse (GWR) | altstadt, Wand #d6c5a3 | [Foto](https://commons.wikimedia.org/wiki/File:Katharina_von_Zimmern_-_Haus_zum_Bracken_-_Oberdorfstrasse_17_2014-10-29_11-43-44_(P7800).JPG) · Roland zh · CC BY-SA 3.0 · 2014 |
+| Lavaterhaus | St. Peterhofstatt 6 | Adresse (GWR) | altstadt, Wand #dcdbd6 | [Foto](https://commons.wikimedia.org/wiki/File:Lavaterhaus_at_St._Peterhofstatt_6,_Z%C3%BCrich.jpg) · Armineaghayan · CC BY-SA 4.0 · 2023 |
+| Zum Waldries | Spiegelgasse 11 | Adresse (GWR) | altstadt_laeden, Wand #e8e7e2, Läden #eeeeec | [Foto](https://commons.wikimedia.org/wiki/File:Spiegelgasse_11_(Haus_%22Zum_Waldries%22)_in_Z%C3%BCrich.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Lenin-Haus | Spiegelgasse 14 | Adresse (GWR) | altstadt_laeden, Wand #d8d0c3, Läden #8fa0b8 | [Foto](https://commons.wikimedia.org/wiki/File:Spiegelgasse_14_in_Z%C3%BCrich_(Lenins_Wohnung).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Haus zum Wind | Stüssihofstatt 4 | Adresse (GWR) | altstadt_laeden, Wand #a8b2b9, Läden #cfd2cf | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_St%C3%BCssihofstatt_4_Haus_zum_Wind.jpg) · JoachimKohler-HB · CC BY-SA 3.0 · 2013 |
+| Haus zum Kindli | Pfalzgasse 1, Strehlgasse 24 | Adresse (GWR) | altstadt_laeden, Wand #dedcd6, Läden #2f5a42 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Altstadt_-_Haus_zum_Kindl.jpg) · Haeferl · CC BY-SA 3.0 at · 2011 |
+| Haus zum Rech | Neumarkt 4 | OSM-Hausname | altstadt, Wand #d8a383 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Neumarkt_-_Haus_zum_Rech_IMG_7406.JPG) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Haus zur Kerze | Limmatquai 48 | OSM-Hausname | altstadt, Wand #d8d3d5 | [Foto](https://commons.wikimedia.org/wiki/File:Limmatquai_-_R%C3%BCdenplatz_-_Haus_zur_Kerze_2011-04-09_18-56-56.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Zunfthaus zur Haue | Limmatquai 52 | Adresse (GWR) | altstadt_laeden, Wand #f2f2ef, Läden #3d7cc0 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Zunfthaus_zur_Haue_-_Rathaus_-_W%C3%BChre_2010-08-31_16-16-44.JPG) · Roland zh · CC BY-SA 3.0 · 2010 |
+| Zunfthaus zum Grünen Glas | Obere Zäune 16, Untere Zäune 15 | OSM-Hausname | altstadt_laeden, Wand #e7e7e3, Läden #2d5751 | [Foto](https://commons.wikimedia.org/wiki/File:%22Zunfthaus_zum_Gr%C3%BCnen_Glas%22_in_Z%C3%BCrich_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Hotel zum Storchen | Storchengasse 14, Storchengasse 16, Weinplatz 2 | Adresse (GWR) | altstadt, Wand #ead2cd | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_zum_Storchen_-_panoramio.jpg) · Bohao Zhao · CC BY 3.0 · 2013 |
+| Odeon | Limmatquai 2, Torgasse 2 | Adresse (GWR) | gruenderzeit, Wand #d0c09c | [Foto](https://commons.wikimedia.org/wiki/File:Apotheke-Caf%C3%A9_Odeon_2012-03-20_14-59-42_(P7000)_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2012 |
+| Zentralbibliothek | Zähringerplatz 6 | Adresse (GWR) | sandstein, Wand #c9bfad | [Foto](https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_in_2019.05.jpg) · CAPTAIN RAJU · CC BY-SA 4.0 · 2019 |
+| Haus zum Sitkust | Trittligasse 2 | Adresse (GWR) | altstadt_laeden, Wand #e8e8e6, Läden #7d2230 | [Foto](https://commons.wikimedia.org/wiki/File:Hans_Waldmann_-_Haus_zum_Sitkust_-_Trittligasse_2013-09-07_12-16-48.JPG) · Roland zh · CC BY-SA 3.0 · 2013 |
+| Ehemalige Elefanten-Apotheke | Krebsgasse 7, Marktgasse 8 | Blickrichtung | altstadt, Wand #8f8c85 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_Elefanten_Apotheke.jpg) · Captaininler · CC BY-SA 4.0 · 2023 |
+| Weinplatz, weisses Eckhaus | Schipfe 1, Weinplatz 10 | Blickrichtung | altstadt_laeden, Wand #ecebe6, Läden #4d5864 | [Foto](https://commons.wikimedia.org/wiki/File:Weinplatz_2022.jpg) · Manuelarosi · CC BY-SA 4.0 · 2022 |
+
 ## Rechenzeit je Bild und Grenzen der Fotoquellen (14.12.2026)
 
 **Hauptprozessor-Zeit je Bild** (`ort/test/cpu_bild.js`): Gemessen wird die Zeit der Spiel-Rückrufe je Bild (Spiellogik und Übergabe der Zeichenbefehle), ohne das Zeichnen selbst, das auf echten Geräten die Grafikkarte übernimmt. Desktop-Ansicht, lokal:

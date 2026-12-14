@@ -1210,6 +1210,139 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Berner Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für Zürich und Basel, angewendet auf Bern. Das Suchgebiet reicht bis Muri bei Bern.
+
+- **Suche:**
+  - 4797 Commons-Dateien mit Koordinaten im Gebiet.
+  - 263 Titel mit Strasse und Hausnummer, davon 230 mit freier Lizenz und Aufnahme ab 2010.
+  - 174 Adressen amtlich bestätigt (GWR).
+  - Nach dem Filter gegen Bildnummern und mit höchstens 60 m Abstand zum Aufnahmeort blieben 125.
+- **Zuordnung:**
+  - 121 eindeutige Spielhäuser mit höchstens zwei GWR-Gebäuden.
+  - Weggefallen:
+    - Eigerstrasse 65 und Kasernenstrasse 33: kein Haus im Umkreis von 10 m.
+    - Marktgasse 14: kein eindeutiger Adresspunkt.
+    - Spitalgasse 44: das Haus hat schon einen Eintrag.
+  - Hallwylstrasse 46 und 48 liegen auf demselben Spielhaus. Nur 48 ist verwendet.
+  - Wegen der 12-m-Kirchenregel nicht eingetragen: Helvetiastrasse 23, Nägeligasse 1, Postgasse 64 und Zeughausgasse 9. Sie liegen neben automatisch erkannten Kirchen.
+- **Fotos angesehen:** 117, davon 99 brauchbar. Weggelassen sind:
+  - Fotos ohne Fassade: Tramhaltestelle Breitenrainplatz 32, Relief Kramgasse 36, Givebox Schwarztorstrasse 96, Verteilkasten Speichergasse 11, Radar auf dem Dach Ostermundigenstrasse 93, Baustelle Höheweg 6.
+  - Verdeckte Häuser (Bäume, Zaun): Donnerbühlweg 33, Lombachweg 33, Monbijoustrasse 33.
+  - Häuserzeilen, auf denen das Haus nicht klar ist: Eigerstrasse 44, Monbijoustrasse 22 und 24, Weststrasse 27.
+  - Häuser ohne eine klare Wandfarbe: Muristrasse 39 (halb Holz, halb Putz) und Thunstrasse 73 (Glas).
+  - Zweifelhafte Zuordnung:
+    - Aarstrasse 96: das Spielhaus enthält auch den GWR-Punkt von Aarstrasse 98, die ein eigenes Haus hat.
+    - Rathausplatz 1: das Spielhaus reicht bis an die Gerechtigkeitsgasse und die Postgasse.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt, nicht kopiert. Die Dachfarbe bleibt beim Luftbild.
+- **Ergebnis:**
+  - 99 neue Einträge in `stil/kantone/be.json`. Der Kanton Bern hat jetzt 129 Wahrzeichen, landesweit sind es 2145 auf Spielgebäuden.
+  - Gegenüber dem bisherigen `media/stil.json`: 99 neu, 0 geändert, 0 entfallen.
+  - Unverändert 720 automatisch erkannte Kirchen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Aarstrasse 98 | Aarstrasse 98 | backstein, Wand #c27650 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Aarstrasse_98.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Alpenstrasse 26 | Alpenstrasse 26 | putz, Wand #ece3cc, Läden #4f6b5a | [Foto](https://commons.wikimedia.org/wiki/File:Alpenstrasse_26_in_Bern_(Auslandschweizer-Organisation).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Balmweg 11 | Balmweg 11 | gruenderzeit, Wand #e6dab6 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Balmweg_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Balmweg 21 | Balmweg 21 | gruenderzeit, Wand #dccb8e | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Balmweg_21-25.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Balmweg 22 | Balmweg 22 | putz, Wand #bf624d, Läden #e8e6e0 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Balmweg_22.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Blumensteinstrasse 17 | Blumensteinstrasse 17 | putz, Wand #a8a399, Läden #8a3a33 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Blumensteinstrasse_17_fr%C3%BCher_Waldheimstrasse_66_IMG_2770_geo_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Brückenstrasse 1 | Brückenstrasse 1 | putz, Wand #c9a865, Läden #7a4a2e, Sockel #bab39d | [Foto](https://commons.wikimedia.org/wiki/File:Br%C3%BCckenstrasse_1,_Wohnhaus_in_Bern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Distelweg 11 | Distelweg 11 | backstein, Wand #d4b48e | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Distelweg_11_IMG_2761_geo_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Dählhölzliweg 3 | Dählhölzliweg 3, Justingerweg 4 | putz, Wand #e3d9c3, Läden #9c3b2f | [Foto](https://commons.wikimedia.org/wiki/File:Bern_D%C3%A4hlh%C3%B6lzliweg_3-9977.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Effingerstrasse 11 | Effingerstrasse 11 | backstein, Wand #a95a43 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Effingerstrasse_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Eigerplatz 1 | Eigerplatz 1 | backstein, Wand #b96c50 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Eigerplatz_1-3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Eigerstrasse 38 | Eigerstrasse 38 | sandstein, Wand #b9b190 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Eigerstrasse_38.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Eigerstrasse 54 | Eigerstrasse 54 | putz_glatt, Wand #9f9384 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Eigerstrasse_54-56.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Erlachstrasse 23 | Erlachstrasse 23 | holz_dunkel, Wand #4d4944 | [Foto](https://commons.wikimedia.org/wiki/File:Erlachstrasse_23_Bern.jpg) · David Croll / Keimzelle · CC BY-SA 4.0 · 2016 |
+| Erlenweg 18 | Erlenweg 18 | putz, Wand #e2dfd5, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Mehrfamilienhaus_Erlenweg_18_(Bern).jpg) · August Geyler · CC BY-SA 4.0 · 2022 |
+| Erlenweg 20 | Erlenweg 20 | putz, Wand #e5e1d5, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Mehrfamilienhaus_Erlenweg_20_(Bern).jpg) · August Geyler · CC BY-SA 4.0 · 2022 |
+| Falkenweg 9 | Falkenweg 9 | putz, Wand #ebe5d6, Läden #45607a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Falkenweg_9_IMG_2734_geo_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Florastrasse 15 | Florastrasse 15, Florastrasse 17 | putz, Wand #dcae86, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Florastrasse_15-25_258ff.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Friedheimweg 17 | Friedheimweg 17 | gruenderzeit, Wand #d6c39c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Friedheimweg_17.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Friedheimweg 19 | Friedheimweg 19 | putz, Wand #ebe9e2, Läden #7b8a7e | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Friedheimweg_19.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Gerberngasse 21a | Gerberngasse 21a | putz_glatt, Wand #dddcd8 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Gerberngasse_21a.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Gerberngasse 23 | Gerberngasse 23, Gerberngasse 27a | putz_glatt, Wand #bcb5a9 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Gerberngasse_23.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Gerberngasse 33 | Gerberngasse 33 | putz_glatt, Wand #e2d7af | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Gerberngasse_33-front.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Hallwylstrasse 24 | Hallwylstrasse 24 | gruenderzeit, Wand #e7e5de | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Hallwylstrasse_24-26_207ff.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Hallwylstrasse 48 | Hallwylstrasse 48 | gruenderzeit, Wand #d8c59b | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Hallwylstrasse_48.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Helvetiastrasse 50 | Helvetiastrasse 50 | putz, Wand #e4dbc5, Läden #7d3b33 | [Foto](https://commons.wikimedia.org/wiki/File:Helvetiastrasse_50_in_Bern_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Holzikofenweg 18 | Holzikofenweg 18 | putz, Wand #e6b17f, Läden #8a9a8a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Holzikofenweg_18_Rosenweg_10-20.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Kalcheggweg 11 | Kalcheggweg 11 | putz, Wand #e0d5bc, Läden #b9b6a8 | [Foto](https://commons.wikimedia.org/wiki/File:Kalcheggweg_11_in_Bern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Kirchenfeldstrasse 4 | Kirchenfeldstrasse 4 | putz, Wand #ebeae5, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Kirchenfeldstrasse_4%E2%80%9314.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Kirchenfeldstrasse 44 | Kirchenfeldstrasse 44 | putz, Wand #e0ae8e, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Kirchenfeldstrasse_44.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Kramgasse 1 | Kramgasse 1 | laube, Wand #b5ad97 | [Foto](https://commons.wikimedia.org/wiki/File:Kramgasse_1_Bern_20230530_0005.jpg) · Tilman2007 · CC BY-SA 4.0 · 2023 |
+| Kramgasse 34 | Kramgasse 34 | laube, Wand #bcb5a2 | [Foto](https://commons.wikimedia.org/wiki/File:Kramgasse_34,_36_(Konservatorium_f%C3%BCr_Musik)_ff._in_Bern_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Luisenstrasse 6 | Luisenstrasse 6 | sandstein, Wand #c1b79c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Luisenstrasse_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Marienstrasse 16 | Marienstrasse 16 | putz, Wand #e7e7e1 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_16.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 19 | Marienstrasse 19 | putz, Wand #e8dcbc, Läden #8b2f35 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_19%E2%80%9323.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 22 |  | gruenderzeit, Wand #c3675a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_22%E2%80%9324.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 25 | Marienstrasse 25 | putz, Wand #ece6dc, Läden #9b2d3c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_25%E2%80%9327.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 26 | Marienstrasse 26 | backstein, Wand #c46f50 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_26%E2%80%9328.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 29 | Marienstrasse 29 | putz, Wand #e2d8b3, Läden #5a6e45 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_29%E2%80%9331.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 30 | Marienstrasse 30 | gruenderzeit, Wand #c1655e | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_30%E2%80%9332.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marienstrasse 35 | Marienstrasse 35 | putz, Wand #e8e0c6, Läden #4a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Marienstrasse_35%E2%80%9337.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Marktgasse 22 | Marktgasse 20, Marktgasse 22 | laube, Wand #b9b29c | [Foto](https://commons.wikimedia.org/wiki/File:Marktgasse_22_in_Bern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Melchenbühlweg 136 | Melchenbühlweg 136 | riegel_dunkel, Wand #e6e0d3 | [Foto](https://commons.wikimedia.org/wiki/File:P%C3%A4chterhaus_Melchenb%C3%BChlweg_136_Murifeld.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Melchenbühlweg 137d | Melchenbühlweg 137d | scheune, Wand #6e5a46 | [Foto](https://commons.wikimedia.org/wiki/File:Scheune_Melchenb%C3%BChlweg_137d_Murifeld.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Merzenacker 2 | Merzenacker 2 | modern, Wand #a8aaa8 | [Foto](https://commons.wikimedia.org/wiki/File:Siedlung_Merzenacker_Merzenacker_2-96_Schosshalde.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Monbijoustrasse 125 | Monbijoustrasse 125 | putz, Wand #dedcd3, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_125.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Monbijoustrasse 14 | Monbijoustrasse 14 | gruenderzeit, Wand #e1dbcc, Sockel #a9a38e | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_14.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Monbijoustrasse 19 | Monbijoustrasse 19 | gruenderzeit, Wand #c8c1a9 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_19.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Monbijoustrasse 20 | Monbijoustrasse 20 | gruenderzeit, Wand #d3a888 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_20.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Monbijoustrasse 21 | Monbijoustrasse 21 | sandstein, Wand #b9b49d | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_21.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Monbijoustrasse 25 | Monbijoustrasse 25 | gruenderzeit, Wand #c3b68f | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_25.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Monbijoustrasse 27 | Monbijoustrasse 27 | gruenderzeit, Wand #c2b591 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_27.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Monbijoustrasse 29 | Monbijoustrasse 29 | gruenderzeit, Wand #c6b996 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_29-31.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2024 |
+| Monbijoustrasse 95 | Monbijoustrasse 95 | gruenderzeit, Wand #e5e0d1 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_95%E2%80%9397.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Monbijoustrasse 99 | Monbijoustrasse 99 | gruenderzeit, Wand #ebebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Monbijoustrasse_99.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Mottastrasse 2 | Mottastrasse 2 | gruenderzeit, Wand #d9d8d2, Sockel #85868a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Mottastrasse_2-4.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 15 | Muristrasse 15 | gruenderzeit, Wand #e2d7b4 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_15.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 17 | Muristrasse 17 | putz, Wand #e2d8af, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_17.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 19 |  | gruenderzeit, Wand #dcd4be | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_19.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 28 | Muristrasse 28, Muristrasse 28c | sandstein, Wand #b8ae98 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_28.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 31 | Muristrasse 31 | gruenderzeit, Wand #e6dfbf | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_31.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 33 | Muristrasse 33 | gruenderzeit, Wand #eae5d5 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_33-35.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Muristrasse 5 | Muristrasse 5 | backstein, Wand #c4553a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Muristrasse_5-7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Mühlenplatz 5 | Mühlenplatz 5 | backstein, Wand #b8aa91 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_M%C3%BChlenplatz_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Niesenweg 1 | Niesenweg 1, Niesenweg 1b | wohnblock, Wand #a0a3a6 | [Foto](https://commons.wikimedia.org/wiki/File:Niesenweg_1.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Papiermühlestrasse 17v | Papiermühlestrasse 17v | sandstein, Wand #bdb393 | [Foto](https://commons.wikimedia.org/wiki/File:Kant_Zeughaus_Papierm%C3%BChlestrasse_17v_Bern.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Papiermühlestrasse 28 | Papiermühlestrasse 28 | putz, Wand #d39b55, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Schmiedegeb%C3%A4ude_Papierm%C3%BChlestrasse_28_Bern.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Rosenbühlgasse 12 | Rosenbühlgasse 10, Rosenbühlgasse 12, Rosenbühlgasse 14, Rosenbühlgasse 16 | putz_glatt, Wand #bcae9a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Rosenb%C3%BChlgasse_12_Freiburgstrasse_8.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Sandrainstrasse 17 | Sandrainstrasse 17 | sandstein, Wand #b9b29c, Läden #6b6e64 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Sandrainstrasse_17.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Schwabstrasse 78 | Schwabstrasse 78 | wohnblock, Wand #a9a69e | [Foto](https://commons.wikimedia.org/wiki/File:Schwabstrasse_78.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Seidenweg 7 | Seidenweg 7 | putz, Wand #d9c68f, Läden #2f6a6a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Seidenweg_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2021 |
+| Seidenweg 8 | Seidenweg 8 | putz, Wand #d6bfa8, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Seidenweg_8_fr%C3%BCher_4a_IMG_2779_geo_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Seminarstrasse 28 | Seminarstrasse 28 | gruenderzeit, Wand #d8cea5 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Seminarstrasse_28.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Seminarstrasse 30 | Seminarstrasse 30 | putz, Wand #ddd0a0, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Seminarstrasse_30.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Sulgenbachstrasse 18 | Sulgenbachstrasse 18, Sulgenbachstrasse 18a | backstein, Wand #c8a573 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Sulgenbachstrasse_18.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Sulgenbachstrasse 9 | Sulgenbachstrasse 9 | putz, Wand #d5d4b2, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Sulgenbachstrasse_9.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 14 | Thunstrasse 14 | gruenderzeit, Wand #e0d5cc | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_14.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Thunstrasse 22 | Thunstrasse 22 | gruenderzeit, Wand #dcc49c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_22%E2%80%9324.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 30 | Thunstrasse 30 | gruenderzeit, Wand #e0b870 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_30.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 32 | Thunstrasse 32 | gruenderzeit, Wand #b9a27c | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_32%E2%80%9336.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 33 | Thunstrasse 33 | gruenderzeit, Wand #cdc6b3 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_33-39.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 42 | Thunstrasse 42, Thunstrasse 44 | putz, Wand #dfc07c, Läden #3a5a4a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_42%E2%80%9348.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 49 | Thunstrasse 49, Thunstrasse 51 | gruenderzeit, Wand #e6e5df | [Foto](https://commons.wikimedia.org/wiki/File:Thunstrasse_49%E2%80%9353.JPG) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 5 | Marienstrasse 6, Thunstrasse 5 | gruenderzeit, Wand #d4d0c4 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_5.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 6 | Thunstrasse 6 | backstein, Wand #cfae70, Sockel #8e8e8a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_6-8.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2019 |
+| Thunstrasse 68 | Thunstrasse 68 | gruenderzeit, Wand #dcdad0 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_68.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 7 | Thunstrasse 7 | putz, Wand #e8e5db, Läden #d98e86 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Thunstrasse_7.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 86, Muri bei Bern | Thunstrasse 86 | putz, Wand #c7a49c, Läden #e8e6e0 | [Foto](https://commons.wikimedia.org/wiki/File:Bierihaus_Thunstrasse_86_Muri.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Thunstrasse 88, Muri bei Bern | Thunstrasse 88 | putz, Wand #c9aa7c, Läden #2f5a52 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Lehrerst%C3%B6ckli_Thunstrasse_88_Muri.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Thunstrasse 93, Muri bei Bern | Thunstrasse 93 | putz, Wand #d8ceb3, Läden #b9cfd9 | [Foto](https://commons.wikimedia.org/wiki/File:Pf%C3%B6rtnerhaus_Thunstrasse_93_Muri.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Thunstrasse 95, Muri bei Bern | Thunstrasse 95 | putz, Wand #dcd7c3, Läden #8aa0b0 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Muri_Thunstrasse_95_Muri.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Thunstrasse 96, Muri bei Bern | Thunstrasse 96 | putz, Wand #e5dfbe, Läden #2f3a33 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus_Thunstrasse_96_Muri.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Turnweg 13 | Turnweg 13 | sandstein, Wand #a9a28a, Läden #3a4a40 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Turnweg_13-19.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2021 |
+| Turnweg 3 | Turnweg 3 | holz_hell, Wand #cfc9ba | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Turnweg_3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2021 |
+| Waisenhausplatz 29 | Waisenhausplatz 29 | sandstein, Wand #aea686 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptgeb%C3%A4ude_der_NMS_Bern,_Waisenhausplatz_29,_Bern.jpg) · M. Wäckerlin · CC BY-SA 3.0 · 2010 |
+| Wasserwerkgasse 14 | Wasserwerkgasse 14 | backstein, Wand #c9a88b | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Wasserwerkgasse_14_Strassenseite.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Wasserwerkgasse 3 | Wasserwerkgasse 3 | putz_glatt, Wand #dad8d2 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Wasserwerkgasse_3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Weissensteinstrasse 120 | Weissensteinstrasse 120 | gruenderzeit, Wand #e2d9a6 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Weissensteinstrasse_120.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Weststrasse 19 | Weststrasse 19 | putz, Wand #e1a97d, Läden #b0303a | [Foto](https://commons.wikimedia.org/wiki/File:Weststrasse_19_in_Bern_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+
 ## Livegang 18 (14.12.2026)
 
 - Beide Live-Branches auf c37d133: 33 Basler Fassaden aus Commons-Fotos. Nur Stildaten (`stil/kantone/bs.json`, `media/stil.json`), kein Spielcode, kein Upload auf R2.

@@ -1206,9 +1206,23 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
 - Volle Dichte nur bis 450 m (Handy 300 m), bis 900 m (600 m) jeder zweite Baum mit 15 % breiterer Krone, weiter weg wie bisher jeder dritte.
 - Im dichten Wald 13 % weniger Dreiecke, optisch kaum ein Unterschied.
 - Mit Software-Grafik bleibt die Bildrate gleich. Sie hängt an der Pixelfüllung der Baumbilder. Auf echter Grafik ist sie nicht gemessen.
-- Danach (14.12., noch nicht live): In mittlerer und grosser Entfernung 2 statt 3 gekreuzte Flächen je Baum. Optisch kein Unterschied, nochmals 13 % weniger Dreiecke.
+- Danach (14.12., Livegang 12): In mittlerer und grosser Entfernung 2 statt 3 gekreuzte Flächen je Baum. Optisch kein Unterschied, nochmals 13 % weniger Dreiecke.
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
+
+## Livegang 12 (14.12.2026)
+
+- Nur Spielcode: beide Live-Branches auf 095cada (Bäume mittel/fern mit 2 Flächen).
+- Prüfläufe vorher (`ort/test/pruefung_*_lg12.json`), Seitenfehler jeweils 0:
+
+  | | Handy | Desktop |
+  |---|---|---|
+  | Fahrten | 2/2 | 2/2 |
+  | Kollisionen | 0 | 0 |
+  | Abweichung von der Achse | 1,29 m | 1,81 m |
+  | Prüfwände | 9/9 | 9/9 |
+
+- Live-Test (Payerne, Cudrefin, Vallée de Joux): 0 Seitenfehler, 0 HTTP-Fehler.
 
 ## Livegang 11 (14.12.2026)
 

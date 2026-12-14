@@ -3,29 +3,44 @@
 const PHOTO = new THREE.Color(.74, .74, .74);
 const IMGS = []; let nightMats = [], imgLoading = 0, camX = 0, camZ = 0;
 function addImg(x0, z0, x1, z1, url, maxL, pr, amp) { const im = { x0, z0, x1, z1, url, maxL, pr, amp, state: 'none', tex: null, mat: null, el: null, roofMat: null, t: 0 }; IMGS.push(im); return im; }
-function imgReady(im, el) { im.el = el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } im.tex = imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
+function imgReady(im, el, P) { im.el = P ? P.mini : el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(P ? P.px : el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } if (P && P.px) P.px.close(); im.tex = P ? bmTexture(P.tex) : imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
 /* Besonders scharfe 800-m-Kacheln (pr 4): nur rund um die Kamera geladen, weiter weg wieder freigegeben */
 const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400, HI_MAX = coarse ? 4 : 9;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht; höchstens HI_MAX Bilder zugleich (die nächsten)
 const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];
 function updFein() { _feinNah.clear(); _feinD.length = 0; for (const im of IMGS) if (im.fein) { const d = Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ); if (d < 4000) _feinD.push([d, im]); }
   _feinD.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(FEIN_N, _feinD.length); k++) _feinNah.add(_feinD[k][1]); }
+/* Luftbilder im Hintergrund vorbereiten (createImageBitmap): Dekodieren, Verkleinern und Spiegeln laufen nicht im Hauptthread, sonst ruckelt es,
+   wenn unterwegs ein neues 4096-px-Bild fertig wird. Textur: gespiegelt, höchstens MAXTEX; Minikarte und Farbauszug: kleine Fassungen. */
+let BM = null;
+const bmTest = (async () => { try { const c = document.createElement('canvas'); c.width = 1; c.height = 2; const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 1, 1); g.fillStyle = '#00f'; g.fillRect(0, 1, 1, 1);
+  const b = await createImageBitmap(c, { imageOrientation: 'flipY', resizeWidth: 2, resizeHeight: 4, resizeQuality: 'medium' }); const d = document.createElement('canvas'); d.width = 2; d.height = 4; const h = d.getContext('2d', { willReadFrequently: true }); h.drawImage(b, 0, 0); const q = h.getImageData(0, 0, 1, 1).data;
+  BM = b.width === 2 && b.height === 4 && q[2] > 200 && q[0] < 60; b.close(); } catch (e) { BM = false; } })();   // Spiegeln und Verkleinern müssen wirklich wirken (ältere Browser ignorieren die Optionen)
+function bmTexture(b) { const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; t.onUpdate = () => { b.close(); t.onUpdate = null; }; return t; }   // nach dem Hochladen freigeben
+async function loadPrep(im) { await bmTest; if (!BM) return null;
+  const r = await fetch(im.url, { mode: 'cors', credentials: 'omit' }); if (!r.ok) throw new Error('Bild fehlt: ' + im.url); const blob = await r.blob();
+  let [tex, mini, px] = await Promise.all([createImageBitmap(blob, { imageOrientation: 'flipY' }), createImageBitmap(blob, { resizeQuality: 'medium', resizeWidth: 1024 }),   // drei Fassungen parallel; Minikarte: Höhe nach Seitenverhältnis
+    im.pr <= 2 ? createImageBitmap(blob, { resizeQuality: 'medium', resizeWidth: im.pr ? 1024 : 2048, resizeHeight: im.pr ? 1024 : 2048 }) : null]);
+  const W = tex.width, Hh = tex.height, big = Math.max(W, Hh);
+  if (big > MAXTEX) { const k = MAXTEX / big; tex.close(); tex = await createImageBitmap(blob, { imageOrientation: 'flipY', resizeQuality: 'high', resizeWidth: Math.round(W * k), resizeHeight: Math.round(Hh * k) }); }   // Handy: grösser als die Grafik erlaubt
+  return { tex, mini, px }; }
+function freeImg(im) { if (im.el && im.el.close) im.el.close(); im.el = null; }
 function pumpImages() {
   updHi(); updFein();
   if (imgLoading >= 2) return; let best = null, bd = 1e18;
   for (const im of IMGS) if (im.state === 'want') { const d = Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) - im.pr * 500; if (d < bd) { bd = d; best = im; } }
   if (!best) return; best.state = 'loading'; imgLoading++;
-  loadImage(best.url).then(el => { imgLoading--; imgReady(best, el); evictImages(); }, () => { imgLoading--; best.state = 'failed'; });
+  const im = best; loadPrep(im).catch(() => null).then(P => P || loadImage(im.url).then(el => [el])).then(P => { imgLoading--; if (Array.isArray(P)) imgReady(im, P[0]); else imgReady(im, null, P); evictImages(); }, () => { imgLoading--; im.state = 'failed'; });
 }
 function evictImages() { for (const [pr, fe] of [[3, 0], [2, 1], [2, 0], [1, 0]]) { const lim = fe ? FEIN_N : pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && !!im.fein === !!fe && im.state === 'ready'); if (list.length <= lim) continue;   // Landschaft 1,56 m (fein): eigene Grenze
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
-    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
+    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
 function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready') || (im.fein && !_feinNah.has(im))) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
     if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }

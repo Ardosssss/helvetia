@@ -383,29 +383,44 @@ const hit = { x: 0, z: 0, nx: 0, nz: 0, on: false, top: -1e9 };       // top: Ob
 const PHOTO = new THREE.Color(.74, .74, .74);
 const IMGS = []; let nightMats = [], imgLoading = 0, camX = 0, camZ = 0;
 function addImg(x0, z0, x1, z1, url, maxL, pr, amp) { const im = { x0, z0, x1, z1, url, maxL, pr, amp, state: 'none', tex: null, mat: null, el: null, roofMat: null, t: 0 }; IMGS.push(im); return im; }
-function imgReady(im, el) { im.el = el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } im.tex = imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
+function imgReady(im, el, P) { im.el = P ? P.mini : el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(P ? P.px : el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } if (P && P.px) P.px.close(); im.tex = P ? bmTexture(P.tex) : imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
 /* Besonders scharfe 800-m-Kacheln (pr 4): nur rund um die Kamera geladen, weiter weg wieder freigegeben */
 const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400, HI_MAX = coarse ? 4 : 9;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht; höchstens HI_MAX Bilder zugleich (die nächsten)
 const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];
 function updFein() { _feinNah.clear(); _feinD.length = 0; for (const im of IMGS) if (im.fein) { const d = Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ); if (d < 4000) _feinD.push([d, im]); }
   _feinD.sort((a, b) => a[0] - b[0]); for (let k = 0; k < Math.min(FEIN_N, _feinD.length); k++) _feinNah.add(_feinD[k][1]); }
+/* Luftbilder im Hintergrund vorbereiten (createImageBitmap): Dekodieren, Verkleinern und Spiegeln laufen nicht im Hauptthread, sonst ruckelt es,
+   wenn unterwegs ein neues 4096-px-Bild fertig wird. Textur: gespiegelt, höchstens MAXTEX; Minikarte und Farbauszug: kleine Fassungen. */
+let BM = null;
+const bmTest = (async () => { try { const c = document.createElement('canvas'); c.width = 1; c.height = 2; const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 1, 1); g.fillStyle = '#00f'; g.fillRect(0, 1, 1, 1);
+  const b = await createImageBitmap(c, { imageOrientation: 'flipY', resizeWidth: 2, resizeHeight: 4, resizeQuality: 'medium' }); const d = document.createElement('canvas'); d.width = 2; d.height = 4; const h = d.getContext('2d', { willReadFrequently: true }); h.drawImage(b, 0, 0); const q = h.getImageData(0, 0, 1, 1).data;
+  BM = b.width === 2 && b.height === 4 && q[2] > 200 && q[0] < 60; b.close(); } catch (e) { BM = false; } })();   // Spiegeln und Verkleinern müssen wirklich wirken (ältere Browser ignorieren die Optionen)
+function bmTexture(b) { const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; t.onUpdate = () => { b.close(); t.onUpdate = null; }; return t; }   // nach dem Hochladen freigeben
+async function loadPrep(im) { await bmTest; if (!BM) return null;
+  const r = await fetch(im.url, { mode: 'cors', credentials: 'omit' }); if (!r.ok) throw new Error('Bild fehlt: ' + im.url); const blob = await r.blob();
+  let [tex, mini, px] = await Promise.all([createImageBitmap(blob, { imageOrientation: 'flipY' }), createImageBitmap(blob, { resizeQuality: 'medium', resizeWidth: 1024 }),   // drei Fassungen parallel; Minikarte: Höhe nach Seitenverhältnis
+    im.pr <= 2 ? createImageBitmap(blob, { resizeQuality: 'medium', resizeWidth: im.pr ? 1024 : 2048, resizeHeight: im.pr ? 1024 : 2048 }) : null]);
+  const W = tex.width, Hh = tex.height, big = Math.max(W, Hh);
+  if (big > MAXTEX) { const k = MAXTEX / big; tex.close(); tex = await createImageBitmap(blob, { imageOrientation: 'flipY', resizeQuality: 'high', resizeWidth: Math.round(W * k), resizeHeight: Math.round(Hh * k) }); }   // Handy: grösser als die Grafik erlaubt
+  return { tex, mini, px }; }
+function freeImg(im) { if (im.el && im.el.close) im.el.close(); im.el = null; }
 function pumpImages() {
   updHi(); updFein();
   if (imgLoading >= 2) return; let best = null, bd = 1e18;
   for (const im of IMGS) if (im.state === 'want') { const d = Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) - im.pr * 500; if (d < bd) { bd = d; best = im; } }
   if (!best) return; best.state = 'loading'; imgLoading++;
-  loadImage(best.url).then(el => { imgLoading--; imgReady(best, el); evictImages(); }, () => { imgLoading--; best.state = 'failed'; });
+  const im = best; loadPrep(im).catch(() => null).then(P => P || loadImage(im.url).then(el => [el])).then(P => { imgLoading--; if (Array.isArray(P)) imgReady(im, P[0]); else imgReady(im, null, P); evictImages(); }, () => { imgLoading--; im.state = 'failed'; });
 }
 function evictImages() { for (const [pr, fe] of [[3, 0], [2, 1], [2, 0], [1, 0]]) { const lim = fe ? FEIN_N : pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && !!im.fein === !!fe && im.state === 'ready'); if (list.length <= lim) continue;   // Landschaft 1,56 m (fein): eigene Grenze
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
-    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); im.tex = im.mat = im.el = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
+    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
 function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready') || (im.fein && !_feinNah.has(im))) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
     if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }
@@ -1030,15 +1045,15 @@ const regB3 = new Set(), B3X = new Float32Array(65536), B3Y = new Float32Array(6
 async function inflate(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }
 function b3Init(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x31443342) return; const nC = h[1], dir = new Uint32Array(buf, 8, nC * 4), U = new Uint16Array(buf, 8 + nC * 16), ch = [];
   for (let i = 0; i < nC; i++) ch.push({ x: ((dir[i * 4] & 255) + .5) * 400 + R.x0, z: ((dir[i * 4] >> 8) + .5) * 400 + R.z0, n: dir[i * 4 + 1], off: dir[i * 4 + 2], ms: null, lod: 0, seg: false }); R.b3 = { U, ch }; }
-function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
-function b3Build(R, C, lod) {
-  const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
+function b3Free(R, C) { if (!C.ms || C._g) return; for (const m of C.ms) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
+function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein Haus je Schritt), damit kein einzelnes Bild lange hängt; die alten Meshes bleiben bis zum Schluss sichtbar
+  const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, FERTIG0 = ORT_FERTIG, SEG0 = !C.seg && FERTIG0;   // Kollision für den ganzen Chunk einheitlich (Zustand beim Start)
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
   const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
-  for (let bi = 0; bi < C.n; bi++) {
+  for (let bi = 0; bi < C.n; bi++) { if (bi) yield;
     const p0 = p, ty = U[p] & 7, fl = U[p] >> 8, nfl = U[p] >> 3 & 31, bc = U[p + 1], nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10;
     const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2;
     let ymin = 1e9, xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
@@ -1086,7 +1101,7 @@ function b3Build(R, C, lod) {
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = !C.seg && ORT_FERTIG, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
+    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = SEG0, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
     if (FS && !FP) for (const rg of FS) { const n = rg.length / 3; for (let j = 0; j < n; j++) { const a = j * 3, c = (j + 1) % n * 3; regSeg(R, bx + rg[a] / 10 + x0, bz + rg[a + 2] / 10 + z0, bx + rg[c] / 10 + x0, bz + rg[c + 2] / 10 + z0, by + sh + Math.max(rg[a + 1], rg[c + 1]) / 10); } }   // ferne Stufe: Kollision trotzdem am Grundriss
     if (FP) { let i = 0; for (const rg of FP) { const n = rg.length / 3;                          // Beromünster: Wände auf dem gemessenen Grundriss (Dach ragt um den Vorsprung darüber)
       for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;
@@ -1115,22 +1130,26 @@ function b3Build(R, C, lod) {
         ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
   }
-  if (ORT_FERTIG) C.seg = true; C.ms = []; C.lod = lod;                                           // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
+  yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
-    g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { add(OAO, ortAOMat); const m = C.ms[C.ms.length - 1]; m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+    g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };
+  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
+  const old = C.ms; if (FERTIG0) C.seg = true; C.ms = NEW; C.lod = lod; for (const m of NEW) { R.g.add(m); R.far.push(m); }   // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
-function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }
+function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if ((C.lod === 2 || C._g) && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) { if (C._g) C._redo = true; else C.lod = 1; } }
 const _b3q = [];
-function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520; _b3q.length = 0;
+const _b3run = new Set();   // Chunks mit laufendem Aufbau
+function b3Drive(C, t0, budget) { for (;;) { if (C._g.next().done) { C._g = null; _b3run.delete(C); if (C._redo) { C._redo = false; C.lod = 1; } return true; } if (budget && performance.now() - t0 > budget) return false; } }
+function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520, t0 = performance.now(), bud = sync ? 0 : 7; _b3q.length = 0;
+  for (const C of _b3run) { if (C._R.dead || C._R.state !== 'ready') { C._g = null; _b3run.delete(C); continue; } if (!b3Drive(C, t0, bud)) return _b3run.size; }
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3) continue; if (Math.hypot(clamp(px, R.x0, R.x0 + REG) - px, clamp(pz, R.z0, R.z0 + REG) - pz) > rb + 900) { if (!sync) for (const C of R.b3.ch) if (C.ms) b3Free(R, C); continue; }
-    for (const C of R.b3.ch) { const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < 760 ? 2 : 1) : 0;
+    for (const C of R.b3.ch) { if (C._g) continue; const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < 760 ? 2 : 1) : 0;
       if (!want) { if (C.ms && !sync && d > rb + 320) b3Free(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < 930)) continue; _b3q.push([d - (C.lod ? 0 : 600), R, C, want]); } }
-  if (!_b3q.length) return 0; _b3q.sort((a, b) => a[0] - b[0]); const t0 = performance.now(); let n = 0;
-  for (const q of _b3q) { b3Build(q[1], q[2], q[3]); n++; if (!sync && performance.now() - t0 > 7) break; }
+  if (!_b3q.length) return 0; _b3q.sort((a, b) => a[0] - b[0]); let n = 0;
+  for (const q of _b3q) { const C = q[2]; C._g = b3Gen(q[1], C, q[3]); C._R = q[1]; _b3run.add(C); n++; if (!b3Drive(C, t0, bud) || (bud && performance.now() - t0 > bud)) break; }
   return _b3q.length - n; }
 /* ---------- echte Baeume (swisstopo swissSURFACE3D): Standort, Hoehe und Krone jedes Baums; Chunks wie bei den Gebaeuden erst in der Naehe */
 const regTR = new Set();

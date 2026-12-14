@@ -286,15 +286,15 @@ const regB3 = new Set(), B3X = new Float32Array(65536), B3Y = new Float32Array(6
 async function inflate(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }
 function b3Init(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x31443342) return; const nC = h[1], dir = new Uint32Array(buf, 8, nC * 4), U = new Uint16Array(buf, 8 + nC * 16), ch = [];
   for (let i = 0; i < nC; i++) ch.push({ x: ((dir[i * 4] & 255) + .5) * 400 + R.x0, z: ((dir[i * 4] >> 8) + .5) * 400 + R.z0, n: dir[i * 4 + 1], off: dir[i * 4 + 2], ms: null, lod: 0, seg: false }); R.b3 = { U, ch }; }
-function b3Free(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
-function b3Build(R, C, lod) {
-  const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, old = C.ms;
+function b3Free(R, C) { if (!C.ms || C._g) return; for (const m of C.ms) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
+function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein Haus je Schritt), damit kein einzelnes Bild lange hängt; die alten Meshes bleiben bis zum Schluss sichtbar
+  const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, FERTIG0 = ORT_FERTIG, SEG0 = !C.seg && FERTIG0;   // Kollision für den ganzen Chunk einheitlich (Zustand beim Start)
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
   const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
-  for (let bi = 0; bi < C.n; bi++) {
+  for (let bi = 0; bi < C.n; bi++) { if (bi) yield;
     const p0 = p, ty = U[p] & 7, fl = U[p] >> 8, nfl = U[p] >> 3 & 31, bc = U[p + 1], nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10;
     const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2;
     let ymin = 1e9, xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
@@ -342,7 +342,7 @@ function b3Build(R, C, lod) {
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = !C.seg && ORT_FERTIG, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
+    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = SEG0, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
     if (FS && !FP) for (const rg of FS) { const n = rg.length / 3; for (let j = 0; j < n; j++) { const a = j * 3, c = (j + 1) % n * 3; regSeg(R, bx + rg[a] / 10 + x0, bz + rg[a + 2] / 10 + z0, bx + rg[c] / 10 + x0, bz + rg[c + 2] / 10 + z0, by + sh + Math.max(rg[a + 1], rg[c + 1]) / 10); } }   // ferne Stufe: Kollision trotzdem am Grundriss
     if (FP) { let i = 0; for (const rg of FP) { const n = rg.length / 3;                          // Beromünster: Wände auf dem gemessenen Grundriss (Dach ragt um den Vorsprung darüber)
       for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;
@@ -371,22 +371,26 @@ function b3Build(R, C, lod) {
         ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
   }
-  if (ORT_FERTIG) C.seg = true; C.ms = []; C.lod = lod;                                           // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
+  yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
-    g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); };
-  for (const [k, o] of WM) add(o, facMatOf(k)); for (const [k, o] of GM) add(o, gfMatOf(k)); for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { add(OAO, ortAOMat); const m = C.ms[C.ms.length - 1]; m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); add(Rf, zRoofMat); add(Rt, zTileMat); for (const [im, o] of RP) add(o, roofMatOf(im));
+    g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };
+  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
+  const old = C.ms; if (FERTIG0) C.seg = true; C.ms = NEW; C.lod = lod; for (const m of NEW) { R.g.add(m); R.far.push(m); }   // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
-function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if (C.lod === 2 && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) C.lod = 1; }
+function b3Dirty(im) { for (const R of regions.values()) if (R.b3 && R.state === 'ready') for (const C of R.b3.ch) if ((C.lod === 2 || C._g) && C.x > im.x0 - 250 && C.x < im.x1 + 250 && C.z > im.z0 - 250 && C.z < im.z1 + 250) { if (C._g) C._redo = true; else C.lod = 1; } }
 const _b3q = [];
-function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520; _b3q.length = 0;
+const _b3run = new Set();   // Chunks mit laufendem Aufbau
+function b3Drive(C, t0, budget) { for (;;) { if (C._g.next().done) { C._g = null; _b3run.delete(C); if (C._redo) { C._redo = false; C.lod = 1; } return true; } if (budget && performance.now() - t0 > budget) return false; } }
+function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520, t0 = performance.now(), bud = sync ? 0 : 7; _b3q.length = 0;
+  for (const C of _b3run) { if (C._R.dead || C._R.state !== 'ready') { C._g = null; _b3run.delete(C); continue; } if (!b3Drive(C, t0, bud)) return _b3run.size; }
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3) continue; if (Math.hypot(clamp(px, R.x0, R.x0 + REG) - px, clamp(pz, R.z0, R.z0 + REG) - pz) > rb + 900) { if (!sync) for (const C of R.b3.ch) if (C.ms) b3Free(R, C); continue; }
-    for (const C of R.b3.ch) { const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < 760 ? 2 : 1) : 0;
+    for (const C of R.b3.ch) { if (C._g) continue; const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < 760 ? 2 : 1) : 0;
       if (!want) { if (C.ms && !sync && d > rb + 320) b3Free(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < 930)) continue; _b3q.push([d - (C.lod ? 0 : 600), R, C, want]); } }
-  if (!_b3q.length) return 0; _b3q.sort((a, b) => a[0] - b[0]); const t0 = performance.now(); let n = 0;
-  for (const q of _b3q) { b3Build(q[1], q[2], q[3]); n++; if (!sync && performance.now() - t0 > 7) break; }
+  if (!_b3q.length) return 0; _b3q.sort((a, b) => a[0] - b[0]); let n = 0;
+  for (const q of _b3q) { const C = q[2]; C._g = b3Gen(q[1], C, q[3]); C._R = q[1]; _b3run.add(C); n++; if (!b3Drive(C, t0, bud) || (bud && performance.now() - t0 > bud)) break; }
   return _b3q.length - n; }
 /* ---------- echte Baeume (swisstopo swissSURFACE3D): Standort, Hoehe und Krone jedes Baums; Chunks wie bei den Gebaeuden erst in der Naehe */
 const regTR = new Set();

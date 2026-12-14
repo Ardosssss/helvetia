@@ -1234,6 +1234,7 @@ Gleiches Verfahren wie für die neun Städte davor. Untersucht wurden zwölf St�
   - Gegenüber dem vorherigen Stand: 24 neu, 0 geändert, 0 entfallen.
   - Keine zwei Einträge auf demselben Spielhaus.
   - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Rue du Progrès in La Chaux-de-Fonds): 0 Seitenfehler. Haus Nr. 57 erscheint jetzt ockerfarben.
 - **Nachprüfung Solothurn** (live, Schmiedengasse 1 aus der Nähe): Die Ortsanzeige nennt das Haus, der Eintrag greift also im Spiel.
 
 | Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |

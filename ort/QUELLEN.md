@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 23 (14.12.2026)
+
+- Beide Live-Branches stehen auf b4b2897. Neu sind 24 Fassaden aus Commons-Fotos:
+  - La Chaux-de-Fonds 6, Olten 5, Yverdon 4, Sion 4, Frauenfeld 3, Locarno 2.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2402 Wahrzeichen.
+- Live-Test an der Rue du Progrès in La Chaux-de-Fonds:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 19 von 20 Luftbildern über den Hintergrundweg.
+
 ## Fassaden aus Commons-Fotos in sechs kleineren Städten (14.12.2026)
 
 Gleiches Verfahren wie für die neun Städte davor. Untersucht wurden zwölf Städte. In Baden, Rapperswil-Jona, Wil, Bellinzona, Vevey und Montreux tragen kaum Commons-Fotos eine Hausnummer im Titel, dort entstand kein Eintrag.

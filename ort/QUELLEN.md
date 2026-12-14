@@ -1210,6 +1210,94 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Winterthurer Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für Bern und Luzern, angewendet auf die Stadt Winterthur. Die Zuordnung zählt jetzt auch die gepflegten Ortsdateien (`stil/orte/`) als «schon belegt».
+
+- **Suche:**
+  - 2498 Commons-Dateien mit Koordinaten im Stadtgebiet.
+  - 379 Titel mit Strasse und Hausnummer, alle mit freier Lizenz und Aufnahme ab 2010. Die meisten stammen aus wenigen Fotoserien, vor allem von Roland zh, JoachimKohler-HB und Fundriver.
+  - 111 von 133 Adressen amtlich bestätigt (GWR).
+  - Nach dem Filter gegen Bildnummern und mit höchstens 60 m Abstand zum Aufnahmeort blieben 83.
+- **Zuordnung:**
+  - 79 eindeutige Spielhäuser mit höchstens zwei GWR-Gebäuden.
+  - Weggefallen:
+    - Marktgasse 20, Museumstrasse 52 und Stadthausstrasse 6: diese Häuser haben schon einen Eintrag.
+    - Mettlenstrasse 3: drei GWR-Gebäude auf einem Spielhaus.
+- **Fotos angesehen:** 79, davon 60 brauchbar. Weggelassen sind:
+  - Fotos ohne Fassade: Holderplatz 4 (Platz von oben), Pflanzschulstrasse 36 (Park), Reitweg 7 (Kühlschränke), Rychenbergstrasse 164 (Strasse), Römerstrasse 17 (Eingangsdetail), Technoramastrasse 1 (Innenraum), Wieshofstrasse 132 (Hof aus der Ferne).
+  - Häuserzeilen oder Gassenansichten, auf denen das Haus nicht klar ist: Holderplatz 2, Marktgasse 15, Museumstrasse 5, Paulstrasse 10, Schulgasse 3, Technikumstrasse 18.
+  - Bauernhäuser mit Wohnteil und Holzscheune unter einem Dach, also ohne eine klare Wandfarbe: Hinterdorfstrasse 14, Oberdorfstrasse 42, Reismühleweg 36 und 75, Stockenerstrasse 45 und 48.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 60 neue Einträge in `stil/kantone/zh.json`. Der Kanton Zürich hat jetzt 203 Wahrzeichen, landesweit sind es 2211 auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 60 neu, 0 geändert, 0 entfallen.
+  - Keine Überdeckung mit bestehenden Einträgen.
+  - Unverändert 720 automatisch erkannte Kirchen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Ausserdorfstrasse 2 | Ausserdorfstrasse 2, Ausserdorfstrasse 2a | putz, Wand #e8e5dc, Läden #8a4a30 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Ausserdorfstrasse_2_und_2a.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Bachtelstrasse 56 | Bachtelstrasse 56 | putz_glatt, Wand #e9e8e3 | [Foto](https://commons.wikimedia.org/wiki/File:Bachtelstrasse_56_R%C3%BCckseite.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Bachtelstrasse 90 | Bachtelstrasse 90 | riegel, Wand #ede9df | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Bachtelstrasse_90-96.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Badgasse 8 | Badgasse 8 | putz, Wand #eeeeea, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Badgasse_8_in_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Bahnhofplatz 5 | Bahnhofplatz 5 | sandstein, Wand #bab4a4 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Winterthur,_Bahnhofplatz_5%E2%80%939_in_Winterthur_2011-09-08_14-43-04.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Bollstrasse 44 | Bollstrasse 44, Bollstrasse 44.1 | riegel, Wand #efede6 | [Foto](https://commons.wikimedia.org/wiki/File:Bollstrasse_44_46.JPG) · User:Fundriver · CC BY-SA 3.0 ch · 2017 |
+| Büelrainstrasse 14 | Büelrainstrasse 14 | putz, Wand #e6e1cc, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%BCelrainstrasse_14_in_Winterthur_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Büelrainstrasse 15 | Büelrainstrasse 15 | putz, Wand #ecebe5, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%BCelrainstrasse_15_in_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Einfangstrasse 14 | Einfangstrasse 14 | putz, Wand #cf5a3c, Läden #3f6a52, Sockel #b9bcb3 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Einfangstrasse_14.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Feldstrasse 29 | Feldstrasse 29 | gruenderzeit, Wand #e2dbc0 | [Foto](https://commons.wikimedia.org/wiki/File:Mehrfamilienhaus_Feldstrasse_29.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Felsenhofstrasse 14 | Felsenhofstrasse 14, Felsenhofstrasse 16 | putz, Wand #ebe9e2, Läden #2f6a4a | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%A4user_Felsenhofstrasse_14_und_16.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Geiselweidstrasse 37 | Geiselweidstrasse 37 | modern, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Geiselweidstrasse_37,_Werkstrasse_1-3_von_Westen.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Grüzenstrasse 40 | Grüzenstrasse 40 | putz, Wand #e2e5e1, Läden #2f5a5a | [Foto](https://commons.wikimedia.org/wiki/File:Gr%C3%BCzenstrasse_40_-_28_(Hofseite)_in_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Grüzenstrasse 44 | Grüzenstrasse 44, Grüzenstrasse 46, Töpferstrasse 15, Töpferstrasse 17 | backstein, Wand #c8a67a | [Foto](https://commons.wikimedia.org/wiki/File:Fotomuseum,_Gr%C3%BCzenstrasse_44_in_Winterthur_2011-09-08_15-07-12.JPG) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Grüzenstrasse 45 | Grüzenstrasse 45 | backstein, Wand #cfb58a | [Foto](https://commons.wikimedia.org/wiki/File:Fotostiftung_Schweiz,_Gr%C3%BCzenstrasse_45_2011-09-08_15-07-24.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Hammerweg 15 | Hammerweg 15 | putz, Wand #ece6cf, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Hammerweg_15_%26_17_in_Winterthur,_Ansicht_Trottenwiesenstrasse_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Hegifeldstrasse 2 | Hegifeldstrasse 2 | putz, Wand #ebe8e0, Läden #2f6a45 | [Foto](https://commons.wikimedia.org/wiki/File:Mittlere_M%C3%BChle_Hegi_-_Geb%C3%A4ude_Hegifeldstrasse_2.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Heinrichstrasse 1 | Heinrichstrasse 1 | backstein, Wand #b2593f | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Heinrichstrasse_1_R%C3%BCckseite.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Hohlandstrasse 11 | Hohlandstrasse 11 | putz, Wand #efede6, Läden #3a5a80 | [Foto](https://commons.wikimedia.org/wiki/File:Hohlandhaus,_Hohlandstrasse_11_in_Winterthur_2011-09-10_14-13-04.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Lindstrasse 10 | Lindstrasse 10 | sandstein, Wand #c3bba6 | [Foto](https://commons.wikimedia.org/wiki/File:Altes_Bezirksgeb%C3%A4ude,_Lindstrasse_10_in_Winterthur_2011-09-08_15-45-46_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Lindstrasse 8 | Lindstrasse 8 | gruenderzeit, Wand #cdb89c | [Foto](https://commons.wikimedia.org/wiki/File:Lindstrasse_8_in_Winterthur_(Villa_B%C3%BChler-Egg).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Marktgasse 22 | Marktgasse 22 | sandstein, Wand #b3ab98 | [Foto](https://commons.wikimedia.org/wiki/File:Winterthur_Marktgasse_22,_Haus_zur_Geduld.jpg) · JoachimKohler-HB · CC BY-SA 3.0 · 2014 |
+| Marktgasse 49 | Marktgasse 49 | altstadt, Wand #dad9d2 | [Foto](https://commons.wikimedia.org/wiki/File:Marktgasse_49_(%22Hotel_Restaurant_Krone%22)_in_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Merkurstrasse 12 |  | putz_glatt, Wand #d9945e | [Foto](https://commons.wikimedia.org/wiki/File:Merkurstrasse_12,_8400_Winterthur,_Schweiz.jpg) · Mariusowitsch · CC0 · 2024 |
+| Merkurstrasse 23 | Merkurstrasse 23 | gruenderzeit, Wand #e3cfa2 | [Foto](https://commons.wikimedia.org/wiki/File:Merkurstrasse_23_in_Winterthur_(Kaufm%C3%A4nnischer_Verein).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Mettlenstrasse 12 | Mettlenstrasse 12 | putz_glatt, Wand #ebeae4 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Mettlenstrasse_12.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Museumstrasse 7 | Museumstrasse 7 | putz, Wand #dcc796, Läden #2f5a6a | [Foto](https://commons.wikimedia.org/wiki/File:Museumstrasse_7_%26_9_in_Winterthur_im_Herbst_2016.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Museumstrasse 70 | Museumstrasse 70 | gruenderzeit, Wand #c98a7c | [Foto](https://commons.wikimedia.org/wiki/File:Museumstrasse_70_in_Winterthur_ZH_(2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Museumstrasse 9 | Museumstrasse 9 | putz, Wand #d6c08f, Läden #2f5a6a | [Foto](https://commons.wikimedia.org/wiki/File:Museumstrasse_9_in_Winterthur_im_Herbst_2016.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Neumarkt 1 | Neumarkt 1 | backstein, Wand #c98e66 | [Foto](https://commons.wikimedia.org/wiki/File:Neumarkt_1_in_Winterthur_(Sp%C3%A4ti).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Neumarkt 8 | Neumarkt 8, Spitalgasse 8 | putz, Wand #e0c584, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Neumarkt_8.jpg) · Tiia Monto · CC BY-SA 3.0 · 2021 |
+| Obergasse 11 | Obergasse 11 | altstadt_laeden, Wand #ecebe6, Läden #9a9c98 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse_11_in_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Obermühlestrasse 2 | Obermühlestrasse 2 | putz, Wand #e9e6da, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Oberm%C3%BChlestrasse_2_in_Winterthur_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Obermühlestrasse 5 | Obermühlestrasse 5 | buero, Wand #9a9c9c | [Foto](https://commons.wikimedia.org/wiki/File:Oberm%C3%BChlestrasse_5_Winterthur.jpg) · Captaininler · CC BY-SA 4.0 · 2025 |
+| Palmstrasse 1 | Palmstrasse 1 | wohnblock, Wand #c8b3a2 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Palmstrasse_1.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Paulstrasse 8 | Paulstrasse 8 | gruenderzeit, Wand #e3e0d5 | [Foto](https://commons.wikimedia.org/wiki/File:Paulstrasse_8_in_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Pfarrgasse 2 | Pfarrgasse 2 | altstadt_laeden, Wand #e5dab5, Läden #2f6a6a | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrgasse_2_in_Winterthur_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Reismühleweg 40 | Reismühleweg 40 | putz, Wand #e7e2c6, Läden #2a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:Reism%C3%BChleweg_40.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Ruhtalstrasse 30 | Ruhtalstrasse 30 | backstein, Wand #b9603f | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Ruhtalstrasse_30.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Rychenbergstrasse 163 | Rychenbergstrasse 163 | holz_dunkel, Wand #5b412c | [Foto](https://commons.wikimedia.org/wiki/File:Rychenbergstrasse_163_in_Winterthur_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Rychenbergstrasse 235 | Rychenbergstrasse 235 | putz, Wand #ece6cf, Läden #b0302c | [Foto](https://commons.wikimedia.org/wiki/File:Rychenbergstrasse_235_in_Winterthur_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Rychenbergstrasse 238 | Rychenbergstrasse 238 | putz, Wand #dcdad5, Läden #1f8a8a | [Foto](https://commons.wikimedia.org/wiki/File:Rychenbergstrasse_238_in_Winterthur_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Stadthausstrasse 10b | Stadthausstrasse 10b | riegel, Wand #efece6 | [Foto](https://commons.wikimedia.org/wiki/File:Taverne_zum_Kreuz,_Stadthausstrasse_10b_in_Winterthur_(2016).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Stadthausstrasse 14 | Stadthausstrasse 14 | buero, Wand #9fa7a8 | [Foto](https://commons.wikimedia.org/wiki/File:Gesch%C3%A4ftshaus_Stadthausstrasse_14.jpg) · fundriver · CC BY-SA 4.0 · 2023 |
+| Stadthausstrasse 39 | Stadthausstrasse 37, Stadthausstrasse 39 | gruenderzeit, Wand #e2e0d9 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zum_Warteck,_Stadthausstrasse_39_in_Winterthur_2011-09-08_16-11-10_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Stadthausstrasse 57 | Stadthausstrasse 57 | bemalt, Wand #cbc8c0 | [Foto](https://commons.wikimedia.org/wiki/File:Stadthausstrasse_57,_Rathaus_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Stadthausstrasse 59 | Stadthausstrasse 59 | altstadt, Wand #e3e5e3, Sockel #9aa3a6 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zur_Geduld,_Winterthur,_Stadthausstrasse_59.jpg) · JoachimKohler-HB · CC BY-SA 3.0 · 2015 |
+| Stadthausstrasse 65 | Stadthausstrasse 63, Stadthausstrasse 65 | altstadt, Wand #e6dcc2 | [Foto](https://commons.wikimedia.org/wiki/File:Stadthausstrasse_65_-_71_in_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Steinberggasse 25 | Steinberggasse 25 | altstadt, Wand #e0d4aa | [Foto](https://commons.wikimedia.org/wiki/File:Steinberggasse_25_(Walliser_Kanne)_in_Winterthur_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Steinberggasse 41 | Steinberggasse 41 | altstadt, Wand #e6c7a8 | [Foto](https://commons.wikimedia.org/wiki/File:Steinberggasse_41,_Zum_Sonnenberg,_in_Winterthur_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Steinberggasse 54 | Steinberggasse 54 | putz_glatt, Wand #c9d1cb | [Foto](https://commons.wikimedia.org/wiki/File:Steinberggasse_54.jpg) · Tiia Monto · CC BY-SA 3.0 · 2021 |
+| Strittackerstrasse 23 | Strittackerstrasse 23 | backstein, Wand #b5573a, Sockel #a8a9a6 | [Foto](https://commons.wikimedia.org/wiki/File:Strittackerstrasse_23.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Technikumstrasse 10 | Holderplatz 1, Technikumstrasse 10 | gruenderzeit, Wand #a8cdd6 | [Foto](https://commons.wikimedia.org/wiki/File:Technikumstrasse_10_%22Renegade_Bar%22_in_Winterthur_(2016).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Tösstalstrasse 14 | Tösstalstrasse 14 | altstadt_laeden, Wand #e9e9e6, Läden #9fb1b3 | [Foto](https://commons.wikimedia.org/wiki/File:T%C3%B6sstalstrasse_14_%26_12_iun_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Wartstrasse 15 | Wartstrasse 15 | gruenderzeit, Wand #e2e0e6 | [Foto](https://commons.wikimedia.org/wiki/File:Neuwiesenhof_-_Eingang_Wartstrasse_15.jpg) · fundriver · CC BY-SA 4.0 · 2023 |
+| Wieshofstrasse 105 | Wieshofstrasse 105 | putz, Wand #ebeae5, Läden #9a9a8e | [Foto](https://commons.wikimedia.org/wiki/File:Wespi-M%C3%BChle,_Wieshofstrasse_105_in_Winterthur_2011-09-13_13-44-26_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Wingertlistrasse 19 | Wingertlistrasse 19 | wohnblock, Wand #d8cbb8 | [Foto](https://commons.wikimedia.org/wiki/File:Hochhaus_Wingertlistrasse_19.jpg) · fundriver · CC BY-SA 3.0 ch · 2022 |
+| Zürcherstrasse 12 | Zürcherstrasse 12, Zürcherstrasse 12.1 | buero, Wand #cfc9bb | [Foto](https://commons.wikimedia.org/wiki/File:Historisches_Firmenarchiv_Sulzer,_Z%C3%BCrcherstrasse_12_in_Winterthur_2014-02-24_13-41-51.JPG) · Roland zh · CC BY-SA 3.0 · 2014 |
+| Zürcherstrasse 41 | Zürcherstrasse 41 | backstein, Wand #d4c29a | [Foto](https://commons.wikimedia.org/wiki/File:Winterthur_-_Lokomotivfabrik_mit_Arbeitersiedlung,_Z%C3%BCrcherstrasse_41_2011-09-09_13-15-08.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Zürcherstrasse 46 | Zürcherstrasse 46 | buero, Wand #a9aaa8 | [Foto](https://commons.wikimedia.org/wiki/File:Z%C3%BCrcherstrasse_46.jpg) · Tiia Monto · CC BY-SA 3.0 · 2021 |
+
 ## Livegang 19 (14.12.2026)
 
 - Beide Live-Branches stehen auf 3323ff3:

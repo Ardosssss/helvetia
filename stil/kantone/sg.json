@@ -1163,6 +1163,30 @@
    "notiz": "Riegelbau mit grauem Fachwerk über verputztem Erdgeschoss, Eckerker mit grünem Spitzhelm (heute Kantiheim)",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_zur_Hechel_-_Kantiheim,_St._Gallen.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Bahnhofplatz 1a",
+   "lat": 47.422909,
+   "lon": 9.37131,
+   "fassade": "sandstein",
+   "wand": "#c6b99d",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Geschäftshaus am Bahnhofplatz (Südostbahn), beiger Sandstein, Rundturm (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofplatz_1a_(S%C3%BCdostbahn)_in_St._Gallen_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gallusstrasse 24",
+   "lat": 47.422947,
+   "lon": 9.375751,
+   "fassade": "riegel",
+   "wand": "#e9e7e2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Riegelhaus «Zu den vier Winden», hellgrau mit rotem Fachwerk, Erker (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Jules Verne Times Two, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oriel_window_of_Haus_Zu_den_vier_Winden,_Gallusstrasse_24,_St._Gallen,_Switzerland_julesvernex2.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1210,6 +1210,31 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## St. Galler Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für Winterthur.
+
+- **Suche:**
+  - 2009 Commons-Dateien mit Koordinaten im Stadtgebiet.
+  - Nur 18 Titel mit Strasse und Hausnummer.
+  - 9 Adressen amtlich bestätigt, davon 7 nach dem Filter.
+- **Zuordnung:**
+  - Klosterhof 3: kein Haus im Umkreis von 10 m.
+  - Bankgasse 9: liegt neben der Stiftskirche (12-m-Kirchenregel).
+- **Fotos angesehen:** 5, davon 2 brauchbar. Weggelassen sind:
+  - Buchstrasse 35: Holzturm und Riegelhaus im Nebel.
+  - Kräzernstrasse 27: nur ein Dachdetail.
+  - Schmiedgasse 22: eine Häuserzeile, das Haus ist nicht klar.
+- **Ergebnis:**
+  - 2 neue Einträge in `stil/kantone/sg.json`: der Südostbahn-Bau am Bahnhofplatz 1a und das Haus «Zu den vier Winden» an der Gallusstrasse 24.
+  - Landesweit sind es jetzt 2213 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 2 neu, 0 geändert, 0 entfallen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Bahnhofplatz 1a | Bahnhofplatz 1a | sandstein, Wand #c6b99d | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhofplatz_1a_(S%C3%BCdostbahn)_in_St._Gallen_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Gallusstrasse 24 | Gallusstrasse 24 | riegel, Wand #e9e7e2 | [Foto](https://commons.wikimedia.org/wiki/File:Oriel_window_of_Haus_Zu_den_vier_Winden,_Gallusstrasse_24,_St._Gallen,_Switzerland_julesvernex2.jpg) · Jules Verne Times Two · CC BY-SA 4.0 · 2024 |
+
 ## Winterthurer Fassaden aus Commons-Fotos mit Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für Bern und Luzern, angewendet auf die Stadt Winterthur. Die Zuordnung zählt jetzt auch die gepflegten Ortsdateien (`stil/orte/`) als «schon belegt».
@@ -1234,6 +1259,7 @@ Gleiches Verfahren wie für Bern und Luzern, angewendet auf die Stadt Winterthur
   - Gegenüber dem vorherigen Stand: 60 neu, 0 geändert, 0 entfallen.
   - Keine Überdeckung mit bestehenden Einträgen.
   - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Technikumstrasse und Einfangstrasse): 0 Seitenfehler. Technikumstrasse 10 erscheint hellblau, Einfangstrasse 14 orangerot.
 
 | Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
 |---|---|---|---|

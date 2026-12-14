@@ -1210,6 +1210,19 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 21 (14.12.2026)
+
+- Beide Live-Branches stehen auf 872be84:
+  - 13 Genfer Fassaden aus Commons-Fotos;
+  - 8 Lausanner Fassaden aus Commons-Fotos.
+- Geändert sind nur Stildaten (`stil/kantone/ge.json`, `stil/kantone/vd.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2234 Wahrzeichen.
+- Live-Test an der Avenue de France in Lausanne und am Bourg-de-Four in Genf:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 23 von 24 Luftbildern über den Hintergrundweg.
+- Avenue de France 59 erscheint live rot.
+
 ## Genfer und Lausanner Fassaden aus Commons-Fotos mit französischer Adresse im Titel (14.12.2026)
 
 Gleiches Verfahren wie für die Deutschschweizer Städte. Die Titelsuche erkennt jetzt auch französische Adressen, die Strasse vor oder nach der Nummer:

@@ -1233,6 +1233,10 @@ Rückmeldung vom echten Gerät: «Ruckelt im Wald». Gewählt wurde: Bäume in d
 - **Flug mit 25 m/s:** Hauptprozessor-Zeit je Bild Median 8–13 ms, unverändert. Einzelne lange Bilder (bis 230–270 ms im Emmental) kommen vom Nachladen und von der Kartenzeichnung, nicht von den Bäumen; sie treten vorher und nachher gleich auf (CPU-Profil).
 - **Bildvergleich** Jura und Emmental: Der Nahbereich ist unverändert. Ferne Waldränder sind etwas lichter, der Wald wirkt weiterhin geschlossen.
 - Eine Messung auf echter Grafik bleibt dem Gerät des Nutzers vorbehalten (`?fps`).
+- **Regression** (`pruefung_handy_lg15.json`, `pruefung_desktop_lg15.json`):
+  - Handy und Desktop: Wegpunkte 2 von 2, 0 Kollisionen, 9 von 9 Prüfwänden blockiert und davor frei (Figur 0,42 m davor), keine doppelte Geometrie, 0 Seitenfehler.
+  - Grösste Abweichung von der Fahrbahnachse: Handy 1,39 m, Desktop 1,09 m.
+  - An der Fläcke (im Ort, kaum Wald im Bild): Handy 212 000 Dreiecke, Desktop 415 000 Dreiecke, ähnlich wie bei Livegang 12.
 
 ## Zürcher Fassaden aus freien Commons-Strassenfotos (14.12.2026)
 

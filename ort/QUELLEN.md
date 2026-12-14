@@ -1222,6 +1222,9 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Objektdateien mit Status 200;
   - 23 von 24 Luftbildern über den Hintergrundweg.
 - Avenue de France 59 erscheint live rot.
+- Nachprüfung der Genfer Altstadt mit höherer Kamera am Place du Bourg-de-Four (live): Das ockergelbe Haus Nr. 38 ist zu sehen.
+  - Der erste Lauf meldete einmal einen Serverfehler 500; welche Datei betroffen war, ist abgeschnitten.
+  - Die Wiederholung lief mit 0 Seitenfehlern und 0 HTTP-Fehlern.
 
 ## Genfer und Lausanner Fassaden aus Commons-Fotos mit französischer Adresse im Titel (14.12.2026)
 

@@ -1241,6 +1241,9 @@ Die amtliche Prüfung vergleicht den Strassennamen ohne Akzente und mit einer Ä
   - Gegenüber dem vorherigen Stand: 21 neu, 0 geändert, 0 entfallen.
   - Keine Überdeckung mit bestehenden Einträgen.
   - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Bourg-de-Four und Avenue de France): 0 Seitenfehler.
+  - Avenue de France 59 in Lausanne erscheint jetzt rot.
+  - In der engen Genfer Gasse stiess die Kamera an die Hauswände, diese Bilder sagen nichts aus.
 
 | Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
 |---|---|---|---|

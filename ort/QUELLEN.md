@@ -1302,6 +1302,10 @@ Gleiches Verfahren wie für Genf und Lausanne, mit der Titelsuche für deutsche,
   - Gegenüber dem vorherigen Stand: 114 neu, 0 geändert, 0 entfallen.
   - Keine zwei Einträge auf demselben Spielhaus.
   - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Pérolles, Thuner Altstadt, Solothurn): 0 Seitenfehler.
+  - In Freiburg sind die Häuser am Boulevard de Pérolles jetzt weiss und orangebraun statt einheitlich beige.
+  - In Thun ist Marktgasse 5 apricot.
+  - In Solothurn ist vom gewählten Blickpunkt aus kaum ein Unterschied zu sehen.
   - Die Kantonsdateien sind nur ergänzt. In `so.json` sind die Einträge als Text eingefügt, damit die bestehende Formatierung erhalten bleibt.
 
 | Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |

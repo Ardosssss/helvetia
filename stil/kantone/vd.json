@@ -1189,6 +1189,102 @@
       "notiz": "weiss verputztes Schloss über dem See mit fünf Türmen, dunkle Spitzdächer, Porzellanmuseum",
       "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06332_0002.jpg",
       "sicherheit": "hoch"
+    },
+    {
+      "name": "Avenue Collonges 19",
+      "lat": 46.528435,
+      "lon": 6.619942,
+      "fassade": "putz",
+      "wand": "#ecece8",
+      "laeden": "#6b4a3a",
+      "dach": null,
+      "notiz": "weiss, braune Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Collonges_19_(vue_sud).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue Collonges 23",
+      "lat": 46.528728,
+      "lon": 6.620027,
+      "fassade": "putz",
+      "wand": "#e3c84e",
+      "laeden": "#e8e8e2",
+      "dach": null,
+      "notiz": "gelb, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Collonges_23_%26_25_(vue_est).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue Saint-Paul 8",
+      "lat": 46.528522,
+      "lon": 6.618582,
+      "fassade": "putz",
+      "wand": "#a99a68",
+      "laeden": "#e8e6de",
+      "dach": null,
+      "notiz": "olivocker, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Saint-Paul_8_(vue_sud).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de France 59",
+      "lat": 46.529362,
+      "lon": 6.616763,
+      "fassade": "putz",
+      "wand": "#cf6e64",
+      "laeden": "#e8e8e2",
+      "dach": null,
+      "notiz": "zweifarbig rot und rosa, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_de_France_59_(fa%C3%A7ade_est).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de Morges 70",
+      "lat": 46.526985,
+      "lon": 6.607314,
+      "fassade": "putz_glatt",
+      "wand": "#dec58e",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Eckhaus mit runder Ecke, beigegelb (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_de_Morges_70,_72_%26_72bis_(fa%C3%A7ade_sud-est).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de la Gare 12",
+      "lat": 46.517254,
+      "lon": 6.634776,
+      "fassade": "gruenderzeit",
+      "wand": "#c9b48c",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Villa, beiger Stein, Mansarddach (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Christophe95, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Avenue_de_la_Gare_12_%C3%A0_Lausanne.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin des Mouettes 8",
+      "lat": 46.509995,
+      "lon": 6.624662,
+      "fassade": "putz",
+      "wand": "#e7c38f",
+      "laeden": "#c0302c",
+      "dach": null,
+      "notiz": "apricot, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Chemin_des_Mouettes_8_%26_10_(fa%C3%A7ade_sud).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin du Cerisier 1",
+      "lat": 46.528046,
+      "lon": 6.619951,
+      "fassade": "putz_glatt",
+      "wand": "#e3e1dc",
+      "laeden": null,
+      "dach": null,
+      "notiz": "hellgrau-weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Collectivedrawing, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne,_Chemin_du_Cerisier_1_(vue_est).jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

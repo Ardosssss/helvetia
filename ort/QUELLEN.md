@@ -1210,6 +1210,62 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Genfer und Lausanner Fassaden aus Commons-Fotos mit französischer Adresse im Titel (14.12.2026)
+
+Gleiches Verfahren wie für die Deutschschweizer Städte. Die Titelsuche erkennt jetzt auch französische Adressen, die Strasse vor oder nach der Nummer:
+
+- Strassenarten: Rue, Avenue, Chemin, Boulevard, Place, Quai, Route, Promenade, Passage, Ruelle, Allée, Impasse, Cours und weitere.
+- Beispiele: «Rue du Rhône 42», «12 rue de la Croix-d'Or».
+- Kilometertafeln, Bildnummern wie «Panneau 2.20» und angehängte Ortsnamen werden verworfen.
+
+Die amtliche Prüfung vergleicht den Strassennamen ohne Akzente und mit einer Ähnlichkeit von mindestens 85 %, zum Beispiel «Cathedrale» und «Cathédrale». Die Hausnummer muss genau passen, und der Adresspunkt darf höchstens 250 m vom Aufnahmeort liegen. Nachbargemeinden wie Carouge sind zugelassen.
+
+- **Genf:**
+  - 10 250 Commons-Dateien, 61 Titel mit Adresse, frei und ab 2010.
+  - 35 Adressen amtlich bestätigt, davon 28 nach dem Filter.
+  - Weggefallen:
+    - Rue du Mont-Blanc 18: das Haus hat schon einen Eintrag.
+    - Place de la Taconnerie 7 und Rue Ami-Lévrier 1: neben dem Auditoire de Calvin bzw. der Holy Trinity Church (12-m-Kirchenregel).
+  - 25 Fotos angesehen, 13 brauchbar. Weggelassen sind:
+    - Fotos ohne Fassade: eine Gedenktafel, ein Türdetail, ein Brunnen und eine verschneite Gasse.
+    - Fotos ohne klares Haus: zwei Häuserzeilen, ein verdeckter Bau, ein Gerüst, ein Hof und ein Blick über einen Park.
+    - Rue Jean-Calvin 15: die Zuordnung traf das Nachbarhaus Rue du Puits-Saint-Pierre 2.
+- **Lausanne:**
+  - 5489 Commons-Dateien, 43 Titel mit Adresse.
+  - 19 Adressen amtlich bestätigt, davon 12 nach dem Filter.
+  - Weggefallen: Chemin de Montétan 1 sowie Chemin du Boisy 34 und 36, weil jeweils drei GWR-Gebäude auf einem Spielhaus liegen.
+  - 9 Fotos angesehen, 8 brauchbar. Weggelassen ist ein Türdetail.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 13 neue Einträge in `stil/kantone/ge.json` und 8 in `stil/kantone/vd.json`. Landesweit sind es jetzt 2234 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 21 neu, 0 geändert, 0 entfallen.
+  - Keine Überdeckung mit bestehenden Einträgen.
+  - Unverändert 720 automatisch erkannte Kirchen.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Boulevard Emile-Jaques-Dalcroze 11 | Boulevard Emile-Jaques-Dalcroze 11 | gruenderzeit, Wand #d2c5a9 | [Foto](https://commons.wikimedia.org/wiki/File:Boulevard_Emile-Jacques_Dalcroze_11_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Chemin de la Pépinière 2 | Chemin de la Pépinière 2 | putz_glatt, Wand #cdc5b3 | [Foto](https://commons.wikimedia.org/wiki/File:Chemin_de_la_P%C3%A9pini%C3%A8re_2-01.jpg) · MHM55 · CC BY-SA 4.0 · 2022 |
+| Cours des Bastions 2 | Cours des Bastions 2, Rue Imbert-Galloix 11 | gruenderzeit, Wand #d6c9ad | [Foto](https://commons.wikimedia.org/wiki/File:Cours_des_Bastions_2_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Place du Bourg-de-Four 35 | Place du Bourg-de-Four 35 | altstadt_laeden, Wand #c8b9ae, Läden #9a4a35 | [Foto](https://commons.wikimedia.org/wiki/File:Place_du_Bourg-de-Four_35_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Place du Bourg-de-Four 38 | Place du Bourg-de-Four 38, Place du Bourg-de-Four 38.1, Rue Julienne-Piachaud 1 | altstadt_laeden, Wand #d9a957, Läden #c8ccc8 | [Foto](https://commons.wikimedia.org/wiki/File:Place_du_Bourg-de-Four_38_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue Chausse-Coq 11 | Place du Bourg-de-Four 23, Rue Chausse-Coq 11 | altstadt_laeden, Wand #918b81, Läden #2f6a5a | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Chausse-Coq_11_%26_13_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue Chausse-Coq 9 | Place du Bourg-de-Four 25, Rue Chausse-Coq 9 | altstadt, Wand #b49a8b | [Foto](https://commons.wikimedia.org/wiki/File:Rue_Chausse-Coq_9_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Rue Eugène-Marziano 25 | Rue Boissonnas 17, Rue Eugène-Marziano 25 | buero, Wand #a9b0b3 | [Foto](https://commons.wikimedia.org/wiki/File:Bat43-L_Rue_Eug%C3%A8ne-Marziano_25,_Acacias,_Gen%C3%A8ve-01.jpg) · MHM55 · CC BY-SA 4.0 · 2021 |
+| Rue Sismondi 1 | Rue Sismondi 1, Rue des Pâquis 5 | gruenderzeit, Wand #e0ddd5 | [Foto](https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Rue_Sismondi_1%E2%80%9315_-_Rue_des_P%C3%A2quis_5.jpg) · Hadi · CC BY-SA 4.0 · 2025 |
+| Rue Saint-Victor 22 | Place du Temple 8, Rue Saint-Victor 22 | romand, Wand #e8e2d2, Läden #c8c8c0 | [Foto](https://commons.wikimedia.org/wiki/File:Carouge_Rue_St-Victor_22.jpg) · Hadi · CC0 · 2024 |
+| Rue des Deux-Ponts 17 | Rue des Deux-Ponts 15, Rue des Deux-Ponts 17 | gruenderzeit, Wand #e3d09e | [Foto](https://commons.wikimedia.org/wiki/File:P1000821_1205_Geneve_17_rue_de_Deux-Ponts_gps_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Rue de Saint-Jean 17 | Rue de Saint-Jean 17 | gruenderzeit, Wand #9f9585 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_Saint-Jean_17_et_suivantes.JPG) · Schnäggli · CC BY-SA 3.0 · 2014 |
+| Rue de la Coulouvrenière 27 | Rue de la Coulouvrenière 27, Rue de la Coulouvrenière 27.1, Rue de la Coulouvrenière 29 | putz_glatt, Wand #ebeae4 | [Foto](https://commons.wikimedia.org/wiki/File:P1000815_1205_Geneve_27_rue_la_Coulouvreniere_gps_DxOPsp.jpg) · Wandersmaa · CC BY 3.0 · 2015 |
+| Avenue Collonges 19 | Avenue Collonges 19 | putz, Wand #ecece8, Läden #6b4a3a | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Collonges_19_(vue_sud).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Avenue Collonges 23 | Avenue Collonges 23, Avenue Collonges 25 | putz, Wand #e3c84e, Läden #e8e8e2 | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Collonges_23_%26_25_(vue_est).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Avenue Saint-Paul 8 | Avenue Saint-Paul 8 | putz, Wand #a99a68, Läden #e8e6de | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_Saint-Paul_8_(vue_sud).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Avenue de France 59 | Avenue de France 59, Avenue de France 61 | putz, Wand #cf6e64, Läden #e8e8e2 | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_de_France_59_(fa%C3%A7ade_est).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Avenue de Morges 70 | Avenue de Morges 70 | putz_glatt, Wand #dec58e | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Avenue_de_Morges_70,_72_%26_72bis_(fa%C3%A7ade_sud-est).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Avenue de la Gare 12 | Avenue de la Gare 12 | gruenderzeit, Wand #c9b48c | [Foto](https://commons.wikimedia.org/wiki/File:Avenue_de_la_Gare_12_%C3%A0_Lausanne.jpg) · Christophe95 · CC BY-SA 4.0 · 2020 |
+| Chemin des Mouettes 8 | Chemin des Mouettes 10, Chemin des Mouettes 8 | putz, Wand #e7c38f, Läden #c0302c | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Chemin_des_Mouettes_8_%26_10_(fa%C3%A7ade_sud).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+| Chemin du Cerisier 1 | Chemin du Cerisier 1 | putz_glatt, Wand #e3e1dc | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne,_Chemin_du_Cerisier_1_(vue_est).jpg) · Collectivedrawing · CC BY 4.0 · 2026 |
+
 ## Livegang 20 (14.12.2026)
 
 - Beide Live-Branches stehen auf 855eef7:

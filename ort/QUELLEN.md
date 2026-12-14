@@ -1210,6 +1210,14 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 16 (14.12.2026)
+
+- Beide Live-Branches auf 842ff24: Luftbilder im Hintergrund vorbereitet, Gebäude-Chunks in Schritten aufgebaut. Kein Upload auf R2 nötig.
+- Live-Test (Fläcke, Zürich, Jura):
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler, alle Objektdateien 200.
+  - 16 von 17 geladenen Luftbildern kamen über den neuen Hintergrundweg; das eine übrige ist das Übersichtsbild, das wie bisher geladen wird.
+  - Der Datenspeicher (R2) erlaubt die Abfrage per `fetch`.
+
 ## Weniger Ruckler beim Nachladen (14.12.2026)
 
 Die langen Einzelbilder beim schnellen Fahren kamen vor allem von Arbeiten im Hauptthread, wenn neue Daten fertig wurden. Gemessen mit einem CPU-Profil und mit Zeitmessung je Aufruf, Flug 30 s mit 60 m/s, lokal.

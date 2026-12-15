@@ -1210,6 +1210,108 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, neunte Runde: Solothurn und Aarau (15.12.2026)
+
+Gleiches Verfahren wie in den Runden davor, mit Namensfilter vor dem Ansehen. Die Solothurner Abfrage war in den ersten Läufen abgebrochen und lief neu. In Aarau sind viele schmale Altstadthäuser an der Halde einzeln mit Bild erfasst.
+
+- **Suche:** Solothurn 94, Aarau 124 Wikidata-Objekte; 143 Adressen amtlich bestätigt.
+- **Zuordnung:** 105 Spielhäuser, davon 7 durch den Namensfilter ausgesondert.
+- **Fotos angesehen:** 98. Weggelassen sind 23:
+  - Fotos ohne Fassade: Innenraum, Bücherrücken, Gloriette, Dachuntersicht, Krematorium;
+  - Fernsichten und Häuserzeilen (Landsitz Glutzenhübeli, Stadtmauer, Igelweid, Rathausgasse 21), verdeckte Häuser, ein Hof im Abendlicht;
+  - moderne Bauten mit mehreren Farben, eine Tennishalle, ein Zugang ohne klare Fassade;
+  - Zollrain 4 und 6: dasselbe Foto, unklar welches Haus;
+  - vier Bilder, die Wikimedia wegen zu vieler Anfragen nicht auslieferte (Rain 18, 20, 22 und Tellistrasse 58).
+- **Nach dem Eintragen zurückgenommen:**
+  - Kreuzgasse 4 in Solothurn: Das Spielhaus fällt mit dem bestehenden Eintrag Schaalgasse 2 zusammen.
+  - Halden 62 und Halden 54 in Aarau: Im Spiel bilden diese schmalen Häuser je mit dem Nachbarhaus (Halden 64 bzw. 52) ein Spielhaus; übernommen ist nur die erste Farbe.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 72 neue Einträge in 2 Kantonsdateien: Aarau 52, Solothurn 20.
+  - Landesweit sind es jetzt 3277 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 72 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag hat dasselbe Rechteck wie ein anderer oder überlappt einen mehr als zu 80 %. Bei den schmalen Häusern an der Aarauer Halde überlappen sich die Rechtecke benachbarter Häuser bis zu 67 %, weil die Häuser schräg zur Kartenrichtung stehen.
+  - Unverändert 720 automatisch erkannte Kirchen.
+  - Alle Kantonsdateien sind nur ergänzt.
+- **Sichtprüfung** (lokal, vorher und nachher, Laurenzenvorstadt in Aarau und Baselstrasse in Solothurn): 0 Seitenfehler.
+  - Das Amthaus an der Laurenzenvorstadt 12 in Aarau erscheint jetzt gelb.
+  - Das Patrizierhaus Güetli an der Baselstrasse 49b in Solothurn erscheint lachsrot.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| St. Niklausstrasse 1 (Solothurn) | Müllerhof mit Ökonomiegebäuden ([Q29881260](https://www.wikidata.org/wiki/Q29881260)) | putz, Wand #efefea, Läden #3f6b5a | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Cartierhof.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Herrenweg 47 (Solothurn) | Fegetzhof ([Q29881273](https://www.wikidata.org/wiki/Q29881273)) | putz, Wand #e6e1d0, Läden #e6e3da | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Fegetzhof.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Gärtnerstrasse 25 (Solothurn) | Kaiser-Haus ([Q29881290](https://www.wikidata.org/wiki/Q29881290)) | putz, Wand #e6d6b0, Läden #8a5a3a | [Foto](https://commons.wikimedia.org/wiki/File:Kaiserhaus_sojujo_Aug._09_2020_1.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Baselstrasse 99 (Solothurn) | Kapelle und Pfrundhaus zu St. Katharinen ([Q29881291](https://www.wikidata.org/wiki/Q29881291)) | kalkstein, Wand #e3e0d6 | [Foto](https://commons.wikimedia.org/wiki/File:Kapelle_und_Pfrundhaus_zu_St._Katharinen_sojujo_Aug._04_2020.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| St. Niklausstrasse 34 (Solothurn) | Kullyhaus ([Q29881301](https://www.wikidata.org/wiki/Q29881301)) | putz, Wand #d8d6cc | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Kullyhaus.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| St. Niklausstrasse 22 (Solothurn) | Neuer Lindenhof ([Q29881311](https://www.wikidata.org/wiki/Q29881311)) | backstein, Wand #d3b98c, Läden #8a3a33 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Lindenhof.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Baselstrasse 49b (Solothurn) | Patrizierhaus Güetli ([Q29881317](https://www.wikidata.org/wiki/Q29881317)) | putz, Wand #d98a72, Läden #3f8a45 | [Foto](https://commons.wikimedia.org/wiki/File:Patrizierhaus_G%C3%BCetli_Solothurn.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Ritterquai 17 (Solothurn) | Schützenhaus ([Q29881322](https://www.wikidata.org/wiki/Q29881322)) | putz, Wand #efefea, Läden #b8383a | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Ritterhausquai_17.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Bielstrasse 109 (Solothurn) | Touringhaus ([Q29881334](https://www.wikidata.org/wiki/Q29881334)) | modern, Wand #9fb3a6 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_touringhaus.jpg) · Gestumblindi · CC BY 3.0 · 2012 |
+| Sälirain 24 (Solothurn) | Wohnhaus ([Q29881347](https://www.wikidata.org/wiki/Q29881347)) | putz, Wand #efeee9, Läden #b7bbb6 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Institut_Iseli.jpg) · Paebi · CC BY-SA 3.0 · 2014 |
+| Klosterplatz 2 (Solothurn) | Naturmuseum Solothurn ([Q1970398](https://www.wikidata.org/wiki/Q1970398)) | putz, Wand #e8e1cf, Läden #8a5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Naturmuseum_Solothurn.jpg) · Raysydney · CC BY-SA 3.0 · 2011 |
+| Hunnenweg 29 (Solothurn) | Spitalhof ([Q29880583](https://www.wikidata.org/wiki/Q29880583)) | putz, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Spitalhof_Biberist.jpg) · Lu-xin · CC BY-SA 4.0 · 2021 |
+| Bielstrasse 1 (Solothurn) | Amthaus I ([Q29881255](https://www.wikidata.org/wiki/Q29881255)) | kalkstein, Wand #e3e2db | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Amthaus_I.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Wengistrasse 2 (Solothurn) | Gebäude der ehemaligen Schweizerischen Volksbank ([Q29881276](https://www.wikidata.org/wiki/Q29881276)) | kalkstein, Wand #c9c2ae | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_2017_03_12_d.jpg) · Gestumblindi · CC BY-SA 4.0 · 2017 |
+| Gurzelngasse 11 (Solothurn) | Haus Dr. Reinert ([Q29881281](https://www.wikidata.org/wiki/Q29881281)) | kalkstein, Wand #e2ddd2 | [Foto](https://commons.wikimedia.org/wiki/File:Gurzelngasse_11_Solothurn_20240331_0008.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Bielstrasse 24 (Solothurn) | Hermesbühlschulhaus ([Q29881286](https://www.wikidata.org/wiki/Q29881286)) | putz, Wand #e6d7a6 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_hermesbuehlschuelhaus.jpg) · Gestumblindi · CC BY 3.0 · 2013 |
+| St. Urbangasse 14 (Solothurn) | Kapelle St. Urban ([Q29881294](https://www.wikidata.org/wiki/Q29881294)) | kirche, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Solothurn_Kapelle_St._Urban.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Prisongasse 1 (Solothurn) | Prison ([Q29881321](https://www.wikidata.org/wiki/Q29881321)) | kalkstein, Wand #d6d1c2 | [Foto](https://commons.wikimedia.org/wiki/File:Prisongasse_1_Solothurn_20240331_0086.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Amthausplatz 4 (Solothurn) | Gebäude Baloise Bank SoBa ([Q115202017](https://www.wikidata.org/wiki/Q115202017)) | modern, Wand #d9dad6 | [Foto](https://commons.wikimedia.org/wiki/File:Baloise_Bank_SoBa_in_Solothurn.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptgasse 35 (Solothurn) | Ehemaliges Zunfthaus zu Schmieden ([Q141928591](https://www.wikidata.org/wiki/Q141928591)) | kalkstein, Wand #e5e3dc, Läden #5f8a8a | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Zunfthaus_zu_Schmieden,_Solothurn.jpg) · Rudolf H. Boettcher · CC BY-SA 4.0 · 2026 |
+| Schanzmättelistrasse 17 (Aarau) | Zelglischulhaus ([Q29574460](https://www.wikidata.org/wiki/Q29574460)) | putz_glatt, Wand #e6dfc6 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Zelglischulhaus.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Halden 64 (Aarau) | Brunnhofeckhaus ([Q29574465](https://www.wikidata.org/wiki/Q29574465)) | altstadt, Wand #e3d7a8 | [Foto](https://commons.wikimedia.org/wiki/File:AAR039,_Halden_64_Aargau_20240407_0088.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 24 (Aarau) | Haus Halden 24 ([Q29574651](https://www.wikidata.org/wiki/Q29574651)) | altstadt, Wand #e8e6df, Läden #d0462a | [Foto](https://commons.wikimedia.org/wiki/File:AAR023,_Halden_24_Aargau_20240407_0123.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 16 (Aarau) | Haus Halden 16 ([Q29574660](https://www.wikidata.org/wiki/Q29574660)) | altstadt, Wand #e6dcb5, Läden #3f6b55 | [Foto](https://commons.wikimedia.org/wiki/File:AAR019,_Halden_16_Aargau_20240407_0105.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 22 (Aarau) | Haus Halden 22 ([Q29574664](https://www.wikidata.org/wiki/Q29574664)) | altstadt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:AAR022,_Halden_22_Aargau_20240407_0125.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 26 (Aarau) | Haus Halden 26 ([Q29574667](https://www.wikidata.org/wiki/Q29574667)) | altstadt, Wand #e9e7e1, Läden #8a857a | [Foto](https://commons.wikimedia.org/wiki/File:AAR024,_Halden_26_Aargau_20240407_0119.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 28 (Aarau) | Haus Halden 28 ([Q29574669](https://www.wikidata.org/wiki/Q29574669)) | altstadt, Wand #ddd8d3, Läden #d4502e | [Foto](https://commons.wikimedia.org/wiki/File:AAR025,_Halden_28_Aargau_20240407_0118.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 32 (Aarau) | Haus Halden 32 ([Q29574676](https://www.wikidata.org/wiki/Q29574676)) | altstadt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:AAR027,_Halden_32_Aargau_20240407_0116.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 44 (Aarau) | Haus Halden 44 mit Tor ([Q29574689](https://www.wikidata.org/wiki/Q29574689)) | putz, Wand #f0efea, Läden #6a3a33 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Haldentor.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Halden 48 (Aarau) | Haus Halden 48 ([Q29574696](https://www.wikidata.org/wiki/Q29574696)) | altstadt, Wand #ebeae5 | [Foto](https://commons.wikimedia.org/wiki/File:AAR032,_Halden_48_Aargau_20240407_0096.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 50 (Aarau) | Haus Halden 50 ([Q29574699](https://www.wikidata.org/wiki/Q29574699)) | altstadt, Wand #d8dde3 | [Foto](https://commons.wikimedia.org/wiki/File:AAR033,_Halden_50_Aargau_20240407_0095.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 52 (Aarau) | Haus Halden 52 ([Q29574702](https://www.wikidata.org/wiki/Q29574702)) | altstadt, Wand #ddd2b3 | [Foto](https://commons.wikimedia.org/wiki/File:AAR034,_Halden_52_Aargau_20240407_0094.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 60 (Aarau) | Haus Halden 60 ([Q29574709](https://www.wikidata.org/wiki/Q29574709)) | altstadt, Wand #d6d5cf | [Foto](https://commons.wikimedia.org/wiki/File:AAR037,_Halden_60_Aargau_20240407_0128.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Milchgasse 29 (Aarau) | Altersheim Aarau ([Q29574844](https://www.wikidata.org/wiki/Q29574844)) | putz, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Building_Milchgasse_19_Altersheim_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Rain 24 (Aarau) | Haus Rain 24 ([Q29574869](https://www.wikidata.org/wiki/Q29574869)) | altstadt_laeden, Wand #eeede8, Läden #c9c3b6, Sockel #b5b5ae | [Foto](https://commons.wikimedia.org/wiki/File:Wohn-_und_Gesch%C3%A4ftshaus_Rain_24_Aarau.jpg) · Urs Schönholzer · CC BY 4.0 · 2026 |
+| Halden 42 (Aarau) | Häuser Halden 42 ([Q29574900](https://www.wikidata.org/wiki/Q29574900)) | altstadt, Wand #e3d6ac, Läden #2f7a72 | [Foto](https://commons.wikimedia.org/wiki/File:AAR029,_Halden_42_Aargau_20240407_0131.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 58 (Aarau) | Häuser Halden 58 ([Q29574905](https://www.wikidata.org/wiki/Q29574905)) | altstadt, Wand #e3cf86 | [Foto](https://commons.wikimedia.org/wiki/File:AAR036,_Halden_58_Aargau_20240407_0090.jpg) · Tilman2007 · CC BY-SA 4.0 · 2024 |
+| Halden 20 (Aarau) | Restaurant Halde ([Q29574972](https://www.wikidata.org/wiki/Q29574972)) | altstadt, Wand #e4cdb6, Läden #a8a196 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Aarau-Restaurant-Halde.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Bachstrasse 83 (Aarau) | Herosé-Stift ([Q1613866](https://www.wikidata.org/wiki/Q1613866)) | putz, Wand #efeee9, Läden #2f4a3f | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Herosestift.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Küttigerstrasse 21 (Aarau) | Villa Blumenhalde ([Q2524876](https://www.wikidata.org/wiki/Q2524876)) | putz, Wand #e6dc8f, Läden #6a7a5f | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Blumenhalde.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Rohrerstrasse 24 (Aarau) | Ehemalige Fabrik Riggenbach / Zeughaus ([Q19362279](https://www.wikidata.org/wiki/Q19362279)) | industrie, Wand #e6dbb4 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Fabrik_Rickenbach.jpg) · Voyager · CC BY-SA 3.0 · 2010 |
+| Feerstrasse 17 (Aarau) | Aargauisches Naturmuseum (Gebäude) ([Q29574451](https://www.wikidata.org/wiki/Q29574451)) | putz_glatt, Wand #d6d6d0 | [Foto](https://commons.wikimedia.org/wiki/File:Naturama_1.jpg) · Rudolf Künzli · CC BY-SA 3.0 · 2011 |
+| Bahnhofstrasse 61 (Aarau) | Bankgebäude UBS ([Q29574455](https://www.wikidata.org/wiki/Q29574455)) | kalkstein, Wand #d8d1c0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_UBS.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Feerstrasse 13 (Aarau) | Doppelwohnhaus ([Q29574468](https://www.wikidata.org/wiki/Q29574468)) | putz, Wand #ecebe6, Läden #3f7a45 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Feerstrasse_13-15_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Bahnhofstrasse 79 (Aarau) | Ehemalige Gewerbeschule ([Q29574471](https://www.wikidata.org/wiki/Q29574471)) | stein, Wand #cfc3a8 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Karl-Moser-Haus.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Rathausgasse 20 (Aarau) | Haus Rathausgasse 20 ([Q29574877](https://www.wikidata.org/wiki/Q29574877)) | altstadt, Wand #9a9a96 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Rathausgasse20.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Rathausgasse 27 (Aarau) | Haus Rathausgasse 27 ([Q29574883](https://www.wikidata.org/wiki/Q29574883)) | altstadt, Wand #e6dcd8, Läden #7a3a33 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Rathausgasse27.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Bahnhofstrasse 67 (Aarau) | Hauptpost ([Q29574610](https://www.wikidata.org/wiki/Q29574610)) | kalkstein, Wand #cfc9bb | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Hauptpost.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Weltistrasse 24 (Aarau) | Haus ([Q29574634](https://www.wikidata.org/wiki/Q29574634)) | putz, Wand #e9dcb2, Läden #5a7a5a | [Foto](https://commons.wikimedia.org/wiki/File:2018-Aarau-Weltistrasse-24-26.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Laurenzenvorstadt 48 (Aarau) | Infanteriekaserne ([Q29574921](https://www.wikidata.org/wiki/Q29574921)) | putz, Wand #e6c7a2, Sockel #cfcbc0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Infanteriekaserne.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Kantonsspital Aarau 1 (Aarau) | Verwaltungsgebäude Kantonsspital ([Q29574927](https://www.wikidata.org/wiki/Q29574927)) | putz_glatt, Wand #e1c8bd | [Foto](https://commons.wikimedia.org/wiki/File:2018-Aarau-Kantonsspital-Verwaltung.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Mühlemattstrasse 74 (Aarau) | Teehaus ([Q29575007](https://www.wikidata.org/wiki/Q29575007)) | putz, Wand #e6dcb5, Läden #2f6b55 | [Foto](https://commons.wikimedia.org/wiki/File:Building_M%C3%BChlemattstrasse_74.1_Teehaus_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Erlinsbacherstrasse 2 (Aarau) | Wirtshaus zum Weinberg ([Q29575017](https://www.wikidata.org/wiki/Q29575017)) | putz, Wand #e6e1d3, Läden #8a6a45 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Aarau-Restaurant-Weinberg.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Feerstrasse 8 (Aarau) | Wohnhaus ([Q29575021](https://www.wikidata.org/wiki/Q29575021)) | putz, Wand #efefea, Sockel #a39d90 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Feerstrasse_8_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Buchserstrasse 27 (Aarau) | Wohnhaus ([Q29575024](https://www.wikidata.org/wiki/Q29575024)) | putz, Wand #d9d7d2, Läden #9a9a96 | [Foto](https://commons.wikimedia.org/wiki/File:Buchserstrasse_27_Aarau_-_Wohnhaus_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2026 |
+| Laurenzenvorstadt 19 (Aarau) | Häuser Laurenzenvorstadt (westliche Reihe) ([Q116054436](https://www.wikidata.org/wiki/Q116054436)) | putz, Wand #ece9df, Läden #7a7a62 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau,_Laurenzenvorstadt_19_._25.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Laurenzenvorstadt 12 (Aarau) | Amthaus (ehemaliges Spital dann Kantonsschule) ([Q480228](https://www.wikidata.org/wiki/Q480228)) | putz, Wand #e9cf6c, Sockel #bcb8ad | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Amthaus.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Adelbändli 2 (Aarau) | Christkatholisches Pfarrhaus (ehemalige Helferei) ([Q1083898](https://www.wikidata.org/wiki/Q1083898)) | putz, Wand #ecebe6, Läden #2f3f3a | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Chr-kath_Pfarrhaus.jpg) · Voyager · CC BY-SA 3.0 · 2010 |
+| Bahnhofstrasse 46 (Aarau) | Pestalozzischulhaus ([Q14559466](https://www.wikidata.org/wiki/Q14559466)) | sandstein, Wand #cfc6a8 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Pestalozzischulhaus.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Kasinostrasse 5 (Aarau) | Bezirksgericht (ehemaliges Casino) ([Q29574457](https://www.wikidata.org/wiki/Q29574457)) | putz, Wand #c9806a, Läden #5f7a55 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Bezirksgericht.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Bahnhofstrasse 9 (Aarau) | Häuser ([Q29574641](https://www.wikidata.org/wiki/Q29574641)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Bahnhofstrasse_9-11_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Bahnhofstrasse 38 (Aarau) | Villa Zurlinden ([Q29574646](https://www.wikidata.org/wiki/Q29574646)) | putz_glatt, Wand #e3e3df, Läden #8fb0bf | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Turnerheim.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Halden 6 (Aarau) | Haus Halden 6 ([Q29574706](https://www.wikidata.org/wiki/Q29574706)) | altstadt, Wand #e8e6df | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Halden_6_Aarau.jpg) · Urs Schönholzer · CC BY 4.0 · 2026 |
+| Kronengasse 8 (Aarau) | Haus ([Q29574728](https://www.wikidata.org/wiki/Q29574728)) | altstadt, Wand #e3ddd2, Sockel #cfc7b3 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Kronengasse_8_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Pelzgasse 13 (Aarau) | Haus ([Q29574852](https://www.wikidata.org/wiki/Q29574852)) | altstadt_laeden, Wand #e9e6de, Läden #4a4e52 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Pelzgasse_13_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Hintere Vorstadt 11 (Aarau) | Haus ([Q29574910](https://www.wikidata.org/wiki/Q29574910)) | altstadt_laeden, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Hintere_Vorstadt_11_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Pelzgasse 15 (Aarau) | Hunziker-Haus ([Q29574917](https://www.wikidata.org/wiki/Q29574917)) | putz, Wand #e6e0c6, Läden #9aa3a8 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Hunzikerhaus.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Bahnhofstrasse 49 (Aarau) | Neue Aargauer Bank ([Q29574948](https://www.wikidata.org/wiki/Q29574948)) | kalkstein, Wand #d8cdb0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_NAB.jpg) · Voyager · CC BY-SA 3.0 · 2011 |
+| Graben 9 (Aarau) | Oboussierhaus ([Q29574951](https://www.wikidata.org/wiki/Q29574951)) | putz, Wand #efefea, Läden #3f7a50 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Oboussierhaus.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Kasernenstrasse 20 (Aarau) | Reithalle / Turnhalle ([Q29574968](https://www.wikidata.org/wiki/Q29574968)) | putz, Wand #c2b27a | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Reithalle.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Metzgergasse 3 (Aarau) | Restaurant zur Waage ([Q29574979](https://www.wikidata.org/wiki/Q29574979)) | altstadt, Wand #e6e3dc | [Foto](https://commons.wikimedia.org/wiki/File:Building_Metzgergasse_3_in_Aarau_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2025 |
+| Graben 15 (Aarau) | Stadtbibliothek (Hübscher-Haus) ([Q29575003](https://www.wikidata.org/wiki/Q29575003)) | putz, Wand #efefea, Läden #8e9296, Sockel #9a9a96 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_Stadtbibliothek.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+
 ## Livegang 32 (15.12.2026)
 
 - Beide Live-Branches stehen auf 34eab06: 80 Fassaden aus Wikidata-Objekten in Olten, Sitten, Yverdon, La Chaux-de-Fonds, Frauenfeld und Rapperswil.

@@ -2021,6 +2021,80 @@
       "notiz": "Kirche, grauer Beton (Wikidata-Objekt Q137982293 «Katholische Kirche Saint-François d’Assise mit Kapelle und Sakristei» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Nursangaion, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:%C3%89glise_catholique_Saint-Fran%C3%A7ois_d%E2%80%99Assise_c%C3%B4t%C3%A9_sud.jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Lac 48",
+      "lat": 46.780262,
+      "lon": 6.638189,
+      "fassade": "kalkstein",
+      "wand": "#cfb782",
+      "laeden": "#3d6a8a",
+      "dach": null,
+      "notiz": "Stadthaus, gelber Neuenburger Stein, blaugrüne Läden (Wikidata-Objekt Q29891661 «Ehemaliges Haus Mandrot» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Rue_du_Lac_48.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place Pestalozzi 13",
+      "lat": 46.778652,
+      "lon": 6.641695,
+      "fassade": "kalkstein",
+      "wand": "#cdb377",
+      "laeden": null,
+      "dach": null,
+      "notiz": "ehemalige Markthalle, gelber Neuenburger Stein (Wikidata-Objekt Q29891664 «Ehemalige Markthalle und ehemaliges Casino \"Café du château» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Pestalozzi_12.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place Pestalozzi 14",
+      "lat": 46.778576,
+      "lon": 6.64191,
+      "fassade": "kalkstein",
+      "wand": "#c9b07a",
+      "laeden": "#e6e6e2",
+      "dach": null,
+      "notiz": "ehemaliges Gefängnis, gelber Neuenburger Stein, weisse Läden (Wikidata-Objekt Q29891666 «Ehemaliges Gefängnis, Haus Ailleurs» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Olivier Anh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Maison_d%27Ailleurs_d%27Yverdon_les_Bains.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Quai de l'Ancienne-Douane 1",
+      "lat": 46.78149,
+      "lon": 6.638677,
+      "fassade": "kalkstein",
+      "wand": "#bfb28a",
+      "laeden": null,
+      "dach": null,
+      "sockel": "#c39a84",
+      "notiz": "Kollegium, olivgelber Stein, rosa Steinsockel (Wikidata-Objekt Q29891680 «Kollegium» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Coll%C3%A8ge.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Four 23",
+      "lat": 46.778542,
+      "lon": 6.638956,
+      "fassade": "putz",
+      "wand": "#b9bbb4",
+      "laeden": "#b33a3a",
+      "dach": null,
+      "sockel": "#d0b06a",
+      "notiz": "Stadthaus, grau mit gelben Steingliederungen, rote Läden (Wikidata-Objekt Q29891709 «Maison Constançon, ancienne maison Bourgeois» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Rue_du_Four_23.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Lac 6",
+      "lat": 46.77906,
+      "lon": 6.640415,
+      "fassade": "kalkstein",
+      "wand": "#d2b984",
+      "laeden": "#6a4a45",
+      "dach": null,
+      "notiz": "Stadthaus, gelber Neuenburger Stein, braunviolette Läden (Wikidata-Objekt Q29891736 «Haus Gonset, ehemaliges Haus Haldimand» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Rue_du_Lac_6.JPG",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

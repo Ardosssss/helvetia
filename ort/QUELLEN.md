@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 37 (15.12.2026)
+
+- Beide Live-Branches stehen auf 46bc5fe: 341 Fassaden aus Wikidata-Objekten in Bern.
+- Geändert sind nur Stildaten (`stil/kantone/be.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 3990 Wahrzeichen.
+- Live-Test bei der Waldau an der Bolligenstrasse in Bern:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 15 von 16 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Bolligenstrasse 117»; die Heil- und Pflegeanstalt Waldau erscheint live gelb.
+
 ## Fassaden aus Wikidata-Objekten, dreizehnte Runde: Bern (15.12.2026)
 
 Gleiches Verfahren wie in den Runden davor. In Bern sind neben den Laubenhäusern der Altstadt besonders viele Villen, Mehrfamilienhäuser um 1900, Landsitze, Bauernhäuser und Siedlungen der Aussenquartiere einzeln mit Bild erfasst (Bauinventar).

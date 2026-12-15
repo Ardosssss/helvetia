@@ -1210,7 +1210,7 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
-## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 1: 16 weitere Orte (16.12.2026)
+## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 1: 16 weitere Orte (15.12.2026)
 
 Gleiches Verfahren wie in Runde 15. Vier Hilfsagenten haben die Bögen abgelesen. Danach habe ich ihre unsicheren Zeilen zurückgenommen: unklare Zuordnung, Fotos mit Farbfilter oder HDR, tiefer Schatten, Hofansichten. Aarberg, Lyss, Rheinfelden und Nidau fehlen hier noch. Wikimedia Commons hat dort zu viele Fotos zurückgehalten (Drosselung, HTTP 429); sie werden nachgeladen.
 

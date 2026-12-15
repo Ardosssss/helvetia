@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 34 (15.12.2026)
+
+- Beide Live-Branches stehen auf 550ea9f: 73 Fassaden aus Wikidata-Objekten in Thun.
+- Geändert sind nur Stildaten (`stil/kantone/be.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 3350 Wahrzeichen.
+- Live-Test am Bälliz in Thun:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 20 von 21 Luftbildern über den Hintergrundweg.
+- Das Alte Waisenhaus erscheint live gelb.
+
 ## Fassaden aus Wikidata-Objekten, zehnte Runde: Thun (15.12.2026)
 
 Gleiches Verfahren wie in den Runden davor. In Thun sind fast alle Häuser der Oberen Hauptgasse, der Unteren Hauptgasse, des Bälliz und der Freienhofgasse einzeln mit Bild erfasst (Bauinventar, Fotos von 2023).

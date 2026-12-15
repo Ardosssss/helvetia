@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 28 (15.12.2026)
+
+- Beide Live-Branches stehen auf 24bc05d: 57 Fassaden aus Wikidata-Objekten in Genf.
+- Geändert sind nur Stildaten (`stil/kantone/ge.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2890 Wahrzeichen.
+- Live-Test an der Route de Ferney in Genf:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 15 von 16 Luftbildern über den Hintergrundweg.
+- Das Landhaus La Pastorale erscheint live rot.
+
 ## Fassaden aus Wikidata-Objekten, vierte Runde: Genf (15.12.2026)
 
 Gleiches Verfahren wie in den ersten drei Runden. In Genf zeigen viele Wikidata-Bilder kein Haus, sondern Innenräume, Sammlungsstücke, Tafeln oder Denkmäler; deshalb ist der Anteil der eingetragenen Häuser hier tiefer.

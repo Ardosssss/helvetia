@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 30 (15.12.2026)
+
+- Beide Live-Branches stehen auf 4238cad: 106 Fassaden aus Wikidata-Objekten in Winterthur.
+- Geändert sind nur Stildaten (`stil/kantone/zh.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 3085 Wahrzeichen.
+- Live-Test an der Feldstrasse in Winterthur-Veltheim:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 17 von 18 Luftbildern über den Hintergrundweg.
+- Das Restaurant Konkordia erscheint live orange.
+
 ## Fassaden aus Wikidata-Objekten, sechste Runde: Winterthur (15.12.2026)
 
 Gleiches Verfahren wie in den ersten fünf Runden. Neu ist ein Vorfilter nach dem Wikidata-Namen: Objekte, die schon dem Namen nach kein Haus sind (Stolpersteine, Friedhöfe, Sammlungen, Archive, Brunnen, Denkmäler, Skulpturen, Gärten), werden vor dem Ansehen ausgesondert. Zudem überspringt das Eintragswerkzeug Adressen, die schon einen gleichnamigen Eintrag im Umkreis von 150 m haben.

@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 25 (15.12.2026)
+
+- Beide Live-Branches stehen auf c85714e: 48 Fassaden aus Wikidata-Objekten in Montreux, Vevey, Lugano, Locarno, Bellinzona und Wil.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2657 Wahrzeichen.
+- Live-Test am Bahnhof Lugano:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 21 von 22 Luftbildern über den Hintergrundweg.
+- Der Bahnhof erscheint live rot.
+
 ## Fassaden aus Wikidata-Objekten mit Adresse und Commons-Bild (15.12.2026)
 
 Für die Städte, die bisher kaum Treffer hatten, gibt es eine weitere freie Quelle: Wikidata-Objekte mit Strassenadresse (P6375) und Bild (P18). Die Abfrage läuft über ein Rechteck je Stadt. Danach gilt dasselbe Verfahren wie bisher:

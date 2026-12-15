@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 36 (15.12.2026)
+
+- Beide Live-Branches stehen auf 2281cf1: 213 Fassaden aus Wikidata-Objekten in Basel.
+- Geändert sind nur Stildaten (`stil/kantone/bs.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 3649 Wahrzeichen.
+- Live-Test beim Heizwerk Bahnhof in Basel:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 21 von 22 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Solothurnerstrasse 18»; das Heizwerk erscheint live als roter Backsteinbau hinter den Kaminen.
+
 ## Fassaden aus Wikidata-Objekten, zwölfte Runde: Basel (15.12.2026)
 
 Gleiches Verfahren wie in den Runden davor. In Basel sind die Altstadthäuser um Marktplatz, Freie Strasse, Gerbergasse, Münsterplatz, Nadelberg und St. Alban-Vorstadt sowie viele Wohnhäuser, Villen und Siedlungen der Aussenquartiere einzeln mit Bild erfasst.

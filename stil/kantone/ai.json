@@ -927,6 +927,31 @@
    "notiz": "Kapuzinerinnenkloster St. Ottilia, Innerrhoder Enklave in Walzenhausen AR: grosser viergeschossiger Konventbau weiss verputzt, viele Fenster, braunrotes Ziegeldach mit Lukarnen (Koordinate GWR EGID 9018175, 10 m neben Wikidata Q1346202)",
    "foto": "https://commons.wikimedia.org/wiki/File:Kloster_Grimmenstein_von_Süden.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Alte Weissbadstrasse 2",
+   "lat": 47.330235,
+   "lon": 9.410739,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3527",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Haus Tschölis, dunkelbraunes Holz auf weissem Sockel (Wikidata-Objekt Q29581974 «Haus Tschölis» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Tsch%C3%B6lis_Appenzell_P1030801.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weissbadstrasse 43",
+   "lat": 47.328285,
+   "lon": 9.413994,
+   "fassade": "holz_dunkel",
+   "wand": "#7a5236",
+   "laeden": "#2f6a4a",
+   "dach": null,
+   "notiz": "Heidenhaus, braunes Holz, grüne Läden (Wikidata-Objekt Q29650389 «Heidenhaus, Grubenmann, früher Baumanns Heimat» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Heidenhaus_Weissbadstrasse_43_Appenzell_P1030798.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

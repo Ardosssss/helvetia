@@ -1210,6 +1210,112 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, fünfzehnte Runde, Teil 1: Kantonshauptorte (15.12.2026)
+
+Gleiches Verfahren wie in den Runden davor, jetzt für die Kantonshauptorte, die bisher keine Wikidata-Runde hatten. Die kleinen Orte habe ich selbst abgelesen, ohne Hilfsagenten.
+
+| Ort | Objekte | freies Bild | Adresse bestätigt | Kandidaten | eingetragen |
+|---|---|---|---|---|---|
+| Liestal | 25 | 17 | 15 | 4 | 4 |
+| Delémont | 24 | 11 | 5 | 1 | 1 |
+| Altdorf | 45 | 38 | 30 | 17 | 11 |
+| Schwyz | 52 | 47 | 38 | 20 | 15 |
+| Sarnen | 14 | 8 | 6 | 0 | 0 |
+| Stans | 14 | 6 | 4 | 1 | 1 |
+| Glarus | 18 | 9 | 8 | 1 | 1 |
+| Herisau | 55 | 52 | 49 | 39 | 34 |
+| Appenzell | 27 | 23 | 22 | 3 | 2 |
+| Beromünster | 11 | 4 | 4 | 0 | 0 |
+
+- **Kandidaten:** Objekte auf einem Spielhaus mit höchstens zwei GWR-Gebäuden, nicht bei einer Kirche, ohne Namensfilter-Treffer. Doppelte Einträge (gleiches Objekt, gleiches Spielhaus) sind schon vor dem Herunterladen entfernt.
+- **Weggelassen beim Ablesen:**
+  - Altdorf: Getreidesilo (kein Foto geliefert), Sackmagazin (Luftbild), Fabrik Dätwyler (Ausschnitt mit Baugerüst), Haus Dr. Hirzel (hinter Bäumen), Kapuzinerinnenkloster St. Karl, Personalhaus der Draht- und Gummiwerke (unklar, ob das Foto diesen Bau zeigt).
+  - Schwyz: Dominikanerinnenkloster (Kirchenfront), Hettlingerhäuser (zwei Häuser im Bild), Haus Alte Post (unklar, welches Haus gemeint ist), Mittleres Feldli (zu weit weg), Kapelle Büeler.
+  - Herisau: Figurentheater-Museum (zwei Häuser), Schmiedgasse 56 (Häuserzeile), Schmiedgasse 62 (zwei verschiedene Bauteile), Bachstrasse 15 und 17 (unklar, welche Doppelhaus-Hälfte gemeint ist).
+  - Appenzell: Brauerei Locher (das Foto zeigt Bierflaschen).
+- **Fassadenarten:** Getäferte Appenzeller Häuser mit Fensterreihen sind als `schindel` mit ihrer gestrichenen Farbe eingetragen, die braunen Strickbauten als `holz_dunkel`.
+- **Namen:** 23 ältere Berner Einträge trugen Postleitzahl und Ort im Namen, z. B. «Birchi 1 3047 Bremgarten». Sie heissen jetzt «Birchi 1, Bremgarten». Geändert ist nur das Namensfeld.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 69 neue Einträge in den Kantonsdateien BL, JU, UR, SZ, NW, GL, AR und AI.
+  - Landesweit sind es jetzt 4199 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 69 neu, 23 umbenannt, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 %.
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Haus Huon in Altdorf, Bachstrasse 21 in Herisau, Haus zum Bären in Schwyz): 0 Seitenfehler. Die Schilder nennen jetzt die neuen Häuser.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Rheinstrasse 28 (Liestal) | Berrigut ([Q29678744](https://www.wikidata.org/wiki/Q29678744)) | putz, Wand #e8e7e1, Läden #8e9ba6 | [Foto](https://commons.wikimedia.org/wiki/File:Berrigut-Liestal-01.jpg) · Port(u*o)s · CC BY-SA 3.0 · 2015 |
+| Feldsägeweg 7 (Liestal) | Feldmühle ([Q29678801](https://www.wikidata.org/wiki/Q29678801)) | putz, Wand #eeece4, Läden #3b5a40 | [Foto](https://commons.wikimedia.org/wiki/File:Feldm%C3%BChle-Liestal-04.jpg) · Port(u*o)s · CC BY-SA 3.0 · 2015 |
+| Widmannstrasse 5 (Liestal) | Rotacker Schulhaus ([Q29678961](https://www.wikidata.org/wiki/Q29678961)) | putz, Wand #e9e0cd, Läden #7b402d, Sockel #d9d3c6 | [Foto](https://commons.wikimedia.org/wiki/File:Rotacker-Schulhaus-1919-Wilhelm-Brodtbeck-Haupteingang.jpg) · Port(u*o)s · CC BY-SA 3.0 · 2015 |
+| Kreuzbodenweg 2 (Liestal) | Villa Scholer ([Q29679042](https://www.wikidata.org/wiki/Q29679042)) | putz, Wand #eeede9, Läden #8b9090 | [Foto](https://commons.wikimedia.org/wiki/File:Villa-Scholer-1838-Strasse-02.jpg) · Port(u*o)s · CC BY-SA 3.0 · 2015 |
+| Rue de l'Hôpital 52 (Delémont) | Altersheim (ehemaliges Ursulinenkloster) ([Q29785392](https://www.wikidata.org/wiki/Q29785392)) | putz, Wand #ede9db, Läden #6f7363, Sockel #d8cfae | [Foto](https://commons.wikimedia.org/wiki/File:Couvent_des_Ursulines.jpg) · Pelerin · CC BY-SA 3.0 · 2011 |
+| Herrengasse 10 (Altdorf) | Crivellihaus ([Q29890217](https://www.wikidata.org/wiki/Q29890217)) | putz, Wand #e9d8a2, Läden #b9b9b2 | [Foto](https://commons.wikimedia.org/wiki/File:Crivelli_Epp_West.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Gotthardstrasse 3 (Altdorf) | Haus Dr. F. Schmid ([Q29890225](https://www.wikidata.org/wiki/Q29890225)) | putz, Wand #e3d9a9, Läden #3f5e3d | [Foto](https://commons.wikimedia.org/wiki/File:Isenm%C3%A4nnisches_Haus_Nord.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Attinghauserstrasse 37 (Altdorf) | Haus Huon ([Q29890228](https://www.wikidata.org/wiki/Q29890228)) | putz, Wand #daa498, Läden #a7b5a3 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Huon_Altdorf.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Gotthardstrasse 14 (Altdorf) | Haus in der Stoffelmatte ([Q29890230](https://www.wikidata.org/wiki/Q29890230)) | putz, Wand #ecebe6, Läden #7d9a5b | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Schmid_Stoffelmatte_S%C3%BCd.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Gotthardstrasse 9 (Altdorf) | Haus Lusser ([Q29890231](https://www.wikidata.org/wiki/Q29890231)) | putz, Wand #eeeee9, Läden #3d5b41 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Schmid_Lusser_Sued.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Gemeindehausplatz 1 (Altdorf) | Haus Martin Gamma mit Oekonomiegebäude ([Q29890233](https://www.wikidata.org/wiki/Q29890233)) | putz, Wand #ead4c4, Läden #ece9e3 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Gamma_Ost.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Vogelsanggasse 18 (Altdorf) | Haus oberer Vogelsang (mit Baumbestand) ([Q29890235](https://www.wikidata.org/wiki/Q29890235)) | putz, Wand #e2d99c, Läden #6d9a4f | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Muheim_im_Vogelsang.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Kapuzinerweg 24 (Altdorf) | Haus Waldegg mit Baumbestand ([Q29890238](https://www.wikidata.org/wiki/Q29890238)) | putz, Wand #e7e5dd, Läden #c9c9c3 | [Foto](https://commons.wikimedia.org/wiki/File:Altdorf_Waldegg.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Gotthardstrasse 2 (Altdorf) | Haus Walker-Kesselbach ([Q29890241](https://www.wikidata.org/wiki/Q29890241)) | putz, Wand #d99b7c, Läden #6f6548 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Muheim_Walker-Kesselbach.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Winterberg 1 (Altdorf) | Haus Winterberg ([Q29890242](https://www.wikidata.org/wiki/Q29890242)) | putz, Wand #e4e3dd, Läden #b6b7b1 | [Foto](https://commons.wikimedia.org/wiki/File:Winterberg_Muheim_Suedost.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Bahnhofstrasse 9 (Altdorf) | Postgebäude ([Q29890266](https://www.wikidata.org/wiki/Q29890266)) | gruenderzeit, Wand #d4a24b, Sockel #b5b3ad | [Foto](https://commons.wikimedia.org/wiki/File:Post_Altdorf_Nordfassade.JPG) · Kaelingisler2 · CC BY-SA 3.0 · 2015 |
+| Bahnhofstrasse 3 (Schwyz) | Schwyzer Kantonalbank ([Q2257957](https://www.wikidata.org/wiki/Q2257957)) | buero, Wand #adaca8 | [Foto](https://commons.wikimedia.org/wiki/File:Schwyzer_Kantonalbank_in_Schwyz.jpg) · EconAmbiente · CC BY-SA 4.0 · 2022 |
+| Herrengasse 7 (Schwyz) | Haus ([Q29881900](https://www.wikidata.org/wiki/Q29881900)) | putz, Wand #ebe9e3 | [Foto](https://commons.wikimedia.org/wiki/File:Herrengasse_7_%26_9_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Hauptplatz 5 (Schwyz) | Haus (1656) ([Q29881904](https://www.wikidata.org/wiki/Q29881904)) | putz, Wand #efeee9, Läden #6f8d88 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptplatz_5_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 12 (Schwyz) | Haus (Bären) ([Q29881912](https://www.wikidata.org/wiki/Q29881912)) | bemalt, Wand #ecdca2, Läden #5a7ea6 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_%22zum_B%C3%A4ren%22_(Schwyz,_2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Schützenstrasse 36 (Schwyz) | Haus (Brüöl) ([Q29881917](https://www.wikidata.org/wiki/Q29881917)) | putz, Wand #efefea, Läden #b9bdb6 | [Foto](https://commons.wikimedia.org/wiki/File:Schwyz_Br%C3%BC%C3%B6l.jpg) · Paebi · CC BY-SA 4.0 · 2016 |
+| Rickenbachstrasse 1 (Schwyz) | Haus (Hotel Drei Könige) ([Q29881925](https://www.wikidata.org/wiki/Q29881925)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:%22Drei_K%C3%B6nigen%22,_Rickenbachstrasse_1_in_Schwyz_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Strehlgasse 11 (Schwyz) | Haus (Hotel Hediger) ([Q29881927](https://www.wikidata.org/wiki/Q29881927)) | hotel, Wand #eeeeec, Läden #c3c4c1 | [Foto](https://commons.wikimedia.org/wiki/File:Stehlgasse_11_(Notariat)_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Archivgasse 12 (Schwyz) | Haus (Metzghofstatt) ([Q29881935](https://www.wikidata.org/wiki/Q29881935)) | putz, Wand #eeede8, Läden #3f7a4a | [Foto](https://commons.wikimedia.org/wiki/File:Archivgasse_12_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Strehlgasse 4 (Schwyz) | Haus (Metzghofstatt, altes Notariat) ([Q29881936](https://www.wikidata.org/wiki/Q29881936)) | putz, Wand #dfd4bd, Läden #b2aea3 | [Foto](https://commons.wikimedia.org/wiki/File:Strehlgasse_4_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Theodosiusweg 13 (Schwyz) | Oberes Feldli (Schornohaus) ([Q29881940](https://www.wikidata.org/wiki/Q29881940)) | putz, Wand #f0efea, Läden #6f9a5a | [Foto](https://commons.wikimedia.org/wiki/File:Theodosiusweg_13_%22Schornohaus%22_in_Schwyz_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 56 (Schwyz) | Haus (Palais Kyd / Kappelmatt) ([Q29881943](https://www.wikidata.org/wiki/Q29881943)) | putz, Wand #e8dfcf | [Foto](https://commons.wikimedia.org/wiki/File:Herrengasse_56_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 17 (Schwyz) | Haus (Spittel) ([Q29881951](https://www.wikidata.org/wiki/Q29881951)) | putz, Wand #ebebe7, Läden #3d6e42 | [Foto](https://commons.wikimedia.org/wiki/File:Spittel,_Herrengasse_17_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Kollegiumstrasse 5 (Schwyz) | Haus (Unteres Feldli) ([Q29881953](https://www.wikidata.org/wiki/Q29881953)) | putz, Wand #efeeea, Läden #6f9f86 | [Foto](https://commons.wikimedia.org/wiki/File:Kollegiumstrasse_5_in_Schwyz_82022)-2.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 37 (Schwyz) | Schulhaus ([Q29881989](https://www.wikidata.org/wiki/Q29881989)) | gruenderzeit, Wand #e7e0c8, Sockel #b8b6b0 | [Foto](https://commons.wikimedia.org/wiki/File:Schulhaus_Herrengasse_37_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Hauptplatz 3 (Schwyz) | Hotel Wysses Rössli ([Q132299328](https://www.wikidata.org/wiki/Q132299328)) | hotel, Wand #ece6d8, Läden #8e8e86 | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_%22Wysses_R%C3%B6ssli%22,_Hauptplatz_3_in_Schwyz_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Rathausplatz 1 (Stans) | Rathaus ([Q29523478](https://www.wikidata.org/wiki/Q29523478)) | putz, Wand #eeede9 | [Foto](https://commons.wikimedia.org/wiki/File:Stans_rathaus_2_thm.JPG) · Scoutboy · CC BY 3.0 · 2011 |
+| Zaunplatz 36 (Glarus) | Zaunschulhaus ([Q29712616](https://www.wikidata.org/wiki/Q29712616)) | putz, Wand #ece9e0, Läden #8c6d45 | [Foto](https://commons.wikimedia.org/wiki/File:Zaunschulhaus,_Glarus.JPG) · YHH1029 · CC BY-SA 3.0 · 2014 |
+| Oberdorfstrasse 2 (Herisau) | Altes Pfarrhaus ([Q122938626](https://www.wikidata.org/wiki/Q122938626)) | putz, Wand #efeeea, Läden #a3392f, Sockel #c2c0b8 | [Foto](https://commons.wikimedia.org/wiki/File:Oberdorfstrasse_2_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Oberdorfstrasse 4b (Herisau) | Haus ([Q130646831](https://www.wikidata.org/wiki/Q130646831)) | putz, Wand #e3e2dc, Läden #2f4a3a | [Foto](https://commons.wikimedia.org/wiki/File:Herisau_Oberdorfstrasse_4b_01.jpg) · ZivilschutzKGSAR · CC BY-SA 4.0 · 2022 |
+| Kasernenstrasse 17 (Herisau) | Haus ([Q130647150](https://www.wikidata.org/wiki/Q130647150)) | putz, Wand #edece6, Läden #8fae8a | [Foto](https://commons.wikimedia.org/wiki/File:Kasernenstrasse_17_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 2 (Herisau) | Haus ([Q130647306](https://www.wikidata.org/wiki/Q130647306)) | putz, Wand #eeeeea, Läden #9ea58c | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_2_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 5 (Herisau) | Haus ([Q130647626](https://www.wikidata.org/wiki/Q130647626)) | schindel, Wand #e9e9e6, Läden #2e5a43 | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_5_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 10 (Herisau) | Postgebäude ([Q130681869](https://www.wikidata.org/wiki/Q130681869)) | gruenderzeit, Wand #eeeeea, Sockel #8f8e8a | [Foto](https://commons.wikimedia.org/wiki/File:Postgeb%C3%A4ude_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 12 (Herisau) | Schulhaus Zentrum Werken ([Q130705642](https://www.wikidata.org/wiki/Q130705642)) | putz, Wand #e3dccb, Läden #6d5c3a | [Foto](https://commons.wikimedia.org/wiki/File:Poststrasse_12_(Zentrum_Werken)_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 15 (Herisau) | Schulhaus Emdwiese ([Q130706048](https://www.wikidata.org/wiki/Q130706048)) | putz, Wand #e8e2cf, Läden #2f7a45 | [Foto](https://commons.wikimedia.org/wiki/File:Ehem._Schulhaus_Emdwiese_(Grundbuchamt).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 14 (Herisau) | Pfarrhaus Friedeck ([Q130706739](https://www.wikidata.org/wiki/Q130706739)) | putz, Wand #d7d6d0, Läden #3d6e6a | [Foto](https://commons.wikimedia.org/wiki/File:Poststrasse_14_(Friedeck)_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 19 (Herisau) | Haus ([Q130707103](https://www.wikidata.org/wiki/Q130707103)) | putz, Wand #e29f8b | [Foto](https://commons.wikimedia.org/wiki/File:Poststrasse_19_(%22Wyburg%22)_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Poststrasse 22 (Herisau) | Fabrikantenhaus ([Q130709706](https://www.wikidata.org/wiki/Q130709706)) | schindel, Wand #dad8d0, Läden #8db39a | [Foto](https://commons.wikimedia.org/wiki/File:Poststrasse_22_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Schmiedgasse 48 (Herisau) | Mansardwalmdachhaus ([Q130709864](https://www.wikidata.org/wiki/Q130709864)) | schindel, Wand #efefeb, Läden #2f7a3f | [Foto](https://commons.wikimedia.org/wiki/File:Schmiedgasse_48_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Schmiedgasse 54 (Herisau) | Giebelhaus ([Q130710084](https://www.wikidata.org/wiki/Q130710084)) | schindel, Wand #ebebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Schmiedgasse_54_in_Herisau_AR_(2019).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Gossauerstrasse 17 (Herisau) | Haus ([Q130719903](https://www.wikidata.org/wiki/Q130719903)) | schindel, Wand #e8e6df, Läden #b0533f | [Foto](https://commons.wikimedia.org/wiki/File:Gossauerstrasse_17_(Speiserestaurant_%22zur_Harmonie%22)_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Mühlebühl 20 (Herisau) | Haus ([Q130720085](https://www.wikidata.org/wiki/Q130720085)) | putz, Wand #efefec | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChleb%C3%BChl_20_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Mühlebühl 24 (Herisau) | Haus ([Q130720187](https://www.wikidata.org/wiki/Q130720187)) | putz, Wand #f0f0ee, Läden #3f78ae | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChleb%C3%BChl_24_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 1 (Herisau) | Fachwerkhaus ([Q130721613](https://www.wikidata.org/wiki/Q130721613)) | riegel, Wand #e6e8e6, Läden #4f7c7e | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_1_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 7 (Herisau) | Haus ([Q130725510](https://www.wikidata.org/wiki/Q130725510)) | putz, Wand #d8e6dc | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_7_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 9 (Herisau) | Eckhaus ([Q130726176](https://www.wikidata.org/wiki/Q130726176)) | schindel, Wand #ece6b8, Läden #7b9ab3 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_9.jpg) · Brouwetter · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 13 (Herisau) | Haus ([Q130730511](https://www.wikidata.org/wiki/Q130730511)) | holz_dunkel, Wand #5a4232, Läden #b8312a | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_13.jpg) · Brouwetter · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 19 (Herisau) | Doppelhaus-Hälfte ([Q130731410](https://www.wikidata.org/wiki/Q130731410)) | holz_dunkel, Wand #5b3e2c | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_19_in_Herisau_AR_(cropped).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 21 (Herisau) | Doppelhaus-Hälfte ([Q130731624](https://www.wikidata.org/wiki/Q130731624)) | holz_dunkel, Wand #5a3f2d | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_21_in_Herisau_AR_(cropped).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 23 (Herisau) | Haus ([Q130731673](https://www.wikidata.org/wiki/Q130731673)) | holz_dunkel, Wand #6a4430 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_23_und_23a_in_Herisau_AR.jpg) · JoachimKohler-hb · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 25 (Herisau) | Wohnhaus ([Q130737210](https://www.wikidata.org/wiki/Q130737210)) | schindel, Wand #e9e9e6 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_25_in_Herisau_AR_(cropped).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 37 (Herisau) | Eckhaus ([Q130738001](https://www.wikidata.org/wiki/Q130738001)) | schindel, Wand #c8a7a1 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_37_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 10 (Herisau) | Haus am Bach ([Q130739106](https://www.wikidata.org/wiki/Q130739106)) | schindel, Wand #ecdca6, Läden #6f6a6e | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_10_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 6 (Herisau) | Haus Restaurant Taube ([Q130739526](https://www.wikidata.org/wiki/Q130739526)) | putz, Wand #ebe8e0, Läden #7a4a32 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_6_(Restaurant_Taube)_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Sonnenhof 1 (Herisau) | Fabrikantenbau ([Q130739943](https://www.wikidata.org/wiki/Q130739943)) | schindel, Wand #e7e6e1, Läden #4a4f50 | [Foto](https://commons.wikimedia.org/wiki/File:Sonnenhof_1_-_5_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 9 (Herisau) | Doppelhaus-Hälfte ([Q130740512](https://www.wikidata.org/wiki/Q130740512)) | schindel, Wand #dcdcd8 | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_9_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 11 (Herisau) | Doppelhaus-Hälfte ([Q130740803](https://www.wikidata.org/wiki/Q130740803)) | schindel, Wand #dcdcd8 | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_9_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 22 (Herisau) | Eckhaus ([Q130740834](https://www.wikidata.org/wiki/Q130740834)) | putz, Wand #eeeeec, Läden #2c6b55 | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_22_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Buchenstrasse 24 (Herisau) | Haus Restaurant Schmiedstube ([Q130740880](https://www.wikidata.org/wiki/Q130740880)) | schindel, Wand #e9e8e3, Läden #9b3a37 | [Foto](https://commons.wikimedia.org/wiki/File:Buchenstrasse_24_(Restaurant_Schmiedstube)_in_Herisau_AR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Ebnetstrasse 1 (Herisau) | Altersheim Ebnet ([Q130740946](https://www.wikidata.org/wiki/Q130740946)) | putz, Wand #ebebe8, Läden #b5b8b6 | [Foto](https://commons.wikimedia.org/wiki/File:Altersheim_Ebnet_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachstrasse 5 (Herisau) | Haus ([Q130746429](https://www.wikidata.org/wiki/Q130746429)) | putz, Wand #eeeeec, Läden #3c6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_5_in_Herisau.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Alte Weissbadstrasse 2 (Appenzell) | Haus Tschölis ([Q29581974](https://www.wikidata.org/wiki/Q29581974)) | holz_dunkel, Wand #4a3527, Sockel #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Tsch%C3%B6lis_Appenzell_P1030801.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Weissbadstrasse 43 (Appenzell) | Heidenhaus, Grubenmann, früher Baumanns Heimat ([Q29650389](https://www.wikidata.org/wiki/Q29650389)) | holz_dunkel, Wand #7a5236, Läden #2f6a4a | [Foto](https://commons.wikimedia.org/wiki/File:Heidenhaus_Weissbadstrasse_43_Appenzell_P1030798.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+
 ## Livegang 38 (15.12.2026)
 
 - Beide Live-Branches stehen auf d6ade1f: 136 Fassaden aus Wikidata-Objekten in Biel und 4 nachgeladene in Bern.

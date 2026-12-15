@@ -4721,7 +4721,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Sollrütistrasse 7c 3098 Schliern",
+   "name": "Sollrütistrasse 7c, Schliern",
    "lat": 46.910145,
    "lon": 7.416951,
    "fassade": "holz_dunkel",
@@ -4746,7 +4746,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Muhlernstrasse 230 3098 Schliern",
+   "name": "Muhlernstrasse 230, Schliern",
    "lat": 46.909687,
    "lon": 7.416117,
    "fassade": "holz_dunkel",
@@ -4868,7 +4868,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wohlei 4b 3033 Wohlen",
+   "name": "Wohlei 4b, Wohlen",
    "lat": 46.963329,
    "lon": 7.357286,
    "fassade": "holz_dunkel",
@@ -5849,7 +5849,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Pourtalèsstrasse 35 3074 Muri",
+   "name": "Pourtalèsstrasse 35, Muri",
    "lat": 46.928585,
    "lon": 7.482094,
    "fassade": "putz",
@@ -5873,7 +5873,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Vordermärchligenweg 32 3112 Allmendingen",
+   "name": "Vordermärchligenweg 32, Allmendingen",
    "lat": 46.918159,
    "lon": 7.508796,
    "fassade": "holz_hell",
@@ -5885,7 +5885,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Vordermärchligenweg 34 3112 Allmendingen",
+   "name": "Vordermärchligenweg 34, Allmendingen",
    "lat": 46.917583,
    "lon": 7.508099,
    "fassade": "riegel_dunkel",
@@ -7943,7 +7943,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Kalchackerstrasse 113 3047 Bremgarten",
+   "name": "Kalchackerstrasse 113, Bremgarten",
    "lat": 46.974655,
    "lon": 7.42424,
    "fassade": "holz_hell",
@@ -7955,7 +7955,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Kalchackerstrasse 104 3047 Bremgarten",
+   "name": "Kalchackerstrasse 104, Bremgarten",
    "lat": 46.974766,
    "lon": 7.424779,
    "fassade": "putz",
@@ -7967,7 +7967,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Ländlistrasse 104 3047 Bremgarten",
+   "name": "Ländlistrasse 104, Bremgarten",
    "lat": 46.974461,
    "lon": 7.428238,
    "fassade": "riegel_dunkel",
@@ -8004,7 +8004,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Herzwilstrasse 175 3172 Niederwangen",
+   "name": "Herzwilstrasse 175, Niederwangen",
    "lat": 46.9156,
    "lon": 7.380818,
    "fassade": "putz",
@@ -8028,7 +8028,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Feldackerstrasse 1 3173 Oberwangen",
+   "name": "Feldackerstrasse 1, Oberwangen",
    "lat": 46.914825,
    "lon": 7.360149,
    "fassade": "holz_dunkel",
@@ -8041,7 +8041,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Schwendistrasse 98 3172 Niederwangen",
+   "name": "Schwendistrasse 98, Niederwangen",
    "lat": 46.915268,
    "lon": 7.380146,
    "fassade": "holz_dunkel",
@@ -8053,7 +8053,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wangentalstrasse 199 3173 Oberwangen",
+   "name": "Wangentalstrasse 199, Oberwangen",
    "lat": 46.917709,
    "lon": 7.361835,
    "fassade": "holz_dunkel",
@@ -8066,7 +8066,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Kirchenrain 17 3173 Oberwangen",
+   "name": "Kirchenrain 17, Oberwangen",
    "lat": 46.915112,
    "lon": 7.361527,
    "fassade": "riegel_dunkel",
@@ -8078,7 +8078,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wangentalstrasse 219 3173 Oberwangen",
+   "name": "Wangentalstrasse 219, Oberwangen",
    "lat": 46.916397,
    "lon": 7.360795,
    "fassade": "riegel",
@@ -8090,7 +8090,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Feldackerstrasse 9 3173 Oberwangen",
+   "name": "Feldackerstrasse 9, Oberwangen",
    "lat": 46.914436,
    "lon": 7.360312,
    "fassade": "holz_dunkel",
@@ -8102,7 +8102,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Herzwilstrasse 242 3173 Oberwangen",
+   "name": "Herzwilstrasse 242, Oberwangen",
    "lat": 46.914753,
    "lon": 7.367342,
    "fassade": "holz_dunkel",
@@ -8114,7 +8114,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wangentalstrasse 227 3173 Oberwangen",
+   "name": "Wangentalstrasse 227, Oberwangen",
    "lat": 46.916191,
    "lon": 7.3607,
    "fassade": "holz_dunkel",
@@ -8126,7 +8126,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Wangentalstrasse 250 3173 Oberwangen",
+   "name": "Wangentalstrasse 250, Oberwangen",
    "lat": 46.914593,
    "lon": 7.360885,
    "fassade": "holz_dunkel",
@@ -8586,7 +8586,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Aeschenbrunnmattstrasse 6 3047 Bremgarten",
+   "name": "Aeschenbrunnmattstrasse 6, Bremgarten",
    "lat": 46.978016,
    "lon": 7.441469,
    "fassade": "riegel",
@@ -8598,7 +8598,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Kirchweg 2 3047 Bremgarten",
+   "name": "Kirchweg 2, Bremgarten",
    "lat": 46.977032,
    "lon": 7.444213,
    "fassade": "putz",
@@ -8611,7 +8611,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Chutzenstrasse 27 3047 Bremgarten",
+   "name": "Chutzenstrasse 27, Bremgarten",
    "lat": 46.978325,
    "lon": 7.435515,
    "fassade": "holz_dunkel",
@@ -10364,7 +10364,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Birchi 1 3047 Bremgarten",
+   "name": "Birchi 1, Bremgarten",
    "lat": 46.982124,
    "lon": 7.436182,
    "fassade": "putz",

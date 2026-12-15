@@ -1174,6 +1174,18 @@
    "notiz": "Ehemaliges Sustgebäude am Dorfplatz (KGS B): weiss verputzt mit grauen Ecklisenen, rot-weiss geflammte Läden (Nidwaldner Farben), Krüppelwalmdach mit Ründe. Koordinate: Kulturgüterliste Stansstad, liegt im OSM-Umriss «Sust» 19x27 m. Ort noch ohne Spielgebäude.",
    "foto": "https://commons.wikimedia.org/wiki/File:Sustgeb%C3%A4ude,_Stansstad_NW_20241105-jag9889.jpg",
    "sicherheit": "hoch"
+  },
+  {
+   "name": "Rathausplatz 1",
+   "lat": 46.956367,
+   "lon": 8.366357,
+   "fassade": "putz",
+   "wand": "#eeede9",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Rathaus, weiss, graue Steingewände (Wikidata-Objekt Q29523478 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Scoutboy, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stans_rathaus_2_thm.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

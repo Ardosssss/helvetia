@@ -986,6 +986,19 @@
    "notiz": "Freiberger Bauernhaus: lang, weiss getüncht, sehr flaches, weit heruntergezogenes graues Dach; KGS-Punkt",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_03539_0001.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Rue de l'Hôpital 52",
+   "lat": 47.36544,
+   "lon": 7.341756,
+   "fassade": "putz",
+   "wand": "#ede9db",
+   "laeden": "#6f7363",
+   "dach": null,
+   "sockel": "#d8cfae",
+   "notiz": "Altersheim (ehemaliges Ursulinenkloster), cremeweiss, graugrüne Läden, gelbliche Steingewände (Wikidata-Objekt Q29785392 «Altersheim (ehemaliges Ursulinenkloster)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pelerin, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Couvent_des_Ursulines.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

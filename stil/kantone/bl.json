@@ -1189,6 +1189,55 @@
    "notiz": "spätmittelalterliches Bauernhaus (Rickenbacherstrasse 16): grob verputzte Bruchsteinmauern in warmem Grau, kleine Fenster, mächtiges steiles Ziegeldach",
    "foto": "https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_01418_0002.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Rheinstrasse 28",
+   "lat": 47.487473,
+   "lon": 7.730276,
+   "fassade": "putz",
+   "wand": "#e8e7e1",
+   "laeden": "#8e9ba6",
+   "dach": null,
+   "notiz": "Berrigut, hellgrau-weiss, graublaue Läden (Wikidata-Objekt Q29678744 «Berrigut» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Port(u*o)s, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Berrigut-Liestal-01.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Feldsägeweg 7",
+   "lat": 47.488789,
+   "lon": 7.729956,
+   "fassade": "putz",
+   "wand": "#eeece4",
+   "laeden": "#3b5a40",
+   "dach": null,
+   "notiz": "Feldmühle, weiss, dunkelgrüne Läden (Wikidata-Objekt Q29678801 «Feldmühle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Port(u*o)s, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Feldm%C3%BChle-Liestal-04.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Widmannstrasse 5",
+   "lat": 47.483959,
+   "lon": 7.728373,
+   "fassade": "putz",
+   "wand": "#e9e0cd",
+   "laeden": "#7b402d",
+   "dach": null,
+   "sockel": "#d9d3c6",
+   "notiz": "Rotacker Schulhaus, cremeweiss, braune Läden, heller Steinsockel (Wikidata-Objekt Q29678961 «Rotacker Schulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Port(u*o)s, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rotacker-Schulhaus-1919-Wilhelm-Brodtbeck-Haupteingang.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kreuzbodenweg 2",
+   "lat": 47.488068,
+   "lon": 7.728456,
+   "fassade": "putz",
+   "wand": "#eeede9",
+   "laeden": "#8b9090",
+   "dach": null,
+   "notiz": "Villa Scholer, weiss, graue Läden (Wikidata-Objekt Q29679042 «Villa Scholer» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Port(u*o)s, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa-Scholer-1838-Strasse-02.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

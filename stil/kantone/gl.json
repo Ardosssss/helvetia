@@ -1233,6 +1233,18 @@
    "notiz": "Heimatstil-Fachwerkhaus: weisser Verputz mit dunkelgrauem Riegelwerk und Zierfachwerk im Giebel (Spiel zeichnet die Balken rotbraun)",
    "foto": "https://commons.wikimedia.org/wiki/File:St%C3%A4hlihaus,_Netstal.jpg",
    "sicherheit": "mittel"
+  },
+  {
+   "name": "Zaunplatz 36",
+   "lat": 47.037903,
+   "lon": 9.068513,
+   "fassade": "putz",
+   "wand": "#ece9e0",
+   "laeden": "#8c6d45",
+   "dach": null,
+   "notiz": "Zaunschulhaus, cremeweiss, braune Läden (Wikidata-Objekt Q29712616 «Zaunschulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: YHH1029, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zaunschulhaus,_Glarus.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1210,6 +1210,84 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 2: Aarberg und Lyss (15.12.2026)
+
+Gleiches Verfahren wie in Teil 1. Ein zweiter, langsamerer Download-Durchgang hat einen Teil der zurückgehaltenen Fotos nachgeholt: 7 in Aarberg, 9 in Lyss. Ein Hilfsagent hat die Bögen und Nachtragsbögen abgelesen.
+
+| Ort | Objekte | freies Bild | Adresse bestätigt | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|---|
+| Aarberg | 71 | 68 | 66 | 62 | 43 | 30 |
+| Lyss | 63 | 61 | 51 | 50 | 33 | 25 |
+
+- **Beim Ablesen weggelassen:** Kirchen und die Abdankungshalle Lyss; Stadtplatz 1 und Restaurant Jäger in Aarberg (tiefer Schatten oder starkes Abendlicht); Murtenstrasse 2 (verdeckt); Försterschule Lyss (kein Hauptmotiv).
+- **Von mir zurückgenommen:** Aarberg Stadtplatz 45 (drei Häuser im Bild); in Lyss vier Häuser mit wenig sichtbarer Wand, aus der Ferne oder mit unsicherer Fassadenart.
+- **Gleiche Spielhäuser:** Am Aarberger Stadtplatz bilden mehrere Häuser zusammen ein Spielhaus: 40–46, 9–13, 34/38 und 54/56. Dasselbe gilt für Bahnhofstrasse 1 und 1a. Eingetragen ist jeweils die tiefste Nummer.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 55 neue Einträge in der Berner Kantonsdatei.
+  - Landesweit sind es jetzt 4552 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber Teil 1: 55 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 %; höchstens 79 %.
+- **Sichtprüfung** (lokal, vorher und nachher, Stadtplatz 40 und Bahnhof in Aarberg, Hauptstrasse 8 in Lyss): 0 Seitenfehler. Die Schilder nennen die neuen Häuser.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Bahnhofstrasse 9 (Aarberg) | Bahnhof Aarberg ([Q5845568](https://www.wikidata.org/wiki/Q5845568)) | putz, Wand #e9a898, Sockel #bab5a2 | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhof_Aarberg_2020.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Kappelenstrasse 1 (Aarberg) | Liechtihaus ([Q19362460](https://www.wikidata.org/wiki/Q19362460)) | riegel, Wand #ebe8df, Läden #3b6347 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg,_Liechtihus2.jpg) · Ginkgo · CC BY 3.0 · 2011 |
+| Stadtplatz 37a (Aarberg) | Ehemaliges Transformatorenhaus (1920) ([Q105981993](https://www.wikidata.org/wiki/Q105981993)) | putz, Wand #cdc9bf | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Transformatorenhaus-1920.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 37 (Aarberg) | Feuerwehrmagazin (19. Jh.) ([Q105982082](https://www.wikidata.org/wiki/Q105982082)) | holz_hell, Wand #b0a79b | [Foto](https://commons.wikimedia.org/wiki/File:Altes_Feuerwehrmagazin.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 26 (Aarberg) | Rathaus (1817) ([Q114615615](https://www.wikidata.org/wiki/Q114615615)) | sandstein, Wand #cac3ae | [Foto](https://commons.wikimedia.org/wiki/File:Aarberger_Rathaus_von_1817.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Stadtplatz 4 (Aarberg) | Ehemaliges Spital ([Q114616177](https://www.wikidata.org/wiki/Q114616177)) | altstadt, Wand #e6d6c2, Läden #36507f | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-ehemaliges-Spital-1751.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Nidaustrasse 7 (Aarberg) | Sekundarschulhaus mit Turnhalle (1914/15) ([Q114616994](https://www.wikidata.org/wiki/Q114616994)) | putz, Wand #d8cfc0 | [Foto](https://commons.wikimedia.org/wiki/File:Primarschulhaus_Nidaustrasse_in_Aarberg.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Stadtplatz 12 (Aarberg) | Wohn- und Geschäftshaus (18. Jh.) ([Q126341786](https://www.wikidata.org/wiki/Q126341786)) | riegel, Wand #e9e9e5, Läden #2f6343 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-12.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 14 (Aarberg) | Wohn- und Geschäftshaus (1914) ([Q126341788](https://www.wikidata.org/wiki/Q126341788)) | altstadt_laeden, Wand #f3b07a, Läden #a8404a, Sockel #c4bea9 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-14.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 16 (Aarberg) | Wohn- und Geschäftshaus (um 1800) ([Q126341790](https://www.wikidata.org/wiki/Q126341790)) | altstadt_laeden, Wand #eeeff0, Läden #6385b0, Sockel #cdbfa8 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-16.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 25 (Aarberg) | Wohn- und Geschäftshaus (18. Jh.). ([Q126341800](https://www.wikidata.org/wiki/Q126341800)) | altstadt_laeden, Wand #ebe5dc, Läden #4672a0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-25.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 30 (Aarberg) | Wohn- und Geschäftshaus (1830) ([Q126341809](https://www.wikidata.org/wiki/Q126341809)) | sandstein, Wand #c6b99e, Läden #ece9dc | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 34 (Aarberg) | Wohn- / Geschäftshaus (frühes 19. Jh.) ([Q126341815](https://www.wikidata.org/wiki/Q126341815)) | altstadt_laeden, Wand #e8e9ea, Läden #7393c0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-38-1858.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 40 (Aarberg) | Wohn- und Geschäftshaus (1858). ([Q126341821](https://www.wikidata.org/wiki/Q126341821)) | altstadt_laeden, Wand #ddcdb0, Läden #b8452f | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-40.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 5 (Aarberg) | Wohn- und Gewerbehaus (1783) ([Q126341830](https://www.wikidata.org/wiki/Q126341830)) | altstadt_laeden, Wand #e6e3de, Läden #4d7a8a | [Foto](https://commons.wikimedia.org/wiki/File:Stadtplatz_5_in_Aarberg_BE_(cropped1).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Stadtplatz 54 (Aarberg) | Wohn- und Geschäftshaus (18./19. Jh.) ([Q126341838](https://www.wikidata.org/wiki/Q126341838)) | altstadt_laeden, Wand #f0efed, Läden #5f8580 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-54-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 9 (Aarberg) | Wohn- und Geschäftshaus (1913/14) ([Q126341846](https://www.wikidata.org/wiki/Q126341846)) | altstadt_laeden, Wand #efe2cc, Läden #52646e | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-9.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Bielstrasse 12 (Aarberg) | Ehemaliges Armenhaus (1792) ([Q126342097](https://www.wikidata.org/wiki/Q126342097)) | riegel, Wand #eef0f1, Läden #1f4a3e | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Armenhaus_Aarberg.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Lyssstrasse 12 (Aarberg) | Ehemaliges Bauernhaus (1801) ([Q126342099](https://www.wikidata.org/wiki/Q126342099)) | holz_dunkel, Wand #94643f | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Lyssstrasse-12-1801.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 29 (Aarberg) | Ehemaliges Stadthaus des Klosters Frienisberg (um 1200) ([Q126342105](https://www.wikidata.org/wiki/Q126342105)) | hotel, Wand #ecebe5, Läden #93b884 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg_-_Gasthaus_Krone_Hotel_Couronne.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Stadtplatz 47 (Aarberg) | Ehemaliges Zollhaus (1745) ([Q126342107](https://www.wikidata.org/wiki/Q126342107)) | altstadt, Wand #d6d2c9, Läden #2e4a3e | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-47.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 2 (Aarberg) | Gasthof Falken (1780) ([Q126342109](https://www.wikidata.org/wiki/Q126342109)) | hotel, Wand #ebe4d8, Läden #4c8454 | [Foto](https://commons.wikimedia.org/wiki/File:Gasthof_Falken_Aarberg.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Lyssstrasse 4 (Aarberg) | Gasthof zum Kreuz (1791) ([Q126342111](https://www.wikidata.org/wiki/Q126342111)) | hotel, Wand #ede4d0, Läden #2b6450 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Kreuz-1791.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 20 (Aarberg) | Restaurant Schwanen (um 1800) ([Q126342128](https://www.wikidata.org/wiki/Q126342128)) | altstadt_laeden, Wand #f1f1ef, Läden #2e8a6c | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Schwanen-20.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Stadtplatz 62 (Aarberg) | Restaurant zur Brücke (1779) ([Q126342130](https://www.wikidata.org/wiki/Q126342130)) | altstadt, Wand #ecebe9, Läden #b5373a | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_zur_Br%C3%BCcke_in_Aarberg_BE_(2018)_(cropped).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Aareweg 6 (Aarberg) | Wohn- und Gewerbehaus (um 1910) ([Q126342139](https://www.wikidata.org/wiki/Q126342139)) | riegel, Wand #f4f1e8, Läden #a2b48e | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Aareweg-6-1910.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2018 |
+| Murtenstrasse 11 (Aarberg) | Wohn- und Geschäftshaus (1895) ([Q126342141](https://www.wikidata.org/wiki/Q126342141)) | gruenderzeit, Wand #d8d6cb, Läden #2f7048, Sockel #979892 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Murtenstrasse-1895.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Murtenstrasse 15 (Aarberg) | Wohnhaus (1905) ([Q126342146](https://www.wikidata.org/wiki/Q126342146)) | putz, Wand #f1f1ef, Läden #24463a | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Murtenstrasse-15.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Bahnhofstrasse 1 (Aarberg) (Aarberg) | Wohnstock (um 1800) ([Q126342148](https://www.wikidata.org/wiki/Q126342148)) | putz, Wand #dfe0de, Läden #959ba0 | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Bahnhofstrasse1-1800.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Radelfingenstrasse 5 (Aarberg) | Wohnstock (1842 / 1856) ([Q126342152](https://www.wikidata.org/wiki/Q126342152)) | putz, Wand #eeefee, Läden #20585a | [Foto](https://commons.wikimedia.org/wiki/File:Aarberg-Radelfingenstrasse-5-1820.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Herrengasse 4 (Lyss) (Lyss) | Sieberhaus ([Q109361143](https://www.wikidata.org/wiki/Q109361143)) | riegel, Wand #d8c38f, Läden #6b3630 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Herrengasse-12.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Herrengasse 10 (Lyss) | Altes Schulhaus ([Q112675603](https://www.wikidata.org/wiki/Q112675603)) | riegel, Wand #ebe9e1 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Herrengasse-Schule-9.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Hauptstrasse 3 (Lyss) | Wohn- und Geschäftshaus (1902) ([Q112679008](https://www.wikidata.org/wiki/Q112679008)) | gruenderzeit, Wand #d6cab0, Läden #3b4a40 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Hirschenplatz-8.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Hauptstrasse 3a (Lyss) | Remise ([Q112761991](https://www.wikidata.org/wiki/Q112761991)) | scheune, Wand #6b4530, Sockel #c6bba8 | [Foto](https://commons.wikimedia.org/wiki/File:2020-Hauptstrasse-Remise-Bornhaus.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Bernstrasse 14 (Lyss) | Ehemalige Mittlere Mühle ([Q112762049](https://www.wikidata.org/wiki/Q112762049)) | putz, Wand #e3d8b8, Läden #4a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:2020-mittlere-Muehle.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Mühleplatz 8 (Lyss) | Ehemalige Untere Mühle und angebautes Wohnhaus ([Q112765343](https://www.wikidata.org/wiki/Q112765343)) | putz, Wand #eeeeeb | [Foto](https://commons.wikimedia.org/wiki/File:Lyss-Alte-Muehle.jpg) · Roland Zumbuehl · CC BY 3.0 · 2013 |
+| Hauptstrasse 8 (Lyss) | Wohn- und Geschäftshaus (um 1895) ([Q112784343](https://www.wikidata.org/wiki/Q112784343)) | gruenderzeit, Wand #e9e5df, Läden #8c7462, Sockel #d3bda2 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Hauptstrasse-10.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Bielstrasse 27 (Lyss) | Cinema ([Q112798413](https://www.wikidata.org/wiki/Q112798413)) | putz, Wand #aeaaa2 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Bielstrasse-56.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Fabrikstrasse 14 (Lyss) | Fabrikantenvilla Roth (1926) ([Q112805550](https://www.wikidata.org/wiki/Q112805550)) | putz, Wand #d6d7d3, Läden #5b5f5c | [Foto](https://commons.wikimedia.org/wiki/File:2014-Fabrikstrasse-Roth.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Walkeweg 6 (Lyss) | Ehemalige Fabrikantenvilla Arni ([Q112805928](https://www.wikidata.org/wiki/Q112805928)) | putz, Wand #efefe9, Läden #3c6444 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Walkeweg.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Stegmattweg 17 (Lyss) | Sekundarschulhaus ([Q112817437](https://www.wikidata.org/wiki/Q112817437)) | modern, Wand #c9c3b4 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Stegmattschulhaus-Sek.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Bielstrasse 53 (Lyss) | Gasthaus-Restaurant "Sonne" ([Q112831982](https://www.wikidata.org/wiki/Q112831982)) | hotel, Wand #ece8de, Läden #2e6a3c | [Foto](https://commons.wikimedia.org/wiki/File:2014-Restaurant-Sonne.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Herrengasse 20 (Lyss) | Wohn- und Geschäftshaus (1906) ([Q112832677](https://www.wikidata.org/wiki/Q112832677)) | riegel, Wand #ebebea, Läden #2b4a40 | [Foto](https://commons.wikimedia.org/wiki/File:2016-3-Herrengasse.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2016 |
+| Herrengasse 40 (Lyss) | Stöckli (1820) ([Q112847721](https://www.wikidata.org/wiki/Q112847721)) | schindel, Wand #dcd3ab | [Foto](https://commons.wikimedia.org/wiki/File:2017-Herrengasse-St%C3%B6ckli.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2017 |
+| Hirschenplatz 2 (Lyss) | Hotel Hirschen ([Q112848559](https://www.wikidata.org/wiki/Q112848559)) | hotel, Wand #ededea, Läden #7c2f2f | [Foto](https://commons.wikimedia.org/wiki/File:Lyss-Hirschenplatz.jpg) · Roland Zumbuehl · CC BY 3.0 · 2013 |
+| Herrengasse 25 (Lyss) | Ehemaliges Wohn- und Gewerbehaus / heute Wohnhaus ([Q112849146](https://www.wikidata.org/wiki/Q112849146)) | riegel, Wand #f0eee8 | [Foto](https://commons.wikimedia.org/wiki/File:2014-Herrengasse-W%C3%BCthrich.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Bürenstrasse 14 (Lyss) | Fabrikantenvilla ([Q112850737](https://www.wikidata.org/wiki/Q112850737)) | putz, Wand #dfab8c, Läden #4f6fae | [Foto](https://commons.wikimedia.org/wiki/File:2014-Buerenstrasse-Villa.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Beundengasse 24 (Lyss) | Wohnanlage ([Q112852931](https://www.wikidata.org/wiki/Q112852931)) | wohnblock, Wand #cfcfcd | [Foto](https://commons.wikimedia.org/wiki/File:2014-Westring.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Fluhrain 5 (Lyss) | Villa Spang ([Q112864002](https://www.wikidata.org/wiki/Q112864002)) | backstein, Wand #a5604a | [Foto](https://commons.wikimedia.org/wiki/File:2020-Lyss-Fluhrain-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Bernstrasse 14a (Lyss) | Scheune ([Q112865929](https://www.wikidata.org/wiki/Q112865929)) | scheune, Wand #5a4840 | [Foto](https://commons.wikimedia.org/wiki/File:2020-mittlere-Muehle-Scheune.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Bernstrasse 24 (Lyss) | Ehemaliges Bauernhaus (um 1860) ([Q112868535](https://www.wikidata.org/wiki/Q112868535)) | riegel, Wand #e6e3dc, Läden #6a4a44 | [Foto](https://commons.wikimedia.org/wiki/File:Bernstrasse-24.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2014 |
+| Hohfuhrenweg 12 (Lyss) | Villa Feldmann (1960) ([Q124963312](https://www.wikidata.org/wiki/Q124963312)) | modern, Wand #604c40 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Feldmann_(Hohfuhrenweg_12,_Lyss)_20251101_9562.jpg) · AnBuKu · CC BY-SA 4.0 · 2025 |
+| Steinweg 30 (Lyss) | Betriebsgebäude (1924) ([Q126371284](https://www.wikidata.org/wiki/Q126371284)) | holz_dunkel, Wand #87705f | [Foto](https://commons.wikimedia.org/wiki/File:Steinweg_30_25.5.2024.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2024 |
+| Steinweg 30a (Lyss) | Materialschuppen (1890) ([Q126373256](https://www.wikidata.org/wiki/Q126373256)) | holz_dunkel, Wand #776e63 | [Foto](https://commons.wikimedia.org/wiki/File:Steinweg_30a.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2024 |
+| Steinweg 30c (Lyss) | Lokomotivremise (1880) ([Q126373449](https://www.wikidata.org/wiki/Q126373449)) | holz_hell, Wand #968a7b | [Foto](https://commons.wikimedia.org/wiki/File:Steinweg_30c.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2024 |
+
 ## Livegang 40 (15.12.2026)
 
 - Beide Live-Branches stehen auf 5b0d297: Runde 16 Teil 1 mit 141 Fassaden aus Wikidata-Objekten in 16 Orten.

@@ -1218,7 +1218,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Von mir zurückgenommen:**
   - Gerbergasse 17, 21, 23 und 29: Wie in der vierzehnten Runde passen die Hausnummern der Gerbergasse nicht sicher zu den Wikidata-Adressen.
   - Obergasse 11 («Zwei Wohnhäuser», nur eines im Bild), Burggasse 6 (vielleicht Hofansicht), Strandbad Nidau (Material unklar).
-- **Schon eingetragen:** Vier Objekte haben schon einen Eintrag über ihre zweite Adresse und sind übersprungen: Unterer Quai 29, Burggasse 17, General-Dufour-Strasse 13 und Solothurnstrasse 1.
+- **Schon eingetragen:** Sieben Objekte sind übersprungen, weil sie schon einen Eintrag haben, meist über ihre zweite Adresse: Obergässli 4, Untergasse 22, Unterer Quai 27 und 29, Burggasse 17, General-Dufour-Strasse 13 und Solothurnstrasse 1. Marktgasse 18 kam doppelt vor (zwei Adressen, ein Haus).
 - **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
 - **Ergebnis:** 5 neue Einträge in der Berner Kantonsdatei; landesweit 4576 Wahrzeichen; 5 neu, 0 geändert, 0 entfallen; keine Überlappung über 80 %.
 

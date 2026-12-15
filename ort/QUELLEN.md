@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 40 (15.12.2026)
+
+- Beide Live-Branches stehen auf 5b0d297: Runde 16 Teil 1 mit 141 Fassaden aus Wikidata-Objekten in 16 Orten.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 4497 Wahrzeichen.
+- Live-Test in Zofingen beim Gemeindeschulhaus (General-Guisan-Strasse 14):
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 13 von 14 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «General-Guisan-Strasse 14»; das Schulhaus erscheint live hellgrau.
+
 ## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 1: 16 weitere Orte (15.12.2026)
 
 Gleiches Verfahren wie in Runde 15. Vier Hilfsagenten haben die Bögen abgelesen. Danach habe ich ihre unsicheren Zeilen zurückgenommen: unklare Zuordnung, Fotos mit Farbfilter oder HDR, tiefer Schatten, Hofansichten. Aarberg, Lyss, Rheinfelden und Nidau fehlen hier noch. Wikimedia Commons hat dort zu viele Fotos zurückgehalten (Drosselung, HTTP 429); sie werden nachgeladen.

@@ -1216,7 +1216,7 @@ Gleiches Verfahren wie in den Runden davor. In Bern sind neben den Laubenhäuser
 
 - **Suche:** 1547 Wikidata-Objekte, davon 941 mit freiem Bild und amtlich bestätigter Adresse.
 - **Zuordnung:** 868 Spielhäuser. Nach der Prüfung auf höchstens zwei GWR-Gebäude je Spielhaus und auf Kirchennähe bleiben 832.
-- **Namensfilter:** 200 weggelassen, davon 165 Brunnen (Brunnen, Spiel-, Hof- und Zierbrunnen), dazu sowie Archive, Sammlungen, Gärten, Friedhöfe, Gräber und Stolpersteine. Ein paar echte Häuser fallen mit heraus (z. B. Villen, deren Name auf «-brunnen» endet); sie bleiben ohne Eintrag.
+- **Namensfilter:** 200 weggelassen, davon 165 Brunnen (Brunnen, Spiel-, Hof- und Zierbrunnen), dazu Archive, Sammlungen, Gärten, Friedhöfe, Gräber und Stolpersteine. Ein paar echte Häuser fallen mit heraus (z. B. Villen, deren Name auf «-brunnen» endet); sie bleiben ohne Eintrag.
 - **Fotos angesehen:** 632, auf 106 Bögen, abgelesen von drei Hilfsagenten nach denselben Regeln wie in Basel. Ich habe Stichproben selbst gegen die Bögen geprüft. Weggelassen sind 288:
   - 21 Fotos, die Wikimedia Commons nicht auslieferte;
   - rund 150 Kunstwerke im öffentlichen Raum («ohne Titel», Reliefs, Wandbilder, Figuren), Brunnen und Details ohne Wandfarbe;

@@ -1335,6 +1335,43 @@
    "notiz": "Villa, weiss (teils hinter Bäumen) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr93.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rabengasse 6",
+   "lat": 46.848553,
+   "lon": 9.533031,
+   "fassade": "bemalt",
+   "wand": "#d8d7cf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Pestalozza, hellgrau mit grauer Fassadenmalerei (Wikidata-Objekt Q29784627 «Haus Pestalozza» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chur_Pestalozza_Rabengasse_6.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Reichsgasse 25",
+   "lat": 46.850456,
+   "lon": 9.533852,
+   "fassade": "putz",
+   "wand": "#efefea",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Planaterra, weiss (Wikidata-Objekt Q1455488 «Haus Planaterra» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Parpan05, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Planaterra_Ecke.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Masanserstrasse 40",
+   "lat": 46.855003,
+   "lon": 9.535201,
+   "fassade": "putz_glatt",
+   "wand": "#e6d48f",
+   "laeden": "#e6e6e0",
+   "dach": null,
+   "sockel": "#a9a59a",
+   "notiz": "Villa, gelb, weisse Läden, grauer Steinsockel (Wikidata-Objekt Q29784664 «Villa Zambail» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr40.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

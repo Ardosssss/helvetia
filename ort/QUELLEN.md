@@ -1210,6 +1210,72 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, siebte Runde: Chur, Zug, Baden (15.12.2026)
+
+Gleiches Verfahren wie in der sechsten Runde, mit Namensfilter vor dem Ansehen.
+
+- **Suche:** Chur 54, Zug 79, Baden 77 Wikidata-Objekte; 109 Adressen amtlich bestätigt.
+- **Zuordnung:** 70 Spielhäuser, davon 10 durch den Namensfilter ausgesondert.
+- **Fotos angesehen:** 60. Weggelassen sind 20:
+  - Fotos ohne Fassade: Güterwagen, Tafel, Skulptur mit Brunnen, Inschrift, Weinfässer, Friedhof;
+  - Luftbilder und Fernsichten (Zuger Altstadt, Krematorium Chur, Konvikt Chur), verdeckte Häuser;
+  - Innenhof eines modernen Baus, Fotos im Schatten oder Abendlicht, ein Foto mit Farbstich;
+  - eine Kirche aus der Ferne und Häuser, bei denen unklar ist, welches gemeint ist.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 40 neue Einträge in 3 Kantonsdateien: Baden 20, Zug 17, Chur 3.
+  - Landesweit sind es jetzt 3125 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 40 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag hat dasselbe Rechteck wie ein anderer oder überlappt einen mehr als zu 80 %. Eine Teilüberlappung von 33 % gibt es zwischen Zeughausgasse 12 und dem gepflegten Eintrag Herrensitz Münz in Zug.
+  - Unverändert 720 automatisch erkannte Kirchen.
+  - Alle Kantonsdateien sind nur ergänzt.
+- **Sichtprüfung** (lokal, vorher und nachher, Unter Altstadt in Zug und Mittlere Gasse in Baden): 0 Seitenfehler.
+  - In Baden nennt die Ortsanzeige den neuen Eintrag Mittlere Gasse 3.
+  - In der Zuger Altstadt ist das schmale Hildebrandhaus aus der Prüfhöhe nicht von seinen Nachbarn zu unterscheiden; die Ortsanzeige nennt dort das nahe Rathaus.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Rabengasse 6 (Chur) | Haus Pestalozza ([Q29784627](https://www.wikidata.org/wiki/Q29784627)) | bemalt, Wand #d8d7cf | [Foto](https://commons.wikimedia.org/wiki/File:Chur_Pestalozza_Rabengasse_6.jpg) · Paebi · CC BY-SA 4.0 · 2017 |
+| Reichsgasse 25 (Chur) | Haus Planaterra ([Q1455488](https://www.wikidata.org/wiki/Q1455488)) | putz, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Planaterra_Ecke.jpg) · Parpan05 · CC BY-SA 3.0 · 2010 |
+| Masanserstrasse 40 (Chur) | Villa Zambail ([Q29784664](https://www.wikidata.org/wiki/Q29784664)) | putz_glatt, Wand #e6d48f, Läden #e6e6e0, Sockel #a9a59a | [Foto](https://commons.wikimedia.org/wiki/File:ChurMasanserStr40.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Gubelstrasse 22 (Zug) | Ehemaliges Verwaltungsgebäude der Landis & Gyr ([Q136290468](https://www.wikidata.org/wiki/Q136290468)) | buero, Wand #e3d8b6 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Siemens_5_(cropped).jpg) · Schulerst · CC BY-SA 3.0 · 2011 |
+| Zählerweg 3 (Zug) | Ehemaliger Fabrikbau der Landis & Gyr ([Q136290747](https://www.wikidata.org/wiki/Q136290747)) | buero, Wand #e6dfc3 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Siemens_4.jpg) · Schulerst · CC BY-SA 3.0 · 2011 |
+| St.-Oswalds-Gasse 21 (Zug) | Bibliothek Zug ([Q856475](https://www.wikidata.org/wiki/Q856475)) | putz, Wand #e7e3d4, Sockel #c3bfb3 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Oswaldsgasse_21.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Hofstrasse 20 (Zug) | Athene ([Q29931446](https://www.wikidata.org/wiki/Q29931446)) | putz_glatt, Wand #e3dde3, Läden #45594f, Sockel #cbc6b6 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Hofstr_20.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Kolinplatz 11 (Zug) | Gasthof Ochsen ([Q29931611](https://www.wikidata.org/wiki/Q29931611)) | putz, Wand #e8cec7 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Ochsen.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| St.-Oswalds-Gasse 15 (Zug) | Haus St. Petrus Claver-Sodalität ([Q29931698](https://www.wikidata.org/wiki/Q29931698)) | putz, Wand #e7dcb6, Läden #5e5a50, Sockel #c9c1a8 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Oswaldsgasse_15-17.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Zeughausgasse 12 (Zug) | Herrensitz Münz mit Gloriettli ([Q29931727](https://www.wikidata.org/wiki/Q29931727)) | bemalt, Wand #e8e0c5, Läden #3d5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Untere_M%C3%BCnz.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Chamerstrasse 22 (Zug) | Platanenhof (um 1830) ([Q29932210](https://www.wikidata.org/wiki/Q29932210)) | putz_glatt, Wand #ecd2d0, Läden #d4d2cc, Sockel #c9c4b7 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Chamerstr_22.JPG) · Paebi · CC BY-SA 4.0 · 2015 |
+| Chamerstrasse 33 (Zug) | St. Annen-Asyl ([Q29932271](https://www.wikidata.org/wiki/Q29932271)) | putz, Wand #ead98a, Läden #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Chamerstr_33.JPG) · Paebi · CC BY-SA 4.0 · 2015 |
+| St.-Oswalds-Gasse 20 (Zug) | Stadtbauamt, St. Oswaldgasse (ehemalige Lateinschule, 1712) ([Q29932305](https://www.wikidata.org/wiki/Q29932305)) | putz, Wand #efeeea | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Oswaldsgasse_20.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Hofstrasse 13 (Zug) | Theilerhaus ([Q29932333](https://www.wikidata.org/wiki/Q29932333)) | backstein, Wand #d2bd94 | [Foto](https://commons.wikimedia.org/wiki/File:Theilerhaus,_Zug.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Artherstrasse 6 (Zug) | Villa Unterer Frauenstein ([Q29932391](https://www.wikidata.org/wiki/Q29932391)) | putz, Wand #efeee9, Läden #8e9296 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Artherstr_6_(cropped).JPG) · Paebi · CC BY-SA 4.0 · 2015 |
+| Bahnhofstrasse 1 (Zug) | Zuger Kantonalbank ([Q29932431](https://www.wikidata.org/wiki/Q29932431)) | buero, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Kantonalbank.jpg) · Paebi · CC BY-SA 4.0 · 2016 |
+| Neugasse 27 (Zug) | Lohri-Haus ([Q42107080](https://www.wikidata.org/wiki/Q42107080)) | putz_glatt, Wand #e9e4d6, Sockel #c3b9a1 | [Foto](https://commons.wikimedia.org/wiki/File:Lohri-Haus_in_Zug_ZG,_Schweiz_-_2016.jpg) · LohriPR · CC BY-SA 4.0 · 2016 |
+| Unter Altstadt 6 (Zug) | Hildebrandhaus ([Q107477640](https://www.wikidata.org/wiki/Q107477640)) | altstadt, Wand #d6837a, Läden #2f6b4a | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Unt_Altstadt_6.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Oberwiler Kirchweg 4 (Zug) | Villa Hongkong ([Q120490800](https://www.wikidata.org/wiki/Q120490800)) | putz, Wand #efeeea | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Oberwiler_Kirchweg_4.JPG) · Paebi · CC BY-SA 4.0 · 2015 |
+| Ober Altstadt 20 (Zug) | Waschhaus zum Löchli ([Q136298559](https://www.wikidata.org/wiki/Q136298559)) | putz, Wand #efeee9, Läden #b9bcbc | [Foto](https://commons.wikimedia.org/wiki/File:Zug_Ob_Altstadt_20.JPG) · Paebi · CC BY-SA 3.0 · 2014 |
+| Bäderstrasse 34 (Baden) | Hotel Ochsen ([Q29575475](https://www.wikidata.org/wiki/Q29575475)) | putz, Wand #a6ab9a, Läden #a9ae9f | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_Ochsen.JPG) · Joeschti · CC BY-SA 3.0 · 2013 |
+| Limmatpromenade 26 (Baden) | Inhalatorium mit Anbau ([Q29575479](https://www.wikidata.org/wiki/Q29575479)) | putz_glatt, Wand #d2d0c4 | [Foto](https://commons.wikimedia.org/wiki/File:Baden_Inhalatorium_20130707_2.jpg) · Harubaba · CC BY-SA 3.0 · 2013 |
+| Hertensteinstrasse 42 (Baden) | Spital-Trotte ([Q29575974](https://www.wikidata.org/wiki/Q29575974)) | putz, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Ennetbaden_01.jpg) · Badener · CC BY-SA 3.0 · 2013 |
+| Weite Gasse 13 (Baden) | Bernerhaus ([Q824623](https://www.wikidata.org/wiki/Q824623)) | putz, Wand #efeeea | [Foto](https://commons.wikimedia.org/wiki/File:Bernerhaus_in_Baden_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Ländliweg 5 (Baden) | Villa Boveri ([Q15852895](https://www.wikidata.org/wiki/Q15852895)) | stein, Wand #d6d0bc | [Foto](https://commons.wikimedia.org/wiki/File:20120928_Villa-Boveri_03.jpg) · Hans Rudolf Baumann, Baden (Switzerland) · CC BY-SA 3.0 · 2012 |
+| Mittlere Gasse 3 (Baden) | Restaurant «Paradies» ([Q19362294](https://www.wikidata.org/wiki/Q19362294)) | altstadt, Wand #d38e6c | [Foto](https://commons.wikimedia.org/wiki/File:20120921_Zunfthaus_Paradies_Baden-Schweiz.jpg) · Hans Rudolf Baumann, Baden (Switzerland) · CC BY-SA 3.0 · 2012 |
+| Mellingerstrasse 19 (Baden) | Stadtbibliothek Baden ([Q25162956](https://www.wikidata.org/wiki/Q25162956)) | putz, Wand #e3cf91, Läden #2f5d3f, Sockel #c1b8a3 | [Foto](https://commons.wikimedia.org/wiki/File:Stadtbibliothek_Baden.jpg) · Dominik Golob · CC BY-SA 3.0 · 2013 |
+| Weite Gasse 23 (Baden) | Gasthaus zur Rose ([Q29575447](https://www.wikidata.org/wiki/Q29575447)) | altstadt_laeden, Wand #efeeea, Sockel #d6b04a | [Foto](https://commons.wikimedia.org/wiki/File:Wirtschaft_zur_Rose_in_Baden_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Obere Gasse 29 (Baden) | Haus "Zum Schellen" ([Q29575506](https://www.wikidata.org/wiki/Q29575506)) | altstadt, Wand #e3b5a4, Läden #3a6b4a | [Foto](https://commons.wikimedia.org/wiki/File:Obere_Gasse_29_(Zum_Schellen)_in_Baden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Ländliweg 3 (Baden) | Primarschulhaus Dorer und Füchslin ([Q29575511](https://www.wikidata.org/wiki/Q29575511)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Primarschulhaus_Dorer_und_Fuechslin.jpg) · Cmdr Zod · CC BY-SA 3.0 · 2013 |
+| Chlosterbrüel 1 (Baden) | Kosthäuser der ehemaligen Baumwollspinnerei ([Q29581378](https://www.wikidata.org/wiki/Q29581378)) | putz, Wand #e6cfa5, Läden #2f5d3f | [Foto](https://commons.wikimedia.org/wiki/File:Wettingen_Kosth%C3%A4user_Bahnhofstrasse_02.jpg) · Badener · CC BY-SA 3.0 · 2012 |
+| St. Niklausstiege 2 (Baden) | Sankt Niklausstiege 2 ([Q116212809](https://www.wikidata.org/wiki/Q116212809)) | putz, Wand #c6a35c, Läden #6a3a2c | [Foto](https://commons.wikimedia.org/wiki/File:Baden_Niklausstiege_20130927_7.jpg) · Harubaba · CC BY-SA 3.0 · 2013 |
+| Parkstrasse 17 (Baden) | Synagoge Baden ([Q14565142](https://www.wikidata.org/wiki/Q14565142)) | putz, Wand #d8b85c | [Foto](https://commons.wikimedia.org/wiki/File:20120923_Synagoge_4.jpg) · Hans Rudolf Baumann, Baden (Switzerland) · CC BY-SA 3.0 · 2012 |
+| Haselstrasse 15 (Baden) | Regionalwerke Baden (Ehemalige Städtische Werke) ([Q19362293](https://www.wikidata.org/wiki/Q19362293)) | buero, Wand #d2d2cd | [Foto](https://commons.wikimedia.org/wiki/File:20120928_Regionalwerke-Baden_Hinterseite_3.jpg) · Hans Rudolf Baumann, Baden (Switzerland) · CC BY-SA 3.0 · 2012 |
+| Im Roggebode 19 (Baden) | Elektromuseum ([Q25388543](https://www.wikidata.org/wiki/Q25388543)) | putz_glatt, Wand #e6e2d3 | [Foto](https://commons.wikimedia.org/wiki/File:Elektromuseum_der_Regionalwerke_AG_Baden.jpg) · Andreas Doessegger · CC BY-SA 3.0 · 2016 |
+| Schmiedestrasse 1 (Baden) | Alte Schmiede ABB Fabrikareal ([Q29575381](https://www.wikidata.org/wiki/Q29575381)) | backstein, Wand #9e4c38, Sockel #d8d4c6 | [Foto](https://commons.wikimedia.org/wiki/File:Alte_Schmiede_Baden.jpg) · EpsilonEridani · CC BY-SA 4.0 · 2019 |
+| Haselstrasse 16 (Baden) | Hochspannungslabor ([Q29575466](https://www.wikidata.org/wiki/Q29575466)) | kalkstein, Wand #d9d3c3 | [Foto](https://commons.wikimedia.org/wiki/File:Former_High_Voltage_Lab_Baden.jpg) · EpsilonEridani · CC BY-SA 4.0 · 2019 |
+| Kronengasse 2 (Baden) | Hotel Krone ([Q29575473](https://www.wikidata.org/wiki/Q29575473)) | riegel, Wand #efefea | [Foto](https://commons.wikimedia.org/wiki/File:Baden_-_Kronengasse_-_Untere_Halde_2010-05-24_14-41-52_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2010 |
+| Untere Halde 4 (Baden) | Zum Affenwagen ([Q29575601](https://www.wikidata.org/wiki/Q29575601)) | altstadt, Wand #9e4a45, Sockel #c9bea0 | [Foto](https://commons.wikimedia.org/wiki/File:2022-12-05_15-00-13-Bearbeitet.jpg) · Wekratz · CC BY-SA 4.0 · 2022 |
+| Kronengasse 11 (Baden) | Zum Schwambet ([Q29575608](https://www.wikidata.org/wiki/Q29575608)) | altstadt, Wand #e3e2dc, Läden #4a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zum_Schwambet_Baden.jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2016 |
+
 ## Livegang 30 (15.12.2026)
 
 - Beide Live-Branches stehen auf 4238cad: 106 Fassaden aus Wikidata-Objekten in Winterthur.

@@ -1598,6 +1598,80 @@
    "notiz": "Hospiz der Heiligen Jungfrau (Turconi-Palast / Architekturakademie), gelb mit hellen Säulen, grauer Steinsockel (Wikidata-Objekt Q29884523 «Hospiz der Heiligen Jungfrau (Turconi-Palast / Architekturakademie)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Civvì, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_Turconi_Mendrisio.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Piazzetta San Pietro 4",
+   "lat": 46.154762,
+   "lon": 8.76778,
+   "fassade": "mediterran",
+   "wand": "#bcb6ae",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Casa Serodine, hellgrau mit Stuckreliefs, weiss getünchtes Erdgeschoss (Wikidata-Objekt Q1046436 «Casa Serodine» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Casa_Serodine_20160628.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Borgo 34",
+   "lat": 46.155651,
+   "lon": 8.767207,
+   "fassade": "mediterran",
+   "wand": "#e9e8e4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Museum der modernen Kunst der Gemeinde Ascona, weiss mit grauen Fenstergewänden (Wikidata-Objekt Q18019535 «Museum der modernen Kunst der Gemeinde Ascona» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Romano1246, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_musee_communal_2011-07-10_14_27_53_PICT3229.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Strada Collina 80",
+   "lat": 46.157967,
+   "lon": 8.763139,
+   "fassade": "holz_dunkel",
+   "wand": "#6f4d42",
+   "laeden": "#63a575",
+   "dach": null,
+   "sockel": "#e8e7e3",
+   "notiz": "Casa Anatta, rotbraunes Holz, grüne Rollläden, weiss getünchtes Bruchstein-Erdgeschoss (Wikidata-Objekt Q43269234 «Casa Anatta» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Bobo11, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_Monte_Verit%C3%A0_Casa_Anatta_1K4A3756_(cropped).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Losone 3",
+   "lat": 46.161201,
+   "lon": 8.773822,
+   "fassade": "modern",
+   "wand": "#e6dacf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Teatro San Materno, cremeweiss mit roten Dachkanten (Wikidata-Objekt Q56876695 «Teatro San Materno» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Romano1246, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_San_Materno_2011-07-10_17_08_31_PICT3276.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Piazza Giuseppe Motta 37",
+   "lat": 46.153557,
+   "lon": 8.769853,
+   "fassade": "mediterran",
+   "wand": "#e8e8e6",
+   "laeden": "#e4e2dc",
+   "dach": null,
+   "notiz": "Leihbibliothek von Aschgunen, weiss, weisse Läden (Wikidata-Objekt Q56877416 «Leihbibliothek von Aschgunen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Biblioteca_popolare_20160628.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Piazzetta San Pietro 1",
+   "lat": 46.1548,
+   "lon": 8.767554,
+   "fassade": "mediterran",
+   "wand": "#b04a3c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#75767a",
+   "notiz": "mairie d'Ascona, rot mit hellen Fenstergewänden, grauer Granitsockel (Wikidata-Objekt Q69789662 «mairie d'Ascona» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Municipio_20160628-02.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

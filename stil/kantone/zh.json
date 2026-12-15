@@ -5855,6 +5855,55 @@
    "notiz": "Primarschulanlage Hasenbühl, crème, ockerfarbener Sandsteinsockel (Wikidata-Objekt Q29933183 «Primarschulanlage Hasenbühl» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Uster_-_Hasenb%C3%BChlstrasse_2011-09-02_13-00-54.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Theodor-Brunner-Weg 4",
+   "lat": 47.315334,
+   "lon": 8.578979,
+   "fassade": "scheune",
+   "wand": "#e6e4de",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#cbbaa2",
+   "notiz": "Zehntentrotte, weissgrau mit verblassten Wandmalereien, Sandsteinsockel (Wikidata-Objekt Q184675 «Zehntentrotte» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zehntentrotte,_Theodor-Brunner-Weg_4_in_K%C3%BCsnacht_2011-08-26_15-09-48_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 228",
+   "lat": 47.310673,
+   "lon": 8.582888,
+   "fassade": "putz",
+   "wand": "#ddb873",
+   "laeden": "#253a2c",
+   "dach": null,
+   "notiz": "Wohnhaus von C. G. Jung, ockergelb, dunkelgrüne Läden (Wikidata-Objekt Q29574118 «Wohnhaus von C. G. Jung» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:K%C3%BCsnacht_-_Wohnhaus_von_C._G._Jung,_Seestrasse_228_2011-08-26_15-00-52_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hornweg 28",
+   "lat": 47.315639,
+   "lon": 8.579013,
+   "fassade": "putz",
+   "wand": "#f0f0ec",
+   "laeden": "#26322a",
+   "dach": null,
+   "notiz": "Landsitz Seehof mit Dépendance und Badehaus, weiss, schwarzgrüne Läden (Wikidata-Objekt Q29932848 «Landsitz Seehof mit Dépendance und Badehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: User:Parpan05, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Jung-Institut.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 1",
+   "lat": 47.318962,
+   "lon": 8.580604,
+   "fassade": "modern",
+   "wand": "#8c9094",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Aufnahmegebäude Küsnacht ZH, grau (Wikidata-Objekt Q127164350 «Aufnahmegebäude Küsnacht ZH» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Moritz Twente, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:KUES028_Kuesnacht_MaxVogt_20240705_165116.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

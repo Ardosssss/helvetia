@@ -1266,6 +1266,18 @@
    "notiz": "ehemaliges Zunfthaus zu Schmieden, heller Kalkstein, blaugrüne Läden (Wikidata-Objekt Q141928591 «Ehemaliges Zunfthaus zu Schmieden» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Rudolf H. Boettcher, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Zunfthaus_zu_Schmieden,_Solothurn.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Lindenstrasse 17",
+   "lat": 47.192165,
+   "lon": 7.39413,
+   "fassade": "putz",
+   "wand": "#e8d8a8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulhaus I, blassgelb mit weissen Ecklisenen (Wikidata-Objekt Q29880812 «Schulhaus I» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-02-06-Grenchen_(Foto_Dietrich_Michael_Weidmann)_(53).JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

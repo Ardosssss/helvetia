@@ -1816,6 +1816,79 @@
    "notiz": "Hotel Rössli, cremefarben, schwarze Läden (Wikidata-Objekt Q122969836 «Hotel Rössli» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Hurden_2011-03-03_16-45-50_ShiftN_(cropped).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Promenadenstrasse 92",
+   "lat": 47.474464,
+   "lon": 9.493032,
+   "fassade": "backstein",
+   "wand": "#c88c55",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Wichenstain, gelboranger Backstein mit grauen Steingliederungen (Wikidata-Objekt Q29786777 «Villa Wichenstain» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rorschach_Promenadenstrasse_92.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 39",
+   "lat": 47.478001,
+   "lon": 9.494371,
+   "fassade": "altstadt_laeden",
+   "wand": "#d8cba8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Kettenhaus (von Bayer), sandbeige, dunkelblaues Ladengeschoss (Wikidata-Objekt Q118780366 «Kettenhaus (von Bayer)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rorschach_Hauptstrasse_39.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 49",
+   "lat": 47.478092,
+   "lon": 9.493685,
+   "fassade": "altstadt",
+   "wand": "#b5463a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Engelapotheke, rot mit grauen Pilastern (Wikidata-Objekt Q118783886 «Engelapotheke» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rorschach_Hauptstrasse_49.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 45",
+   "lat": 47.478054,
+   "lon": 9.49392,
+   "fassade": "gruenderzeit",
+   "wand": "#e4d7ae",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a9a598",
+   "notiz": "Restaurant Mariaberg, hellgelb mit grauer Steingliederung, Steinsockel (Wikidata-Objekt Q118788368 «Restaurant Mariaberg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rorschach_Hauptstrasse_45.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptgasse 12",
+   "lat": 47.323547,
+   "lon": 9.086987,
+   "fassade": "laube",
+   "wand": "#f0f0ec",
+   "laeden": "#82937e",
+   "dach": null,
+   "notiz": "Rathaus, weiss, graugrüne Läden, Bogengang, roter Riegelturm (Wikidata-Objekt Q29786507 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathaus_Hauptgasse_Lichtensteig.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stadtbrücke 3",
+   "lat": 47.323147,
+   "lon": 9.085221,
+   "fassade": "industrie",
+   "wand": "#f0eeea",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Spinnerei Stadtbrücke, weiss (Wikidata-Objekt Q29786508 «Spinnerei Stadtbrücke» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Spinnerei_Lichtensteig.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

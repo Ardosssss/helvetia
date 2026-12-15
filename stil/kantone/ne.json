@@ -1598,6 +1598,42 @@
    "notiz": "Hauptpost, gelber Neuenburger Stein (Wikidata-Objekt Q141044836 «Hôtel des Postes» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Mus_Natural_History_La_Chaux_Aug_2013.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Gare 1",
+   "lat": 47.057961,
+   "lon": 6.746584,
+   "fassade": "romand",
+   "wand": "#ecebe6",
+   "laeden": "#b4bec6",
+   "dach": null,
+   "notiz": "Bahnhof Le Locle, weiss mit gelben Steingewänden und Eckquadern, hellgraublaue Läden (Wikidata-Objekt Q935212 «Bahnhof Le Locle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Le_Locle_Gare.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Marie-Anne-Calame 5",
+   "lat": 47.059189,
+   "lon": 6.751024,
+   "fassade": "romand",
+   "wand": "#ebeae5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Ehemalige Hauptpost, weiss mit gelben Steingewänden, hellgraue Kalkstein-Arkaden (Wikidata-Objekt Q29523050 «Ehemalige Hauptpost» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_des_Postes_Le_Locle_Aug_2013.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Crêt-Vaillant 28",
+   "lat": 47.059761,
+   "lon": 6.750679,
+   "fassade": "kalkstein",
+   "wand": "#d4c9b6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohngebäude, beigegrauer Kalkstein (Wikidata-Objekt Q29523070 «Wohngebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Cr%C3%AAt-Vaillant_28_Le_Locle_Aug_2013.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

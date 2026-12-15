@@ -1211,6 +1211,90 @@
    "notiz": "Zeughaus-Gasthaus, weiss, grün-gelbe Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Restaurant_Zeughaus_in_St._Gallen_(2026).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Kapellstrasse 1",
+   "lat": 47.471012,
+   "lon": 9.025177,
+   "fassade": "kirche",
+   "wand": "#efede7",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wallfahrtskirche, weiss (Wikidata-Objekt Q29524111 «Wallfahrtskirche Maria-Hilf Dreibrunnen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pilgrima_preghejo_Maria_Dreibrunnen-Bronschhofen_297.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weierstrasse 9",
+   "lat": 47.466595,
+   "lon": 9.047523,
+   "fassade": "putz",
+   "wand": "#eeedea",
+   "laeden": "#3a3a3a",
+   "dach": null,
+   "notiz": "Treppengiebelhaus, weiss, Läden mit schwarz-weissem Flammenmuster (Wikidata-Objekt Q29786993 «Altes Schützenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Altes_Sch%C3%BCtzenhaus_Wil_SG_P1030647.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Churfirstenstrasse 54",
+   "lat": 47.45623,
+   "lon": 9.046889,
+   "fassade": "industrie",
+   "wand": "#ecece8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Fabrikbau, weiss (Wikidata-Objekt Q29786995 «Ehemalige Traktorenfabrik Hürlimann» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_Traktorenfabrik_H%C3%BCrlimann_SO.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Toggenburgerstrasse 35",
+   "lat": 47.464027,
+   "lon": 9.048245,
+   "fassade": "putz",
+   "wand": "#e0ddd2",
+   "laeden": "#a9b4b8",
+   "dach": null,
+   "notiz": "Herrensitz, hellgrau-beige, hellgraue Läden (Wikidata-Objekt Q29786998 «Herrensitz Rudenzburg (1774)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herrensitz_Rudenzburg,_Wil_SG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Konstanzerstrasse 45",
+   "lat": 47.468376,
+   "lon": 9.055067,
+   "fassade": "putz",
+   "wand": "#e8e6e0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Kloster, weiss (Wikidata-Objekt Q29787000 «Kapuzinerkloster» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kapuzinerkloster_West,_Wil.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Marktgasse 88",
+   "lat": 47.467617,
+   "lon": 9.049985,
+   "fassade": "putz",
+   "wand": "#efeee9",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadttor, weiss (Wikidata-Objekt Q29787007 «Schnetztor» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schnetztor_Wil_SG_Aussenseite.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 2",
+   "lat": 47.46244,
+   "lon": 9.04153,
+   "fassade": "modern",
+   "wand": "#d9dad6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bahnhofsgebäude, hellgrau (Wikidata-Objekt Q128393443 «Aufnahmegebäude Wil SG» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Moritz Twente, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:WIL008_Wil_MaxVogt_20240803_120509.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

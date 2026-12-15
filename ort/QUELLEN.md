@@ -1210,6 +1210,94 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten mit Adresse und Commons-Bild (15.12.2026)
+
+Für die Städte, die bisher kaum Treffer hatten, gibt es eine weitere freie Quelle: Wikidata-Objekte mit Strassenadresse (P6375) und Bild (P18). Die Abfrage läuft über ein Rechteck je Stadt. Danach gilt dasselbe Verfahren wie bisher:
+
+- freie Lizenz, Aufnahme ab 2010, mindestens 800 px breit;
+- amtliche Prüfung der Adresse, höchstens 250 m vom Wikidata-Punkt;
+- Zuordnung zum Spielhaus mit höchstens zwei GWR-Gebäuden;
+- bestehende und gepflegte Einträge gelten als belegt;
+- 12-m-Kirchenregel.
+
+Diese Runde umfasst die sechs Städte mit bisher keinen oder sehr wenigen Fassadeneinträgen: Montreux, Vevey, Lugano, Locarno, Bellinzona und Wil. Die übrigen 24 Städte folgen.
+
+- **Suche:** 209 Wikidata-Objekte, 150 mit freiem Bild, 102 Adressen amtlich bestätigt.
+- **Zuordnung:** 63 Spielhäuser.
+- **Fotos angesehen:** 63. Weggelassen sind:
+  - Innenräume: Museum der Winzerbruderschaft und Gemeindebibliothek (Vevey), naturhistorisches Museum (Lugano), Kantonsbibliothek (Bellinzona);
+  - Fotos mit verfälschten Farben (HDR, entsättigt): Mehrfamilienhaus La Torre (Lugano), Notre-Dame (Vevey);
+  - unklar, welches Gebäude gemeint ist: Schlachthof (Lugano);
+  - nur Bogengang sichtbar: Palazzi della Galleria (Lugano);
+  - mehrfarbige Fassade ohne Hauptfarbe: Mehrfamilienhaus Albairone (Lugano);
+  - verdeckt oder zu weit weg: Casa Rotalinti (Bellinzona), Kantonsschule (Wil);
+  - ein Bild liess sich nicht laden (Palazzo Albertolli, Lugano).
+- **Nach dem Eintragen zurückgenommen:**
+  - Marktgasse 73 und 86 in Wil: Sie lagen auf demselben Spielhaus wie die gepflegten Einträge Baronenhaus und Hof zu Wil.
+  - Rue Louis-Meyer 1 in Vevey: Das Spielhaus liegt ganz im Rechteck des Château de l’Aile.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 48 neue Einträge in 3 Kantonsdateien: Lugano 16, Vevey 13, Wil 7, Locarno 5, Montreux 4, Bellinzona 3.
+  - Landesweit sind es jetzt 2657 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 48 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag hat dasselbe Rechteck wie ein anderer oder überlappt einen mehr als zu 80 %.
+  - Unverändert 720 automatisch erkannte Kirchen.
+  - Alle Kantonsdateien sind nur ergänzt.
+- **Sichtprüfung** (lokal, vorher und nachher, Bahnhof Lugano und Via Borghese in Locarno): 0 Seitenfehler.
+  - Der Bahnhof Lugano erscheint jetzt rot, wie auf dem Foto.
+  - Via Borghese 14 in Locarno erscheint ockergelb.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Avenue de Chillon 72 (Montreux) | Ensemble ehemaliges Grand-Hôtel, Hôtel des Alpes ([Q3146221](https://www.wikidata.org/wiki/Q3146221)) | hotel, Wand #e8dcc3 | [Foto](https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views.jpeg) · Albinfo · CC BY-SA 4.0 · 2022 |
+| Avenue de Chillon 84 (Montreux) | Musée La Calèche ([Q3329998](https://www.wikidata.org/wiki/Q3329998)) | hotel, Wand #e4d9c6, Sockel #b9a49a | [Foto](https://commons.wikimedia.org/wiki/File:Grand-H%C3%B4tel_et_H%C3%B4tel_des_Alpes_2022_views_12_52_53_391000.jpeg) · Albinfo · CC BY-SA 4.0 · 2022 |
+| Grand-Rue 83 (Montreux) | Villa Florentine ([Q12127041](https://www.wikidata.org/wiki/Q12127041)) | putz_glatt, Wand #ece6d8, Sockel #a59f96 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Florentine_et_ses_arcades,_c%C3%B4t%C3%A9_est.jpg) · Chrissyway · CC BY-SA 4.0 · 2019 |
+| Route de Champ-Fleuri 3 (Montreux) | Hôtel du Righi vaudois ([Q29891164](https://www.wikidata.org/wiki/Q29891164)) | hotel, Wand #e6e0cf | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Righi_de_Vaudois_-_Glion_01.jpg) · Llez · CC BY-SA 3.0 · 2024 |
+| Avenue de la Gare 2 (Vevey) | Museum Jenisch ([Q2400378](https://www.wikidata.org/wiki/Q2400378)) | kalkstein, Wand #d9d3c5 | [Foto](https://commons.wikimedia.org/wiki/File:Musee_Jenisch.jpg) · Dirrival · CC BY-SA 3.0 · 2012 |
+| Grande Place 1 (Vevey) | Château de l'Aile ([Q2971078](https://www.wikidata.org/wiki/Q2971078)) | putz_glatt, Wand #eeede8 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_Ch%C3%A2teau_de_l%27Aile_-_2022-06_-_07.jpg) · Jmh2o · CC BY-SA 4.0 · 2022 |
+| Rue du Simplon 22 (Vevey) | Cour au Chantre ([Q3000926](https://www.wikidata.org/wiki/Q3000926)) | putz, Wand #d8c99e, Läden #a3ab95 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_Cour_au_chantre.jpg) · Jmh2o · CC BY-SA 3.0 · 2011 |
+| Rue du Lac 2 (Vevey) | Rathaus, ehemaliges Spital, Saint-Jean-Turm und Springbrunnen ([Q3146208](https://www.wikidata.org/wiki/Q3146208)) | putz_glatt, Wand #e2ded2, Sockel #b0aca2 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_town_hall.JPG) · Sylenius · CC BY-SA 3.0 · 2016 |
+| Rue des Communaux 12 (Vevey) | Orthodoxe Kirche ([Q3586061](https://www.wikidata.org/wiki/Q3586061)) | kirche, Wand #e9e2cf | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_%C3%A9glise_orthodoxe_russe_-_04.jpg) · Jmh2o · CC BY-SA 4.0 · 2013 |
+| Boulevard Saint-Martin 35 (Vevey) | Reformierte Kirche Saint-Martin ([Q3586121](https://www.wikidata.org/wiki/Q3586121)) | kirche, Wand #9d8b72 | [Foto](https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Martin_de_Vevey.jpg) · Christian David · CC BY-SA 4.0 · 2025 |
+| Rue du Collège 15 (Vevey) | Sainte-Claire Kirche ([Q19360189](https://www.wikidata.org/wiki/Q19360189)) | kirche, Wand #d3cdbf | [Foto](https://commons.wikimedia.org/wiki/File:%C3%89glise_Sainte-Claire_de_Vevey.jpg) · Chrissyway · CC BY-SA 4.0 · 2019 |
+| Route de Blonay 8 (Vevey) | Englische Kirche ([Q19406922](https://www.wikidata.org/wiki/Q19406922)) | kirche, Wand #958e80 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey,_All_Saints,_%C3%A9glise_anglicane.JPG) · Peb45 · CC BY-SA 4.0 · 2015 |
+| Quai Perdonnet 25 (Vevey) | Ehemaliges Nestlé-Verwaltungsgebäude (Ernährungsmuseum) ([Q29891573](https://www.wikidata.org/wiki/Q29891573)) | kalkstein, Wand #d8cfb9 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey-Alimentarium_(1).jpg) · Ji-Elle · CC BY-SA 3.0 · 2011 |
+| Rue du Collège 30 (Vevey) | Kollegium ([Q29891583](https://www.wikidata.org/wiki/Q29891583)) | kalkstein, Wand #d2c6a6 | [Foto](https://commons.wikimedia.org/wiki/File:2012-04-28-Romandio_(Foto_Dietrich_Michael_Weidmann)_035.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Rue du Torrent 27 (Vevey) | Gymnasium Veveyse ([Q29891585](https://www.wikidata.org/wiki/Q29891585)) | stein, Wand #8a8378 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_Coll%C3%A8ge_de_la_Veveyse_-_04.jpg) · Jmh2o · CC BY-SA 4.0 · 2013 |
+| Rue d'Italie 1 (Vevey) | Grand Hôtel du Lac ([Q56302667](https://www.wikidata.org/wiki/Q56302667)) | hotel, Wand #efece4 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_Grand_H%C3%B4tel_du_Lac_-_2022-06_-_03.jpg) · Jmh2o · CC BY-SA 4.0 · 2022 |
+| Place de la Gare 3 (Vevey) | Bahnhofsgebäude ([Q138033983](https://www.wikidata.org/wiki/Q138033983)) | putz_glatt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Vevey_-_gare_-_2019-11-24_-_01.jpg) · Jmh2o · CC BY-SA 4.0 · 2019 |
+| Piazzale della Stazione 1 (Lugano) | Bahnhof Lugano ([Q174946](https://www.wikidata.org/wiki/Q174946)) | putz, Wand #b5432f | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhof_Lugano_2017.jpg) · Hp.Baumeler · CC BY-SA 4.0 · 2017 |
+| Via Giovan Battista Pioda 4 (Lugano) | Palazzi Il Cardo, La Piccionaia und Kino Corso ([Q29527329](https://www.wikidata.org/wiki/Q29527329)) | backstein, Wand #b5674b | [Foto](https://commons.wikimedia.org/wiki/File:Lugano_Cinema_Corso_01.jpg) · Francesco Piraneo G. · CC BY-SA 3.0 · 2012 |
+| Via Pretorio 7 (Lugano) | Palazzo Riva (Via Pretorio) ([Q29527349](https://www.wikidata.org/wiki/Q29527349)) | altstadt_laeden, Wand #8f877a, Läden #9b3a2b | [Foto](https://commons.wikimedia.org/wiki/File:Palazzo_Riva_Via_Pretorio_-_Lugano_06.JPG) · Franck Arciuolo · CC BY-SA 3.0 · 2012 |
+| Via Ferruccio Pelli 16 (Lugano) | Italienisches Konsulat (Gebäude) ([Q29884370](https://www.wikidata.org/wiki/Q29884370)) | backstein, Wand #a8704f, Sockel #8e8a84 | [Foto](https://commons.wikimedia.org/wiki/File:Consolato_d%27Italia,_via_Ginevra,_Ingresso.jpg) · D-Cam69 · CC BY-SA 3.0 · 2014 |
+| Viale Carlo Cattaneo 5 (Lugano) | Ehemaliges Asilo Ciani ([Q29884375](https://www.wikidata.org/wiki/Q29884375)) | putz_glatt, Wand #e5dcd6 | [Foto](https://commons.wikimedia.org/wiki/File:%E2%97%8F_11971_Ex_Asilo_Ciani.JPG) · Domi-schnitz64 · CC BY-SA 3.0 · 2014 |
+| Corso Enrico Pestalozzi 21 (Lugano) | Das Taubenhaus ([Q29884386](https://www.wikidata.org/wiki/Q29884386)) | stein, Wand #a69d8e | [Foto](https://commons.wikimedia.org/wiki/File:La_Piccionaia,_via_Pioda.jpg) · D-Cam69 · CC BY-SA 3.0 · 2014 |
+| Corso Enrico Pestalozzi 21a (Lugano) | Palazzina Alhambra ([Q29884403](https://www.wikidata.org/wiki/Q29884403)) | laube, Wand #c9bca2 | [Foto](https://commons.wikimedia.org/wiki/File:Alhambra_(from_across_the_street).jpg) · D-Cam69 · CC BY-SA 3.0 · 2014 |
+| Via della Posta 7 (Lugano) | Hauptpost ([Q29884411](https://www.wikidata.org/wiki/Q29884411)) | kalkstein, Wand #cfc7b8, Sockel #a49d92 | [Foto](https://commons.wikimedia.org/wiki/File:Posta_Centrale_Lugano.jpg) · D-Cam69 · CC BY-SA 3.0 · 2014 |
+| Via Serafino Balestra 19 (Lugano) | OCST-Gebäude mit Hotel ([Q29884419](https://www.wikidata.org/wiki/Q29884419)) | putz, Wand #dcc58c, Läden #5e4632 | [Foto](https://commons.wikimedia.org/wiki/File:Stabile_OCST_e_Albergo_Ceresio,_Lato_Ovest.jpg) · D-Cam69 · CC BY-SA 3.0 · 2014 |
+| Via Castausio 13 (Lugano) | Villa La Belgique ([Q29884425](https://www.wikidata.org/wiki/Q29884425)) | putz_glatt, Wand #d6cab0 | [Foto](https://commons.wikimedia.org/wiki/File:Lugano_-_villa_La_Belgique.jpg) · Domi-schnitz64 · CC BY-SA 3.0 · 2014 |
+| Via Cortivallo 11 (Lugano) | Schweizerische Nationalphonothek ([Q2256277](https://www.wikidata.org/wiki/Q2256277)) | putz_glatt, Wand #e6d39b | [Foto](https://commons.wikimedia.org/wiki/File:Centro_San_Carlo_entrata.JPG) · Sonaglio · CC BY-SA 3.0 · 2011 |
+| Via Guglielmo Canevascini 7 (Lugano) | Radiotelevisione svizzera di lingua italiana (RTSI), Dokumentation und Archiv ([Q27484991](https://www.wikidata.org/wiki/Q27484991)) | backstein, Wand #b5644a | [Foto](https://commons.wikimedia.org/wiki/File:Studi_RSI_Radio-Ovest2.JPG) · Sonaglio · CC BY-SA 3.0 · 2011 |
+| Via Romeo Manzoni 8 (Lugano) | Mehrfamilienhaus Rotonda ([Q29884323](https://www.wikidata.org/wiki/Q29884323)) | putz, Wand #d6b169, Läden #6e9867 | [Foto](https://commons.wikimedia.org/wiki/File:Rotonda_005.jpg) · Rossi Claudio · CC BY-SA 3.0 · 2013 |
+| Riva Antonio Caccia 7 (Lugano) | Hotel Splendide Royal ([Q29884382](https://www.wikidata.org/wiki/Q29884382)) | hotel, Wand #ece6da | [Foto](https://commons.wikimedia.org/wiki/File:%E2%97%8F_5551_Hotel_Splendide_Royale.JPG) · Domi-schnitz64 · CC BY-SA 3.0 · 2014 |
+| Via Riviera 18 (Lugano) | Villa Helios ([Q29884423](https://www.wikidata.org/wiki/Q29884423)) | putz_glatt, Wand #ccc5b8 | [Foto](https://commons.wikimedia.org/wiki/File:Lugano_-_villa_Helios.jpg) · Domi-schnitz64 · CC BY-SA 3.0 · 2014 |
+| Via Riviera 34 (Lugano) | Villa Livadia ([Q29884427](https://www.wikidata.org/wiki/Q29884427)) | putz, Wand #e2cba5 | [Foto](https://commons.wikimedia.org/wiki/File:Lugano_-_villa_Livadia.jpg) · Domi-schnitz64 · CC BY-SA 3.0 · 2014 |
+| Via Borghese 14 (Locarno) | Haus Negromante ([Q3661234](https://www.wikidata.org/wiki/Q3661234)) | putz, Wand #d9ad5e, Läden #7a4e30 | [Foto](https://commons.wikimedia.org/wiki/File:Casa_negromante_03.jpg) · Kinag85 · CC BY-SA 4.0 · 2018 |
+| Via Cappuccini 12 (Locarno) | Morettini Palast ([Q3890518](https://www.wikidata.org/wiki/Q3890518)) | putz_glatt, Wand #e3e1da, Sockel #b8b4ab | [Foto](https://commons.wikimedia.org/wiki/File:PalazzoMorettiniLocarno.jpg) · Tania81 · CC BY-SA 3.0 · 2011 |
+| Via Bartolomeo Rusca 5 (Locarno) | Casorella ([Q29527244](https://www.wikidata.org/wiki/Q29527244)) | putz, Wand #ebe1dc | [Foto](https://commons.wikimedia.org/wiki/File:Locarno_Casorella_2011-07-12_12_29_01_PICT3371.JPG) · Romano1246 · CC BY-SA 3.0 · 2011 |
+| Via delle Scuole 10 (Locarno) | Grundschule Saleggi ([Q29527266](https://www.wikidata.org/wiki/Q29527266)) | modern, Wand #f0efea, Sockel #b53a3c | [Foto](https://commons.wikimedia.org/wiki/File:Locarno_Saleggi_2011-07-12_15_23_09_PICT3393.JPG) · Romano1246 · CC BY-SA 3.0 · 2011 |
+| Piazza Grande 5 (Locarno) | Gebäude der Società Elettrica Sopracenerina ([Q29884299](https://www.wikidata.org/wiki/Q29884299)) | putz_glatt, Wand #dccb93 | [Foto](https://commons.wikimedia.org/wiki/File:Palazzo_Sopracenerina_301217.jpg) · NAC · CC BY-SA 4.0 · 2017 |
+| Viale Stazione 26 (Bellinzona) | Palast ([Q29884001](https://www.wikidata.org/wiki/Q29884001)) | stein, Wand #bab7af | [Foto](https://commons.wikimedia.org/wiki/File:Bellinzon_Viale_Stazione_28.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Via Giovanni Jauch 1 (Bellinzona) | Raiffeisenbank Bellinzona ([Q29883895](https://www.wikidata.org/wiki/Q29883895)) | stein, Wand #a5a49f | [Foto](https://commons.wikimedia.org/wiki/File:Raiffeisen_Bellinzona.JPG) · Vale-B*Girl · CC BY-SA 3.0 · 2013 |
+| Viale Stefano Franscini 7 (Bellinzona) | Ehemalige kantonale Handelsschule ([Q29883980](https://www.wikidata.org/wiki/Q29883980)) | putz_glatt, Wand #e6e2d6 | [Foto](https://commons.wikimedia.org/wiki/File:Tribunale_Penale_Federale_(Bellinzona).jpg) · Vale-B*Girl · CC BY-SA 3.0 · 2013 |
+| Kapellstrasse 1 (Wil) | Wallfahrtskirche Maria-Hilf Dreibrunnen ([Q29524111](https://www.wikidata.org/wiki/Q29524111)) | kirche, Wand #efede7 | [Foto](https://commons.wikimedia.org/wiki/File:Pilgrima_preghejo_Maria_Dreibrunnen-Bronschhofen_297.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2010 |
+| Weierstrasse 9 (Wil) | Altes Schützenhaus ([Q29786993](https://www.wikidata.org/wiki/Q29786993)) | putz, Wand #eeedea, Läden #3a3a3a | [Foto](https://commons.wikimedia.org/wiki/File:Altes_Sch%C3%BCtzenhaus_Wil_SG_P1030647.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Churfirstenstrasse 54 (Wil) | Ehemalige Traktorenfabrik Hürlimann ([Q29786995](https://www.wikidata.org/wiki/Q29786995)) | industrie, Wand #ecece8 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_Traktorenfabrik_H%C3%BCrlimann_SO.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Toggenburgerstrasse 35 (Wil) | Herrensitz Rudenzburg (1774) ([Q29786998](https://www.wikidata.org/wiki/Q29786998)) | putz, Wand #e0ddd2, Läden #a9b4b8 | [Foto](https://commons.wikimedia.org/wiki/File:Herrensitz_Rudenzburg,_Wil_SG.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Konstanzerstrasse 45 (Wil) | Kapuzinerkloster ([Q29787000](https://www.wikidata.org/wiki/Q29787000)) | putz, Wand #e8e6e0 | [Foto](https://commons.wikimedia.org/wiki/File:Kapuzinerkloster_West,_Wil.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Marktgasse 88 (Wil) | Schnetztor ([Q29787007](https://www.wikidata.org/wiki/Q29787007)) | putz, Wand #efeee9 | [Foto](https://commons.wikimedia.org/wiki/File:Schnetztor_Wil_SG_Aussenseite.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Bahnhofplatz 2 (Wil) | Aufnahmegebäude Wil SG ([Q128393443](https://www.wikidata.org/wiki/Q128393443)) | modern, Wand #d9dad6 | [Foto](https://commons.wikimedia.org/wiki/File:WIL008_Wil_MaxVogt_20240803_120509.jpg) · Moritz Twente · CC BY-SA 4.0 · 2024 |
+
 ## Livegang 24 (15.12.2026)
 
 - Beide Live-Branches stehen auf 5fdb59e: 207 Fassaden aus Commons-Fotos mit Adresse in der Kategorie, 110 davon in Basel.

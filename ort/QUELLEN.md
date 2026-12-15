@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 26 (15.12.2026)
+
+- Beide Live-Branches stehen auf ebdc1b2: 89 Fassaden aus Wikidata-Objekten in Luzern, Neuenburg, Lausanne und St. Gallen.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2746 Wahrzeichen.
+- Live-Test an der Avenue Mon-Repos in Lausanne:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 20 von 21 Luftbildern über den Hintergrundweg.
+- Haus Nr. 3 erscheint live rosa.
+
 ## Fassaden aus Wikidata-Objekten, zweite Runde: Luzern, Neuenburg, Lausanne, St. Gallen (15.12.2026)
 
 Gleiches Verfahren wie in der ersten Runde (Wikidata-Objekte mit Adresse und freiem Commons-Bild, amtliche Adressprüfung, höchstens zwei GWR-Gebäude je Spielhaus, gepflegte Einträge gelten als belegt, 12-m-Kirchenregel). Die St. Galler Abfrage war im ersten Lauf an der Zeitgrenze abgebrochen und lief neu.

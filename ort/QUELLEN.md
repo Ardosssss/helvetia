@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 39 (15.12.2026)
+
+- Beide Live-Branches stehen auf d5b6165: Runde 15 Teil 1 und 2 mit 226 Fassaden aus Wikidata-Objekten (Kantonshauptorte, Burgdorf, Langenthal, Sursee, Kreuzlingen). Dazu kommen 23 Berner Namen, die jetzt ohne Postleitzahl geschrieben sind.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 4356 Wahrzeichen.
+- Live-Test in Burgdorf beim Pfarrhaus Kirchbühl 26:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 21 von 22 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Kirchbühl 26».
+
 ## Fassaden aus Wikidata-Objekten, fünfzehnte Runde, Teil 2: Burgdorf, Langenthal, Sursee, Kreuzlingen (15.12.2026)
 
 Gleiches Verfahren wie in Teil 1. Burgdorf ist im Berner Bauinventar dicht mit Bildern erfasst. Zwei Hilfsagenten haben die Burgdorfer Bögen nach denselben Regeln abgelesen wie in Bern und Biel. Stichproben habe ich selbst geprüft (Rütschelengasse 10 und 12, Kirchbühl 26, Kreuzgraben 4, Hofstatt 1, Gotthelfstrasse 20 und 46, Kornhausgasse 13a); sie stimmen. Langenthal, Sursee und Kreuzlingen habe ich selbst abgelesen.

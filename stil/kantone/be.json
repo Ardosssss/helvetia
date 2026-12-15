@@ -13351,6 +13351,68 @@
    "notiz": "Gotthelfschulhaus (1877/1878), weiss, Sandstein-Erdgeschoss (Wikidata-Objekt Q126363370 «Gotthelfschulhaus (1877/1878)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Idohl, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:BdfBernGotthStr34.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Marché / Marktgasse 18",
+   "lat": 47.140003,
+   "lon": 7.246628,
+   "fassade": "backstein",
+   "wand": "#b06a4c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#8f8e89",
+   "notiz": "Wohnhaus mit Gaststätte (1905), roter Backstein, weisse Steingliederungen, graues Steinerdgeschoss (Wikidata-Objekt Q123263572 «Wohnhaus mit Gaststätte (1905)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Andreas59Mathys, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Marktgasse-18.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Burggasse / Rue du Bourg 18",
+   "lat": 47.14138,
+   "lon": 7.245752,
+   "fassade": "altstadt_laeden",
+   "wand": "#b4b5b1",
+   "laeden": "#8a3424",
+   "dach": null,
+   "notiz": "Wohnhaus mit Laden (spätmittelalterlich / 18. Jh.), hellgrau, rostrote Läden, ockergelbe Gewände (Wikidata-Objekt Q123400166 «Wohnhaus mit Laden (spätmittelalterlich / 18. Jh.)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Andreas59Mathys, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Burggasse-18.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Obergässli / Ruelle du Haut 2",
+   "lat": 47.141529,
+   "lon": 7.245764,
+   "fassade": "altstadt",
+   "wand": "#e2b88a",
+   "laeden": "#3c6e3e",
+   "dach": null,
+   "sockel": "#6c6c6a",
+   "notiz": "Wohnhaus (1840/50), apricot, grüne Läden, graue Sockelzone (Wikidata-Objekt Q124756489 «Wohnhaus (1840/50)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Andreas59Mathys, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Brunngasse / Rue des Fontaines 4",
+   "lat": 47.142178,
+   "lon": 7.246025,
+   "fassade": "altstadt",
+   "wand": "#f0c69a",
+   "laeden": "#b07880",
+   "dach": null,
+   "notiz": "Wohnhaus (16. Jh.), apricot, altrosa-mauve Läden (Wikidata-Objekt Q123358693 «Wohnhaus (16. Jh.)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Andreas59Mathys, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Centrale / Zentralstrasse 30",
+   "lat": 47.138206,
+   "lon": 7.245162,
+   "fassade": "putz",
+   "wand": "#e4c68a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Mehrfamilienhaus mit Laden (1860), gelb, graugrüne Fenstereinfassungen (Wikidata-Objekt Q123358684 «Mehrfamilienhaus mit Laden (1860)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Andreas59Mathys, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

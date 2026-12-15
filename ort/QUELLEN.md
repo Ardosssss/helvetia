@@ -1210,6 +1210,26 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 4: Nachträge Biel (15.12.2026)
+
+Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein Hilfsagent hat sie abgelesen.
+
+- **Weggelassen:** Untergasse 28 (zwei Häuser), Industriegasse 7 (Häuserzeile), Schlachthof (Hofansicht einer Anlage), reformierte Kirche Mett.
+- **Von mir zurückgenommen:**
+  - Gerbergasse 17, 21, 23 und 29: Wie in der vierzehnten Runde passen die Hausnummern der Gerbergasse nicht sicher zu den Wikidata-Adressen.
+  - Obergasse 11 («Zwei Wohnhäuser», nur eines im Bild), Burggasse 6 (vielleicht Hofansicht), Strandbad Nidau (Material unklar).
+- **Schon eingetragen:** Vier Objekte haben schon einen Eintrag über ihre zweite Adresse und sind übersprungen: Unterer Quai 29, Burggasse 17, General-Dufour-Strasse 13 und Solothurnstrasse 1.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:** 5 neue Einträge in der Berner Kantonsdatei; landesweit 4576 Wahrzeichen; 5 neu, 0 geändert, 0 entfallen; keine Überlappung über 80 %.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Rue du Marché / Marktgasse 18 (Biel) | Wohnhaus mit Gaststätte (1905) ([Q123263572](https://www.wikidata.org/wiki/Q123263572)) | backstein, Wand #b06a4c, Sockel #8f8e89 | [Foto](https://commons.wikimedia.org/wiki/File:Marktgasse-18.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+| Burggasse / Rue du Bourg 18 (Biel) | Wohnhaus mit Laden (spätmittelalterlich / 18. Jh.) ([Q123400166](https://www.wikidata.org/wiki/Q123400166)) | altstadt_laeden, Wand #b4b5b1, Läden #8a3424 | [Foto](https://commons.wikimedia.org/wiki/File:Burggasse-18.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+| Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+| Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
 ## Livegang 41 (15.12.2026)
 
 - Beide Live-Branches stehen auf ede08a3: Runde 16 Teil 2 und 3 mit 74 Fassaden aus Wikidata-Objekten (Aarberg 30, Lyss 25, Nachträge 19).

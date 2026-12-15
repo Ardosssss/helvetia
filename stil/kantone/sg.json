@@ -1187,6 +1187,30 @@
    "notiz": "Riegelhaus «Zu den vier Winden», hellgrau mit rotem Fachwerk, Erker (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Jules Verne Times Two, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Oriel_window_of_Haus_Zu_den_vier_Winden,_Gallusstrasse_24,_St._Gallen,_Switzerland_julesvernex2.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Notkerstrasse 20",
+   "lat": 47.428818,
+   "lon": 9.38128,
+   "fassade": "gruenderzeit",
+   "wand": "#c2b79c",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulbau, beiger Sandstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: EtschPat, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kantonsschule_am_Br%C3%BChl,_St._Gallen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Zeughausgasse 2",
+   "lat": 47.424282,
+   "lon": 9.378139,
+   "fassade": "altstadt_laeden",
+   "wand": "#ecebe6",
+   "laeden": "#8a9a5a",
+   "dach": null,
+   "notiz": "Zeughaus-Gasthaus, weiss, grün-gelbe Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Restaurant_Zeughaus_in_St._Gallen_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

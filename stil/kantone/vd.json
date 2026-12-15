@@ -1333,6 +1333,42 @@
       "notiz": "Stadthaus, cremefarben, gelbe Kalksteinlisenen, weisse Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Lac_7_%C3%A0_Yverdon-les-Bains_(2026).jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de Tivoli 28",
+      "lat": 46.52158,
+      "lon": 6.619871,
+      "fassade": "stein",
+      "wand": "#7e7d78",
+      "laeden": "#c0303a",
+      "dach": null,
+      "notiz": "Haus aus grauem Bruchstein, rot-weisse Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Manuel Schmalstieg, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:La_Blanche-Maison,_Lausanne_01.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin de Chandolin 4",
+      "lat": 46.517677,
+      "lon": 6.646329,
+      "fassade": "wohnblock",
+      "wand": "#e8e8e5",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Wohnbau, weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Sissssou, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Maison_d%27habitation_Lausanne_1.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Quai d'Ouchy 1",
+      "lat": 46.50798,
+      "lon": 6.63446,
+      "fassade": "putz",
+      "wand": "#e3cdb0",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Herrenhaus, beige (hinter Hecken) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Patrick Nouhailler's…, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Lausanne_-_Lake_Side_-_Vaud,_Switzerland_-_panoramio_(61).jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

@@ -1251,6 +1251,90 @@
    "notiz": "Eckhaus mit Erkerturm, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Chur_-_Poststrasse_37.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bodmerstrasse 2",
+   "lat": 46.847126,
+   "lon": 9.531941,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": "#b0302c",
+   "dach": null,
+   "notiz": "Herrenhaus, weiss, rote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurBodmerstr2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grabenstrasse 30",
+   "lat": 46.84996,
+   "lon": 9.530569,
+   "fassade": "gruenderzeit",
+   "wand": "#ddd6c3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulbau, hell beige (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurGrabenstra%C3%9Fe30.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grabenstrasse 35",
+   "lat": 46.84938,
+   "lon": 9.530464,
+   "fassade": "putz_glatt",
+   "wand": "#e1cf8a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulbau, gelb (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurGrabenschulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Loëstrasse 1",
+   "lat": 46.85334,
+   "lon": 9.536609,
+   "fassade": "putz",
+   "wand": "#ece9df",
+   "laeden": "#b0484a",
+   "dach": null,
+   "notiz": "Haus mit Torbogen, weiss, rote Läden (teils hinter Bäumen) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurQuaderschulhausS%C3%BCdseite.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Masanserstrasse 35",
+   "lat": 46.854748,
+   "lon": 9.534659,
+   "fassade": "putz",
+   "wand": "#e6e2d0",
+   "laeden": "#4f8a5a",
+   "dach": null,
+   "notiz": "Landhaus, cremeweiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr35.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Masanserstrasse 45",
+   "lat": 46.855442,
+   "lon": 9.534713,
+   "fassade": "putz",
+   "wand": "#8f918d",
+   "laeden": "#7aa060",
+   "dach": null,
+   "notiz": "Haus, grauer Rauputz, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr45.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Masanserstrasse 93",
+   "lat": 46.857418,
+   "lon": 9.533747,
+   "fassade": "putz",
+   "wand": "#ecebe7",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa, weiss (teils hinter Bäumen) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr93.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

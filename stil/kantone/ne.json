@@ -1306,6 +1306,66 @@
    "notiz": "Wohnhaus, ocker mit weissen Bändern, braune Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Progr%C3%A8s_57,_La_Chaux-de-Fonds_NE_(2018).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Paix 27",
+   "lat": 47.102833,
+   "lon": 6.825848,
+   "fassade": "romand",
+   "wand": "#e9e7df",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnhaus, weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Spyridon, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Geburtshaus_Blaise_Cendrars.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Paix 29",
+   "lat": 47.102592,
+   "lon": 6.825482,
+   "fassade": "romand",
+   "wand": "#e3c88a",
+   "laeden": "#3a6a5a",
+   "dach": null,
+   "notiz": "Wohnzeile, ockergelb, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Zwantzig, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:CdFPaix_20260627_191931.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Serre 52",
+   "lat": 47.10112,
+   "lon": 6.825404,
+   "fassade": "putz_glatt",
+   "wand": "#e3e1da",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Saalbau, hellgrau (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:La_Chaux_de_Fonds_-_Cin%C3%A9ma_La_Scala.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Place Pury 4",
+   "lat": 46.989841,
+   "lon": 6.92878,
+   "fassade": "kalkstein",
+   "wand": "#d8bf7e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bankgebäude, gelber Neuenburger Kalkstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Patrick Nouhailler's…, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Neuch%C3%A2tel,_Switzerland_-_panoramio_(167).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Seyon 9",
+   "lat": 46.992458,
+   "lon": 6.928363,
+   "fassade": "kalkstein",
+   "wand": "#d6c18e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altstadthaus, gelber Kalkstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Heddielise, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Restaurant-Brauerei_Cardinal.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

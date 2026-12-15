@@ -1188,6 +1188,30 @@
    "notiz": "Geschäftshaus der 1920er-Jahre, weiss (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Wandersmaa, CC BY 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:P1000815_1205_Geneve_27_rue_la_Coulouvreniere_gps_DxOPsp.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Promenade du Pin 1",
+   "lat": 46.198517,
+   "lon": 6.150274,
+   "fassade": "gruenderzeit",
+   "wand": "#c6bf9c",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadtpalais, olivbeiger Sandstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Björn S., CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bourg-de-Four,_Gen%C3%A8ve,_Switzerland_-_panoramio_(4).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Quai du Seujet 32",
+   "lat": 46.204277,
+   "lon": 6.133961,
+   "fassade": "wohnblock",
+   "wand": "#8a908c",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnbau, grauer Beton (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Guilhem Vellut from Annecy, France, CC BY 2.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Quai_du_Seujet_@_Gen%C3%A8ve_(50529011593).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

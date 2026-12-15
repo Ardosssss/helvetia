@@ -1210,6 +1210,248 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Commons-Fotos mit Adresse in der Kategorie (15.12.2026)
+
+Viele Commons-Fotos tragen die Hausnummer nicht im Dateinamen, sondern in einer Kategorie, zum Beispiel «Category:Bahnhofstrasse 7 (Baden AG)» oder «Category:Augustinergasse 7 (Basel)». Das neue Werkzeug liest bei allen Fotos der 30 bisher durchsuchten Städte die sichtbaren Kategorien und übernimmt die erste, die einer Adresse entspricht. Danach gilt dasselbe Verfahren wie bisher:
+
+- amtliche Prüfung der Adresse;
+- höchstens 60 m Abstand zum Aufnahmeort;
+- Zuordnung zum Spielhaus mit höchstens zwei GWR-Gebäuden;
+- bestehende und gepflegte Einträge gelten als belegt;
+- 12-m-Kirchenregel.
+
+Den Filter gegen Bildnummern braucht es hier nicht, weil eine Kategorie keine Bildnummer enthält.
+
+- **Suche:**
+  - Über 80 000 Commons-Dateien ohne Titeladresse durchgesehen.
+  - Rund 1400 davon haben eine Adress-Kategorie, rund 400 Adressen sind amtlich bestätigt.
+  - Am meisten bringt Basel: 651 Dateien mit Adress-Kategorie, 187 bestätigte Adressen.
+- **Zuordnung:** 308 Spielhäuser.
+- **Fotos angesehen:** 308. Weggelassen sind:
+  - Fotos ohne Fassade: Brunnen, Türen, Tafeln, Innenräume, Wappen, Schilder, ein Kameramuseum;
+  - Fotos unter den Lauben der Berner Marktgasse;
+  - Häuserzeilen, Plätze, Strassenblicke und verdeckte Häuser;
+  - eine Kirche (Spiegel), ein Baugerüst.
+- **Nach dem Eintragen zurückgenommen:** St. Johanns-Vorstadt 35, Leuengasse 28, Leonhardskirchplatz 2 (Basel) und Rathausgässli 6 (Biel). Sie lagen auf demselben Spielhaus wie ein Nachbareintrag.
+- **Farben:** von Auge aus besonnten Teilen abgelesen, genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 207 neue Einträge in 15 Kantonsdateien: Basel 110, Bern 15, Biel 14, Freiburg 13, Zug 10, Chur 7, Zürich 5, Luzern 4, Thun 4, La Chaux-de-Fonds 3, Lausanne 3, Solothurn 3, Winterthur 3, Baden 2, Genf 2, Neuenburg 2, Olten 2, St. Gallen 2, Aarau 1, Frauenfeld 1, Schaffhausen 1.
+  - Landesweit sind es jetzt 2609 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 207 neu, 0 geändert, 0 entfallen.
+  - Keine zwei Einträge auf demselben Spielhaus.
+  - Unverändert 720 automatisch erkannte Kirchen.
+  - Alle Kantonsdateien sind nur ergänzt.
+
+| Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Aarenaustrasse 1 (Aarau) | Aarenaustrasse 1 | putz, Wand #e3cf6e, Läden #3a3a36 | [Foto](https://commons.wikimedia.org/wiki/File:Aarau_-_Restaurant_Sch%C3%BCtzenhaus_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Allmendstrasse 1 (Baden) | Allmendstrasse 1 | gruenderzeit, Wand #b7a45e | [Foto](https://commons.wikimedia.org/wiki/File:Schuetzenhaus_Baden.jpg) · Nelson Pérez · CC BY-SA 3.0 · 2013 |
+| Badstrasse 11 (Baden) | Badstrasse 11 | putz, Wand #ddd5c2, Läden #4a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:Oederlin-Trotte_an_der_Badstrasse_in_Ennetbaden_AG_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Aeschengraben 9 (Basel) | Aeschengraben 9 | buero, Wand #d6d7d6 | [Foto](https://commons.wikimedia.org/wiki/File:Aeschengraben9_20260930_183148.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Aeschenplatz 12a (Basel) | Aeschenplatz 12a | sandstein, Wand #bdb6a6 | [Foto](https://commons.wikimedia.org/wiki/File:Kelterborn-1908-Aeschenplatz-IMG_6564-1.jpg) · Oporinus · CC BY-SA 4.0 · 2022 |
+| Aeschenvorstadt 13 (Basel) | Aeschenvorstadt 13 | sandstein, Wand #d3c6ab | [Foto](https://commons.wikimedia.org/wiki/File:Aeschenvorstadt13_20260414_194749.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Aeschenvorstadt 2 (Basel) | Aeschenvorstadt 2, Aeschenvorstadt 4, Elisabethenstrasse 3 | buero, Wand #5d6670 | [Foto](https://commons.wikimedia.org/wiki/File:BiderTanner_20260320_102433.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| St. Alban-Vorstadt 17 (Basel) | St. Alban-Vorstadt 17 | altstadt_laeden, Wand #a5675a, Läden #7c8a80 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_-_St._Alban-Vorstadt_(27352090270).jpg) · Fred Romero from Paris, France · CC BY 2.0 · 2015 |
+| St. Alban-Vorstadt 34 (Basel) | St. Alban-Vorstadt 34 | altstadt_laeden, Wand #dcd6cb, Läden #9fa3a3, Sockel #c7a39a | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-06_Batch_Part_5_(82).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Augustinergasse 11 (Basel) | Augustinergasse 11 | altstadt_laeden, Wand #e9e9e7, Läden #8f9592, Sockel #9a9e9c | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse11_20260213_130810.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Augustinergasse 15 (Basel) | Augustinergasse 15 | altstadt_laeden, Wand #ebebe8, Läden #9a9d9c | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse15_20260213_130837.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Augustinergasse 5 (Basel) | Augustinergasse 5 | altstadt_laeden, Wand #e3d8c4, Läden #9a7a5a | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse5_20260213_130741.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Augustinergasse 7 (Basel) | Augustinergasse 7 | altstadt_laeden, Wand #ecebe7, Läden #b8343a | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse7_20260213_130723.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Augustinergasse 9 (Basel) | Augustinergasse 9 | altstadt_laeden, Wand #eae9e5, Läden #a9aca9 | [Foto](https://commons.wikimedia.org/wiki/File:Augustinergasse9_20260213_130757.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Baselstrasse 33 (Basel) | Baselstrasse 33 | buero, Wand #c9cbcc | [Foto](https://commons.wikimedia.org/wiki/File:Gymnasium_M%C3%BCnchenstein.jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Baselstrasse 61 (Basel) | Baselstrasse 61, Baselstrasse 63 | putz, Wand #ebebe6, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Iselin-Weber%E2%80%99sches_Landgut_mit_Garten.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Bettingerstrasse 97 (Basel) | Bettingerstrasse 97 | riegel, Wand #ece9e2 | [Foto](https://commons.wikimedia.org/wiki/File:Landhaus_zum_Tsch%C3%A4ck_(1898,_Visscher_van_Gaasbeek).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Blumenrain 23 (Basel) | Blumenrain 23 | putz_glatt, Wand #c9c2b2 | [Foto](https://commons.wikimedia.org/wiki/File:Blumenrain25_20240623_135710.jpg) · Zwantzig · CC BY-SA 4.0 · 2024 |
+| Blumenrain 34 (Basel) | Blumenrain 34 | altstadt_laeden, Wand #e6e6e4, Läden #8e9592 | [Foto](https://commons.wikimedia.org/wiki/File:Immeuble_34_Blumenrain_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_1.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| Bläsiring 48 (Basel) | Bläsiring 48 | putz_glatt, Wand #c8535a | [Foto](https://commons.wikimedia.org/wiki/File:Blaesiring50_20260207_124442.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Breisacherstrasse 39 (Basel) | Breisacherstrasse 39 | gruenderzeit, Wand #8fc4cf | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(134).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Breisacherstrasse 54 (Basel) | Breisacherstrasse 54 | backstein, Wand #c99a6e | [Foto](https://commons.wikimedia.org/wiki/File:Breisacherstr54_20260211_143651.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Bundesplatz 10 (Basel) | Bundesplatz 10 | gruenderzeit, Wand #e6e1d6 | [Foto](https://commons.wikimedia.org/wiki/File:La_maison_de_l%27oie_(Villa_Roseneck)_-_Das_spitze_G%C3%A4nsehaus_(Zum_Roseneck).jpg) · Valentin F.R. · CC0 · 2017 |
+| Burgunderstrasse 13 (Basel) | Burgunderstrasse 13 | gruenderzeit, Wand #c99a76 | [Foto](https://commons.wikimedia.org/wiki/File:Burgunderstr13_20260301_140624.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Burgunderstrasse 36 (Basel) | Burgunderstrasse 36 | backstein, Wand #a2463a, Sockel #d9ccb0 | [Foto](https://commons.wikimedia.org/wiki/File:Burgunderstr36_20260301_140912.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Burgunderstrasse 38 (Basel) | Burgunderstrasse 38 | backstein, Wand #b05a42 | [Foto](https://commons.wikimedia.org/wiki/File:Burgunderstr38_20260301_140934.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Burgunderstrasse 40 (Basel) | Burgunderstrasse 40 | backstein, Wand #a8493c, Sockel #d4c7aa | [Foto](https://commons.wikimedia.org/wiki/File:Burgunderstr40_20260301_140954.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Bäumleingasse 1 (Basel) | Bäumleingasse 1, Bäumleingasse 3, Bäumleingasse 5, Bäumleingasse 7 | sandstein, Wand #cfcbbf | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A2le_-_panoramio_(25).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2015 |
+| Bäumleingasse 18 (Basel) | Bäumleingasse 18, Luftgässlein 2 | altstadt, Wand #ecebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-28_Mattes_(240).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Bäumleingasse 2 (Basel) | Bäumleingasse 2, Freie Strasse 101 | gruenderzeit, Wand #c8b48c | [Foto](https://commons.wikimedia.org/wiki/File:Obere_Freie_Strasse_(Basel,_Schweiz),_August_2023.png) · TI1880 · CC BY-SA 4.0 · 2023 |
+| Centralbahnstrasse 13 (Basel) | Centralbahnstrasse 13, Heumattstrasse 14 | gruenderzeit, Wand #e9e7e2 | [Foto](https://commons.wikimedia.org/wiki/File:Centralbahnstr13_20261020_101748.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Centralbahnstrasse 3 (Basel) | Centralbahnstrasse 3, Centralbahnstrasse 5, Elisabethenanlage 25 | gruenderzeit, Wand #ddd5c3 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Hotel_Univers,_Basel.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Claraplatz 1 (Basel) | Claraplatz 1 | buero, Wand #d5d3cd | [Foto](https://commons.wikimedia.org/wiki/File:Claraplatz_20260327_172116_01.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Colmarerstrasse 39 (Basel) | Colmarerstrasse 39 | gruenderzeit, Wand #4a6ea0 | [Foto](https://commons.wikimedia.org/wiki/File:Colmarerstr_20260320_183922.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Colmarerstrasse 64 (Basel) | Colmarerstrasse 64 | modern, Wand #6fae8a | [Foto](https://commons.wikimedia.org/wiki/File:Buchner_Br%C3%BCndler,_Brutarchitekt.jpg) · Brutarchitekt · CC BY-SA 4.0 · 2022 |
+| Dinkelbergstrasse 4 (Basel) | Dinkelbergstrasse 4 | putz_glatt, Wand #e8e6df | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Gsell.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Dorfstrasse 14 (Basel) | Dorfstrasse 14 | putz_glatt, Wand #e3d3a8 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstr14_20260220_141920.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Dorfstrasse 28 (Basel) | Dorfstrasse 28 | putz, Wand #e9e8e3, Läden #7d8a8e | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstr28_20261124_140953.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Dufourstrasse 9 (Basel) | Dufourstrasse 9 | buero, Wand #e3e1dc | [Foto](https://commons.wikimedia.org/wiki/File:Dufourstrasse11_20260322_123000.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Elisabethenstrasse 15 (Basel) | Elisabethenstrasse 15 | putz_glatt, Wand #d9cfbb | [Foto](https://commons.wikimedia.org/wiki/File:ElisabethenstrBirkhaeuser_20261015_101701.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Elsässerstrasse 265 (Basel) | Elsässerstrasse 265 | gruenderzeit, Wand #e3dcc4, Sockel #8f8f8a | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A2timent_265_Els%C3%A4sserstrasse_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_1.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| Elsässerstrasse 267 (Basel) | Elsässerstrasse 267 | gruenderzeit, Wand #e3dcc4 | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A2timent_265_Els%C3%A4sserstrasse_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_5.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| Elsässerstrasse 4 (Basel) | Elsässerstrasse 4 | gruenderzeit, Wand #c08a7a | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Ma%C3%AEtre_Ancien_V%C3%A9t%C3%A9rinaire_Abattoir_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_3.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| Feldbergstrasse 47 (Basel) | Feldbergstrasse 47 | gruenderzeit, Wand #e3e2dc | [Foto](https://commons.wikimedia.org/wiki/File:Feldberg47_20260301_132123.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Feldbergstrasse 70 (Basel) | Feldbergstrasse 70 | gruenderzeit, Wand #8d8466 | [Foto](https://commons.wikimedia.org/wiki/File:GlobusFeldbergstr_20261104_162347.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Feldbergstrasse 84 (Basel) | Feldbergstrasse 84 | backstein, Wand #a8564a | [Foto](https://commons.wikimedia.org/wiki/File:Feldbergstr84_20261101_133029.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Feldbergstrasse 86 (Basel) | Feldbergstrasse 86 | gruenderzeit, Wand #a07d68 | [Foto](https://commons.wikimedia.org/wiki/File:FeldbergstrM%C3%B6rsbergerstr_20260617_101225.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Feldbergstrasse 88 (Basel) | Feldbergstrasse 88 | gruenderzeit, Wand #e3d5b8 | [Foto](https://commons.wikimedia.org/wiki/File:Feldbergstr88_20261101_132911.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Flachsländerstrasse 17 (Basel) | Flachsländerstrasse 17 | gruenderzeit, Wand #d79a6e | [Foto](https://commons.wikimedia.org/wiki/File:Flachsl17_20261009_124106.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Florastrasse 22 (Basel) | Florastrasse 22 | putz, Wand #ebebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(132).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Gartenstrasse 78 (Basel) | Gartenstrasse 78 | gruenderzeit, Wand #ddd3c2 | [Foto](https://commons.wikimedia.org/wiki/File:1861_Villa_Vischer-Iselin.JPG) · Domi-schnitz64 · CC BY-SA 3.0 · 2013 |
+| Greifengasse 3 (Basel) | Greifengasse 3, Sägergässlein 4, Sägergässlein 6 | gruenderzeit, Wand #d6c7a3 | [Foto](https://commons.wikimedia.org/wiki/File:Tram_in_Basel.jpg) · Mattsjc · CC BY-SA 4.0 · 2022 |
+| Grenzacherstrasse 106 (Basel) | Grenzacherstrasse 106 | putz, Wand #ebeae4, Läden #8fb3a0 | [Foto](https://commons.wikimedia.org/wiki/File:Landhaus_zum_Rosengarten_(um_1855,_C._Riggenbach).jpg) · Laloom · CC BY-SA 4.0 · 2017 |
+| Haltingerstrasse 31 (Basel) | Haltingerstrasse 31 | putz_glatt, Wand #c9b89a | [Foto](https://commons.wikimedia.org/wiki/File:Haltingerstr31_20260618_115444.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Hammerstrasse 80 (Basel) | Hammerstrasse 80 | gruenderzeit, Wand #d9cdb6 | [Foto](https://commons.wikimedia.org/wiki/File:Hammerstr80_20260317_183000.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Hardstrasse 1 (Basel) | Hardstrasse 1 | gruenderzeit, Wand #e1ddd2 | [Foto](https://commons.wikimedia.org/wiki/File:Neugotische_Villa_Hardstrasse_Basel.jpg) · Wm1bl · CC BY-SA 3.0 · 2012 |
+| Hardstrasse 52 (Basel) | Hardstrasse 52 | sandstein, Wand #ddd2bc | [Foto](https://commons.wikimedia.org/wiki/File:Hardhof_20260405_123220.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Hebelstrasse 15 (Basel) | Hebelstrasse 15 | altstadt_laeden, Wand #d9ddd7, Läden #9ea6a3 | [Foto](https://commons.wikimedia.org/wiki/File:Brunschwilerhaus.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Hochbergerstrasse 160 (Basel) | Hochbergerstrasse 160 | putz_glatt, Wand #e4e3df | [Foto](https://commons.wikimedia.org/wiki/File:Schifffahrtsamt_20261122_125007.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| St. Johanns-Vorstadt 19 (Basel) | St. Johanns-Vorstadt 19, St. Johanns-Vorstadt 21 | altstadt_laeden, Wand #d9ddda, Läden #8e9894 | [Foto](https://commons.wikimedia.org/wiki/File:Ackermannshof_20261101_134437.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| St. Johanns-Vorstadt 22 (Basel) | St. Johanns-Rheinweg 51, St. Johanns-Rheinweg 53, St. Johanns-Vorstadt 22 | putz_glatt, Wand #e6dfc6 | [Foto](https://commons.wikimedia.org/wiki/File:Holbeinhaus_(2).jpg) · Andreas Schwarzkopf · CC BY-SA 3.0 · 2013 |
+| St. Johanns-Vorstadt 3 (Basel) | St. Johanns-Vorstadt 3 | altstadt_laeden, Wand #e7e5df, Läden #9fb0c0 | [Foto](https://commons.wikimedia.org/wiki/File:Immeuble_Reinacherhof_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_1.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| St. Johanns-Vorstadt 31 (Basel) | St. Johanns-Vorstadt 29, St. Johanns-Vorstadt 31 | altstadt_laeden, Wand #e2e2df, Läden #a4a8a8 | [Foto](https://commons.wikimedia.org/wiki/File:Kloesterli_20260303_113747.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| St. Johanns-Vorstadt 33 (Basel) | St. Johanns-Vorstadt 33 | altstadt_laeden, Wand #e2e2df, Läden #a4a8a8 | [Foto](https://commons.wikimedia.org/wiki/File:St._Antonier-Hof.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| St. Johanns-Vorstadt 46 (Basel) | St. Johanns-Rheinweg 77, St. Johanns-Vorstadt 46 | backstein, Wand #a35c48 | [Foto](https://commons.wikimedia.org/wiki/File:Immeuble_46_St_Johanns_Vorstadt_-_B%C3%A2le_(CH-BS)_-_2026-10-01_-_1.jpg) · Chabe01 · CC BY-SA 4.0 · 2026 |
+| St. Johanns-Vorstadt 82 (Basel) | St. Johanns-Vorstadt 82 | putz_glatt, Wand #c9b98f | [Foto](https://commons.wikimedia.org/wiki/File:Johanniterhof_20261011_114622.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Klingentalgraben 35 (Basel) | Klingentalgraben 35 | gruenderzeit, Wand #d6c7a8 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(127).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Klybeckstrasse 86 (Basel) | Klybeckstrasse 86 | gruenderzeit, Wand #4f6f98 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(135).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Landskronstrasse 50 (Basel) | Landskronstrasse 50 | putz_glatt, Wand #e3e3e0 | [Foto](https://commons.wikimedia.org/wiki/File:Landskronstr50_20261106_162743.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Leimenstrasse 51 (Basel) | Leimenstrasse 51 | modern, Wand #e6e6e3 | [Foto](https://commons.wikimedia.org/wiki/File:Leimenstr51_20260301_140236.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Leonhardsgraben 2 (Basel) | Leonhardsgraben 2, Spalenvorstadt 1 | gruenderzeit, Wand #d6caa8 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-28_Mattes_(94).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Leuengasse 26 (Basel) | Leuengasse 26 | putz_glatt, Wand #b9b8af | [Foto](https://commons.wikimedia.org/wiki/File:Leuengasse26_20261102_150655.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Leuengasse 4 (Basel) | Leuengasse 4 | putz, Wand #e9cf4f, Läden #ecebe5 | [Foto](https://commons.wikimedia.org/wiki/File:Leuengasse4_20261102_150812.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Lindenberg 5 (Basel) | Lindenberg 5 | riegel_dunkel, Wand #ecebe5, Läden #2f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Lindenberg5_20261008_093608.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Maiengasse 1 (Basel) | Maiengasse 1, Maiengasse 3 | putz_glatt, Wand #e3e3e0 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-05_Batch_2_(52).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Malzgasse 16 (Basel) | Malzgasse 16 | gruenderzeit, Wand #e6e3dc, Sockel #c8a690 | [Foto](https://commons.wikimedia.org/wiki/File:Malzgasse16_20260324_110522.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Mooshaldenweg 5 (Basel) | Mooshaldenweg 5 | backstein, Wand #a35345 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_und_Atelier_Willi_Wenk_(1926,_Artaria_und_Schmidt).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Münsterplatz 1 (Basel) | Münsterplatz 1 | altstadt_laeden, Wand #e6e7e5, Läden #a3a8a6 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-08_Mattes_1_(164).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Nadelberg 1 (Basel) | Nadelberg 1, Totengässlein 17 | altstadt, Wand #ebebe8 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-02_Mattes_(203).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Nadelberg 3 (Basel) | Nadelberg 3, Totengässlein 13, Totengässlein 15 | altstadt_laeden, Wand #ecebe7, Läden #8a9a8a | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-05_Batch_2_(70).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Neuhausstrasse 18 (Basel) | Neuhausstrasse 18 | putz, Wand #e6dfcf, Läden #5c9bd0 | [Foto](https://commons.wikimedia.org/wiki/File:Neuhausstr18_20261124_142522.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Ochsengasse 12 (Basel) | Ochsengasse 12, Teichgässlein 1 | putz_glatt, Wand #e7e3d6 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-08_Mattes_1_(46).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Petersgraben 11 (Basel) | Petersgraben 11 | gruenderzeit, Wand #e5d6a3 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(73).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Petersgraben 23 (Basel) | Petersgraben 23 | gruenderzeit, Wand #9a5a45 | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Rochat_-_Maison_de_la_Soci%C3%A9t%C3%A9_de_la_Croix-Bleue_-_H%C3%B4tel_Rochat_-_Blaukreuzhaus.jpg) · Valentin F.R. · CC0 · 2017 |
+| Petersgraben 43 (Basel) | Petersgraben 43 | putz, Wand #ecebe7, Läden #a84d3a | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-02_Mattes_(178).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Petersgraben 51 (Basel) | Petersgraben 49, Petersgraben 51 | modern, Wand #9a6a5c | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-02_Mattes_(174).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Petersgraben 52 (Basel) | Petersgraben 52, Spalenvorstadt 2 | gruenderzeit, Wand #9b5c48 | [Foto](https://commons.wikimedia.org/wiki/File:Kunstmuseum_Basel_(53314275854).jpg) · Alexandre Prevot from Nancy, France · CC BY-SA 2.0 · 2020 |
+| Petersgraben 9 (Basel) | Petersgraben 9 | altstadt_laeden, Wand #e2dfc8, Läden #7a9a72 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(75).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Petersplatz 14 (Basel) | Petersplatz 14, Petersplatz 15 | gruenderzeit, Wand #e7e6e0 | [Foto](https://commons.wikimedia.org/wiki/File:Faeschsches_Fideikommisshaus.jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Rennweg 62 (Basel) | Rennweg 62, Rennweg 64 | putz_glatt, Wand #e3dfcc | [Foto](https://commons.wikimedia.org/wiki/File:1857_Villa_Barell.JPG) · Domi-schnitz64 · CC BY-SA 3.0 · 2013 |
+| Reverenzgässlein 2 (Basel) | Reverenzgässlein 2 | altstadt_laeden, Wand #ecebe6, Läden #6a3a3a | [Foto](https://commons.wikimedia.org/wiki/File:Schnegg_20260324_105004.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Rheinsprung 21 (Basel) | Rheinsprung 21 | putz, Wand #e5cf88, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Mathematisches_Institut,_Universit%C3%A4t_Basel.jpg) · Андрей Романенко · CC BY-SA 3.0 · 2012 |
+| Salinenstrasse 15 (Basel) | Salinenstrasse 15 | putz, Wand #e4e1cd, Läden #2f5a45 | [Foto](https://commons.wikimedia.org/wiki/File:Salinenstr15_20261026_141158.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schaffhauserrheinweg 55 (Basel) | Schaffhauserrheinweg 55 | gruenderzeit, Wand #e6e1d2, Sockel #a65d48 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_(Moser).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Schnitterweg 40 (Basel) | Schnitterweg 40 | modern, Wand #e8e8e5 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_(1934,_Senn).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Schulgasse 11 (Basel) | Schulgasse 11 | gruenderzeit, Wand #d9d3c8 | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse11_20261124_141438.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schulgasse 12 (Basel) | Schulgasse 12 | altstadt_laeden, Wand #e8e7e3, Läden #a6a9a8 | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse12_20261124_141223.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schulgasse 13 (Basel) | Schulgasse 13 | gruenderzeit, Wand #d6d0c4 | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse13_20261124_141316.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schulgasse 15 (Basel) | Schulgasse 15 | gruenderzeit, Wand #d0cbc0 | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse15_20261124_141300.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schulgasse 8 (Basel) | Schulgasse 8 | gruenderzeit, Wand #d9845f | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse8_20261124_141204.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schulgasse 9 (Basel) | Schulgasse 9 | gruenderzeit, Wand #e2e2df | [Foto](https://commons.wikimedia.org/wiki/File:Schulgasse9_20261124_141432.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schwarzwaldallee 269 (Basel) | Schwarzwaldallee 269 | gruenderzeit, Wand #ebebe8 | [Foto](https://commons.wikimedia.org/wiki/File:Schwarzwaldallee269_20260317_123255.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schützenmattstrasse 27 (Basel) | Schützengraben 23, Schützenmattstrasse 27 | buero, Wand #d3d0c6 | [Foto](https://commons.wikimedia.org/wiki/File:Schuetzenmattstr27_20260317_134805.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schützenmattstrasse 35 (Basel) | Schützenmattstrasse 35 | putz, Wand #e6d8b3, Läden #2f6a45 | [Foto](https://commons.wikimedia.org/wiki/File:Basilisk_20260226_174007.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Schützenmattstrasse 49 (Basel) | Schützenmattstrasse 49 | gruenderzeit, Wand #c2b498 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnh%C3%A4user_Sch%C3%BCtzenmattstrasse_Basel.jpg) · Wm1bl · CC BY-SA 3.0 · 2012 |
+| Spalenring 127 (Basel) | Austrasse 128, Spalenring 127 | buero, Wand #e3e1da | [Foto](https://commons.wikimedia.org/wiki/File:Dreistrassenhof_20260320_182759.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Spalenvorstadt 14 (Basel) | Spalenvorstadt 14 | altstadt, Wand #ecebe6, Sockel #b5352a | [Foto](https://commons.wikimedia.org/wiki/File:Mueshaus_20260330_175827.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Stiftsgasse 9 (Basel) | Petersgraben 33, Stiftsgasse 9 | buero, Wand #e3e1d8 | [Foto](https://commons.wikimedia.org/wiki/File:Petersgraben35_20260924_105158.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Therwilerstrasse 16 (Basel) | Therwilerstrasse 16, Therwilerstrasse 18 | riegel_dunkel, Wand #ece9e2 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfmuseum_Bottmingen.jpg) · Wm1bl · CC BY-SA 3.0 · 2011 |
+| Utengasse 36 (Basel) | Utengasse 36 | gruenderzeit, Wand #a6967b | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-09-16_Batch_(115).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Wenkenstrasse 39 (Basel) | Wenkenstrasse 39 | putz, Wand #ecebe6, Läden #2f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Mohrhalde_(1898,_La_Roche_und_Staehelin,_Ausstattung_Sandreuter).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2018 |
+| Wettsteinplatz 10 (Basel) | Wettsteinplatz 10 | gruenderzeit, Wand #e9e3d2 | [Foto](https://commons.wikimedia.org/wiki/File:Basel_2012-10-06_Batch_Part_5_(119).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Wiesenplatz 7 (Basel) | Gärtnerstrasse 106, Wiesenplatz 7 | backstein, Wand #c07a55 | [Foto](https://commons.wikimedia.org/wiki/File:Tramdepot_am_Wiesenplatz_(1907,_C._Leisinger).jpg) · Laloom (Tinu Egli) · CC BY-SA 4.0 · 2017 |
+| Bühlstrasse 26 (Bern) | Bühlstrasse 26 | backstein, Wand #c9b08a | [Foto](https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Bern_(Institut_f%C3%BCr_Medizingeschichte)_02.JPG) · Marianabeauty · CC BY-SA 3.0 · 2013 |
+| Elfenauweg 90 (Bern) | Elfenauweg 90 | putz, Wand #ebebe6, Läden #3a5a4a | [Foto](https://commons.wikimedia.org/wiki/File:20240608_Elfenau-29.tif) · Chrisaliv · CC BY 4.0 · 2024 |
+| Elfenauweg 91 (Bern) | Elfenauweg 91 | putz, Wand #e6e3d6, Läden #2f5a52 | [Foto](https://commons.wikimedia.org/wiki/File:20240608_Elfenau-3.tif) · Chrisaliv · CC BY 4.0 · 2024 |
+| Elfenauweg 92 (Bern) | Elfenauweg 92 | putz, Wand #e5e3db | [Foto](https://commons.wikimedia.org/wiki/File:20240608_Elfenau-36.tif) · Chrisaliv · CC BY 4.0 · 2024 |
+| Elfenauweg 94 (Bern) | Elfenauweg 94 | putz, Wand #ecebe6, Läden #a8303a | [Foto](https://commons.wikimedia.org/wiki/File:20240608_Elfenau-38.tif) · Chrisaliv · CC BY 4.0 · 2024 |
+| Elfenstrasse 20 (Bern) | Elfenstrasse 20 | gruenderzeit, Wand #d1cdbf | [Foto](https://commons.wikimedia.org/wiki/File:Polnische_Botschaft_in_Bern,_Feb._2022.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Fabrikstrasse 6 (Bern) | Fabrikstrasse 6 | industrie, Wand #b8b5a8 | [Foto](https://commons.wikimedia.org/wiki/File:WeichenbauhalleFabrikstrasse6.jpg) · Rene.kernen · CC BY-SA 3.0 · 2014 |
+| Hirschengraben 24 (Bern) | Hirschengraben 24, Maulbeerstrasse 3 | gruenderzeit, Wand #a8a084 | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_National_in_Bern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Marktgasse 28 (Bern) | Marktgasse 28 | laube, Wand #bcb59f | [Foto](https://commons.wikimedia.org/wiki/File:20170808_047_berne.jpg) · Jean Housen · CC BY-SA 4.0 · 2017 |
+| Marktgasse 46 (Bern) | Marktgasse 40, Marktgasse 42, Marktgasse 44, Marktgasse 46 | laube, Wand #c9c2ab | [Foto](https://commons.wikimedia.org/wiki/File:20170808_059_berne.jpg) · Jean Housen · CC BY-SA 4.0 · 2017 |
+| Sandrainstrasse 17j (Bern) | Sandrainstrasse 17j | industrie, Wand #d9d7cf | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Sandrainstrasse_17J.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Sandrainstrasse 3 (Bern) | Sandrainstrasse 3 | backstein, Wand #c49d76 | [Foto](https://commons.wikimedia.org/wiki/File:Lichtspiel_007.JPG) · Ginkgo2g · CC BY-SA 3.0 · 2012 |
+| Sandrainstrasse 33e (Bern) | Sandrainstrasse 33e | scheune, Wand #5a4636 | [Foto](https://commons.wikimedia.org/wiki/File:Sandrainstrasse_33E.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Sandrainstrasse 3b (Bern) | Sandrainstrasse 3b | riegel_dunkel, Wand #cdb38a | [Foto](https://commons.wikimedia.org/wiki/File:Bern_Sandrainstrasse_3B.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2020 |
+| Waisenhausplatz 21 (Bern) | Waisenhausplatz 21 | gruenderzeit, Wand #a9a283 | [Foto](https://commons.wikimedia.org/wiki/File:Bern_-_panoramio_(5).jpg) · Николай Максимович · CC BY 3.0 · 2011 |
+| Faubourg du Jura / Juravorstadt 9 (Biel) | Faubourg du Jura 9 | altstadt_laeden, Wand #ecebe6, Läden #93a88c | [Foto](https://commons.wikimedia.org/wiki/File:Bieler_Volkshaus_1916.jpg) · Lantus · CC BY-SA 3.0 · 2015 |
+| Obergässli / Ruelle du Haut 11 (Biel) | Ruelle du Haut 11 | altstadt_laeden, Wand #c3c4a8, Läden #9aa4a8 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Obergaessli_11.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Obergässli / Ruelle du Haut 13 (Biel) | Ruelle du Haut 13 | altstadt_laeden, Wand #e4a9a3, Läden #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Obergaessli_13.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Obergässli / Ruelle du Haut 5 (Biel) | Ruelle du Haut 5, Ruelle du Haut 7 | altstadt_laeden, Wand #c8ced1, Läden #2f6a8a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Obergaessli_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Obergässli / Ruelle du Haut 7 (Biel) | Ruelle du Haut 7 | altstadt_laeden, Wand #d8cda6, Läden #c04040 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Obergaessli_7.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rathausgässli / Ruelle de l'Hôtel-de-Ville 4 (Biel) | Ruelle de l'Hôtel-de-Ville 2, Ruelle de l'Hôtel-de-Ville 4 | altstadt_laeden, Wand #c0bfa3, Läden #3f6a5a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Rathausgaessli_4.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Ruelle des Romains / Römergässli 6 (Biel) | Römergässli 6 | altstadt, Wand #c9c1a7 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Roemergaessli_6.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Silbergasse / Rue de l'Argent 6 (Biel) | Hans-Hugi-Strasse 14, Rue de Morat 34, Rue de l'Argent 6 | wohnblock, Wand #d4d4d0 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Hans-Hugi-Strasse_10_12.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2026 |
+| Route de Soleure / Solothurnstrasse 2 (Biel) | Route de Soleure 2 | putz, Wand #e7e6e2 | [Foto](https://commons.wikimedia.org/wiki/File:Solothurnstrasse-Br%C3%BCcke_%C3%BCber_die_Sch%C3%BCss,_Biel_BE_20220731-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Spitalstrasse / Rue de l'Hôpital 20 (Biel) | Rue de l'Hôpital 20 | putz_glatt, Wand #e6d8a6 | [Foto](https://commons.wikimedia.org/wiki/File:2026_Architecture-Industrielle_Fabrique-Cadrans-Metalliques_Bienne_01.jpg) · Gilliane · CC BY 4.0 · 2026 |
+| Rue de l'Union / Unionsgasse 13 (Biel) | Unionsgasse 13 | gruenderzeit, Wand #d6b884 | [Foto](https://commons.wikimedia.org/wiki/File:2026_Architecture-Industrielle_UnionHorlogere_Bienne_IMG_20260408_182835.jpg) · Gilliane · CC BY-SA 4.0 · 2026 |
+| Untergässli / Ruelle du Bas 3 (Biel) | Ruelle du Bas 3 | altstadt_laeden, Wand #a7c4ad, Läden #7aa0a0 | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergaessli_3.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Untergässli / Ruelle du Bas 5 (Biel) | Ruelle du Bas 5, Ruelle du Bas 7 | altstadt_laeden, Wand #e1d6b9, Läden #a83a3a | [Foto](https://commons.wikimedia.org/wiki/File:Biel_Untergaessli_5.jpg) · Cmdr Zod · CC BY-SA 4.0 · 2023 |
+| Rue du Viaduc / Viaduktstrasse 3 (Biel) | Chemin Albert-Anker 4, Rue du Viaduc 3 | putz_glatt, Wand #dfe0e2 | [Foto](https://commons.wikimedia.org/wiki/File:2026_Architecture-Industrielle_Fabrique-Recta_Bienne_03.jpg) · Gilliane · CC BY 4.0 · 2026 |
+| Bodmerstrasse 2 (Chur) | Bodmerstrasse 2 | putz, Wand #ecebe6, Läden #b0302c | [Foto](https://commons.wikimedia.org/wiki/File:ChurBodmerstr2.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Grabenstrasse 30 (Chur) | Grabenstrasse 30 | gruenderzeit, Wand #ddd6c3 | [Foto](https://commons.wikimedia.org/wiki/File:ChurGrabenstra%C3%9Fe30.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Grabenstrasse 35 (Chur) | Grabenstrasse 35 | putz_glatt, Wand #e1cf8a | [Foto](https://commons.wikimedia.org/wiki/File:ChurGrabenschulhaus.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Loëstrasse 1 (Chur) | Loëstrasse 1 | putz, Wand #ece9df, Läden #b0484a | [Foto](https://commons.wikimedia.org/wiki/File:ChurQuaderschulhausS%C3%BCdseite.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Masanserstrasse 35 (Chur) | Masanserstrasse 35 | putz, Wand #e6e2d0, Läden #4f8a5a | [Foto](https://commons.wikimedia.org/wiki/File:ChurMasanserStr35.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Masanserstrasse 45 (Chur) | Masanserstrasse 45 | putz, Wand #8f918d, Läden #7aa060 | [Foto](https://commons.wikimedia.org/wiki/File:ChurMasanserStr45.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Masanserstrasse 93 (Chur) | Masanserstrasse 93 | putz, Wand #ecebe7 | [Foto](https://commons.wikimedia.org/wiki/File:ChurMasanserStr93.jpg) · Global Fish · CC BY-SA 4.0 · 2025 |
+| Zürcherstrasse 104 (Frauenfeld) | Zürcherstrasse 104 | putz, Wand #e2d39a, Läden #8a9a8a | [Foto](https://commons.wikimedia.org/wiki/File:Wirtschaft_zum_Ochsen_in_Frauenfeld.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Avenue du Général-Guisan 52 (Freiburg) | Avenue du Général-Guisan 52 | gruenderzeit, Wand #e1ded2 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_de_G%C3%A9n%C3%A9ral-Guisan_Nr52_1K4A9855.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Moléson 6 (Freiburg) | Avenue du Moléson 6 | gruenderzeit, Wand #d9d6c8 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Mol%C3%A9son_Nr6_1K4A9714.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Avenue du Moléson 8 (Freiburg) | Avenue du Moléson 8 | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Avenue_du_Mol%C3%A9son_Nr8_1K4A9724.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Boulevard de Pérolles 9 (Freiburg) | Boulevard de Pérolles 9 | wohnblock, Wand #e2b580 | [Foto](https://commons.wikimedia.org/wiki/File:Immeuble_de_rapport_de_Kurt_Eggimann.JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Karrweg 12 (Freiburg) | Karrweg 12 | industrie, Wand #e6e5e0 | [Foto](https://commons.wikimedia.org/wiki/File:%C3%96lbergwerk.jpg) · Lantus · CC BY-SA 3.0 · 2013 |
+| Rue Hans-Fries 5 (Freiburg) | Rue Hans-Fries 5 | gruenderzeit, Wand #e4d6b0, Sockel #8f7c66 | [Foto](https://commons.wikimedia.org/wiki/File:Immeuble_Fischer-Reydellet.JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue Jean-Grimoux 1 (Freiburg) | Rue Jean-Grimoux 1 | gruenderzeit, Wand #e5e2d8 | [Foto](https://commons.wikimedia.org/wiki/File:Caf%C3%A9_du_Marcello_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Rue de Romont 4 (Freiburg) | Rue de Romont 4 | sandstein, Wand #d6ccb0 | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Schroeter_(Fribourg).JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Rue de la Neuveville 12 (Freiburg) | Rue de la Neuveville 12 | sandstein, Wand #e6e3d9 | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Neuveville_Nr12_K4A8506.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue de la Neuveville 3 (Freiburg) | Rue de la Neuveville 3 | sandstein, Wand #c9c3ae | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Neuveville_Nr3_1K4A8512.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue de la Neuveville 48 (Freiburg) | Rue de la Neuveville 48 | altstadt, Wand #e6e3da | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Neuveville_Nr46-48_1K4A8544.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue de la Neuveville 50 (Freiburg) | Rue de la Neuveville 50 | altstadt, Wand #e1dccd | [Foto](https://commons.wikimedia.org/wiki/File:Fribourg_Rue_de_la_Neuveville_Nr50_1K4A8550.jpg) · Bobo11 · CC BY-SA 4.0 · 2017 |
+| Rue des Bouchers 2 (Freiburg) | Rue des Bouchers 2, Ruelle Pierre-Moehr 2a | altstadt, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Auberge_du_Cygne_(Fribourg).JPG) · Christophe Badoux · CC BY-SA 3.0 · 2013 |
+| Promenade du Pin 1 (Genf) | Promenade du Pin 1, Promenade du Pin 3 | gruenderzeit, Wand #c6bf9c | [Foto](https://commons.wikimedia.org/wiki/File:Bourg-de-Four,_Gen%C3%A8ve,_Switzerland_-_panoramio_(4).jpg) · Björn S. · CC BY-SA 3.0 · 2012 |
+| Quai du Seujet 32 (Genf) | Quai du Seujet 32 | wohnblock, Wand #8a908c | [Foto](https://commons.wikimedia.org/wiki/File:Quai_du_Seujet_@_Gen%C3%A8ve_(50529011593).jpg) · Guilhem Vellut from Annecy, France · CC BY 2.0 · 2020 |
+| Rue de la Paix 27 (La Chaux-de-Fonds) | Rue de la Paix 27, Rue de la Paix 27.1 | romand, Wand #e9e7df | [Foto](https://commons.wikimedia.org/wiki/File:Geburtshaus_Blaise_Cendrars.jpg) · Spyridon · CC BY-SA 4.0 · 2021 |
+| Rue de la Paix 29 (La Chaux-de-Fonds) | Rue de la Paix 29 | romand, Wand #e3c88a, Läden #3a6a5a | [Foto](https://commons.wikimedia.org/wiki/File:CdFPaix_20260627_191931.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Rue de la Serre 52 (La Chaux-de-Fonds) | Rue de la Serre 52 | putz_glatt, Wand #e3e1da | [Foto](https://commons.wikimedia.org/wiki/File:La_Chaux_de_Fonds_-_Cin%C3%A9ma_La_Scala.jpg) · Hadi · CC BY-SA 4.0 · 2025 |
+| Avenue de Tivoli 28 (Lausanne) | Avenue de Tivoli 28 | stein, Wand #7e7d78, Läden #c0303a | [Foto](https://commons.wikimedia.org/wiki/File:La_Blanche-Maison,_Lausanne_01.jpg) · Manuel Schmalstieg · CC BY-SA 4.0 · 2022 |
+| Chemin de Chandolin 4 (Lausanne) | Chemin de Chandolin 4 | wohnblock, Wand #e8e8e5 | [Foto](https://commons.wikimedia.org/wiki/File:Maison_d%27habitation_Lausanne_1.jpg) · Sissssou · CC BY-SA 3.0 · 2011 |
+| Quai d'Ouchy 1 (Lausanne) | Quai d'Ouchy 1 | putz, Wand #e3cdb0 | [Foto](https://commons.wikimedia.org/wiki/File:Lausanne_-_Lake_Side_-_Vaud,_Switzerland_-_panoramio_(61).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2012 |
+| Grabenstrasse 2 (Luzern) | Grabenstrasse 2 | putz, Wand #e3cfcf, Läden #a8acaa | [Foto](https://commons.wikimedia.org/wiki/File:Friedensrichteramt_des_Bezirksgerichts_Luzern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Kasernenplatz 6 (Luzern) | Kasernenplatz 6 | putz, Wand #e8e7e2, Läden #8a9a8a | [Foto](https://commons.wikimedia.org/wiki/File:Natur_Museum_Luzern.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Obergrundstrasse 121 (Luzern) | Obergrundstrasse 121 | gruenderzeit, Wand #a9b9c6 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Aurora_(Amtsgericht),_Kriens_LU_20250415-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2025 |
+| Weinmarkt 20 (Luzern) | Weinmarkt 20 | bemalt, Wand #cfd6c4 | [Foto](https://commons.wikimedia.org/wiki/File:2017-05-04_Luzern_Weinmarkt.jpg) · Maksym Kozlenko · CC BY-SA 4.0 · 2017 |
+| Place Pury 4 (Neuenburg) | Place Pury 4 | kalkstein, Wand #d8bf7e | [Foto](https://commons.wikimedia.org/wiki/File:Neuch%C3%A2tel,_Switzerland_-_panoramio_(167).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2013 |
+| Rue du Seyon 9 (Neuenburg) | Rue du Seyon 11, Rue du Seyon 9 | kalkstein, Wand #d6c18e | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant-Brauerei_Cardinal.JPG) · Heddielise · CC BY-SA 3.0 · 2013 |
+| Hauptgasse 18 (Olten) | Hauptgasse 18 | altstadt_laeden, Wand #e3cf8a, Läden #4a5a50 | [Foto](https://commons.wikimedia.org/wiki/File:20170712_Olten_0868_(36764890172).jpg) · Ray Swi-hymn from Sijhih-Taipei, Taiwan · CC BY-SA 2.0 · 2017 |
+| Kirchgasse 10 (Olten) | Kirchgasse 10 | gruenderzeit, Wand #e1e2e0, Sockel #c8c7c0 | [Foto](https://commons.wikimedia.org/wiki/File:20180616_Olten_4395_(48392359971).jpg) · Ray Swi-hymn from Sijhih-Taipei, Taiwan · CC BY-SA 2.0 · 2018 |
+| Rietstrasse 1 (Schaffhausen) | Rietstrasse 1 | altstadt, Wand #e8e3cf | [Foto](https://commons.wikimedia.org/wiki/File:Wirtschaft_Sch%C3%BCtzenhaus,_Schaffhausen.jpg) · JoachimKohlerBremen · CC BY-SA 4.0 · 2018 |
+| Baselstrasse 6 (Solothurn) | Baselstrasse 6 | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Benzigerhof_sojujo_Aug._09_2020.jpg) · Sojujo · CC BY-SA 4.0 · 2020 |
+| Gurzelngasse 12 (Solothurn) | Gurzelngasse 12 | altstadt_laeden, Wand #e8c2b0, Läden #b03a3a | [Foto](https://commons.wikimedia.org/wiki/File:Kosciuszkohaus,Solothurn.jpg) · SneezyCerritus · CC BY-SA 4.0 · 2025 |
+| Hauptgasse 47 (Solothurn) | Hauptgasse 47 | altstadt_laeden, Wand #e6b490, Läden #8a9298, Sockel #d9d4c6 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_von_Sury.jpg) · SneezyCerritus · CC BY-SA 4.0 · 2025 |
+| Notkerstrasse 20 (St. Gallen) | Notkerstrasse 20 | gruenderzeit, Wand #c2b79c | [Foto](https://commons.wikimedia.org/wiki/File:Kantonsschule_am_Br%C3%BChl,_St._Gallen.jpg) · EtschPat · CC BY-SA 4.0 · 2017 |
+| Zeughausgasse 2 (St. Gallen) | Zeughausgasse 2, Zeughausgasse 6 | altstadt_laeden, Wand #ecebe6, Läden #8a9a5a | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_Zeughaus_in_St._Gallen_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Freienhofgasse 23 (Thun) | Freienhofgasse 23 | laube, Wand #b5b8a8 | [Foto](https://commons.wikimedia.org/wiki/File:2013-03-16_13-44-01_Switzerland_Kanton_Bern_Thun_Thun.JPG) · Hansueli Krapf  This   file was uploaded  with Commonist. · CC BY-SA 3.0 · 2013 |
+| Hofstettenstrasse 1 (Thun) | Hofstettenstrasse 1 | gruenderzeit, Wand #d8d2c2 | [Foto](https://commons.wikimedia.org/wiki/File:Thun,_Switzerland_-_panoramio_(21).jpg) · Foto Fitti · CC BY-SA 3.0 · 2013 |
+| Hofstettenstrasse 20 (Thun) | Hofstettenstrasse 20 | putz, Wand #e6d9a8, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Bateau_%C3%A0_Vapeur_und_Aarequai_im_Herbst_2014.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Hofstettenstrasse 3 (Thun) | Hofstettenstrasse 3, Hofstettenstrasse 3a | putz, Wand #e3e3df, Läden #8a8e8c | [Foto](https://commons.wikimedia.org/wiki/File:Thun,_Switzerland_-_panoramio_(20).jpg) · Foto Fitti · CC BY-SA 3.0 · 2013 |
+| Bachtelstrasse 74 (Winterthur) | Bachtelstrasse 74 | scheune, Wand #a39a82 | [Foto](https://commons.wikimedia.org/wiki/File:Holzschopf_Reformiertes_Pfarrhaus_Veltheim.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Römerstrasse 8 (Winterthur) | Römerstrasse 8 | putz, Wand #e5dfd3 | [Foto](https://commons.wikimedia.org/wiki/File:Museum_Lindengut_by_ArmAg_(1).jpg) · Armineaghayan · CC BY-SA 4.0 · 2024 |
+| Technikumstrasse 9 (Winterthur) | Technikumstrasse 9 | buero, Wand #cfc2a8 | [Foto](https://commons.wikimedia.org/wiki/File:Technikum_Verbindungsgang.jpg) · Fundriver · CC BY-SA 3.0 ch · 2020 |
+| Artherstrasse 33 (Zug) | Artherstrasse 33 | putz, Wand #ecebe6, Läden #3a3a36 | [Foto](https://commons.wikimedia.org/wiki/File:ZugArtherstrasse33-1.jpg) · TheRunnerUp · CC BY-SA 4.0 · 2017 |
+| Dorfstrasse 2 (Zug) | Dorfstrasse 2 | altstadt_laeden, Wand #e3d684, Läden #3a4a40 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_-_panoramio_(35).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2014 |
+| Grabenstrasse 18 (Zug) | Grabenstrasse 18, Grabenstrasse 18a | altstadt, Wand #ecebe7 | [Foto](https://commons.wikimedia.org/wiki/File:Anken-Waage_B%C3%BCrgerarchiv_Zug.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Hofstrasse 15 (Zug) | Hofstrasse 15 | buero, Wand #dcd3bd | [Foto](https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Urgeschichte,_Zug.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Hofstrasse 2 (Zug) | Hofstrasse 2 | putz, Wand #e3c56a, Läden #b8343a | [Foto](https://commons.wikimedia.org/wiki/File:ZugHofstrasse2-2_Frauenstein.jpg) · TheRunnerUp · CC BY-SA 4.0 · 2017 |
+| Kirchenstrasse 15a (Zug) | Kirchenstrasse 15a | stein, Wand #cfc7b4 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_-_panoramio_(195).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2014 |
+| Klosterstrasse 2 (Zug) | Klosterstrasse 2, Klosterstrasse 2b | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Frauenkloster_Maria_Opferung,_Zug.jpg) · Elena Ternovaja · CC BY-SA 3.0 · 2023 |
+| Kolinplatz 5 (Zug) | Kolinplatz 5, Kolinplatz 7 | altstadt_laeden, Wand #ecebe7, Läden #9aa8a8 | [Foto](https://commons.wikimedia.org/wiki/File:Kolinplatz_(5_-_9)_in_Zug.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Seestrasse 17 (Zug) | Seestrasse 17 | putz, Wand #e3a596, Läden #e8e8e2 | [Foto](https://commons.wikimedia.org/wiki/File:Zug_-_panoramio_(152).jpg) · Patrick Nouhailler's… · CC BY-SA 3.0 · 2014 |
+| Zeughausgasse 16 (Zug) | Zeughausgasse 16 | bemalt, Wand #ece6d6, Läden #3f6a52 | [Foto](https://commons.wikimedia.org/wiki/File:%22Zur_oberen_M%C3%BCnz%22_in_Zug_(Stadt).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Bleicherweg 37 (Zürich) | Bleicherweg 37 | gruenderzeit, Wand #c8bba5 | [Foto](https://commons.wikimedia.org/wiki/File:Bleicherweg_-_panoramio.jpg) · Mister No · CC BY 3.0 · 2016 |
+| Bleicherweg 45 (Zürich) | Bleicherweg 45 | gruenderzeit, Wand #e3dccd | [Foto](https://commons.wikimedia.org/wiki/File:Bleicherweg_-_panoramio_-_Mister_No.jpg) · Mister No · CC BY 3.0 · 2016 |
+| Gloriastrasse 31 (Zürich) | Gloriastrasse 25, Gloriastrasse 31, Gloriastrasse 33 | gruenderzeit, Wand #e6e5df | [Foto](https://commons.wikimedia.org/wiki/File:Universit%C3%A4tsspital_Z%C3%BCrich_-_Dermatologie_-_Gloriastrasse_2011-08-10_09-28-06_ShiftN2.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Kasernenstrasse 29 (Zürich) | Kasernenstrasse 29 | gruenderzeit, Wand #c9b892 | [Foto](https://commons.wikimedia.org/wiki/File:Kaserne_Z%C3%BCrich_-_Kasernenstrasse_2011-08-12_14-58-56.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Sägegasse 27 (Zürich) | Sägegasse 27 | riegel, Wand #ecebe6, Läden #2f6a45 | [Foto](https://commons.wikimedia.org/wiki/File:TiefenauB.jpg) · Adrian Michael · CC BY-SA 3.0 · 2023 |
+
 ## Livegang 23 (14.12.2026)
 
 - Beide Live-Branches stehen auf b4b2897. Neu sind 24 Fassaden aus Commons-Fotos:

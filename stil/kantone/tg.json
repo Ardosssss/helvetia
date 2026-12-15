@@ -1179,6 +1179,18 @@
    "notiz": "Riegelhaus, weiss mit rotbraunem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Walzm%C3%BChlestrasse_6_in_Frauenfeld.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Zürcherstrasse 104",
+   "lat": 47.553139,
+   "lon": 8.892031,
+   "fassade": "putz",
+   "wand": "#e2d39a",
+   "laeden": "#8a9a8a",
+   "dach": null,
+   "notiz": "Gasthaus, gelb, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wirtschaft_zum_Ochsen_in_Frauenfeld.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

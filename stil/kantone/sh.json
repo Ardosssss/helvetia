@@ -1177,6 +1177,18 @@
    "notiz": "Altstadthaus, gelb, Kalksteinecke (Ausschnitt) (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:%22Geldmangel%22,_Webergasse_2_in_Schaffhausen_(2021).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rietstrasse 1",
+   "lat": 47.699829,
+   "lon": 8.626532,
+   "fassade": "altstadt",
+   "wand": "#e8e3cf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schützenhaus, cremeweiss, gelb-schwarze Läden mit Flammen (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohlerBremen, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wirtschaft_Sch%C3%BCtzenhaus,_Schaffhausen.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -3324,6 +3324,102 @@
    "notiz": "Bürobau, grau (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Tiia Monto, CC BY-SA 3.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrcherstrasse_46.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bleicherweg 37",
+   "lat": 47.366283,
+   "lon": 8.53304,
+   "fassade": "gruenderzeit",
+   "wand": "#c8bba5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Eckhaus, beiger Sandstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Mister No, CC BY 3.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bleicherweg_-_panoramio.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bleicherweg 45",
+   "lat": 47.365952,
+   "lon": 8.532698,
+   "fassade": "gruenderzeit",
+   "wand": "#e3dccd",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Jugendstil-Wohnzeile, cremeweiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Mister No, CC BY 3.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bleicherweg_-_panoramio_-_Mister_No.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gloriastrasse 31",
+   "lat": 47.376129,
+   "lon": 8.552526,
+   "fassade": "gruenderzeit",
+   "wand": "#e6e5df",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stadthaus, hell, grüne Storen (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tsspital_Z%C3%BCrich_-_Dermatologie_-_Gloriastrasse_2011-08-10_09-28-06_ShiftN2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kasernenstrasse 29",
+   "lat": 47.374882,
+   "lon": 8.532268,
+   "fassade": "gruenderzeit",
+   "wand": "#c9b892",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulbau, beiger Sandstein mit roten Gesimsen (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kaserne_Z%C3%BCrich_-_Kasernenstrasse_2011-08-12_14-58-56.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Sägegasse 27",
+   "lat": 47.337421,
+   "lon": 8.573375,
+   "fassade": "riegel",
+   "wand": "#ecebe6",
+   "laeden": "#2f6a45",
+   "dach": null,
+   "notiz": "Riegelhaus, weiss mit rotem Fachwerk, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Adrian Michael, CC BY-SA 3.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:TiefenauB.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bachtelstrasse 74",
+   "lat": 47.509609,
+   "lon": 8.716953,
+   "fassade": "scheune",
+   "wand": "#a39a82",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Holzschopf, graues Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Fundriver, CC BY-SA 3.0 ch, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Holzschopf_Reformiertes_Pfarrhaus_Veltheim.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Römerstrasse 8",
+   "lat": 47.500095,
+   "lon": 8.735003,
+   "fassade": "putz",
+   "wand": "#e5dfd3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Herrenhaus, hell beige (teils hinter Bäumen) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Armineaghayan, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Museum_Lindengut_by_ArmAg_(1).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Technikumstrasse 9",
+   "lat": 47.497356,
+   "lon": 8.729328,
+   "fassade": "buero",
+   "wand": "#cfc2a8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulbau, beige (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Fundriver, CC BY-SA 3.0 ch, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Technikum_Verbindungsgang.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1143,6 +1143,54 @@
    "notiz": "Hotel Krone, hellgrau, graugrüne Gliederung und Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Weinmarkt_8_in_Luzern.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Grabenstrasse 2",
+   "lat": 47.053631,
+   "lon": 8.306234,
+   "fassade": "putz",
+   "wand": "#e3cfcf",
+   "laeden": "#a8acaa",
+   "dach": null,
+   "notiz": "Herrenhaus, blassrosa, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Friedensrichteramt_des_Bezirksgerichts_Luzern.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kasernenplatz 6",
+   "lat": 47.051605,
+   "lon": 8.300977,
+   "fassade": "putz",
+   "wand": "#e8e7e2",
+   "laeden": "#8a9a8a",
+   "dach": null,
+   "notiz": "Kaserne, weiss, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Natur_Museum_Luzern.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Obergrundstrasse 121",
+   "lat": 47.038471,
+   "lon": 8.298621,
+   "fassade": "gruenderzeit",
+   "wand": "#a9b9c6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa mit Turm, blaugrau mit hellen Steinbändern, rote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Aurora_(Amtsgericht),_Kriens_LU_20250415-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weinmarkt 20",
+   "lat": 47.052052,
+   "lon": 8.305088,
+   "fassade": "bemalt",
+   "wand": "#cfd6c4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Zunfthaus mit Fassadenmalerei, hell graugrün (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Maksym Kozlenko, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2017-05-04_Luzern_Weinmarkt.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

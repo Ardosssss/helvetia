@@ -843,6 +843,68 @@
    "notiz": "Altstadthaus, weiss, rote Läden (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: Fundriver, CC BY-SA 3.0 ch, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Marktgasse_35_Olten.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Baselstrasse 6",
+   "lat": 47.209423,
+   "lon": 7.541918,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Landsitz, weiss (teils hinter Bäumen) (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Sojujo, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Benzigerhof_sojujo_Aug._09_2020.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gurzelngasse 12",
+   "lat": 47.208046,
+   "lon": 7.536313,
+   "fassade": "altstadt_laeden",
+   "wand": "#e8c2b0",
+   "laeden": "#b03a3a",
+   "dach": null,
+   "notiz": "Altstadthaus, lachsrosa, rote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: SneezyCerritus, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kosciuszkohaus,Solothurn.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptgasse 47",
+   "lat": 47.207867,
+   "lon": 7.537143,
+   "fassade": "altstadt_laeden",
+   "wand": "#e6b490",
+   "laeden": "#8a9298",
+   "dach": null,
+   "sockel": "#d9d4c6",
+   "notiz": "Altstadthaus, apricot, graue Läden, Kalksteinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: SneezyCerritus, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_von_Sury.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptgasse 18",
+   "lat": 47.350163,
+   "lon": 7.903883,
+   "fassade": "altstadt_laeden",
+   "wand": "#e3cf8a",
+   "laeden": "#4a5a50",
+   "dach": null,
+   "notiz": "Altstadthaus, gelb, dunkle Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Ray Swi-hymn from Sijhih-Taipei, Taiwan, CC BY-SA 2.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:20170712_Olten_0868_(36764890172).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchgasse 10",
+   "lat": 47.349895,
+   "lon": 7.901423,
+   "fassade": "gruenderzeit",
+   "wand": "#e1e2e0",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#c8c7c0",
+   "notiz": "Bankgebäude, hellgrau, Kalkstein-Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Ray Swi-hymn from Sijhih-Taipei, Taiwan, CC BY-SA 2.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:20180616_Olten_4395_(48392359971).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

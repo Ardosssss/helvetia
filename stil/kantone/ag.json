@@ -1222,6 +1222,42 @@
    "notiz": "Villa, gelber Backstein, Turm aus rotem Backstein (Farbe aus einem Wikimedia-Commons-Foto mit der Adresse im Titel abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Striteng%C3%A4ssli_23_in_Aarau.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Allmendstrasse 1",
+   "lat": 47.473751,
+   "lon": 8.300464,
+   "fassade": "gruenderzeit",
+   "wand": "#b7a45e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Industriebau mit Türmchen, ockergelb (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: Nelson Pérez, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schuetzenhaus_Baden.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Badstrasse 11",
+   "lat": 47.482544,
+   "lon": 8.310823,
+   "fassade": "putz",
+   "wand": "#ddd5c2",
+   "laeden": "#4a3a30",
+   "dach": null,
+   "notiz": "Rebhaus, beige, dunkle Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oederlin-Trotte_an_der_Badstrasse_in_Ennetbaden_AG_(2021).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Aarenaustrasse 1",
+   "lat": 47.400318,
+   "lon": 8.047382,
+   "fassade": "putz",
+   "wand": "#e3cf6e",
+   "laeden": "#3a3a36",
+   "dach": null,
+   "notiz": "Schützenhaus mit Turm, gelb, schwarz-weisse Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aarau_-_Restaurant_Sch%C3%BCtzenhaus_(2021).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

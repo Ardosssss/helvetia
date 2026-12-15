@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 38 (15.12.2026)
+
+- Beide Live-Branches stehen auf d6ade1f: 136 Fassaden aus Wikidata-Objekten in Biel und 4 nachgeladene in Bern.
+- Geändert sind nur Stildaten (`stil/kantone/be.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 4130 Wahrzeichen.
+- Live-Test in der Bieler Altstadt beim Oberen Thellunghaus (Obergasse 20):
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 23 von 24 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Rue Haute / Obergasse 20 · Biel».
+
 ## Fassaden aus Wikidata-Objekten, vierzehnte Runde: Biel (15.12.2026)
 
 Gleiches Verfahren wie in den Runden davor. Biel ist zweisprachig; viele Objekte tragen eine deutsche und eine französische Adresse und erscheinen darum doppelt. Gezählt ist hier je Objekt. Damit haben alle 30 Städte der Wikidata-Suche ihre Runde.

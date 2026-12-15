@@ -1241,6 +1241,9 @@ Den Filter gegen Bildnummern braucht es hier nicht, weil eine Kategorie keine Bi
   - Keine zwei Einträge auf demselben Spielhaus.
   - Unverändert 720 automatisch erkannte Kirchen.
   - Alle Kantonsdateien sind nur ergänzt.
+- **Sichtprüfung** (lokal, vorher und nachher, Colmarerstrasse und Augustinergasse in Basel): 0 Seitenfehler.
+  - Colmarerstrasse 39 erscheint jetzt blau, wie auf dem Foto.
+  - In der Augustinergasse nennt die Ortsanzeige den neuen Eintrag Nr. 11.
 
 | Adresse | GWR-Adressen des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
 |---|---|---|---|

@@ -1167,6 +1167,19 @@
    "notiz": "Haus Tulipan, roter Backstein mit hellen Stuckornamenten, graues Erdgeschoss (Wikidata-Objekt Q29881491 «Haus Tulipan» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Chris.urs-o, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Tulipan.4210.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 78",
+   "lat": 47.126549,
+   "lon": 8.749709,
+   "fassade": "bemalt",
+   "wand": "#e5e0d8",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b4a89a",
+   "notiz": "Rathaus, weiss mit grauen Fassadenmalereien, grauer Steinsockel (Wikidata-Objekt Q29881501 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Einsiedeln-Rathaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

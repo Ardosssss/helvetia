@@ -1210,6 +1210,43 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 3: Nachträge (15.12.2026)
+
+Der zweite Download-Durchgang hat weitere zurückgehaltene Fotos geliefert: 2 für Rheinfelden, 1 für Nidau, 1 für Einsiedeln, 2 für Kreuzlingen, 2 für Lenzburg, 1 für Interlaken und 18 für Burgdorf. Ein Hilfsagent hat sie abgelesen, für Rheinfelden zusammen mit den ersten 5 Fotos.
+
+- **Weggelassen:** St. Josefskirche und die Bronzefigur Aurora in Rheinfelden; Kantonsschule Kreuzlingen (Panorama); Bödelibad Interlaken (Fernsicht); 1. Ergänzungsbau Technikum Burgdorf (verdeckt, Material unklar).
+- **Von mir zurückgenommen (Burgdorf):** Hohengasse 5 (zwei Häuser im Bild), Rütschelengasse 13 und Kirchbühl 4 (schräg, ohne lesbare Nummer), ein Haus mit unlesbarer Nummer in einer Gassenzeile, das ehemalige Comptoir (Backstein oder Stein knapp).
+- **Gleiche Spielhäuser:** Pfisterngasse 25, Kirchbühl 5 und Kirchbühl 8 liegen auf Spielhäusern mit Einträgen aus Teil 2 der fünfzehnten Runde und sind nicht eingetragen.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 19 neue Einträge (Rheinfelden 5, Nidau 1, Einsiedeln 1, Kreuzlingen 1, Lenzburg 2, Burgdorf 9).
+  - Landesweit sind es jetzt 4571 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber Teil 2: 19 neu, 0 geändert, 0 entfallen.
+  - Keine Überlappung über 80 %.
+- **Sichtprüfung** (lokal, vorher und nachher, Haus zur Sonne an der Marktgasse 12 in Rheinfelden): 0 Seitenfehler.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Marktgasse 12 (Rheinfelden) | Fricktaler Museum ([Q20012471](https://www.wikidata.org/wiki/Q20012471)) | altstadt, Wand #e8e8ea, Läden #8a9aa3 | [Foto](https://commons.wikimedia.org/wiki/File:Rheinfelden_AG_2012-09-09_Mattes_Batch_(27).JPG) · User:Mattes · CC BY 2.0 de · 2012 |
+| Bahnhofstrasse 20 (Rheinfelden) | Hugenfeldschulhaus ([Q20012735](https://www.wikidata.org/wiki/Q20012735)) | putz, Wand #dcc6b0 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Schulhaus-Hugenfeld.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Jagdgasse 5 (Rheinfelden) | Alter Ochsen ([Q29580546](https://www.wikidata.org/wiki/Q29580546)) | altstadt, Wand #e2d8d0, Läden #737c82 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Alter-Ochsen.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Zollrain 3 (Rheinfelden) | Nussbaumerhaus ([Q29580584](https://www.wikidata.org/wiki/Q29580584)) | putz, Wand #e6e5e0, Läden #7a929b | [Foto](https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Nussbaumerhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Schützenweg 6 (Rheinfelden) | Turnhalle ([Q29580589](https://www.wikidata.org/wiki/Q29580589)) | putz, Wand #dedcd8, Sockel #b0a290 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Turnhalle.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Schulgasse 15 (Nidau) | Ehemaliges Pfarrhaus ([Q112438015](https://www.wikidata.org/wiki/Q112438015)) | altstadt, Wand #c8c1b2, Läden #66625e | [Foto](https://commons.wikimedia.org/wiki/File:2020-Nidau-Schulgasse15.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Hauptstrasse 78 (Einsiedeln) | Rathaus ([Q29881501](https://www.wikidata.org/wiki/Q29881501)) | bemalt, Wand #e5e0d8, Sockel #b4a89a | [Foto](https://commons.wikimedia.org/wiki/File:B-Einsiedeln-Rathaus.jpg) · Roland Zumbuehl · CC BY 3.0 · 2012 |
+| Bärenstrasse 6 (Kreuzlingen) | Rosenegg mit Hinterhaus (Schulhaus Museum) ([Q134518034](https://www.wikidata.org/wiki/Q134518034)) | putz, Wand #e4e6e2 | [Foto](https://commons.wikimedia.org/wiki/File:Museum_Rosenegg_Kreuzlingen.JPG) · JoachimKohler-HB · CC BY-SA 4.0 · 2013 |
+| Bleicherain 7 (Lenzburg) | Müllerhaus Lenzburg ([Q83630486](https://www.wikidata.org/wiki/Q83630486)) | putz, Wand #e8e8e4, Läden #7a7a72 | [Foto](https://commons.wikimedia.org/wiki/File:201105_M%C3%BCllerhaus_001.JPG) · Boehlich · CC0 · 2011 |
+| Schützenmatte 7 (Lenzburg) | Cholerahaus / Schützenhaus ([Q113016748](https://www.wikidata.org/wiki/Q113016748)) | putz, Wand #e2d6c4, Läden #7a4a3c | [Foto](https://commons.wikimedia.org/wiki/File:2022-Lenzburg-Schuetzenhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2022 |
+| Rütschelengasse 29 (Burgdorf) | Wohnhaus mit Café (1899/1900) ([Q126363238](https://www.wikidata.org/wiki/Q126363238)) | gruenderzeit, Wand #d8a088, Läden #6a5248, Sockel #c4c2ae | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernR%C3%BCtschelen29.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Lyssachstrasse 8 (Burgdorf) | Ehemaliges Firmencomptoir (1873) ([Q126363324](https://www.wikidata.org/wiki/Q126363324)) | sandstein, Wand #aaa388, Läden #2f5a42 | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernLyssach8.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Kirchbühl 2 (Burgdorf) | Hotel Stadthaus ([Q29651912](https://www.wikidata.org/wiki/Q29651912)) | hotel, Wand #e0d8c8, Sockel #a29c84 | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_Stadthaus,_Burgdorf_(2).jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Mühlegasse 20 (Burgdorf) | Wohnhaus der Unteren Mühle (1868/1869) ([Q126363237](https://www.wikidata.org/wiki/Q126363237)) | sandstein, Wand #b3af91, Läden #3e7566 | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernM%C3%BChle20.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Alter Markt 2 (Burgdorf) | Doppelwohnhaus (um 1650) ([Q126363313](https://www.wikidata.org/wiki/Q126363313)) | putz, Wand #f0f2ea, Läden #8e8e86 | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernAlterMarkt2.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Waldegg 4 (Burgdorf) | Ehemalige Wasenmeisterei (1754/1756) ([Q126363318](https://www.wikidata.org/wiki/Q126363318)) | putz, Wand #f2f2ee, Läden #42664a | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernWaldeggHaus.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Sägegasse 17 (Burgdorf) | Turnhalle (1896/1897) ([Q126363423](https://www.wikidata.org/wiki/Q126363423)) | putz, Wand #d4dccf | [Foto](https://commons.wikimedia.org/wiki/File:TBdfBernS%C3%A4geg17.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Metzgergasse 11 (Burgdorf) | Wohnhaus mit Gewerbe (16. Jh.) ([Q126363242](https://www.wikidata.org/wiki/Q126363242)) | altstadt_laeden, Wand #c89497, Sockel #a4a89c | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernMetzg11.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+| Gotthelfstrasse 34 (Burgdorf) | Gotthelfschulhaus (1877/1878) ([Q126363370](https://www.wikidata.org/wiki/Q126363370)) | putz, Wand #f0f3ec, Sockel #b2b39f | [Foto](https://commons.wikimedia.org/wiki/File:BdfBernGotthStr34.jpg) · Idohl · CC BY-SA 4.0 · 2020 |
+
 ## Fassaden aus Wikidata-Objekten, sechzehnte Runde, Teil 2: Aarberg und Lyss (15.12.2026)
 
 Gleiches Verfahren wie in Teil 1. Ein zweiter, langsamerer Download-Durchgang hat einen Teil der zurückgehaltenen Fotos nachgeholt: 7 in Aarberg, 9 in Lyss. Ein Hilfsagent hat die Bögen und Nachtragsbögen abgelesen.

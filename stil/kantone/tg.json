@@ -1747,6 +1747,18 @@
    "notiz": "Wohnhaus, hellbraunes Holz über cremefarbenem Sockelgeschoss, rote Läden (Wikidata-Objekt Q134525222 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_Storenstrasse_1_in_Kreuzlingen.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bärenstrasse 6",
+   "lat": 47.644375,
+   "lon": 9.172041,
+   "fassade": "putz",
+   "wand": "#e4e6e2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Rosenegg mit Hinterhaus (Schulhaus Museum), weiss mit hellgrauen Lisenen (Wikidata-Objekt Q134518034 «Rosenegg mit Hinterhaus (Schulhaus Museum)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Museum_Rosenegg_Kreuzlingen.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

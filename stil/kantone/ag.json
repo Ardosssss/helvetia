@@ -3075,6 +3075,91 @@
    "notiz": "Zum Scharfen Eck, weiss, graue Gewände (Wikidata-Objekt Q29575882 «Zum Scharfen Eck» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: KGS Brugg, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Zum_Scharfen_Eck.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Marktgasse 12",
+   "lat": 47.555336,
+   "lon": 7.793499,
+   "fassade": "altstadt",
+   "wand": "#e8e8ea",
+   "laeden": "#8a9aa3",
+   "dach": null,
+   "notiz": "Fricktaler Museum, weiss, graublaue Läden, rötliche Sandsteingewände (Wikidata-Objekt Q20012471 «Fricktaler Museum» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: User:Mattes, CC BY 2.0 de, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rheinfelden_AG_2012-09-09_Mattes_Batch_(27).JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 20",
+   "lat": 47.553757,
+   "lon": 7.7918,
+   "fassade": "putz",
+   "wand": "#dcc6b0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Hugenfeldschulhaus, hellbeige mit graugrünen Gliederungen (Wikidata-Objekt Q20012735 «Hugenfeldschulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Schulhaus-Hugenfeld.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Jagdgasse 5",
+   "lat": 47.553917,
+   "lon": 7.79391,
+   "fassade": "altstadt",
+   "wand": "#e2d8d0",
+   "laeden": "#737c82",
+   "dach": null,
+   "notiz": "Alter Ochsen, weiss, graue Läden, rote Sandsteingewände (Wikidata-Objekt Q29580546 «Alter Ochsen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Alter-Ochsen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Zollrain 3",
+   "lat": 47.553764,
+   "lon": 7.795331,
+   "fassade": "putz",
+   "wand": "#e6e5e0",
+   "laeden": "#7a929b",
+   "dach": null,
+   "notiz": "Nussbaumerhaus, weiss, hell graublaue Läden (Wikidata-Objekt Q29580584 «Nussbaumerhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Nussbaumerhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schützenweg 6",
+   "lat": 47.552811,
+   "lon": 7.793229,
+   "fassade": "putz",
+   "wand": "#dedcd8",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b0a290",
+   "notiz": "Turnhalle, weiss, Bruchsteinsockel (Wikidata-Objekt Q29580589 «Turnhalle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2018-Rheinfelden-Turnhalle.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bleicherain 7",
+   "lat": 47.386124,
+   "lon": 8.175147,
+   "fassade": "putz",
+   "wand": "#e8e8e4",
+   "laeden": "#7a7a72",
+   "dach": null,
+   "notiz": "Müllerhaus Lenzburg, weiss, graue Läden, graue Sandsteinlisenen (Wikidata-Objekt Q83630486 «Müllerhaus Lenzburg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Boehlich, CC0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:201105_M%C3%BCllerhaus_001.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schützenmatte 7",
+   "lat": 47.391441,
+   "lon": 8.182816,
+   "fassade": "putz",
+   "wand": "#e2d6c4",
+   "laeden": "#7a4a3c",
+   "dach": null,
+   "notiz": "Cholerahaus / Schützenhaus, gebrochenes Weiss, rotbraun geflammte Läden (Wikidata-Objekt Q113016748 «Cholerahaus / Schützenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Lenzburg-Schuetzenhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

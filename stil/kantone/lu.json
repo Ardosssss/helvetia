@@ -1347,6 +1347,18 @@
    "notiz": "Schiffstation, rot gestrichenes Holz (Wikidata-Objekt Q121033977 «Schiffstation Hotel Seeburg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WES1947, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Schiffstation_Seeburg_P8290189.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rathausplatz 9",
+   "lat": 47.172661,
+   "lon": 8.109953,
+   "fassade": "putz",
+   "wand": "#edeae3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Beck, weiss mit grauen Steinornamenten, rote Fensterrahmen (Wikidata-Objekt Q29785825 «Haus Beck» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: S. H. Jones, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Beck_(Schultheissenhaus),_Sursee.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -5782,6 +5782,79 @@
    "notiz": "Hochschulbau, graurosa (Wikidata-Objekt Q123309759 «Zürcher Hochschule für Angewandte Wissenschaften, Ostgebäude mit Erweiterungsbau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:ZHAW-Technikum,_Osterweiterung.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Schlossweg 1",
+   "lat": 47.345383,
+   "lon": 8.717883,
+   "fassade": "putz",
+   "wand": "#efe8d6",
+   "laeden": "#56684f",
+   "dach": null,
+   "notiz": "Schloss Uster, Wohntrakt weiss, grüne Läden, Bruchsteinturm (Wikidata-Objekt Q685261 «Schloss Uster» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Das_%27Schloss%27_in_Uster,_Ansicht_von_der_Burgstrasse_2012-11-14_13-31-24_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Industriestrasse 1a",
+   "lat": 47.350742,
+   "lon": 8.719119,
+   "fassade": "industrie",
+   "wand": "#e2c88e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bahnhof Uster mit zwei Lokremisen, gelb, graublaue Tore (Wikidata-Objekt Q29574267 «Bahnhof Uster mit zwei Lokremisen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Uster_mit_zwei_Lok-Remisen_2011-08-07_14-47-42_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gerichtsstrasse 17",
+   "lat": 47.350594,
+   "lon": 8.714702,
+   "fassade": "putz",
+   "wand": "#bdbcb6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bezirksgebäude, grau, Treppengiebel (Wikidata-Objekt Q29933172 «Bezirksgebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ponte1112, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bezirksgeb%C3%A4ude_Kulturg%C3%BCter_2397.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Florastrasse 18",
+   "lat": 47.347534,
+   "lon": 8.720336,
+   "fassade": "gruenderzeit",
+   "wand": "#cfa3a2",
+   "laeden": "#4a6f8c",
+   "dach": null,
+   "notiz": "Ehemalige Fabrikantenvilla Trüb / Grunholzer / Zangger, rosa, blaue Läden, graugrüne Sandsteingliederungen (Wikidata-Objekt Q29933176 «Ehemalige Fabrikantenvilla Trüb / Grunholzer / Zangger» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Uster_Florastr18.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Florastrasse 26",
+   "lat": 47.347027,
+   "lon": 8.721997,
+   "fassade": "putz",
+   "wand": "#eceeed",
+   "laeden": "#3d5a48",
+   "dach": null,
+   "notiz": "Kinderkrippe, weiss, dunkelgrüne Läden, Sgraffito-Ornamente (Wikidata-Objekt Q29933178 «Kinderkrippe» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ponte1112, CC BY-SA 3.0 de, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kulturg%C3%BCter_2384.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hasenbühlstrasse 10",
+   "lat": 47.35474,
+   "lon": 8.721611,
+   "fassade": "putz",
+   "wand": "#dfcdbd",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#d0b791",
+   "notiz": "Primarschulanlage Hasenbühl, crème, ockerfarbener Sandsteinsockel (Wikidata-Objekt Q29933183 «Primarschulanlage Hasenbühl» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Uster_-_Hasenb%C3%BChlstrasse_2011-09-02_13-00-54.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

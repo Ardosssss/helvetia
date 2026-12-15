@@ -2095,6 +2095,103 @@
       "notiz": "Stadthaus, gelber Neuenburger Stein, braunviolette Läden (Wikidata-Objekt Q29891736 «Haus Gonset, ehemaliges Haus Haldimand» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Yverdon_Rue_du_Lac_6.JPG",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue de la Porcelaine 11",
+      "lat": 46.383732,
+      "lon": 6.24218,
+      "fassade": "romand",
+      "wand": "#d4c8be",
+      "laeden": "#a8b3c0",
+      "dach": null,
+      "notiz": "Ehemalige Porzellanfabrik, rosabeige, hellgraublaue Läden (Wikidata-Objekt Q29891291 «Ehemalige Porzellanfabrik» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: DarDarCH, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ancienne_porcelainerie_de_Nyon.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place du Marché 1",
+      "lat": 46.381783,
+      "lon": 6.238597,
+      "fassade": "laube",
+      "wand": "#ecebe6",
+      "laeden": "#67706a",
+      "dach": null,
+      "notiz": "Haus, weiss, graugrüne Läden, Arkaden (Wikidata-Objekt Q29891304 «Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: DarDarCH, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Immeuble,_angle_Place_du_March%C3%A9_et_Grand-Rue_(Nyon).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue Delafléchère 1",
+      "lat": 46.381927,
+      "lon": 6.238162,
+      "fassade": "romand",
+      "wand": "#ecece8",
+      "laeden": "#2b6a7c",
+      "dach": null,
+      "notiz": "Haus, weiss, petrolblaue Läden (Wikidata-Objekt Q29891305 «Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: DarDarCH, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Immeuble,_Rue_Delafl%C3%A9ch%C3%A8re_1_(Nyon).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue de Rive 53",
+      "lat": 46.381207,
+      "lon": 6.241762,
+      "fassade": "stein",
+      "wand": "#dccfb2",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Caesar Turm, beiger Bruchstein (Wikidata-Objekt Q29891319 «Caesar Turm» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Nyon,_Tour_C%C3%A9sar.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Grand-Rue 54",
+      "lat": 46.509174,
+      "lon": 6.498266,
+      "fassade": "sandstein",
+      "wand": "#c4b3a5",
+      "laeden": null,
+      "dach": null,
+      "sockel": "#a3826e",
+      "notiz": "Gebäude, rosabeiger Sandstein-Quaderbau, rötliches Erdgeschoss (Wikidata-Objekt Q3278626 «Gebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pymouss, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Morges_-_Mus%C3%A9e_Alexis_Forel_01.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Grand-Rue 83 (Morges)",
+      "lat": 46.50832,
+      "lon": 6.497635,
+      "fassade": "altstadt_laeden",
+      "wand": "#cfcfc8",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Ehemaliges Haus Redard, hellgrau, Geschäfte im Erdgeschoss (Wikidata-Objekt Q29891196 «Ehemaliges Haus Redard» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Stedewa, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ancienne_Maison_Redard.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue Docteur-Yersin 1",
+      "lat": 46.511578,
+      "lon": 6.499299,
+      "fassade": "putz",
+      "wand": "#ebe3d2",
+      "laeden": "#cfccc4",
+      "dach": null,
+      "notiz": "Maison de Seigneux, gebrochenes Weiss, hellgraue Läden (Wikidata-Objekt Q29891221 «Maison de Seigneux» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Stedewa, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Maison_de_Seigneux.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place Saint-Louis 2",
+      "lat": 46.511227,
+      "lon": 6.499576,
+      "fassade": "romand",
+      "wand": "#e2e2df",
+      "laeden": "#aeb0ad",
+      "dach": null,
+      "notiz": "Gericht, weissgrau, hellgraue Läden, graue Fenstergewände (Wikidata-Objekt Q29891228 «Gericht» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Stedewa, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ancien_tribunal_du_district_de_Morges.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

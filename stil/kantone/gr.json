@@ -1372,6 +1372,19 @@
    "notiz": "Villa, gelb, weisse Läden, grauer Steinsockel (Wikidata-Objekt Q29784664 «Villa Zambail» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:ChurMasanserStr40.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Promenade 43",
+   "lat": 46.793575,
+   "lon": 9.820578,
+   "fassade": "putz",
+   "wand": "#c5c0b8",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#9a9088",
+   "notiz": "Alte Post, hell graubeige mit Sgraffito, graubrauner Steinsockel (Wikidata-Objekt Q29784676 «Alte Post» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:DavosPost.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

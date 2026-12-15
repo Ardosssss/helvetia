@@ -1142,6 +1142,31 @@
    "notiz": "Hotel Wysses Rössli, cremeweiss, graue Läden (Wikidata-Objekt Q132299328 «Hotel Wysses Rössli» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Hotel_%22Wysses_R%C3%B6ssli%22,_Hauptplatz_3_in_Schwyz_(2022).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Klostermühlestrasse 16",
+   "lat": 47.133163,
+   "lon": 8.747666,
+   "fassade": "putz",
+   "wand": "#d8d9d2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Klostermühle, hellgrau-weiss, graue Fenstergewände (Wikidata-Objekt Q29881487 «Haus Klostermühle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Chris.urs-o, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Klosterm%C3%BChle.4223.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schwanenstrasse 29",
+   "lat": 47.12661,
+   "lon": 8.748109,
+   "fassade": "backstein",
+   "wand": "#a14e38",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#6f6c62",
+   "notiz": "Haus Tulipan, roter Backstein mit hellen Stuckornamenten, graues Erdgeschoss (Wikidata-Objekt Q29881491 «Haus Tulipan» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Chris.urs-o, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Tulipan.4210.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1561,6 +1561,43 @@
    "notiz": "ehemalige Handelsschule, cremeweiss (Wikidata-Objekt Q29883980 «Ehemalige kantonale Handelsschule» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Vale-B*Girl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Tribunale_Penale_Federale_(Bellinzona).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Vincenzo Vela 16",
+   "lat": 45.871643,
+   "lon": 8.985926,
+   "fassade": "mediterran",
+   "wand": "#dcbb85",
+   "laeden": "#c6c6c8",
+   "dach": null,
+   "notiz": "Haus Croci, ockergelb, hellgraue Läden (Wikidata-Objekt Q29527371 «Haus Croci» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WPestana, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Casa_Croci_(Mendrisio).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Pontico Virunio 6",
+   "lat": 45.86953,
+   "lon": 8.986949,
+   "fassade": "mediterran",
+   "wand": "#dbc0ae",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Palazzo Pollini, hellrosa mit gemalten Fensterrahmen (Wikidata-Objekt Q29527393 «Palazzo Pollini» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WPestana, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_Pollini_I_(Mendrisio).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Alfonso Turconi 25",
+   "lat": 45.867455,
+   "lon": 8.983771,
+   "fassade": "mediterran",
+   "wand": "#d9bf78",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a8a9a5",
+   "notiz": "Hospiz der Heiligen Jungfrau (Turconi-Palast / Architekturakademie), gelb mit hellen Säulen, grauer Steinsockel (Wikidata-Objekt Q29884523 «Hospiz der Heiligen Jungfrau (Turconi-Palast / Architekturakademie)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Civvì, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_Turconi_Mendrisio.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

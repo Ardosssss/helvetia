@@ -1495,6 +1495,56 @@
    "notiz": "Maison du Diable, ziegelrot, olivgrüne Läden (Wikidata-Objekt Q29928331 «Maison du Diable» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Vaquins, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Maison_Diable_Sion.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Avenue de la Gare 6",
+   "lat": 46.102009,
+   "lon": 7.073968,
+   "fassade": "gruenderzeit",
+   "wand": "#e3c79f",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a9adb0",
+   "notiz": "Museum der Erdwissenschaften, crèmegelb mit hellen Gliederungen, graues Steinerdgeschoss (Wikidata-Objekt Q27485044 «Museum der Erdwissenschaften» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Tiia Monto, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Martigny_-_Avenue_de_la_Gare_6.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Marc Morand 13",
+   "lat": 46.103523,
+   "lon": 7.071878,
+   "fassade": "hotel",
+   "wand": "#eaebe8",
+   "laeden": "#65676b",
+   "dach": null,
+   "notiz": "Hotel Clerc, weiss, graue Läden (Wikidata-Objekt Q29892276 «Hotel Clerc» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: vaquins, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Clerc_2013-09-29_13-36-03.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 1",
+   "lat": 46.31921,
+   "lon": 7.988235,
+   "fassade": "putz",
+   "wand": "#e6e3d9",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#8e9298",
+   "notiz": "Bahnhof Brig, gebrochenes Weiss mit graugrünen Gliederungen, graues Steinerdgeschoss (Wikidata-Objekt Q2082964 «Bahnhof Brig» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leonhard Lenz, CC0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Brig_2022-09-30_02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 9a",
+   "lat": 46.322269,
+   "lon": 7.985618,
+   "fassade": "modern",
+   "wand": "#cecccb",
+   "laeden": null,
+   "dach": null,
+   "notiz": "World Nature Forum, hellgrau, glatt (Wikidata-Objekt Q140199041 «World Nature Forum» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leonhard Lenz, CC0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:World_Nature_Forum_Naters_2022-09-30_01.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

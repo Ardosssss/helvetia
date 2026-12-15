@@ -1210,6 +1210,17 @@ Wunsch: Häuser nicht nur in den Städten und im Raum Luzern, sondern im ganzen 
   - Vergleich auf derselben Maschine, Software-Grafik, Desktop: Emmental und Fläcke je 1,3 → 1,5 Bilder/s, Vallée de Joux 1,0 → 1,0.
   - Auf dieser Maschine liegt auch die Fläcke ohne viel Wald nur bei 1,3 bis 1,8 Bilder/s. Für echte Grafikkarten sagen diese Messungen wenig, messen kann ich das hier nicht.
 
+## Livegang 29 (15.12.2026)
+
+- Beide Live-Branches stehen auf 8b7468c: 89 Fassaden aus Wikidata-Objekten in Zürich.
+- Geändert sind nur Stildaten (`stil/kantone/zh.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 2979 Wahrzeichen.
+- Live-Test an der Rousseaustrasse in Zürich:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200 (in Zürich liegen um diesen Punkt keine weiteren Objektdateien);
+  - 17 von 18 Luftbildern über den Hintergrundweg.
+- Das Schulhaus Letten erscheint live lachsrosa.
+
 ## Fassaden aus Wikidata-Objekten, fünfte Runde: Zürich (15.12.2026)
 
 Gleiches Verfahren wie in den ersten vier Runden. Das Rechteck umfasst die Stadt Zürich und Teile der Nachbargemeinden (zum Beispiel Küsnacht, Schlieren, Stallikon, Regensdorf).

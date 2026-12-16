@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 44 (16.12.2026)
+
+- Beide Live-Branches stehen auf 22d6d0b. Neu sind 280 Fassaden aus Wikidata-Objekten: 262 aus 41 weiteren Orten der Rasterabfrage (neunzehnte Runde) und 18 Nachträge zur achtzehnten Runde.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 5521 Wahrzeichen.
+- Live-Test in Lutzenberg bei Hellbüchel 259:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Hellbüchel 259».
+
 ## Fassaden aus Wikidata-Objekten, neunzehnte Runde: 41 weitere Orte aus der Rasterabfrage, Nachtrag zur achtzehnten Runde (16.12.2026)
 
 Fortsetzung der achtzehnten Runde: aus derselben Restmenge der Rasterabfrage alle Orte mit mindestens 13 Objekten unter derselben Postleitzahl. Das sind vor allem Berner Dörfer (Bleienbach, Brügg, Wynau, Mattstetten, Deisswil, Münchringen, Grosshöchstetten, Stettlen, Erlenbach im Simmental, Ferenbalm, Niederscherli), Appenzeller Dörfer (Speicher, Heiden, Lutzenberg, Waldstatt, Appenzell), Glarner Dörfer (Ennenda, Schwanden), Schaffhauser Weinbaudörfer (Gächlingen, Wilchingen, Hallau) sowie Orte in Obwalden, Schwyz, Zug, Uri, Thurgau, Aargau, Basel-Landschaft, Jura und Waadt. Bei Murten, Burgdorf und Appenzell sind es die Reste ausserhalb der früher bearbeiteten Rechtecke; die Herisauer Reste liegen verstreut und sind nicht dabei.

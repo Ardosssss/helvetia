@@ -1545,6 +1545,56 @@
    "notiz": "Waschhaus, weiss, hellgraue Läden (Wikidata-Objekt Q136298559 «Waschhaus zum Löchli» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Zug_Ob_Altstadt_20.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Fildernweg 3",
+   "lat": 47.191513,
+   "lon": 8.445908,
+   "fassade": "scheune",
+   "wand": "#d0b88e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Stallscheune (Versicherungs-Nr. 110b), helles Naturholz (Wikidata-Objekt Q29573960 «Stallscheune (Versicherungs-Nr. 110b)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schulerst, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Cham_Stallscheune_Nr._110b_2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Zugerstrasse 8",
+   "lat": 47.181423,
+   "lon": 8.460922,
+   "fassade": "backstein",
+   "wand": "#c8bfa8",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a2a39f",
+   "notiz": "Haus Nestlé mit Pförtnerhaus, hellgelblicher Backstein, graue Steingliederung (Wikidata-Objekt Q29929935 «Haus Nestlé mit Pförtnerhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Cham-Nestle-Haus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchbühl 8",
+   "lat": 47.179375,
+   "lon": 8.458784,
+   "fassade": "putz",
+   "wand": "#edece7",
+   "laeden": "#2c4a36",
+   "dach": null,
+   "notiz": "Bänihaus, weiss, dunkelgrüne Läden (Wikidata-Objekt Q107486304 «Bänihaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Cham-Baenihaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Plegi 1",
+   "lat": 47.199772,
+   "lon": 8.465651,
+   "fassade": "holz_dunkel",
+   "wand": "#5e3224",
+   "laeden": "#2f4a3b",
+   "dach": null,
+   "sockel": "#efeeea",
+   "notiz": "Wohnhaus / Bauernhaus Plegihof, dunkles rotbraunes Holz, grüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q135193478 «Wohnhaus / Bauernhaus Plegihof» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Urs Simmen, 8635, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:P1210304k.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -5904,6 +5904,44 @@
    "notiz": "Aufnahmegebäude Küsnacht ZH, grau (Wikidata-Objekt Q127164350 «Aufnahmegebäude Küsnacht ZH» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Moritz Twente, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:KUES028_Kuesnacht_MaxVogt_20240705_165116.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bockenweg 1",
+   "lat": 47.243,
+   "lon": 8.612693,
+   "fassade": "putz",
+   "wand": "#f1eee6",
+   "laeden": "#1b3d60",
+   "dach": null,
+   "notiz": "Landgut Bocken, weiss, dunkelblaue Läden (Wikidata-Objekt Q1802954 «Landgut Bocken» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Landgut_Bocken,_Hauptgeb%C3%A4ude,_Bockenweg_in_Horgen_2011-09-22_13-00-10_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 175",
+   "lat": 47.259895,
+   "lon": 8.600575,
+   "fassade": "riegel_dunkel",
+   "wand": "#efebe1",
+   "laeden": "#2f5a36",
+   "dach": null,
+   "sockel": "#a19c8e",
+   "notiz": "Agentenhaus, Fachwerk mit rotbraunen Balken, grüne Läden, Bruchsteinsockel (Wikidata-Objekt Q23783841 «Agentenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sogenanntes_Agentenhaus,_Seestrasse_175_in_Horgen_2011-08-29_15-15-20.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seegartenstrasse 12",
+   "lat": 47.262375,
+   "lon": 8.595073,
+   "fassade": "stein",
+   "wand": "#d6d4cc",
+   "laeden": "#2e5a42",
+   "dach": null,
+   "sockel": "#a9a69d",
+   "notiz": "Villa Seerose (1903), hellgrauer Bruchstein, grüne Läden, grauer Quadersockel (Wikidata-Objekt Q29932784 «Villa Seerose (1903)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland zh, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Horgen_-_Villa_Seerose_-_Z%C3%BCrichsee_-_ZSG_W%C3%A4denswil_2012-07-30_10-14-47_ShiftN.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

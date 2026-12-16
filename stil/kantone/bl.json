@@ -1238,6 +1238,92 @@
    "notiz": "Villa Scholer, weiss, graue Läden (Wikidata-Objekt Q29679042 «Villa Scholer» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Port(u*o)s, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa-Scholer-1838-Strasse-02.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 61",
+   "lat": 47.463821,
+   "lon": 7.812073,
+   "fassade": "putz",
+   "wand": "#ebebe6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, weiss (Wikidata-Objekt Q29681670 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Wm1bl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Hauptstrasse_61_Sissach.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 110",
+   "lat": 47.464996,
+   "lon": 7.80813,
+   "fassade": "putz",
+   "wand": "#e9e7df",
+   "laeden": "#8e928b",
+   "dach": null,
+   "notiz": "Bezirksgericht, weiss, graue Läden (Wikidata-Objekt Q29681696 «Bezirksgericht» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Sissach-Bezirksgericht.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 35",
+   "lat": 47.462791,
+   "lon": 7.814764,
+   "fassade": "gruenderzeit",
+   "wand": "#dfa843",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a8a9a5",
+   "notiz": "Buess Weinbau, gelb mit weissen Gliederungen, grauer Quadersockel (Wikidata-Objekt Q29681711 «Buess Weinbau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Sissach-Buess-Weinbau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Pfarrgasse 1",
+   "lat": 47.465187,
+   "lon": 7.811476,
+   "fassade": "putz",
+   "wand": "#e4e1d6",
+   "laeden": "#5e7c5f",
+   "dach": null,
+   "notiz": "Evangelisch-reformiertes Pfarrhaus, gebrochen weiss, graugrüne Läden (Wikidata-Objekt Q29681740 «Evangelisch-reformiertes Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Wm1bl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus_Sissach.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Allmendweg 35",
+   "lat": 47.468403,
+   "lon": 7.807491,
+   "fassade": "industrie",
+   "wand": "#e3d8c4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Untere Fabrik, cremebeige (Wikidata-Objekt Q29681769 «Untere Fabrik» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: xSumejax, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Untere_Fabrik,_Sissach.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 55",
+   "lat": 47.463642,
+   "lon": 7.812506,
+   "fassade": "altstadt_laeden",
+   "wand": "#efefeb",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#d6d0be",
+   "notiz": "Wohn- und Geschäftshaus «Cheesmeyer», weiss, Kalksteinpfeiler im Erdgeschoss (Wikidata-Objekt Q29681783 «Wohn- und Geschäftshaus «Cheesmeyer»» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Traumrune, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sissach-Cheesmeyer_03.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 1",
+   "lat": 47.461617,
+   "lon": 7.819715,
+   "fassade": "putz",
+   "wand": "#e6e7e3",
+   "laeden": "#4f6782",
+   "dach": null,
+   "notiz": "Wohnhaus Kreuzmatt, weiss, blaugraue Läden (Wikidata-Objekt Q29681796 «Wohnhaus Kreuzmatt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: xSumejax, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Kreuzmatt.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1184,6 +1184,19 @@
    "notiz": "Ehemaliges Bezirksspital (1871-1875), blassrosa, Sandsteinsockel (Wikidata-Objekt Q141182310 «Ehemaliges Bezirksspital (1871-1875)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Rudolf H. Boettcher, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Police_cantonale_-_ancien_h%C3%B4pital,_Moutier.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Clos de la Gindrée 17",
+   "lat": 47.364941,
+   "lon": 7.157604,
+   "fassade": "putz",
+   "wand": "#e2d9cd",
+   "laeden": "#2f5a50",
+   "dach": null,
+   "sockel": "#8f8683",
+   "notiz": "Arbeiterhaus La Cité, gebrochenes Weiss, dunkelgrüne Läden, grauer Sockel (Wikidata-Objekt Q29785346 «Arbeiterhaus La Cité» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Arbeiterhaus_La_Cit%C3%A9,_St-Ursanne_JU_20231018-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

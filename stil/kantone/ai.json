@@ -952,6 +952,43 @@
    "notiz": "Heidenhaus, braunes Holz, grüne Läden (Wikidata-Objekt Q29650389 «Heidenhaus, Grubenmann, früher Baumanns Heimat» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Heidenhaus_Weissbadstrasse_43_Appenzell_P1030798.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bleichestrasse 8",
+   "lat": 47.328316,
+   "lon": 9.418261,
+   "fassade": "schindel",
+   "wand": "#85857a",
+   "laeden": "#4e7e5a",
+   "dach": null,
+   "sockel": "#eceeee",
+   "notiz": "Alte Bleiche, graues Täfer mit grüner Bemalung, grüne Läden, weisses Erdgeschoss (Wikidata-Objekt Q19362423 «Alte Bleiche» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:R%C3%BCte,_alte_Bleiche.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Sonnhalde 43",
+   "lat": 47.336121,
+   "lon": 9.415009,
+   "fassade": "schindel",
+   "wand": "#e6e0cf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Kirchlehn, cremeweiss gestrichen (Wikidata-Objekt Q29581996 «Bauernhaus Kirchlehn» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirchlehn_Haus_Hersche_P1030840.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bödeli 2",
+   "lat": 47.338486,
+   "lon": 9.413033,
+   "fassade": "schindel",
+   "wand": "#6e3f2c",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus J. Wild, rotbraunes Täfer (Wikidata-Objekt Q29581952 «Bauernhaus J. Wild, Untere Lauften» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Wild_Appenzell_P1030833.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

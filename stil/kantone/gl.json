@@ -1245,6 +1245,78 @@
    "notiz": "Zaunschulhaus, cremeweiss, braune Läden (Wikidata-Objekt Q29712616 «Zaunschulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: YHH1029, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Zaunschulhaus,_Glarus.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Schulhausstrasse 3a",
+   "lat": 47.033428,
+   "lon": 9.079414,
+   "fassade": "putz",
+   "wand": "#e3d6c2",
+   "laeden": "#9c9a8c",
+   "dach": null,
+   "notiz": "Altes Schulhaus, hellbeige, graue Läden (Wikidata-Objekt Q29711928 «Altes Schulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Altes-Schulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Poststrasse 2a",
+   "lat": 47.033367,
+   "lon": 9.077766,
+   "fassade": "gruenderzeit",
+   "wand": "#d6d0c4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Gemeindehaus, hellgrauer Stein (Wikidata-Objekt Q29711967 «Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Gemeindehaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Obere Säge 2",
+   "lat": 47.035065,
+   "lon": 9.079509,
+   "fassade": "putz",
+   "wand": "#e1ccaa",
+   "laeden": "#66505e",
+   "dach": null,
+   "notiz": "Haus Sunnezyt, sandgelb, altviolette Läden (Wikidata-Objekt Q29712126 «Haus Sunnezyt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Haus-Sunnezyt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Thonerstrasse 91",
+   "lat": 46.995117,
+   "lon": 9.070697,
+   "fassade": "putz",
+   "wand": "#e6e2da",
+   "laeden": "#b8c0b6",
+   "dach": null,
+   "notiz": "Blumerhaus VII, Güetli, hellgrauer Rauputz, hellgraue Läden (Wikidata-Objekt Q29784375 «Blumerhaus VII, Güetli» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Blumerhaus-VII-Gueetli.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Plattenaustrasse 8",
+   "lat": 46.993481,
+   "lon": 9.075541,
+   "fassade": "putz",
+   "wand": "#c4b8a2",
+   "laeden": "#6a7a68",
+   "dach": null,
+   "notiz": "Häusergruppe an der Wühre, Haus Tschudi, graubeige, graugrüne Läden (Wikidata-Objekt Q29784401 «Häusergruppe an der Wühre, Haus Tschudi» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Tschudi,_Schwanden_GL_20230911-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Abläsch 5",
+   "lat": 46.995697,
+   "lon": 9.074772,
+   "fassade": "holz_hell",
+   "wand": "#b89e7e",
+   "laeden": "#6a7c5c",
+   "dach": null,
+   "notiz": "Holzhaus bei der reformierten Kirche, hellbraunes Holz, grüne Läden (Wikidata-Objekt Q29784404 «Holzhaus bei der reformierten Kirche» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Holzhaus-Ablaesch.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

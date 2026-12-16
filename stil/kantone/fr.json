@@ -3329,6 +3329,18 @@
    "notiz": "Mietshaus von Charles Bosson, hellbeiger Sandstein (Wikidata-Objekt Q29697857 «Mietshaus von Charles Bosson» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Christophe95, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Grand-Rue_18,_Romont.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Löwenberg 45",
+   "lat": 46.938965,
+   "lon": 7.13771,
+   "fassade": "putz",
+   "wand": "#ebe5d8",
+   "laeden": "#d3d5d5",
+   "dach": null,
+   "notiz": "Schloss Löwenberg, cremeweiss, hellgraue Läden, gelbe Sandsteingewände (Wikidata-Objekt Q6711377 «Schloss Löwenberg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:L%C3%B6wenberg_Castle_Apr_2011.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

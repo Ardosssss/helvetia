@@ -1188,6 +1188,18 @@
    "notiz": "Postgebäude, ockergelbe Backsteinfelder, graues Steinerdgeschoss (Wikidata-Objekt Q29890266 «Postgebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Kaelingisler2, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Post_Altdorf_Nordfassade.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rütistrasse 5",
+   "lat": 46.637749,
+   "lon": 8.596814,
+   "fassade": "stein",
+   "wand": "#ada08d",
+   "laeden": "#c45452",
+   "dach": null,
+   "notiz": "Soldatenhaus, graubeiger Naturstein, rote Läden (Wikidata-Objekt Q118868811 «Soldatenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Soldatenstube.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

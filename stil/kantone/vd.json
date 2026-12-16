@@ -2338,6 +2338,45 @@
       "notiz": "Maison de Denezy, hellgraubeige, rote Läden (Wikidata-Objekt Q29891280 «Maison de Denezy» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Christophe95, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Maison_de_Denezy,_Moudon.JPG",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de la Gare 68",
+      "lat": 46.25148,
+      "lon": 7.000812,
+      "fassade": "romand",
+      "wand": "#dea47a",
+      "laeden": "#7a7e7a",
+      "dach": null,
+      "sockel": "#b3a690",
+      "notiz": "Bahnhof Bex, lachsorange, graue Läden, Steinsockel (Wikidata-Objekt Q12174783 «Bahnhof Bex» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:2014-Bex-Gare.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue Centrale 8",
+      "lat": 46.251221,
+      "lon": 7.013716,
+      "fassade": "romand",
+      "wand": "#e9e5dc",
+      "laeden": "#5a9bd5",
+      "dach": null,
+      "sockel": "#aaa69f",
+      "notiz": "Rathaus, weiss, blau-weiss geflammte Läden, grauer Steinsockel (Wikidata-Objekt Q29890542 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Vaquins, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Ville_Bex.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Route des Dévens 6",
+      "lat": 46.270123,
+      "lon": 7.017354,
+      "fassade": "putz",
+      "wand": "#ecd6d2",
+      "laeden": "#1d5a4a",
+      "dach": null,
+      "sockel": "#a8b0b6",
+      "notiz": "Ehemaliges Haus des Salinendirektors, blassrosa, dunkelgrüne Läden, grauer Sockel (Wikidata-Objekt Q29890549 «Ehemaliges Haus des Salinendirektors» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:2014-Bex-Haus-Salinendirektor.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

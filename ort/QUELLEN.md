@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 43 (16.12.2026)
+
+- Beide Live-Branches stehen auf 1994cba. Neu sind 420 Fassaden aus Wikidata-Objekten in 31 Orten aus der Rasterabfrage (achtzehnte Runde).
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 5241 Wahrzeichen.
+- Live-Test in Urtenen-Schönbühl beim Gasthof Bären (Grauholzstrasse 20):
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Grauholzstrasse 20».
+
 ## Fassaden aus Wikidata-Objekten, achtzehnte Runde: 31 Orte aus einer Rasterabfrage (16.12.2026)
 
 Bisher habe ich die Orte von Hand ausgewählt. Diesmal habe ich die ganze Schweiz in 171 Kacheln zu 0,25 Grad nach Wikidata-Objekten mit Adresse (P6375) und Bild (P18) abgefragt. Davon habe ich die 85 schon bearbeiteten Ortsrechtecke abgezogen und alles ausserhalb der Landesgrenze entfernt (swissBOUNDARIES3D, dieselbe Grenze wie im Spiel). Es blieben 8508 Objekte. Die 31 Orte mit mindestens 20 Objekten unter derselben Postleitzahl bilden diese Runde: vor allem Berner Dörfer nördlich und östlich von Bern und Appenzeller Dörfer, dazu Bad Zurzach, Pruntrut, Moutier, Steckborn, Romanshorn, Arth, Steinen, Ardez, Dottikon und Wettingen. Je Ort zählen nur die Objekte mit seiner Postleitzahl; so landet kein Haus in zwei Nachbarorten. In Kreuzlingen, Herisau und Liestal sind es die Reste ausserhalb der früher bearbeiteten Rechtecke.

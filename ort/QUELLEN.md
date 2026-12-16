@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 42 (16.12.2026)
+
+- Beide Live-Branches stehen auf 7640cfa. Neu sind 245 Fassaden aus Wikidata-Objekten in 24 Kleinstädten (siebzehnte Runde) und die 5 Biel-Nachträge aus der sechzehnten Runde, Teil 4.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 4821 Wahrzeichen.
+- Live-Test in Stein am Rhein bei der Brodlaubegass 1:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 11 von 12 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Brodlaubegass 1».
+
 ## Fassaden aus Wikidata-Objekten, siebzehnte Runde: 24 Kleinstädte (16.12.2026)
 
 Gleiches Verfahren wie in den Runden davor, jetzt für historische Kleinstädte mit vielen erfassten Häusern. Sechs Hilfsagenten haben die Bögen abgelesen. Danach habe ich ihre unsicheren Zeilen zurückgenommen. Neu weggelassen ist dabei auch alles, was nur über die Bildmitte oder über die Nummernfolge der Nachbarhäuser zugeordnet war. Sicher zugeordnet gelten Häuser mit Hausname oder passender Hausnummer auf der Fassade. In Stein am Rhein betrifft das zum Beispiel «Zur Vorderen Krone», «Zum Steinbock», «Zur Harfe» und «Zum schwarzen Horn».

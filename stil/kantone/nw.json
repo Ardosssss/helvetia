@@ -1186,6 +1186,68 @@
    "notiz": "Rathaus, weiss, graue Steingewände (Wikidata-Objekt Q29523478 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Scoutboy, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Stans_rathaus_2_thm.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Quai 1",
+   "lat": 46.975697,
+   "lon": 8.425056,
+   "fassade": "gruenderzeit",
+   "wand": "#e8cfa6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Dr. Blunschi, blassgelb, weisse Stuckgliederung (Wikidata-Objekt Q29786127 «Villa Dr. Blunschi» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Buochs-Villa-Blunschi.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Zillern 1",
+   "lat": 46.968822,
+   "lon": 8.425328,
+   "fassade": "holz_dunkel",
+   "wand": "#6e6a66",
+   "laeden": "#a3858a",
+   "dach": null,
+   "sockel": "#e2e0dc",
+   "notiz": "Speicher Zillern, verwittertes graues Holz, altrosa Läden, weisser Sockel (Wikidata-Objekt Q121938766 «Speicher Zillern» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Speicher_Zillern,_Buochs_NW_20241105-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Glaserweg 3",
+   "lat": 46.981979,
+   "lon": 8.310868,
+   "fassade": "schindel",
+   "wand": "#c5503c",
+   "laeden": "#264536",
+   "dach": null,
+   "notiz": "Haus Thuniger mit Pächterhäuschen, rot gestrichene Schindeln, dunkelgrüne Läden (Wikidata-Objekt Q29786160 «Haus Thuniger mit Pächterhäuschen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Hergiswil-NW-Haus-Thuninger.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Käppelimattstrasse 4",
+   "lat": 46.987934,
+   "lon": 8.31198,
+   "fassade": "schindel",
+   "wand": "#4e3e3a",
+   "laeden": "#6a9a7e",
+   "dach": null,
+   "sockel": "#cdbca8",
+   "notiz": "Haus Chäppelimatt, dunkelbraune Schindeln, hellgrüne Läden, beiger Sockel (Wikidata-Objekt Q121597501 «Haus Chäppelimatt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Ch%C3%A4ppelimatt,_Hergiswil_NW_20241105-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Renggstrasse 1",
+   "lat": 46.98457,
+   "lon": 8.30967,
+   "fassade": "schindel",
+   "wand": "#7a5444",
+   "laeden": "#c8586a",
+   "dach": null,
+   "notiz": "Bauernhaus Benzenhalten, braune Schindeln, pinkrote Läden (Wikidata-Objekt Q121603170 «Bauernhaus Benzenhalten» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Benzenhalten,_Hergiswil_NW_20241105-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1643,6 +1643,93 @@
    "notiz": "Druckerei Saint-Augustin, rosabeige (Wikidata-Objekt Q131387565 «Druckerei Saint-Augustin» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Martin Thurnherr, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Imprimerie_Saint-Augustin_Av._du_Simplon_4_VS_01.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Spittelgasse 4",
+   "lat": 46.289753,
+   "lon": 7.881112,
+   "fassade": "putz",
+   "wand": "#f0efeb",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altes Spittel, weiss, graue Steingewände (Wikidata-Objekt Q15280910 «Altes Spittel» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Amagra lacroix, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:VispSpittel.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "St. Jodernstrasse 3",
+   "lat": 46.287571,
+   "lon": 7.882167,
+   "fassade": "putz",
+   "wand": "#f0f0ec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Pflanzetta, weiss, graue Eckquader (Wikidata-Objekt Q15840336 «Pflanzetta» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Amagra lacroix, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:VispPflanzetta.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hengert 3",
+   "lat": 46.398746,
+   "lon": 8.146047,
+   "fassade": "bemalt",
+   "wand": "#e6e5e0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Museum im Zendenrathaus, weiss mit grossem Wandbild, Steingewände (Wikidata-Objekt Q27480211 «Museum im Zendenrathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ernen_Zendenrathaus_Museum.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hengert 1",
+   "lat": 46.39901,
+   "lon": 8.145801,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3628",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe4",
+   "notiz": "Tellenhaus, dunkelbraunes Holz, weiss verputztes Erdgeschoss mit Wandmalereien (Wikidata-Objekt Q29527700 «Tellenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ernen-Tellenhaus-ps.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Flüe 1",
+   "lat": 46.398197,
+   "lon": 8.144065,
+   "fassade": "holz_dunkel",
+   "wand": "#4e3a2c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e6e6e0",
+   "notiz": "Pfarrhaus, dunkelbraunes Holz, weiss verputzter Sockel (Wikidata-Objekt Q29892030 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ernen_Pfarrhaus.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bieu 13",
+   "lat": 46.398586,
+   "lon": 8.144365,
+   "fassade": "holz_dunkel",
+   "wand": "#3e3028",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e4e2da",
+   "notiz": "Kaplaneihaus, schwarzbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q131283716 «Kaplaneihaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ernen_Kaplaneihaus_4.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Galdinen 1",
+   "lat": 46.317585,
+   "lon": 7.632182,
+   "fassade": "putz",
+   "wand": "#e8e6dc",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Majorshof von Werra Galdinen, weiss, mit Turm und rotem Fachwerk (Wikidata-Objekt Q29892243 «Majorshof von Werra Galdinen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Björn Sothmann, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Majorshof_von_Werra_20_12_2014_04.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

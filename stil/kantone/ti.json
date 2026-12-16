@@ -1672,6 +1672,30 @@
    "notiz": "mairie d'Ascona, rot mit hellen Fenstergewänden, grauer Granitsockel (Wikidata-Objekt Q69789662 «mairie d'Ascona» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Municipio_20160628-02.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Riva da Sant Antoni 10",
+   "lat": 45.922501,
+   "lon": 8.913523,
+   "fassade": "mediterran",
+   "wand": "#dcae72",
+   "laeden": "#6a3a28",
+   "dach": null,
+   "notiz": "Gemeindehaus Morcote, ockergelb, braune Läden (Wikidata-Objekt Q29884560 «Gemeindehaus Morcote» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Casa_Comunale_Morcote_TI.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Riveta da la Tor 18",
+   "lat": 45.923271,
+   "lon": 8.917706,
+   "fassade": "stein",
+   "wand": "#968a78",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Torre del Capitano, graubraunes Quadermauerwerk (Wikidata-Objekt Q29884563 «Torre del Capitano» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hermann Junghans, CC BY-SA 3.0 de, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Torre_del_Capitano_Morcote.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

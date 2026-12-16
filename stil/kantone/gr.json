@@ -1493,6 +1493,79 @@
    "notiz": "Wohnhaus mit Stallscheune, weiss mit braunem Sgraffito (Wikidata-Objekt Q29785107 «Wohnhaus mit Stallscheune» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ardez_Sur_En_4.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Spultri 2",
+   "lat": 46.326443,
+   "lon": 10.056674,
+   "fassade": "putz",
+   "wand": "#ebdfcd",
+   "laeden": null,
+   "dach": null,
+   "notiz": "De Bassus Mengotti Palast, cremeweiss, ockerfarbene Eckpilaster (Wikidata-Objekt Q29521507 «De Bassus Mengotti Palast» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Poschiavo-Bassus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Mezz 18",
+   "lat": 46.326252,
+   "lon": 10.058043,
+   "fassade": "hotel",
+   "wand": "#dcbcb2",
+   "laeden": "#2e4a3c",
+   "dach": null,
+   "sockel": "#9a9c9c",
+   "notiz": "Casa Albrici (Gasthaus), altrosa, dunkelgrüne Läden, graues Steinerdgeschoss (Wikidata-Objekt Q29784953 «Casa Albrici (Gasthaus)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Nina H., CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Albrici,_Poschiavo.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via di Puntunai 20",
+   "lat": 46.325027,
+   "lon": 10.057156,
+   "fassade": "putz",
+   "wand": "#f4e3c6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Matossi-Lendi Palast, hell cremegelb, gemalte Fensterrahmungen (Wikidata-Objekt Q29784964 «Matossi-Lendi Palast» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Palazzo_Matossi-Lendi_in_Poschiavo_(2026)-2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Arona 32",
+   "lat": 46.49649,
+   "lon": 9.837949,
+   "fassade": "putz",
+   "wand": "#efeee9",
+   "laeden": "#4a5651",
+   "dach": null,
+   "notiz": "Berry Museum, weiss, dunkelgraugrüne Läden (Wikidata-Objekt Q27488994 «Berry Museum» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Adrian Michael, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Berry_Museum.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Plazza Paracelsus 10",
+   "lat": 46.483391,
+   "lon": 9.836115,
+   "fassade": "putz",
+   "wand": "#e7e4da",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Paracelsus Trinkhalle, cremeweiss, graue Steingliederung (Wikidata-Objekt Q29785149 «Paracelsus Trinkhalle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:St._Moritz_Trinkhalle.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Städtli 5",
+   "lat": 47.007629,
+   "lon": 9.531071,
+   "fassade": "altstadt",
+   "wand": "#b56c62",
+   "laeden": "#e6e3d6",
+   "dach": null,
+   "notiz": "Torkel Tobias Kuoni, rot, cremeweisse Läden (Wikidata-Objekt Q29784916 «Torkel Tobias Kuoni» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maienfeld_St%C3%A4dli_5.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

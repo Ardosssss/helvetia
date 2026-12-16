@@ -1224,6 +1224,32 @@
    "notiz": "Bauernhaus Halten, dunkelbraunes Holz, hellgrüne Läden, weisser Sockel (Wikidata-Objekt Q138478607 «Bauernhaus Halten» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Giswil_Bauernhaus_Halten.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 6",
+   "lat": 46.821365,
+   "lon": 8.407495,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3628",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Wappenhaus (Talmuseum), dunkelbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q14912367 «Wappenhaus (Talmuseum)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Badener, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Engelberg_Wappenhaus_Dorfstrasse_6_01.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 11",
+   "lat": 46.819912,
+   "lon": 8.402345,
+   "fassade": "holz_hell",
+   "wand": "#b87a4c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#c97a4e",
+   "notiz": "Chalet Eberhardt / Cattani, honigbraunes Holz, Backstein-Erdgeschoss (Wikidata-Objekt Q29786260 «Chalet Eberhardt / Cattani» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Haecki Ursula, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Cattani_Engelberg.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

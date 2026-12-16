@@ -1197,6 +1197,54 @@
    "notiz": "Arbeiterhaus La Cité, gebrochenes Weiss, dunkelgrüne Läden, grauer Sockel (Wikidata-Objekt Q29785346 «Arbeiterhaus La Cité» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Arbeiterhaus_La_Cit%C3%A9,_St-Ursanne_JU_20231018-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue des Lignières 3",
+   "lat": 47.495956,
+   "lon": 7.014962,
+   "fassade": "putz",
+   "wand": "#f1ece3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Ehemaliger Gemeindesaal bei der Brücke, weiss, dunkles Holzwerk am Giebel (Wikidata-Objekt Q29785303 «Ehemaliger Gemeindesaal bei der Brücke» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Boncourt-ehem-Gemeindessal.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de France 21",
+   "lat": 47.500656,
+   "lon": 7.015172,
+   "fassade": "putz",
+   "wand": "#e4dfd5",
+   "laeden": "#74777b",
+   "dach": null,
+   "notiz": "Home des Colombes, weiss, graue Läden (Wikidata-Objekt Q29785309 «Home des Colombes» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Boncourt-Home-des-Colombes.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de France 15",
+   "lat": 47.499268,
+   "lon": 7.015712,
+   "fassade": "gruenderzeit",
+   "wand": "#dcd6cc",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Gemeindehaus, hell graubeige, graugrüne Steingliederung (Wikidata-Objekt Q29785311 «Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Boncourt-Mairie.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue des Lignières 13",
+   "lat": 47.495872,
+   "lon": 7.012823,
+   "fassade": "romand",
+   "wand": "#f1ede7",
+   "laeden": "#8f9ea8",
+   "dach": null,
+   "notiz": "Wohnhaus, weiss, graublaue Läden, dunkelgraue Eckquader (Wikidata-Objekt Q29785313 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Boncourt-Wohnhaus-Lignieres-13.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

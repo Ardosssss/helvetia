@@ -1889,6 +1889,78 @@
    "notiz": "Spinnerei Stadtbrücke, weiss (Wikidata-Objekt Q29786508 «Spinnerei Stadtbrücke» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Spinnerei_Lichtensteig.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Wilerstrasse 77",
+   "lat": 47.313492,
+   "lon": 9.083841,
+   "fassade": "putz",
+   "wand": "#e2e1dc",
+   "laeden": "#9aa39a",
+   "dach": null,
+   "notiz": "Fabrikantenhaus, hellgrau-weiss mit grauer Steingliederung, blassgrüne Läden (Wikidata-Objekt Q29786974 «Fabrikantenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Altersheim_Bunt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Burgau",
+   "lat": 47.40596,
+   "lon": 9.209276,
+   "fassade": "riegel_dunkel",
+   "wand": "#ece8e2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Altes Rathaus, weisse Ausfachung, rote Balken (Wikidata-Objekt Q29523736 «Altes Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ratbaus_Burgau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 4",
+   "lat": 47.415028,
+   "lon": 9.189817,
+   "fassade": "putz",
+   "wand": "#d8a586",
+   "laeden": "#3e5c4a",
+   "dach": null,
+   "notiz": "Aufnahmegebäude Flawil, lachsrosa, grüne Läden (Wikidata-Objekt Q129746221 «Aufnahmegebäude Flawil» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Moritz Twente, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:FLA090_Flawil_MaxVogt_20240713_194523.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 527",
+   "lat": 47.045101,
+   "lon": 9.445569,
+   "fassade": "buero",
+   "wand": "#c8c5bf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Dienstgebäude Stellwerk Sargans, hellgrauer Sichtbeton (Wikidata-Objekt Q127771031 «Dienstgebäude Stellwerk Sargans» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Moritz Twente, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:SA092_Sargans_MaxVogt_20240721_142552.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Löwenhofstrasse 15",
+   "lat": 47.467979,
+   "lon": 9.586774,
+   "fassade": "putz",
+   "wand": "#eeede9",
+   "laeden": "#2e332f",
+   "dach": null,
+   "notiz": "Löwenhof, weiss, dunkelgrüne Läden (Wikidata-Objekt Q29523932 «Löwenhof» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rheineck_L%C3%B6wenhof.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 21",
+   "lat": 47.466324,
+   "lon": 9.590356,
+   "fassade": "putz",
+   "wand": "#e8846a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Rathaus, korallenrot, schwarz-weiss geflammte Läden (Wikidata-Objekt Q29786755 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rheineck_Rathaus_w.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

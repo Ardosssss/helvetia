@@ -1634,6 +1634,18 @@
    "notiz": "Wohngebäude, beigegrauer Kalkstein (Wikidata-Objekt Q29523070 «Wohngebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Cr%C3%AAt-Vaillant_28_Le_Locle_Aug_2013.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Saint-Maurice 18",
+   "lat": 47.051693,
+   "lon": 7.063967,
+   "fassade": "romand",
+   "wand": "#ecebe6",
+   "laeden": "#8d918d",
+   "dach": null,
+   "notiz": "Nördliches Vorwerk, weiss, graue Läden, graue Steingewände (Wikidata-Objekt Q29785971 «Nördliches Vorwerk» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Le-Landeron-Vorwerk.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1200,6 +1200,58 @@
    "notiz": "Soldatenhaus, graubeiger Naturstein, rote Läden (Wikidata-Objekt Q118868811 «Soldatenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Andermatt_Soldatenstube.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchstrasse 49",
+   "lat": 46.792267,
+   "lon": 8.672993,
+   "fassade": "holz_dunkel",
+   "wand": "#64584e",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b8b0a4",
+   "notiz": "Bauernhaus, verwittertes graubraunes Holz, Bruchsteinmauerwerk (Wikidata-Objekt Q29527601 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Silenen-Bauernhaus-49.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dörfli 1",
+   "lat": 46.779469,
+   "lon": 8.672026,
+   "fassade": "holz_dunkel",
+   "wand": "#5e544c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e6e6e2",
+   "notiz": "Wohnhaus Burghofstatt, verwittertes dunkelbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29527619 «Wohnhaus Burghofstatt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Silenen-Burghofstatt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Klausenstrasse 144",
+   "lat": 46.875488,
+   "lon": 8.663887,
+   "fassade": "holz_dunkel",
+   "wand": "#47322a",
+   "laeden": "#7a4b35",
+   "dach": null,
+   "sockel": "#f4f4f2",
+   "notiz": "Haus in der Spielmatt «Planzerhaus», dunkelbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29527540 «Haus in der Spielmatt «Planzerhaus»» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Buerglen-Spielmatt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gotthardstrasse 40",
+   "lat": 46.618435,
+   "lon": 8.567228,
+   "fassade": "holz_dunkel",
+   "wand": "#80504a",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e8e8e6",
+   "notiz": "Müllerhaus samt Ausstattung in Hospental-Dorf, rotbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29890358 «Müllerhaus samt Ausstattung in Hospental-Dorf» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hospental_M%C3%BCllerhaus.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

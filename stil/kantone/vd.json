@@ -2377,6 +2377,30 @@
       "notiz": "Ehemaliges Haus des Salinendirektors, blassrosa, dunkelgrüne Läden, grauer Sockel (Wikidata-Objekt Q29890549 «Ehemaliges Haus des Salinendirektors» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:2014-Bex-Haus-Salinendirektor.jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Jura 2",
+      "lat": 46.880917,
+      "lon": 7.04032,
+      "fassade": "romand",
+      "wand": "#ecebe0",
+      "laeden": "#4a9a7a",
+      "dach": null,
+      "notiz": "Pfarrhaus in Avanches, weiss mit graugelben Steinlisenen, grün-weisse Läden (Wikidata-Objekt Q3007636 «Pfarrhaus in Avanches» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ludovic Péron, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Avenches_-_cure.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Bourg 13",
+      "lat": 46.693359,
+      "lon": 6.460514,
+      "fassade": "romand",
+      "wand": "#d6b897",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Zehntscheune, ockerbeige, gelbe Steingewände (Wikidata-Objekt Q139565621 «Zehntscheune» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Stéphane Gallay from Laconnex, Switzerland, CC BY 2.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:20200823_Via_Fabula_(50259408781)_(cropped).jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

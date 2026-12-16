@@ -1901,6 +1901,67 @@
    "notiz": "Bürobau, weiss (Wikidata-Objekt Q16303470 «Haut Commissariat des Nations Unies pour les réfugiés (UNHCR)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Хрюша, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Garage_des_Nations_02_11.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Route du Creux-de-Genthod 19",
+   "lat": 46.264629,
+   "lon": 6.16361,
+   "fassade": "sandstein",
+   "wand": "#c2beb2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Landgut Creux-de-Genthod, hellgrauer Sandstein (Wikidata-Objekt Q29479592 «Landgut Creux-de-Genthod» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Romano1246, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Genthod_campagne_Creux-de-Genthod_2011-09-25_09_54_32_PICT4924.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Village 2",
+   "lat": 46.262501,
+   "lon": 6.15619,
+   "fassade": "romand",
+   "wand": "#d9c18a",
+   "laeden": "#c8cabe",
+   "dach": null,
+   "sockel": "#aaa797",
+   "notiz": "Landgut Le Saugy, ockergelb, hellgraue Läden, grauer Steinsockel (Wikidata-Objekt Q29701565 «Landgut Le Saugy» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Genthod_-_Rue_du_Village_2%E2%80%934.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Village 9",
+   "lat": 46.263184,
+   "lon": 6.156141,
+   "fassade": "romand",
+   "wand": "#ebe9e0",
+   "laeden": "#dfe2de",
+   "dach": null,
+   "notiz": "Pfarrhaus, weiss mit gelben Steingewänden, hellgraue Läden (Wikidata-Objekt Q29701631 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Genthod_-_Rue_du_Village_9.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Suisse 16",
+   "lat": 46.276058,
+   "lon": 6.169697,
+   "fassade": "putz",
+   "wand": "#e2c99c",
+   "laeden": "#a8aba6",
+   "dach": null,
+   "notiz": "Aigues-Bleues, Rathaus, apricot, hellgraue Läden (Wikidata-Objekt Q29711770 «Aigues-Bleues, Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2012-07-29_Versoix_(Foto_Dietrich_Michael_Weidmann)_068.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grand-Montfleury 48",
+   "lat": 46.29314,
+   "lon": 6.16433,
+   "fassade": "romand",
+   "wand": "#e6e3de",
+   "laeden": "#b4b8ba",
+   "dach": null,
+   "notiz": "Haus Montfleury, weiss, hellgraue Läden, Steineckquader (Wikidata-Objekt Q29711860 «Haus Montfleury» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: RomanDeckert, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:MaisonMontfleuryVersoix_RomanDeckert22032022-01.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

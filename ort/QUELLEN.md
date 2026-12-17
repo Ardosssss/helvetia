@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 48 (18.12.2026)
+
+- Beide Live-Branches stehen auf c1ea49f. Neu sind 332 Fassaden aus Wikidata-Objekten aus 309 Orten mit 1 bis 2 Restobjekten (dreiundzwanzigste Runde).
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7198 Wahrzeichen.
+- Live-Test in Gonten bei der Lankstrasse 6:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 14 von 15 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Lankstrasse 6»; das Haus Mülpis erscheint mit braunen Schindeln über weissem Erdgeschoss.
+
 ## Fassaden aus Wikidata-Objekten, dreiundzwanzigste Runde: 1516 Orte mit 1 bis 2 Restobjekten (17./18.12.2026)
 
 Letzte Stufe aus der Rasterabfrage: alle Orte, die nach Runde 22 noch 1 oder 2 Objekte unter derselben Postleitzahl haben. Kanton wie bisher per Punkt-in-Fläche-Test mit swissBOUNDARIES3D; vertreten sind alle 26 Kantone, eingetragen wurden Häuser aus 22 Kantonen, am meisten aus Bern, Thurgau, Aargau, Freiburg, Zürich und Waadt. Die Pipeline lief Ort für Ort in fünf parallelen Teilen; dreizehn Hilfsagenten haben die Bögen gelesen. Alle Fotos kamen über `thumb.wikimedia.org` an, keines fehlt.

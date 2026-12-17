@@ -1230,6 +1230,68 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus Wikidata-Objekten, fünfundzwanzigste Runde: die letzten Ausreisser der Rasterabfrage (18.12.2026)
+
+Nach Runde 24 blieben 145 Objekte der Rasterabfrage übrig, die in den Runden 18 bis 22 zu weit vom Mittel ihres Postleitzahl-Orts lagen oder zu einem gleichnamigen anderen Ort gehören (zum Beispiel Bürglen UR und Bürglen TG, Lengnau BE und Lengnau AG). Die 13 Herisauer Objekte darunter hatte ich schon in Runde 18 als «Herisau (Rest)» bearbeitet; sie bleiben weg. Für die übrigen 133 Objekte habe ich die Gemeinde wie in Runde 24 lokal aus swissBOUNDARIES3D bestimmt: 66 Gemeinden in 19 Kantonen. Ein Hilfsagent hat alle 42 Bögen gelesen. Alle Fotos kamen an.
+
+| Ort | Kanton | Objekte | freies Bild | Adresse bestätigt | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|---|---|
+| Boltigen | BE | 5 | 5 | 3 | 3 | 3 | 2 |
+| Urnäsch | AR | 3 | 3 | 3 | 3 | 3 | 2 |
+| Au (SG) | SG | 3 | 3 | 3 | 3 | 3 | 1 |
+| Bennwil | BL | 2 | 2 | 2 | 2 | 2 | 1 |
+| Bischofszell | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Bürglen (TG) | TG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Bürglen (UR) | UR | 3 | 2 | 2 | 2 | 2 | 1 |
+| Gossau (SG) | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hérémence | VS | 4 | 3 | 2 | 2 | 2 | 1 |
+| Innertkirchen | BE | 3 | 2 | 2 | 2 | 2 | 1 |
+| Kleinlützel | SO | 5 | 5 | 4 | 4 | 4 | 1 |
+| La Chaux-de-Fonds | NE | 3 | 1 | 1 | 1 | 1 | 1 |
+| Obersiggenthal | AG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Realp | UR | 3 | 2 | 1 | 1 | 1 | 1 |
+| Schwyz | SZ | 2 | 2 | 2 | 1 | 1 | 1 |
+| Seewis im Prättigau | GR | 4 | 3 | 3 | 3 | 3 | 1 |
+| Simplon | VS | 3 | 3 | 3 | 3 | 3 | 1 |
+| Zihlschlacht-Sitterdorf | TG | 2 | 2 | 1 | 1 | 1 | 1 |
+
+- **Summe:** 134 Objekte, 94 mit freiem Bild, 69 mit bestätigter Adresse, 67 Kandidaten, 67 Fotos geliefert, 20 eingetragen in 18 Gemeinden aus 12 Kantonen.
+- **Beim Ablesen weggelassen:** Kirchen, Kapellen und ein Kirchenzentrum; Luft-, Drohnen- und Fernsichten; ein Lawinenkeil ohne Fassade; zwei Gebäude oder zwei ungleiche Bauteile im Bild; ein Dämmerungsbild; Fassaden im Gegenlicht oder tiefen Schatten.
+- **Von mir zurückgenommen (12 der 32 abgelesenen Zeilen):** eine nur angenommene Zuordnung mit im Schatten geschätztem Grau (Wetzikon (ZH)); ein Gasthof mit unklarem Gebäudeteil (Simplon); eine Hofanlage mit mehreren Flügeln (St. Gallen); nur der Eingangsteil eines Museums (Seewen); zwei Bilder mit HDR-Wirkung (Bürglen (UR), Urnäsch); Ocker-, Beige-, Grau-, Lachs- und Holztöne, die aus Schatten oder Regenlicht hochgerechnet waren (Saules (BE), Seewis im Prättigau, Au (SG), Wartau zweimal, Val-de-Charmey). Beim Schloss Bürglen (TG) habe ich die im Schatten geschätzten Laden- und Sockelfarben weggelassen.
+- **Namen:** keine doppelten Namen innerhalb eines Kantons.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 20 neue Einträge.
+  - Landesweit sind es jetzt 7291 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 20 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen, auch nicht teilweise über 30 %.
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Ebni 696 in Urnäsch, Thurfeldstrasse 16 in Bischofszell): keine Seitenfehler. Das Bauernhaus in Urnäsch hat jetzt dunkle rotbraune Schindeln statt einer grauweissen Fassade, das Gasthaus Muggensturm zeigt sein Fachwerk.
+- **Stand der Rasterabfrage:** Alle 8508 Wikidata-Objekte mit Adresse und Bild innerhalb der Landesgrenze sind jetzt einmal durch die Pipeline gegangen (die 13 Herisauer Restobjekte in Runde 18).
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Adlemsried 85 (Boltigen) | Bauernhaus ([Q19362539](https://www.wikidata.org/wiki/Q19362539)) | holz_dunkel, Wand #6b4238, Läden #6a8274, Sockel #f0f0ee | [Foto](https://commons.wikimedia.org/wiki/File:Boltigen_-_Bauernhaus_-_Adlemsried_85,_86.jpg) · Daniel58 · CC BY-SA 3.0 · 2012 |
+| Weissenbach 543 (Boltigen) | Bauernhaus Weissenbach ([Q19362540](https://www.wikidata.org/wiki/Q19362540)) | holz_dunkel, Wand #7d5a48, Läden #4a7a5c, Sockel #f3f4f3 | [Foto](https://commons.wikimedia.org/wiki/File:Boltigen_-_Bauernhaus_-_Weissenbach_543.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2011 |
+| Klösterli 117 (Kleinlützel) | Oekonomiegebäude der St. Josef's Kapelle ([Q116879497](https://www.wikidata.org/wiki/Q116879497)) | putz, Wand #eae9e6, Läden #213a2e | [Foto](https://commons.wikimedia.org/wiki/File:2015-Kleinluetzel-Kloesterli,_%C3%96konomiegeb%C3%A4ude_(cropped).jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2015 |
+| Kirchweg 123 (Obersiggenthal) | Zehntenscheune ([Q19362373](https://www.wikidata.org/wiki/Q19362373)) | stein, Wand #d6cfc1 | [Foto](https://commons.wikimedia.org/wiki/File:Kirchdorf-Pfarrscheune.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2012 |
+| Rue de l'Eglise 2 (Hérémence) | Burgerhaus ([Q29892207](https://www.wikidata.org/wiki/Q29892207)) | holz_dunkel, Wand #5c5048, Sockel #e2e0d8 | [Foto](https://commons.wikimedia.org/wiki/File:Maison_bourgeoisiale_H%C3%A9r%C3%A9mence_3.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Schesaplanahüttenweg 2 (Seewis im Prättigau) | Schesaplanahütte ([Q2233854](https://www.wikidata.org/wiki/Q2233854)) | schindel, Wand #dbd0a8, Läden #446e4b | [Foto](https://commons.wikimedia.org/wiki/File:Schesaplanah%C3%BCtte04.JPG) · Paebi · CC BY-SA 3.0 · 2012 |
+| Klausenstrasse 137 (Bürglen (UR)) | Gasthaus zum Adler ([Q29890294](https://www.wikidata.org/wiki/Q29890294)) | holz_dunkel, Wand #553c32 | [Foto](https://commons.wikimedia.org/wiki/File:B-Buerglen-UR-Gasthaus-zum-Adler.jpg) · Roland Zumbuehl · CC BY 3.0 · 2011 |
+| Thurfeldstrasse 16 (Bischofszell) | Gasthaus Muggensturm ([Q29882597](https://www.wikidata.org/wiki/Q29882597)) | riegel_dunkel, Wand #eeebe9, Läden #52625a | [Foto](https://commons.wikimedia.org/wiki/File:Gasthaus_Muggensturm_Bischofszell.JPG) · Lokolia · CC BY-SA 4.0 · 2019 |
+| Oberberg 193 (Gossau (SG)) | Schloss Oberberg ([Q2242756](https://www.wikidata.org/wiki/Q2242756)) | putz, Wand #c8baa0, Sockel #a39a88 | [Foto](https://commons.wikimedia.org/wiki/File:Gossau_SG_Oberberg01.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Furkastrasse 65 (Realp) | Florentinihaus im Dorf ([Q29890373](https://www.wikidata.org/wiki/Q29890373)) | holz_dunkel, Wand #4f3e34 | [Foto](https://commons.wikimedia.org/wiki/File:Realp_Florentinihaus.JPG) · Paebi · CC BY-SA 4.0 · 2014 |
+| Ebni 696 (Urnäsch) | Bauernhaus ([Q29651381](https://www.wikidata.org/wiki/Q29651381)) | schindel, Wand #6e4230 | [Foto](https://commons.wikimedia.org/wiki/File:Urn%C3%A4sch_Bauernhaus_Ebni_696.jpg) · ZivilschutzKGSAR · CC BY-SA 4.0 · 2023 |
+| Letz 731 (Urnäsch) | Bauernhaus ([Q29651384](https://www.wikidata.org/wiki/Q29651384)) | schindel, Wand #5e4838 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Letz_731.jpg) · ZivilschutzKGSAR · CC BY-SA 4.0 · 2023 |
+| Milital 642b (Innertkirchen) | Säge Mühletal ([Q19362607](https://www.wikidata.org/wiki/Q19362607)) | holz_dunkel, Wand #6a645c, Sockel #d3d2cc | [Foto](https://commons.wikimedia.org/wiki/File:Sawmill_M%C3%BChletal_642b_Innertkirchen_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Rue des Crêtets 148 (La Chaux-de-Fonds) | Bauernhof Les Crêtets ([Q3330755](https://www.wikidata.org/wiki/Q3330755)) | romand, Wand #eceeea | [Foto](https://commons.wikimedia.org/wiki/File:Museepaysan.png) · Picsinfusion · CC BY-SA 3.0 · 2011 |
+| Voralpenstrasse 45 (Simplon) | Alter Sustbau ([Q29927488](https://www.wikidata.org/wiki/Q29927488)) | stein, Wand #b4afa2 | [Foto](https://commons.wikimedia.org/wiki/File:Engiloch_Sust_Nordwest.jpg) · Paebi · CC BY-SA 4.0 · 2017 |
+| Bahnhofstrasse 18 (Au (SG)) | Bahnhof Au SG ([Q15964071](https://www.wikidata.org/wiki/Q15964071)) | modern, Wand #e2d3c0 | [Foto](https://commons.wikimedia.org/wiki/File:Au_SG_railway_station.jpg) · The author of this work is anonymous and this work was made available to the pub · Public domain · 2018 |
+| Langfeldweg 14 (Schwyz) | Haus ([Q29525621](https://www.wikidata.org/wiki/Q29525621)) | holz_dunkel, Wand #584640 | [Foto](https://commons.wikimedia.org/wiki/File:Langfeldweg_14_www.f64.ch-3.jpg) · www.f64.ch · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 42 (Bennwil) | Dorfmuseum Bennwil ([Q27479771](https://www.wikidata.org/wiki/Q27479771)) | putz, Wand #eeede9, Läden #1e2c27 | [Foto](https://commons.wikimedia.org/wiki/File:Bennwil_vilagha_muzeo_066.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Blidegg 10 (Zihlschlacht-Sitterdorf) | Schloss Blidegg ([Q4907645](https://www.wikidata.org/wiki/Q4907645)) | riegel_dunkel, Wand #ebebe6, Läden #33504a | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Blidegg.jpg) · Plutowiki · CC0 · 2020 |
+| Friedhofstrasse 4 (Bürglen (TG)) | Schloss ([Q2240486](https://www.wikidata.org/wiki/Q2240486)) | putz, Wand #e8e9e4 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_(und_Schulhaus)_B%C3%BCrglen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+
 ## Fassaden aus Wikidata-Objekten, vierundzwanzigste Runde: 493 Objekte ohne Postleitzahl, Gemeinde aus swissBOUNDARIES3D (18.12.2026)
 
 Nach Runde 23 blieben aus der Rasterabfrage 493 Objekte übrig, deren Adresse keine Postleitzahl mit Ortsnamen enthält (oft nur Strasse und Nummer). Für sie habe ich die Gemeinde lokal per Punkt-in-Fläche-Test mit den Gemeindeflächen von swissBOUNDARIES3D (`tlm_hoheitsgebiet`) bestimmt; dabei gab es keine externe Abfrage. Das ergab 309 Gemeinden in 25 Kantonen. Die Gemeinde dient danach als Ortsname für die amtliche Adressprüfung (geo.admin, höchstens 250 m Abstand); sonst lief dieselbe Pipeline in drei Teilen, zwei Hilfsagenten haben die Bögen gelesen. Alle Fotos kamen an.

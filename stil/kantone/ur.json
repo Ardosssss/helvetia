@@ -1404,6 +1404,30 @@
    "notiz": "Haus Schweinsberg, weiss gekalktes Bruchsteinmauerwerk, braune Holzläden, Holzobergeschoss (Wikidata-Objekt Q29527537 «Haus Schweinsberg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Attinghausen-Schweinsberg.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Klausenstrasse 137",
+   "lat": 46.875362,
+   "lon": 8.66303,
+   "fassade": "holz_dunkel",
+   "wand": "#553c32",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Gasthaus zum Adler, dunkelbraunes Holz (Wikidata-Objekt Q29890294 «Gasthaus zum Adler» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Buerglen-UR-Gasthaus-zum-Adler.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Furkastrasse 65",
+   "lat": 46.598648,
+   "lon": 8.502325,
+   "fassade": "holz_dunkel",
+   "wand": "#4f3e34",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Florentinihaus im Dorf, dunkelbraunes Holz (Wikidata-Objekt Q29890373 «Florentinihaus im Dorf» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Realp_Florentinihaus.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

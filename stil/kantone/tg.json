@@ -5029,6 +5029,42 @@
    "notiz": "Bauernhaus, weiss, hellgraue Läden (Wikidata-Objekt Q29883264 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pingelig, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:RomanshornEhemalBauernhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Thurfeldstrasse 16",
+   "lat": 47.493725,
+   "lon": 9.224093,
+   "fassade": "riegel_dunkel",
+   "wand": "#eeebe9",
+   "laeden": "#52625a",
+   "dach": null,
+   "notiz": "Gasthaus Muggensturm, rotes Fachwerk, weisse Ausfachung, graugrüne Läden (Wikidata-Objekt Q29882597 «Gasthaus Muggensturm» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gasthaus_Muggensturm_Bischofszell.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Blidegg 10",
+   "lat": 47.503254,
+   "lon": 9.295469,
+   "fassade": "riegel_dunkel",
+   "wand": "#ebebe6",
+   "laeden": "#33504a",
+   "dach": null,
+   "notiz": "Schloss Blidegg, dunkelbraunes Fachwerk, weisse Ausfachung, grün-weisse Läden (Wikidata-Objekt Q4907645 «Schloss Blidegg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_Blidegg.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Friedhofstrasse 4",
+   "lat": 47.547619,
+   "lon": 9.153979,
+   "fassade": "putz",
+   "wand": "#e8e9e4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schloss, weiss, dunkelgrüne Läden, Bruchsteinsockel (Wikidata-Objekt Q2240486 «Schloss» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schloss_(und_Schulhaus)_B%C3%BCrglen_TG.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

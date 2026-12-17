@@ -6079,6 +6079,18 @@
    "notiz": "Christkatholisches Pfarrhaus, weiss, hellgraue Läden (Wikidata-Objekt Q29576620 «Christkatholisches Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2019-Magden-Pfarrhaus-christkatholisch.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchweg 123",
+   "lat": 47.496288,
+   "lon": 8.274446,
+   "fassade": "stein",
+   "wand": "#d6cfc1",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Zehntenscheune, hellgrau verputztes Bruchsteinmauerwerk (Wikidata-Objekt Q19362373 «Zehntenscheune» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirchdorf-Pfarrscheune.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

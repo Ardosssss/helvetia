@@ -23645,6 +23645,45 @@
    "notiz": "Hôtel restaurant du Cerf, weiss, blaue Läden (Wikidata-Objekt Q90253588 «Hôtel restaurant du Cerf» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2018-Sonceboz-Sombeval-Du-Cerf.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Adlemsried 85",
+   "lat": 46.639141,
+   "lon": 7.397145,
+   "fassade": "holz_dunkel",
+   "wand": "#6b4238",
+   "laeden": "#6a8274",
+   "dach": null,
+   "sockel": "#f0f0ee",
+   "notiz": "Bauernhaus, rotbraunes Holz, graugrüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q19362539 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Daniel58, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Boltigen_-_Bauernhaus_-_Adlemsried_85,_86.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weissenbach 543",
+   "lat": 46.606541,
+   "lon": 7.374783,
+   "fassade": "holz_dunkel",
+   "wand": "#7d5a48",
+   "laeden": "#4a7a5c",
+   "dach": null,
+   "sockel": "#f3f4f3",
+   "notiz": "Bauernhaus Weissenbach, braunes Holz, grüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q19362540 «Bauernhaus Weissenbach» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ludovic Péron, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Boltigen_-_Bauernhaus_-_Weissenbach_543.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Milital 642b",
+   "lat": 46.714764,
+   "lon": 8.26587,
+   "fassade": "holz_dunkel",
+   "wand": "#6a645c",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#d3d2cc",
+   "notiz": "Säge Mühletal, verwittertes graues Holz, hell verputzter Bruchsteinsockel (Wikidata-Objekt Q19362607 «Säge Mühletal» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sawmill_M%C3%BChletal_642b_Innertkirchen_Aug_2011.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -2125,6 +2125,18 @@
    "notiz": "Bauernhaus, verwittert ockerbeige, graugrüne Läden (Wikidata-Objekt Q29881033 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Cyclosa, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Metzerlen_Burgstrasse_2.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Klösterli 117",
+   "lat": 47.432331,
+   "lon": 7.381685,
+   "fassade": "putz",
+   "wand": "#eae9e6",
+   "laeden": "#213a2e",
+   "dach": null,
+   "notiz": "Oekonomiegebäude der St. Josef's Kapelle, weiss, dunkelgrüne Läden (Wikidata-Objekt Q116879497 «Oekonomiegebäude der St. Josef's Kapelle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Kleinluetzel-Kloesterli,_%C3%96konomiegeb%C3%A4ude_(cropped).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

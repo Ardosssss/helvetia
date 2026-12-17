@@ -4070,6 +4070,30 @@
    "notiz": "Wohnhaus, hellgrau gestrichener Schindelschirm (Wikidata-Objekt Q29650940 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Zivilschutz KGS AR, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Lutzenberg_Wienacht_2.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Ebni 696",
+   "lat": 47.311619,
+   "lon": 9.246087,
+   "fassade": "schindel",
+   "wand": "#6e4230",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, rotbraunes Holztäfer mit Fensterreihen (Wikidata-Objekt Q29651381 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Urn%C3%A4sch_Bauernhaus_Ebni_696.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Letz 731",
+   "lat": 47.306164,
+   "lon": 9.230009,
+   "fassade": "schindel",
+   "wand": "#5e4838",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, verwittertes braunes Holztäfer mit Fensterreihen (Wikidata-Objekt Q29651384 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Letz_731.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

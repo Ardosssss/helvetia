@@ -2526,6 +2526,18 @@
    "notiz": "Guarda Val, dunkles Strickholz, braune Läden, verputzter Sockel (Wikidata-Objekt Q90283834 «Guarda Val» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Sporz_Guarda_Val.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Schesaplanahüttenweg 2",
+   "lat": 47.04406,
+   "lon": 9.68366,
+   "fassade": "schindel",
+   "wand": "#dbd0a8",
+   "laeden": "#446e4b",
+   "dach": null,
+   "notiz": "Schesaplanahütte, cremegelbe Schindeln, grüne Läden (Wikidata-Objekt Q2233854 «Schesaplanahütte» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schesaplanah%C3%BCtte04.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

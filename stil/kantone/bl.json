@@ -1879,6 +1879,18 @@
    "notiz": "Dorfmuseum, weiss, olivgrüne Läden, rote Sandsteingewände (Wikidata-Objekt Q27480218 «Dorfmuseum» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Wm1bl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Dorfmuseum_Ettingen.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 42",
+   "lat": 47.403927,
+   "lon": 7.780264,
+   "fassade": "putz",
+   "wand": "#eeede9",
+   "laeden": "#1e2c27",
+   "dach": null,
+   "notiz": "Dorfmuseum Bennwil, weiss, rote Fenstergewände, dunkelgrüne Läden (Wikidata-Objekt Q27479771 «Dorfmuseum Bennwil» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bennwil_vilagha_muzeo_066.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

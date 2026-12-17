@@ -2305,6 +2305,31 @@
    "notiz": "Villa Cassel, dunkles Fachwerk, weisse Ausfachung, braune Läden (Wikidata-Objekt Q29892436 «Villa Cassel» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_Cassel,_Riederalp_20151107.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de l'Eglise 2",
+   "lat": 46.179783,
+   "lon": 7.405123,
+   "fassade": "holz_dunkel",
+   "wand": "#5c5048",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e2e0d8",
+   "notiz": "Burgerhaus, verwittertes graubraunes Holz, weiss verputzter Sockel (Wikidata-Objekt Q29892207 «Burgerhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Vaquins, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maison_bourgeoisiale_H%C3%A9r%C3%A9mence_3.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Voralpenstrasse 45",
+   "lat": 46.220848,
+   "lon": 8.032593,
+   "fassade": "stein",
+   "wand": "#b4afa2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Alter Sustbau, graues Bruchsteinmauerwerk (Wikidata-Objekt Q29927488 «Alter Sustbau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Engiloch_Sust_Nordwest.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

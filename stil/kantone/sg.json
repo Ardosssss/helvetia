@@ -2551,6 +2551,31 @@
    "notiz": "Rotes Haus, ehemaliges Zehntenhaus, rot gestrichenes Täfer mit Fensterreihen (Wikidata-Objekt Q29787026 «Rotes Haus, ehemaliges Zehntenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Rotes_Haus_Zuzwil.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Oberberg 193",
+   "lat": 47.414715,
+   "lon": 9.285829,
+   "fassade": "putz",
+   "wand": "#c8baa0",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a39a88",
+   "notiz": "Schloss Oberberg, beige verputzt, unten Bollensteinmauerwerk (Wikidata-Objekt Q2242756 «Schloss Oberberg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gossau_SG_Oberberg01.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 18",
+   "lat": 47.436115,
+   "lon": 9.641256,
+   "fassade": "modern",
+   "wand": "#e2d3c0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bahnhof Au SG, hellbeige (Wikidata-Objekt Q15964071 «Bahnhof Au SG» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: The author of this work is anonymous and this work was made available to the pub, Public domain, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Au_SG_railway_station.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

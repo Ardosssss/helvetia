@@ -2279,6 +2279,18 @@
    "notiz": "Haus, dunkelbraunes Holz, weiss verputzter Sockel (Wikidata-Objekt Q29882320 «Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2021-Wangen-SZ-Haus-Kreuzstrasse-25.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Langfeldweg 14",
+   "lat": 47.033745,
+   "lon": 8.644346,
+   "fassade": "holz_dunkel",
+   "wand": "#584640",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus, dunkelbraunes Holz (Wikidata-Objekt Q29525621 «Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: www.f64.ch, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Langfeldweg_14_www.f64.ch-3.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

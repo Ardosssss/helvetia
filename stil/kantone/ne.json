@@ -1972,6 +1972,18 @@
    "notiz": "Pfarrhaus, cremeweiss mit gelben Steingewänden, graugrüne Läden (Wikidata-Objekt Q29785894 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2022-Cornaux-Pfarrhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue des Crêtets 148",
+   "lat": 47.089447,
+   "lon": 6.813157,
+   "fassade": "romand",
+   "wand": "#eceeea",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhof Les Crêtets, weiss, Steingewände (Wikidata-Objekt Q3330755 «Bauernhof Les Crêtets» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Picsinfusion, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Museepaysan.png",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

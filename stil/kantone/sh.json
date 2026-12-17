@@ -3402,6 +3402,81 @@
    "notiz": "Restaurant Gemeindehaus, altrosa, braune Läden (Wikidata-Objekt Q29787069 «Restaurant Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Wirtschaft_zum_Gemeindehaus_in_Beringen_SH.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Gass 15",
+   "lat": 47.751514,
+   "lon": 8.485796,
+   "fassade": "gruenderzeit",
+   "wand": "#dfc3aa",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#cfc1ad",
+   "notiz": "Villa Aida (Gemeindehaus), hell lachsfarben, graue Steingliederung, Steinsockel (Wikidata-Objekt Q29880184 «Villa Aida (Gemeindehaus)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schleitheim-Villa-Aida.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 139",
+   "lat": 47.707405,
+   "lon": 8.809759,
+   "fassade": "riegel_dunkel",
+   "wand": "#f3ebe0",
+   "laeden": "#4e2b28",
+   "dach": null,
+   "notiz": "Hotel zur Krone, Fachwerk mit rotbraunen Balken, weisse Ausfachung, dunkelrote Läden (Wikidata-Objekt Q29787411 «Hotel zur Krone» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Ramsen-Haus-zur-Krone.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 3",
+   "lat": 47.689304,
+   "lon": 8.494807,
+   "fassade": "putz",
+   "wand": "#eeeeec",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b0939c",
+   "notiz": "Bahnhof Neunkirch, weiss mit altrosa Gliederung und Sockel (Wikidata-Objekt Q11790775 «Bahnhof Neunkirch» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Neunkirch_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 6",
+   "lat": 47.690376,
+   "lon": 8.500428,
+   "fassade": "altstadt_laeden",
+   "wand": "#dcdbd5",
+   "laeden": "#2f4a40",
+   "dach": null,
+   "notiz": "Haus Hirschen, hellgrau, dunkelgrüne Läden (Wikidata-Objekt Q29787332 «Haus Hirschen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_*zum_Hirschen%22,_Vordergasse_6_in_Neunkirch_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 2",
+   "lat": 47.690388,
+   "lon": 8.500852,
+   "fassade": "altstadt",
+   "wand": "#f0f0ee",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#aeaca6",
+   "notiz": "Klettgauerhof (Stadtmantel und Zwinger), weiss, grauer Sockel (Wikidata-Objekt Q29787334 «Klettgauerhof (Stadtmantel und Zwinger)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Neunkirch_restoracio_Weinstube_Klettgauerhof_232.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Trasadingerstrasse 5",
+   "lat": 47.689121,
+   "lon": 8.553698,
+   "fassade": "riegel",
+   "wand": "#f0eee8",
+   "laeden": "#7c7444",
+   "dach": null,
+   "notiz": "Oberneuhaus, weiss mit hellem Riegelwerk, olivbraune Läden (Wikidata-Objekt Q29787065 «Oberneuhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Mboesch, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Guntmadingen-2018-oberneuhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1248,6 +1248,18 @@
    "notiz": "Bauernhaus Benzenhalten, braune Schindeln, pinkrote Läden (Wikidata-Objekt Q121603170 «Bauernhaus Benzenhalten» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Benzenhalten,_Hergiswil_NW_20241105-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dörfli 7a",
+   "lat": 46.89732,
+   "lon": 8.39104,
+   "fassade": "stein",
+   "wand": "#c6bfb6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Mittelalterliche Burgruine Dörfli, Wohnturm aus hellgrauem Bruchstein (Wikidata-Objekt Q121799376 «Mittelalterliche Burgruine \"Dörfli\"» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wolfenschiessen-Turm.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

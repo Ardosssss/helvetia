@@ -1696,6 +1696,68 @@
    "notiz": "Torre del Capitano, graubraunes Quadermauerwerk (Wikidata-Objekt Q29884563 «Torre del Capitano» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hermann Junghans, CC BY-SA 3.0 de, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Torre_del_Capitano_Morcote.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Ufum Heingaart 16",
+   "lat": 46.317017,
+   "lon": 8.490584,
+   "fassade": "holz_dunkel",
+   "wand": "#6e6558",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Aufgeständerter Kornspeicher, verwittertes graubraunes Holz (Wikidata-Objekt Q29884092 «Aufgeständerter Kornspeicher» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pakeha, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kornspeicher,_Bosco_Gurin_01.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Ferder 29",
+   "lat": 46.318722,
+   "lon": 8.494734,
+   "fassade": "holz_dunkel",
+   "wand": "#6e4a3a",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#a09a8a",
+   "notiz": "Aufgeständerter Kornspeicher, rotbraunes Holz, Bruchsteinsockel (Wikidata-Objekt Q29884094 «Aufgeständerter Kornspeicher» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pakeha, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kornspeicher,_Bosco_Gurin_03.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Ufum Heingaart 19",
+   "lat": 46.317234,
+   "lon": 8.489992,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3830",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#dcdad4",
+   "notiz": "Walserhaus, dunkelbraunes Holz, weiss gekalktes Mauerwerk im Erdgeschoss (Wikidata-Objekt Q117224322 «Walserhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Romano1246, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bosco_maison_Walser_2011-07-11_13_00_39_PICT3291.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Ubrio 8",
+   "lat": 46.172192,
+   "lon": 8.761421,
+   "fassade": "modern",
+   "wand": "#cdb9a0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Bianda, beige-grau gestreiftes Mauerwerk (Wikidata-Objekt Q134561870 «Haus Bianda» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Flautor, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mario_Botta,_casa_privata_in_Via_Ubrio,_Losone,_Svizzera.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Largo Vincenzo Vela 11",
+   "lat": 45.863934,
+   "lon": 8.950014,
+   "fassade": "mediterran",
+   "wand": "#eeeeec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Casa Museo Vela, weiss, graue Steingliederung (Wikidata-Objekt Q117615626 «Casa Museo Vela» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Nicolas Augsburger Rossi, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Casa_Museo_Vela_4.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

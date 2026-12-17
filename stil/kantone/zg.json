@@ -1732,6 +1732,57 @@
    "notiz": "Sakristanenhaus, dunkles Holz mit Schindeln, braune Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q136147229 «Sakristanenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Unter%C3%A4geri_Sakristanenhaus_(cropped).JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Oberkreuzbuche 1",
+   "lat": 47.132248,
+   "lon": 8.629564,
+   "fassade": "holz_dunkel",
+   "wand": "#7a5842",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#efeee9",
+   "notiz": "Bauernhaus Obere Chrützbuech, braunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29931167 «Bauernhaus Obere Chrützbuech» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Earl.tupper, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oberkreuzbuche.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 7",
+   "lat": 47.134598,
+   "lon": 8.613804,
+   "fassade": "holz_dunkel",
+   "wand": "#6b4c36",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#eeede8",
+   "notiz": "Ehemaliges Pfrundhaus, dunkelbraunes Holz, weiss verputzter Sockel (Wikidata-Objekt Q29931196 «Ehemaliges Pfrundhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Oberaegeri-Pfrundhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Mitteldorfstrasse 2",
+   "lat": 47.135372,
+   "lon": 8.613182,
+   "fassade": "putz",
+   "wand": "#f4f4f1",
+   "laeden": "#4a7356",
+   "dach": null,
+   "notiz": "Zurlaubenhaus, weiss, grüne Läden (Wikidata-Objekt Q29931256 «Zurlaubenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Oberaegeri-Zurlaubenhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bad Schönbrunn 1",
+   "lat": 47.175926,
+   "lon": 8.565481,
+   "fassade": "putz",
+   "wand": "#f0efeb",
+   "laeden": "#3d604c",
+   "dach": null,
+   "sockel": "#a5a6a2",
+   "notiz": "Alte Villa Lassalle-Haus, weiss, grüne Läden, graues Erdgeschoss (Wikidata-Objekt Q136022430 «Alte Villa Lassalle-Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: pjposullivan, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lassalle-Haus_villa.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

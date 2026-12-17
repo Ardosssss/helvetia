@@ -1452,6 +1452,79 @@
    "notiz": "Steinibach, jüngeres Fritigenhaus, braunes Holz, weisses Erdgeschoss (Wikidata-Objekt Q29784428 «Steinibach, jüngeres Fritigenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:J%C3%BCngeres_Fritigenhaus_in_Steinibach,_Elm_GL_20230911-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Villastrasse 22",
+   "lat": 47.035892,
+   "lon": 9.076011,
+   "fassade": "gruenderzeit",
+   "wand": "#eeeeec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Fontana, weiss mit graubraunen Steingewänden und Gesimsen (Wikidata-Objekt Q29712554 «Villa Fontana» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Ennenda-Villastrasse-22.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Thon 6",
+   "lat": 46.996147,
+   "lon": 9.066241,
+   "fassade": "putz",
+   "wand": "#eeeeeb",
+   "laeden": "#2f4a35",
+   "dach": null,
+   "notiz": "Blumerhaus II (Oberes Blumerhaus), weiss, dunkelgrüne Läden (Wikidata-Objekt Q29784366 «Blumerhaus II, Oberes Blumerhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Blumerhaus-II-Oberes-Blumerhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Abläsch 4",
+   "lat": 46.995262,
+   "lon": 9.07426,
+   "fassade": "putz",
+   "wand": "#eeeeee",
+   "laeden": "#6f7a6e",
+   "dach": null,
+   "notiz": "Blumerhaus VI (reformiertes Pfarrhaus), weiss, graugrüne Läden (Wikidata-Objekt Q29784372 «Blumerhaus VI, heutiges reformiertes Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Blumerhaus-VI-Ref-Pfarrhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Plattenaustrasse 18",
+   "lat": 46.993351,
+   "lon": 9.076033,
+   "fassade": "holz_dunkel",
+   "wand": "#5c4a40",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Hänggiturm, dunkles Holz (Wikidata-Objekt Q29784397 «Häusergruppe an der Wühre, Hänggiturm» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Schwanden-GL-Haus-Plattenaustrasse-18.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Oberdorf 11",
+   "lat": 47.009857,
+   "lon": 9.07838,
+   "fassade": "putz",
+   "wand": "#ddd6cb",
+   "laeden": "#2f6048",
+   "dach": null,
+   "sockel": "#7a4e40",
+   "notiz": "altes Schulhaus, hellgrau-beiger Rauputz, grüne Läden, rotbrauner Sockel (Wikidata-Objekt Q29784361 «altes Schulhaus (1830)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Mitloedi-Altes-Schulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 32",
+   "lat": 47.011425,
+   "lon": 9.080966,
+   "fassade": "putz",
+   "wand": "#dcdbd4",
+   "laeden": "#3b6a64",
+   "dach": null,
+   "notiz": "Villa untere Fuhr, hellgrau, blaugrüne Läden (Wikidata-Objekt Q29784489 «Villa untere Fuhr (um 1850)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Untere_Fuhr,_Mitl%C3%B6di_GL_20230911-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -2401,6 +2401,103 @@
       "notiz": "Zehntscheune, ockerbeige, gelbe Steingewände (Wikidata-Objekt Q139565621 «Zehntscheune» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Stéphane Gallay from Laconnex, Switzerland, CC BY 2.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:20200823_Via_Fabula_(50259408781)_(cropped).jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin du Vallon 19",
+      "lat": 46.447041,
+      "lon": 6.878191,
+      "fassade": "modern",
+      "wand": "#ebebe8",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Villa Kenwin, weiss (Wikidata-Objekt Q3558584 «Villa Kenwin» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: P.Lechien, CC0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Villa_Kenwin_(2).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Route de Saint-Maurice 74",
+      "lat": 46.449173,
+      "lon": 6.860853,
+      "fassade": "gruenderzeit",
+      "wand": "#e6dcc0",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Schloss de la Becque mit Nebengebäuden, creme, graue Steingliederung (Wikidata-Objekt Q29890909 «Schloss de la Becque mit Nebengebäuden» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:La-Tour-de-Peilz,_Ch%C3%A2teau_de_la_Becque_(3).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Route de Saint-Maurice 54",
+      "lat": 46.449665,
+      "lon": 6.859643,
+      "fassade": "gruenderzeit",
+      "wand": "#e9e1d0",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Residenz Rive-Reine mit Anbau, creme, olivgraue Pilaster (Wikidata-Objekt Q29890921 «Residenz Rive-Reine mit Anbau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:La-Tour-de-Peilz,_Rive-Reine_03.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place de l'Hôtel de Ville 1",
+      "lat": 46.641621,
+      "lon": 6.632292,
+      "fassade": "romand",
+      "wand": "#d5cfbd",
+      "laeden": "#5e9a68",
+      "dach": null,
+      "notiz": "Rathaus, graubeige, grüne Läden (Wikidata-Objekt Q29890746 «Rathaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ludovic Péron, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Echallens_-_H%C3%B4tel_de_ville.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place des Balances 9",
+      "lat": 46.642128,
+      "lon": 6.63483,
+      "fassade": "romand",
+      "wand": "#e8e6de",
+      "laeden": "#a7a9a6",
+      "dach": null,
+      "notiz": "Hôtel des Balances, hellgrau-weiss, graue Läden (Wikidata-Objekt Q29890748 «Hôtel des Balances» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_des_Balances,_Echallens_VD_20221017-jag9889.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Grand'Rue 13",
+      "lat": 46.641365,
+      "lon": 6.632807,
+      "fassade": "romand",
+      "wand": "#dcdbd3",
+      "laeden": "#4f7d5a",
+      "dach": null,
+      "sockel": "#9a958c",
+      "notiz": "Haus Bezançon, hellgrau, grüne Läden, grauer Steinsockel (Wikidata-Objekt Q29890750 «Haus Bezançon» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Haus_Bezan%C3%A7on,_Echallens_VD_20221017-jag9889.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place du Marché 12",
+      "lat": 46.495373,
+      "lon": 6.391541,
+      "fassade": "laube",
+      "wand": "#d6d4ca",
+      "laeden": "#b83a3a",
+      "dach": null,
+      "notiz": "Rathaus und Markthalle, hellgrauer Kalkstein mit Arkaden, rot-gelb geflammte Läden (Wikidata-Objekt Q3146117 «Rathaus und Markthalle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Tania81, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Aubonne_HotelDeVille(1).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin du Prieuré 2",
+      "lat": 46.613979,
+      "lon": 6.509525,
+      "fassade": "romand",
+      "wand": "#dcd5c6",
+      "laeden": "#a8262c",
+      "dach": null,
+      "notiz": "Schloss Cossonay, graubeige verputzt, rote Läden, Steingewände (Wikidata-Objekt Q2969043 «Schloss mit Nebengebäuden» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lucas Girardet, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Cossonay.JPG",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

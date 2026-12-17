@@ -989,6 +989,56 @@
    "notiz": "Bauernhaus J. Wild, rotbraunes Täfer (Wikidata-Objekt Q29581952 «Bauernhaus J. Wild, Untere Lauften» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Wild_Appenzell_P1030833.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 40",
+   "lat": 47.328598,
+   "lon": 9.346771,
+   "fassade": "schindel",
+   "wand": "#8a4446",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e4e3e0",
+   "notiz": "Gasthaus Bären, getäfert, ochsenblutrot gestrichen, weisses Erdgeschoss (Wikidata-Objekt Q29582015 «Gasthaus Bären» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gonten_Gasthof_B%C3%A4ren.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 52",
+   "lat": 47.327927,
+   "lon": 9.345825,
+   "fassade": "schindel",
+   "wand": "#4f3b31",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#d9d5cc",
+   "notiz": "Gasthaus Krone, dunkelbraune Schindeln, hell verputzter Sockel (Wikidata-Objekt Q29582017 «Gasthaus Krone» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gonten_Krone.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Pfannenstielstrasse 13a",
+   "lat": 47.292225,
+   "lon": 9.461782,
+   "fassade": "schindel",
+   "wand": "#d8dad4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Dopplis, weiss gestrichen, rosa Fensterrahmen (Wikidata-Objekt Q137076844 «Bauernhaus Dopplis» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dopplis,_Br%C3%BClisau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Pfannenstielstrasse 20",
+   "lat": 47.290546,
+   "lon": 9.461905,
+   "fassade": "schindel",
+   "wand": "#8a7466",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Baschenheimat, ungestrichenes graubraunes Holz (Wikidata-Objekt Q137080398 «Bauernhaus Baschenheimat» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Baschenheimat,_Br%C3%BClisau.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

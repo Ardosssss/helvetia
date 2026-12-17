@@ -1250,6 +1250,69 @@
    "notiz": "Chalet Eberhardt / Cattani, honigbraunes Holz, Backstein-Erdgeschoss (Wikidata-Objekt Q29786260 «Chalet Eberhardt / Cattani» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Haecki Ursula, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_Cattani_Engelberg.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Obkirchen 3",
+   "lat": 46.867451,
+   "lon": 8.242247,
+   "fassade": "putz",
+   "wand": "#eeeeec",
+   "laeden": "#8a98a4",
+   "dach": null,
+   "notiz": "Landhaus Obkirchen, weiss, graublaue Läden (Wikidata-Objekt Q29786323 «Landhaus Obkirchen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Sachseln-Landhaus-Obkirchen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Wiesenstrasse 8",
+   "lat": 46.903564,
+   "lon": 8.274435,
+   "fassade": "holz_dunkel",
+   "wand": "#3b302b",
+   "laeden": "#98b39c",
+   "dach": null,
+   "sockel": "#d6d3cb",
+   "notiz": "Bauernhaus im Huwel, dunkles Holz, hellgrüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29523541 «Bauernhaus im Huwel» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Im_Huwel_Kerns_Jun_2012.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Haltenstrasse 38",
+   "lat": 46.897018,
+   "lon": 8.291302,
+   "fassade": "holz_dunkel",
+   "wand": "#8a5a35",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#dcd2c2",
+   "notiz": "Wohnhaus Grosshaus, braunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29786293 «Wohnhaus Grosshaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Kerns-Halten-Grosshaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 8",
+   "lat": 46.940582,
+   "lon": 8.273201,
+   "fassade": "putz",
+   "wand": "#efdfce",
+   "laeden": "#3c6b5a",
+   "dach": null,
+   "notiz": "Altes Schulhaus Schlosshof, cremebeige, grüne Läden (Wikidata-Objekt Q29786241 «Altes Schulhaus, sogenannter Schlosshof» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Alpnach-Schlosshof-1.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schönenbüel 1",
+   "lat": 46.934723,
+   "lon": 8.254245,
+   "fassade": "holz_dunkel",
+   "wand": "#8a5340",
+   "laeden": "#5c7d79",
+   "dach": null,
+   "sockel": "#f0eee9",
+   "notiz": "Schönenbühlhaus, rotbraunes Holz, blaugrüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29786252 «Schönenbühlhaus, Schoried» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Alpnach-Schoried-Schoenenbuehlenhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

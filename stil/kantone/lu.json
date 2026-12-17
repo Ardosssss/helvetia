@@ -1359,6 +1359,81 @@
    "notiz": "Haus Beck, weiss mit grauen Steinornamenten, rote Fensterrahmen (Wikidata-Objekt Q29785825 «Haus Beck» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: S. H. Jones, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_Beck_(Schultheissenhaus),_Sursee.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Neugass 6",
+   "lat": 47.116562,
+   "lon": 8.094707,
+   "fassade": "putz",
+   "wand": "#e2e1dc",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#bcb4a6",
+   "notiz": "Schulhaus (1910), weiss, hellgrauer Natursteinsockel (Wikidata-Objekt Q119527115 «Schulhaus (1910)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Buttisholz-Schulhaus-A-1910.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 62",
+   "lat": 47.010044,
+   "lon": 8.482958,
+   "fassade": "putz",
+   "wand": "#e4dbb6",
+   "laeden": "#2e5a3e",
+   "dach": null,
+   "notiz": "Haus Seerose, cremegelb, grüne Läden (Wikidata-Objekt Q122247250 «Haus Seerose» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Vitznau_Seerose.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Freiherrenweg 12",
+   "lat": 47.13266,
+   "lon": 8.321951,
+   "fassade": "putz",
+   "wand": "#efebe2",
+   "laeden": "#b08530",
+   "dach": null,
+   "notiz": "Pfarrhaus Eschenbach, weiss mit rotem Riegelwerk am Giebelbau, gelb-schwarz geflammte Läden (Wikidata-Objekt Q119700093 «Pfarrhaus Eschenbach» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Eschenbach-LU-Pfarrhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchweg 3",
+   "lat": 47.018745,
+   "lon": 8.3119,
+   "fassade": "schindel",
+   "wand": "#dab381",
+   "laeden": "#0e4a40",
+   "dach": null,
+   "sockel": "#f4f4f2",
+   "notiz": "Dorfhaus, naturfarbener Schindelschirm, dunkelgrüne Läden, weisser Sockel (Wikidata-Objekt Q120204231 «Dorfhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2017-Horw-Dorfstrasse-3.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Winkelstrasse 15",
+   "lat": 47.013309,
+   "lon": 8.315374,
+   "fassade": "holz_dunkel",
+   "wand": "#664a40",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Dormenhaus, dunkles Holz (Wikidata-Objekt Q131196325 «Dormenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dormenhaus,_Horw_LU_20241105-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kantonsstrasse 75",
+   "lat": 47.019581,
+   "lon": 8.311588,
+   "fassade": "hotel",
+   "wand": "#d5cfbe",
+   "laeden": "#f0ede5",
+   "dach": null,
+   "sockel": "#8c9690",
+   "notiz": "Hotel Pilatus, hell graubeige, weisse Läden, blaugrauer Sockel (Wikidata-Objekt Q131211423 «Hotel Pilatus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Pilatus,_Horw_LU_20241105-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

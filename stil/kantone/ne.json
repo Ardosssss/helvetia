@@ -1646,6 +1646,79 @@
    "notiz": "Nördliches Vorwerk, weiss, graue Läden, graue Steingewände (Wikidata-Objekt Q29785971 «Nördliches Vorwerk» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2022-Le-Landeron-Vorwerk.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Sentier 15",
+   "lat": 46.967926,
+   "lon": 6.85672,
+   "fassade": "gruenderzeit",
+   "wand": "#d8cbb9",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#c4ad8a",
+   "notiz": "Collège des Vernes, beiger Rauputz, gelbes Kalksteinerdgeschoss (Wikidata-Objekt Q29785988 «Collège des Vernes» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Colombier-NE-College-des-Vernes.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Chemin du Pontet 2",
+   "lat": 46.967606,
+   "lon": 6.861703,
+   "fassade": "romand",
+   "wand": "#e2d8d4",
+   "laeden": "#4f2721",
+   "dach": null,
+   "notiz": "Manoir Le Pontet, weiss, dunkelrotbraune Läden (Wikidata-Objekt Q109125126 «Manoir Le Pontet» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WWHenderson20, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Manoir_le_Pontet_Colombier_Aug_2011.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Château 10",
+   "lat": 47.052563,
+   "lon": 7.037133,
+   "fassade": "kalkstein",
+   "wand": "#b09370",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schloss Cressier, gelber Kalkstein, weisse Eckquader (Wikidata-Objekt Q29785901 «Schloss Cressier» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Sinenomine2, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:KGS-Nr_4008_bis.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Gustave-Jeanneret 16",
+   "lat": 47.051609,
+   "lon": 7.036278,
+   "fassade": "romand",
+   "wand": "#e6e0d4",
+   "laeden": "#a06c45",
+   "dach": null,
+   "notiz": "Haus des Malers Gustave Jeanneret, weiss, braune Läden (Wikidata-Objekt Q29785903 «Haus des Malers Gustave Jeanneret» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Cressier-NE-Haus-Gustave-Jeanneret.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Vallier 1",
+   "lat": 47.052582,
+   "lon": 7.035946,
+   "fassade": "romand",
+   "wand": "#ddd6c8",
+   "laeden": "#858a86",
+   "dach": null,
+   "notiz": "Haus Vallier, altweiss, gelbe Steingewände, graue Läden (Wikidata-Objekt Q29785905 «Haus Vallier» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Cressier-NE-Maison-Vallier.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grande Rue 7",
+   "lat": 46.910461,
+   "lon": 6.611879,
+   "fassade": "romand",
+   "wand": "#f1ede4",
+   "laeden": "#a2abb3",
+   "dach": null,
+   "notiz": "Maison Boy-de-la-Tour, weiss mit gelben Steinlisenen, blaugraue Läden (Wikidata-Objekt Q29523387 «Maison Boy-de-la-Tour» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Archipat, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:MotierIvernois.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

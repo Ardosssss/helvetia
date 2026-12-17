@@ -1486,6 +1486,18 @@
    "notiz": "lycée cantonal de Porrentruy, cremeweiss, Sandsteinbögen (Wikidata-Objekt Q3268993 «lycée cantonal de Porrentruy» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Polo7, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ancien_Coll%C3%A8ge_des_J%C3%A9suites_b%C3%A2timent_ouest.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Auguste-Cuenin 1",
+   "lat": 47.418854,
+   "lon": 7.075374,
+   "fassade": "gruenderzeit",
+   "wand": "#d6c193",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Rue Auguste-Cuenin 1, ockerbeige mit roten Backsteinbändern (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lantus, CC BY-SA 3.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Porrentruy_rue_Auguste-Cuenin_1,_20240914.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

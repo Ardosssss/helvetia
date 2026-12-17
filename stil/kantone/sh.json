@@ -3645,6 +3645,42 @@
    "notiz": "Baumgarten, warmweiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Baumgarten_Stein_am_Rhein_P1030545.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Gemeindehausplatz 3",
+   "lat": 47.702541,
+   "lon": 8.497561,
+   "fassade": "putz",
+   "wand": "#e0deda",
+   "laeden": "#7e2a3a",
+   "dach": null,
+   "notiz": "Gemeindehaus, hellgrau, weinrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_in_G%C3%A4chlingen_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Aeckerlistrasse 17",
+   "lat": 47.748756,
+   "lon": 8.714498,
+   "fassade": "riegel_dunkel",
+   "wand": "#e6dfd2",
+   "laeden": "#b8693f",
+   "dach": null,
+   "notiz": "Aeckerlistrasse 17, gebrochen weiss mit graubraunem Fachwerk, rostbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Aeckerlistrasse_17_in_Thayngen_SH_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kreuzplatz 1",
+   "lat": 47.747128,
+   "lon": 8.707305,
+   "fassade": "putz",
+   "wand": "#eeedea",
+   "laeden": "#8c2a32",
+   "dach": null,
+   "notiz": "Wohn- und Geschäftshaus Kreuzplatz 1, weiss, dunkelrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kreuzplatz_1,_Wohn-_und_Gesch%C3%A4ftshaus_in_Thayngen_SH_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

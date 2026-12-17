@@ -7696,6 +7696,31 @@
    "notiz": "Dorfschulhaus, weiss, dunkle Läden, Granitsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Ponte1112, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Dorfschulhaus1.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 156",
+   "lat": 47.234158,
+   "lon": 8.735267,
+   "fassade": "putz",
+   "wand": "#f3f2ec",
+   "laeden": "#4a8a56",
+   "dach": null,
+   "notiz": "Villa Sunneschy, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kehlhof_(St%C3%A4fa)_-_Villa_Sunneschy_-_Seestrasse_156_2011-08-24_13-57-14_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 229",
+   "lat": 47.257942,
+   "lon": 8.605999,
+   "fassade": "gruenderzeit",
+   "wand": "#ecebe3",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b4ac9b",
+   "notiz": "Villa Stünzi, weiss mit ockergelben Eckquadern, Sandsteinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Roland zh, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Parkanlage_Villa_St%C3%BCnzi,_Seestrasse_229_in_Horgen_2011-08-29_15-02-30_ShiftN.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

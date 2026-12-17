@@ -2330,6 +2330,31 @@
    "notiz": "Alter Sustbau, graues Bruchsteinmauerwerk (Wikidata-Objekt Q29927488 «Alter Sustbau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Engiloch_Sust_Nordwest.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Ernerstrasse 176",
+   "lat": 46.398315,
+   "lon": 8.145148,
+   "fassade": "holz_dunkel",
+   "wand": "#5f5246",
+   "laeden": "#1c5844",
+   "dach": null,
+   "sockel": "#eeeeec",
+   "notiz": "Ernerstrasse 176, verwittertes dunkles Holz, weiss verputztes Erdgeschoss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: MHM55, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ernen,_Ernerstrasse_176-02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 29",
+   "lat": 46.021557,
+   "lon": 7.747075,
+   "fassade": "hotel",
+   "wand": "#f4f3ee",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Margherita, Bahnhofstrasse 29, weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_29,_Zermatt.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

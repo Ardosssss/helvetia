@@ -2137,6 +2137,18 @@
    "notiz": "Oekonomiegebäude der St. Josef's Kapelle, weiss, dunkelgrüne Läden (Wikidata-Objekt Q116879497 «Oekonomiegebäude der St. Josef's Kapelle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2015-Kleinluetzel-Kloesterli,_%C3%96konomiegeb%C3%A4ude_(cropped).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Oelergasse 1",
+   "lat": 47.187092,
+   "lon": 7.589109,
+   "fassade": "holz_hell",
+   "wand": "#e4e0d4",
+   "laeden": "#5a3b2d",
+   "dach": null,
+   "notiz": "Bauernhaus Oelergasse 1, weiss gestrichenes Holztäfer, dunkelbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Gestumblindi, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Oelergasse_1_Derendingen.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

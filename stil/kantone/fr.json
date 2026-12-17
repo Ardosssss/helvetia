@@ -4432,6 +4432,18 @@
    "notiz": "Sternwarte Ependes, weisse Blechverkleidung (Wikidata-Objekt Q1751360 «Sternwarte Ependes» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Martignoni, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Observatoire-ependes.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 5",
+   "lat": 46.926613,
+   "lon": 7.116045,
+   "fassade": "putz",
+   "wand": "#ebedec",
+   "laeden": "#8d979c",
+   "dach": null,
+   "notiz": "Villa Bahnhofstrasse 5, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Bahnhofstrasse_5_in_Murten.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

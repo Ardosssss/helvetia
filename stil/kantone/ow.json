@@ -1363,6 +1363,56 @@
    "notiz": "Bahnhof Alpnachstad, ockerbeige mit braunrotem Holzwerk, grüne Läden (Wikidata-Objekt Q4735626 «Bahnhof Alpnachstad» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Orchid59, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofsgeb%C3%A4ude_Alpnachstad_zb.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchplatz 2",
+   "lat": 46.831944,
+   "lon": 8.179166,
+   "fassade": "schindel",
+   "wand": "#8a3f40",
+   "laeden": "#4672a4",
+   "dach": null,
+   "notiz": "Pfarrhaus, rot getäfert, blaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Paebi, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Giswil_Pfarrhaus_Kirchplatz_2.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Brünigstrasse 88",
+   "lat": 46.831913,
+   "lon": 8.183393,
+   "fassade": "holz_dunkel",
+   "wand": "#6e4f3a",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#eee0c0",
+   "notiz": "Talacheri, verwittertes dunkles Holz, cremeweisses Mauerwerk (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Paebi, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Giswil_Talacheri_02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Steinenstrasse 21",
+   "lat": 46.864899,
+   "lon": 8.238459,
+   "fassade": "holz_dunkel",
+   "wand": "#6e4a32",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e9e8e4",
+   "notiz": "Steinenstrasse 21, dunkelbraunes Holz, weiss verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Steinenstrasse_21_in_Sachseln_OW_(2017).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Blumenweg 2",
+   "lat": 46.820171,
+   "lon": 8.399815,
+   "fassade": "wohnblock",
+   "wand": "#d9c7ba",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Mehrfamilienhaus Blumenweg 2, hell beigerosa (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Wa18, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Blumenweg_2_-_panoramio_(1).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

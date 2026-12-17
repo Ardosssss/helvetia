@@ -1891,6 +1891,18 @@
    "notiz": "Dorfmuseum Bennwil, weiss, rote Fenstergewände, dunkelgrüne Läden (Wikidata-Objekt Q27479771 «Dorfmuseum Bennwil» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bennwil_vilagha_muzeo_066.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Mühlegasse 6",
+   "lat": 47.46497,
+   "lon": 7.812168,
+   "fassade": "putz",
+   "wand": "#ecece6",
+   "laeden": "#7a8f7c",
+   "dach": null,
+   "notiz": "Ehemalige Mühle, weiss, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Wm1bl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_M%C3%BChle_Sissach.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

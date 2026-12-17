@@ -1984,6 +1984,19 @@
    "notiz": "Bauernhof Les Crêtets, weiss, Steingewände (Wikidata-Objekt Q3330755 «Bauernhof Les Crêtets» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Picsinfusion, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Museepaysan.png",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Louis-Favre 37",
+   "lat": 46.948723,
+   "lon": 6.835694,
+   "fassade": "romand",
+   "wand": "#cdc7bb",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#b49462",
+   "notiz": "Hôtel de Ville, hellgrau verputzt, Erdgeschoss und Gliederung aus gelbem Neuenburger Kalkstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gemeindearchiv,_Hotel_de_Ville,_Boudry_NE_20220823-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

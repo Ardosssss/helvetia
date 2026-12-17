@@ -2550,6 +2550,80 @@
    "notiz": "Heimatmuseum, weiss verputzt, braune Holzläden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Хрюша, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Heimatmuseum_Davos_01_11.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Tegiatscha 19",
+   "lat": 46.48531,
+   "lon": 9.8375,
+   "fassade": "putz",
+   "wand": "#f0bcb0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Via Tegiatscha 19, rosa (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_Tegiatscha_19.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Tegiatscha 3",
+   "lat": 46.486725,
+   "lon": 9.836588,
+   "fassade": "putz",
+   "wand": "#eadcb0",
+   "laeden": "#2f5e4a",
+   "dach": null,
+   "notiz": "Villa Anna Maria, blassgelb, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Renardo la vulpo, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:St_Moritz,_Via_Tegiatscha_3,_Villa_Anna_Maria,_1.jpeg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via dal Bagn 4",
+   "lat": 46.488739,
+   "lon": 9.835821,
+   "fassade": "putz",
+   "wand": "#dacaad",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Via dal Bagn 4, sandbeige (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_dal_Bagn_4.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Mezz 16",
+   "lat": 46.32666,
+   "lon": 10.058149,
+   "fassade": "putz",
+   "wand": "#e7c4ab",
+   "laeden": "#8f9cab",
+   "dach": null,
+   "sockel": "#8e9092",
+   "notiz": "Palazzo Via da Mezz 16A, lachsrosa, graublaue Läden, grauer Granitsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_da_Mezz_16A,_Poschiavo_GR_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Mezz 50",
+   "lat": 46.323578,
+   "lon": 10.057368,
+   "fassade": "hotel",
+   "wand": "#e6cbbd",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Croce Bianca Ristorante, altrosa (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Croce_Bianca_Ristaurante,_Via_da_Mezz_50_in_Poschiavo_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Mezz 53",
+   "lat": 46.32634,
+   "lon": 10.058341,
+   "fassade": "hotel",
+   "wand": "#ecdcbf",
+   "laeden": "#3d6e4a",
+   "dach": null,
+   "sockel": "#a88a6e",
+   "notiz": "Hotel Semadeni, crèmegelb, grüne Läden, Bruchsteinerdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Samedeni_(Biobistro,_Caff%C3%A8,_Gelateria),_Via_da_Mezz_53,_Poschiavo_GR_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

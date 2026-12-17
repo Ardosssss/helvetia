@@ -6176,6 +6176,66 @@
    "notiz": "Wohnhaus Bremgarterstrasse 7, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Bremgarterstrasse_7,_Wohlen_AG_20230909-387-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Langäckerstrasse 15",
+   "lat": 47.42403,
+   "lon": 8.364333,
+   "fassade": "wohnblock",
+   "wand": "#dcd7c8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Hochhaus Langäckerstrasse 15, weiss mit olivbraunen Bändern (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tschubby, CC BY-SA 3.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lang%C3%A4ckerstrasse_15.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bettwilerstrasse 1",
+   "lat": 47.310783,
+   "lon": 8.25201,
+   "fassade": "schindel",
+   "wand": "#aeaa9e",
+   "laeden": "#3f6f6a",
+   "dach": null,
+   "notiz": "Wohnhaus Bettwilerstrasse 1, verwitterter grauer Schindelschirm, blaugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Bettwilerstrasse_1_Sarmenstorf.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rathausgasse 22",
+   "lat": 47.473263,
+   "lon": 8.308176,
+   "fassade": "altstadt_laeden",
+   "wand": "#ededea",
+   "laeden": "#586064",
+   "dach": null,
+   "notiz": "Haus Zum Engel, Rathausgasse 22 Baden, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Zum_Engel_1454%22,_Rathausgasse_22_in_Baden_AG_(2021).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 52",
+   "lat": 47.461262,
+   "lon": 8.323982,
+   "fassade": "putz",
+   "wand": "#e4e0d6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Vorarbeiterhuus Bahnhofstrasse 52, weiss, blaugraue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: WettigerNews, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Vorarbeiterhuus_Bahnhofstroos_52_2016-02-17_02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Amtshausplatz 1",
+   "lat": 47.58717,
+   "lon": 8.293471,
+   "fassade": "putz",
+   "wand": "#e8e5de",
+   "laeden": "#5e6e62",
+   "dach": null,
+   "notiz": "Ehemaliges Amtshaus Amtshausplatz 1, weiss, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Amtshaus,_Amtshausplatz_1,_Bad_Zurzach.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

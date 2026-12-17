@@ -2600,6 +2600,31 @@
    "notiz": "Evangelisches Pfarramt, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Schabeggweg_5_(Evangelisches_Pfarramt)_in_Lichtensteig_SG.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Klausstrasse 3",
+   "lat": 47.377041,
+   "lon": 9.541546,
+   "fassade": "putz",
+   "wand": "#e9e8e3",
+   "laeden": "#2e6a4c",
+   "dach": null,
+   "notiz": "Klausstrasse 3, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Klausstrasse_3_in_Altst%C3%A4tten.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Trogenerstrasse 15",
+   "lat": 47.378799,
+   "lon": 9.539517,
+   "fassade": "riegel_dunkel",
+   "wand": "#e2e0da",
+   "laeden": "#a8403a",
+   "dach": null,
+   "sockel": "#8e8a84",
+   "notiz": "Trogenerstrasse 15, Riegelhaus mit roten Balken, weisse Ausfachung, rote Läden, grauer Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Trogenerstrasse_15_in_Altst%C3%A4tten_SG.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

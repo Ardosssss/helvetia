@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 45 (17.12.2026)
+
+- Beide Live-Branches stehen auf 4393d1b. Neu sind 386 Fassaden aus Wikidata-Objekten in 111 Orten mit 8 bis 12 Restobjekten (zwanzigste Runde).
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 5907 Wahrzeichen.
+- Live-Test in Genthod bei der Route du Creux-de-Genthod 19:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Route du Creux-de-Genthod 19»; das Haus erscheint grau wie Sandstein statt braun.
+
 ## Fassaden aus Wikidata-Objekten, zwanzigste Runde: 127 Orte mit 8 bis 12 Restobjekten (16./17.12.2026)
 
 Letzte Stufe aus der Rasterabfrage: alle Orte, die nach den Runden 18 und 19 noch mindestens 8 Objekte unter derselben Postleitzahl haben. Den Kanton jedes Orts bestimmt jetzt ein Punkt-in-Fläche-Test mit den Kantonsgrenzen aus swissBOUNDARIES3D (`tlm_kantonsgebiet`), nicht mehr meine Liste. Dabei sind 23 Kantone vertreten, am meisten Bern (25 Orte), Aargau (14), Schaffhausen (8), Schwyz, Appenzell Ausserrhoden, Freiburg und St. Gallen (je 7). Bei Bern und Zermatt lagen alle Kandidaten auf schon eingetragenen Häusern.

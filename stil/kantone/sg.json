@@ -2576,6 +2576,30 @@
    "notiz": "Bahnhof Au SG, hellbeige (Wikidata-Objekt Q15964071 «Bahnhof Au SG» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: The author of this work is anonymous and this work was made available to the pub, Public domain, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Au_SG_railway_station.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bürgistrasse 5",
+   "lat": 47.324173,
+   "lon": 9.08901,
+   "fassade": "putz",
+   "wand": "#e9eaec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Fredy's mechanisches Musikmuseum, weiss, weisse Läden, Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fredy%27s_mechanisches_Musikmuseum,_B%C3%BCrgistrasse_5_in_Lichtensteig_SG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schabeggweg 5",
+   "lat": 47.323502,
+   "lon": 9.088312,
+   "fassade": "putz",
+   "wand": "#f8f8f6",
+   "laeden": "#287c5e",
+   "dach": null,
+   "notiz": "Evangelisches Pfarramt, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schabeggweg_5_(Evangelisches_Pfarramt)_in_Lichtensteig_SG.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

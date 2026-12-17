@@ -2538,6 +2538,18 @@
    "notiz": "Schesaplanahütte, cremegelbe Schindeln, grüne Läden (Wikidata-Objekt Q2233854 «Schesaplanahütte» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Schesaplanah%C3%BCtte04.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Museumstrasse 1",
+   "lat": 46.808254,
+   "lon": 9.843719,
+   "fassade": "putz",
+   "wand": "#f5f5f2",
+   "laeden": "#9a5f32",
+   "dach": null,
+   "notiz": "Heimatmuseum, weiss verputzt, braune Holzläden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Хрюша, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Heimatmuseum_Davos_01_11.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -2994,6 +2994,18 @@
       "notiz": "Pfarrhaus, weiss, grün-weiss gestreifte Läden, Holzgiebel (Wikidata-Objekt Q29891371 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Ormont-Dessus,_Vers_L%27Eglise,_Cure_01.jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Château 8",
+      "lat": 46.669197,
+      "lon": 6.795834,
+      "fassade": "sandstein",
+      "wand": "#aaa491",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Steinhaus Rue du Château 8, graubeiger Molassesandstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Ch%C3%A2teau_8,_Moudon_VD_20220926-jag9889.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

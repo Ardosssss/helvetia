@@ -1230,6 +1230,116 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus Commons-Fotos in 55 weiteren Orten (18.12.2026)
+
+Die Suche nach Commons-Fotos mit Adresse im Dateititel oder in einer Adress-Kategorie lief bisher nur in den 30 grossen Städten. Jetzt habe ich sie auf die 55 Orte der Wikidata-Runden 15 bis 17 ausgedehnt (Kantonshauptorte wie Altdorf, Schwyz, Sarnen, Stans, Glarus, Herisau, Appenzell und Delémont sowie Kleinstädte wie Burgdorf, Langenthal, Aarberg, Lenzburg, Stein am Rhein, Laupen oder Estavayer), jeweils im selben Ausschnitt. Verfahren wie bisher: Commons-Geosuche in Kreisen von 500 m, freie Lizenz, ab 2010, mindestens 800 px; Adresse aus dem Titel oder aus der ersten Adress-Kategorie; amtliche Prüfung der Adresse (geo.admin, höchstens 250 m); höchstens 60 m zwischen Aufnahmeort und Adresse; Zuordnung zum Spielhaus mit höchstens zwei GWR-Gebäuden; Häuser mit bestehendem Eintrag gelten als belegt; 12-m-Kirchenregel. Zwei Hilfsagenten haben die Bögen gelesen.
+
+| Ort | Kanton | bestätigte Adressen | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|
+| Schwyz | SZ | 27 | 8 | 8 | 7 |
+| Langenthal | BE | 9 | 9 | 9 | 6 |
+| Weinfelden | TG | 12 | 12 | 12 | 6 |
+| Belp | BE | 15 | 6 | 6 | 5 |
+| Herzogenbuchsee | BE | 13 | 6 | 6 | 4 |
+| Worb | BE | 9 | 7 | 7 | 4 |
+| Ascona | TI | 6 | 6 | 6 | 3 |
+| Diessenhofen | TG | 5 | 4 | 4 | 3 |
+| Bischofszell | TG | 9 | 7 | 7 | 2 |
+| Laufenburg | AG | 4 | 3 | 3 | 2 |
+| Laupen | BE | 21 | 6 | 6 | 2 |
+| Lichtensteig | SG | 2 | 2 | 2 | 2 |
+| Sursee | LU | 6 | 4 | 4 | 2 |
+| Arbon | TG | 4 | 1 | 1 | 1 |
+| Bremgarten | AG | 1 | 1 | 1 | 1 |
+| Brugg | AG | 12 | 6 | 6 | 1 |
+| Davos | GR | 1 | 1 | 1 | 1 |
+| Einsiedeln | SZ | 1 | 1 | 1 | 1 |
+| Küsnacht | ZH | 2 | 1 | 1 | 1 |
+| La Neuveville | BE | 2 | 1 | 1 | 1 |
+| Lenzburg | AG | 9 | 5 | 5 | 1 |
+| Moudon | VD | 7 | 3 | 3 | 1 |
+| Rheinfelden | AG | 2 | 2 | 2 | 1 |
+| Stein am Rhein | SH | 13 | 5 | 5 | 1 |
+| Uster | ZH | 3 | 2 | 2 | 1 |
+| Wohlen | AG | 2 | 1 | 1 | 1 |
+
+- **Suche:** 15 040 Commons-Dateien mit Koordinaten in den 55 Ausschnitten; 248 Dateien ohne Titeladresse haben eine Adress-Kategorie. 270 Adressen sind amtlich bestätigt, 131 Spielhäuser zugeordnet, alle 131 Fotos geliefert, 61 eingetragen in 26 Orten aus 11 Kantonen.
+- **Beim Ablesen weggelassen:** Häuserzeilen, Gassen und Plätze ohne sichere Zuordnung (auch Dateititel mit zwei oder mehr Hausnummern); Details, Infotafeln, Türportale; Brücken, ein Klostertor, ein Kircheninnenraum, ein Schiff, ein burgartiges Hotel, ein Innenhof; Nacht-, Gegenlicht-, HDR- und Farbstichbilder; Häuser hinter Bäumen oder unter einem Baugerüst; eine sichtbare Hausnummer, die nicht passt.
+- **Von mir zurückgenommen (13 der 79 abgelesenen Zeilen):** eine nur aus der Nachbarnummer erschlossene Hausnummer (Gruyères), eine unsicher gelesene Nummer (Laupen), Häuserzeilen ohne Nummer (Moudon), zwei Gebäude im Bild (Brugg, Lenzburg), ein Nebenbau statt des Hauptbaus (Diessenhofen), eine reine Giebelansicht (Rorschach), ein Mittelwert aus zwei Fassadenfarben (Weinfelden) und Farben aus Schatten oder trübem Licht (Büren an der Aare, Burgdorf, Morges, Worb zweimal). Bei drei Häusern habe ich nur die geschätzte Laden- oder Sockelfarbe weggelassen (Langenthal, Diessenhofen, Lichtensteig).
+- **Nach dem Eintragen zurückgenommen:** Stadtplatz 46 (Aarberg), Bernstrasse 121 und Solothurnstrasse 3b (Herzogenbuchsee), Seftigenstrasse 46 (Belp) und Gotthardstrasse 99 (Schwyz). Sie lagen auf einem Spielhaus, das schon einen Eintrag aus den Wikidata-Runden hat.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 61 neue Einträge.
+  - Landesweit sind es jetzt 7352 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 61 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 %; die grösste Teilüberlappung (36 %) betrifft Nachbarhäuser an der Seftigenstrasse in Belp.
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Dorfstrasse 32 in Belp, Wilerstrasse 11 in Weinfelden, Hinterbergweg 32 in Langenthal): keine Seitenfehler. Das Haus in Belp ist jetzt dunkles Holz statt weiss, das Haus an der Wilerstrasse hellgrau geschindelt statt dunkel; daneben ändern sich weitere neue Einträge im selben Ort.
+
+| Adresse | amtliche Adresse des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Schmiedgasse 5 (Arbon) | Schmiedgasse 5 | holz_dunkel, Wand #6b3c32, Sockel #e4e4e2 | [Foto](https://commons.wikimedia.org/wiki/File:Bohlenst%C3%A4nderhaus_Schmiedgasse_5_in_Arbon.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Via Borgo 22 (Ascona) | Via Borgo 22 | mediterran, Wand #4ea0d8, Läden #2357a8 | [Foto](https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_22_20160628-01.jpg) · Pymouss · CC BY-SA 4.0 · 2016 |
+| Via Borgo 28 (Ascona) | Via Borgo 28 | mediterran, Wand #ec8e86, Läden #1f3f35 | [Foto](https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_28_20160628.jpg) · Pymouss · CC BY-SA 4.0 · 2016 |
+| Via Borgo 51 (Ascona) | Strada delle Pecore 12, Via Borgo 51 | mediterran, Wand #e6c27e, Läden #164b50 | [Foto](https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_51_20160628.jpg) · Pymouss · CC BY-SA 4.0 · 2016 |
+| Dorfstrasse 32 (Belp) | Dorfstrasse 32 | holz_dunkel, Wand #7e4a33, Sockel #e9e8e3 | [Foto](https://commons.wikimedia.org/wiki/File:Belp_-_Dorfstrasse_32.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Dorfstrasse 42 (Belp) | Dorfstrasse 42 | holz_hell, Wand #acb1af, Läden #2c4a38 | [Foto](https://commons.wikimedia.org/wiki/File:Belp_-_Dorfstrasse_42.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Seftigenstrasse 45a (Belp) | Seftigenstrasse 45a | putz, Wand #f0efea, Läden #2b5f4a | [Foto](https://commons.wikimedia.org/wiki/File:Ofenhaus-St%C3%B6ckli_Seftigenstrasse_45a_Belp.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Seftigenstrasse 49 (Belp) | Seftigenstrasse 49 | putz, Wand #eeede6, Läden #2a4e3e | [Foto](https://commons.wikimedia.org/wiki/File:Lindenhofgut_Seftigenstrasse_49_Belp.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Rubigenstrasse 20 (Belp) | Rubigenstrasse 20 | stein, Wand #cbc2b0, Läden #e07b2e | [Foto](https://commons.wikimedia.org/wiki/File:Belp_-_Kefiturm_02.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Gerbergasse 3 (Bischofszell) | Gerbergasse 3 | altstadt_laeden, Wand #e0907a, Läden #6e8aa0 | [Foto](https://commons.wikimedia.org/wiki/File:Gerbergasse_3,_Wohn-_und_Gesch%C3%A4ftshaus_in_Bischofszell_TG_(2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Hirschenplatz 2 (Bischofszell) | Hirschenplatz 2 | altstadt, Wand #ecece8, Läden #2a7d6e | [Foto](https://commons.wikimedia.org/wiki/File:Hirschenplatz_2_in_Bischofszell_(2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Schlossergasse 3 (Bremgarten) | Schlossergasse 3, Schlossergasse 5 | altstadt, Wand #f0efeb, Läden #7a2b2a | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Schlossergasse_3_in_Bremgarten_AG.jpg) · Arkelin · CC BY 4.0 · 2026 |
+| Kestenbergstrasse 15 (Brugg) | Kestenbergstrasse 15 | wohnblock, Wand #d5c7a8 | [Foto](https://commons.wikimedia.org/wiki/File:Kestenbergstrasse_15.jpg) · Tschubby · CC BY-SA 3.0 · 2022 |
+| Museumstrasse 1 (Davos) | Museumstrasse 1 | putz, Wand #f5f5f2, Läden #9a5f32 | [Foto](https://commons.wikimedia.org/wiki/File:Heimatmuseum_Davos_01_11.jpg) · Хрюша · CC BY-SA 3.0 · 2011 |
+| Museumsgasse 11 (Diessenhofen) | Museumsgasse 11 | putz, Wand #efe3cd, Läden #a19b90 | [Foto](https://commons.wikimedia.org/wiki/File:Museum_R%C3%B6sch,_Museumsgasse_11_in_Diessenhofen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Rathausgasse 10 (Diessenhofen) | Rathausgasse 10 | riegel_dunkel, Wand #f0efea | [Foto](https://commons.wikimedia.org/wiki/File:Rathausgasse_10_in_Diessenhofen_TG_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Schmiedgasse 5 (Diessenhofen) | Schmiedgasse 5 | riegel_dunkel, Wand #f0f0ec, Sockel #d8cfbc | [Foto](https://commons.wikimedia.org/wiki/File:Schmiedgasse_5_in_Diessenhofen_TG_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Schwanenstrasse 41 (Einsiedeln) | Schwanenstrasse 41 | putz, Wand #9a4a33, Sockel #bdb8ad | [Foto](https://commons.wikimedia.org/wiki/File:Einsiedeln_IMG_8270_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2010 |
+| Bahnhofstrasse 12 (Herzogenbuchsee) | Bahnhofstrasse 12 | gruenderzeit, Wand #ebeae4, Läden #56706a, Sockel #cdc8ad | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Bahnhofstrasse_12_Herzogenbuchsee.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Oberstrasse 4 (Herzogenbuchsee) | Oberstrasse 4 | gruenderzeit, Wand #dddcd2, Läden #2d5e4c | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Oberstrasse_4_Herzogenbuchsee.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Schulstrasse 22 (Herzogenbuchsee) | Schulstrasse 22 | riegel, Wand #e8e7df | [Foto](https://commons.wikimedia.org/wiki/File:St%C3%B6ckli_Schulstrasse_22_Ober%C3%B6nz.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Sternenstrasse 3 (Herzogenbuchsee) | Sternenstrasse 3 | riegel_dunkel, Wand #e9e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:Remise_Sternenstrasse_3_Herzogenbuchsee.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Tobelweg 1 (Küsnacht) | Tobelweg 1, Tobelweg 1a | putz, Wand #f1ead6, Läden #5b7046 | [Foto](https://commons.wikimedia.org/wiki/File:Ortsmuseum,_Tobelweg_1_in_K%C3%BCsnacht_2011-08-26_14-44-16_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2010 |
+| Rue du Marché 4 (La Neuveville) | Rue du Marché 4 | kalkstein, Wand #b4956a, Läden #2e4a3a, Sockel #b8aea5 | [Foto](https://commons.wikimedia.org/wiki/File:Office_du_tourisme,_Rue_du_march%C3%A9_4,_La_Neuveville.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Bahnhofstrasse 33 (Langenthal) | Bahnhofstrasse 33 | backstein, Wand #c9a882 | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_33_in_Langenthal_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Hinterbergweg 28 (Langenthal) | Hinterbergweg 28 | riegel_dunkel, Wand #ebe6d8 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_von_1778_in_Langenthal,_Hinterbergweg_28.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Hinterbergweg 32 (Langenthal) | Hinterbergweg 32 | holz_dunkel, Wand #7b6f5a | [Foto](https://commons.wikimedia.org/wiki/File:Hinterbergweg_32_in_Langenthal_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Jurastrasse 12 (Langenthal) | Jurastrasse 12 | riegel_dunkel, Wand #d9cfb4 | [Foto](https://commons.wikimedia.org/wiki/File:%22Chr%C3%A4merhuus%22_in_Langenthal,_Jurastrasse_12_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Mühleweg 21b (Langenthal) | Mühleweg 21b | industrie, Wand #bdbab4 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChleweg_21b-Geb%C3%A4ude_%C3%BCber_die_Langete,_Langenthal_BE_20210918-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2021 |
+| Wiesenstrasse 10 (Langenthal) | Wiesenstrasse 10 | gruenderzeit, Wand #ecebe6, Läden #5a5a4c, Sockel #cbbfad | [Foto](https://commons.wikimedia.org/wiki/File:Wiesenstrasse_10_in_Langenthal_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Laufenplatz 19 (Laufenburg) | Laufengasse 19, Laufenplatz 19 | altstadt, Wand #d9d5c9, Läden #5e2230, Sockel #9e9e9a | [Foto](https://commons.wikimedia.org/wiki/File:Laufenplatz_19,_Laufenburg_AG_(2012-10-17).jpg) · User:Mattes · CC BY-SA 2.0 · 2012 |
+| Marktgasse 160 (Laufenburg) | Marktgasse 160 | altstadt, Wand #e2b5ba, Läden #1d6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Marktgasse_160_(Probstei)_%26_161_in_Laufenburg_AG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Kreuzplatz 1 (Laupen) | Kreuzplatz 1 | riegel_dunkel, Wand #ebebe9 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Kreuzplatz_1-3_Laupen.jpg) · Uschoen · CC BY 4.0 · 2024 |
+| Moosgärtenweg 10 (Laupen) | Moosgärtenweg 10 | putz, Wand #ecebe6, Läden #b23a48 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Weber_Moosg%C3%A4rtenweg_10_Laupen.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Hendschikerstrasse 1 (Lenzburg) |  | putz, Wand #f0f0ec, Läden #3e604f | [Foto](https://commons.wikimedia.org/wiki/File:Villa_mit_Garten_Hendschikerstrasse_1_Lenzburg.jpg) · Arkelin · CC BY 4.0 · 2025 |
+| Bürgistrasse 5 (Lichtensteig) | Bürgistrasse 5 | putz, Wand #e9eaec | [Foto](https://commons.wikimedia.org/wiki/File:Fredy%27s_mechanisches_Musikmuseum,_B%C3%BCrgistrasse_5_in_Lichtensteig_SG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Schabeggweg 5 (Lichtensteig) | Schabeggweg 5 | putz, Wand #f8f8f6, Läden #287c5e | [Foto](https://commons.wikimedia.org/wiki/File:Schabeggweg_5_(Evangelisches_Pfarramt)_in_Lichtensteig_SG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Rue du Château 8 (Moudon) | Rue du Château 6, Rue du Château 8, Rue du Château 8b, Rue du Château 8c | sandstein, Wand #aaa491 | [Foto](https://commons.wikimedia.org/wiki/File:Rue_du_Ch%C3%A2teau_8,_Moudon_VD_20220926-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Roberstenstrasse 22 (Rheinfelden) | Roberstenstrasse 22 | putz, Wand #e5e5e1 | [Foto](https://commons.wikimedia.org/wiki/File:Kirchgemeindehaus_und_Verwaltung_der_Reformierten_Kirche_Region_Rheinfelden,_Roberstenstrasse_22,_Rheinfelden.jpg) · Arkelin · CC BY 4.0 · 2026 |
+| Bahnhofstrasse 48 (Schwyz) | Bahnhofstrasse 48 | putz, Wand #efede8 | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_48_in_Schwyz.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 39 (Schwyz) | Herrengasse 39 | putz, Wand #ebe6e9 | [Foto](https://commons.wikimedia.org/wiki/File:Herrengasse_39_in_Schwyz_(Chupferturm).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Herrengasse 57 (Schwyz) | Herrengasse 57 | putz, Wand #e9e7e2, Läden #7d7a68 | [Foto](https://commons.wikimedia.org/wiki/File:Herrengasse_57_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Steinerstrasse 9 (Schwyz) | Steinerstrasse 9 | putz, Wand #edede9, Läden #8f9c80 | [Foto](https://commons.wikimedia.org/wiki/File:Steinerstrasse_9_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Bahnhofstrasse 7 (Schwyz) | Bahnhofstrasse 7 | gruenderzeit, Wand #e9e7df, Sockel #a2a4a5 | [Foto](https://commons.wikimedia.org/wiki/File:Polizeigeb%C3%A4ude_(Kantonspolizei)_Schwyz,_Bahnhofstr._7.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Bahnhofstrasse 9 (Schwyz) | Bahnhofstrasse 9 | putz, Wand #edebef, Läden #b5403b | [Foto](https://commons.wikimedia.org/wiki/File:Regierungsgeb%C3%A4ude_Schwyz,_Bahnhofstr._9.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Ratskellergasse 2 (Schwyz) | Ratskellergasse 2, Strehlgasse 3 | altstadt, Wand #f3e8d5, Läden #1e5a3a, Sockel #b3b4b0 | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_Ratskeller_in_Schwyz_SZ.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+| Oehningerstrasse 11 8260 Stein (Stein am Rhein) | Oehningerstrasse 11 | putz, Wand #e8e2da | [Foto](https://commons.wikimedia.org/wiki/File:Baumgarten_Stein_am_Rhein_P1030545.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Surengasse 8 (Sursee) | Surengasse 8 | altstadt, Wand #dcdbd8, Läden #6a4a34, Sockel #b5b6b2 | [Foto](https://commons.wikimedia.org/wiki/File:Surengasse_8-Steg_%C3%BCber_die_neue_Sure,_Sursee_LU_20210712-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2021 |
+| Bahnhofstrasse 16 (Sursee) | Bahnhofstrasse 16 | putz, Wand #ecebe9, Läden #a9a9a5 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_B%C3%BCrgerheim_in_Sursee_LU.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Schulweg 6 (Uster) | Schulweg 6 | gruenderzeit, Wand #e9e7e6, Läden #2d3833, Sockel #aca59c | [Foto](https://commons.wikimedia.org/wiki/File:Dorfschulhaus1.jpg) · Ponte1112 · CC BY-SA 3.0 · 2013 |
+| Pestalozzistrasse 8 (Weinfelden) | Pestalozzistrasse 8 | riegel_dunkel, Wand #e8e1cd, Läden #245e4c | [Foto](https://commons.wikimedia.org/wiki/File:Pestalozzistrasse_8_in_Weinfelden_TG_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Wilerstrasse 11 (Weinfelden) | Wilerstrasse 11 | schindel, Wand #c4c5c3, Läden #2a6a58, Sockel #0e9a86 | [Foto](https://commons.wikimedia.org/wiki/File:Wilerstrasse_11_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Wilerstrasse 12 (Weinfelden) | Wilerstrasse 12 | schindel, Wand #e5e6e2, Läden #75787a | [Foto](https://commons.wikimedia.org/wiki/File:Wilerstrasse_12_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Wilerstrasse 16 (Weinfelden) | Wilerstrasse 16 | putz, Wand #e0d3a5 | [Foto](https://commons.wikimedia.org/wiki/File:Wilerstrasse_16_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Wilerstrasse 21 (Weinfelden) | Wilerstrasse 21 | putz, Wand #e3e4e4, Läden #46636b | [Foto](https://commons.wikimedia.org/wiki/File:Wilerstrasse_21_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Wilerstrasse 8 (Weinfelden) | Wilerstrasse 8, Wilerstrasse 8a | putz, Wand #ece4c2, Läden #962a42 | [Foto](https://commons.wikimedia.org/wiki/File:Wilerstrasse_8_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Bremgarterstrasse 7 (Wohlen) | Bremgarterstrasse 7 | putz, Wand #edece7, Läden #2f4a40 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Bremgarterstrasse_7,_Wohlen_AG_20230909-387-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Bernstrasse 30 (Worb) | Bernstrasse 30 | riegel_dunkel, Wand #eeebe4, Läden #3b4d45 | [Foto](https://commons.wikimedia.org/wiki/File:Gasthaus_Sternen_Bernstrasse_30_Worb.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Bollstrasse 5 (Worb) | Bollstrasse 5 | holz_dunkel, Wand #8a6148 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Bauernhaus_Bollstrasse_5_Worb.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Brauereiweg 2 (Worb) | Brauereiweg 2, Brauereiweg 2a | putz, Wand #f1f1ef | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_Brauerei_Brauereiweg_2_Worb.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Rütiweg 20 (Worb) | Rütiweg 20 | holz_dunkel, Wand #4e3526 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_R%C3%BCtiweg_20_Worb.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+
 ## Livegang 49 (18.12.2026)
 
 - Beide Live-Branches stehen auf bf79028. Neu sind 93 Fassaden aus Wikidata-Objekten: 73 für Objekte ohne Postleitzahl (vierundzwanzigste Runde) und 20 aus den letzten Ausreissern der Rasterabfrage (fünfundzwanzigste Runde).

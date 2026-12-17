@@ -3633,6 +3633,18 @@
    "notiz": "Haus zur Blume, weiss, dunkel graugrüne Läden (Wikidata-Objekt Q29787262 «Haus zur Blume» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_zur_Blume_in_L%C3%B6hningen_SH.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Oehningerstrasse 11 8260 Stein",
+   "lat": 47.659569,
+   "lon": 8.863696,
+   "fassade": "putz",
+   "wand": "#e8e2da",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Baumgarten, warmweiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Baumgarten_Stein_am_Rhein_P1030545.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -7671,6 +7671,31 @@
    "notiz": "Gesellschaftshaus zur Stube, weiss (Wikidata-Objekt Q29933018 «Gesellschaftshaus zur Stube» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Urs Schönholzer, CC BY 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Gesellschaftshaus_zur_Stube_Schulstrasse_6_Rheinau.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Tobelweg 1",
+   "lat": 47.317245,
+   "lon": 8.586948,
+   "fassade": "putz",
+   "wand": "#f1ead6",
+   "laeden": "#5b7046",
+   "dach": null,
+   "notiz": "Ortsmuseum, cremeweiss, olivgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Roland zh, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ortsmuseum,_Tobelweg_1_in_K%C3%BCsnacht_2011-08-26_14-44-16_ShiftN.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schulweg 6",
+   "lat": 47.346645,
+   "lon": 8.715414,
+   "fassade": "gruenderzeit",
+   "wand": "#e9e7e6",
+   "laeden": "#2d3833",
+   "dach": null,
+   "sockel": "#aca59c",
+   "notiz": "Dorfschulhaus, weiss, dunkle Läden, Granitsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Ponte1112, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfschulhaus1.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

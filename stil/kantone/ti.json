@@ -1952,6 +1952,42 @@
    "notiz": "Villa Giovanni Guscetti, creme und dunkles Holz, Bruchsteinsockel (Wikidata-Objekt Q60541786 «Villa Giovanni Guscetti» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Arbalete, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ambr%C3%AC_-_villa_Giovanni_Guscetti_-_vista_dalla_strada.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Borgo 22",
+   "lat": 46.156212,
+   "lon": 8.767982,
+   "fassade": "mediterran",
+   "wand": "#4ea0d8",
+   "laeden": "#2357a8",
+   "dach": null,
+   "notiz": "Via Borgo 22, himmelblau, blaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_22_20160628-01.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Borgo 28",
+   "lat": 46.15612,
+   "lon": 8.767588,
+   "fassade": "mediterran",
+   "wand": "#ec8e86",
+   "laeden": "#1f3f35",
+   "dach": null,
+   "notiz": "Via Borgo 28, korallenrosa, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_28_20160628.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Borgo 51",
+   "lat": 46.155216,
+   "lon": 8.766858,
+   "fassade": "mediterran",
+   "wand": "#e6c27e",
+   "laeden": "#164b50",
+   "dach": null,
+   "notiz": "Casa al gatto stivalato, ockergelb, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_51_20160628.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

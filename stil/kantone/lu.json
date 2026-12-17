@@ -1695,6 +1695,31 @@
    "notiz": "Sens (Vitznauerhof), weiss mit rotem Zierfachwerk, rote Läden (Wikidata-Objekt Q90404561 «Sens» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Vitznau_Vitznauerhof.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Surengasse 8",
+   "lat": 47.172081,
+   "lon": 8.108905,
+   "fassade": "altstadt",
+   "wand": "#dcdbd8",
+   "laeden": "#6a4a34",
+   "dach": null,
+   "sockel": "#b5b6b2",
+   "notiz": "Surengasse 8, hellgrau, braune Läden, grauer Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Surengasse_8-Steg_%C3%BCber_die_neue_Sure,_Sursee_LU_20210712-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 16",
+   "lat": 47.17268,
+   "lon": 8.105327,
+   "fassade": "putz",
+   "wand": "#ecebe9",
+   "laeden": "#a9a9a5",
+   "dach": null,
+   "notiz": "Ehemaliges Bürgerheim, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_B%C3%BCrgerheim_in_Sursee_LU.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -6091,6 +6091,91 @@
    "notiz": "Zehntenscheune, hellgrau verputztes Bruchsteinmauerwerk (Wikidata-Objekt Q19362373 «Zehntenscheune» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Kirchdorf-Pfarrscheune.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Roberstenstrasse 22",
+   "lat": 47.556747,
+   "lon": 7.7996,
+   "fassade": "putz",
+   "wand": "#e5e5e1",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Kirchgemeindehaus, hellgrau-weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kirchgemeindehaus_und_Verwaltung_der_Reformierten_Kirche_Region_Rheinfelden,_Roberstenstrasse_22,_Rheinfelden.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schlossergasse 3",
+   "lat": 47.352108,
+   "lon": 8.342586,
+   "fassade": "altstadt",
+   "wand": "#f0efeb",
+   "laeden": "#7a2b2a",
+   "dach": null,
+   "notiz": "Wohnhaus Schlossergasse 3, weiss, dunkelrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Schlossergasse_3_in_Bremgarten_AG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Laufenplatz 19",
+   "lat": 47.563126,
+   "lon": 8.059845,
+   "fassade": "altstadt",
+   "wand": "#d9d5c9",
+   "laeden": "#5e2230",
+   "dach": null,
+   "sockel": "#9e9e9a",
+   "notiz": "Laufenplatz 19, hellgrau, weinrote Läden, grauer Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: User:Mattes, CC BY-SA 2.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Laufenplatz_19,_Laufenburg_AG_(2012-10-17).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Marktgasse 160",
+   "lat": 47.562531,
+   "lon": 8.060776,
+   "fassade": "altstadt",
+   "wand": "#e2b5ba",
+   "laeden": "#1d6a52",
+   "dach": null,
+   "notiz": "Probstei, rosa, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Marktgasse_160_(Probstei)_%26_161_in_Laufenburg_AG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kestenbergstrasse 15",
+   "lat": 47.472137,
+   "lon": 8.212614,
+   "fassade": "wohnblock",
+   "wand": "#d5c7a8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Kestenbergstrasse 15, beige (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tschubby, CC BY-SA 3.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kestenbergstrasse_15.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hendschikerstrasse 1",
+   "lat": 47.390179,
+   "lon": 8.181292,
+   "fassade": "putz",
+   "wand": "#f0f0ec",
+   "laeden": "#3e604f",
+   "dach": null,
+   "notiz": "Villa mit Garten, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_mit_Garten_Hendschikerstrasse_1_Lenzburg.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bremgarterstrasse 7",
+   "lat": 47.351013,
+   "lon": 8.279651,
+   "fassade": "putz",
+   "wand": "#edece7",
+   "laeden": "#2f4a40",
+   "dach": null,
+   "notiz": "Wohnhaus Bremgarterstrasse 7, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Bremgarterstrasse_7,_Wohlen_AG_20230909-387-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 49 (18.12.2026)
+
+- Beide Live-Branches stehen auf bf79028. Neu sind 93 Fassaden aus Wikidata-Objekten: 73 für Objekte ohne Postleitzahl (vierundzwanzigste Runde) und 20 aus den letzten Ausreissern der Rasterabfrage (fünfundzwanzigste Runde).
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7291 Wahrzeichen.
+- Live-Test in Urnäsch bei Ebni 696:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Ebni 696»; das Bauernhaus erscheint mit dunklen rotbraunen Schindeln.
+
 ## Fassaden aus Wikidata-Objekten, fünfundzwanzigste Runde: die letzten Ausreisser der Rasterabfrage (18.12.2026)
 
 Nach Runde 24 blieben 145 Objekte der Rasterabfrage übrig, die in den Runden 18 bis 22 zu weit vom Mittel ihres Postleitzahl-Orts lagen oder zu einem gleichnamigen anderen Ort gehören (zum Beispiel Bürglen UR und Bürglen TG, Lengnau BE und Lengnau AG). Die 13 Herisauer Objekte darunter hatte ich schon in Runde 18 als «Herisau (Rest)» bearbeitet; sie bleiben weg. Für die übrigen 133 Objekte habe ich die Gemeinde wie in Runde 24 lokal aus swissBOUNDARIES3D bestimmt: 66 Gemeinden in 19 Kantonen. Ein Hilfsagent hat alle 42 Bögen gelesen. Alle Fotos kamen an.

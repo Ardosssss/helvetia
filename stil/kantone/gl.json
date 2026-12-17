@@ -1525,6 +1525,55 @@
    "notiz": "Villa untere Fuhr, hellgrau, blaugrüne Läden (Wikidata-Objekt Q29784489 «Villa untere Fuhr (um 1850)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_Untere_Fuhr,_Mitl%C3%B6di_GL_20230911-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Brummbach 2",
+   "lat": 46.954426,
+   "lon": 9.170005,
+   "fassade": "holz_dunkel",
+   "wand": "#74503a",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e2e0da",
+   "notiz": "Stegguthaus, dunkles Holz, weiss gemauerter Sockel (Wikidata-Objekt Q29479663 «Stegguthaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Matt-Stegguthaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Elsenerstrasse 14",
+   "lat": 47.145359,
+   "lon": 9.02351,
+   "fassade": "putz",
+   "wand": "#f0f0ec",
+   "laeden": "#7d8790",
+   "dach": null,
+   "notiz": "Herrensitz Milt, weiss, graue Läden (Wikidata-Objekt Q29479648 «Herrensitz Milt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bilten-Herrensitz-Milt.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Elsenerstrasse 12",
+   "lat": 47.145382,
+   "lon": 9.023011,
+   "fassade": "putz",
+   "wand": "#ecebe6",
+   "laeden": "#8aa070",
+   "dach": null,
+   "notiz": "Ritterhaus, weiss, grün-weiss geflammte Läden (Wikidata-Objekt Q29784341 «Ritterhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Maulaff, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bilten_-_Miltsches_Ritterhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schlössli 1",
+   "lat": 47.127659,
+   "lon": 9.051933,
+   "fassade": "stein",
+   "wand": "#b3a58f",
+   "laeden": "#ddb32b",
+   "dach": null,
+   "notiz": "Schlössli Niederurnen, Bruchstein, gelb-schwarze Läden (Wikidata-Objekt Q29784350 «Schlössli Niederurnen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Niederurnen_Schl%C3%B6ssli.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

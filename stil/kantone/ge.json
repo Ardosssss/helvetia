@@ -2130,6 +2130,42 @@
    "notiz": "Haus zum Turm, gebrochenes Weiss, hellgraugrüne Läden, efeubewachsen (Wikidata-Objekt Q29711352 «Haus zum Turm» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Franck Schneider, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Maison_de_la_Tour.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Bellebouche 45",
+   "lat": 46.256176,
+   "lon": 6.235482,
+   "fassade": "romand",
+   "wand": "#f0e6c6",
+   "laeden": "#6e6660",
+   "dach": null,
+   "notiz": "Bauernhof Bellebouche, hellgelb, graubraune Läden (Wikidata-Objekt Q29711234 «Bauernhof Bellebouche» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Franck Schneider, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ferme_Bellebouche_01.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Céligny 73",
+   "lat": 46.350048,
+   "lon": 6.1948,
+   "fassade": "sandstein",
+   "wand": "#cdd0c6",
+   "laeden": "#d6d6cc",
+   "dach": null,
+   "notiz": "Domaine de Garengo, hellgrauer Molassestein, hellgraue Läden (Wikidata-Objekt Q11503134 «Domaine de Garengo» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Florian Pépellin (Floflo), CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Domaine_de_Garengo_(C%C3%A9ligny).JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Chemin du Milieu 27",
+   "lat": 46.258633,
+   "lon": 6.19675,
+   "fassade": "holz_dunkel",
+   "wand": "#5c2a1f",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa-chalet du Prince Essling, rotbraunes Holz (Wikidata-Objekt Q12005407 «Villa-chalet du Prince Essling» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Romano1246, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Collonge_Prince_Essling_2011-09-11_13_29_31_PICT4664.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

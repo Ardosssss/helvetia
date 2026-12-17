@@ -1260,6 +1260,44 @@
    "notiz": "Mittelalterliche Burgruine Dörfli, Wohnturm aus hellgrauem Bruchstein (Wikidata-Objekt Q121799376 «Mittelalterliche Burgruine \"Dörfli\"» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Wolfenschiessen-Turm.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Wilstrasse 1",
+   "lat": 46.95821,
+   "lon": 8.386444,
+   "fassade": "putz",
+   "wand": "#f0f0ee",
+   "laeden": "#9a2f38",
+   "dach": null,
+   "notiz": "Zeughaus (ehemaliges Kornhaus), weiss, rot-weiss geflammte Läden (Wikidata-Objekt Q29786175 «Zeughaus (ehemaliges Kornhaus)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Zeughaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "St.-Heinrich-Strasse 11",
+   "lat": 46.953766,
+   "lon": 8.377965,
+   "fassade": "holz_dunkel",
+   "wand": "#5a4436",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#eaeae8",
+   "notiz": "Wohnhaus «Bircher», dunkle Holzschindeln, weiss verputzter Sockel (Wikidata-Objekt Q121438682 «Wohnhaus «Bircher»» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Oberdorf-NW-Bauernhaus-Hofstatt-S.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Stettlistrasse 3",
+   "lat": 46.931831,
+   "lon": 8.39086,
+   "fassade": "holz_dunkel",
+   "wand": "#4e3730",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#eeeeea",
+   "notiz": "Zum Kreuz, dunkelbraunes Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q90415857 «Zum Kreuz» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dallenwil-Kreuz.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

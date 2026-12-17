@@ -1367,6 +1367,43 @@
    "notiz": "Haus Schmid-Gerig (ehemals Schleife), dunkles Holz, weiss verputzter Sockel (Wikidata-Objekt Q29890384 «Haus Schmid-Gerig (ehemals Schleife)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2017-Schattdorf-Haus-Schmid-Gerig.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Alter Landweg 5",
+   "lat": 46.910622,
+   "lon": 8.567904,
+   "fassade": "holz_dunkel",
+   "wand": "#5e4e40",
+   "laeden": "#c4685c",
+   "dach": null,
+   "sockel": "#f2f2ee",
+   "notiz": "Wohnhaus (Ringlihaus), dunkles Holz, rot-weiss bemalte Läden, weiss verputzter Sockel (Wikidata-Objekt Q29527584 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Monique 83, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ringlihaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Seemattstrasse 4",
+   "lat": 46.901287,
+   "lon": 8.622751,
+   "fassade": "putz",
+   "wand": "#e8dcbf",
+   "laeden": "#8b4a2b",
+   "dach": null,
+   "notiz": "Ziegelhütte, cremegelb, braune Läden (Wikidata-Objekt Q29527560 «Ziegelhütte» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: WES1947, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ziegelh%C3%BCtte_Fl%C3%BCelen_IMG_4604.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schweinsberggasse 6",
+   "lat": 46.864178,
+   "lon": 8.626261,
+   "fassade": "stein",
+   "wand": "#d6d2cb",
+   "laeden": "#94603e",
+   "dach": null,
+   "notiz": "Haus Schweinsberg, weiss gekalktes Bruchsteinmauerwerk, braune Holzläden, Holzobergeschoss (Wikidata-Objekt Q29527537 «Haus Schweinsberg» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Attinghausen-Schweinsberg.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

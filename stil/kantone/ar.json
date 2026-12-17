@@ -3923,6 +3923,102 @@
    "notiz": "Heidenhaus, dunkelbraunes Holz, graue Schindeln seitlich (Wikidata-Objekt Q29650443 «Heidenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Gais_Ballmoos_748_Heidenhaus_KGS-Nr._14845.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rohnen 18",
+   "lat": 47.423538,
+   "lon": 9.566084,
+   "fassade": "schindel",
+   "wand": "#e2c494",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, getäfert, ockergelb gestrichen (Wikidata-Objekt Q29651068 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rohnen_109.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rickenbach 4",
+   "lat": 47.423965,
+   "lon": 9.557107,
+   "fassade": "schindel",
+   "wand": "#c8a678",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, getäfert, naturbelassenes Holz (Wikidata-Objekt Q29651092 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rickenbach_220.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hirschberg 8",
+   "lat": 47.42815,
+   "lon": 9.555706,
+   "fassade": "schindel",
+   "wand": "#e2d8c4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, getäfert, cremeweiss gestrichen (Wikidata-Objekt Q29651099 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hirschberg_201.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Leuchen 422",
+   "lat": 47.442131,
+   "lon": 9.628602,
+   "fassade": "schindel",
+   "wand": "#4e3a2e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, dunkelbraunes Holz (Wikidata-Objekt Q29651491 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Zivilschutz KGS AR, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Walzenhausen_Leuchen_422.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Leuchen 429",
+   "lat": 47.442425,
+   "lon": 9.62985,
+   "fassade": "schindel",
+   "wand": "#4e3628",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, dunkelbraunes Holz (Wikidata-Objekt Q29651512 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Zivilschutz KGS AR, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Walzenhausen_Leuchen_429.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Leuchen 426",
+   "lat": 47.442356,
+   "lon": 9.630252,
+   "fassade": "schindel",
+   "wand": "#54402e",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Doppelbauernhaus, dunkelbraunes Holz (Wikidata-Objekt Q29651517 «Doppelbauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Zivilschutz KGS AR, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Walzenhausen_Leuchen_426_427.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gstalden 490",
+   "lat": 47.399704,
+   "lon": 9.365735,
+   "fassade": "schindel",
+   "wand": "#8e5232",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bäuerliches Fabrikantenhaus, naturbraunes Holztäfer (Wikidata-Objekt Q29651262 «Bäuerliches Fabrikantenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Stalden_490,_Teufen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Au",
+   "lat": 47.394203,
+   "lon": 9.350301,
+   "fassade": "schindel",
+   "wand": "#e8e3d3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, getäfert, cremeweiss gestrichen (Wikidata-Objekt Q29651290 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Au_1157_Teufen_P1031384.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

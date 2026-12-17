@@ -1245,6 +1245,102 @@
    "notiz": "Wohnhaus, weiss, graublaue Läden, dunkelgraue Eckquader (Wikidata-Objekt Q29785313 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2016-Boncourt-Wohnhaus-Lignieres-13.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Place de la Fontaine 208",
+   "lat": 47.403961,
+   "lon": 7.079694,
+   "fassade": "putz",
+   "wand": "#f0dccb",
+   "laeden": "#a8506a",
+   "dach": null,
+   "notiz": "Schloss, zartrosa, himbeerrote Läden (Wikidata-Objekt Q29785420 «Schloss» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Fontenais-Chateau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Allée des Tilleuls 101",
+   "lat": 47.427032,
+   "lon": 7.174971,
+   "fassade": "romand",
+   "wand": "#ecebe7",
+   "laeden": "#b03a2c",
+   "dach": null,
+   "notiz": "Bauernhaus Nr. 101, weiss, rote Läden (Wikidata-Objekt Q29521856 «Bauernhaus Nr. 101» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Thierry A., CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mi%C3%A9court_Ferme.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Château 63",
+   "lat": 47.4277,
+   "lon": 7.172317,
+   "fassade": "romand",
+   "wand": "#cdc4b7",
+   "laeden": "#6a8a6c",
+   "dach": null,
+   "notiz": "Schloss Miécourt, graubeige, grüne Läden (Wikidata-Objekt Q67772823 «Schloss Miécourt» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Miecourt-Chateau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route des Geais 39",
+   "lat": 47.408028,
+   "lon": 7.294605,
+   "fassade": "romand",
+   "wand": "#ecebe6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Pfarrhaus und angebautes Schulhaus, weiss, Sandsteingewände (Wikidata-Objekt Q29785466 «Pfarrhaus und angebautes Schulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Pleigne-Altes-Schulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bout-Dessous 18",
+   "lat": 47.417728,
+   "lon": 6.952873,
+   "fassade": "romand",
+   "wand": "#ebeae4",
+   "laeden": "#5a3a2a",
+   "dach": null,
+   "notiz": "Wohnhaus Bout-Dessous No 18, weissgrau verputzt, dunkelbraune Tore und Läden (Wikidata-Objekt Q29521824 «Wohnhaus Bout-Dessous No 18» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Thierry A., CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fahy_Ferme.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bout-Dessous 19",
+   "lat": 47.417652,
+   "lon": 6.952609,
+   "fassade": "romand",
+   "wand": "#e8dcc0",
+   "laeden": "#6e2f2c",
+   "dach": null,
+   "notiz": "Wohnhaus Bout-Dessous No 19, beige, rotbraune Läden (Wikidata-Objekt Q29521829 «Wohnhaus Bout-Dessous No 19» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Thierry A., CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fahy_Maison_d%27habitation.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Le Peu-Girard 46a",
+   "lat": 47.210251,
+   "lon": 6.984855,
+   "fassade": "romand",
+   "wand": "#ecebe8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus du Peu-Girard, weiss, graue Steingewände (Wikidata-Objekt Q29521889 «Bauernhaus du Peu-Girard» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Les-Breuleux-Peu-Girard-46a.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue Chavon Dedos 16",
+   "lat": 47.341183,
+   "lon": 7.37413,
+   "fassade": "romand",
+   "wand": "#efefea",
+   "laeden": "#6e2c2a",
+   "dach": null,
+   "notiz": "Wohnhaus, weiss, dunkelrote Läden (Wikidata-Objekt Q13423527 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ginkgo2g, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Maison_d%27habitation_Rue_Chavon-Dedos_No_16.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

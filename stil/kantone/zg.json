@@ -1783,6 +1783,68 @@
    "notiz": "Alte Villa Lassalle-Haus, weiss, grüne Läden, graues Erdgeschoss (Wikidata-Objekt Q136022430 «Alte Villa Lassalle-Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: pjposullivan, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Lassalle-Haus_villa.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Tannstrasse 4",
+   "lat": 47.198055,
+   "lon": 8.494718,
+   "fassade": "holz_dunkel",
+   "wand": "#3f2d22",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus mit ehemaliger Nagelschmiede, dunkelbraunes Holz (Wikidata-Objekt Q29931410 «Bauernhaus mit ehemaliger Nagelschmiede» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2017-Steinhausen-Bauernhaus-Tann.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Zugerstrasse 8 (Steinhausen)",
+   "lat": 47.195667,
+   "lon": 8.485402,
+   "fassade": "putz",
+   "wand": "#f0f0ee",
+   "laeden": "#4c6a60",
+   "dach": null,
+   "notiz": "Kaplanenhaus, weiss, graugrüne Läden (Wikidata-Objekt Q136097375 «Kaplanenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2017-Steinhausen-Kaplanei.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Artherstrasse 1",
+   "lat": 47.099567,
+   "lon": 8.513227,
+   "fassade": "holz_dunkel",
+   "wand": "#644e3c",
+   "laeden": "#b04a52",
+   "dach": null,
+   "sockel": "#ecebe8",
+   "notiz": "Gasthaus «Engel», dunkles Holz, rote Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q135038158 «Gasthaus «Engel»» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Arth_Engel.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "St. Germanstrasse 1",
+   "lat": 47.142212,
+   "lon": 8.456541,
+   "fassade": "holz_dunkel",
+   "wand": "#4a3e30",
+   "laeden": "#2c5a3e",
+   "dach": null,
+   "sockel": "#e6dfd0",
+   "notiz": "Restaurant Wildenmann, dunkles Holz, grüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29931404 «Restaurant Wildenmann mit ehemaliger Käserei und Seebad» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2021-Buonas-Wildenmann.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rischerstrasse 20",
+   "lat": 47.134674,
+   "lon": 8.465888,
+   "fassade": "holz_dunkel",
+   "wand": "#553723",
+   "laeden": "#a52418",
+   "dach": null,
+   "notiz": "Pächterhaus, dunkelbraunes Holz, rote Läden (Wikidata-Objekt Q136098217 «Pächterhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2021-Risch-Paechterhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

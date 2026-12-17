@@ -3477,6 +3477,54 @@
    "notiz": "Oberneuhaus, weiss mit hellem Riegelwerk, olivbraune Läden (Wikidata-Objekt Q29787065 «Oberneuhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Mboesch, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Guntmadingen-2018-oberneuhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 56",
+   "lat": 47.701206,
+   "lon": 8.551693,
+   "fassade": "riegel_dunkel",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bahnhof Löhningen, weisse Ausfachung, rotes Fachwerk (Wikidata-Objekt Q29787256 «Bahnhof Löhningen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehem._Tram-Stationsgeb%C3%A4ude_L%C3%B6hningen_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 74",
+   "lat": 47.70116,
+   "lon": 8.550617,
+   "fassade": "putz",
+   "wand": "#d2d0c8",
+   "laeden": "#405a46",
+   "dach": null,
+   "notiz": "Haus zum Engel, grauweiss, dunkelgrüne Läden (Wikidata-Objekt Q29787260 «Haus zum Engel» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_zum_Engel,_L%C3%B6hningen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 4",
+   "lat": 47.791962,
+   "lon": 8.610612,
+   "fassade": "putz",
+   "wand": "#d4775f",
+   "laeden": "#cfd4d6",
+   "dach": null,
+   "notiz": "Gasthaus Löwen, lachsrot, hellgraue Läden (Wikidata-Objekt Q29787030 «Gasthaus Löwen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Bargen-Loewen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schulstrasse 1 (Bargen SH)",
+   "lat": 47.792774,
+   "lon": 8.611228,
+   "fassade": "putz",
+   "wand": "#e9e9e3",
+   "laeden": "#8f9a80",
+   "dach": null,
+   "notiz": "Schulhaus, weiss, graugrüne Läden (Wikidata-Objekt Q29787035 «Schulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Bargen-Schulhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

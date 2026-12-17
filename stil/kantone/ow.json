@@ -1313,6 +1313,44 @@
    "notiz": "Schönenbühlhaus, rotbraunes Holz, blaugrüne Läden, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29786252 «Schönenbühlhaus, Schoried» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:B-Alpnach-Schoried-Schoenenbuehlenhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Brünigstrasse 1",
+   "lat": 46.954922,
+   "lon": 8.276954,
+   "fassade": "putz",
+   "wand": "#b0a292",
+   "laeden": "#9fc08e",
+   "dach": null,
+   "notiz": "Majorenhaus, graubeige, hellgrüne Läden (Wikidata-Objekt Q29786249 «Majorenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Alpnachstad-Majorenhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Brünigstrasse 2",
+   "lat": 46.955654,
+   "lon": 8.277507,
+   "fassade": "putz",
+   "wand": "#e3cfac",
+   "laeden": "#8a5a3c",
+   "dach": null,
+   "sockel": "#ebe6da",
+   "notiz": "Verwaltungsgebäude der Pilatus-Bahn, beige, braune Läden, weisses Erdgeschoss (Wikidata-Objekt Q29786254 «Verwaltungsgebäude der Pilatus-Bahn» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Alpnachstad-Verwaltungsgebaeude-Pilatusbahn.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grosshostettstrasse 3",
+   "lat": 46.889153,
+   "lon": 8.296519,
+   "fassade": "holz_dunkel",
+   "wand": "#5a3420",
+   "laeden": "#c08a5e",
+   "dach": null,
+   "sockel": "#f2f2ee",
+   "notiz": "Bauernhof in der Grosshostett, dunkles Holz, naturholzfarbene Läden, weiss gemauertes Erdgeschoss (Wikidata-Objekt Q29523550 «Bauernhof in der Grosshostett» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Maendu, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhof_Grosshostett.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1719,6 +1719,103 @@
    "notiz": "Maison Boy-de-la-Tour, weiss mit gelben Steinlisenen, blaugraue Läden (Wikidata-Objekt Q29523387 «Maison Boy-de-la-Tour» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Archipat, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:MotierIvernois.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "La Borcarderie 1",
+   "lat": 47.024227,
+   "lon": 6.908372,
+   "fassade": "romand",
+   "wand": "#e9dbc9",
+   "laeden": "#4a2232",
+   "dach": null,
+   "notiz": "La Borcarderie, creme, aubergine-weiss geflammte Läden, graue Ecksteine (Wikidata-Objekt Q29786058 «La Borcarderie» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Chris ALC, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:CA_KGS_4143_La_Borcarderie_bValangin3.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Grand-Clos 2",
+   "lat": 46.926563,
+   "lon": 6.632543,
+   "fassade": "romand",
+   "wand": "#d6ba96",
+   "laeden": "#68704a",
+   "dach": null,
+   "notiz": "Ecu de France, ockerbeige, olivgrüne Läden (Wikidata-Objekt Q29786073 «Ecu de France» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Couvet-Ecu-de-France.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Grand-Rue 27",
+   "lat": 46.925831,
+   "lon": 6.632538,
+   "fassade": "hotel",
+   "wand": "#e6c482",
+   "laeden": "#c0283a",
+   "dach": null,
+   "notiz": "Hôtel de l'Aigle, ockergelb, rote Läden (Wikidata-Objekt Q29786074 «Hôtel de l'Aigle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B-Couvet-Hotel-de-l-Aigle.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Col-des-Roches 7",
+   "lat": 47.049973,
+   "lon": 6.726072,
+   "fassade": "romand",
+   "wand": "#e9e6df",
+   "laeden": "#7a3e32",
+   "dach": null,
+   "sockel": "#cbbda6",
+   "notiz": "Bahnhof Col-des-Roches, weiss, rotbraune Läden, Kalksteinsockel (Wikidata-Objekt Q3098207 «Bahnhof Col-des-Roches» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Col-des-Roches_Gare.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "La Côte-des-Billodes 6",
+   "lat": 47.054298,
+   "lon": 6.734366,
+   "fassade": "putz",
+   "wand": "#e5ded3",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Favre-Jacot, cremeweiss (Wikidata-Objekt Q29523079 «Villa Favre-Jacot» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Elleka, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Favre-Jacot_2.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Les Coeudres 39",
+   "lat": 47.031895,
+   "lon": 6.792134,
+   "fassade": "romand",
+   "wand": "#e5e4de",
+   "laeden": "#2f5e40",
+   "dach": null,
+   "notiz": "Doppelhaus, weiss, dunkelgrüne Läden (Wikidata-Objekt Q29522964 «Doppelhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Elleka, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:La_Sagne,_Maisons_Neuves_1.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Dîme 3",
+   "lat": 47.016087,
+   "lon": 6.990517,
+   "fassade": "romand",
+   "wand": "#e9dcc5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Zehntenhaus, cremeweiss, gelbe Steingewände (Wikidata-Objekt Q29786051 «Zehntenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-St-Baise-NE-Maison-de-la-Dime.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Lignières 1",
+   "lat": 47.016937,
+   "lon": 6.988538,
+   "fassade": "romand",
+   "wand": "#e0d3ae",
+   "laeden": "#7aa6b8",
+   "dach": null,
+   "notiz": "Haus Terrisse (Le Tilleul), blassgelb, hellblaue Läden (Wikidata-Objekt Q29786054 «Haus Terrisse (Le Tilleul)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Saint-Blaise_Maison_Terrisse.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

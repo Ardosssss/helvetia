@@ -2488,6 +2488,44 @@
    "notiz": "Kraftwerk Schlappin, graubeiger Bruchstein (Wikidata-Objekt Q57540383 «Kraftwerk Schlappin» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Asurnipal, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Klosters-Kraftwerk_Schlappin-01.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Dimlej 35",
+   "lat": 46.497452,
+   "lon": 9.855997,
+   "fassade": "holz_dunkel",
+   "wand": "#5c3626",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Mili Weber-Haus, dunkles Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q27488996 «Mili Weber-Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Mili-Weber-Haus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Rosatsch 18",
+   "lat": 46.484947,
+   "lon": 9.835865,
+   "fassade": "hotel",
+   "wand": "#e2d9c0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Grand Hotel Victoria, creme (Wikidata-Objekt Q29785148 «Grand Hotel Victoria» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:St._Moritz_Victoria.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Voa Sporz 85",
+   "lat": 46.711582,
+   "lon": 9.540576,
+   "fassade": "holz_dunkel",
+   "wand": "#4e3c30",
+   "laeden": "#7a5432",
+   "dach": null,
+   "sockel": "#cdc3a8",
+   "notiz": "Guarda Val, dunkles Strickholz, braune Läden, verputzter Sockel (Wikidata-Objekt Q90283834 «Guarda Val» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sporz_Guarda_Val.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

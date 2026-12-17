@@ -1683,6 +1683,18 @@
    "notiz": "Gasthof Löwen, ockergelb (Wikidata-Objekt Q29785564 «Gasthof Löwen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: DidiWeidmann, CC BY-SA 3.0, 2010; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Grossdietwil_gastejo_L%C3%B6wen_170.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Seestrasse 80",
+   "lat": 47.007851,
+   "lon": 8.483347,
+   "fassade": "hotel",
+   "wand": "#efece6",
+   "laeden": "#b02a30",
+   "dach": null,
+   "notiz": "Sens (Vitznauerhof), weiss mit rotem Zierfachwerk, rote Läden (Wikidata-Objekt Q90404561 «Sens» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Vitznau_Vitznauerhof.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

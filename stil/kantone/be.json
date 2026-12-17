@@ -23633,6 +23633,18 @@
    "notiz": "Pfarrhaus Kirche Rüegsau, weiss, dunkelrote Läden (Wikidata-Objekt Q116951762 «Pfarrhaus Kirche Rüegsau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ginkgo2g, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus_-_Kirche_R%C3%BCegsau2_(cropped)_(cropped).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Collège 4",
+   "lat": 47.196373,
+   "lon": 7.178245,
+   "fassade": "putz",
+   "wand": "#eeeeec",
+   "laeden": "#1e88c8",
+   "dach": null,
+   "notiz": "Hôtel restaurant du Cerf, weiss, blaue Läden (Wikidata-Objekt Q90253588 «Hôtel restaurant du Cerf» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2018-Sonceboz-Sombeval-Du-Cerf.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

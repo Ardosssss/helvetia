@@ -2526,6 +2526,31 @@
    "notiz": "Bahnhof Rorschach, cremefarben, grauer Steinsockel (Wikidata-Objekt Q15639408 «Bahnhof Rorschach» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhof_Rorschach_MG_9787-20140125.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Mühle 65",
+   "lat": 47.317345,
+   "lon": 9.053377,
+   "fassade": "schindel",
+   "wand": "#6e4e33",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e6e6e2",
+   "notiz": "Wohnhaus Quelle, Toggenburger Haus, braunes Holztäfer, weisser Sockel (Wikidata-Objekt Q29786984 «Wohnhaus Quelle» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Quelle_Krinau.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hinterdorfstrasse 26",
+   "lat": 47.47443,
+   "lon": 9.113714,
+   "fassade": "schindel",
+   "wand": "#8a4442",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Rotes Haus, ehemaliges Zehntenhaus, rot gestrichenes Täfer mit Fensterreihen (Wikidata-Objekt Q29787026 «Rotes Haus, ehemaliges Zehntenhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: 1-Byte, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rotes_Haus_Zuzwil.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

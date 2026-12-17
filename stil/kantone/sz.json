@@ -2254,6 +2254,31 @@
    "notiz": "Pfarrhaus, weiss, grüne Läden (Wikidata-Objekt Q29881642 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Swissness, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus,_8858_Innerthal.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 1 (Arth)",
+   "lat": 47.049156,
+   "lon": 8.549444,
+   "fassade": "gruenderzeit",
+   "wand": "#a85547",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bahnhof Arth-Goldau, ziegelrot verputzt, Sandsteingliederung (Wikidata-Objekt Q365122 «Bahnhof Arth-Goldau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2021-Goldau-Bahnhof.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kreuzstrasse 25",
+   "lat": 47.182541,
+   "lon": 8.89435,
+   "fassade": "holz_dunkel",
+   "wand": "#6b4a2e",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ece8e0",
+   "notiz": "Haus, dunkelbraunes Holz, weiss verputzter Sockel (Wikidata-Objekt Q29882320 «Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2021-Wangen-SZ-Haus-Kreuzstrasse-25.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -2178,6 +2178,18 @@
    "notiz": "Bauernhof Miolan, hellgrau verputzt, Eckquader, Holz-Obergeschoss (Wikidata-Objekt Q29699845 «Bauernhof Miolan» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Franck Schneider, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ferme_Miolan_01.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Route de Champvigny 46",
+   "lat": 46.218365,
+   "lon": 6.031786,
+   "fassade": "romand",
+   "wand": "#eeede8",
+   "laeden": "#2f6a56",
+   "dach": null,
+   "notiz": "Pfarrhaus Satigny, weiss, grüne Läden (Wikidata-Objekt Q29711588 «Pfarrhaus Satigny» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Satigny_-_Route_de_Champvigny_46.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

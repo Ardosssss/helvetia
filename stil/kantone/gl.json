@@ -1636,6 +1636,18 @@
    "notiz": "Villa Bergen, weiss, graue Steingliederung (Wikidata-Objekt Q29784444 «Villa Bergen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jean-Pierre Hauser, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_Bergen.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Letz 15",
+   "lat": 47.101078,
+   "lon": 9.063633,
+   "fassade": "putz",
+   "wand": "#f2f2ef",
+   "laeden": "#1f3e33",
+   "dach": null,
+   "notiz": "Haus auf der Letz, weiss, dunkelgrüne Läden (Wikidata-Objekt Q29784319 «Haus auf der Letz (= Haus Landammann Josef Müller)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:N%C3%A4fels_Letz_15.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

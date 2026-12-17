@@ -4980,6 +4980,55 @@
    "notiz": "Wohnhaus Fahrhof, weisse Ausfachung, dunkelbraunes Fachwerk (Wikidata-Objekt Q29883241 «Wohnhaus Fahrhof» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2015-04-23-Neunforn_(Foto_Dietrich_Michael_Weidmann)_(20).JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Amriswilerstrasse 2",
+   "lat": 47.528957,
+   "lon": 9.369798,
+   "fassade": "putz",
+   "wand": "#efeee9",
+   "laeden": "#3d7a5e",
+   "dach": null,
+   "notiz": "Gasthaus Traube, weiss, grüne Läden (Wikidata-Objekt Q29882746 «Gasthaus Traube» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gasthaus_Traube_in_Egnach_TG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Waldwies 2",
+   "lat": 47.486385,
+   "lon": 9.120416,
+   "fassade": "holz_dunkel",
+   "wand": "#4d4239",
+   "laeden": "#6e6258",
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Bauernhaus, dunkles Holz, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29883755 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hosenruck_Waldwies.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 51",
+   "lat": 47.413391,
+   "lon": 8.968599,
+   "fassade": "riegel_dunkel",
+   "wand": "#f0ebe6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, weisse Ausfachung, rote Balken (Wikidata-Objekt Q29882827 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fachwerkbau_Hauptstrasse_51_Fischingen_TG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bachstrasse 2",
+   "lat": 47.566952,
+   "lon": 9.378664,
+   "fassade": "putz",
+   "wand": "#ecebe7",
+   "laeden": "#b4b7b3",
+   "dach": null,
+   "notiz": "Bauernhaus, weiss, hellgraue Läden (Wikidata-Objekt Q29883264 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Pingelig, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:RomanshornEhemalBauernhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

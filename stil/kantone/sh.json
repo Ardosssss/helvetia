@@ -3549,6 +3549,90 @@
    "notiz": "Schul- und Gemeindehaus, weiss, rotes Fachwerk, dunkelgrüne Läden (Wikidata-Objekt Q29787231 «Schul- und Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Schul-_und_Gemeindehaus_Hemishofen_SH.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 66",
+   "lat": 47.572983,
+   "lon": 8.559872,
+   "fassade": "riegel_dunkel",
+   "wand": "#f0eee8",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Felsenburg, rotbraunes Fachwerk, weiss (Wikidata-Objekt Q29787100 «Felsenburg mit Nebengebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-03-26-Buchberg_(Foto_Dietrich_Michael_Weidmann)_(66).JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 2",
+   "lat": 47.57505,
+   "lon": 8.566499,
+   "fassade": "putz",
+   "wand": "#e9e9e4",
+   "laeden": "#2b5440",
+   "dach": null,
+   "notiz": "Pfarrhaus (Pfarrguet), weiss, dunkelgrüne Läden (Wikidata-Objekt Q29787101 «Pfarrhaus (Pfarrguet)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Dietrich Michael Weidmann, CC BY-SA 3.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-03-26-Buchberg_(Foto_Dietrich_Michael_Weidmann)_(29).JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 6",
+   "lat": 47.667614,
+   "lon": 8.470429,
+   "fassade": "putz",
+   "wand": "#f1f0ec",
+   "laeden": "#2a5a40",
+   "dach": null,
+   "notiz": "Wohnhaus, weiss, grüne Läden (Wikidata-Objekt Q29880487 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2014-Wilchingen-zur-Linde.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Neuengasse 1",
+   "lat": 47.6856,
+   "lon": 8.556947,
+   "fassade": "putz",
+   "wand": "#efe6cd",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schulhaus Guntmadingen, cremefarben, Sandsteinecken (Wikidata-Objekt Q29787074 «Schulhaus Guntmadingen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Mboesch, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Guntmadingen-2018-schulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Mühlentalstrasse 280",
+   "lat": 47.724461,
+   "lon": 8.630624,
+   "fassade": "putz",
+   "wand": "#e0bb86",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Logierhaus Birch, ockergelb, Riegelgiebel mit roten Balken (Wikidata-Objekt Q29787640 «Logierhaus Birch» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Rudolf H. Boettcher, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Logierhaus_Birch_-_ISSH,_Schaffhausen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vordergasse 26 (Neunkirch)",
+   "lat": 47.690311,
+   "lon": 8.499213,
+   "fassade": "altstadt",
+   "wand": "#e8e6e0",
+   "laeden": "#8a9cab",
+   "dach": null,
+   "notiz": "Gemeindehaus, weiss, graublaue Läden, rote Sandsteingewände (Wikidata-Objekt Q29787331 «Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_in_Neunkirch_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 20",
+   "lat": 47.701519,
+   "lon": 8.554201,
+   "fassade": "putz",
+   "wand": "#efefec",
+   "laeden": "#4f5a55",
+   "dach": null,
+   "notiz": "Haus zur Blume, weiss, dunkel graugrüne Läden (Wikidata-Objekt Q29787262 «Haus zur Blume» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_zur_Blume_in_L%C3%B6hningen_SH.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

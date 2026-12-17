@@ -1462,6 +1462,30 @@
    "notiz": "Bauernhaus Nr. 22, weiss verputzt (Wikidata-Objekt Q29521868 «Bauernhaus Nr. 22» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: T.viville, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:La_Chaux-des-Breuleux_Ferme_Nr._22.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de la Gare 2",
+   "lat": 47.223896,
+   "lon": 6.957124,
+   "fassade": "hotel",
+   "wand": "#dcc099",
+   "laeden": "#5b3e33",
+   "dach": null,
+   "notiz": "Maison Wenger, pfirsichbeige, braune Läden (Wikidata-Objekt Q89481385 «Maison Wenger» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2015-Le-Noirmont-Hotel-Georges.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Place Blarer de Wartensee 2",
+   "lat": 47.414398,
+   "lon": 7.075761,
+   "fassade": "romand",
+   "wand": "#e8e4da",
+   "laeden": null,
+   "dach": null,
+   "notiz": "lycée cantonal de Porrentruy, cremeweiss, Sandsteinbögen (Wikidata-Objekt Q3268993 «lycée cantonal de Porrentruy» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Polo7, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ancien_Coll%C3%A8ge_des_J%C3%A9suites_b%C3%A2timent_ouest.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

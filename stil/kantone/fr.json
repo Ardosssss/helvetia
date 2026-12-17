@@ -4408,6 +4408,30 @@
    "notiz": "Zehnthaus der Abtei Magerau, weiss, graugrüne Sandsteingewände (Wikidata-Objekt Q29694665 «Zehnthaus der Abtei Magerau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2021-Giffers-Oberdorfstrasse-18.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Place des Osses 1",
+   "lat": 46.817871,
+   "lon": 7.127647,
+   "fassade": "modern",
+   "wand": "#d4d6d5",
+   "laeden": null,
+   "dach": null,
+   "notiz": "théâtre des Osses, hellgraue Blechfassade (Wikidata-Objekt Q24175025 «théâtre des Osses» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Quadrien, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_des_Osses_2016.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Route du Petit-Ependes 45",
+   "lat": 46.762386,
+   "lon": 7.139352,
+   "fassade": "modern",
+   "wand": "#e6e9ec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Sternwarte Ependes, weisse Blechverkleidung (Wikidata-Objekt Q1751360 «Sternwarte Ependes» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Martignoni, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Observatoire-ependes.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

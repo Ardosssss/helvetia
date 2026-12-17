@@ -1939,6 +1939,19 @@
    "notiz": "Haus Laurenti, sandbeige mit weisser Scheinarchitektur, olivgrüne Läden (Wikidata-Objekt Q29884325 «Haus Laurenti» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Cassinam, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Laurenti_Carabbia_438.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via San Gottardo 55",
+   "lat": 46.508537,
+   "lon": 8.697908,
+   "fassade": "modern",
+   "wand": "#e0cda6",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#77716a",
+   "notiz": "Villa Giovanni Guscetti, creme und dunkles Holz, Bruchsteinsockel (Wikidata-Objekt Q60541786 «Villa Giovanni Guscetti» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Arbalete, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ambr%C3%AC_-_villa_Giovanni_Guscetti_-_vista_dalla_strada.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

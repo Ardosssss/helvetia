@@ -1351,6 +1351,18 @@
    "notiz": "Bauernhof in der Grosshostett, dunkles Holz, naturholzfarbene Läden, weiss gemauertes Erdgeschoss (Wikidata-Objekt Q29523550 «Bauernhof in der Grosshostett» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Maendu, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhof_Grosshostett.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 6",
+   "lat": 46.95507,
+   "lon": 8.27778,
+   "fassade": "riegel_dunkel",
+   "wand": "#d9c08a",
+   "laeden": "#3d8b3a",
+   "dach": null,
+   "notiz": "Bahnhof Alpnachstad, ockerbeige mit braunrotem Holzwerk, grüne Läden (Wikidata-Objekt Q4735626 «Bahnhof Alpnachstad» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Orchid59, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofsgeb%C3%A4ude_Alpnachstad_zb.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

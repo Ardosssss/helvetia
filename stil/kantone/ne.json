@@ -1960,6 +1960,18 @@
    "notiz": "Gemeindehaus, weiss, blau-gelb geflammte Läden (Wikidata-Objekt Q29785987 «Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Sinenomine2, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:KGS-Nr_4034.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Passage du Temple 1",
+   "lat": 47.037891,
+   "lon": 7.020906,
+   "fassade": "romand",
+   "wand": "#e6e0d0",
+   "laeden": "#86998a",
+   "dach": null,
+   "notiz": "Pfarrhaus, cremeweiss mit gelben Steingewänden, graugrüne Läden (Wikidata-Objekt Q29785894 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2022-Cornaux-Pfarrhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

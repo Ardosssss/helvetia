@@ -2910,6 +2910,90 @@
       "notiz": "Herrenhaus mit Turm-Taubenschlag, weiss, graue Steingewände (Wikidata-Objekt Q5296602 «Herrenhaus mit Turm-Taubenschlag» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Sinenomine2, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:KGS-Nr._6052_bis.JPG",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue du Grand-Pont 2",
+      "lat": 46.723045,
+      "lon": 6.532072,
+      "fassade": "romand",
+      "wand": "#959aa1",
+      "laeden": "#d8803c",
+      "dach": null,
+      "notiz": "Hôtel des Deux-Poissons, graublau, orange geflammte Läden (Wikidata-Objekt Q29891347 «Hôtel des Deux-Poissons (ancien couvent Sainte-Claire)» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Orbe,_H%C3%B4tel_des_Deux_Poissons.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Grand-Rue 16",
+      "lat": 46.724857,
+      "lon": 6.532101,
+      "fassade": "gruenderzeit",
+      "wand": "#dfe5f0",
+      "laeden": "#eceef0",
+      "dach": null,
+      "notiz": "Burgerhaus, hellblau mit cremefarbenem Stuck, weisse Läden (Wikidata-Objekt Q29891352 «Burgerhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Ben Bender, CC BY-SA 3.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:1350_Orbe,_Switzerland_-_panoramio_(5).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue d'Yverdon 1",
+      "lat": 46.554047,
+      "lon": 6.576746,
+      "fassade": "gruenderzeit",
+      "wand": "#ebeae4",
+      "laeden": null,
+      "dach": null,
+      "notiz": "Restaurant de l'Hôtel de Ville, weiss mit graugrüner Steingliederung (Wikidata-Objekt Q42802541 «Restaurant de l'Hôtel de Ville» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Theoamoureux, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Hotel_de_ville_%C3%A9t%C3%A9_(2).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue de la Bougne 8",
+      "lat": 46.554691,
+      "lon": 6.831621,
+      "fassade": "romand",
+      "wand": "#e3d2b0",
+      "laeden": "#34503f",
+      "dach": null,
+      "notiz": "Palézieux, cure, cremegelb, grün-weiss geflammte Läden (Wikidata-Objekt Q29891383 «Palézieux, cure» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Christophe95, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Cure_de_Pal%C3%A9zieux.JPG",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de la Gare 14",
+      "lat": 46.25209,
+      "lon": 7.010987,
+      "fassade": "hotel",
+      "wand": "#f0f0ec",
+      "laeden": "#3f6b4a",
+      "dach": null,
+      "notiz": "Ehemaliges Hôtel des Bains, weiss, grüne Läden (Wikidata-Objekt Q29890529 «Ehemaliges Hôtel des Bains» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:2014-Bex-Hotel-des-Bains-14.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue de la Gare 12 (Bex)",
+      "lat": 46.252178,
+      "lon": 7.011249,
+      "fassade": "hotel",
+      "wand": "#efefea",
+      "laeden": "#3e6e4e",
+      "dach": null,
+      "notiz": "Ehemaliges Hôtel des Bains, weiss, grüne Läden (Wikidata-Objekt Q107054290 «Ehemaliges Hôtel des Bains» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:2014-Bex-Hotel-des-Bains-12.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Route de Vers l'Eglise 1",
+      "lat": 46.353779,
+      "lon": 7.131574,
+      "fassade": "putz",
+      "wand": "#f2f1ed",
+      "laeden": "#1e6a4f",
+      "dach": null,
+      "notiz": "Pfarrhaus, weiss, grün-weiss gestreifte Läden, Holzgiebel (Wikidata-Objekt Q29891371 «Pfarrhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leemburg-CH, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Ormont-Dessus,_Vers_L%27Eglise,_Cure_01.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

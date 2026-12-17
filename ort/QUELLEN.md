@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 46 (17.12.2026)
+
+- Beide Live-Branches stehen auf 20d1a3e. Neu sind 532 Fassaden aus Wikidata-Objekten: 495 aus 209 Orten mit 5 bis 7 Restobjekten (einundzwanzigste Runde) und 37 Nachträge zu den Runden 18 bis 20.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 6439 Wahrzeichen.
+- Live-Test in Zuoz bei der Stradun 103:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Stradun 103»; das Haus erscheint rotorange, das Luftbild ist geladen.
+
 ## Fassaden aus Wikidata-Objekten, einundzwanzigste Runde: 262 Orte mit 5 bis 7 Restobjekten, Nachtrag zu den Runden 18 bis 20 (17.12.2026)
 
 Nächste Stufe aus der Rasterabfrage: alle Orte, die nach Runde 20 noch 5 bis 7 Objekte unter derselben Postleitzahl haben. Kanton wie in Runde 20 per Punkt-in-Fläche-Test mit swissBOUNDARIES3D; 24 Kantone sind vertreten, am meisten Bern, Thurgau, Aargau, Zürich und Graubünden. Die Pipeline arbeitet jetzt Ort für Ort (Abfrage, Prüfung, Fotos, Bogen) und lief zuletzt in zwei parallelen Hälften; elf Hilfsagenten haben die Bögen gelesen, sobald jeweils rund 90 Fotos bereitlagen.

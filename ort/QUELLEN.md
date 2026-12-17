@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 47 (17.12.2026)
+
+- Beide Live-Branches stehen auf d6abd4a. Neu sind 427 Fassaden aus Wikidata-Objekten aus 280 Orten mit 3 bis 4 Restobjekten (zweiundzwanzigste Runde).
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 6866 Wahrzeichen.
+- Live-Test in Turbenthal bei der St. Gallerstrasse 6:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 11 von 12 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «St. Gallerstrasse 6»; das Schloss erscheint hell pfirsichfarben.
+
 ## Fassaden aus Wikidata-Objekten, zweiundzwanzigste Runde: 497 Orte mit 3 bis 4 Restobjekten (17.12.2026)
 
 Nächste Stufe aus der Rasterabfrage: alle Orte, die nach Runde 21 noch 3 oder 4 Objekte unter derselben Postleitzahl haben (mindestens 3 davon innerhalb von 2,5 km um den Median). Kanton wie bisher per Punkt-in-Fläche-Test mit swissBOUNDARIES3D; 24 Kantone sind vertreten, am meisten Bern, Aargau, Graubünden, Waadt und Thurgau. Die Pipeline lief Ort für Ort in drei parallelen Teilen; elf Hilfsagenten haben die Bögen gelesen, sobald jeweils rund 90 Fotos bereitlagen. Alle Fotos kamen über `thumb.wikimedia.org` an, keines fehlt.

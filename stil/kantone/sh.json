@@ -3525,6 +3525,30 @@
    "notiz": "Schulhaus, weiss, graugrüne Läden (Wikidata-Objekt Q29787035 «Schulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:B-Bargen-Schulhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Zollstrasse 2",
+   "lat": 47.767036,
+   "lon": 8.537086,
+   "fassade": "putz",
+   "wand": "#ebecea",
+   "laeden": "#4f5f68",
+   "dach": null,
+   "notiz": "Aalt Gmaandhus, weiss, blaugraue Läden (Wikidata-Objekt Q29787039 «Aalt Gmaandhus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Leonhard Fritze, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Beggingen-aalt-gmaandhus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Unterdorf 2",
+   "lat": 47.676277,
+   "lon": 8.82944,
+   "fassade": "riegel_dunkel",
+   "wand": "#f2f1ec",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Schul- und Gemeindehaus, weiss, rotes Fachwerk, dunkelgrüne Läden (Wikidata-Objekt Q29787231 «Schul- und Gemeindehaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schul-_und_Gemeindehaus_Hemishofen_SH.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

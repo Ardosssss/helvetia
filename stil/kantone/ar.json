@@ -4019,6 +4019,57 @@
    "notiz": "Bauernhaus, getäfert, cremeweiss gestrichen (Wikidata-Objekt Q29651290 «Bauernhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Au_1157_Teufen_P1031384.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Lachen 741",
+   "lat": 47.442013,
+   "lon": 9.58612,
+   "fassade": "schindel",
+   "wand": "#4a3428",
+   "laeden": "#86a26a",
+   "dach": null,
+   "sockel": "#e2e2dc",
+   "notiz": "Ehemalige Zwirnerei, dunkelbraune Schindeln, hellgrüne Läden, weisser Sockel (Wikidata-Objekt Q29651532 «Ehemalige Zwirnerei» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2016-Walzenhausen-Zwirnerei.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Spitzböhl 464",
+   "lat": 47.333138,
+   "lon": 9.294077,
+   "fassade": "schindel",
+   "wand": "#d8d1c4",
+   "laeden": "#8c2433",
+   "dach": null,
+   "sockel": "#efeff0",
+   "notiz": "Wohnhaus, getäfert, hellgraubeige gestrichen, weinrote Läden, weisser Sockel (Wikidata-Objekt Q29650610 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hohnhaus_Spitzb%C3%B6hl_Hundwil_P1031078.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Tobel 112",
+   "lat": 47.465706,
+   "lon": 9.544167,
+   "fassade": "schindel",
+   "wand": "#ecb466",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#f0f0ec",
+   "notiz": "Wohnhaus, ockergelb gestrichenes Täfer, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29650906 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: ZivilschutzKGSAR, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Tobel_112.png",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Wienacht 2",
+   "lat": 47.464355,
+   "lon": 9.533445,
+   "fassade": "schindel",
+   "wand": "#cfd0cc",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnhaus, hellgrau gestrichener Schindelschirm (Wikidata-Objekt Q29650940 «Wohnhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Zivilschutz KGS AR, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lutzenberg_Wienacht_2.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

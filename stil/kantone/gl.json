@@ -1574,6 +1574,68 @@
    "notiz": "Schlössli Niederurnen, Bruchstein, gelb-schwarze Läden (Wikidata-Objekt Q29784350 «Schlössli Niederurnen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Niederurnen_Schl%C3%B6ssli.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dornhaus 2",
+   "lat": 46.948952,
+   "lon": 9.028423,
+   "fassade": "holz_dunkel",
+   "wand": "#7a6450",
+   "laeden": "#b06656",
+   "dach": null,
+   "notiz": "Thomas-Legler-Haus, verwittertes Holz, rote Läden (Wikidata-Objekt Q27481317 «Thomas-Legler-Haus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Haetzingen-Thomas-Legler-Haus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 22",
+   "lat": 46.951008,
+   "lon": 9.031242,
+   "fassade": "putz",
+   "wand": "#ebe8e0",
+   "laeden": "#4a6e38",
+   "dach": null,
+   "sockel": "#8c8c88",
+   "notiz": "Dorfschulhaus, weiss, grüne Läden, grauer Sockel (Wikidata-Objekt Q29784382 «Dorfschulhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Luchsingen-Altes-Schulhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 24",
+   "lat": 46.936745,
+   "lon": 9.015625,
+   "fassade": "putz",
+   "wand": "#d6cebf",
+   "laeden": "#5a7d4a",
+   "dach": null,
+   "sockel": "#a29f97",
+   "notiz": "Spielhof, hell graubeige, grüne Läden, grauer Sockel (Wikidata-Objekt Q29784423 «Spielhof» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Spielhof,_R%C3%BCti_GL_20230911-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Achern 5",
+   "lat": 46.965355,
+   "lon": 9.034843,
+   "fassade": "gruenderzeit",
+   "wand": "#e4a48a",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Halunenstein mit östlichem Nebengebäude, lachsrosa, weisse Gliederung (Wikidata-Objekt Q29784488 «Villa Halunenstein mit östlichem Nebengebäude» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2023-Luchsingen-Villa-Halunenstein.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Allmeindstrasse 58",
+   "lat": 46.984707,
+   "lon": 9.151025,
+   "fassade": "gruenderzeit",
+   "wand": "#f2f2ee",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Villa Bergen, weiss, graue Steingliederung (Wikidata-Objekt Q29784444 «Villa Bergen» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Jean-Pierre Hauser, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_Bergen.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

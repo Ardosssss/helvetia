@@ -1230,6 +1230,676 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus Wikidata-Objekten, dreiundzwanzigste Runde: 1516 Orte mit 1 bis 2 Restobjekten (17./18.12.2026)
+
+Letzte Stufe aus der Rasterabfrage: alle Orte, die nach Runde 22 noch 1 oder 2 Objekte unter derselben Postleitzahl haben. Kanton wie bisher per Punkt-in-Fläche-Test mit swissBOUNDARIES3D; vertreten sind alle 26 Kantone, eingetragen wurden Häuser aus 22 Kantonen, am meisten aus Bern, Thurgau, Aargau, Freiburg, Zürich und Waadt. Die Pipeline lief Ort für Ort in fünf parallelen Teilen; dreizehn Hilfsagenten haben die Bögen gelesen. Alle Fotos kamen über `thumb.wikimedia.org` an, keines fehlt.
+
+| Ort | Kanton | Objekte | freies Bild | Adresse bestätigt | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|---|---|
+| Alchenflüh | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Auswil | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Champ-du-Moulin | NE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Chézard-St-Martin | NE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Diesbach GL | GL | 2 | 2 | 2 | 2 | 2 | 2 |
+| Givisiez | FR | 2 | 2 | 2 | 2 | 2 | 2 |
+| Glovelier | JU | 2 | 2 | 2 | 2 | 2 | 2 |
+| Gunten | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Hottwil | AG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Hölstein | BL | 2 | 2 | 2 | 2 | 2 | 2 |
+| Iffwil | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Känerkinden | BL | 2 | 2 | 2 | 2 | 2 | 2 |
+| Merlischachen | SZ | 2 | 2 | 2 | 2 | 2 | 2 |
+| Mägenwil | AG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Romanshorn | TG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Saint-Léonard | VS | 2 | 2 | 2 | 2 | 2 | 2 |
+| Scheunen | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Schönenberg an der Thur | TG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Staffelbach | AG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Stilli | AG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Wienacht-Tobel | AR | 2 | 2 | 2 | 2 | 2 | 2 |
+| Wittenwil | TG | 2 | 2 | 2 | 2 | 2 | 2 |
+| Zuzwil BE | BE | 2 | 2 | 2 | 2 | 2 | 2 |
+| Aarau | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Aawangen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Abtwil | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Albeuve | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Alle | JU | 2 | 2 | 2 | 2 | 2 | 1 |
+| Altstätten | SG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Andhausen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Appenzell Schlatt | AI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Appenzell Steinegg | AI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Arconciel | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Attiswil | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Auboranges | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Aumont | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Beggingen | SH | 2 | 2 | 2 | 2 | 2 | 1 |
+| Belp | BE | 2 | 2 | 1 | 1 | 1 | 1 |
+| Benken ZH | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Berg | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Berg am Irchel | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Biberen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Birrhard | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Birwinken | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Boll | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Boningen | SO | 2 | 2 | 2 | 2 | 2 | 1 |
+| Boniswil | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Bottenwil | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Botyre (Ayent) | VS | 2 | 2 | 1 | 1 | 1 | 1 |
+| Brinzauls | GR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Brione (Verzasca) | TI | 2 | 2 | 1 | 1 | 1 | 1 |
+| Buchackern | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Buchs ZH | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Busswil TG | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Buttikon SZ | SZ | 1 | 1 | 1 | 1 | 1 | 1 |
+| Bächli (Hemberg) | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Bärschwil | SO | 1 | 1 | 1 | 1 | 1 | 1 |
+| Bönigen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Büchslen | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Bütschwil | SG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Büttikon | AG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Cadenazzo | TI | 1 | 1 | 1 | 1 | 1 | 1 |
+| Carabbia | TI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Cham | ZG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Chamby | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Champex | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Champsec | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Charmey (Gruyère) | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Charmoille | JU | 2 | 2 | 2 | 2 | 2 | 1 |
+| Chavannes-le-Veyron | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Chiasso | TI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Choulex | GE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Chur | GR | 2 | 2 | 1 | 1 | 1 | 1 |
+| Châtillon JU | JU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Corbières | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Corminboeuf | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Cornaux | NE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Corseaux | VD | 2 | 1 | 1 | 1 | 1 | 1 |
+| Court | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Cugy VD | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Dagmersellen | LU | 2 | 2 | 2 | 1 | 1 | 1 |
+| Delley | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Dierikon | LU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Dombresson | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Donneloye | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Dotnacht | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Duvin | GR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Därstetten | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Effingen | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Engi | GL | 2 | 1 | 1 | 1 | 1 | 1 |
+| Engishofen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Englisberg | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Erschwil | SO | 2 | 1 | 1 | 1 | 1 | 1 |
+| Essert | FR | 2 | 1 | 1 | 1 | 1 | 1 |
+| Ettenhausen TG | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Ettingen | BL | 2 | 1 | 1 | 1 | 1 | 1 |
+| Etzgen | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Fidaz | GR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Fischingen | TG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Fisibach | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Flanthey | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Fleurier | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Freidorf TG | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Fully | VS | 2 | 2 | 2 | 2 | 2 | 1 |
+| Gabi (Simplon) | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Galmiz | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Gansingen | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Gerlikon | TG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Giffers | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Glattfelden | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Golaten | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Gondiswil | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Gonten | AI | 1 | 1 | 1 | 1 | 1 | 1 |
+| Graltshausen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Greifensee | ZH | 2 | 2 | 2 | 2 | 2 | 1 |
+| Grellingen | BL | 1 | 1 | 1 | 1 | 1 | 1 |
+| Greng | FR | 2 | 2 | 1 | 1 | 1 | 1 |
+| Grimisuat | VS | 2 | 2 | 1 | 1 | 1 | 1 |
+| Grossdietwil | LU | 2 | 2 | 2 | 1 | 1 | 1 |
+| Grône | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Grünenmatt | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Gsteig bei Gstaad | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Gwatt | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hallwil | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hauenstein | SO | 2 | 1 | 1 | 1 | 1 | 1 |
+| Hauteville | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hedingen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hemishofen | SH | 2 | 1 | 1 | 1 | 1 | 1 |
+| Hermetschwil-Staffeln | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hinteregg | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hornussen | AG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Hugelshofen | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Hundwil | AR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Häuslenen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Hüttlingen | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Innerthal | SZ | 2 | 1 | 1 | 1 | 1 | 1 |
+| Jenins | GR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Kastanienbaum | LU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Killwangen | AG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Kirchenthurnen | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Kleinandelfingen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Klosters Dorf | GR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Krummenau | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Künten | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| La Chaux (Cossonay) | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| La Chaux-des-Breuleux | JU | 2 | 2 | 2 | 2 | 2 | 1 |
+| La Rippe | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| La Roche FR | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| La Sage | VS | 2 | 2 | 2 | 2 | 2 | 1 |
+| Lamboing | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Landschlacht | TG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Langendorf | SO | 2 | 2 | 2 | 2 | 2 | 1 |
+| Langrickenbach | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Lauenen | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Laupen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lavin | GR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Le Brassus | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Le Brouillet | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Le Bémont | JU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Leimiswil | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lenk im Simmental | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Les Bois | JU | 2 | 2 | 1 | 1 | 1 | 1 |
+| Les Haudères | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Les Rasses | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Les Sagnettes | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Les Sciernes d’Albeuve | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Leutwil | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Leytron | VS | 2 | 2 | 2 | 2 | 2 | 1 |
+| Lignières | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Luchsingen | GL | 2 | 2 | 2 | 1 | 1 | 1 |
+| Léchelles | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lüscherz | BE | 2 | 2 | 1 | 1 | 1 | 1 |
+| Lüterkofen | SO | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lütisburg Station | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lütschental | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Magadino | TI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Malleray | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Mamishaus | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Maracon | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Mattwil | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Meienried | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Metzerlen | SO | 2 | 2 | 2 | 2 | 2 | 1 |
+| Muntelier | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Mur | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Murgenthal | AG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Murzelen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Mézières FR | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Mézières VD | VD | 2 | 1 | 1 | 1 | 1 | 1 |
+| Mörel | VS | 2 | 1 | 1 | 1 | 1 | 1 |
+| Möriken-Wildegg | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Mülligen | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Münsingen | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Neuheim | ZG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Neukirch | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Niederhelfenschwil | SG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Niederneunforn | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Nunningen | SO | 1 | 1 | 1 | 1 | 1 | 1 |
+| Nürensdorf | ZH | 2 | 2 | 2 | 2 | 2 | 1 |
+| Oberaach | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oberbüren | SG | 2 | 2 | 2 | 2 | 2 | 1 |
+| OberdiessbachGerman | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oberembrach | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Obernau | LU | 2 | 2 | 1 | 1 | 1 | 1 |
+| Oberried am Brienzersee | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oberthal | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oberweningen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oey | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Oppikon | TG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Ormalingen | BL | 2 | 2 | 2 | 2 | 2 | 1 |
+| Oron-la-Ville | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Ottikon (Gossau ZH) | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Pampigny | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Parpan | GR | 2 | 1 | 1 | 1 | 1 | 1 |
+| Perroy | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Peseux | NE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Pfungen | ZH | 2 | 2 | 2 | 2 | 2 | 1 |
+| Pieterlen | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Poliez-le-Grand | VD | 1 | 1 | 1 | 1 | 1 | 1 |
+| Rafz | ZH | 2 | 2 | 2 | 2 | 2 | 1 |
+| Remigen | AG | 2 | 1 | 1 | 1 | 1 | 1 |
+| Rickenbach LU | LU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Riddes | VS | 2 | 2 | 2 | 2 | 2 | 1 |
+| Riederalp | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Riedholz | SO | 1 | 1 | 1 | 1 | 1 | 1 |
+| Riedt b. Erlen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Rohrbach | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Ronco sopra Ascona | TI | 1 | 1 | 1 | 1 | 1 | 1 |
+| Ropraz | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Rorschach | SG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Röthenbach Herzogenbuchsee | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Rüegsau | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Rüfenacht | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Rüschlikon | ZH | 2 | 2 | 1 | 1 | 1 | 1 |
+| Rüti | GL | 2 | 2 | 2 | 2 | 2 | 1 |
+| Rüti bei Riggisberg | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Saint-Aubin-Sauges | NE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Samnaun-Compatsch | GR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Sarreyer | VS | 1 | 1 | 1 | 1 | 1 | 1 |
+| Saxeten | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Schattenhalb | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Schinznach Bad | AG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Schlatt-Haslen | AI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Schleinikon | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Schnaus | GR | 2 | 2 | 1 | 1 | 1 | 1 |
+| Schweizersholz | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Scuol | GR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Sempach Station | LU | 2 | 2 | 2 | 2 | 2 | 1 |
+| Siegershausen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Sihlbrugg Station | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Sihlwald | ZH | 2 | 2 | 1 | 1 | 1 | 1 |
+| Silvaplana-Surlej | GR | 2 | 1 | 1 | 1 | 1 | 1 |
+| Solothurn | SO | 1 | 1 | 1 | 1 | 1 | 1 |
+| Sommeri | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Sorvilier | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Soulce | JU | 1 | 1 | 1 | 1 | 1 | 1 |
+| St-George | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| St. Margrethen | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| St. Urban | LU | 1 | 1 | 1 | 1 | 1 | 1 |
+| Steinach | SG | 2 | 2 | 1 | 1 | 1 | 1 |
+| Sternenberg | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Strada | GR | 2 | 1 | 1 | 1 | 1 | 1 |
+| Strengelbach | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Surpierre | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Sutz | BE | 2 | 1 | 1 | 1 | 1 | 1 |
+| Tagelswangen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Thierachern | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Thierrens | VD | 2 | 2 | 2 | 2 | 2 | 1 |
+| Torny-le-Grand | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Tramelan | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Trub | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Tschierv | GR | 2 | 1 | 1 | 1 | 1 | 1 |
+| Tägertschi | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Ueberstorf | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Uerikon | ZH | 2 | 2 | 1 | 1 | 1 | 1 |
+| Uetendorf | BE | 2 | 2 | 2 | 2 | 2 | 1 |
+| Uffikon | LU | 2 | 2 | 2 | 2 | 2 | 1 |
+| Uhwiesen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Uitikon Waldegg | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Undervelier | JU | 2 | 2 | 1 | 1 | 1 | 1 |
+| Unterseen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Ursy | FR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Utzigen | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Vella | GR | 2 | 2 | 2 | 2 | 2 | 1 |
+| Villarsel-sur-Marly | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Vogelsang | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Vouvry | VS | 2 | 2 | 1 | 1 | 1 | 1 |
+| Vuisternens-devant-Romont | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wagenhausen | TG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Waldhäusern | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wallenwil | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Walzenhause | AR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wattwil | SG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Wegenstetten | AG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Weissbad | AI | 2 | 2 | 2 | 2 | 2 | 1 |
+| Weisstannen | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wiezikon b. Sirnach | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Wintersingen | BL | 2 | 2 | 2 | 2 | 2 | 1 |
+| Winterthur-Seen | ZH | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wittwil | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wohlen b. Bern | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wollerau | SZ | 1 | 1 | 1 | 1 | 1 | 1 |
+| Worb | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Wuppenau | TG | 2 | 2 | 2 | 2 | 2 | 1 |
+| Wünnewil-Flamatt | FR | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zeiningen | AG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zollbrück | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zuckenriet | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zuzwil SG | SG | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zwieselberg | BE | 1 | 1 | 1 | 1 | 1 | 1 |
+
+- **Summe:** 2040 Objekte, 1564 mit freiem Bild, 1226 mit bestätigter Adresse, 1101 Kandidaten, 1101 Fotos geliefert, 332 eingetragen in 309 Orten. In den übrigen 1207 Orten blieb kein Haus übrig; bei Orten mit nur einem Objekt ist das sehr oft die Dorfkirche oder eine Kapelle.
+- **Beim Ablesen weggelassen:** Kirchen, Kapellen, Klöster, Oratorien, Beinhäuser und ein Tempel; Burgen, Schlösser und Ruinen aus der Ferne; Türme, Brücken, Lifte, Sendemasten; Innenräume, Gemälde, Stiche, Collagen, Visualisierungen und Architektenzeichnungen; Häuserzeilen ohne Name oder passende Nummer; Luft- und Fernsichten; Häuser hinter Bäumen, im tiefen Schatten oder im Gegenlicht; Schwarzweiss-, HDR- und Dämmerungsbilder.
+- **Von mir zurückgenommen (77 der 409 abgelesenen Zeilen):**
+  - Holz-, Schindel-, Grau-, Beige-, Ocker- und Gelbtöne, die nur aus Schatten, Gegenlicht, Regen oder Farbstich hochgerechnet waren (Balm b. Messen, Wattwil, Ependes, Treyvaux, Le Prese, Nivo, Gams, Surcasti, Avegno, Bettingen, Trasadingen, Rosenlaui, Spiez, Meierskappel, Bowil, Stechelberg, Horboden, Diemtigen, Safnern, Renens VD, La Chaux-des-Breuleux, Senarclens, Spiringen, Nesslau, Bichwil, Mogelsberg, Wallenwil, Willisdorf).
+  - Farbtöne im warmen Abendlicht, aus Streiflicht oder aus HDR- und kontrastverstärkten Bildern (Kiesen, Villarvolard, Schmitten FR, Ramiswil, Gondiswil, Ranflüh, Allmendingen bei Bern) und ein Mittelwert aus grauem und rostigem Blech (Boveresse).
+  - Dateinamen mit anderer Hausnummer (Wermatswil, Watt, Kappel am Albis), Zuordnungen ohne Nummer oder nur angenommen (Itingen, Gryon, Rickenbach bei Schwyz, Berg TG, Comano, Oberhallau, Pfungen, Bütschwil, Kappel SO).
+  - Zwei Gebäude oder angebaute Bauten im Bild (Herrliberg, Territet, Neuenkirch, Rüti GL, Stettlen, Röthenbach im Emmental, Saint-Luc, Wattenwil, Halden, Cormondrèche, Rudolfingen, Le Brassus, Baldingen) und Mischfassaden (Eppenberg, Les Mayens-de-Sion, Wilen (Gottshaus), Suberg, Hüswil).
+  - Teilansichten von Grossbauten (Bad Schinznach, Chiasso, Castaneda, Altdorf UR), Türme und Kirchen- oder Klosterbauten, die erst auf den zweiten Blick als solche zu erkennen waren (Villeneuve, Trélex, Halten, Courtemaîche, Diessenhofen).
+  - Bei 15 weissen Häusern im Schatten habe ich die Wandfarbe behalten, die geschätzte Laden- oder Sockelfarbe aber weggelassen.
+- **Namen:** Abgeschnittene Ortsnamen in den amtlichen Adressen sind wie bisher weggelassen. Doppelte Namen innerhalb eines Kantons sind diesmal keine entstanden.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 332 neue Einträge.
+  - Landesweit sind es jetzt 7198 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 332 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen, auch nicht teilweise über 30 %.
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Zentrale 235a in Lütschental, Lankstrasse 6 in Gonten, Murzelenstrasse 50 in Murzelen): keine Seitenfehler. Die Kraftwerkszentrale ist jetzt graurosa statt gelbbeige, das Haus Mülpis in Gonten zeigt braune Schindeln über weissem Erdgeschoss statt einer schlichten weissen Fassade, der Wohnstock «zum Sternen» in Murzelen ist weiss mit dunklem Fachwerk statt gelbbeige.
+
+| Adresse | Wikidata-Objekt | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Schulstrasse 10 (Landschlacht) | Ehemaliges Zehnthaus ([Q29883233](https://www.wikidata.org/wiki/Q29883233)) | riegel_dunkel, Wand #efece6, Läden #7c6e64 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemal._Zehnthaus_in_Landschlacht.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Seestrasse 6 (Sutz) | Von Rütte-Gut ([Q19362716](https://www.wikidata.org/wiki/Q19362716)) | putz, Wand #ecc49a, Läden #8ea47e | [Foto](https://commons.wikimedia.org/wiki/File:Von_Ruette_Gut,_Sutz-Lattrigen_01_10.jpg) · Хрюша · CC BY-SA 3.0 · 2010 |
+| Route de Villariaz 9 (Vuisternens-devant-Romont) | Wohngebäude des Bauernhofs Clerc ([Q29479281](https://www.wikidata.org/wiki/Q29479281)) | holz_dunkel, Wand #6b5141 | [Foto](https://commons.wikimedia.org/wiki/File:Vuisternens-devant-Romont_Ferme.jpg) · FotoRots.ch · CC BY-SA 3.0 · 2011 |
+| Landstrasse 18 (Benken ZH) | Gasthaus zur Sonne ([Q29932491](https://www.wikidata.org/wiki/Q29932491)) | putz, Wand #d2d1ca, Läden #7a8a2c | [Foto](https://commons.wikimedia.org/wiki/File:2026-Benken-ZH-Sonne.jpg) · Roland Zumbuehl · CC BY 4.0 · 2026 |
+| Eggethof 75 (Langrickenbach) | Ehemalige Gastwirtschaft Rössli ([Q29883174](https://www.wikidata.org/wiki/Q29883174)) | riegel, Wand #f2f1ed, Läden #c25e48 | [Foto](https://commons.wikimedia.org/wiki/File:EggethofRiegel.jpg) · Pingelig · CC BY-SA 3.0 · 2014 |
+| Route du Châtelard 29 (Aumont) | Bauernhaus Ding ([Q29696114](https://www.wikidata.org/wiki/Q29696114)) | romand, Wand #f2eacf | [Foto](https://commons.wikimedia.org/wiki/File:Ferme_%C3%A0_Aumont.JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Route de Portalban 40 (Delley) | Herrenhaus Castella und Kapelle der Dreifaltigkeit der Jungfrau Maria und des Heiligen Antonius von Padua ([Q5049678](https://www.wikidata.org/wiki/Q5049678)) | romand, Wand #e9e1d6, Läden #aaa597 | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Castella.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2011 |
+| Amriswilerstrasse 128 (Romanshorn) | Bauernhaus ([Q29883262](https://www.wikidata.org/wiki/Q29883262)) | riegel_dunkel, Wand #efeeea, Läden #2f6a4c | [Foto](https://commons.wikimedia.org/wiki/File:RomanshrnOberhaeusern128.jpg) · Pingelig · CC0 · 2017 |
+| Oberhäusernstrasse 14 (Romanshorn) | Bauernhaus ([Q29883266](https://www.wikidata.org/wiki/Q29883266)) | schindel, Wand #c6c1b2, Läden #3b6b42 | [Foto](https://commons.wikimedia.org/wiki/File:RomanshornOberhaeusernNr14.jpg) · Pingelig · CC0 · 2017 |
+| Place de la Gare 2 (Malleray) | Bahnhof Malleray-Bévilard ([Q30240685](https://www.wikidata.org/wiki/Q30240685)) | putz, Wand #e8cfa8, Läden #3e2a1e | [Foto](https://commons.wikimedia.org/wiki/File:2017-Malleray-Bahnhof.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Rue Centrale 2 (Court) | Schulhaus (1885) ([Q124424282](https://www.wikidata.org/wiki/Q124424282)) | romand, Wand #ebe3dc, Läden #8e4640 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Court-Ecole.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Hauptstrasse 1 (Sommeri) (Sommeri) | Wohnhaus ([Q29883348](https://www.wikidata.org/wiki/Q29883348)) | putz, Wand #f0f0ec, Läden #33373c | [Foto](https://commons.wikimedia.org/wiki/File:Sommeri_Hauptstr_1.jpg) · Plutowiki · CC0 · 2020 |
+| Route de Payerne 5 (Léchelles) | Herrenhaus Gottrau ([Q29479009](https://www.wikidata.org/wiki/Q29479009)) | bemalt, Wand #ece9e2 | [Foto](https://commons.wikimedia.org/wiki/File:De_Gottrau_L%C3%A9chelles_Jul_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Route du Lac 401 (Mur) | Schloss Guévaux ([Q2969375](https://www.wikidata.org/wiki/Q2969375)) | romand, Wand #f0efea, Läden #5e9ea0 | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Gu%C3%A9vaux_-_devant.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2011 |
+| Näppis (Wattwil) | Geburtshaus Ulrich Bräker ([Q29786975](https://www.wikidata.org/wiki/Q29786975)) | schindel, Wand #6b5248 | [Foto](https://commons.wikimedia.org/wiki/File:B-Wattwil-Geburtshaus-Ulrich-Braeker.jpg) · Roland Zumbuehl · CC BY 3.0 · 2011 |
+| Alte Landstrasse 10 (Pieterlen) | Haus zum Himmel ([Q29674476](https://www.wikidata.org/wiki/Q29674476)) | putz, Wand #eeefeb, Läden #1f6460 | [Foto](https://commons.wikimedia.org/wiki/File:Franzoseneinfall_(Schweiz)_-_1798_-_Pieterlen_-_Haus_zum_Himmel.jpg) · Andreas Paul Dietrich · CC BY-SA 4.0 · 2017 |
+| Schloss 276 (Zuckenriet) | Schloss Zuckenriet ([Q8074984](https://www.wikidata.org/wiki/Q8074984)) | riegel_dunkel, Wand #eeece8, Läden #9a3c3a | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Zuckenriet_IMG_1553.jpg) · Andreas Maier · CC BY-SA 3.0 · 2012 |
+| Erli 2 (Galmiz) | Bauernhaus ([Q29479220](https://www.wikidata.org/wiki/Q29479220)) | romand, Wand #ebe8e0, Läden #6b3b32 | [Foto](https://commons.wikimedia.org/wiki/File:Farm_Erli_2_Murten_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Oberdorf 41 (Büchslen) | Schulhaus ([Q29696919](https://www.wikidata.org/wiki/Q29696919)) | putz, Wand #f0efea, Läden #7a3a26 | [Foto](https://commons.wikimedia.org/wiki/File:2012-07-18-Regiono_Arbergo_(Foto_Dietrich_Michael_Weidmann)_352.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Dorfplatz 4 (Neuheim) | Altes Schmiedhaus ([Q136055747](https://www.wikidata.org/wiki/Q136055747)) | riegel, Wand #efefec, Läden #285e40 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Neuheim-Altes-Schmiedhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Seestrasse 90 (Gunten) | Parkhotel ([Q110450630](https://www.wikidata.org/wiki/Q110450630)) | hotel, Wand #ebe0cf, Läden #4f7666, Sockel #8e918e | [Foto](https://commons.wikimedia.org/wiki/File:Parkhotel,_Gunten_BE_20221108-jag9889_(straightened).jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Seestrasse 68 (Gunten) | Wohnhaus zum Hotel Hirschen (um 1910) ([Q125464997](https://www.wikidata.org/wiki/Q125464997)) | putz, Wand #ebebe6, Läden #2a5c58 | [Foto](https://commons.wikimedia.org/wiki/File:2011-07-23_Lago_de_Thun_(Foto_Dietrich_Michael_Weidmann)_289.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Spilhusen 10 (Lütisburg Station) | Bauernhaus Spilhusen ([Q29786531](https://www.wikidata.org/wiki/Q29786531)) | schindel, Wand #bb6d4f, Sockel #ebebe8 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Spilhusen.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Oberdorfstrasse 23 (Zuzwil SG) | Ehemalige Bäckerei Zünd ([Q29787025](https://www.wikidata.org/wiki/Q29787025)) | riegel_dunkel, Wand #f0efeb | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_B%C3%A4ckerei_Z%C3%BCnd_Zuzwil.jpg) · 1-Byte · CC BY-SA 4.0 · 2018 |
+| Landhausweg 19 (Aarau) | Binzenhof ([Q29574462](https://www.wikidata.org/wiki/Q29574462)) | putz, Wand #ecebe6, Läden #4d6b5f | [Foto](https://commons.wikimedia.org/wiki/File:Binzenhof_in_Aarau,_Landhausweg_19,_Schweiz_01.jpg) · Martin Thurnherr · CC BY-SA 4.0 · 2026 |
+| Schlössliplatz 1 (Parpan) | Schlössli Parpan ([Q2245313](https://www.wikidata.org/wiki/Q2245313)) | putz, Wand #f3f2ed, Läden #a9b5ad | [Foto](https://commons.wikimedia.org/wiki/File:Parpan_Schl%C3%B6ssli.JPG) · upload by Adrian Michael · CC BY-SA 3.0 · 2010 |
+| Bahnhofplatz 15 (Hedingen) | Bahnhof Hedingen ([Q5846360](https://www.wikidata.org/wiki/Q5846360)) | putz, Wand #eeeeea, Läden #8fa3bd | [Foto](https://commons.wikimedia.org/wiki/File:Hedingen_Bahnhof.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Scheuerweid 1 (Busswil TG) | Bauernhaus ([Q29883329](https://www.wikidata.org/wiki/Q29883329)) | riegel_dunkel, Wand #eef0ee, Läden #5e5a52 | [Foto](https://commons.wikimedia.org/wiki/File:Scheuerweid_Sirnach_P1020802.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Chemin de l'Usine 19 (Fully) | Elektrisches Werk (ehemaliges Stanzwerk) ([Q29892061](https://www.wikidata.org/wiki/Q29892061)) | industrie, Wand #ecedea | [Foto](https://commons.wikimedia.org/wiki/File:Belle_Usine_Fully.JPG) · Nicolas De Amicis · CC BY-SA 3.0 · 2014 |
+| Route d'Essert 24 (Essert) | Bauernhaus Bertschy ([Q29696002](https://www.wikidata.org/wiki/Q29696002)) | holz_dunkel, Wand #6b4530 | [Foto](https://commons.wikimedia.org/wiki/File:Essert_24_Sep_2014.JPG) · WWHenderson20 · CC BY-SA 3.0 · 2014 |
+| Seetalstrasse 96 (Hallwil) | Schulhaus ([Q29576160](https://www.wikidata.org/wiki/Q29576160)) | putz, Wand #ebe5ca, Sockel #a8a8a2 | [Foto](https://commons.wikimedia.org/wiki/File:HallwilSchuluGemeindehaus.JPG) · Pingelig · CC BY-SA 3.0 · 2012 |
+| La Souche 1 (Arconciel) | Bauernhof der Abtei Hauterive ([Q19362850](https://www.wikidata.org/wiki/Q19362850)) | bemalt, Wand #efede6, Läden #c0574a | [Foto](https://commons.wikimedia.org/wiki/File:Farm_La_Souche_Arconciel_Sep_2010.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2010 |
+| Götzentalstrasse 95 (Dierikon) | Schlössli Götzental ([Q29522035](https://www.wikidata.org/wiki/Q29522035)) | holz_dunkel, Wand #8b3e30, Läden #3e7458, Sockel #e9e7de | [Foto](https://commons.wikimedia.org/wiki/File:Dierikon,_Schl%C3%B6ssli_G%C3%B6tzental_IMG_4791.jpg) · WES1947 · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 17 (Hölstein) | Gasthof Rössli mit Schopf ([Q29678291](https://www.wikidata.org/wiki/Q29678291)) | putz, Wand #e6e0d6, Läden #a9544b, Sockel #cdb8a5 | [Foto](https://commons.wikimedia.org/wiki/File:2024-Hoelstein-Roessli.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Neuhausweg 4 (Hölstein) | Herrensitz Neuhaus ([Q29678308](https://www.wikidata.org/wiki/Q29678308)) | putz, Wand #ede4c9, Läden #5e7f5c | [Foto](https://commons.wikimedia.org/wiki/File:2024-Hoelstein-Herrenhaus.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Vers les Roulin 1 (La Roche FR) | Bauernhaus ([Q29479198](https://www.wikidata.org/wiki/Q29479198)) | holz_hell, Wand #c89660 | [Foto](https://commons.wikimedia.org/wiki/File:Vers_les_Roulin_52_La_Roche_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Alte Landstrasse 38 (Buttikon SZ) | Haus Buck ([Q29881849](https://www.wikidata.org/wiki/Q29881849)) | holz_dunkel, Wand #6b4730, Sockel #ecebe4 | [Foto](https://commons.wikimedia.org/wiki/File:2021-Schuebelbach-Haus-Buck.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2021 |
+| Dorfstrasse 61 (Effingen) | Laur-Haus ([Q29575918](https://www.wikidata.org/wiki/Q29575918)) | putz, Wand #f1f0ea, Läden #2f5b47 | [Foto](https://commons.wikimedia.org/wiki/File:Effingen_Dorfstr_61.jpg) · Paebi · CC BY-SA 4.0 · 2016 |
+| Hinterdorfstrasse 3 (Gansingen) | Ehemaliges Pfarrhaus ([Q29576092](https://www.wikidata.org/wiki/Q29576092)) | putz, Wand #e2d8c2, Läden #687a3e | [Foto](https://commons.wikimedia.org/wiki/File:Gansingen_Hinterdorfstrasse3_P6A5338.JPG) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Kirchrain 9 (Wegenstetten) | Römisch-katholisches Pfarrhaus ([Q29581033](https://www.wikidata.org/wiki/Q29581033)) | putz, Wand #efe3b9, Läden #4b7a5a | [Foto](https://commons.wikimedia.org/wiki/File:2018-Wegenstetten-Pfarrhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Grüningerstrasse 150 (Ottikon (Gossau ZH)) | Dürstelerhaus ([Q29574034](https://www.wikidata.org/wiki/Q29574034)) | holz_dunkel, Wand #8a5434, Sockel #efede0 | [Foto](https://commons.wikimedia.org/wiki/File:D%C3%BCrstelerhaus,_Gr%C3%BCningerstrasse_150_in_Gossau_2011-09-06_14-43-00.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Chemin de la Djennie 2 (Glovelier) | Bauernhaus La Djennie ([Q29521841](https://www.wikidata.org/wiki/Q29521841)) | romand, Wand #c9c3b5, Läden #6b5139 | [Foto](https://commons.wikimedia.org/wiki/File:Glovelier_Ferme.jpg) · T.viville · CC BY-SA 3.0 · 2011 |
+| Rue des Ecoles 2 (Glovelier) | Ehemaliges Schulhaus ([Q29785429](https://www.wikidata.org/wiki/Q29785429)) | romand, Wand #f0f0ec, Läden #3f7a4c | [Foto](https://commons.wikimedia.org/wiki/File:Glovelier-Ancienne-Ecole.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2015 |
+| Hauptstrasse 93 (Wintersingen) | Evangelisch-reformiertes Pfarrhaus ([Q29682141](https://www.wikidata.org/wiki/Q29682141)) | putz, Wand #f1f1ec | [Foto](https://commons.wikimedia.org/wiki/File:B-Wintersingen-Pfarrhaus.jpg) · Roland Zumbuehl · CC BY 3.0 · 2013 |
+| Route d'Arolla 2 (Les Haudères) | Wasserkraftwerk Jean Rong-Rieder ([Q29892047](https://www.wikidata.org/wiki/Q29892047)) | holz_dunkel, Wand #5b4434, Läden #d0583f | [Foto](https://commons.wikimedia.org/wiki/File:Usine_%C3%A9lectrique_Haud%C3%A8res.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Chemin du Tsaretton 46 (Flanthey) | Bemaltes Haus (ehemalige Herberge) ([Q12015089](https://www.wikidata.org/wiki/Q12015089)) | bemalt, Wand #dcb67c | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Vaas.jpg) · Chelin · CC BY-SA 3.0 · 2014 |
+| Rue de l'Eglise 21 (Alle) | Pfarrhaus ([Q29785292](https://www.wikidata.org/wiki/Q29785292)) | romand, Wand #ddd6c9, Läden #8f9187 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus,_Alle_JU_20231012-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Impasse Morestel 6 (Grône) | Château Morestel (Gemeindehaus) ([Q29892197](https://www.wikidata.org/wiki/Q29892197)) | putz, Wand #e5e2dc | [Foto](https://commons.wikimedia.org/wiki/File:Morestel.jpg) · Tnemtsoni · CC BY-SA 4.0 · 2024 |
+| Proche du Moulin 48 (Soulce) | Mühle und Kanal ([Q29785440](https://www.wikidata.org/wiki/Q29785440)) | romand, Wand #efefeb, Läden #74516c | [Foto](https://commons.wikimedia.org/wiki/File:2015-Soulce-Moulin.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2015 |
+| Route Principale 64 (Charmoille) | Ehemaliges Schulhaus ([Q29785445](https://www.wikidata.org/wiki/Q29785445)) | romand, Wand #e2e1dc, Läden #344b40 | [Foto](https://commons.wikimedia.org/wiki/File:B-Charmoille-Altes-Schulhaus.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2013 |
+| Route du Château 1 (Vouvry) | Château de la Porte-du-Scex ([Q2971343](https://www.wikidata.org/wiki/Q2971343)) | romand, Wand #dcd6cf, Läden #c41e3c | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_la_Porte_du_Scex.jpg) · Christian David · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 97 (Ormalingen) | Reformiertes Pfarrhaus ([Q29679546](https://www.wikidata.org/wiki/Q29679546)) | putz, Wand #ebe5d3, Läden #2f4f44 | [Foto](https://commons.wikimedia.org/wiki/File:Reformiertes_Pfarrhaus_Hauptstrasse_97,_Ormalingen_CHE.jpg) · Kingmiwok · CC BY-SA 3.0 · 2013 |
+| Chemin des Fontaines 8 (Champsec) | Speckstein-Haus ([Q27479631](https://www.wikidata.org/wiki/Q27479631)) | putz, Wand #e2e1dc | [Foto](https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Pierre_Ollaire_2.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Brüggershofstrasse 23 (St. Margrethen) | Brüggershof ([Q29786888](https://www.wikidata.org/wiki/Q29786888)) | putz, Wand #ebece6, Läden #7f8a63 | [Foto](https://commons.wikimedia.org/wiki/File:Br%C3%BCggershof.jpg) · Getorix · CC BY-SA 4.0 · 2017 |
+| La Chenale 1 (Châtillon JU) | Doppel-Bauernhaus mit nebeneinander liegenden landwirtschaftlichen Nebengebäuden ([Q110624855](https://www.wikidata.org/wiki/Q110624855)) | romand, Wand #ebebe8, Läden #0b8c5a | [Foto](https://commons.wikimedia.org/wiki/File:2016-Chatillon-JU-Bauernhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2016 |
+| Dorfstrasse 24 (Boningen) | Speicher (1712) ([Q29880592](https://www.wikidata.org/wiki/Q29880592)) | holz_dunkel, Wand #5e4229, Sockel #c9b590 | [Foto](https://commons.wikimedia.org/wiki/File:Boningen_grejnejo_163.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Chemin d'Entre-deux-Villes 7 (Corseaux) | Villa De Grandi ([Q29890704](https://www.wikidata.org/wiki/Q29890704)) | modern, Wand #eeeeec | [Foto](https://commons.wikimedia.org/wiki/File:AtelierDeGrandi.jpg) · Association des amis de l'Atelier De Grandi · CC BY-SA 4.0 · 2018 |
+| Chemin du Moulin 1 (Sarreyer) | Scie et Moulins de Sarreyer ([Q27479711](https://www.wikidata.org/wiki/Q27479711)) | holz_dunkel, Wand #5a4438, Sockel #dcdddb | [Foto](https://commons.wikimedia.org/wiki/File:Scie_sarreyer_1.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Bergstrasse 2 (Graltshausen) | Bauernhaus ([Q29882546](https://www.wikidata.org/wiki/Q29882546)) | riegel_dunkel, Wand #ecebe6, Läden #9e2f2e | [Foto](https://commons.wikimedia.org/wiki/File:GraltshausnBergstrasse.jpg) · Pingelig · CC BY-SA 3.0 · 2014 |
+| Hauptstrasse 35 (Känerkinden) (Känerkinden) | Walter Eglin Museum ([Q27481515](https://www.wikidata.org/wiki/Q27481515)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Kaenerkinden_Walter-Eglin-Muzeo_302.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Ueligasse 2 (Känerkinden) | Untervogthaus ([Q29678352](https://www.wikidata.org/wiki/Q29678352)) | putz, Wand #eeeeeb, Läden #949ca0, Sockel #cbc9c1 | [Foto](https://commons.wikimedia.org/wiki/File:2021-Kaenerkinden-Untervogthaus-II.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2021 |
+| Hauptstrasse 6 (Hauenstein) | Restaurant zur Sonne mit Scheune ([Q29880860](https://www.wikidata.org/wiki/Q29880860)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Hauenstein_SO_restoracio_Sonne_101.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Andhauserstrasse 77 (Andhausen) | Wohnhaus ([Q29882561](https://www.wikidata.org/wiki/Q29882561)) | putz, Wand #edeeeb | [Foto](https://commons.wikimedia.org/wiki/File:BergAndhausen.jpg) · Pingelig · CC BY-SA 3.0 · 2014 |
+| Rue du Théâtre 12 (Mézières VD) | Théâtre du Jorat ([Q3527795](https://www.wikidata.org/wiki/Q3527795)) | holz_dunkel, Wand #4e4038 | [Foto](https://commons.wikimedia.org/wiki/File:Theatre_du_Jorat.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2011 |
+| Passage Voltaire 2 (Ropraz) | Schloss Ussieres ([Q22484326](https://www.wikidata.org/wiki/Q22484326)) | romand, Wand #d8c0b3, Läden #2f585a | [Foto](https://commons.wikimedia.org/wiki/File:Chateau-d-Ussieres-RomanDeckert03072021.jpg) · RomanDeckert · CC BY-SA 4.0 · 2021 |
+| Lachen 741 (Walzenhause) | Ehemalige Zwirnerei ([Q29651532](https://www.wikidata.org/wiki/Q29651532)) | schindel, Wand #4a3428, Läden #86a26a, Sockel #e2e2dc | [Foto](https://commons.wikimedia.org/wiki/File:2016-Walzenhausen-Zwirnerei.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2016 |
+| Baltshauserstrasse 3 (Dotnacht) | Bauernhaus ([Q29883112](https://www.wikidata.org/wiki/Q29883112)) | riegel_dunkel, Wand #ecece8 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Baltershauserstr._3,_Kemmental.jpg) · JoachimKohler-HB · CC BY-SA 3.0 · 2012 |
+| Le Bourg 17 (Oron-la-Ville) | Pfarrhaus in Oron-la-Ville ([Q29891378](https://www.wikidata.org/wiki/Q29891378)) | sandstein, Wand #c8b493, Läden #2f5c47 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus,_Oron-la-Ville_VD_20220923-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Ringstrasse 2 (Siegershausen) | Bauerngut Kull ([Q29883111](https://www.wikidata.org/wiki/Q29883111)) | putz, Wand #ebebe5, Läden #76432e, Sockel #9fa092 | [Foto](https://commons.wikimedia.org/wiki/File:DippishausenKull.jpg) · Pingelig · CC0 · 2018 |
+| Route d'Invau 51 (Ursy) | Bauernhaus von Jacques Dénervaud ([Q29479251](https://www.wikidata.org/wiki/Q29479251)) | holz_dunkel, Wand #4e3426 | [Foto](https://commons.wikimedia.org/wiki/File:Farmhouse_Rte_d_Invau_51_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Dorfstrasse 6 (Mörel) | Haus de Sepibus ([Q139913084](https://www.wikidata.org/wiki/Q139913084)) | holz_dunkel, Wand #765640, Sockel #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Haus_De_Sepibus_M%C3%B6rel.jpg) · Arkelin · CC BY 4.0 · 2023 |
+| Vicolo Caraa 1 (Ronco sopra Ascona) | Haus Ciseri ([Q29884729](https://www.wikidata.org/wiki/Q29884729)) | mediterran, Wand #e9dfcc, Läden #6a5850 | [Foto](https://commons.wikimedia.org/wiki/File:Casa_Ciseri_in_Ronco_sopra_Ascona.jpg) · Freigut · CC BY-SA 4.0 · 2015 |
+| Rue de la Cure 11 (Thierrens) | Pfarrhaus ([Q29891124](https://www.wikidata.org/wiki/Q29891124)) | romand, Wand #e6e3da | [Foto](https://commons.wikimedia.org/wiki/File:Cure_de_Thierrens.JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Casut 1a (Duvin) | Schulhaus Duvin ([Q112106737](https://www.wikidata.org/wiki/Q112106737)) | holz_dunkel, Wand #93603f | [Foto](https://commons.wikimedia.org/wiki/File:Schulhaus_Duvin_SO-Seite.JPG) · own work · CC BY-SA 3.0 · 2022 |
+| Au Village 18 (Surpierre) | Bauernhaus von Joseph Corboud ([Q29698280](https://www.wikidata.org/wiki/Q29698280)) | romand, Wand #f2eee1, Läden #3f7a45 | [Foto](https://commons.wikimedia.org/wiki/File:Ferme_%C3%A0_Surpierre.JPG) · Christophe95 · CC BY-SA 3.0 · 2013 |
+| Route de l'Abbaye 3 (Cugy VD) | Scheune ([Q29891058](https://www.wikidata.org/wiki/Q29891058)) | romand, Wand #d2c3ab | [Foto](https://commons.wikimedia.org/wiki/File:Montheron_-_b%C3%A2timent.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2010 |
+| Route de l'Eglise 12 (Mézières FR) | Schloss Diesbach-Torny ([Q6950172](https://www.wikidata.org/wiki/Q6950172)) | romand, Wand #ede7da, Läden #3f6448 | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_M%C3%A9zi%C3%A8res_Oct_2010.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2010 |
+| S-charl 2 (Scuol) | Museum Schmelzra S-charl ([Q1954485](https://www.wikidata.org/wiki/Q1954485)) | putz, Wand #b3ab9e | [Foto](https://commons.wikimedia.org/wiki/File:Bergtocht_in_de_omgeving_van_bergdorp_S-charl_17-09-2019._(actm.)_55.jpg) · Agnes Monkelbaan · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 14 (Etzgen) | Bäuerlicher Vielzweckbau ([Q105635650](https://www.wikidata.org/wiki/Q105635650)) | putz, Wand #e6c9a2 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Etzgen-Vielzweckbau-14.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Route du Centre 4a (Corminboeuf) | Speicher des Bauernhofs von Schaller ([Q29479023](https://www.wikidata.org/wiki/Q29479023)) | holz_dunkel, Wand #68503f | [Foto](https://commons.wikimedia.org/wiki/File:Granary_Corminboeuf_Apr_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Place d'Affry 7 (Givisiez) | Herrenhaus d'Affry et atelier de la sculptrice Marcello ([Q29479155](https://www.wikidata.org/wiki/Q29479155)) | romand, Wand #eeece6 | [Foto](https://commons.wikimedia.org/wiki/File:D%27Affry_Mansion_Givisiez_Sep_2010.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2010 |
+| Place de-Boccard 10 (Givisiez) | Château de Boccard ([Q29694748](https://www.wikidata.org/wiki/Q29694748)) | romand, Wand #e9e6dc | [Foto](https://commons.wikimedia.org/wiki/File:Manoir_de_Givisiez-2022-11-15-15-37-08.jpg) · Michel de Boccard · CC BY-SA 3.0 · 2024 |
+| Bureliweg 1a (Greng) | Turmspeicher ([Q29479165](https://www.wikidata.org/wiki/Q29479165)) | stein, Wand #d8cbb0 | [Foto](https://commons.wikimedia.org/wiki/File:Turmspeicher_Greng_Jul_2011_(cropped).jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 44 (Muntelier) | Herrenhaus von Ernst ([Q29479217](https://www.wikidata.org/wiki/Q29479217)) | romand, Wand #e8dcc6, Läden #d5d0c8 | [Foto](https://commons.wikimedia.org/wiki/File:Von_Ernst_Muntelier_Apr_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Bahnhofstrasse 24 (Wagenhausen) | Bahnhof Etzwilen ([Q5405186](https://www.wikidata.org/wiki/Q5405186)) | putz, Wand #e6e0d0, Läden #8c8e8e | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhof_Etzwilen_TG-2.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Rue des Fontaines 22 (Cornaux) | Wohngebäude ([Q29785895](https://www.wikidata.org/wiki/Q29785895)) | romand, Wand #e6ded2, Läden #6e4234 | [Foto](https://commons.wikimedia.org/wiki/File:2022-Cornaux-Rue-des-Fontaines-22-24.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2022 |
+| Hauptstrasse 35 (Lüscherz) | Unteres Schulhaus (16. Jh.) ([Q124877116](https://www.wikidata.org/wiki/Q124877116)) | putz, Wand #e8e5df, Läden #8e2a26 | [Foto](https://commons.wikimedia.org/wiki/File:2020-Luescherz-Schulhaus.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
+| Seengerstrasse 12 (Boniswil) | Haus Fischer (ehemalige Villa Gautschi) ([Q29575743](https://www.wikidata.org/wiki/Q29575743)) | gruenderzeit, Wand #ecebe5 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Gautschi,_Boniswil.JPG) · Andreas Bolliger · CC BY-SA 3.0 · 2012 |
+| Triebernstrasse 26 (Weissbad) | Bauernhaus Dörig Lehnerlis, Triebern ([Q29650386](https://www.wikidata.org/wiki/Q29650386)) | schindel, Wand #634030 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_D%C3%B6rig_Lehnerlis_P1030950.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Zopfweg 2 (Leutwil) | Bauernhaus Baumann ([Q19362351](https://www.wikidata.org/wiki/Q19362351)) | putz, Wand #d3cec0 | [Foto](https://commons.wikimedia.org/wiki/File:Leutwil_Bauernhaus_KGS_9876_2012-09-28_02.jpg) · Lutz Fischer-Lamprecht · CC BY-SA 4.0 · 2012 |
+| Oberdorni 4 (Kastanienbaum) | Bauernhaus Oberdorni ([Q29522174](https://www.wikidata.org/wiki/Q29522174)) | holz_dunkel, Wand #4e3a2a, Sockel #e6e6e2 | [Foto](https://commons.wikimedia.org/wiki/File:Luzern_Horw_Oberdorni.jpg) · Leiju · CC BY-SA 3.0 · 2011 |
+| Via da Fidaz 67 (Fidaz) | Haus Kleinmartin ([Q29784722](https://www.wikidata.org/wiki/Q29784722)) | putz, Wand #ebeae4 | [Foto](https://commons.wikimedia.org/wiki/File:Casa_Martin_Pign_Fidaz_02.jpg) · Caumasee · CC BY-SA 4.0 · 2016 |
+| Weisstannerstrasse 312 (Weisstannen) | Alte Post Weisstannen ([Q135470343](https://www.wikidata.org/wiki/Q135470343)) | putz, Wand #cfc8bc, Läden #9a8068 | [Foto](https://commons.wikimedia.org/wiki/File:Weisstannen_Oberdorf_Juli_2025_ii_(Alte_Post).jpg) · Albinfo · CC0 · 2025 |
+| Wartensee 2 (Sempach Station) | Schloss Wartensee mit Oekonomiegebäude ([Q29785769](https://www.wikidata.org/wiki/Q29785769)) | putz, Wand #f0efeb, Läden #868a8c | [Foto](https://commons.wikimedia.org/wiki/File:2020-Neuenkirch-Schloss-Wartensee.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2020 |
+| Effingerweg 5 (Möriken-Wildegg) | Schloss Wildegg ([Q1542265](https://www.wikidata.org/wiki/Q1542265)) | putz, Wand #e8e6e2, Läden #a8402e | [Foto](https://commons.wikimedia.org/wiki/File:2012-4693_Schloss_Wildegg.jpg) · Badener · CC BY-SA 3.0 · 2012 |
+| Zentrale 235a (Lütschental) | Hochdruckwasserkraftwerk der Jungfraubahn (1908) ([Q124840201](https://www.wikidata.org/wiki/Q124840201)) | industrie, Wand #b4a2a0 | [Foto](https://commons.wikimedia.org/wiki/File:Elektrizit%C3%A4tswerk_bei_L%C3%BCtschental_-_panoramio.jpg) · qwesy qwesy · CC BY 3.0 · 2015 |
+| Quai 29 (Oberried am Brienzersee) | Bauernhaus ([Q19362679](https://www.wikidata.org/wiki/Q19362679)) | holz_dunkel, Wand #85583a, Sockel #f0f0ea | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Platzli_Hus.jpg) · Kurt W. Baumann · CC BY-SA 4.0 · 2018 |
+| Grund 15 (Rüti bei Riggisberg) | Speicherstöckli ([Q19362689](https://www.wikidata.org/wiki/Q19362689)) | holz_dunkel, Wand #8c6648, Sockel #f2f2ee | [Foto](https://commons.wikimedia.org/wiki/File:Rueti_bei_Riggisberg_01.jpg) · FotoRots.ch · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 70 (Hornussen) | Haus (1601) ([Q29576199](https://www.wikidata.org/wiki/Q29576199)) | putz, Wand #e6e5df | [Foto](https://commons.wikimedia.org/wiki/File:Haus_(1601),_Hauptstrasse_70,_Hornussen_AG_20231004-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Winterhaldenstrasse 3 (Remigen) | Ehemaliges Zehntenhaus ([Q29580538](https://www.wikidata.org/wiki/Q29580538)) | putz, Wand #eceee9 | [Foto](https://commons.wikimedia.org/wiki/File:Remigen_Hof_Rein.JPG) · Paebi · CC BY-SA 3.0 · 2012 |
+| Belchenstrasse 22 (Fisibach) | Gasthaus «Zum Rössli« ([Q29576057](https://www.wikidata.org/wiki/Q29576057)) | putz, Wand #d8cab0 | [Foto](https://commons.wikimedia.org/wiki/File:Gasthof_zum_R%C3%B6ssli,_Fisibach_AG_20170821-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2017 |
+| Gwattstrasse 118 (Gwatt) | Landsitz Bellerive ([Q19362722](https://www.wikidata.org/wiki/Q19362722)) | putz, Wand #e6ded0, Läden #8a3c30 | [Foto](https://commons.wikimedia.org/wiki/File:Thun_Landsitz_Bellerive_Parkseite.jpg) · WillYs Fotowerkstatt · CC BY 3.0 · 2011 |
+| Leumenstrasse 41a (Hottwil) | Ehemalige Untervogtei mit Nebenbauten ([Q19362356](https://www.wikidata.org/wiki/Q19362356)) | bemalt, Wand #e4e2dc | [Foto](https://commons.wikimedia.org/wiki/File:Mettauertal_Hottwil_064.jpg) · Lutz Fischer-Lamprecht · CC BY-SA 4.0 · 2011 |
+| Hauptstrasse 43 (Hottwil) | Haus "im Spittel" ([Q29576205](https://www.wikidata.org/wiki/Q29576205)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Hottwil-AG-Spittel.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Badstrasse 50 (Schinznach Bad) | Jennerbauten und Rundbau ([Q29580702](https://www.wikidata.org/wiki/Q29580702)) | hotel, Wand #dcc48c, Läden #4e5c40 | [Foto](https://commons.wikimedia.org/wiki/File:Schinznach_Bad,_Jennerbauten.JPG) · Funck77 · CC BY-SA 3.0 · 2011 |
+| Auwerstrasse 2 (Abtwil) | Römisch-katholisches Pfarrhaus ([Q29575101](https://www.wikidata.org/wiki/Q29575101)) | putz, Wand #efeeea, Läden #2f5a44 | [Foto](https://commons.wikimedia.org/wiki/File:Abtwil_Pfarrhaus.jpg) · Voyager · CC BY-SA 3.0 · 2013 |
+| Les Forges 1 (Undervelier) | Ehemaliger Schmiedenkomplex ([Q29785427](https://www.wikidata.org/wiki/Q29785427)) | romand, Wand #ededeb, Läden #2e4c36 | [Foto](https://commons.wikimedia.org/wiki/File:2015-Undervelier-Schmiede.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2015 |
+| Untere Gasse 56 (Zwieselberg) | Bauernhaus (1708) ([Q114569065](https://www.wikidata.org/wiki/Q114569065)) | holz_dunkel, Wand #8e6240, Sockel #dfe0dc | [Foto](https://commons.wikimedia.org/wiki/File:Zwieselberg_-_Untere_Gasse_56.jpg) · Hadi · CC BY-SA 4.0 · 2021 |
+| Luzernerstrasse 206 (Merlischachen) | Haus Husmatt ([Q29881664](https://www.wikidata.org/wiki/Q29881664)) | holz_dunkel, Wand #4a3428 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Husmatt,_Merlischachen_1.JPG) · Pakeha · CC BY-SA 3.0 · 2013 |
+| Luzernerstrasse 204 (Merlischachen) | Swiss Chalet ([Q29881699](https://www.wikidata.org/wiki/Q29881699)) | holz_dunkel, Wand #4a3028 | [Foto](https://commons.wikimedia.org/wiki/File:Swiss_Chalet.JPG) · Pakeha · CC BY-SA 3.0 · 2013 |
+| Selbezen 10 (Oey) | Bauernhaus ([Q19362570](https://www.wikidata.org/wiki/Q19362570)) | holz_dunkel, Wand #6e4e36, Sockel #f0f0ee | [Foto](https://commons.wikimedia.org/wiki/File:S%C3%A4lbezehus_Selbezen_10_Diemtigen.jpg) · Paebi Fotograf: Walter Baur · CC BY-SA 4.0 · 2021 |
+| La Grosse Maison 1 (Le Brouillet) | Doppelhaus ([Q29522764](https://www.wikidata.org/wiki/Q29522764)) | romand, Wand #ecece8, Läden #6f8f5c | [Foto](https://commons.wikimedia.org/wiki/File:La_Brevine_La_Grosse_Maison_1.JPG) · Elleka · CC BY-SA 3.0 · 2011 |
+| Rue du Temple 8 (Fleurier) | Gemeindehaus ([Q29786081](https://www.wikidata.org/wiki/Q29786081)) | putz, Wand #e6d0b4 | [Foto](https://commons.wikimedia.org/wiki/File:B-Fleurier-Maison-de-Commune.jpg) · Roland Zumbuehl · CC BY 3.0 · 2011 |
+| Via Ruinas 16 (Silvaplana-Surlej) | Haus Lansel (mit Kornspeicher) ([Q29785126](https://www.wikidata.org/wiki/Q29785126)) | putz, Wand #ecebe8 | [Foto](https://commons.wikimedia.org/wiki/File:Chesa_Lansel,_Via_Ruinas_16,_Silvaplana-Surlej,_2022-04-16,_yj_(cropped).jpg) · Fyrtaarn · CC BY-SA 3.0 · 2022 |
+| Kirchweg 23 (Hüttlingen) | Schloss ([Q29883079](https://www.wikidata.org/wiki/Q29883079)) | putz, Wand #f4f4f2, Läden #6fa3c8 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_H%C3%BCttlingen_P1020424.jpg) · Lokolia · CC BY-SA 4.0 · 2017 |
+| Chemin d'Arpette 9 (Champex) | relais d'Arpette ([Q124915492](https://www.wikidata.org/wiki/Q124915492)) | holz_dunkel, Wand #3e3028, Läden #c8963e, Sockel #e6e5e2 | [Foto](https://commons.wikimedia.org/wiki/File:Relais_d%27Arpette.jpg) · Rémih · CC BY-SA 4.0 · 2023 |
+| Dornhaus 2 (Diesbach GL) | Thomas-Legler-Haus ([Q27481317](https://www.wikidata.org/wiki/Q27481317)) | holz_dunkel, Wand #7a6450, Läden #b06656 | [Foto](https://commons.wikimedia.org/wiki/File:2023-Haetzingen-Thomas-Legler-Haus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 22 (Diesbach GL) | Dorfschulhaus ([Q29784382](https://www.wikidata.org/wiki/Q29784382)) | putz, Wand #ebe8e0, Läden #4a6e38, Sockel #8c8c88 | [Foto](https://commons.wikimedia.org/wiki/File:2023-Luchsingen-Altes-Schulhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2023 |
+| Sperbersholzstrasse 3 (Hugelshofen) | Bauernhaus ([Q29883115](https://www.wikidata.org/wiki/Q29883115)) | riegel_dunkel, Wand #eceeec, Läden #4a6e7c | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_mit_Scheune_in_Hugelshofen,_Sperbersholzstrasse_3-3a.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Burgstrasse 20 (Häuslenen) | Bauernhaus ([Q29882343](https://www.wikidata.org/wiki/Q29882343)) | putz, Wand #efece3, Läden #3f7a6e | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%A4uslenen,_Burgstrasse_20.jpg) · Plutowiki · CC0 · 2020 |
+| Monlési 1 (Les Sagnettes) | Landhaus Monlési ([Q29523394](https://www.wikidata.org/wiki/Q29523394)) | romand, Wand #f2f1ec, Läden #4a96c8 | [Foto](https://commons.wikimedia.org/wiki/File:Boveresse,_ferme_du_Monl%C3%A9si_(Nr_1201)_1.JPG) · Elleka · CC BY-SA 3.0 · 2011 |
+| Dorfstrasse 24 (Rüti) | Spielhof ([Q29784423](https://www.wikidata.org/wiki/Q29784423)) | putz, Wand #d6cebf, Läden #5a7d4a, Sockel #a29f97 | [Foto](https://commons.wikimedia.org/wiki/File:Spielhof,_R%C3%BCti_GL_20230911-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Achern 5 (Luchsingen) | Villa Halunenstein mit östlichem Nebengebäude ([Q29784488](https://www.wikidata.org/wiki/Q29784488)) | gruenderzeit, Wand #e4a48a | [Foto](https://commons.wikimedia.org/wiki/File:2023-Luchsingen-Villa-Halunenstein.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2023 |
+| Tänikon 1 (Ettenhausen TG) | Agrotechnorama ([Q27037504](https://www.wikidata.org/wiki/Q27037504)) | putz, Wand #ecdfbc | [Foto](https://commons.wikimedia.org/wiki/File:Agrotechnorama_T%C3%A4nikon.jpg) · Plutowiki · CC0 · 2020 |
+| Dorfstrasse 14 (Aawangen) | Bauernhaus Spruchhaus ([Q29882349](https://www.wikidata.org/wiki/Q29882349)) | riegel_dunkel, Wand #f0eeea, Läden #7d7a58 | [Foto](https://commons.wikimedia.org/wiki/File:Spruchhaus_Aawangen_Wohnhaus_mit_Fachwerkscheune.jpg) · Lokolia · CC BY-SA 4.0 · 2019 |
+| Route des Alpes 25 (Les Rasses) | Grand Hôtel des Rasses ([Q111875225](https://www.wikidata.org/wiki/Q111875225)) | hotel, Wand #dccfb8, Läden #b4875c | [Foto](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_ouest_du_Grand_H%C3%B4tel_des_Rasses.jpg) · Pmau · CC BY-SA 4.0 · 2014 |
+| Allmeindstrasse 58 (Engi) | Villa Bergen ([Q29784444](https://www.wikidata.org/wiki/Q29784444)) | gruenderzeit, Wand #f2f2ee | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Bergen.JPG) · Jean-Pierre Hauser · CC BY-SA 3.0 · 2014 |
+| Kirchstrasse 2 (Berg) (Berg) | Ehemaliges Gasthaus Zum Adler ([Q29882551](https://www.wikidata.org/wiki/Q29882551)) | putz, Wand #f0f1f0, Läden #3b4650 | [Foto](https://commons.wikimedia.org/wiki/File:Berg_TG_Haus_zum_Adler.JPG) · JoachimKohler-HB · CC BY-SA 3.0 · 2012 |
+| Hauptstrasse 34 (Birwinken) | Bauernhaus ([Q29882577](https://www.wikidata.org/wiki/Q29882577)) | riegel_dunkel, Wand #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:BirwinknHauptstr34.jpg) · Pingelig · CC BY-SA 3.0 · 2014 |
+| Aeberliswaldstrasse 17 (Sternenberg) | Bauernhaus ([Q29932479](https://www.wikidata.org/wiki/Q29932479)) | holz_dunkel, Wand #5a4535, Läden #b0703f, Sockel #eeeeea | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_DSC2393.jpg) · Ponte1112 · CC BY-SA 3.0 · 2014 |
+| Laret 2 (Lavin) | Haus Paravicini ([Q29785263](https://www.wikidata.org/wiki/Q29785263)) | bemalt, Wand #e4e2dc, Läden #3b2f2a | [Foto](https://commons.wikimedia.org/wiki/File:Lavin_Sur_Punt_46.jpg) · Paebi · CC BY-SA 4.0 · 2017 |
+| Route des Croux des Raves 16 (La Sage) | Grand-Hôtel de la Sage ([Q29892042](https://www.wikidata.org/wiki/Q29892042)) | hotel, Wand #f2f0ee, Läden #7f9cc4 | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_La_Sage_2.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Via Dante Alighieri 3b (Chiasso) | Cinema Teatro Chiasso ([Q56876664](https://www.wikidata.org/wiki/Q56876664)) | kalkstein, Wand #d6cdbd | [Foto](https://commons.wikimedia.org/wiki/File:Chiasso_-_teatro.JPG) · Arbalete · CC BY-SA 4.0 · 2014 |
+| Bernstrasse 94g (Englisberg) | Speicher und Ofenhäuser ([Q29676281](https://www.wikidata.org/wiki/Q29676281)) | holz_dunkel, Wand #75674f | [Foto](https://commons.wikimedia.org/wiki/File:Englisberg_Speicher_Nr.4_(2).jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Hinterhausstrasse 1 (Rüfenacht) | Ehemaliges Jagdschlösschen ([Q29676528](https://www.wikidata.org/wiki/Q29676528)) | riegel_dunkel, Wand #eeede8 | [Foto](https://commons.wikimedia.org/wiki/File:R%C3%BCfenacht,_Schl%C3%B6ssli_(2).jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Stationsstrasse 12 (Worb) | Bahnhof Worb SBB ([Q31454500](https://www.wikidata.org/wiki/Q31454500)) | putz, Wand #d4cabb, Läden #3c5048 | [Foto](https://commons.wikimedia.org/wiki/File:Worb_SBB_041216.jpg) · NAC · CC BY-SA 4.0 · 2016 |
+| Via Chasuras 13 (Tschierv) | Tramèr Haus ([Q29785238](https://www.wikidata.org/wiki/Q29785238)) | bemalt, Wand #eeede8 | [Foto](https://commons.wikimedia.org/wiki/File:Front_view_tramer2.JPG) · Senn.andreas · CC BY-SA 3.0 · 2014 |
+| Rue du Château 19 (Peseux) | Schloss ([Q29786042](https://www.wikidata.org/wiki/Q29786042)) | romand, Wand #e6dccb | [Foto](https://commons.wikimedia.org/wiki/File:2024-Peseux-Schloss.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Eidbergstrasse 75 (Winterthur-Seen) | Transformatorenstation Eidbergstrasse 75.1 ([Q123309813](https://www.wikidata.org/wiki/Q123309813)) | putz, Wand #cfc3a8 | [Foto](https://commons.wikimedia.org/wiki/File:Trafostation-Eidberg-2018-2.jpg) · Seenpferd · CC BY-SA 4.0 · 2018 |
+| Mühletalstrasse 28 (Tägertschi) | Alte Oele ([Q29673572](https://www.wikidata.org/wiki/Q29673572)) | holz_dunkel, Wand #563c2c, Läden #9a6b3e | [Foto](https://commons.wikimedia.org/wiki/File:Muensingen_Oele-1.jpg) · WillYs Fotowerkstatt · CC BY-SA 3.0 · 2010 |
+| Schloss-Strasse 44a (OberdiessbachGerman) | Torturm ([Q118305595](https://www.wikidata.org/wiki/Q118305595)) | putz, Wand #ebe3d7 | [Foto](https://commons.wikimedia.org/wiki/File:2023-Oberdiessbach-Torturm.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2023 |
+| A Piantürin 5 (Cadenazzo) | Haus Caccia ([Q111144402](https://www.wikidata.org/wiki/Q111144402)) | modern, Wand #cbc4b4 | [Foto](https://commons.wikimedia.org/wiki/File:Cadenazzo,_Casa_Caccia_(arch._Mario_Botta_1970-71)_-_panoramio.jpg) · Wojciech Kaczura Arc… · CC BY-SA 3.0 · 2014 |
+| Känelthal 58 (Oberthal) | Schule Oberthal ([Q1417522](https://www.wikidata.org/wiki/Q1417522)) | putz, Wand #8c7547, Sockel #cdc1a3 | [Foto](https://commons.wikimedia.org/wiki/File:Schulhaus-Oberthal-Winter-2012.jpg) · SchuleOberthal · CC BY-SA 3.0 · 2012 |
+| Chemin du Pied du Mont 1 (Riddes) | La Vidondée ([Q29892428](https://www.wikidata.org/wiki/Q29892428)) | putz, Wand #e8dcc0 | [Foto](https://commons.wikimedia.org/wiki/File:La_Vidond%C3%A9e_2013-10-23_09-35-25.jpg) · deamn · CC BY-SA 3.0 · 2013 |
+| Wuhlstrasse 110 (Utzigen) | Schloss Utzigen ([Q29676175](https://www.wikidata.org/wiki/Q29676175)) | putz, Wand #ecece8 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Utzigen.jpg) · Ginkgo2g · CC BY-SA 3.0 · 2012 |
+| Ober Brandösch 146 (Trub) | Bauernhaus Ober-Brandösch ([Q19362730](https://www.wikidata.org/wiki/Q19362730)) | holz_dunkel, Wand #7d5b40 | [Foto](https://commons.wikimedia.org/wiki/File:Trub_Bauernhaus_Brandoesch_Frontteil.jpg) · WillYs Fotowerkstatt · CC BY-SA 3.0 · 2012 |
+| Trachselwaldstrasse 46 (Grünenmatt) | Altes Primarschulhaus (1802) ([Q124917560](https://www.wikidata.org/wiki/Q124917560)) | holz_dunkel, Wand #7f5244, Läden #3f444c, Sockel #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Geburtshaus_von_Robert_Stuker_in_L%C3%BCtzelfl%C3%BCh-Gr%C3%BCnenmatt.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Saanebrücke 1 (Laupen) | Ehemaliges Zollhaus (1743–1745) ([Q130688191](https://www.wikidata.org/wiki/Q130688191)) | putz, Wand #ebebe7 | [Foto](https://commons.wikimedia.org/wiki/File:2012-04-26_Sense-Sarino_(Foto_Dietrich_Michael_Weidmann)_138.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Bodengässli 2 (Biberen) | Ehemaliger Wohn- oder Mühlestock (18./19. Jh.) ([Q140329278](https://www.wikidata.org/wiki/Q140329278)) | riegel_dunkel, Wand #eeeeea, Läden #7a9070, Sockel #b3ada2 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnstock_Bodeng%C3%A4ssli_2_Biberen.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Kalchmatt 23 (Zollbrück) | Herrenbauernhaus ([Q19362643](https://www.wikidata.org/wiki/Q19362643)) | riegel_dunkel, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Lauperswil_Herrenbauernhaus.jpg) · Ginkgo · CC BY 3.0 · 2011 |
+| Illiswilstrasse 40b (Wohlen b. Bern) | Speicher (1778) ([Q29676471](https://www.wikidata.org/wiki/Q29676471)) | holz_dunkel, Wand #6e5d50 | [Foto](https://commons.wikimedia.org/wiki/File:Illiswil,_Speicher_Nr.40_(1).jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Route de Chamoson 11 (Leytron) | Rossier-Haus ([Q29892265](https://www.wikidata.org/wiki/Q29892265)) | putz, Wand #f2f0ea | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Rossier_Leytron.JPG) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Rue du Pissieu 1 (Botyre (Ayent)) | Bemaltes Haus ([Q29891877](https://www.wikidata.org/wiki/Q29891877)) | bemalt, Wand #e6e2d8 | [Foto](https://commons.wikimedia.org/wiki/File:Maison_peinte,_Botyre.jpg) · Vaquins · CC BY-SA 3.0 · 2014 |
+| Rue de Périget 14 (Grimisuat) | Pfarrhaus (altes Schloss) mit Speicher ([Q29892194](https://www.wikidata.org/wiki/Q29892194)) | stein, Wand #c2b8a6 | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Grimisuat.jpg) · Albins · CC BY-SA 3.0 · 2013 |
+| Casti 43 (Vella) | Schloss de Mont ([Q2244350](https://www.wikidata.org/wiki/Q2244350)) | putz, Wand #ebece6, Läden #5e6e58 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Demont2.JPG) · Adrian Michael · CC BY-SA 3.0 · 2012 |
+| Mulin Sut 9 (Schnaus) | Historische Werkstätte Gebrüder Giger, Pflugschmiede ([Q29784828](https://www.wikidata.org/wiki/Q29784828)) | putz, Wand #e8e5db | [Foto](https://commons.wikimedia.org/wiki/File:Werkst%C3%A4tte_Giger3.JPG) · Adrian Michael · CC BY 3.0 · 2011 |
+| Saffental 3 (Rickenbach LU) | Gemauerter Speicher ([Q29785528](https://www.wikidata.org/wiki/Q29785528)) | putz, Wand #f1f1ee | [Foto](https://commons.wikimedia.org/wiki/File:Gemauerter_Speicher,_Gunzwil_LU_20250402-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2025 |
+| Neueneggstrasse 8 (Wünnewil-Flamatt) | Reihenhäuser Flamatt 1 ([Q130367432](https://www.wikidata.org/wiki/Q130367432)) | modern, Wand #a9a8a3 | [Foto](https://commons.wikimedia.org/wiki/File:Building_Neueneggstrasse_Jun_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Murzelenstrasse 50 (Murzelen) | Wohnstock (1855), heute Wirtshaus "zum Sternen" ([Q125814940](https://www.wikidata.org/wiki/Q125814940)) | riegel_dunkel, Wand #f2f2ec, Läden #c0402e | [Foto](https://commons.wikimedia.org/wiki/File:Wohnstock_Murzelenstrasse_50_Murzelen.jpg) · Uschoen · CC BY 4.0 · 2024 |
+| Bottenwilerstrasse 24 (Wittwil) | Haus ([Q106000884](https://www.wikidata.org/wiki/Q106000884)) | putz, Wand #eeefe9, Läden #9fb2ae, Sockel #bfb28a | [Foto](https://commons.wikimedia.org/wiki/File:Staffelbach_Wittwil1_Haus_135.jpg) · Ralph Reichelt · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 41a (Golaten) | Ofenhaus (1797) ([Q136419494](https://www.wikidata.org/wiki/Q136419494)) | putz, Wand #ebe3cf | [Foto](https://commons.wikimedia.org/wiki/File:2015-Golaten-Ofenhaus.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2015 |
+| Rue du Château 13a (Saint-Léonard) | Altes Pfarrhaus ([Q29892458](https://www.wikidata.org/wiki/Q29892458)) | putz, Wand #ecebe8, Sockel #d6b4a6 | [Foto](https://commons.wikimedia.org/wiki/File:Altes_Pfarrhaus_2013-09-18_20-12-53.jpg) · vaquins · CC BY-SA 3.0 · 2013 |
+| Rue du Château 1 (Saint-Léonard) | Haus Sonvillaz ([Q29892461](https://www.wikidata.org/wiki/Q29892461)) | putz, Wand #e2e0db | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Zen-Ruffinen_2013-09-18_20-16-18.jpg) · vaquins · CC BY-SA 3.0 · 2013 |
+| Vicolo Tamaro 7 (Magadino) | Villa Ghisler ([Q29527215](https://www.wikidata.org/wiki/Q29527215)) | mediterran, Wand #f0e6c8, Läden #24493c | [Foto](https://commons.wikimedia.org/wiki/File:Ghisler_Magadino_1151.JPG) · Cassinam · CC BY-SA 3.0 · 2014 |
+| Rengglochstrasse 2 (Obernau) | Stampfeli ([Q29785606](https://www.wikidata.org/wiki/Q29785606)) | holz_dunkel, Wand #6e4e3e, Läden #d6cbb3, Sockel #e6dcc6 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Kriens-Obernau-Stampfeli.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Kesslergasse 2 (Lüterkofen) | Ehemaliges Bauernhaus ([Q29880995](https://www.wikidata.org/wiki/Q29880995)) | riegel_dunkel, Wand #f1f1ee | [Foto](https://commons.wikimedia.org/wiki/File:2017-Lueterkofen-Gemeindeverwaltung.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Vicolo Castello 2 (Brione (Verzasca)) | Schloss Marcacci ([Q29884114](https://www.wikidata.org/wiki/Q29884114)) | mediterran, Wand #d9cdb2, Läden #5a3e2e | [Foto](https://commons.wikimedia.org/wiki/File:Brione._Castello_dei_Marcacci._2019-06-23_16-01-46.jpg) · Shesmax · CC BY-SA 4.0 · 2019 |
+| Nidfluh 309 (Därstetten) | Bauernhaus Nidfluh ([Q19362557](https://www.wikidata.org/wiki/Q19362557)) | holz_dunkel, Wand #8a5034, Sockel #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Daerstetten_Bauernhaus_Nidleflueh_309.jpg) · WillYs Fotowerkstatt · CC BY-SA 3.0 · 2014 |
+| La Golée 2 (Sorvilier) | Schulhaus und ehemaliges Gemeindehaus (um 1840) ([Q125474138](https://www.wikidata.org/wiki/Q125474138)) | romand, Wand #f2f1ec | [Foto](https://commons.wikimedia.org/wiki/File:2017-Sorvilier-Ecole.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Spitzböhl 464 (Hundwil) | Wohnhaus ([Q29650610](https://www.wikidata.org/wiki/Q29650610)) | schindel, Wand #d8d1c4, Läden #8c2433, Sockel #efeff0 | [Foto](https://commons.wikimedia.org/wiki/File:Hohnhaus_Spitzb%C3%B6hl_Hundwil_P1031078.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Schweizersholzstrasse 32 (Schweizersholz) | Bauernhaus ([Q29882583](https://www.wikidata.org/wiki/Q29882583)) | riegel_dunkel, Wand #eeeeec, Läden #4a5c58 | [Foto](https://commons.wikimedia.org/wiki/File:Schweizerholzstr_32.jpg) · Plutowiki · CC0 · 2020 |
+| Alter Eggstutz 4 (Thierachern) | Pfarrhaus zur reformierten Kirche ([Q116921115](https://www.wikidata.org/wiki/Q116921115)) | putz, Wand #efefec, Läden #6f7c86 | [Foto](https://commons.wikimedia.org/wiki/File:Thierachern_Kirche_02.jpg) · Ginkgo2g · CC BY-SA 4.0 · 2015 |
+| Moosweg 2 (Uetendorf) | Zehntenhaus (1748/49) ([Q125629941](https://www.wikidata.org/wiki/Q125629941)) | riegel_dunkel, Wand #f0ede6, Läden #3d5856 | [Foto](https://commons.wikimedia.org/wiki/File:LK-2021-Uetendorf-Zehntenscheune.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2021 |
+| Dorfstrasse 1 (Meienried) (Meienried) | Bauernhaus (17./18. Jh.) ([Q124996592](https://www.wikidata.org/wiki/Q124996592)) | putz, Wand #f0efea, Läden #9a948a | [Foto](https://commons.wikimedia.org/wiki/File:Schneider_Geburtshaus_Meienried_03_11.jpg) · Хрюша · CC BY-SA 3.0 · 2011 |
+| Schattenhalb 1 (Saxeten) | Sägemühle (1865) ([Q125413856](https://www.wikidata.org/wiki/Q125413856)) | holz_dunkel, Wand #6c695e, Sockel #aeab98 | [Foto](https://commons.wikimedia.org/wiki/File:Saxeten_-_S%C3%A4gem%C3%BChle_04.jpg) · Hadi · CC0 · 2020 |
+| Am Quai 1 (Bönigen) | Hotel Oberländerhof ([Q112960898](https://www.wikidata.org/wiki/Q112960898)) | hotel, Wand #f0e2c4 | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%B6nigen_BE_-_Hotel_Oberl%C3%A4nderhof_(2014)_(cropped).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Attisholzstrasse 3 (Riedholz) | Bad Attisholz ([Q29881184](https://www.wikidata.org/wiki/Q29881184)) | putz, Wand #eff0ec, Läden #2f5d58 | [Foto](https://commons.wikimedia.org/wiki/File:Attisholz04.jpg) · Gestumblindi · CC BY 3.0 · 2012 |
+| Le Prieuré 3 (Perroy) | Ehemaliges Priorat ([Q29891421](https://www.wikidata.org/wiki/Q29891421)) | romand, Wand #f2f0e3, Läden #7f8d93 | [Foto](https://commons.wikimedia.org/wiki/File:Perroy,_Ancien_Prieur%C3%A9.jpg) · Leemburg-CH · CC BY-SA 4.0 · 2014 |
+| Harderkulm 3 (Unterseen) | Bergrestaurant Harder Kulm ([Q135291777](https://www.wikidata.org/wiki/Q135291777)) | hotel, Wand #ece9e2 | [Foto](https://commons.wikimedia.org/wiki/File:Harder_Kulm_Unterseen_(2).jpg) · Gzzz · CC BY-SA 4.0 · 2020 |
+| Chemin des Moulins 4 (St-George) | Sägewerk und ehemalige Mühle ([Q3325661](https://www.wikidata.org/wiki/Q3325661)) | scheune, Wand #73685e, Sockel #d9d8d2 | [Foto](https://commons.wikimedia.org/wiki/File:Saint-George,_scierie_et_ancien_moulin.jpg) · Odrade123 · CC BY-SA 3.0 · 2011 |
+| Mühlestrasse 1 (Lauenen) | Ehemaliges Bauernhaus mit Mühle ([Q19362642](https://www.wikidata.org/wiki/Q19362642)) | holz_dunkel, Wand #6e4030, Läden #4f5d6e, Sockel #ebebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Alte_M%C3%BChle_Lauenen.JPG) · Patrick Theiler · CC BY-SA 3.0 · 2014 |
+| Gsteigstrasse 1 (Gsteig bei Gstaad) | Gasthof Bären ([Q29652115](https://www.wikidata.org/wiki/Q29652115)) | holz_dunkel, Wand #4e3529, Läden #3f6a3c, Sockel #efefec | [Foto](https://commons.wikimedia.org/wiki/File:Gasthof_B%C3%A4ren_Gsteig_b_Gstaad_Sep_2014.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2014 |
+| Route de Champ-du-Moulin 1 (Champ-du-Moulin) | Hôtel de la Truite und Festsaal ([Q29785880](https://www.wikidata.org/wiki/Q29785880)) | hotel, Wand #f2f1ec | [Foto](https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_la_Truite,_Champ-du-Moulin_NE_20220823-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Champ-du-Moulin-Dessous 10 (Champ-du-Moulin) | Haus Rousseau ([Q29786046](https://www.wikidata.org/wiki/Q29786046)) | romand, Wand #ecebe6, Läden #5e2e2a | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Rousseau_Champ-du-Moulin-Dessous_(Brot-Dessous).jpg) · Stefanbucher95 · CC BY-SA 3.0 · 2013 |
+| Wangenstrasse 8 (Röthenbach Herzogenbuchsee) | Bauernhaus (1812) ([Q124637650](https://www.wikidata.org/wiki/Q124637650)) | riegel_dunkel, Wand #e8e2d4, Läden #4f7a5a | [Foto](https://commons.wikimedia.org/wiki/File:2011-11-30-Mezlando_(Foto_Dietrich_Michael_Weidmann)_076.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Rue de la Gare 4 (Saint-Aubin-Sauges) | Villa Pernod ([Q29786050](https://www.wikidata.org/wiki/Q29786050)) | kalkstein, Wand #d9b06c, Läden #e4e2dc | [Foto](https://commons.wikimedia.org/wiki/File:2021-St-Aubin-Sauges-Villa-Pernod.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2021 |
+| Lankstrasse 6 (Gonten) | Haus Mülpis, Karl Brülisauer ([Q29650350](https://www.wikidata.org/wiki/Q29650350)) | schindel, Wand #8a5537, Sockel #ebe6de | [Foto](https://commons.wikimedia.org/wiki/File:Haus_M%C3%BClpis_Gonten_P1030885.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Erdhausen 22 (Neukirch) | Bohlenständerhaus ([Q29525843](https://www.wikidata.org/wiki/Q29525843)) | holz_dunkel, Wand #5e4d40 | [Foto](https://commons.wikimedia.org/wiki/File:Bohlenst%C3%A4nderhaus_Erdhausen_22_in_Egnach.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Gschwantenmad 377 (Schattenhalb) | Käsespeicher ([Q113130966](https://www.wikidata.org/wiki/Q113130966)) | holz_dunkel, Wand #858479 | [Foto](https://commons.wikimedia.org/wiki/File:Gschwantenmad_Speicher_1717.jpg) · Paebi · CC BY-SA 4.0 · 2018 |
+| Eppishauserstrasse 8 (Buchackern) | Bauernhaus ([Q29882762](https://www.wikidata.org/wiki/Q29882762)) | riegel_dunkel, Wand #f0efea, Läden #3e6e4e | [Foto](https://commons.wikimedia.org/wiki/File:Buchackern_Eppishauserstrasse_8.jpg) · Plutowiki · CC0 · 2020 |
+| Buchrainstrasse 24 (Solothurn) | Steinerhof ([Q29880585](https://www.wikidata.org/wiki/Q29880585)) | putz, Wand #e8e8e4, Läden #3d5a50 | [Foto](https://commons.wikimedia.org/wiki/File:Steinerhof_Biberist.jpg) · Lu-xin · CC BY-SA 4.0 · 2021 |
+| Rue Jean-Labran 4 (Chézard-St-Martin) | Bauernhaus (1636) ([Q29523351](https://www.wikidata.org/wiki/Q29523351)) | romand, Wand #eeede9 | [Foto](https://commons.wikimedia.org/wiki/File:2024-Chezard-St-Martin-Bauernhof-4.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Rue Jean-Labran 6 (Chézard-St-Martin) | Bauernhaus (1770-80) ([Q29523355](https://www.wikidata.org/wiki/Q29523355)) | romand, Wand #edece6, Läden #b4b8bc | [Foto](https://commons.wikimedia.org/wiki/File:2024-Chezard-St-Martin-Bauernhof-6.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Götighoferstrasse 1 (Riedt b. Erlen) | Ehemaliger Kornspeicher der Alten Mühle ([Q29882766](https://www.wikidata.org/wiki/Q29882766)) | riegel_dunkel, Wand #ecebe2, Läden #a39680, Sockel #ab9d7d | [Foto](https://commons.wikimedia.org/wiki/File:RiedtKornspeicher.jpg) · Pingelig · CC0 · 2018 |
+| Rue de la Gare 3 (Les Bois) | Bahnhof Les Bois ([Q33438171](https://www.wikidata.org/wiki/Q33438171)) | putz, Wand #ece6da, Läden #65432b, Sockel #d2bf9c | [Foto](https://commons.wikimedia.org/wiki/File:2016-Les-Bois-Gare.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2016 |
+| Dorfstrasse 13 (Freidorf TG) | Schloss Freihof ([Q29883256](https://www.wikidata.org/wiki/Q29883256)) | putz, Wand #ecebe7, Läden #6e2a30 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Freidorf.jpg) · Plutowiki · CC0 · 2020 |
+| Vasarauls 52 (Brinzauls) | Grosses Haus ([Q29479667](https://www.wikidata.org/wiki/Q29479667)) | putz, Wand #d3c6ab | [Foto](https://commons.wikimedia.org/wiki/File:Brienz-Brinzauls,_Weiler_Vazerol,_Grosses_Haus_(2).jpg) · Beat Ruest · CC BY 4.0 · 2026 |
+| Oberwilerstrasse 2 (Gerlikon) (Gerlikon) | Ehemalige Wirtschaft Zur Eintracht ([Q29882864](https://www.wikidata.org/wiki/Q29882864)) | putz, Wand #eeeeea, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:GE0020_DSC01422.jpg) · Dspguru · CC BY-SA 4.0 · 2018 |
+| Henzischwand 8a (Mamishaus) | Speicher Henzischwand ([Q19362702](https://www.wikidata.org/wiki/Q19362702)) | holz_dunkel, Wand #77736a | [Foto](https://commons.wikimedia.org/wiki/File:Speicher_Henzischwand_298a_DSC05450.jpg) · Krol:k · CC BY-SA 3.0 · 2011 |
+| Mülistrasse 4 (St. Urban) | Pfarrhaus mit Zehntscheune ([Q29522472](https://www.wikidata.org/wiki/Q29522472)) | putz, Wand #ebe7e1, Läden #b23a34 | [Foto](https://commons.wikimedia.org/wiki/File:Pfaffnau-Pfarrhaus-2.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2011 |
+| Dorfstrasse 5 (Attiswil) (Attiswil) | Ofenhausspeicher / Dorfmuseum ([Q113612956](https://www.wikidata.org/wiki/Q113612956)) | putz, Wand #b0655d | [Foto](https://commons.wikimedia.org/wiki/File:Attiswil6.jpg) · Gestumblindi · CC0 · 2011 |
+| Weiern-Trottenstrasse 11 (Wittenwil) | Bauernhaus / Ehemalige Wirtschaft Zum Tannenbaum ([Q29882346](https://www.wikidata.org/wiki/Q29882346)) | putz, Wand #d9d6cb | [Foto](https://commons.wikimedia.org/wiki/File:Weiern_Wirtschaft_Zum_Tannenbaum.jpg) · Plutowiki · CC0 · 2020 |
+| Wängistrasse 14 (Wittenwil) | Schloss ([Q29882355](https://www.wikidata.org/wiki/Q29882355)) | putz, Wand #f1f1ee, Läden #2e3a34 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Wittenwil.jpg) · Plutowiki · CC0 · 2020 |
+| Impasse de la Ville 5 (Corbières) | Schloss Corbières ([Q4848470](https://www.wikidata.org/wiki/Q4848470)) | putz, Wand #efeee9 | [Foto](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Corbi%C3%A8res.jpg) · Christian David · CC BY-SA 4.0 · 2024 |
+| Lindenholz 193 (Leimiswil) | Bahnhof Lindenholz ([Q33509579](https://www.wikidata.org/wiki/Q33509579)) | putz, Wand #ece5da, Läden #3c6e3a | [Foto](https://commons.wikimedia.org/wiki/File:LindenholzBhf2.jpg) · Chris ALC · CC BY-SA 3.0 · 2012 |
+| Route de l'Eglise 47 (Hauteville) | Bauernhaus Schorderet ([Q29479183](https://www.wikidata.org/wiki/Q29479183)) | holz_dunkel, Wand #706058 | [Foto](https://commons.wikimedia.org/wiki/File:Rte_%C3%89glise_47_Hauteville_Jul_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Schlossstrasse 14 (Ueberstorf) | Schloss Englisberg ([Q29698530](https://www.wikidata.org/wiki/Q29698530)) | putz, Wand #eae7da, Läden #a8d8d2 | [Foto](https://commons.wikimedia.org/wiki/File:Schloss_Englisberg_Ueberstorf_01.jpg) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Brittnauerstrasse 55 (Strengelbach) | Haus Nr. 14 ([Q29580823](https://www.wikidata.org/wiki/Q29580823)) | putz, Wand #f0efea, Läden #857c70 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Strengelbach-Haus-Kunz.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Bernstrasse 27 (Alchenflüh) | Alte Mühle ([Q29674707](https://www.wikidata.org/wiki/Q29674707)) | putz, Wand #ebe8df, Sockel #b8ae94 | [Foto](https://commons.wikimedia.org/wiki/File:Alchenfl%C3%BCh,_Alte_M%C3%BChle,_Westseite.jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Bernstrasse 17 (Alchenflüh) | Gasthof Bären ([Q29674722](https://www.wikidata.org/wiki/Q29674722)) | putz, Wand #cbc6b3 | [Foto](https://commons.wikimedia.org/wiki/File:Alchenfl%C3%BCh,_Gasthof_B%C3%A4ren,_diagonal.jpg) · Ginkgo2g · CC BY-SA 3.0 · 2013 |
+| Iffwilstrasse 1 (Zuzwil BE) | Ehemalige Käserei (1927) ([Q114572182](https://www.wikidata.org/wiki/Q114572182)) | putz, Wand #e6e1d4, Läden #2c5e34 | [Foto](https://commons.wikimedia.org/wiki/File:2011-11-11-Mezlando_(Foto_Dietrich_Michael_Weidmann)_081.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Jegenstorfstrasse 2 (Zuzwil BE) | Alte Käserei (um 1850) ([Q114572588](https://www.wikidata.org/wiki/Q114572588)) | riegel_dunkel, Wand #e8e7e2, Läden #23392e, Sockel #a39f86 | [Foto](https://commons.wikimedia.org/wiki/File:2011-11-11-Mezlando_(Foto_Dietrich_Michael_Weidmann)_080.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Dorf 8 (Iffwil) (Iffwil) | Ehemalige Käserei (1926) ([Q124660714](https://www.wikidata.org/wiki/Q124660714)) | putz, Wand #ebe9e1, Läden #2b5a55 | [Foto](https://commons.wikimedia.org/wiki/File:2011-11-11-Mezlando_(Foto_Dietrich_Michael_Weidmann)_109.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2011 |
+| Strücki 41 (Iffwil) | Bauernhaus (1707) ([Q141138291](https://www.wikidata.org/wiki/Q141138291)) | riegel_dunkel, Wand #e4dfc8, Läden #2a5a5a | [Foto](https://commons.wikimedia.org/wiki/File:2017-Iffwil-Bauernhof-2.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Dorfstrasse 7b (Scheunen) | Speicher (1619) ([Q137394960](https://www.wikidata.org/wiki/Q137394960)) | holz_dunkel, Wand #6b6259 | [Foto](https://commons.wikimedia.org/wiki/File:Speicher_Dorfstrasse_7b_Scheunen.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Bittwilstrasse 17 (Scheunen) | Speicher (1740) ([Q137394961](https://www.wikidata.org/wiki/Q137394961)) | holz_dunkel, Wand #9e9a92 | [Foto](https://commons.wikimedia.org/wiki/File:Speicher_Bittwilstrasse_17_Scheunen.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Oberriedstrasse 72 (Lenk im Simmental) | Jägerhaus ([Q124570241](https://www.wikidata.org/wiki/Q124570241)) | holz_dunkel, Wand #6a4428 | [Foto](https://commons.wikimedia.org/wiki/File:Lenk,_Oberried_793.jpg) · Rudolf H. Boettcher · CC BY-SA 4.0 · 2021 |
+| Staalenhof 2 (Langendorf) | Landsitz Staalenhof ([Q29880913](https://www.wikidata.org/wiki/Q29880913)) | putz, Wand #e2ddcc, Läden #b23a3e | [Foto](https://commons.wikimedia.org/wiki/File:Staalenhof-2.jpg) · Gestumblindi · CC0 · 2010 |
+| Chemin de l'Eglise 1 (Dombresson) | Pfarrhaus ([Q29786063](https://www.wikidata.org/wiki/Q29786063)) | putz, Wand #e6dccb, Läden #4a3a30 | [Foto](https://commons.wikimedia.org/wiki/File:2024-Dombresson-Cure.jpg) · Roland Zumbuehl · CC BY 4.0 · 2024 |
+| Route des Ages 9 (Torny-le-Grand) | Schloss Diesbach ([Q5244338](https://www.wikidata.org/wiki/Q5244338)) | putz, Wand #f0efea, Läden #5f8c6c | [Foto](https://commons.wikimedia.org/wiki/File:De_Diesbach_Torny-Le-Grand_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 68 (Bottenwil) (Bottenwil) | Gasthof zum Bären ([Q29575762](https://www.wikidata.org/wiki/Q29575762)) | riegel_dunkel, Wand #ecebe4 | [Foto](https://commons.wikimedia.org/wiki/File:Bottenwil_B%C3%A4ren1.jpg) · Ralph Reichelt · CC BY-SA 4.0 · 2019 |
+| Place du Régent 1 (Lignières) | Gemeindehaus ([Q29785987](https://www.wikidata.org/wiki/Q29785987)) | putz, Wand #f4f3e8, Läden #5b93bf | [Foto](https://commons.wikimedia.org/wiki/File:KGS-Nr_4034.JPG) · Sinenomine2 · CC BY-SA 3.0 · 2013 |
+| Mühleweg 19 (Staffelbach) | Ehemalige Mühle ([Q29580800](https://www.wikidata.org/wiki/Q29580800)) | putz, Wand #e0ded6 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChle_Staffelbach_2016-11-19-a.jpg) · Ark001 · CC BY-SA 4.0 · 2016 |
+| Bühl 14 (Staffelbach) | Haus ([Q29580816](https://www.wikidata.org/wiki/Q29580816)) | putz, Wand #efe6cc, Läden #8e2228 | [Foto](https://commons.wikimedia.org/wiki/File:Staffelbach_Haus_B%C3%BChl1_53.jpg) · Ralph Reichelt · CC BY-SA 4.0 · 2019 |
+| La Bosse 38 (Le Bémont) | Bauernhaus ([Q29521874](https://www.wikidata.org/wiki/Q29521874)) | romand, Wand #bba07c | [Foto](https://commons.wikimedia.org/wiki/File:Le_B%C3%A9mont_Ferme.jpg) · T.viville · CC BY-SA 3.0 · 2011 |
+| Kirchstrasse 3 (Dagmersellen) | Pfarrhaus der katholischen Kirche St. Laurentius ([Q29785537](https://www.wikidata.org/wiki/Q29785537)) | putz, Wand #f2f1ed, Läden #2e7a33 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Dagmersellen-Pfarrhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Unterdorfstrasse 10 (Waldhäusern) | Fähnrichhaus ([Q29575889](https://www.wikidata.org/wiki/Q29575889)) | putz, Wand #f2f2ee, Läden #3a6e48 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Waldhaeusern-Faehnrichhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Talacher 15 (Uffikon) | Kornspeicher im Dorf ([Q119537877](https://www.wikidata.org/wiki/Q119537877)) | holz_dunkel, Wand #6a4b37 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Dagmersellen-Uffikon-Kornspeicher.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Foppa Lunga 154 (Strada) | Buchdruckmuseum Strada ([Q1662386](https://www.wikidata.org/wiki/Q1662386)) | putz, Wand #efeee8 | [Foto](https://commons.wikimedia.org/wiki/File:Strada_Museum.JPG) · Adrian Michael · CC BY 3.0 · 2012 |
+| Route de Diesse 2 (Lamboing) | Schulhaus (1863) ([Q112066113](https://www.wikidata.org/wiki/Q112066113)) | romand, Wand #d8c99d | [Foto](https://commons.wikimedia.org/wiki/File:Lamboing_Ecole.jpg) · Andreas Faessler · CC BY-SA 4.0 · 2014 |
+| Rue du Centre 17 (Charmey (Gruyère)) | Pfarrhaus ([Q29698677](https://www.wikidata.org/wiki/Q29698677)) | putz, Wand #ebe2d9, Läden #6a4540 | [Foto](https://commons.wikimedia.org/wiki/File:B-Charmey-Cure.jpg) · Roland Zumbuehl · CC BY 3.0 · 2011 |
+| Mülirain 1 (Mülligen) | Ehemalige Mühle ([Q29580141](https://www.wikidata.org/wiki/Q29580141)) | putz, Wand #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Restaurant_M%C3%BCli_M%C3%BClligen_AG.jpg) · Paebi · CC BY-SA 4.0 · 2022 |
+| Plan Strasse 22 (Samnaun-Compatsch) | Talmuseum Chasa Retica ([Q29785025](https://www.wikidata.org/wiki/Q29785025)) | bemalt, Wand #ebeae4, Läden #6a3e2a | [Foto](https://commons.wikimedia.org/wiki/File:Chasa_retica.JPG) · Miriamel · CC BY-SA 3.0 · 2014 |
+| Chemin de Villarsel 83 (Villarsel-sur-Marly) | Bauernhof der Kommende Hospitaliers de Fribourg ([Q29479267](https://www.wikidata.org/wiki/Q29479267)) | putz, Wand #eae9e4, Läden #5e3640 | [Foto](https://commons.wikimedia.org/wiki/File:Commandery_St_Jean_Nov_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Unterschlatt 3 (Schlatt-Haslen) | Unterschlatt, Zithuus, Jos. Peterer ([Q29650384](https://www.wikidata.org/wiki/Q29650384)) | schindel, Wand #5a4232, Sockel #e8e9e6 | [Foto](https://commons.wikimedia.org/wiki/File:Zithuus_Unterschlatt_3_P1031320.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| Via Municipio 1 (Carabbia) | Haus Laurenti ([Q29884325](https://www.wikidata.org/wiki/Q29884325)) | bemalt, Wand #d3c3a0, Läden #b1aa82 | [Foto](https://commons.wikimedia.org/wiki/File:Laurenti_Carabbia_438.jpg) · Cassinam · CC BY-SA 3.0 · 2011 |
+| Unterschlatt 30 (Appenzell Schlatt) | Bauernhaus Ulrichlis ([Q19362425](https://www.wikidata.org/wiki/Q19362425)) | schindel, Wand #a19f99, Sockel #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Haslen_Bauernhaus_Ulrichlis_von_Nord.JPG) · Schofför · CC BY-SA 2.5 ch · 2011 |
+| Weissbadstrasse 104 (Appenzell Steinegg) | Bauernhaus Blumenau ([Q19362424](https://www.wikidata.org/wiki/Q19362424)) | schindel, Wand #a9c8cf | [Foto](https://commons.wikimedia.org/wiki/File:R%C3%BCte_Blumenau_o.JPG) · Schofför · CC BY-SA 2.5 ch · 2011 |
+| Aerbolligen 76a (Auswil) | Bauernhaus (1753) ([Q117314256](https://www.wikidata.org/wiki/Q117314256)) | holz_dunkel, Wand #8a6745 | [Foto](https://commons.wikimedia.org/wiki/File:2012-03-17-Supra_Argovio_(Foto_Dietrich_Michael_Weidmann)_046.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Aerbolligen 79b (Auswil) | Speicher (1846) ([Q136396225](https://www.wikidata.org/wiki/Q136396225)) | holz_dunkel, Wand #7d5e43 | [Foto](https://commons.wikimedia.org/wiki/File:2012-03-17-Supra_Argovio_(Foto_Dietrich_Michael_Weidmann)_033.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Kirchstrasse 1 (Bärschwil) | Pfarrhaus ([Q29880540](https://www.wikidata.org/wiki/Q29880540)) | putz, Wand #e9e4d8, Läden #2f5a55 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus,_Kirchstrasse_1,_B%C3%A4rschwil_SO_20231218-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Schlossgasse 4 (Berg am Irchel) | Schloss Berg am Irchel ([Q101093357](https://www.wikidata.org/wiki/Q101093357)) | stein, Wand #b5aa93 | [Foto](https://commons.wikimedia.org/wiki/File:Traufseite_Schloss_Berg_am_irchel_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 39 (Birrhard) | Gemeindehaus, altes Schulhaus (1827/28) ([Q141022283](https://www.wikidata.org/wiki/Q141022283)) | putz, Wand #e2e2de, Läden #93a4ae | [Foto](https://commons.wikimedia.org/wiki/File:Birrhard_komunuma_domo_019.jpg) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2010 |
+| Weinbergstrasse 34 (Buchs ZH) | Ehemaliger Bahnhof Buchs-Schwenkelberg ([Q135297923](https://www.wikidata.org/wiki/Q135297923)) | holz_hell, Wand #bf8448, Sockel #c7c5bf | [Foto](https://commons.wikimedia.org/wiki/File:Buchs_ZH_alter_Bahnhof_Ostseite.jpg) · Arnd Hennemeyer · CC BY-SA 4.0 · 2016 |
+| Sarmenstorferstrasse 9 (Büttikon) | Kochhaus ([Q19362309](https://www.wikidata.org/wiki/Q19362309)) | holz_dunkel, Wand #7a5640, Sockel #efede8 | [Foto](https://commons.wikimedia.org/wiki/File:Buettikon_Kochhaus.jpg) · Voyager · CC BY-SA 3.0 · 2010 |
+| Route de Villard 2 (Chamby) | Grand Hôtel des Narcisses ([Q18089109](https://www.wikidata.org/wiki/Q18089109)) | hotel, Wand #e5d6a6 | [Foto](https://commons.wikimedia.org/wiki/File:Chamby_Hotel_des_Narcisses_-_01.jpg) · Schönegg · CC BY-SA 3.0 · 2010 |
+| Waffenplatzstrasse 58 (Chur) | Alte Kaserne (Zeughaus 3) ([Q29479680](https://www.wikidata.org/wiki/Q29479680)) | putz, Wand #ebe3c0 | [Foto](https://commons.wikimedia.org/wiki/File:Alte_Kaserne_(Zeughaus_3).jpg) · Sgt. Awesome · CC BY-SA 3.0 · 2011 |
+| Simplonstrasse 60 (Gabi (Simplon)) | Napoleonskaserne in der Gondoschlucht ("Alte Kaserne") ([Q29927571](https://www.wikidata.org/wiki/Q29927571)) | putz, Wand #cfcbc3 | [Foto](https://commons.wikimedia.org/wiki/File:20130818164_Simplon_Dorf_-_Gondo_(Schlucht)_IMG_5182_(cropped)_(cropped).JPG) · Michelangelo16 · CC BY-SA 3.0 · 2013 |
+| Gottfried-Keller-Strasse 8 (Glattfelden) | Klingelehaus (Gottfried-Keller-Zentrum) ([Q29574028](https://www.wikidata.org/wiki/Q29574028)) | riegel, Wand #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Glattfelden_-_Klingelehaus_(Gottfried-Keller-Zentrum),_Gottfried-Keller-Strasse_8_2011-09-15_13-50-24_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Dorf 45a (Gondiswil) | Speicher (1809) ([Q124544511](https://www.wikidata.org/wiki/Q124544511)) | holz_dunkel, Wand #8e7f6d | [Foto](https://commons.wikimedia.org/wiki/File:2012-03-01-Supra_Argovio_(Foto_Dietrich_Michael_Weidmann)_043.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Baselstrasse 6 (Grellingen) | Primarschulhaus ([Q29678259](https://www.wikidata.org/wiki/Q29678259)) | putz, Wand #f1e4d0 | [Foto](https://commons.wikimedia.org/wiki/File:Grellingen_Schulhaus.JPG) · Paebi · CC BY-SA 4.0 · 2014 |
+| Sandgrubenstrasse 1 (Grossdietwil) | Gasthof Löwen ([Q29785564](https://www.wikidata.org/wiki/Q29785564)) | hotel, Wand #dfbd78 | [Foto](https://commons.wikimedia.org/wiki/File:Grossdietwil_gastejo_L%C3%B6wen_170.jpg) · DidiWeidmann · CC BY-SA 3.0 · 2010 |
+| Dorfstrasse 9 (Hermetschwil-Staffeln) | Ehemaliges Gasthaus ([Q19362302](https://www.wikidata.org/wiki/Q19362302)) | putz, Wand #eeeeea, Läden #5d7280 | [Foto](https://commons.wikimedia.org/wiki/File:Hermetschwil-Gasthaus.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2012 |
+| Kreuzgasse 8 (Jenins) | Salishaus ([Q29784835](https://www.wikidata.org/wiki/Q29784835)) | putz, Wand #efe4d6, Läden #9e6b66 | [Foto](https://commons.wikimedia.org/wiki/File:B-Jenins-Salishaus.jpg) · Roland Zumbuehl · CC BY 3.0 · 2010 |
+| Bahnhofstrasse 17 (Killwangen) | Aufnahmegebäude/Güterschuppen Killwangen-Spreitenbach ([Q127713215](https://www.wikidata.org/wiki/Q127713215)) | modern, Wand #cfccc3 | [Foto](https://commons.wikimedia.org/wiki/File:BhfKLW05.JPG) · Bobo11 · CC BY-SA 3.0 · 2010 |
+| Schaffhauserstrasse 3 (Kleinandelfingen) | Wohnhaus Zur Friedau ([Q29574107](https://www.wikidata.org/wiki/Q29574107)) | bemalt, Wand #e8d5ae, Läden #4e7a48 | [Foto](https://commons.wikimedia.org/wiki/File:Kleinandelfingen_-_Wohnhaus_Zur_Friedau,_Schaffhauserstrasse_3_2011-09-17_13-37-18_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Mühlegasse 2 (Künten) | Mühle ([Q19362337](https://www.wikidata.org/wiki/Q19362337)) | riegel_dunkel, Wand #efede6, Läden #3b2b24 | [Foto](https://commons.wikimedia.org/wiki/File:K%C3%BCnten_M%C3%BChlegasse_2.jpg) · Badener · CC BY-SA 3.0 · 2012 |
+| Route du Rosaire 10 (Les Sciernes d’Albeuve) | Präventorium und Rosenkranzkapelle in Les Sciernes d'Albeuve ([Q29695523](https://www.wikidata.org/wiki/Q29695523)) | hotel, Wand #e6e1d2 | [Foto](https://commons.wikimedia.org/wiki/File:B-Albeuve-Preventorium-du-Rosaire-aux-Sciernes.jpg) · Roland Zumbuehl · CC BY 3.0 · 2011 |
+| Hauptstrasse 26 (Mägenwil) (Mägenwil) | Altes Schulhaus (1809) ([Q134089098](https://www.wikidata.org/wiki/Q134089098)) | putz, Wand #c0bdb2, Läden #8a857b | [Foto](https://commons.wikimedia.org/wiki/File:2025-Maegenwil-Altes-Schulhaus.jpg) · Roland Zumbuehl · CC BY 4.0 · 2025 |
+| Schulweg 3 (Mägenwil) | Gemeindehaus (1930) ([Q134089160](https://www.wikidata.org/wiki/Q134089160)) | putz, Wand #efefec, Sockel #a6a5a0 | [Foto](https://commons.wikimedia.org/wiki/File:2025-Maegenwil-Gemeindehaus.jpg) · Roland Zumbuehl · CC BY 4.0 · 2025 |
+| Route du Village 24 (Maracon) | Bauernhof Praz-Derrey ([Q3068892](https://www.wikidata.org/wiki/Q3068892)) | romand, Wand #ddd0b0, Läden #8b9a72 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Praz-Derrey,_Maracon_VD_20220923-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Bergstrasse 2 (Murgenthal) | Haus Moosmatt ([Q29580153](https://www.wikidata.org/wiki/Q29580153)) | putz, Wand #e7e3d7, Läden #b5ae96 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Moosmatt,_Murgenthal_AG_20231120-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Oberkirch 1 (Nunningen) | Pfarrhaus Oberkirch ([Q29881087](https://www.wikidata.org/wiki/Q29881087)) | putz, Wand #ecebe2, Läden #1f4d40 | [Foto](https://commons.wikimedia.org/wiki/File:Nunningen_Pfarrhaus.jpg) · Paebi · CC BY-SA 3.0 · 2011 |
+| Chlupfwiesstrasse 3 (Oberweningen) | Speicher ([Q29932971](https://www.wikidata.org/wiki/Q29932971)) | riegel_dunkel, Wand #efede6 | [Foto](https://commons.wikimedia.org/wiki/File:Speicher,_Z%C3%BCrcher_Unterl%C3%A4nder_Heimatmuseum.JPG) · Pechristener · CC BY-SA 3.0 · 2015 |
+| Kirchgasse 5 (Rohrbach) (Rohrbach) | Pfarrhaus ([Q112342839](https://www.wikidata.org/wiki/Q112342839)) | putz, Wand #e6e3d6, Läden #62a066 | [Foto](https://commons.wikimedia.org/wiki/File:2012-03-01-Supra_Argovio_(Foto_Dietrich_Michael_Weidmann)_248.JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2012 |
+| Dorfstrasse 13y (Schleinikon) | Zythüsli ([Q29933082](https://www.wikidata.org/wiki/Q29933082)) | riegel_dunkel, Wand #f3f1ec | [Foto](https://commons.wikimedia.org/wiki/File:Schleinikon_Zythuesli_088.jpg) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2010 |
+| Seestrasse 15 (Steinach) | Gredhaus (ehemaliges Kornhaus) mit Hafenanlagen ([Q29786896](https://www.wikidata.org/wiki/Q29786896)) | stein, Wand #b7ae9f | [Foto](https://commons.wikimedia.org/wiki/File:Steinach_-_panoramio_-_Rene_Nueesch.jpg) · Rene Nueesch · CC BY 3.0 · 2010 |
+| Steigstrasse 9 (Stilli) | Haus ([Q29580957](https://www.wikidata.org/wiki/Q29580957)) | putz, Wand #eeede8, Läden #1e6a5c | [Foto](https://commons.wikimedia.org/wiki/File:Stilli_Steigstr9.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Dorfstrasse 1 (Stilli) (Stilli) | Schulhaus Stilli ([Q29580966](https://www.wikidata.org/wiki/Q29580966)) | putz, Wand #efeee9, Läden #2f7d55 | [Foto](https://commons.wikimedia.org/wiki/File:Stilli_Dorfstr1.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Zürcherstrasse 120 (Uitikon Waldegg) | Ehemaliges Gerichtsherrenschloss ([Q29933156](https://www.wikidata.org/wiki/Q29933156)) | putz, Wand #f2f1ec, Läden #d8a02a | [Foto](https://commons.wikimedia.org/wiki/File:Uitikon_Gerichtsherrrenschloss.JPG) · Paebi · CC BY-SA 3.0 · 2011 |
+| Limmatstrasse 55 (Vogelsang) | Kraftwerk Gebenstorf ([Q51471560](https://www.wikidata.org/wiki/Q51471560)) | industrie, Wand #e9e5da | [Foto](https://commons.wikimedia.org/wiki/File:KW_Gebenstorf_Turbinenhaus.jpg) · Paebi · CC BY-SA 4.0 · 2018 |
+| Dorfstrasse 16 (Uhwiesen) | Ehemaliges Gemeinde- und Gesellenhaus ([Q29574121](https://www.wikidata.org/wiki/Q29574121)) | putz, Wand #ebe6d5, Läden #35503f | [Foto](https://commons.wikimedia.org/wiki/File:Laufen-Uhwiesen_-_Ehemaliges_Gemeinde-_und_Gesellenhaus,_Dorfstrasse_16_2011-09-19_15-20-32_ShiftN.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Zürcherstrasse 59 (Tagelswangen) | Gasthof Landhus (ehemals Löwen) ([Q29932868](https://www.wikidata.org/wiki/Q29932868)) | putz, Wand #e2e1dc | [Foto](https://commons.wikimedia.org/wiki/File:Landhus_DSC1863.JPG) · Ponte1112 · CC BY-SA 3.0 · 2014 |
+| Chemin des Princes 81 (Choulex) | Bauernhof Miolan ([Q29699845](https://www.wikidata.org/wiki/Q29699845)) | romand, Wand #dcdcd3 | [Foto](https://commons.wikimedia.org/wiki/File:Ferme_Miolan_01.JPG) · Franck Schneider · CC BY-SA 3.0 · 2013 |
+| Embracherstrasse 10 (Oberembrach) | Rothaus ([Q29932954](https://www.wikidata.org/wiki/Q29932954)) | riegel_dunkel, Wand #eeeeec, Läden #3f5e3c | [Foto](https://commons.wikimedia.org/wiki/File:Rothaus_Oberembrach_von_S.png) · Kanton Zürich, Baudirektion, kantonale Denkmalpflege · CC BY 4.0 · 2014 |
+| Nidelbadstrasse 88 (Rüschlikon) | Villa Usteri mit Pförtnerhaus ([Q29933065](https://www.wikidata.org/wiki/Q29933065)) | stein, Wand #b8b2a8, Läden #4f4b4a | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Usteri.jpg) · Taktaal · CC BY-SA 3.0 · 2013 |
+| Riederfurkaweg 21 (Riederalp) | Villa Cassel ([Q29892436](https://www.wikidata.org/wiki/Q29892436)) | riegel_dunkel, Wand #e8e8e6, Läden #6e5248 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Cassel,_Riederalp_20151107.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Rällikon 4 (Hinteregg) | Rällikon, Doppelwohnhaus (1535, 18. und 19. Jh., ehem. Taverne) ([Q29932564](https://www.wikidata.org/wiki/Q29932564)) | riegel_dunkel, Wand #e8e7e4 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_DSC2439.jpg) · Ponte1112 · CC BY-SA 3.0 · 2014 |
+| Bas du Village 22 (La Chaux-des-Breuleux) | Bauernhaus Nr. 22 ([Q29521868](https://www.wikidata.org/wiki/Q29521868)) | romand, Wand #ebe5dc | [Foto](https://commons.wikimedia.org/wiki/File:La_Chaux-des-Breuleux_Ferme_Nr._22.jpg) · T.viville · CC BY-SA 3.0 · 2011 |
+| Neuhofstrasse 1 (Nürensdorf) | Schloss Nürensdorf ([Q101064272](https://www.wikidata.org/wiki/Q101064272)) | putz, Wand #dcb4a3, Läden #8a4c58 | [Foto](https://commons.wikimedia.org/wiki/File:N%C3%BCrensdorf_Schloss.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Grand-Rue 62 (Tramelan) | Fabrikgebäude Uhrenmanufaktur ([Q116762403](https://www.wikidata.org/wiki/Q116762403)) | industrie, Wand #e9e9e7 | [Foto](https://commons.wikimedia.org/wiki/File:2017-Tramelan-Damas.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2017 |
+| Dorfstrasse 12 (Pfungen) | Villa Schlosshalde ([Q29574168](https://www.wikidata.org/wiki/Q29574168)) | backstein, Wand #d9aa74, Sockel #a09684 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Schlosshalde,_Pfungen,_Kanton_Z%C3%BCrich_01.jpg) · LulaMae's · CC BY-SA 3.0 · 2011 |
+| Im Städtli 20 (Greifensee) | Ehemaliges reformiertes Pfarrhaus ([Q29932635](https://www.wikidata.org/wiki/Q29932635)) | riegel_dunkel, Wand #eeeeec, Läden #2c5848 | [Foto](https://commons.wikimedia.org/wiki/File:Greifensee_Pfarrhaus.JPG) · Paebi · CC BY-SA 3.0 · 2010 |
+| Schmelzistrasse 9 (Erschwil) | Gasthaus zum Kreuz ([Q29880744](https://www.wikidata.org/wiki/Q29880744)) | putz, Wand #e4e0d8 | [Foto](https://commons.wikimedia.org/wiki/File:Erschwil_Kreuz.jpg) · Adrian Michael · CC BY 4.0 · 2025 |
+| Burgstrasse 2 (Metzerlen) | Bauernhaus ([Q29881033](https://www.wikidata.org/wiki/Q29881033)) | putz, Wand #d7c8a8, Läden #a8ad90 | [Foto](https://commons.wikimedia.org/wiki/File:Metzerlen_Burgstrasse_2.jpg) · Cyclosa · CC BY-SA 3.0 · 2014 |
+| Rue du Château 20 (La Chaux (Cossonay)) | Ehemalige Kommende ([Q2985868](https://www.wikidata.org/wiki/Q2985868)) | romand, Wand #d4d0c4, Läden #9a3034 | [Foto](https://commons.wikimedia.org/wiki/File:Commanderie-La-Chaux.JPG) · Alexey M. · CC BY-SA 4.0 · 2016 |
+| Chemin du Veyron 1 (Chavannes-le-Veyron) | Sägewerk Veyron les charbonnières ([Q3475813](https://www.wikidata.org/wiki/Q3475813)) | scheune, Wand #8a8680, Sockel #bcb2a2 | [Foto](https://commons.wikimedia.org/wiki/File:Chavannes-le-Veyron_-_Scierie_-_1.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 19 (Engishofen) | Wohnhaus ([Q29882767](https://www.wikidata.org/wiki/Q29882767)) | putz, Wand #ece9d2, Läden #d8dad6 | [Foto](https://commons.wikimedia.org/wiki/File:Engishofen_Hauptstrasse_19.jpg) · Plutowiki · CC0 · 2020 |
+| Dorfstrasse 28 (Mattwil) | Wohnhaus ([Q133893566](https://www.wikidata.org/wiki/Q133893566)) | riegel_dunkel, Wand #f1eee8, Läden #7d9660 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_28_in_Mattwil_(Gem._Birwinken).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Niederaach 7 (Oberaach) | Gasthof National ([Q29882399](https://www.wikidata.org/wiki/Q29882399)) | riegel_dunkel, Wand #ecebe8, Läden #2f5046 | [Foto](https://commons.wikimedia.org/wiki/File:Niederaach_Gasthof_National.jpg) · Plutowiki · CC0 · 2020 |
+| Schanzgasse 1 (Ettingen) | Dorfmuseum ([Q27480218](https://www.wikidata.org/wiki/Q27480218)) | putz, Wand #f2f2ee, Läden #66704e | [Foto](https://commons.wikimedia.org/wiki/File:Dorfmuseum_Ettingen.jpg) · Wm1bl · CC BY-SA 3.0 · 2011 |
+| Bruggstrasse 9 (Bächli (Hemberg)) | Rotes Haus ([Q29523806](https://www.wikidata.org/wiki/Q29523806)) | schindel, Wand #d2d8d2, Sockel #eceeee | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A4chli_Rotes_Haus_so_2.JPG) · Schofför · CC BY-SA 2.5 ch · 2011 |
+| Trempel (Krummenau) | Trempel ([Q29786425](https://www.wikidata.org/wiki/Q29786425)) | industrie, Wand #ded6c2 | [Foto](https://commons.wikimedia.org/wiki/File:Weberei_Trempel_Krummenau_P1031456.jpg) · Lokolia · CC BY-SA 4.0 · 2018 |
+| En Lys 215 (Albeuve) | Chalet d'alpage d’En Lys ([Q29479185](https://www.wikidata.org/wiki/Q29479185)) | stein, Wand #b2afaa | [Foto](https://commons.wikimedia.org/wiki/File:Alph%C3%BCtte_En_Lys_Aug_2011.jpg) · WWHenderson20 · CC BY-SA 3.0 · 2011 |
+| Route de Bottens 2 (Poliez-le-Grand) | Dorfgasthaus ([Q29891132](https://www.wikidata.org/wiki/Q29891132)) | romand, Wand #e4ddd2, Läden #3c6459 | [Foto](https://commons.wikimedia.org/wiki/File:Poliez-le-Grand_-_Auberge_communale.jpg) · Ludovic Péron · CC BY-SA 3.0 · 2010 |
+| Landstrasse 15 (Rafz) | Gasthaus Goldenes Kreuz ([Q29933006](https://www.wikidata.org/wiki/Q29933006)) | riegel_dunkel, Wand #eeeeec, Läden #737b69 | [Foto](https://commons.wikimedia.org/wiki/File:Rafz-zum-goldenen-Kreuz.jpg) · Roland Zumbuehl · CC BY-SA 3.0 · 2014 |
+| Zollstrasse 2 (Beggingen) | Aalt Gmaandhus ([Q29787039](https://www.wikidata.org/wiki/Q29787039)) | putz, Wand #ebecea, Läden #4f5f68 | [Foto](https://commons.wikimedia.org/wiki/File:Beggingen-aalt-gmaandhus.jpg) · Leonhard Fritze · CC BY-SA 4.0 · 2018 |
+| Fischingerstrasse 100 (Wiezikon b. Sirnach) | Hof Rütibach mit Scheune ([Q29883338](https://www.wikidata.org/wiki/Q29883338)) | putz, Wand #a09d90, Läden #2f6a58 | [Foto](https://commons.wikimedia.org/wiki/File:Sirnach_Fischinger100.JPG) · Paebi · CC BY-SA 3.0 · 2013 |
+| Route de la Scie 1 (La Rippe) | Uhrturm ([Q26820915](https://www.wikidata.org/wiki/Q26820915)) | romand, Wand #f2ecdc, Läden #2e5a4c | [Foto](https://commons.wikimedia.org/wiki/File:La_Rippe_-_02_(cropped).jpg) · Shev123 · CC0 · 2016 |
+| Landstrasse 31 (Bütschwil) | Weisses Haus ([Q29786415](https://www.wikidata.org/wiki/Q29786415)) | putz, Wand #ebeae4 | [Foto](https://commons.wikimedia.org/wiki/File:Weisses_Haus.jpg) · Christoph Demmel · CC BY-SA 4.0 · 2016 |
+| Oberoppikon 7 (Oppikon) | Bauernhaus ([Q29882662](https://www.wikidata.org/wiki/Q29882662)) | riegel_dunkel, Wand #ebe8de, Läden #96985a | [Foto](https://commons.wikimedia.org/wiki/File:Oberoppikon_7_P1020248.jpg) · Lokolia · CC BY-SA 4.0 · 2017 |
+| Schlappinstrasse 25 (Klosters Dorf) | Kraftwerk Schlappin ([Q57540383](https://www.wikidata.org/wiki/Q57540383)) | stein, Wand #b6ada0 | [Foto](https://commons.wikimedia.org/wiki/File:Klosters-Kraftwerk_Schlappin-01.jpg) · Asurnipal · CC BY-SA 4.0 · 2018 |
+| Dorfstrasse 4 (Wuppenau) (Wuppenau) | Haus Zum Bären ([Q29883759](https://www.wikidata.org/wiki/Q29883759)) | schindel, Wand #5e4335, Läden #7a806a, Sockel #d0cbc0 | [Foto](https://commons.wikimedia.org/wiki/File:Wuppenau_Dorfstrasse_4.jpg) · Plutowiki · CC0 · 2020 |
+| Hauptstrasse 28 (Fischingen) (Fischingen) | Wohnhaus ([Q29882848](https://www.wikidata.org/wiki/Q29882848)) | schindel, Wand #7c6046, Läden #3f6e57, Sockel #d2cdc4 | [Foto](https://commons.wikimedia.org/wiki/File:Fischingen_Hauptstrasse_28.jpg) · Plutowiki · CC0 · 2020 |
+| Stationsstrasse 29 (Wallenwil) | Schulhaus Rimli ([Q29882817](https://www.wikidata.org/wiki/Q29882817)) | putz, Wand #dcd8c6 | [Foto](https://commons.wikimedia.org/wiki/File:Wallenwil_Schulhaus_Rimli.jpg) · Plutowiki · CC0 · 2020 |
+| Allenwindenstrasse 9 (Wollerau) | Haus Neumühle ([Q123575581](https://www.wikidata.org/wiki/Q123575581)) | holz_dunkel, Wand #6e4632, Sockel #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Wollerau_Haus_Neum%C3%BChle.jpg) · Paebi · CC BY-SA 4.0 · 2018 |
+| Bibersee 2 (Cham) | Bauernhaus Schuler ([Q29573962](https://www.wikidata.org/wiki/Q29573962)) | putz, Wand #f2efe2, Läden #24433f | [Foto](https://commons.wikimedia.org/wiki/File:Cham_Wohnhaus_Nr._49a_1.jpg) · Schulerst · CC BY-SA 3.0 · 2011 |
+| Alte Sihltalstrasse 31 (Sihlwald) | Bahnhof Sihlwald ([Q7513438](https://www.wikidata.org/wiki/Q7513438)) | putz, Wand #e0e0da | [Foto](https://commons.wikimedia.org/wiki/File:Sihlwald_Bahnhof.JPG) · Adrian Michael · CC BY-SA 3.0 · 2011 |
+| Im Dorf 4 (Oberbüren) | Grosses Haus ([Q29786707](https://www.wikidata.org/wiki/Q29786707)) | putz, Wand #dfe1dc | [Foto](https://commons.wikimedia.org/wiki/File:Grosses_Haus_in_Oberb%C3%BCren.jpg) · Bart-Consulting · CC BY-SA 4.0 · 2017 |
+| Kobesenmüli 60 (Niederhelfenschwil) | Kobesenmühle ([Q29786701](https://www.wikidata.org/wiki/Q29786701)) | holz_dunkel, Wand #8a7058 | [Foto](https://commons.wikimedia.org/wiki/File:Kobesenm%C3%BChle.jpg) · Bart-Consulting · CC BY-SA 4.0 · 2017 |
+| Thurbruggstrasse 4 (Schönenberg an der Thur) | Kraftzentrale der ehemaligen Seidenstoffweberei ([Q29883137](https://www.wikidata.org/wiki/Q29883137)) | backstein, Wand #ccb89e | [Foto](https://commons.wikimedia.org/wiki/File:Kraftzentrale_der_ehemaligen_Seidenweberei_in_Sch%C3%B6nenberg_an_der_Thur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Neukircherstrasse 1 (Schönenberg an der Thur) | Wohnhaus Obermühle ([Q29883144](https://www.wikidata.org/wiki/Q29883144)) | riegel_dunkel, Wand #eeefec, Läden #5e7a5c | [Foto](https://commons.wikimedia.org/wiki/File:%22Oberm%C3%BChle%22_in_Sch%C3%B6nenberg_an_der_Thur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Steinkrattenweg 32 (Sihlbrugg Station) | Unterwerk Sihlbrugg ([Q126688656](https://www.wikidata.org/wiki/Q126688656)) | industrie, Wand #66615a, Sockel #dcdcd6 | [Foto](https://commons.wikimedia.org/wiki/File:SBG086_Sihlbrugg_MaxVogt_20240615_155634.jpg) · Moritz Twente · CC BY-SA 4.0 · 2024 |
+| Seestrasse 252 (Uerikon) | Ritterhäuser Ürikon ([Q2155180](https://www.wikidata.org/wiki/Q2155180)) | putz, Wand #e4dcc8, Läden #222222 | [Foto](https://commons.wikimedia.org/wiki/File:Uerikon_(St%C3%A4fa)_-_Ritterhaus,_Ritterhauskapelle,_sogenannter_Burgstall_-_Seestrasse_254_2011-08-24_13-33-22.jpg) · Roland zh · CC BY-SA 3.0 · 2011 |
+| Kirchenplatz 3 (Innerthal) | Pfarrhaus ([Q29881642](https://www.wikidata.org/wiki/Q29881642)) | putz, Wand #f2efea, Läden #1f5545 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus,_8858_Innerthal.JPG) · Swissness · CC BY-SA 3.0 · 2014 |
+| Obergasse 27 (Altstätten) | Haus zum Raben ([Q29786352](https://www.wikidata.org/wiki/Q29786352)) | altstadt, Wand #eadcd2, Läden #8c8e8e | [Foto](https://commons.wikimedia.org/wiki/File:Haus_zum_Raben_(1763)_in_Altst%C3%A4tten_SG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Tobel 112 (Wienacht-Tobel) | Wohnhaus ([Q29650906](https://www.wikidata.org/wiki/Q29650906)) | schindel, Wand #ecb466, Sockel #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Tobel_112.png) · ZivilschutzKGSAR · CC BY-SA 4.0 · 2023 |
+| Wienacht 2 (Wienacht-Tobel) | Wohnhaus ([Q29650940](https://www.wikidata.org/wiki/Q29650940)) | schindel, Wand #cfd0cc | [Foto](https://commons.wikimedia.org/wiki/File:Lutzenberg_Wienacht_2.jpg) · Zivilschutz KGS AR · CC BY-SA 4.0 · 2020 |
+| Kirchweg 1 (Zeiningen) | Römisch-katholisches Pfarrhaus ([Q29581728](https://www.wikidata.org/wiki/Q29581728)) | putz, Wand #f0ebe2, Läden #145440 | [Foto](https://commons.wikimedia.org/wiki/File:2018-Zeiningen-Pfarrhaus.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2018 |
+| Churerstrasse 17 (Rorschach) | Bahnhof Rorschach ([Q15639408](https://www.wikidata.org/wiki/Q15639408)) | gruenderzeit, Wand #e4dccc | [Foto](https://commons.wikimedia.org/wiki/File:Bahnhof_Rorschach_MG_9787-20140125.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Route du Planoz 39 (Le Brassus) | Bauernhaus Le Planoz ([Q29891083](https://www.wikidata.org/wiki/Q29891083)) | romand, Wand #bfb29c, Läden #8c6440 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Le_Planoz,_Le_Brassus_VD_20221102-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Ruelle du Château 3 (Pampigny) | Schloss Pampigny ([Q15944592](https://www.wikidata.org/wiki/Q15944592)) | romand, Wand #ab9c80, Läden #dcd8ce | [Foto](https://commons.wikimedia.org/wiki/File:Pampigny,_ch%C3%A2teau_(4).jpg) · Leemburg-CH · CC BY-SA 4.0 · 2013 |
+| Route d'Oron 41 (Auboranges) | Pfarr-Waisenhaus von Promasens ([Q29687503](https://www.wikidata.org/wiki/Q29687503)) | romand, Wand #bba27c, Läden #8a7b6a | [Foto](https://commons.wikimedia.org/wiki/File:Pfarr-Waisenhaus_von_Promasens,_Auboranges_FR_20220923-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Chemin du Château 4 (Donneloye) | Herrenhaus mit Turm-Taubenschlag ([Q5296602](https://www.wikidata.org/wiki/Q5296602)) | romand, Wand #f8f7f0 | [Foto](https://commons.wikimedia.org/wiki/File:KGS-Nr._6052_bis.JPG) · Sinenomine2 · CC BY-SA 3.0 · 2013 |
+| Fahrhof 4 (Niederneunforn) | Wohnhaus Fahrhof ([Q29883241](https://www.wikidata.org/wiki/Q29883241)) | riegel_dunkel, Wand #f4f4ee | [Foto](https://commons.wikimedia.org/wiki/File:2015-04-23-Neunforn_(Foto_Dietrich_Michael_Weidmann)_(20).JPG) · Dietrich Michael Weidmann · CC BY-SA 3.0 · 2015 |
+| Unterdorf 2 (Hemishofen) | Schul- und Gemeindehaus ([Q29787231](https://www.wikidata.org/wiki/Q29787231)) | riegel_dunkel, Wand #f2f1ec | [Foto](https://commons.wikimedia.org/wiki/File:Schul-_und_Gemeindehaus_Hemishofen_SH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Bernstrasse 5 (Kirchenthurnen) (Kirchenthurnen) | Pfarrhaus ([Q118351831](https://www.wikidata.org/wiki/Q118351831)) | putz, Wand #f4f3ee | [Foto](https://commons.wikimedia.org/wiki/File:Thurnen,_Pfarrhaus.JPG) · Funck77 · CC BY-SA 3.0 · 2012 |
+| Seftigenstrasse 46 (Belp) | Bauernhaus (um 1800) ([Q139923233](https://www.wikidata.org/wiki/Q139923233)) | holz_hell, Wand #e8e3cc, Läden #4a6a48 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Seftigenstrasse_46_Belp.jpg) · Urs Schönholzer · CC BY 4.0 · 2025 |
+| Schlossstrasse 20 (Boll) | Schlössli Sinneringen ([Q29676193](https://www.wikidata.org/wiki/Q29676193)) | putz, Wand #f0f0ec | [Foto](https://commons.wikimedia.org/wiki/File:Vechigen_Schl%C3%B6ssli_Sinneringen_DSC01084.JPG) · Beat Estermann · CC BY-SA 3.0 · 2013 |
+| Schwand 1 (Münsingen) | Landsitz Schwandstock ([Q29673611](https://www.wikidata.org/wiki/Q29673611)) | putz, Wand #e4d5bf, Läden #afb5b9 | [Foto](https://commons.wikimedia.org/wiki/File:Schwandstock_1.jpg) · WillYs Fotowerkstatt · CC BY-SA 3.0 · 2013 |
+| Pfarrhausweg 9 (Rüegsau) | Pfarrhaus Kirche Rüegsau ([Q116951762](https://www.wikidata.org/wiki/Q116951762)) | putz, Wand #eeeeea | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus_-_Kirche_R%C3%BCegsau2_(cropped)_(cropped).jpg) · Ginkgo2g · CC BY-SA 4.0 · 2018 |
+| Oberdorfstrasse 18 (Giffers) | Zehnthaus der Abtei Magerau ([Q29694665](https://www.wikidata.org/wiki/Q29694665)) | putz, Wand #efe7db | [Foto](https://commons.wikimedia.org/wiki/File:2021-Giffers-Oberdorfstrasse-18.jpg) · Roland Zumbuehl · CC BY-SA 4.0 · 2021 |
+
 ## Livegang 47 (17.12.2026)
 
 - Beide Live-Branches stehen auf d6abd4a. Neu sind 427 Fassaden aus Wikidata-Objekten aus 280 Orten mit 3 bis 4 Restobjekten (zweiundzwanzigste Runde).

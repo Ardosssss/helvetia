@@ -1867,6 +1867,78 @@
    "notiz": "Aufgeständerter Kornspeicher, dunkles Holz, grauer Bruchsteinsockel (Wikidata-Objekt Q29884170 «Aufgeständerter Kornspeicher» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Paebi, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bignasco_Torba.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Vicolo Caraa 1",
+   "lat": 46.14362,
+   "lon": 8.727043,
+   "fassade": "mediterran",
+   "wand": "#e9dfcc",
+   "laeden": "#6a5850",
+   "dach": null,
+   "notiz": "Haus Ciseri, gebrochen weiss, braune Läden (Wikidata-Objekt Q29884729 «Haus Ciseri» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Freigut, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Casa_Ciseri_in_Ronco_sopra_Ascona.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Dante Alighieri 3b",
+   "lat": 45.836678,
+   "lon": 9.026744,
+   "fassade": "kalkstein",
+   "wand": "#d6cdbd",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Cinema Teatro Chiasso, Travertin hellbeige, ockergelbe Lisenen (Wikidata-Objekt Q56876664 «Cinema Teatro Chiasso» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Arbalete, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chiasso_-_teatro.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "A Piantürin 5",
+   "lat": 46.148663,
+   "lon": 8.953924,
+   "fassade": "modern",
+   "wand": "#cbc4b4",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Caccia, hellgrauer Betonstein (Wikidata-Objekt Q111144402 «Haus Caccia» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Wojciech Kaczura Arc…, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Cadenazzo,_Casa_Caccia_(arch._Mario_Botta_1970-71)_-_panoramio.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vicolo Tamaro 7",
+   "lat": 46.148209,
+   "lon": 8.856485,
+   "fassade": "mediterran",
+   "wand": "#f0e6c8",
+   "laeden": "#24493c",
+   "dach": null,
+   "notiz": "Villa Ghisler, hellgelb, weisse Pilaster, dunkelgrüne Läden (Wikidata-Objekt Q29527215 «Villa Ghisler» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Cassinam, CC BY-SA 3.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ghisler_Magadino_1151.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Vicolo Castello 2",
+   "lat": 46.2966,
+   "lon": 8.79087,
+   "fassade": "mediterran",
+   "wand": "#d9cdb2",
+   "laeden": "#5a3e2e",
+   "dach": null,
+   "notiz": "Schloss Marcacci, verblasstes Beige, braune Läden (Wikidata-Objekt Q29884114 «Schloss Marcacci» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Shesmax, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Brione._Castello_dei_Marcacci._2019-06-23_16-01-46.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Municipio 1",
+   "lat": 45.972252,
+   "lon": 8.938022,
+   "fassade": "bemalt",
+   "wand": "#d3c3a0",
+   "laeden": "#b1aa82",
+   "dach": null,
+   "notiz": "Haus Laurenti, sandbeige mit weisser Scheinarchitektur, olivgrüne Läden (Wikidata-Objekt Q29884325 «Haus Laurenti» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Cassinam, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Laurenti_Carabbia_438.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

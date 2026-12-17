@@ -1845,6 +1845,30 @@
    "notiz": "Pächterhaus, dunkelbraunes Holz, rote Läden (Wikidata-Objekt Q136098217 «Pächterhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:2021-Risch-Paechterhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfplatz 4",
+   "lat": 47.205067,
+   "lon": 8.57544,
+   "fassade": "riegel",
+   "wand": "#efefec",
+   "laeden": "#285e40",
+   "dach": null,
+   "notiz": "Altes Schmiedhaus, weiss, graues Fachwerk, grüne Läden (Wikidata-Objekt Q136055747 «Altes Schmiedhaus» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Roland Zumbuehl, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:2017-Neuheim-Altes-Schmiedhaus.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bibersee 2",
+   "lat": 47.205193,
+   "lon": 8.47089,
+   "fassade": "putz",
+   "wand": "#f2efe2",
+   "laeden": "#24433f",
+   "dach": null,
+   "notiz": "Bauernhaus Schuler, weiss, dunkelgrüne Läden (Wikidata-Objekt Q29573962 «Bauernhaus Schuler» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schulerst, CC BY-SA 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Cham_Wohnhaus_Nr._49a_1.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

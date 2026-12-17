@@ -1039,6 +1039,69 @@
    "notiz": "Bauernhaus Baschenheimat, ungestrichenes graubraunes Holz (Wikidata-Objekt Q137080398 «Bauernhaus Baschenheimat» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Plutowiki, CC0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Baschenheimat,_Br%C3%BClisau.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Triebernstrasse 26",
+   "lat": 47.30571,
+   "lon": 9.427781,
+   "fassade": "schindel",
+   "wand": "#634030",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Dörig Lehnerlis, Triebern, braunes Holztäfer, graue Schindelseite (Wikidata-Objekt Q29650386 «Bauernhaus Dörig Lehnerlis, Triebern» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_D%C3%B6rig_Lehnerlis_P1030950.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Lankstrasse 6",
+   "lat": 47.345142,
+   "lon": 9.396636,
+   "fassade": "schindel",
+   "wand": "#8a5537",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ebe6de",
+   "notiz": "Haus Mülpis, Karl Brülisauer, naturbraunes Täfer, weiss verputztes Erdgeschoss (Wikidata-Objekt Q29650350 «Haus Mülpis, Karl Brülisauer» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_M%C3%BClpis_Gonten_P1030885.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Unterschlatt 3",
+   "lat": 47.351631,
+   "lon": 9.381983,
+   "fassade": "schindel",
+   "wand": "#5a4232",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e8e9e6",
+   "notiz": "Zithuus Unterschlatt, dunkelbraun getäfert, weiss gemauertes Erdgeschoss (Wikidata-Objekt Q29650384 «Unterschlatt, Zithuus, Jos. Peterer» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Zithuus_Unterschlatt_3_P1031320.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Unterschlatt 30",
+   "lat": 47.348541,
+   "lon": 9.396111,
+   "fassade": "schindel",
+   "wand": "#a19f99",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Bauernhaus Ulrichlis, verwitterte graue Schindeln, weiss verputztes Erdgeschoss (Wikidata-Objekt Q19362425 «Bauernhaus Ulrichlis» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haslen_Bauernhaus_Ulrichlis_von_Nord.JPG",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Weissbadstrasse 104",
+   "lat": 47.320045,
+   "lon": 9.429395,
+   "fassade": "schindel",
+   "wand": "#a9c8cf",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Blumenau, getäfert, hellblau gestrichen (Wikidata-Objekt Q19362424 «Bauernhaus Blumenau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:R%C3%BCte_Blumenau_o.JPG",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

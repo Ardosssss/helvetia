@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 50 (18.12.2026)
+
+- Beide Live-Branches stehen auf 7be009d. Neu sind 61 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 26 der 55 neu durchsuchten Orte.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7352 Wahrzeichen.
+- Live-Test in Belp bei der Dorfstrasse 32:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Dorfstrasse 32 (Belp)».
+
 ## Fassaden aus Commons-Fotos in 55 weiteren Orten (18.12.2026)
 
 Die Suche nach Commons-Fotos mit Adresse im Dateititel oder in einer Adress-Kategorie lief bisher nur in den 30 grossen Städten. Jetzt habe ich sie auf die 55 Orte der Wikidata-Runden 15 bis 17 ausgedehnt (Kantonshauptorte wie Altdorf, Schwyz, Sarnen, Stans, Glarus, Herisau, Appenzell und Delémont sowie Kleinstädte wie Burgdorf, Langenthal, Aarberg, Lenzburg, Stein am Rhein, Laupen oder Estavayer), jeweils im selben Ausschnitt. Verfahren wie bisher: Commons-Geosuche in Kreisen von 500 m, freie Lizenz, ab 2010, mindestens 800 px; Adresse aus dem Titel oder aus der ersten Adress-Kategorie; amtliche Prüfung der Adresse (geo.admin, höchstens 250 m); höchstens 60 m zwischen Aufnahmeort und Adresse; Zuordnung zum Spielhaus mit höchstens zwei GWR-Gebäuden; Häuser mit bestehendem Eintrag gelten als belegt; 12-m-Kirchenregel. Zwei Hilfsagenten haben die Bögen gelesen.

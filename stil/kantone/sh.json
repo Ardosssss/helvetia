@@ -3717,6 +3717,79 @@
    "notiz": "Haus Mitteldorfstrasse 11, weiss, helles Fachwerk in den Giebeln, rote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_Mitteldorfstrasse_11_in_Oberhallau.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 35",
+   "lat": 47.697559,
+   "lon": 8.458958,
+   "fassade": "putz",
+   "wand": "#eeeeea",
+   "laeden": "#1e3a2e",
+   "dach": null,
+   "notiz": "Metzgerrain, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Metzgerrain%22,_Hauptstrasse_35_in_Hallau_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rathausplatz 10",
+   "lat": 47.659679,
+   "lon": 8.859273,
+   "fassade": "riegel_dunkel",
+   "wand": "#efe0bc",
+   "laeden": "#8a3a32",
+   "dach": null,
+   "sockel": "#ccc8bf",
+   "notiz": "Rathausplatz 10, graugrünes Fachwerk auf creme, rotbraune bemalte Läden, grau verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rathausplatz_10_in_Stein_am_Rhein.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 18",
+   "lat": 47.676479,
+   "lon": 8.830178,
+   "fassade": "riegel_dunkel",
+   "wand": "#efede6",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Dorfstrasse 18, dunkelbraunes Riegel auf weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfstrasse_18_in_Hemishofen_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 3",
+   "lat": 47.676254,
+   "lon": 8.831498,
+   "fassade": "riegel_dunkel",
+   "wand": "#f0ece0",
+   "laeden": "#929d6e",
+   "dach": null,
+   "notiz": "Dorfstrasse 3, braunes Riegel auf weiss, salbeigrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfstrasse_3_in_Hemishofen_SH_(2017).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 6",
+   "lat": 47.676506,
+   "lon": 8.831635,
+   "fassade": "riegel_dunkel",
+   "wand": "#f2f0ec",
+   "laeden": "#5a9a48",
+   "dach": null,
+   "notiz": "Zur alten Schmiede, weisser Giebel, rotes Riegel, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfstrasse_6_(zur_alten_Schmiede)_in_Hemishofen_SH.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 13",
+   "lat": 47.747787,
+   "lon": 8.708924,
+   "fassade": "riegel_dunkel",
+   "wand": "#f2efe8",
+   "laeden": "#4e8a70",
+   "dach": null,
+   "notiz": "Am Rohn, Riegelhaus, rote Balken, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:%22Am_Rohn%22,_Dorfstrasse_13_in_Thayngen_SH_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

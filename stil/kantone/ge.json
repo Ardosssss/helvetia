@@ -2202,6 +2202,19 @@
    "notiz": "Maison Chemin de la Côte 37, graubeige, salbeigrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Credits to Mourad Ben Abdallah / Wikimedia Commons, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Chemin_de_la_C%C3%B4te_37,_Dardagny.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Quai de l'Ile 15",
+   "lat": 46.205048,
+   "lon": 6.143881,
+   "fassade": "gruenderzeit",
+   "wand": "#c4bda0",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#bcbbbc",
+   "notiz": "Quai de l'Ile 15, olivbeige mit rosa Backsteinfeldern, grauer Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Quai_de_l%27Ile_15_%C3%A0_Gen%C3%A8ve_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

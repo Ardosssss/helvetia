@@ -1769,6 +1769,18 @@
    "notiz": "Schleifeweg 3, Gebäude am Aabach, blassgelb, hellgraues Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Schleifeweg_3-Geb%C3%A4ude_%C3%BCber_den_Aabach,_Ermensee_LU_20230526-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Menznauerstrasse 2",
+   "lat": 47.12035,
+   "lon": 7.996875,
+   "fassade": "putz",
+   "wand": "#ead8d0",
+   "laeden": "#6e1f2a",
+   "dach": null,
+   "notiz": "Menznauerstrasse 2, zartrosa, weinrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Willisau,_Kanton_Luzern,_Menznauerstrasse_2.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

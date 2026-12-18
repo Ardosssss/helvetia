@@ -1230,6 +1230,234 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus Commons-Fotos ausgewählter Fotografen (18.12.2026)
+
+Bisher habe ich Commons-Fotos nur über die Lage gesucht. Dabei fehlen Fotos ohne Kamerakoordinaten und Fotos aus Orten, die in keiner Runde vorkamen. Diese Runde geht von den Fotografen aus, die im Spiel schon am häufigsten als Quelle stehen und ihre Fotos oft nach Strasse, Hausnummer und Ort benennen.
+
+- **Uploads:**
+  - Durchgesehen habe ich die 56 967 Uploads von zehn Fotografen: JoachimKohler-HB, Paebi, Jag9889, Roland Zumbuehl, Hadi, Zwantzig, Lokolia, Andreas59Mathys, Idohl und Urs Schönholzer.
+  - 3479 Titel enthalten Strasse und Hausnummer, 2295 davon kamen in keiner bisherigen Suche vor und sind noch nicht verwendet.
+- **Lage:**
+  - 556 dieser Dateien haben Kamerakoordinaten, 312 liegen im Rechteck um die Schweiz.
+  - Bei Dateien ohne Koordinaten habe ich Adresse und Ort aus dem Titel im amtlichen Adressverzeichnis gesucht (swisstopo). Angenommen ist ein Treffer nur, wenn Strasse und Nummer stimmen und der Ort der amtlichen Adresse dem Ort im Titel entspricht: 226 von 577 Titeln mit Ortsangabe.
+  - Die übrigen liegen meist in Deutschland (Konstanz, Bremen, Berlin) oder nennen keinen Ort.
+  - Zugeordnet nach Gemeinde (swissBOUNDARIES3D): 395 Dateien in 98 Gemeinden; 143 lagen ausserhalb der Schweiz.
+- **Prüfkette wie in den Runden davor:**
+  - 385 Dateien mit freier Lizenz ab 2010.
+  - 284 Adressen amtlich bestätigt, 228 Spielhäuser zugeordnet und alle 228 Fotos geliefert.
+  - 128 Einträge in 53 Gemeinden aus 10 Kantonen. Bei 99 davon stammt die Lage aus der Titeladresse, weil die Datei keine Kamerakoordinaten hat.
+
+| Gemeinde | Kanton | bestätigte Adressen | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|
+| Kreuzlingen | TG | 29 | 28 | 28 | 21 |
+| Weinfelden | TG | 25 | 20 | 20 | 11 |
+| Kemmental | TG | 6 | 6 | 6 | 5 |
+| Winterthur | ZH | 19 | 14 | 14 | 5 |
+| Diessenhofen | TG | 9 | 8 | 8 | 4 |
+| Ermatingen | TG | 5 | 5 | 5 | 4 |
+| Hüttlingen | TG | 4 | 4 | 4 | 4 |
+| Kesswil | TG | 4 | 4 | 4 | 4 |
+| Märstetten | TG | 5 | 4 | 4 | 4 |
+| Erlen | TG | 3 | 3 | 3 | 3 |
+| Flaach | ZH | 4 | 4 | 4 | 3 |
+| Hemishofen | SH | 3 | 3 | 3 | 3 |
+| Tägerwilen | TG | 9 | 8 | 8 | 3 |
+| Wiesendangen | ZH | 4 | 4 | 4 | 3 |
+| Berg (TG) | TG | 2 | 2 | 2 | 2 |
+| Berlingen | TG | 3 | 3 | 3 | 2 |
+| Bürglen (TG) | TG | 2 | 2 | 2 | 2 |
+| Felben-Wellhausen | TG | 2 | 2 | 2 | 2 |
+| Gachnang | TG | 2 | 2 | 2 | 2 |
+| Jenaz | GR | 3 | 2 | 2 | 2 |
+| Lengwil | TG | 4 | 4 | 4 | 2 |
+| St. Gallen | SG | 7 | 6 | 6 | 2 |
+| Stammheim | ZH | 8 | 5 | 5 | 2 |
+| Uttwil | TG | 2 | 2 | 2 | 2 |
+| Wigoltingen | TG | 2 | 2 | 2 | 2 |
+| Wäldi | TG | 2 | 2 | 2 | 2 |
+| Altstätten | SG | 1 | 1 | 1 | 1 |
+| Amlikon-Bissegg | TG | 1 | 1 | 1 | 1 |
+| Bern | BE | 8 | 6 | 6 | 1 |
+| Ebnat-Kappel | SG | 2 | 1 | 1 | 1 |
+| Egnach | TG | 1 | 1 | 1 | 1 |
+| Erlach | BE | 1 | 1 | 1 | 1 |
+| Frauenfeld | TG | 1 | 1 | 1 | 1 |
+| Fribourg | FR | 1 | 1 | 1 | 1 |
+| Genève | GE | 6 | 3 | 3 | 1 |
+| Hallau | SH | 1 | 1 | 1 | 1 |
+| Huttwil | BE | 2 | 2 | 2 | 1 |
+| Hüttwilen | TG | 2 | 2 | 2 | 1 |
+| Interlaken | BE | 1 | 1 | 1 | 1 |
+| Madiswil | BE | 1 | 1 | 1 | 1 |
+| Marthalen | ZH | 2 | 1 | 1 | 1 |
+| Nesslau | SG | 1 | 1 | 1 | 1 |
+| Oberburg | BE | 1 | 1 | 1 | 1 |
+| Rheineck | SG | 1 | 1 | 1 | 1 |
+| Romanshorn | TG | 1 | 1 | 1 | 1 |
+| Schwarzenburg | BE | 3 | 3 | 3 | 1 |
+| Stein am Rhein | SH | 1 | 1 | 1 | 1 |
+| Thayngen | SH | 1 | 1 | 1 | 1 |
+| Thun | BE | 1 | 1 | 1 | 1 |
+| Trogen | AR | 1 | 1 | 1 | 1 |
+| Willisau | LU | 1 | 1 | 1 | 1 |
+| Zweisimmen | BE | 1 | 1 | 1 | 1 |
+| Zürich | ZH | 13 | 5 | 5 | 1 |
+
+- **Beim Ablesen weggelassen:**
+  - vor allem Brückenfotos (15);
+  - Platz- und Strassenansichten mit mehreren Häusern, Häuserzeilen ohne passende Nummer;
+  - Details grosser Bauten (Portale, Ladenfronten);
+  - verdeckte Häuser, eine Kirche und ein Abbruch.
+- **Von mir zurückgenommen (49 der 178 abgelesenen Zeilen):**
+  - Erker-Ausschnitte, Türdetails und eine Platzansicht;
+  - Titel mit zwei Hausnummern und Doppelhäuser;
+  - eine Hausnummer, die auch zum Nachbarhaus passen könnte;
+  - Häuser hinter Hecken oder Bäumen, Abendlicht, gemischte Fassaden, Farben im Schatten.
+  - In einer der drei Gruppen hat der Ableser die Farben farbiger Fassaden aus Schatten und Bewölkung aufgehellt. Welche Zeilen das betrifft, ist nicht mehr feststellbar. Darum habe ich aus dieser Gruppe alle Fassaden weggelassen, die nicht weiss oder hellgrau sind (29 Zeilen).
+- **Vor dem Commit zurückgenommen (1 Eintrag):** Stadtplatz 13 in Aarberg lag auf einem Spielhaus, das schon einen Eintrag hat.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 128 neue Einträge.
+  - Landesweit sind es jetzt 7835 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 128 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 % (Prüfung über Name und Lage).
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Bächistrasse 10 in Kemmental, Hauptstrasse 44 in Ermatingen, Bergstrasse 45 in Kreuzlingen): keine Seitenfehler.
+  - Kreuzlingen: Das Haus Bergstrasse 45 ist jetzt hell verputzt statt dunkel.
+  - Ermatingen und Kemmental: Die Riegelhäuser waren schon vorher als Riegel dargestellt (Kantonsraster); die Änderung ist kaum zu sehen.
+  - Die übrigen Unterschiede sind Fahrzeuge und Baumschatten.
+
+| Adresse | amtliche Adresse des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Gerbergasse 5 (Altstätten) | Gerbergasse 5 | bemalt, Wand #f0efea, Läden #7f8c9c | [Foto](https://commons.wikimedia.org/wiki/File:Gerbergasse_5_in_Altst%C3%A4tten_SG_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Flugplatzstrasse 4 (Amlikon-Bissegg) | Flugplatzstrasse 4 | riegel_dunkel, Wand #e9e5dc, Läden #6f7a5a, Sockel #b5aa8e | [Foto](https://commons.wikimedia.org/wiki/File:Flugplatzstrasse_4_in_Amlikon.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 19 (Berg (TG)) | Dorfstrasse 19 | riegel_dunkel, Wand #f2efea, Läden #2a7a4a | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_19,_Riegelhaus_in_Mauren_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Hardstrasse 7 (Berg (TG)) | Hardstrasse 7 | riegel_dunkel, Wand #f2f0ec, Läden #2a6a5a | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Hardstrasse_7_in_Unterhard,_Gemeinde_Berg_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Seestrasse 55 (Berlingen) | Seestrasse 55 | putz, Wand #ebe8e3, Läden #2e6b45, Sockel #cfc9be | [Foto](https://commons.wikimedia.org/wiki/File:Seestrasse_55_%22zum_Ph%C3%B6nix%22_in_Berlingen_TG_(2016).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Seestrasse 80 (Berlingen) | Seestrasse 80 | riegel_dunkel, Wand #eeedea, Läden #2a6a35 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_%22zur_Palme%22,_Seestrasse_80_in_Berlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Gerberngasse 29 (Bern) | Gerberngasse 29 | putz, Wand #ece7da, Läden #a84a3c, Sockel #bdbdb3 | [Foto](https://commons.wikimedia.org/wiki/File:Waschhaus_Gerberngasse_29_in_Bern_(2019).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Heidengasse 20 (Bürglen (TG)) | Heidengasse 20 | putz, Wand #ecebe6, Läden #5d7a8c | [Foto](https://commons.wikimedia.org/wiki/File:Heidengasse_20_(%26_22.1)_in_B%C3%BCrglen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Schlosshalde 2 (Bürglen (TG)) | Schlosshalde 2 | putz, Wand #e6e6e0, Läden #7a8c9a | [Foto](https://commons.wikimedia.org/wiki/File:Schlosshalde_2_in_B%C3%BCrglen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Hauptstrasse 47 (Diessenhofen) | Hauptstrasse 47 | altstadt, Wand #efebe2, Läden #b04a3a | [Foto](https://commons.wikimedia.org/wiki/File:%22Zum_Neubau%22,_Hauptstrasse_47,_Diessenhofen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Hintergasse 20 (Diessenhofen) | Hintergasse 20 | riegel_dunkel, Wand #f1efea | [Foto](https://commons.wikimedia.org/wiki/File:Hintergasse_20_in_Diessenhofen_TG_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Rheinhalde 11 (Diessenhofen) | Rheinhalde 11 | altstadt, Wand #e3e4dd, Läden #4d7a52 | [Foto](https://commons.wikimedia.org/wiki/File:Rheinhalde_11_(zur_alten_Farb)_in_Diessenhofen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Rheinhalde 9 (Diessenhofen) | Rheinhalde 9 | altstadt, Wand #e8e7e2, Läden #3f6e48 | [Foto](https://commons.wikimedia.org/wiki/File:Rheinhalde_9_(%22Kornhaus%22)_in_Diessenhofen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Eichstrasse 19 (Ebnat-Kappel) | Eichstrasse 19 | schindel, Wand #6b4838, Sockel #ecebe6 | [Foto](https://commons.wikimedia.org/wiki/File:Eichstrasse_19_in_Ebnat-Kappel_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Seeweg 10 (Egnach) | Seeweg 10 | putz, Wand #eef0ee, Läden #4a8a9a, Sockel #a9c6d0 | [Foto](https://commons.wikimedia.org/wiki/File:Seeweg_10_in_Egnach_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Galsstrasse 5 (Erlach) | Galsstrasse 5 | romand, Wand #ebe9e2, Läden #1f6e5e | [Foto](https://commons.wikimedia.org/wiki/File:Galsstrasse_5_in_Erlach_BE.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Hauptstrasse 14 (Erlen) | Hauptstrasse 14 | riegel_dunkel, Wand #f1efea, Läden #b23a3c | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Hauptstrasse_14_in_Buchackern_(Erlen_TG9.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 24 (Erlen) | Hauptstrasse 24 | riegel_dunkel, Wand #efefec | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_24_in_Erlen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Lenzenhausstrasse 4 (Erlen) | Lenzenhausstrasse 4 | riegel_dunkel, Wand #f0f0ee, Läden #a9b7c9 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_%22Sonnenblick%22_Lenzenhausstrasse_4_in_Erlen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 41 (Ermatingen) | Hauptstrasse 41 | riegel_dunkel, Wand #f1f0ec, Läden #255a3c, Sockel #c7c7c2 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_41_in_Triboltingen_(Ermatingen,_2024).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2024 |
+| Hauptstrasse 44 (Ermatingen) | Hauptstrasse 44 | riegel_dunkel, Wand #f1efea, Läden #3a6a4a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_44_in_Triboltingen_(Ermatingen,_2024).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2024 |
+| Hauptstrasse 54 (Ermatingen) | Hauptstrasse 54 | riegel_dunkel, Wand #eceae4 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_54,_Triboltingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Kirchgasse 13 (Ermatingen) | Kirchgasse 13 | riegel_dunkel, Wand #f2f0ea, Läden #aab4c0 | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Kirchgasse_13_in_Ermatingen-_MG_1052.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 49 (Felben-Wellhausen) | Hauptstrasse 49 | riegel_dunkel, Wand #efede6, Läden #7a4a30 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_49_in_Felben_(TG).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Ringstrasse 1 (Felben-Wellhausen) | Ringstrasse 1 | putz, Wand #f0efea, Läden #1f6a45 | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Ringstrasse_1_in_Wellhausen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptstrasse 30 (Flaach) | Hauptstrasse 30 | riegel_dunkel, Wand #f3f0ea, Läden #1f6b4a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_30_in_Flaach_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 31 (Flaach) | Hauptstrasse 31 | riegel_dunkel, Wand #eeebe4, Läden #2f7a4a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_31_in_Flaach_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 38 (Flaach) | Hauptstrasse 38 | riegel_dunkel, Wand #f0efea, Läden #7a3d2a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_38_(-42)_in_Flaach_ZH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Bankgasse 6 (Frauenfeld) | Bankgasse 6, Freie-Strasse 28 | altstadt_laeden, Wand #d3d9de, Läden #3a4f5a | [Foto](https://commons.wikimedia.org/wiki/File:Bankgasse_6_in_Frauenfeld.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Route des Alpes 2 (Fribourg) | Route des Alpes 2 | gruenderzeit, Wand #e4dcc2 | [Foto](https://commons.wikimedia.org/wiki/File:Route_des_Alpes_2,_Fribourg.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 6 (Gachnang) | Dorfstrasse 6 | riegel_dunkel, Wand #f0eee8, Läden #1f6a4f | [Foto](https://commons.wikimedia.org/wiki/File:Kleinbauernhaus_Dorfstrasse_6_in_Kefikon_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Dorfstrasse 9 (Gachnang) | Dorfstrasse 9 | riegel_dunkel, Wand #f0eeea, Läden #4f7a3a | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Dorfstrasse_9_in_Kefikon_TG_(Gachnang).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Quai de l'Ile 15 (Genève) | Quai de l'Ile 15 | gruenderzeit, Wand #c4bda0, Sockel #bcbbbc | [Foto](https://commons.wikimedia.org/wiki/File:Quai_de_l%27Ile_15_%C3%A0_Gen%C3%A8ve_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Hauptstrasse 35 (Hallau) | Hauptstrasse 35 | putz, Wand #eeeeea, Läden #1e3a2e | [Foto](https://commons.wikimedia.org/wiki/File:%22Metzgerrain%22,_Hauptstrasse_35_in_Hallau_SH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Dorfstrasse 18 (Hemishofen) | Dorfstrasse 18 | riegel_dunkel, Wand #efede6 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_18_in_Hemishofen_SH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Dorfstrasse 3 (Hemishofen) | Dorfstrasse 3 | riegel_dunkel, Wand #f0ece0, Läden #929d6e | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_3_in_Hemishofen_SH_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Dorfstrasse 6 (Hemishofen) | Dorfstrasse 6 | riegel_dunkel, Wand #f2f0ec, Läden #5a9a48 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_6_(zur_alten_Schmiede)_in_Hemishofen_SH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Marktgasse 16 (Huttwil) | Marktgasse 16 | altstadt, Wand #d3d6c8, Läden #4d6b55 | [Foto](https://commons.wikimedia.org/wiki/File:Huttwil_-_Weinhandlung_Sonne_(Marktgasse_16).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 10 (Hüttlingen) | Dorfstrasse 10 | riegel_dunkel, Wand #f0eee8, Läden #2b4a3d | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_10_in_Mettendorf_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Frohwies 1 (Hüttlingen) | Frohwies 1 | riegel_dunkel, Wand #ecebe4, Läden #7a5a3c | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Frohwies_1_in_Mettendorf_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Geigenhofstrasse 13 (Hüttlingen) | Geigenhofstrasse 11, Geigenhofstrasse 13 | riegel_dunkel, Wand #efeee9, Läden #2b4c3c | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Geigenhofstrasse_13_in_H%C3%BCttlingen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptstrasse 51 (Hüttlingen) | Hauptstrasse 51 | riegel_dunkel, Wand #f1efe8, Läden #1e4a3a, Sockel #e3dcc0 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_51_in_H%C3%BCttlingen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 13 (Hüttwilen) | Dorfstrasse 13 | riegel_dunkel, Wand #f0eee8, Läden #2f5b5a | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_13_in_H%C3%BCttwilen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Niesenstrasse 25 (Interlaken) | Niesenstrasse 25 | putz, Wand #ebe3d5, Läden #7a2a35 | [Foto](https://commons.wikimedia.org/wiki/File:Niesenstrasse_25_in_Interlaken.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 117 (Jenaz) | Hauptstrasse 117 | putz, Wand #eeeeeb, Läden #4f6b66, Sockel #bcbbb7 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_117_in_Jenaz_GR_(2021).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Hauptstrasse 97 (Jenaz) | Hauptstrasse 97 | holz_dunkel, Wand #725f50, Läden #a06c4d, Sockel #e8e7e3 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_97_in_Jenaz_GR.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Bienenweg 3 (Kemmental) | Bienenweg 3 | riegel_dunkel, Wand #ebe8df, Läden #6a4a32 | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Bienenweg_3,_Ellighausen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Bächistrasse 10 (Kemmental) | Bächistrasse 10 | riegel_dunkel, Wand #f2f1ec, Läden #2d4a33 | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A4chistrasse_10_in_Ellighausen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Bächistrasse 9 (Kemmental) | Bächistrasse 9 | riegel_dunkel, Wand #f2f0ea, Läden #1f5a48, Sockel #d2d2cc | [Foto](https://commons.wikimedia.org/wiki/File:B%C3%A4chistrasse_9_in_Ellighausen_TG_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Mannenmühlestrasse 16 (Kemmental) | Mannenmühlestrasse 16 | riegel_dunkel, Wand #f2f1ec, Läden #2f3a3a | [Foto](https://commons.wikimedia.org/wiki/File:Mannenm%C3%BChlestrasse_16,_Hugelshofen_(Kemmental).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Risistrasse 3 (Kemmental) | Risistrasse 3 | riegel_dunkel, Wand #f2f0ea, Läden #2a6a4a | [Foto](https://commons.wikimedia.org/wiki/File:Risistrasse_3_in_Dotnacht-Engelswilen,_Gemeinde_Kemmental_TG_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Hafenstrasse 19 (Kesswil) | Hafenstrasse 19 | riegel_dunkel, Wand #f0eee7, Läden #b4c23e | [Foto](https://commons.wikimedia.org/wiki/File:Hafenstrasse_19_in_Kesswil_TG_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Hafenstrasse 28 (Kesswil) | Hafenstrasse 28 | riegel_dunkel, Wand #efede8, Läden #b9c4cc | [Foto](https://commons.wikimedia.org/wiki/File:Hafenstrasse_28_in_Kesswil_TG_-_Seegasthof_Schiff_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Hafenstrasse 5 (Kesswil) | Hafenstrasse 5 | schindel, Wand #d06a55, Läden #2f3a38, Sockel #ece9e3 | [Foto](https://commons.wikimedia.org/wiki/File:Hafenstrasse_5_in_Kesswil_TG_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Seeweg 1 (Kesswil) | Seeweg 1 | riegel_dunkel, Wand #efede6, Läden #3d7a4f | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Seeweg_1_in_Kesswil.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Bachstrasse 17 (Kreuzlingen) | Bachstrasse 17 | wohnblock, Wand #d4d6d4 | [Foto](https://commons.wikimedia.org/wiki/File:Bachstrasse_17_in_Kreuzlingen_(Mai_2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Bergstrasse 24 (Kreuzlingen) | Bergstrasse 24 | putz, Wand #cad3da, Läden #3f5a4f | [Foto](https://commons.wikimedia.org/wiki/File:Bergstrasse_24_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bergstrasse 45 (Kreuzlingen) | Bergstrasse 45 | putz, Wand #e2d8c0, Läden #6a3a2a | [Foto](https://commons.wikimedia.org/wiki/File:Bergstrasse_45_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 100 (Kreuzlingen) | Hauptstrasse 100, Hauptstrasse 102 | putz, Wand #e6e0b8, Läden #8a2a2a | [Foto](https://commons.wikimedia.org/wiki/File:Wohn-_und_Gesch%C3%A4ftshaus_Hauptstrasse_100_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 20 (Kreuzlingen) | Hauptstrasse 20 | putz, Wand #e8b48a, Läden #3f6fa8 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_20_in_Kreuzlingen_(2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Hauptstrasse 27 (Kreuzlingen) | Hauptstrasse 27 | putz, Wand #eeeeec, Läden #2f4a3a | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Doldenhof,_Hauptstrasse_27_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptstrasse 54 (Kreuzlingen) | Hauptstrasse 54 | buero, Wand #b3a898 | [Foto](https://commons.wikimedia.org/wiki/File:Gesch%C3%A4fts-_und_B%C3%BCrohaus_Hauptstrasse_54_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptstrasse 66 (Kreuzlingen) | Hauptstrasse 66 | gruenderzeit, Wand #e9e9e6, Läden #1f8a78 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_66_in_Kreuzlingen_(2015).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Klosterhofstrasse 1 (Kreuzlingen) | Klosterhofstrasse 1 | putz, Wand #ebcbc5, Läden #eeeeea | [Foto](https://commons.wikimedia.org/wiki/File:Klosterhofstrasse_1_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Konstanzerstrasse 64 (Kreuzlingen) | Konstanzerstrasse 64 | putz, Wand #e3e1dc, Läden #c8302c | [Foto](https://commons.wikimedia.org/wiki/File:Konstanzerstrasse_64_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Konstanzerstrasse 70 (Kreuzlingen) | Konstanzerstrasse 70 | gruenderzeit, Wand #e2cc8e, Läden #4f6478 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_Primula._Konstanzerstrasse_70-2.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Käsbachstrasse 14 (Kreuzlingen) | Käsbachstrasse 14 | riegel, Wand #eceef0, Läden #a5b2c4 | [Foto](https://commons.wikimedia.org/wiki/File:K%C3%A4sbachstrasse_14_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Käsbachstrasse 16 (Kreuzlingen) | Käsbachstrasse 16 | riegel_dunkel, Wand #f2f0ec, Läden #5f8f5f | [Foto](https://commons.wikimedia.org/wiki/File:K%C3%A4sbachstrasse_16_in_Kreuzlingen_(Teilansicht).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Quellenstrasse 14 (Kreuzlingen) | Quellenstrasse 14 | putz, Wand #e0c4aa, Läden #e6e4de | [Foto](https://commons.wikimedia.org/wiki/File:Quellenstrasse_14_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Quellenstrasse 15 (Kreuzlingen) | Quellenstrasse 15 | putz, Wand #d6d4ce, Läden #6e2a22 | [Foto](https://commons.wikimedia.org/wiki/File:Quellenstrasse_15_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Romanshornerstrasse 68 (Kreuzlingen) | Romanshornerstrasse 68 | riegel_dunkel, Wand #f2eee6, Läden #2a6a45 | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Romanshornerstrasse_68_in_Kreuzlingen_-_MG_0662.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Romanshornerstrasse 74 (Kreuzlingen) | Romanshornerstrasse 74 | putz, Wand #ececea, Läden #3f8a58 | [Foto](https://commons.wikimedia.org/wiki/File:Romanshornerstrasse_74_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Rosgartenstrasse 5 (Kreuzlingen) | Rosgartenstrasse 5 | putz, Wand #e6dcc8, Läden #b0402a | [Foto](https://commons.wikimedia.org/wiki/File:Rosgartenstrasse_5_in_Kreuzlingen_TG_(2016).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Schützenstrasse 11 (Kreuzlingen) | Schützenstrasse 11, Schützenstrasse 11.1 | putz, Wand #ebebe6, Läden #1f6080 | [Foto](https://commons.wikimedia.org/wiki/File:Sch%C3%BCtzenstrasse_11_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Säntisstrasse 17 (Kreuzlingen) | Säntisstrasse 17 | putz, Wand #e3d3b5 | [Foto](https://commons.wikimedia.org/wiki/File:S%C3%A4ntisstrasse_17_in_Kreuzlingen_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Tellstrasse 12 (Kreuzlingen) | Tellstrasse 12 | putz, Wand #c8c6bb, Läden #1f6b4a | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Tellstrasse_12_in_Kreuzlingen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 34 (Lengwil) | Hauptstrasse 34 | riegel_dunkel, Wand #eceae4, Läden #1f6458 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_34_in_Oberhofen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Kirchstrasse 6 (Lengwil) | Kirchstrasse 6 | riegel_dunkel, Wand #f2efe9 | [Foto](https://commons.wikimedia.org/wiki/File:Kirchstrasse_6_in_Illighausen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Plattenstrasse 7 (Madiswil) | Plattenstrasse 7 | riegel_dunkel, Wand #ece9e2, Läden #3f6e4a | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Plattenstrasse_7_in_Madiswil_BE.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Feldstrass 10 (Marthalen) | Feldstrass 10, Feldstrass 10a | riegel_dunkel, Wand #f2f0eb, Läden #2d4a3a | [Foto](https://commons.wikimedia.org/wiki/File:Feldstrasse_10-10a_in_Ellikon_am_Rhein_(Marthalen_ZH).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 10 (Märstetten) | Dorfstrasse 10 | riegel_dunkel, Wand #ece8de, Läden #6f8c7a | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%A4rstetten_Wohnhaus_Alter_L%C3%B6we_Dorfstrasse_10.JPG) · JoachimKohler-HB · CC BY-SA 3.0 · 2011 |
+| Hauptstrasse 18 (Märstetten) | Hauptstrasse 18 | riegel_dunkel, Wand #efede6 | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_18,_Ottoberg_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Schlösslistrasse 5 (Märstetten) | Schlösslistrasse 5 | riegel_dunkel, Wand #f1efea, Läden #3e5a48 | [Foto](https://commons.wikimedia.org/wiki/File:Schl%C3%B6sslistrasse_5,_Ottoberg_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Unterholzstrasse 2 (Märstetten) | Unterholzstrasse 2 | riegel_dunkel, Wand #f0eee9, Läden #2f6b3f | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Unterholzstrasse_2_in_Ottoberg_TG_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Sidwaldstrasse 11 (Nesslau) | Sidwaldstrasse 11 | putz, Wand #c6ac9a, Läden #b09a52 | [Foto](https://commons.wikimedia.org/wiki/File:Sidwaldstrasse_11_in_Neu_St._Johann.jpg) · JoachimKohlerBremen · CC BY-SA 4.0 · 2018 |
+| Emmentalstrasse 39 (Oberburg) | Emmentalstrasse 39 | riegel, Wand #d9d4c6, Läden #3a6a48, Sockel #a9a9a3 | [Foto](https://commons.wikimedia.org/wiki/File:Emmentalstrasse_39_in_Oberburg.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 35 (Rheineck) | Hauptstrasse 35 | altstadt, Wand #e9eae6, Läden #a8283a, Sockel #dcc58a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_35_in_Rheineck_SG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Egnacherweg 7 (Romanshorn) | Egnacherweg 7 | putz, Wand #e8eae8, Läden #808d82, Sockel #b3b0a8 | [Foto](https://commons.wikimedia.org/wiki/File:Egnacherweg_7_in_Romanshorn.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Kurriedweg 4 (Schwarzenburg) | Kurriedweg 4 | putz, Wand #eeece4 | [Foto](https://commons.wikimedia.org/wiki/File:Albligen,_Kurriedweg_4.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Gallusstrasse 29 (St. Gallen) | Gallusstrasse 29 | riegel_dunkel, Wand #eeede8, Sockel #bebdb8 | [Foto](https://commons.wikimedia.org/wiki/File:Fachwerkhaus_Gallusstrasse_29_in_St._Gallen_-_2017.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Raiffeisenplatz 8 (St. Gallen) | Raiffeisenplatz 8 | buero, Wand #4b464d | [Foto](https://commons.wikimedia.org/wiki/File:Raiffeisen_Schweiz,_Geb%C3%A4ude_Raiffeisenplatz_8_in_St._Gallen_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Kellhofstrasse 10 (Stammheim) | Kellhofstrasse 10 | riegel, Wand #efece4 | [Foto](https://commons.wikimedia.org/wiki/File:Kellhofstrasse_10_in_Unterstammheim_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Kirchweg 1 (Stammheim) | Kirchweg 1 | riegel_dunkel, Wand #eeede7, Läden #3a4d4a | [Foto](https://commons.wikimedia.org/wiki/File:W%C3%A4chterhus,_Kirchweg_1_in_Unterstammheim_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Rathausplatz 10 (Stein am Rhein) | Rathausplatz 10 | riegel_dunkel, Wand #efe0bc, Läden #8a3a32, Sockel #ccc8bf | [Foto](https://commons.wikimedia.org/wiki/File:Rathausplatz_10_in_Stein_am_Rhein.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Dorfstrasse 13 (Thayngen) | Dorfstrasse 13 | riegel_dunkel, Wand #f2efe8, Läden #4e8a70 | [Foto](https://commons.wikimedia.org/wiki/File:%22Am_Rohn%22,_Dorfstrasse_13_in_Thayngen_SH_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Burgstrasse 22 (Thun) | Burgstrasse 22 | riegel_dunkel, Wand #e2d29a, Läden #8a5a3a, Sockel #aaa396 | [Foto](https://commons.wikimedia.org/wiki/File:%22Knabensch%C3%BCtzenhaus%22_Burgstrasse_22_in_Thun_(Nov._2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Speicherstrasse 2 (Trogen) | Speicherstrasse 2 | schindel, Wand #d8cca6, Läden #4f7050 | [Foto](https://commons.wikimedia.org/wiki/File:Speicherstrasse_2_in_Trogen_AR_(2017).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Egelbachstrasse 13 (Tägerwilen) | Egelbachstrasse 13 | riegel_dunkel, Wand #f0eeea, Läden #245a40 | [Foto](https://commons.wikimedia.org/wiki/File:Egelbachstrasse_13_in_T%C3%A4gerwilen_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 57 (Tägerwilen) | Hauptstrasse 57 | riegel, Wand #f0f0ee, Läden #9a2a3a | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Hauptstrasse_57_in_T%C3%A4gerwilen.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hinterdorfstrasse 28 (Tägerwilen) | Hinterdorfstrasse 28 | riegel_dunkel, Wand #f1efe9, Läden #1f5a40 | [Foto](https://commons.wikimedia.org/wiki/File:Hinterdorfstrasse_28_in_T%C3%A4gerwilen_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Seestrasse 20 (Uttwil) | Seestrasse 20 | putz, Wand #ecebe6, Läden #2a5f72 | [Foto](https://commons.wikimedia.org/wiki/File:Seestrasse_20_in_Uttwil_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Seestrasse 22 (Uttwil) | Seestrasse 22 | riegel_dunkel, Wand #eeeeec | [Foto](https://commons.wikimedia.org/wiki/File:Seestrasse_22_in_Uttwil_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bachtobelstrasse 66 (Weinfelden) | Bachtobelstrasse 66 | riegel_dunkel, Wand #efede6, Läden #6f8a3e | [Foto](https://commons.wikimedia.org/wiki/File:Bachtobelstrasse_66_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Bahnhofstrasse 12 (Weinfelden) | Bahnhofstrasse 12 | buero, Wand #dfe2e0 | [Foto](https://commons.wikimedia.org/wiki/File:Gesch%C3%A4ftshaus_Bahnhofstrasse_12_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Frauenfelderstrasse 17 (Weinfelden) | Frauenfelderstrasse 17 | riegel_dunkel, Wand #f0eee8, Läden #24503a | [Foto](https://commons.wikimedia.org/wiki/File:Frauenfelderstrasse_17_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Frauenfelderstrasse 39 (Weinfelden) | Frauenfelderstrasse 39 | riegel_dunkel, Wand #efebe3, Läden #3d6b4f | [Foto](https://commons.wikimedia.org/wiki/File:%22Malerh%C3%BCsli%22_Frauenfelderstrasse_39_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Frauenfelderstrasse 43 (Weinfelden) | Frauenfelderstrasse 43 | riegel, Wand #eeeeea, Läden #b8303a | [Foto](https://commons.wikimedia.org/wiki/File:Haus_%22Zur_Farb%22_Frauenfelderstrasse_43_in_Weinfelden.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Freiestrasse 22 (Weinfelden) | Freiestrasse 22 | putz, Wand #ecebe4, Läden #8a7e70 | [Foto](https://commons.wikimedia.org/wiki/File:Freiestrasse_22_in_Weinfelden_TG_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Gässliweg 26 (Weinfelden) | Gässliweg 26 | riegel_dunkel, Wand #ece9e0, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:G%C3%A4ssliweg_26_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Haustrasse 34 (Weinfelden) | Haustrasse 34 | riegel_dunkel, Wand #ece8de, Läden #3a5f45 | [Foto](https://commons.wikimedia.org/wiki/File:Haustrasse_34_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Hofackerstrasse 2 (Weinfelden) | Hofackerstrasse 2 | riegel_dunkel, Wand #efede6, Läden #2f6a4a | [Foto](https://commons.wikimedia.org/wiki/File:Hofackerstrasse_2_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Magdenaustrasse 11 (Weinfelden) | Magdenaustrasse 11 | putz, Wand #f0efea, Läden #2f5e3e | [Foto](https://commons.wikimedia.org/wiki/File:Magdenaustrasse_11_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Steinachstrasse 9 (Weinfelden) | Steinachstrasse 9 | putz, Wand #eeede6, Läden #6c7270, Sockel #c4c4bf | [Foto](https://commons.wikimedia.org/wiki/File:Steinachstrasse_9_in_Weinfelden_(2025).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2025 |
+| Dorfstrasse 46 (Wiesendangen) | Dorfstrasse 46 | riegel_dunkel, Wand #f0efea | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_46_in_Wiesendangen_ZH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Wiesendangerstrasse 10 (Wiesendangen) | Wiesendangerstrasse 10, Wiesendangerstrasse 10b | putz, Wand #f0efea, Läden #2a6b4d | [Foto](https://commons.wikimedia.org/wiki/File:Bertschikon,_Wiesendangerstrasse_10.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Wiesendangerstrasse 11 (Wiesendangen) | Wiesendangerstrasse 11 | riegel_dunkel, Wand #efede6, Läden #3a6b4a | [Foto](https://commons.wikimedia.org/wiki/File:Ehem._M%C3%BChle_Wiesendangerstrasse_11_in_Bertschikon.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Oberdorfstrasse 17 (Wigoltingen) | Oberdorfstrasse 17 | putz, Wand #f0ede6, Läden #1f6a3c | [Foto](https://commons.wikimedia.org/wiki/File:Oberdorfstrasse_17_in_Wigoltingen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Oberdorfstrasse 5 (Wigoltingen) | Oberdorfstrasse 5 | putz, Wand #ece4d6, Läden #a8302c | [Foto](https://commons.wikimedia.org/wiki/File:Oberdorfstrasse_5_in_Wigoltingen_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2021 |
+| Menznauerstrasse 2 (Willisau) | Menznauerstrasse 2 | putz, Wand #ead8d0, Läden #6e1f2a | [Foto](https://commons.wikimedia.org/wiki/File:Willisau,_Kanton_Luzern,_Menznauerstrasse_2.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Lindstrasse 6 (Winterthur) | Lindstrasse 6 | gruenderzeit, Wand #dddcd6 | [Foto](https://commons.wikimedia.org/wiki/File:Lindstrasse_6_in_Winterthur_(Villa_Achtnich).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2015 |
+| Metzggasse 2 (Winterthur) | Metzggasse 2 | riegel_dunkel, Wand #e9ecec, Läden #2b6b3e | [Foto](https://commons.wikimedia.org/wiki/File:Riegelhaus_Metzgasse_2,_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Pflanzschulstrasse 43 (Winterthur) | Pflanzschulstrasse 43 | putz, Wand #ecebe5, Läden #2a5a3c | [Foto](https://commons.wikimedia.org/wiki/File:Pflanzschulstrasse_43_(Doppelwohnhaus_Rittmeyer)_in_Winterthur.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2017 |
+| Pflanzschulstrasse 8 (Winterthur) | Pflanzschulstrasse 8, Pflanzschulstrasse 8.1 | putz, Wand #ebe4d2, Läden #2e4a3a | [Foto](https://commons.wikimedia.org/wiki/File:%22Zum_Deutegg%22,_Pflanzschulstrasse_8_in_Winterthur_(2019).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Seidenstrasse 39 (Winterthur) | Seidenstrasse 39 | putz, Wand #e1ded3, Läden #2a3d34 | [Foto](https://commons.wikimedia.org/wiki/File:Seidenstrasse_39_in_Winterthur_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Bergstrasse 1 (Wäldi) | Bergstrasse 1 | riegel_dunkel, Wand #efedea, Läden #1f5240 | [Foto](https://commons.wikimedia.org/wiki/File:Engwilen_TG,_Bergstrasse_1.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Waldhof 3 (Wäldi) | Waldhof 3 | riegel_dunkel, Wand #eeebe3 | [Foto](https://commons.wikimedia.org/wiki/File:Fachwerkhaus_%22Waldhof_3%22_in_Schmidholz_(Gem._W%C3%A4ldi_TG).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Thunstrasse 2 (Zweisimmen) | Thunstrasse 2, Thunstrasse 2a | holz_dunkel, Wand #5a4232, Läden #3f6b4a, Sockel #ebe9e2 | [Foto](https://commons.wikimedia.org/wiki/File:Thunstrasse_2_in_Zweisimmen_(2014).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2014 |
+| Münsterhof 12 (Zürich) | Münsterhof 12 | altstadt_laeden, Wand #e3ded8, Läden #2e5577 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BCnsterhof_12_in_Z%C3%BCrich_(2022).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2022 |
+
 ## Livegang 54 (18.12.2026)
 
 - Beide Live-Branches stehen auf 9845863. Neu sind 76 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 42 der 1516 durchsuchten Orte. Bei drei älteren Einträgen ist die Postleitzahl aus dem Namen entfernt.

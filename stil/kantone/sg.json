@@ -2797,6 +2797,81 @@
    "notiz": "Haus Nüssli, dunkelbraun gestrichen, weisse Fenster (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Haus_N%C3%BCssli,_Nesslau_SG_20220921-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Sidwaldstrasse 11",
+   "lat": 47.231743,
+   "lon": 9.193747,
+   "fassade": "putz",
+   "wand": "#c6ac9a",
+   "laeden": "#b09a52",
+   "dach": null,
+   "notiz": "Sidwaldstrasse 11, graurosa Rauputz, ockerfarbene Läden, weisse Lisenen (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohlerBremen, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Sidwaldstrasse_11_in_Neu_St._Johann.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gerbergasse 5",
+   "lat": 47.37772,
+   "lon": 9.537982,
+   "fassade": "bemalt",
+   "wand": "#f0efea",
+   "laeden": "#7f8c9c",
+   "dach": null,
+   "notiz": "Gerbergasse 5, weiss mit bunter Bemalung, graublaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gerbergasse_5_in_Altst%C3%A4tten_SG_(2018).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 35",
+   "lat": 47.465691,
+   "lon": 9.590701,
+   "fassade": "altstadt",
+   "wand": "#e9eae6",
+   "laeden": "#a8283a",
+   "dach": null,
+   "sockel": "#dcc58a",
+   "notiz": "Hauptstrasse 35, hellgrau-weiss, rote Läden, bemalter Fries, ockergelbes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_35_in_Rheineck_SG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Eichstrasse 19",
+   "lat": 47.261963,
+   "lon": 9.115972,
+   "fassade": "schindel",
+   "wand": "#6b4838",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#ecebe6",
+   "notiz": "Eichstrasse 19, Toggenburgerhaus, dunkelbraunes Holztäfer, weiss verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Eichstrasse_19_in_Ebnat-Kappel_(2018).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Gallusstrasse 29",
+   "lat": 47.42231,
+   "lon": 9.37602,
+   "fassade": "riegel_dunkel",
+   "wand": "#eeede8",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#bebdb8",
+   "notiz": "Fachwerkhaus Gallusstrasse 29, rotes Fachwerk, weiss, hellgraues Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fachwerkhaus_Gallusstrasse_29_in_St._Gallen_-_2017.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Raiffeisenplatz 8",
+   "lat": 47.421478,
+   "lon": 9.373681,
+   "fassade": "buero",
+   "wand": "#4b464d",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Raiffeisen Schweiz, dunkler Klinker (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Raiffeisen_Schweiz,_Geb%C3%A4ude_Raiffeisenplatz_8_in_St._Gallen_(2017).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

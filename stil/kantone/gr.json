@@ -2710,6 +2710,32 @@
    "notiz": "Hotel Le Prese (Kurhaus), gelb mit lachsroten Lisenen, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:LePreseHotelKurhaus.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 117",
+   "lat": 46.926983,
+   "lon": 9.722047,
+   "fassade": "putz",
+   "wand": "#eeeeeb",
+   "laeden": "#4f6b66",
+   "dach": null,
+   "sockel": "#bcbbb7",
+   "notiz": "Hauptstrasse 117, weiss, graugrüne Läden, grauer Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_117_in_Jenaz_GR_(2021).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 97",
+   "lat": 46.928284,
+   "lon": 9.72052,
+   "fassade": "holz_dunkel",
+   "wand": "#725f50",
+   "laeden": "#a06c4d",
+   "dach": null,
+   "sockel": "#e8e7e3",
+   "notiz": "Hauptstrasse 97, dunkles Holz, hellbraune Läden, weiss verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_97_in_Jenaz_GR.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

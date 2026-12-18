@@ -4456,6 +4456,18 @@
    "notiz": "Bauernhaus, rotbraunes Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Hadi, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Salvenach_Ofenhausg%C3%A4ssli_35.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Route des Alpes 2",
+   "lat": 46.805492,
+   "lon": 7.160325,
+   "fassade": "gruenderzeit",
+   "wand": "#e4dcc2",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Route des Alpes 2, cremegelb mit graugrüner Sandsteingliederung (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Route_des_Alpes_2,_Fribourg.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

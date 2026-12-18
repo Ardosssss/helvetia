@@ -4330,6 +4330,18 @@
    "notiz": "Hörliweg 272, weiss geschindelt, grauer Betonsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:H%C3%B6rliweg_272_Teufen_P1031148.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Speicherstrasse 2",
+   "lat": 47.407879,
+   "lon": 9.461927,
+   "fassade": "schindel",
+   "wand": "#d8cca6",
+   "laeden": "#4f7050",
+   "dach": null,
+   "notiz": "Speicherstrasse 2, Appenzellerhaus, Täfer hell gelblichgrau, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Speicherstrasse_2_in_Trogen_AR_(2017).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 55 (18.12.2026)
+
+- Beide Live-Branches stehen auf e371207. Neu sind 128 Fassaden aus Commons-Fotos von zehn Fotografen, mit Adresse im Dateititel, aus 53 Gemeinden.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7835 Wahrzeichen.
+- Live-Test in Kreuzlingen bei der Bergstrasse 45:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+
 ## Fassaden aus Commons-Fotos ausgewählter Fotografen (18.12.2026)
 
 Bisher habe ich Commons-Fotos nur über die Lage gesucht. Dabei fehlen Fotos ohne Kamerakoordinaten und Fotos aus Orten, die in keiner Runde vorkamen. Diese Runde geht von den Fotografen aus, die im Spiel schon am häufigsten als Quelle stehen und ihre Fotos oft nach Strasse, Hausnummer und Ort benennen.

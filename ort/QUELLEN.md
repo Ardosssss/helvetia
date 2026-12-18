@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 51 (18.12.2026)
+
+- Beide Live-Branches stehen auf 17fdba4. Neu sind 143 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 55 der 199 durchsuchten Dörfer.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7495 Wahrzeichen.
+- Live-Test in St. Moritz bei der Via Tegiatscha 19:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 16 von 17 Luftbildern über den Hintergrundweg.
+- Die Ortsanzeige nennt «Via Tegiatscha 19».
+
 ## Fassaden aus Commons-Fotos in 199 Dörfern der Wikidata-Runden 18 bis 20 (18.12.2026)
 
 Gleiches Verfahren wie bei den 55 Orten zuvor, jetzt für alle Orte der Wikidata-Runden 18 bis 20 (Dörfer mit mindestens acht Wikidata-Objekten, von Meilen und Thalwil über die Berner, Thurgauer und Appenzeller Dörfer bis Zermatt und St. Moritz), jeweils im selben Ausschnitt. Die Pipeline lief in vier Teilen; vier Hilfsagenten haben die Bögen gelesen.

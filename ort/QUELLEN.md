@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Prüfung aller Wahrzeichen auf Doppelbelegung (18.12.2026)
+
+Nach den Doppelbelegungen in der Commons-Runde habe ich alle 7495 Wahrzeichen paarweise geprüft (Umrissrahmen, Überlappung über 80 %). Es gibt 39 solche Paare, alle aus früheren Runden:
+
+- **31 Paare** sind automatisch erkannte Kirchen, deren Teile (Schiff, Turm, Chor) als eigene Einträge mit demselben Kirchenstil vorliegen. Sie sehen gleich aus; es gibt nichts zu korrigieren.
+- **Einige Paare** haben verschieden grosse Rahmen, die sich nur überdecken (zum Beispiel LAC und ehemaliges Grand Hotel Palace in Lugano, Kapellbrücke und Wasserturm in Luzern). Das Spiel ordnet ein Wahrzeichen nur dem Haus zu, dessen Mittelpunkt und Grösse auf 1,5 bzw. 2,5 m passen; hier trifft also jeder Eintrag sein eigenes Spielhaus.
+- **8 Paare** liegen wirklich auf demselben Spielhaus: Ring 3/5, 11/13 und 14/16 in der Bieler Altstadt sowie Hauptstrasse 41/43, 47/49, 53/55, 59/61 und 17/19 (Schloss-Beck) im Nidauer Stedtli. Dort hat swissBUILDINGS3D zwei Reihenhäuser zu einem Körper verschmolzen, und das Spiel zeigt die Farbe des ersten Eintrags. Die beiden Häuser getrennt zu färben, ginge nur mit getrennter Geometrie in den Regionsdaten; das bleibt offen.
+
 ## Livegang 51 (18.12.2026)
 
 - Beide Live-Branches stehen auf 17fdba4. Neu sind 143 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 55 der 199 durchsuchten Dörfer.

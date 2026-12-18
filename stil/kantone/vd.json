@@ -3006,6 +3006,44 @@
       "notiz": "Steinhaus Rue du Château 8, graubeiger Molassesandstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Rue_du_Ch%C3%A2teau_8,_Moudon_VD_20220926-jag9889.jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Chemin de l'Eglise 13",
+      "lat": 46.697174,
+      "lon": 6.714559,
+      "fassade": "romand",
+      "wand": "#edede8",
+      "laeden": "#4a6a52",
+      "dach": null,
+      "notiz": "Pfarrhaus, weiss, grün-weiss geflammte Läden, graue Gewände (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus_und_ehemaliges_Ofenhaus,_Bercher_VD_20221003-jag9889.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue des Terreaux 1",
+      "lat": 46.722157,
+      "lon": 6.531702,
+      "fassade": "romand",
+      "wand": "#e6e4dd",
+      "laeden": "#3f6660",
+      "dach": null,
+      "sockel": "#b5ad9f",
+      "notiz": "Maison Lebel, weiss mit gelben Steingewänden, grüne Läden, Arkaden-Erdgeschoss aus Stein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Maison_Lebel,_Orbe_VD_20221029-jag9889.jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Avenue du Cloître 35",
+      "lat": 46.315533,
+      "lon": 6.974296,
+      "fassade": "romand",
+      "wand": "#dcc29b",
+      "laeden": "#7a4240",
+      "dach": null,
+      "sockel": "#cbaa8e",
+      "notiz": "Avenue du Cloître 35 (Caveau du Cloître), ockergelb, weinrote Läden, rosa Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Krzysztof Golik, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Avenue_du_Cloitre_35_in_Aigle.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

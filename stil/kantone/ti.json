@@ -2000,6 +2000,44 @@
    "notiz": "La Casa Rossa, ockergelb mit roten Terrakotta-Gewänden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bellinzona_-_La_Casa_Rossa,_via_Nosetto_1_(2015).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via A. Giovannini 16",
+   "lat": 46.358746,
+   "lon": 8.971647,
+   "fassade": "backstein",
+   "wand": "#a0604c",
+   "laeden": "#ddd8ce",
+   "dach": null,
+   "sockel": "#e6cbb8",
+   "notiz": "Villa Via Giovannini 16, Backstein mit Fries, hellgraue Läden, rosa verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Via_A._Giovannini_16_in_Biasca_TI_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Lucomagno 14",
+   "lat": 46.361217,
+   "lon": 8.970941,
+   "fassade": "putz",
+   "wand": "#dcd6cb",
+   "laeden": "#7e979c",
+   "dach": null,
+   "sockel": "#c4c3bf",
+   "notiz": "Municipio, hellgraubeige, graublaue Läden, grauer Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Municipio_di_Biasca,_Via_Lucomagno_14_(2026).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Nadro 1",
+   "lat": 46.359234,
+   "lon": 8.972227,
+   "fassade": "putz",
+   "wand": "#ecd3a8",
+   "laeden": "#807353",
+   "dach": null,
+   "notiz": "Casa San Giuseppe, ockergelb, olivbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Casa_San_Giuseppe,_Via_Nadro_1_a_Biasca_(2026).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

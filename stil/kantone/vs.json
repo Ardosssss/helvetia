@@ -2355,6 +2355,19 @@
    "notiz": "Villa Margherita, Bahnhofstrasse 29, weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_29,_Zermatt.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue du Village 56",
+   "lat": 46.17886,
+   "lon": 7.575303,
+   "fassade": "holz_dunkel",
+   "wand": "#5a3e30",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#d8d2c6",
+   "notiz": "Altes Walliser Holzhaus, dunkles Holz, weiss verputzter Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Christian David, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Vieux_village_de_Grimentz_-_Rue_du_Village_56.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

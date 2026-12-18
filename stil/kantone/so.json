@@ -2173,6 +2173,18 @@
    "notiz": "Bauernhaus Moosstrasse 26, dunkles Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lu-xin, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Biberist_Moosstrasse_26.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 8",
+   "lat": 47.341637,
+   "lon": 7.702903,
+   "fassade": "putz",
+   "wand": "#e2e2de",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnhaus mit Brunnen, hellgrau-weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_mit_Brunnen,_M%C3%BCmliswil_SO_20240326-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

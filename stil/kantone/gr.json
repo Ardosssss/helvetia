@@ -2674,6 +2674,30 @@
    "notiz": "Via Maistra 139, hellocker, grüne Läden, Laden im Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Pontresina_-_Via_Maistra_139.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 9",
+   "lat": 46.788315,
+   "lon": 9.536585,
+   "fassade": "putz",
+   "wand": "#e0cca8",
+   "laeden": "#84503f",
+   "dach": null,
+   "notiz": "Wohnhaus Hauptstrasse 9, ockerbeige, rotbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Cayambe, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Churwalden_Hauptstrasse_9.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Veglia 20",
+   "lat": 46.642384,
+   "lon": 10.024007,
+   "fassade": "bemalt",
+   "wand": "#d6cfba",
+   "laeden": "#4c6452",
+   "dach": null,
+   "notiz": "Engadinerhaus, grauweiss mit Sgraffito, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Beat Ruest, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chinuos-chel_Via_Veglia_20_Haus_-_Chesa_(2).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

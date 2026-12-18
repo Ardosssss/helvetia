@@ -4444,6 +4444,18 @@
    "notiz": "Villa Bahnhofstrasse 5, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_Bahnhofstrasse_5_in_Murten.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Ofenhausgässli 35",
+   "lat": 46.913647,
+   "lon": 7.151103,
+   "fassade": "holz_dunkel",
+   "wand": "#6a3c28",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus, rotbraunes Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Hadi, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Salvenach_Ofenhausg%C3%A4ssli_35.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1230,6 +1230,147 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus Commons-Fotos in 497 Orten der Wikidata-Runde 22 (18.12.2026)
+
+Gleiches Verfahren wie in der Commons-Runde davor, jetzt für die 497 Orte der Wikidata-Runde 22 (Orte mit drei oder vier Wikidata-Objekten), jeweils im selben Ausschnitt. Die Pipeline lief in vier Teilen; zwei Hilfsagenten haben die Bögen gelesen. Doppelbelegungen prüfe ich vor dem Commit über Name und Lage.
+
+| Ort | Kanton | bestätigte Adressen | Kandidaten | Fotos geliefert | eingetragen |
+|---|---|---|---|---|---|
+| Mühleberg | BE | 16 | 15 | 15 | 9 |
+| Dachsen | ZH | 10 | 10 | 10 | 8 |
+| Mumpf | AG | 9 | 8 | 8 | 6 |
+| Leuzigen | BE | 5 | 5 | 5 | 4 |
+| Biasca | TI | 3 | 3 | 3 | 3 |
+| Meisterschwanden | AG | 4 | 4 | 4 | 3 |
+| Löhningen | SH | 3 | 2 | 2 | 2 |
+| Niederlenz | AG | 4 | 4 | 4 | 2 |
+| Uerkheim | AG | 2 | 2 | 2 | 2 |
+| Wildegg | AG | 3 | 2 | 2 | 2 |
+| Aigle | VD | 3 | 2 | 2 | 1 |
+| Bercher | VD | 2 | 2 | 2 | 1 |
+| Bözen | AG | 1 | 1 | 1 | 1 |
+| Churwalden | GR | 1 | 1 | 1 | 1 |
+| Cinuos-chel | GR | 3 | 1 | 1 | 1 |
+| Gipf-Oberfrick | AG | 1 | 1 | 1 | 1 |
+| Gontenschwil | AG | 3 | 3 | 3 | 1 |
+| Gottlieben | TG | 3 | 3 | 3 | 1 |
+| Grimentz | VS | 1 | 1 | 1 | 1 |
+| Gümmenen | BE | 3 | 2 | 2 | 1 |
+| Hellikon | AG | 1 | 1 | 1 | 1 |
+| Hitzkirch | LU | 2 | 2 | 2 | 1 |
+| Huttwil | BE | 1 | 1 | 1 | 1 |
+| Lützelflüh | BE | 2 | 2 | 2 | 1 |
+| Muhen | AG | 2 | 2 | 2 | 1 |
+| Müllheim Dorf | TG | 2 | 2 | 2 | 1 |
+| Mümliswil | SO | 1 | 1 | 1 | 1 |
+| Niedermuhlern | BE | 2 | 2 | 2 | 1 |
+| Orbe | VD | 3 | 2 | 2 | 1 |
+| Rüthi (Rheintal) | SG | 1 | 1 | 1 | 1 |
+| Salvenach | FR | 1 | 1 | 1 | 1 |
+| St-Blaise | NE | 1 | 1 | 1 | 1 |
+| Turbenthal | ZH | 1 | 1 | 1 | 1 |
+| Weggis | LU | 2 | 1 | 1 | 1 |
+| Zell LU | LU | 1 | 1 | 1 | 1 |
+
+- **Suche:**
+  - 29 480 Commons-Dateien mit Koordinaten in den 497 Ausschnitten.
+  - 385 Dateien ohne Titeladresse haben eine Adress-Kategorie.
+  - 216 Adressen sind amtlich bestätigt, 160 Spielhäuser zugeordnet und alle 160 Fotos geliefert.
+  - 66 Einträge in 35 Orten aus 14 Kantonen.
+- **Beim Ablesen weggelassen:**
+  - Kirchen und Kapellen, darunter dasselbe Foto der Kapelle St. German in den Ausschnitten Buonas, Rotkreuz und Risch;
+  - die sechs Brückenfotos aus Tavannes, ein Brunnen in Astano und ein Aquarell in Niedermuhlern;
+  - Ansichten mit mehreren Häusern (unter anderem Zillis, Steinebrunn, Flaach) und Fotos in Dämmerung mit Blaustich (Weinfelden);
+  - ein Haus mit sichtbarer anderer Hausnummer (Uster) und ein doppelt abgelegtes Foto (Dachsen).
+- **Von mir zurückgenommen (12 der 84 abgelesenen Zeilen):**
+  - Dateititel mit zwei Hausnummern oder einem Doppelhaus (Ottoberg, Flaach, Bauma);
+  - ein Titel, der Schloss und Bauernhaus nennt (Bercher);
+  - zwei Fotos aus einem anderen Ort als dem Ausschnitt (Flüeli-Ranft im Ausschnitt St. Niklausen, Lichtensteig im Ausschnitt Oberhelfenschwil);
+  - Häuser mit gemischter Fassade aus Putz und Fachwerk (Müllheim, Dozwil, Mühleberg);
+  - Farben aus Schatten oder bedecktem Himmel bei nicht weissen Wänden (Emmetten, Aigle);
+  - ein Foto, das in den Ausschnitten Mühleberg und Gümmenen doppelt vorkam (nur einmal behalten).
+- **Vor dem Commit zurückgenommen (6 Einträge):** Sie lagen auf einem Spielhaus, das schon einen Eintrag hat: Steinrain 15 in Bättwil, Wilerstrasse 8, 11, 12 und 16 in Weinfelden und Route de Propéraz 88 in Troistorrents.
+- **Farben:** genähert, Sicherheit «tief». Die Fotos werden nur verlinkt.
+- **Ergebnis:**
+  - 66 neue Einträge.
+  - Landesweit sind es jetzt 7631 Wahrzeichen auf Spielgebäuden.
+  - Gegenüber dem vorherigen Stand: 66 neu, 0 geändert, 0 entfallen.
+  - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 % (Prüfung über Name und Lage).
+  - Unverändert 720 automatisch erkannte Kirchen.
+- **Sichtprüfung** (lokal, vorher und nachher, Dorfstrasse 28 in Dachsen, Hauptstrasse 23 in Mumpf, Dorfstrasse 22 in Mühleberg): keine Seitenfehler.
+  - Dachsen: Das Haus Dorfstrasse 28 hat jetzt weisse Wände mit grauem Fachwerk.
+  - Mühleberg: Das Stöckli Dorfstrasse 24 ist jetzt weiss mit dunklem Fachwerk statt dunklem Holz. Beim Haus Dorfstrasse 22 ist keine Änderung zu sehen, es war schon dunkles Holz.
+  - Mumpf: Am grauweissen Haus ist aus diesen Blickwinkeln kaum eine Änderung zu sehen; die übrigen Unterschiede sind ein Bus.
+
+| Adresse | amtliche Adresse des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
+|---|---|---|---|
+| Avenue du Cloître 35 (Aigle) | Avenue du Cloître 35 | romand, Wand #dcc29b, Läden #7a4240, Sockel #cbaa8e | [Foto](https://commons.wikimedia.org/wiki/File:Avenue_du_Cloitre_35_in_Aigle.jpg) · Krzysztof Golik · CC BY-SA 4.0 · 2020 |
+| Chemin de l'Eglise 13 (Bercher) | Chemin de l'Eglise 13 | romand, Wand #edede8, Läden #4a6a52 | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus_und_ehemaliges_Ofenhaus,_Bercher_VD_20221003-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Via A. Giovannini 16 (Biasca) | Via A. Giovannini 16 | backstein, Wand #a0604c, Läden #ddd8ce, Sockel #e6cbb8 | [Foto](https://commons.wikimedia.org/wiki/File:Via_A._Giovannini_16_in_Biasca_TI_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Via Lucomagno 14 (Biasca) | Via Lucomagno 14 | putz, Wand #dcd6cb, Läden #7e979c, Sockel #c4c3bf | [Foto](https://commons.wikimedia.org/wiki/File:Municipio_di_Biasca,_Via_Lucomagno_14_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Via Nadro 1 (Biasca) | Via Nadro 1 | putz, Wand #ecd3a8, Läden #807353 | [Foto](https://commons.wikimedia.org/wiki/File:Casa_San_Giuseppe,_Via_Nadro_1_a_Biasca_(2026).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2026 |
+| Mühleweg 2 (Bözen) | Mühleweg 2 | putz, Wand #cfcfc8, Sockel #9a978e | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_M%C3%BChle,_B%C3%B6zen_AG_20231004-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Hauptstrasse 9 (Churwalden) | Hauptstrasse 9 | putz, Wand #e0cca8, Läden #84503f | [Foto](https://commons.wikimedia.org/wiki/File:Churwalden_Hauptstrasse_9.jpg) · Cayambe · CC BY-SA 4.0 · 2015 |
+| Via Veglia 20 (Cinuos-chel) | Via Veglia 20, Via Veglia 22 | bemalt, Wand #d6cfba, Läden #4c6452 | [Foto](https://commons.wikimedia.org/wiki/File:Chinuos-chel_Via_Veglia_20_Haus_-_Chesa_(2).jpg) · Beat Ruest · CC BY-SA 4.0 · 2023 |
+| Bolstrasse 3 (Dachsen) | Bolstrasse 3 | riegel_dunkel, Wand #f2efe9, Läden #6b8766 | [Foto](https://commons.wikimedia.org/wiki/File:Bolstrasse_3_in_Dachsen_ZH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 16 (Dachsen) | Dorfstrasse 16 | putz, Wand #eeedeb, Läden #7a3236 | [Foto](https://commons.wikimedia.org/wiki/File:Gemeindehaus_Dorfstrasse_16_in_Dachsen_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 27 (Dachsen) | Dorfstrasse 27 | riegel_dunkel, Wand #f3ede3, Läden #2a4a36 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Dorfstrasse_27_in_Dachsen_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 28 (Dachsen) | Dorfstrasse 28 | riegel, Wand #f4f1ec, Läden #6b4255 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_28_in_Dachsen_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 38 (Dachsen) | Dorfstrasse 38 | putz, Wand #c2a179, Läden #4e7258 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_38_in_Dachsen_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 52 (Dachsen) | Dorfstrasse 52 | riegel_dunkel, Wand #eeeeec | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_52,_Alte_M%C3%BChle_in_Dachsen_ZH.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 9 (Dachsen) | Dorfstrasse 9 | riegel_dunkel, Wand #eeece7, Läden #1a3d35 | [Foto](https://commons.wikimedia.org/wiki/File:Dorfstrasse_9_in_Dachsen_ZH_(2023).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2023 |
+| Dorfstrasse 37 (Dachsen) | Dorfstrasse 37 | riegel_dunkel, Wand #efefec | [Foto](https://commons.wikimedia.org/wiki/File:Dachsen,_Dorfstr-Harnischg,_1.jpeg) · Renardo la vulpo · CC0 · 2018 |
+| Trottgasse 1a (Gipf-Oberfrick) | Trottgasse 1a, Trottgasse 1b | bemalt, Wand #e6e2c8 | [Foto](https://commons.wikimedia.org/wiki/File:Haus_Trottgasse_1a,_Gipf-Oberfrick_AG_20231206-024-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Kirchrain 175 (Gontenschwil) | Kirchrain 175 | stein, Wand #b3ab9e | [Foto](https://commons.wikimedia.org/wiki/File:Vielzweckbau._Kirchrain_175._Gontenschwil_(01).jpg) · Arkelin · CC BY 4.0 · 2026 |
+| Fischergasse 4 (Gottlieben) | Fischergasse 4 | altstadt, Wand #eeeae6, Läden #1d6a94 | [Foto](https://commons.wikimedia.org/wiki/File:Fischergasse_4_in_Gottlieben_TG.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Rue du Village 56 (Grimentz) | Rue du Pradamont 1, Rue du Village 56 | holz_dunkel, Wand #5a3e30, Sockel #d8d2c6 | [Foto](https://commons.wikimedia.org/wiki/File:Vieux_village_de_Grimentz_-_Rue_du_Village_56.jpg) · Christian David · CC BY-SA 4.0 · 2025 |
+| Murtenstrasse 66 (Gümmenen) | Murtenstrasse 66 | putz, Wand #efefec, Läden #3d525a | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliger_Gasthof_B%C3%A4ren_Murtenstrasse_66_G%C3%BCmmenen.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Rebmatt 1 (Hellikon) | Rebmatt 1 | putz, Wand #c9b791, Läden #8e5e3c, Sockel #977e5f | [Foto](https://commons.wikimedia.org/wiki/File:OchsenHellikon_20260906_123729.jpg) · Zwantzig · CC BY-SA 4.0 · 2026 |
+| Seminarstrasse 21 (Hitzkirch) | Seminarstrasse 21 | putz, Wand #ecedea | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_Herberge_zum_Weissen_Kreuz_(Seminarstrasse_21,_Hitzkirch).jpg) · Pingelig · CC0 · 2025 |
+| Bahnhofstrasse 14 (Huttwil) | Bahnhofstrasse 14 | hotel, Wand #ecebe6, Läden #2e5e4c | [Foto](https://commons.wikimedia.org/wiki/File:Hotel_Krone_in_Huttwil_BE.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 9 (Leuzigen) | Dorfstrasse 9 | riegel, Wand #eeede8, Läden #925238 | [Foto](https://commons.wikimedia.org/wiki/File:%22Alte_Post%22,_Dorfstrasse_9_in_Leuzigen_BE_(2019).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Herrengasse 5 (Leuzigen) | Herrengasse 5 | putz, Wand #efeeeb, Läden #2c3d31 | [Foto](https://commons.wikimedia.org/wiki/File:Ehem._Bauernhaus_Herrengasse_5_in_Leuzigen-BE.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Bürenstrasse 24 (Leuzigen) | Bürenstrasse 24 | holz_dunkel, Wand #6c5e50 | [Foto](https://commons.wikimedia.org/wiki/File:Holzhaus_B%C3%BCrenstrasse.jpg) · Wekratz · CC BY-SA 4.0 · 2019 |
+| Dorfstrasse 10 (Leuzigen) | Dorfstrasse 10 | riegel, Wand #ebe5d8, Läden #542820 | [Foto](https://commons.wikimedia.org/wiki/File:Ehem._Wohn-_und_Schulhaus_Dorfstr._10_in_Leuzigen-BE.jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2019 |
+| Hauptstrasse 81 (Löhningen) | Hauptstrasse 81 | riegel_dunkel, Wand #ebebe8, Läden #2f4b4d | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_81_in_L%C3%B6hningen_SH_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Hauptstrasse 84 (Löhningen) | Hauptstrasse 84 | putz, Wand #ecedeb, Läden #3d6a5a | [Foto](https://commons.wikimedia.org/wiki/File:Hauptstrasse_84_in_L%C3%B6hningen_%22Zum_L%C3%A4rchenhof%22_(2018).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2018 |
+| Kanalweg 1 (Lützelflüh) | Kanalweg 1 | holz_hell, Wand #cacbc3, Läden #45453a, Sockel #e8e8e4 | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChlest%C3%B6ckli_Kanalweg_1_L%C3%BCtzelfl%C3%BCh.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Seefeldstrasse 6 (Meisterschwanden) | Seefeldstrasse 6 | putz, Wand #e6e6e2, Läden #4a545a | [Foto](https://commons.wikimedia.org/wiki/File:Ehemaliges_Bauernhaus_Seefeldstrasse_6,_Meisterschwanden.jpg) · Lantus · CC BY-SA 3.0 · 2022 |
+| Seefeldstrasse 10 (Meisterschwanden) | Seefeldstrasse 10 | buero, Wand #f0eadb | [Foto](https://commons.wikimedia.org/wiki/File:Gesch%C3%A4ftshaus_Del_Mese,_Meisterschwanden.jpg) · Lantus · CC BY-SA 3.0 · 2022 |
+| Seefeldstrasse 16 (Meisterschwanden) | Seefeldstrasse 16 | scheune, Wand #76604e | [Foto](https://commons.wikimedia.org/wiki/File:M%C3%BChlescheune,_Meisterschwanden.jpg) · Lantus · CC BY-SA 3.0 · 2022 |
+| Kesslerstrasse 1 (Muhen) | Kesslerstrasse 1 | industrie, Wand #d2cfc7 | [Foto](https://commons.wikimedia.org/wiki/File:Kesslerstrasse_1-Geb%C3%A4ude_%C3%BCber_die_Suhre,_Muhen_AG_20210820-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2021 |
+| Graubühlstrasse 2 (Mumpf) | Graubühlstrasse 2 | putz, Wand #ecebe6, Läden #7a1e26 | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Graub%C3%BChlstrasse_2_P6A0359.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 23 (Mumpf) | Hauptstrasse 23 | putz, Wand #d2cfc6, Läden #4e4036 | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Hauptstrasse_23_P6A0197.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 75 (Mumpf) | Hauptstrasse 75 | putz, Wand #ecebe7, Läden #556a60 | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Hauptstrasse_75_P6A0318.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 8 (Mumpf) | Flösserweg 2, Hauptstrasse 8 | putz, Wand #e6e1d4, Läden #2f4a3c | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Hauptstrasse_8_P6A0185.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 85 (Mumpf) | Hauptstrasse 85 | gruenderzeit, Wand #eeeeec | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Hauptstrasse_85_P6A0325.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Hauptstrasse 89 (Mumpf) | Hauptstrasse 89 | putz, Wand #ebebe6, Läden #6b5446 | [Foto](https://commons.wikimedia.org/wiki/File:Mumpf_Hauptstrasse_89_P6A0331.jpg) · Bobo11 · CC BY-SA 4.0 · 2016 |
+| Buchstrasse 21 (Mühleberg) | Buchstrasse 21 | riegel, Wand #ebe9e2, Läden #b9b591 | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Buchstrasse_21_Buch.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Buchstrasse 3 (Mühleberg) | Buchstrasse 3 | riegel_dunkel, Wand #f3f2ee | [Foto](https://commons.wikimedia.org/wiki/File:Pfarrhaus_Buchstrasse_3_M%C3%BChleberg.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Buchstrasse 32 (Mühleberg) | Buchstrasse 32 | putz, Wand #f1efe7, Läden #232a2e | [Foto](https://commons.wikimedia.org/wiki/File:Sekundarschulhaus_Buchstrasse_32_Allenl%C3%BCften.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Buchstrasse 3a (Mühleberg) | Buchstrasse 3a | putz, Wand #f1f0ea | [Foto](https://commons.wikimedia.org/wiki/File:Ofenhaus_Buchstrasse_3a_M%C3%BChleberg.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Dorfstrasse 22 (Mühleberg) | Dorfstrasse 22 | holz_dunkel, Wand #45302a, Sockel #aeab9e | [Foto](https://commons.wikimedia.org/wiki/File:Bauernhaus_Dorfstrasse_22_Mauss.jpg) · Uschoen · CC BY-SA 4.0 · 2022 |
+| Dorfstrasse 24 (Mühleberg) | Dorfstrasse 24 | riegel_dunkel, Wand #ecebe6, Läden #3b4c46 | [Foto](https://commons.wikimedia.org/wiki/File:St%C3%B6ckli_Dorfstrasse_24_Mauss.jpg) · Uschoen · CC BY-SA 4.0 · 2022 |
+| Murtenstrasse 15 (Mühleberg) | Murtenstrasse 15 | riegel_dunkel, Wand #f4f3f0, Sockel #9a9387 | [Foto](https://commons.wikimedia.org/wiki/File:St%C3%B6ckli_Murtenstrasse_15_M%C3%BChleberg.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Murtenstrasse 64 (Mühleberg) | Murtenstrasse 64 | putz, Wand #f3f3f1, Läden #24628a | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Murtenstrasse_64_G%C3%BCmmenen.jpg) · Urs Schönholzer · CC BY 4.0 · 2024 |
+| Wehrstrasse 19 (Mühleberg) | Wehrstrasse 19 | putz, Wand #9a9d97, Läden #5f8d8f | [Foto](https://commons.wikimedia.org/wiki/File:Primarschulhaus_Wehrstrasse_19_M%C3%BChleberg.jpg) · Uschoen · CC BY 4.0 · 2023 |
+| Kreuzlingerstrasse 45a (Müllheim Dorf) | Kreuzlingerstrasse 45a, Kreuzlingerstrasse 45b | putz, Wand #eeeeec, Läden #2f4f42 | [Foto](https://commons.wikimedia.org/wiki/File:Portal_%22Zur_S%C3%A4ge%22,_Kreuzlingerstrasse_45a_in_M%C3%BCllheim_TG_(2020).jpg) · JoachimKohler-HB · CC BY-SA 4.0 · 2020 |
+| Dorfstrasse 8 (Mümliswil) | Dorfstrasse 8, Hintere Gasse 5 | putz, Wand #e2e2de | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_mit_Brunnen,_M%C3%BCmliswil_SO_20240326-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2024 |
+| Hauptstrasse 6 (Niederlenz) | Hauptstrasse 6 | putz, Wand #e4ddd3 | [Foto](https://commons.wikimedia.org/wiki/File:Ehemalige_Untervogtei_des_Klosters_K%C3%B6nigsfelden,_Hauptstrasse_6,_Niederlenz.jpg) · Arkelin · CC BY 4.0 · 2025 |
+| Hauptstrasse 20 (Niederlenz) | Hauptstrasse 20 | putz, Wand #ecc6a0, Läden #7f9a80, Sockel #d6d3cf | [Foto](https://commons.wikimedia.org/wiki/File:Altes_Gemeindehaus_in_Niederlenz,_2021.jpg) · Lantus · CC BY-SA 3.0 · 2021 |
+| Brönnistrasse 26 (Niedermuhlern) | Brönnistrasse 26, Brönnistrasse 26c | holz_dunkel, Wand #5c4030 | [Foto](https://commons.wikimedia.org/wiki/File:Wohn-_und_Oekonomiegeb%C3%A4ude,_Oberbr%C3%B6nni_Oberbroenni_2015.jpg) · Von Bern · CC0 · 2015 |
+| Rue des Terreaux 1 (Orbe) | Rue des Terreaux 1, Rue du Grand-Pont 10 | romand, Wand #e6e4dd, Läden #3f6660, Sockel #b5ad9f | [Foto](https://commons.wikimedia.org/wiki/File:Maison_Lebel,_Orbe_VD_20221029-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Kanalstrasse 27 (Rüthi (Rheintal)) | Kanalstrasse 27 | putz, Wand #bad8ca, Läden #517f78, Sockel #e8e7e0 | [Foto](https://commons.wikimedia.org/wiki/File:Villa_auf_der_Au,_R%C3%BCthi_SG_20230930-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+| Ofenhausgässli 35 (Salvenach) | Ofenhausgässli 35 | holz_dunkel, Wand #6a3c28 | [Foto](https://commons.wikimedia.org/wiki/File:Salvenach_Ofenhausg%C3%A4ssli_35.jpg) · Hadi · CC BY-SA 4.0 · 2020 |
+| Rue de Lahire 5 (St-Blaise) | Rue de Lahire 5 | romand, Wand #ecebe6, Läden #8a989c | [Foto](https://commons.wikimedia.org/wiki/File:Rue_de_Lahire_5,_Saint-Blaise.jpg) · Manuel Schmalstieg · CC BY-SA 4.0 · 2022 |
+| Tösstalstrasse 147 (Turbenthal) | Tösstalstrasse 147 | holz_hell, Wand #8e4644 | [Foto](https://commons.wikimedia.org/wiki/File:Holzhaus_T%C3%B6sstalstrasse_147_Turbenthal.jpg) · Fundriver · CC BY-SA 3.0 ch · 2021 |
+| Dorfstrasse 44 (Uerkheim) | Dorfstrasse 44 | putz, Wand #ecece8, Läden #a9ab96, Sockel #a3a491 | [Foto](https://commons.wikimedia.org/wiki/File:Waschhaus_Dorfstrasse_44.3_Uerkheim.jpg) · Arkelin · CC BY 4.0 · 2025 |
+| Dorfstrasse 52 (Uerkheim) | Dorfstrasse 52 | putz, Wand #e4dfcc | [Foto](https://commons.wikimedia.org/wiki/File:Wohnhaus_Dorfstrasse_52_Uerkheim.jpg) · Arkelin · CC BY 4.0 · 2025 |
+| Hertensteinstrasse 71 (Weggis) | Hertensteinstrasse 71 | putz, Wand #ebe9dc, Läden #5a4a3e | [Foto](https://commons.wikimedia.org/wiki/File:Herrenhaus_Trottenhof,_Weggis_LU_20221106-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2022 |
+| Bruggerstrasse 17 (Wildegg) | Bruggerstrasse 17 | putz, Wand #dcd4b4, Läden #8c7d6c, Sockel #85857c | [Foto](https://commons.wikimedia.org/wiki/File:Wildegg_Hellm%C3%BChle_2016.jpg) · Ark001 · CC BY-SA 4.0 · 2016 |
+| Bruggerstrasse 18 (Wildegg) | Bruggerstrasse 18 | putz, Wand #e2d5a8, Läden #2e3430 | [Foto](https://commons.wikimedia.org/wiki/File:Wildegg_Wohnhaus_Lau%C3%A9_O.jpg) · Ark001 · CC BY-SA 4.0 · 2016 |
+| Bernstrasse 4 (Zell LU) | Bernstrasse 4 | putz, Wand #ebebe8, Läden #7a909c | [Foto](https://commons.wikimedia.org/wiki/File:Alte_Schmiede,_Zell_LU_20230902-jag9889.jpg) · Jag9889 · CC BY-SA 4.0 · 2023 |
+
 ## Livegang 52 (18.12.2026)
 
 - Beide Live-Branches stehen auf cbd0c4b. Neu sind 70 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 33 der 262 durchsuchten Orte.

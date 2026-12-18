@@ -5788,6 +5788,30 @@
    "notiz": "Hauptstrasse 9, weiss, dunkles Fachwerk, grüne Läden, Bruchsteinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_9_in_Zihlschlacht.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Fischergasse 4",
+   "lat": 47.664684,
+   "lon": 9.133165,
+   "fassade": "altstadt",
+   "wand": "#eeeae6",
+   "laeden": "#1d6a94",
+   "dach": null,
+   "notiz": "Wohnhaus Fischergasse 4, weiss, blaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fischergasse_4_in_Gottlieben_TG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kreuzlingerstrasse 45a",
+   "lat": 47.604721,
+   "lon": 9.008476,
+   "fassade": "putz",
+   "wand": "#eeeeec",
+   "laeden": "#2f4f42",
+   "dach": null,
+   "notiz": "Haus zur Säge, Portal, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Portal_%22Zur_S%C3%A4ge%22,_Kreuzlingerstrasse_45a_in_M%C3%BCllheim_TG_(2020).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

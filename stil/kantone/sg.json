@@ -2772,6 +2772,19 @@
    "notiz": "Thuraustrasse 42, dunkles Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Thuraustrasse_42_in_Ebnat-Kappel.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Kanalstrasse 27",
+   "lat": 47.290916,
+   "lon": 9.53905,
+   "fassade": "putz",
+   "wand": "#bad8ca",
+   "laeden": "#517f78",
+   "dach": null,
+   "sockel": "#e8e7e0",
+   "notiz": "Villa auf der Au, mintgrün, türkisgrüne Läden, weisser Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Villa_auf_der_Au,_R%C3%BCthi_SG_20230930-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

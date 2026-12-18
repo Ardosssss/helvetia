@@ -1720,6 +1720,42 @@
    "notiz": "Ehemaliges Bürgerheim, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_B%C3%BCrgerheim_in_Sursee_LU.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Seminarstrasse 21",
+   "lat": 47.222698,
+   "lon": 8.267694,
+   "fassade": "putz",
+   "wand": "#ecedea",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Ehemalige Herberge zum Weissen Kreuz, weisser Quaderputz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Pingelig, CC0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_Herberge_zum_Weissen_Kreuz_(Seminarstrasse_21,_Hitzkirch).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bernstrasse 4",
+   "lat": 47.135983,
+   "lon": 7.921863,
+   "fassade": "putz",
+   "wand": "#ebebe8",
+   "laeden": "#7a909c",
+   "dach": null,
+   "notiz": "Alte Schmiede, Haus mit Ründi, weiss, graublaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Alte_Schmiede,_Zell_LU_20230902-jag9889.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hertensteinstrasse 71",
+   "lat": 47.029461,
+   "lon": 8.414513,
+   "fassade": "putz",
+   "wand": "#ebe9dc",
+   "laeden": "#5a4a3e",
+   "dach": null,
+   "notiz": "Herrenhaus Trottenhof, weiss, dunkelbraune Läden und Holzlauben (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Herrenhaus_Trottenhof,_Weggis_LU_20221106-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -3681,6 +3681,30 @@
    "notiz": "Wohn- und Geschäftshaus Kreuzplatz 1, weiss, dunkelrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Kreuzplatz_1,_Wohn-_und_Gesch%C3%A4ftshaus_in_Thayngen_SH_(2026).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 81",
+   "lat": 47.701015,
+   "lon": 8.549653,
+   "fassade": "riegel_dunkel",
+   "wand": "#ebebe8",
+   "laeden": "#2f4b4d",
+   "dach": null,
+   "notiz": "Wohnhaus Hauptstrasse 81, dunkelbraunes Fachwerk, weisse Ausfachung, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_81_in_L%C3%B6hningen_SH_(2018).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 84",
+   "lat": 47.70121,
+   "lon": 8.549947,
+   "fassade": "putz",
+   "wand": "#ecedeb",
+   "laeden": "#3d6a5a",
+   "dach": null,
+   "notiz": "Zum Lärchenhof, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_84_in_L%C3%B6hningen_%22Zum_L%C3%A4rchenhof%22_(2018).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1997,6 +1997,18 @@
    "notiz": "Hôtel de Ville, hellgrau verputzt, Erdgeschoss und Gliederung aus gelbem Neuenburger Kalkstein (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Gemeindearchiv,_Hotel_de_Ville,_Boudry_NE_20220823-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rue de Lahire 5",
+   "lat": 47.017635,
+   "lon": 6.991319,
+   "fassade": "romand",
+   "wand": "#ecebe6",
+   "laeden": "#8a989c",
+   "dach": null,
+   "notiz": "Wohnhaus Rue de Lahire 5, weiss mit gelben Steingewänden, graublaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Manuel Schmalstieg, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rue_de_Lahire_5,_Saint-Blaise.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

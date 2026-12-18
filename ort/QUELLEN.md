@@ -1281,7 +1281,7 @@ Gleiches Verfahren wie in den beiden Commons-Runden zuvor, jetzt für die 262 Or
   - Gegenüber dem vorherigen Stand: 70 neu, 0 geändert, 0 entfallen.
   - Kein neuer Eintrag überlappt einen anderen mehr als zu 80 % (Prüfung über Name und Lage).
   - Unverändert 720 automatisch erkannte Kirchen.
-- **Sichtprüfung** (lokal, vorher und nachher, Weierbüntstrasse 2 in Berneck, Thuraustrasse 42 in Ebnat-Kappel, Fruthwilerstrasse 1 in Salenstein): keine Seitenfehler. Das Haus in Berneck ist jetzt dunkles Holz über einem Steinsockel statt weiss, das Haus in Ebnat-Kappel dunkles Holz statt weisses Fachwerk; in Salenstein ist aus den beiden Blickwinkeln keine Änderung zu sehen.
+- **Sichtprüfung** (lokal, vorher und nachher, Weierbüntstrasse 2 in Berneck, Thuraustrasse 42 in Ebnat-Kappel, Fruthwilerstrasse 1 in Salenstein): keine Seitenfehler. Das Haus in Berneck ist jetzt dunkles Holz über einem Steinsockel statt weiss, das Haus in Ebnat-Kappel dunkles Holz über einem Steinsockel statt weiss mit rotem Fachwerk. In Salenstein ist aus beiden Blickwinkeln keine Änderung am Haus zu sehen; die Unterschiede dort sind nur ein Auto und ein Bus.
 
 | Adresse | amtliche Adresse des Spielhauses | Fassade | Foto, Urheber, Lizenz, Jahr |
 |---|---|---|---|

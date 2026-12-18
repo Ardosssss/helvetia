@@ -1413,6 +1413,18 @@
    "notiz": "Mehrfamilienhaus Blumenweg 2, hell beigerosa (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Wa18, CC BY 3.0, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Blumenweg_2_-_panoramio_(1).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bachgasse 1",
+   "lat": 46.872719,
+   "lon": 8.269073,
+   "fassade": "schindel",
+   "wand": "#e6e9e3",
+   "laeden": "#2a7068",
+   "dach": null,
+   "notiz": "Haus Alte Post, weiss gestrichener Schindelschirm, blaugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Orchid59, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_%22Alte_Post%22,_Fl%C3%BCeli-Ranft,_Sachseln,_Obwalden,_Schweiz.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

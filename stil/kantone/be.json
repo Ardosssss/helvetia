@@ -24518,6 +24518,92 @@
    "notiz": "Fabrikantenvilla Walliswilerweg 2, weiss, schiefergraue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Fabrikantenvilla_Walliswilerweg_2,_Murgenthal.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Marktgasse 15",
+   "lat": 47.028584,
+   "lon": 7.748167,
+   "fassade": "holz_hell",
+   "wand": "#dcdad0",
+   "laeden": "#3b5a3c",
+   "dach": null,
+   "notiz": "Bauernhaus Marktgasse 15, hellgrau gestrichenes Täfer, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Marktgasse_15_in_Sumiswald_BE.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bern-Zürichstrasse 5a",
+   "lat": 47.127457,
+   "lon": 7.609314,
+   "fassade": "holz_dunkel",
+   "wand": "#6b5b4d",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Speicher Bern-Zürichstrasse 5a, verwittertes graubraunes Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Speicher_Bern-Z%C3%BCrichstrasse_5a,_%C3%96schberg,_Koppigen_(01).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 23 3713 Reichenbach",
+   "lat": 46.625328,
+   "lon": 7.694087,
+   "fassade": "holz_dunkel",
+   "wand": "#6b4228",
+   "laeden": "#a8895c",
+   "dach": null,
+   "sockel": "#f2f2f0",
+   "notiz": "Dorfstrasse 23, dunkles Holz, beige Läden, weiss verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohlerBremen, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Reichenbach_i._K.,_Dorfstrasse_23.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Rawilstrasse 7 3775 Lenk",
+   "lat": 46.456841,
+   "lon": 7.441358,
+   "fassade": "putz",
+   "wand": "#efeee6",
+   "laeden": "#1f5a40",
+   "dach": null,
+   "notiz": "Pfarrhaus Rawilstrasse 7, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pfarrhaus_in_Lenk_i._S.,_Rawilstr._7_(2014).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 28 (Dürrenroth)",
+   "lat": 47.089897,
+   "lon": 7.791987,
+   "fassade": "putz",
+   "wand": "#f4f3ef",
+   "laeden": "#7f7a3a",
+   "dach": null,
+   "notiz": "Gemeindehaus, weiss, olivgrüne Läden, Sandsteingliederung (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Gemeindehaus_in_D%C3%BCrrenroth.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Mühlestrasse 39",
+   "lat": 47.023785,
+   "lon": 7.455253,
+   "fassade": "riegel_dunkel",
+   "wand": "#d8ccb0",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Ehemaliges Gasthaus Alte Schaal, dunkles Fachwerk, beige Ausfachung, graugrünes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Uschoen, CC BY 4.0, 2024; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Ehem_Gasthaus_Alte_Schaal_M%C3%BChlestrasse_39_M%C3%BCnchenbuchsee.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Schützenstrasse 11",
+   "lat": 46.995216,
+   "lon": 7.459259,
+   "fassade": "holz_hell",
+   "wand": "#b89a78",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#e6e5e0",
+   "notiz": "Bauernhaus Schützenstrasse 11, helles neues Holz, weiss verputzter Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Uschoen, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Sch%C3%BCtzenstrasse_11_Zollikofen.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

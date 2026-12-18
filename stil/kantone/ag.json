@@ -6236,6 +6236,43 @@
    "notiz": "Ehemaliges Amtshaus Amtshausplatz 1, weiss, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ehemaliges_Amtshaus,_Amtshausplatz_1,_Bad_Zurzach.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 51",
+   "lat": 47.321621,
+   "lon": 7.905508,
+   "fassade": "putz",
+   "wand": "#ebeae3",
+   "laeden": "#9a4a3a",
+   "dach": null,
+   "notiz": "Villa Geiser, weiss, rotbraune Rollläden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Doppelwohnhaus_(Villa_Geiser),_Bahnhofstrasse_51-53.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Lochgasse 21",
+   "lat": 47.35643,
+   "lon": 8.096829,
+   "fassade": "holz_dunkel",
+   "wand": "#85766a",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#9c927e",
+   "notiz": "Speicher Lochgasse, verwittertes graubraunes Holz, Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Speicher_Lochgasse_Gr%C3%A4nichen_02.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Limmatstrasse 57",
+   "lat": 47.499634,
+   "lon": 8.242033,
+   "fassade": "wohnblock",
+   "wand": "#ddd4ca",
+   "laeden": "#4a3830",
+   "dach": null,
+   "notiz": "Kosthaus Vogelsang, hell beigegrau, dunkelbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Michael Meier, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kosthaus_Vogelsang.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

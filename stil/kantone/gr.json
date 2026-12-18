@@ -2624,6 +2624,56 @@
    "notiz": "Hotel Semadeni, crèmegelb, grüne Läden, Bruchsteinerdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Hotel_Samedeni_(Biobistro,_Caff%C3%A8,_Gelateria),_Via_da_Mezz_53,_Poschiavo_GR_(2026).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Principala 25",
+   "lat": 46.743099,
+   "lon": 8.991266,
+   "fassade": "holz_dunkel",
+   "wand": "#533b2c",
+   "laeden": "#d0202c",
+   "dach": null,
+   "sockel": "#dfe4e8",
+   "notiz": "Blockbau Via Principala 25, dunkles Holz, rote Läden, hell verputztes Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2014; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Blockbau_Via_Principala_25_in_Trun_GR_(2014).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via da Mulin 28",
+   "lat": 46.488365,
+   "lon": 9.905581,
+   "fassade": "putz",
+   "wand": "#efefeb",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Via da Mulin 28, weiss, Bäckerei im Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pontresina_-_Via_Da_Mulin_28.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Maistra 125",
+   "lat": 46.493507,
+   "lon": 9.902057,
+   "fassade": "putz",
+   "wand": "#e6cec6",
+   "laeden": "#8a2c48",
+   "dach": null,
+   "sockel": "#c4a29a",
+   "notiz": "Via Maistra 125, blassrosa, bordeauxrote Läden, dunkleres rosa Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pontresina_-_Via_Maistra_125.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Via Maistra 139",
+   "lat": 46.492733,
+   "lon": 9.902935,
+   "fassade": "putz",
+   "wand": "#e2d2a6",
+   "laeden": "#0f6e50",
+   "dach": null,
+   "notiz": "Via Maistra 139, hellocker, grüne Läden, Laden im Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tiia Monto, CC BY-SA 3.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Pontresina_-_Via_Maistra_139.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

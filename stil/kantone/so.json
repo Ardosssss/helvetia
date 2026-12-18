@@ -2149,6 +2149,30 @@
    "notiz": "Bauernhaus Oelergasse 1, weiss gestrichenes Holztäfer, dunkelbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Gestumblindi, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Oelergasse_1_Derendingen.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 40",
+   "lat": 47.18586,
+   "lon": 7.496315,
+   "fassade": "putz",
+   "wand": "#eaebe7",
+   "laeden": "#2d3f2e",
+   "dach": null,
+   "notiz": "Kulturhof Weyenth, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Kulturhof_Weyenth_in_Nennigkofen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Moosstrasse 26",
+   "lat": 47.175758,
+   "lon": 7.552569,
+   "fassade": "holz_dunkel",
+   "wand": "#5a4130",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Bauernhaus Moosstrasse 26, dunkles Holz (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lu-xin, CC BY-SA 4.0, 2021; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bauernhaus_Biberist_Moosstrasse_26.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

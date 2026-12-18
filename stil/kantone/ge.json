@@ -2190,6 +2190,18 @@
    "notiz": "Pfarrhaus Satigny, weiss, grüne Läden (Wikidata-Objekt Q29711588 «Pfarrhaus Satigny» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Hadi, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Satigny_-_Route_de_Champvigny_46.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Chemin de la Côte 37",
+   "lat": 46.1968,
+   "lon": 5.995124,
+   "fassade": "romand",
+   "wand": "#c6c0b2",
+   "laeden": "#8fb0a1",
+   "dach": null,
+   "notiz": "Maison Chemin de la Côte 37, graubeige, salbeigrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Credits to Mourad Ben Abdallah / Wikimedia Commons, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Chemin_de_la_C%C3%B4te_37,_Dardagny.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

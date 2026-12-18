@@ -1988,6 +1988,18 @@
    "notiz": "Casa al gatto stivalato, ockergelb, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Pymouss, CC BY-SA 4.0, 2016; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ascona_-_Via_Borgo_51_20160628.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Nosetto 1",
+   "lat": 46.191303,
+   "lon": 9.022948,
+   "fassade": "mediterran",
+   "wand": "#d2b676",
+   "laeden": null,
+   "dach": null,
+   "notiz": "La Casa Rossa, ockergelb mit roten Terrakotta-Gewänden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bellinzona_-_La_Casa_Rossa,_via_Nosetto_1_(2015).jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

@@ -1903,6 +1903,55 @@
    "notiz": "Ehemalige Mühle, weiss, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Wm1bl, CC BY-SA 3.0, 2013; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Ehemalige_M%C3%BChle_Sissach.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofplatz 1",
+   "lat": 47.398232,
+   "lon": 7.438941,
+   "fassade": "putz",
+   "wand": "#e8dfcc",
+   "laeden": "#2b3f80",
+   "dach": null,
+   "notiz": "Bahnhof, cremebeige, dunkelblaue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Paragem, CC0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Railway_station,_Bahnhofplatz_1,_Liesberg.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Baselstrasse 2",
+   "lat": 47.39893,
+   "lon": 7.438782,
+   "fassade": "putz",
+   "wand": "#eeece8",
+   "laeden": "#a0a4a6",
+   "dach": null,
+   "notiz": "Villa Baselstrasse 2, weiss, graue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Paragem, CC0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Baselstrasse_2,_Liesberg.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Liesbergerstrasse 67",
+   "lat": 47.399101,
+   "lon": 7.437568,
+   "fassade": "putz",
+   "wand": "#eddcc8",
+   "laeden": "#a0603a",
+   "dach": null,
+   "sockel": "#d2c09c",
+   "notiz": "Wohnhaus, cremebeige, braune Läden, Sandsteinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Paragem, CC0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Residential_house,_Liesbergerstrasse_67,_Liesberg.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 35",
+   "lat": 47.466629,
+   "lon": 7.784231,
+   "fassade": "putz",
+   "wand": "#efefef",
+   "laeden": "#3b2b27",
+   "dach": null,
+   "notiz": "Wohnhaus Dorfstrasse 35, weiss, dunkelbraune Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Wm1bl, CC BY-SA 3.0, 2012; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_Dorfstrasse_35_Itingen.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

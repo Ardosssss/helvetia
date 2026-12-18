@@ -2628,6 +2628,19 @@
    "notiz": "Hochhaus Schützenstrasse 18, weiss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Tschubby, CC BY-SA 3.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Sch%C3%BCtzenstrasse_18.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Bahnhofstrasse 32",
+   "lat": 46.996181,
+   "lon": 8.607148,
+   "fassade": "gruenderzeit",
+   "wand": "#ede6d4",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#6b6a66",
+   "notiz": "Bahnhofstrasse 32, cremeweiss, dunkelgrauer Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Bahnhofstrasse_32_Brunnen_SZ.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

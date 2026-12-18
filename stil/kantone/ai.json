@@ -1102,6 +1102,18 @@
    "notiz": "Bauernhaus Blumenau, getäfert, hellblau gestrichen (Wikidata-Objekt Q19362424 «Bauernhaus Blumenau» mit Adresse und Bild; Farbe aus dem Wikimedia-Commons-Foto abgelesen: Schofför, CC BY-SA 2.5 ch, 2011; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:R%C3%BCte_Blumenau_o.JPG",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Lindenstrasse 3",
+   "lat": 47.353481,
+   "lon": 9.362218,
+   "fassade": "schindel",
+   "wand": "#8c6a4c",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Wohnhaus Lindenstrasse 3, Holztäfer naturbraun (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Lindenstrasse_3_Enggenh%C3%BCtten_P1031075.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

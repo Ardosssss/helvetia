@@ -2368,6 +2368,18 @@
    "notiz": "Altes Walliser Holzhaus, dunkles Holz, weiss verputzter Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Christian David, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Vieux_village_de_Grimentz_-_Rue_du_Village_56.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Furkastrasse 27",
+   "lat": 46.356007,
+   "lon": 8.045445,
+   "fassade": "putz",
+   "wand": "#c8b393",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Furkastrasse 27, ockerbeige, Steinecken (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Arkelin, CC BY 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Furkastrasse_27_M%C3%B6rel.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

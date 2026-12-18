@@ -2785,6 +2785,18 @@
    "notiz": "Villa auf der Au, mintgrün, türkisgrüne Läden, weisser Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Villa_auf_der_Au,_R%C3%BCthi_SG_20230930-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Buebeseggstrasse 2",
+   "lat": 47.224812,
+   "lon": 9.198702,
+   "fassade": "schindel",
+   "wand": "#584a49",
+   "laeden": null,
+   "dach": null,
+   "notiz": "Haus Nüssli, dunkelbraun gestrichen, weisse Fenster (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_N%C3%BCssli,_Nesslau_SG_20220921-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

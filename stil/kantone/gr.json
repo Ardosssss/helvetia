@@ -2698,6 +2698,18 @@
    "notiz": "Engadinerhaus, grauweiss mit Sgraffito, graugrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Beat Ruest, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Chinuos-chel_Via_Veglia_20_Haus_-_Chesa_(2).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Via Principale 31",
+   "lat": 46.289768,
+   "lon": 10.07857,
+   "fassade": "hotel",
+   "wand": "#eed774",
+   "laeden": "#4e7d55",
+   "dach": null,
+   "notiz": "Hotel Le Prese (Kurhaus), gelb mit lachsroten Lisenen, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Global Fish, CC BY-SA 4.0, 2025; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:LePreseHotelKurhaus.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

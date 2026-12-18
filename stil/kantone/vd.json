@@ -3044,6 +3044,43 @@
       "notiz": "Avenue du Cloître 35 (Caveau du Cloître), ockergelb, weinrote Läden, rosa Sockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Krzysztof Golik, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
       "foto": "https://commons.wikimedia.org/wiki/File:Avenue_du_Cloitre_35_in_Aigle.jpg",
       "sicherheit": "tief"
+    },
+    {
+      "name": "Rue Neuve 16",
+      "lat": 46.821766,
+      "lon": 6.501965,
+      "fassade": "gruenderzeit",
+      "wand": "#f0efea",
+      "laeden": "#5a2c26",
+      "dach": null,
+      "notiz": "Rue Neuve 16, weiss mit gelber Gliederung, dunkelbraunrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Rue_Neuve_16_%C3%A0_Ste-Croix_VD_(2026).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Place du Pont 2",
+      "lat": 46.824112,
+      "lon": 6.501335,
+      "fassade": "romand",
+      "wand": "#cdbfae",
+      "laeden": "#3e443c",
+      "dach": null,
+      "sockel": "#d2bea4",
+      "notiz": "Place du Pont 2, Quincaillerie Martin, graubeige, dunkelgrüne Läden, heller Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2026; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Place_du_Pont_2,_Sainte-Croix_VD_(2026).jpg",
+      "sicherheit": "tief"
+    },
+    {
+      "name": "Rue de la Gare 7",
+      "lat": 46.58252,
+      "lon": 6.211814,
+      "fassade": "romand",
+      "wand": "#a08d7e",
+      "laeden": "#22412f",
+      "dach": null,
+      "notiz": "Rue de la Gare 7, graubraun verputzt, Steingewände, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jonas Haller, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+      "foto": "https://commons.wikimedia.org/wiki/File:Le_Brassus,_Rue_de_la_Gare_7.jpg",
+      "sicherheit": "tief"
     }
   ],
   "quellen": [

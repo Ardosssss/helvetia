@@ -3635,7 +3635,7 @@
    "sicherheit": "tief"
   },
   {
-   "name": "Oehningerstrasse 11 8260 Stein",
+   "name": "Oehningerstrasse 11",
    "lat": 47.659569,
    "lon": 8.863696,
    "fassade": "putz",
@@ -3704,6 +3704,18 @@
    "dach": null,
    "notiz": "Zum Lärchenhof, weiss, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Hauptstrasse_84_in_L%C3%B6hningen_%22Zum_L%C3%A4rchenhof%22_(2018).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Mitteldorfstrasse 11",
+   "lat": 47.704601,
+   "lon": 8.47857,
+   "fassade": "riegel",
+   "wand": "#f0f0ee",
+   "laeden": "#a3212d",
+   "dach": null,
+   "notiz": "Haus Mitteldorfstrasse 11, weiss, helles Fachwerk in den Giebeln, rote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Haus_Mitteldorfstrasse_11_in_Oberhallau.jpg",
    "sicherheit": "tief"
   }
  ],

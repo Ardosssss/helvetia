@@ -5812,6 +5812,91 @@
    "notiz": "Haus zur Säge, Portal, weiss, dunkelgrüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Portal_%22Zur_S%C3%A4ge%22,_Kreuzlingerstrasse_45a_in_M%C3%BCllheim_TG_(2020).jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Rosenweg 2",
+   "lat": 47.59832,
+   "lon": 9.114345,
+   "fassade": "riegel_dunkel",
+   "wand": "#f2f1ec",
+   "laeden": "#4a8a4a",
+   "dach": null,
+   "notiz": "Rosenweg 2, dunkelbraunes Fachwerk, weisse Ausfachung, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2017; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Rosenweg_2_in_Hugelshofen_TG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Löwenstrasse 11",
+   "lat": 47.581715,
+   "lon": 9.195817,
+   "fassade": "putz",
+   "wand": "#e8d9d0",
+   "laeden": "#3e5058",
+   "dach": null,
+   "notiz": "Wohnhaus, hell rosabeige, schiefergraue Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Wohnhaus_L%C3%B6wenstrasse_11_in_Birwinken.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 1",
+   "lat": 47.565083,
+   "lon": 9.155279,
+   "fassade": "riegel_dunkel",
+   "wand": "#f4f3ef",
+   "laeden": "#4b7d3b",
+   "dach": null,
+   "notiz": "Riegelhaus, dunkelbraunes Fachwerk, weisse Ausfachung, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2015; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfstrasse_1,_Riegelhaus_in_Mauren_TG.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Bächliweg 8",
+   "lat": 47.608471,
+   "lon": 9.155062,
+   "fassade": "putz",
+   "wand": "#cbc6b8",
+   "laeden": "#3c7a5c",
+   "dach": null,
+   "notiz": "Bächliweg 8, grauer Putz, grüne Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2020; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:B%C3%A4chliweg_8_in_Alterswilen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Kirchstrasse 7",
+   "lat": 47.609676,
+   "lon": 9.156889,
+   "fassade": "riegel_dunkel",
+   "wand": "#efede6",
+   "laeden": "#7a2c2c",
+   "dach": null,
+   "notiz": "Riegelhaus mit Stallscheune, dunkelbraunes Fachwerk, weisse Ausfachung, weinrote Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2018; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Riegelhaus_mit_Stallscheune_Kirchstrasse_7_in_Alterswilen.jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Dorfstrasse 13 (Mattwil)",
+   "lat": 47.577999,
+   "lon": 9.207619,
+   "fassade": "gruenderzeit",
+   "wand": "#efd8c4",
+   "laeden": "#8fb08a",
+   "dach": null,
+   "sockel": "#8c8c84",
+   "notiz": "Dorfstrasse 13, apricot, hellgrüne Läden, grauer Steinsockel (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: JoachimKohler-HB, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Dorfstrasse_13_in_Mattwil_(Gem._Birwinken).jpg",
+   "sicherheit": "tief"
+  },
+  {
+   "name": "Hauptstrasse 32",
+   "lat": 47.414562,
+   "lon": 8.968681,
+   "fassade": "riegel",
+   "wand": "#f0f0ee",
+   "laeden": "#c68a2e",
+   "dach": null,
+   "notiz": "Fachwerkbau Hauptstrasse 32, graues Fachwerk, weisse Felder, ockerfarbene Läden (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Lokolia, CC BY-SA 4.0, 2019; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Fachwerkbau_Hauptstrasse_32_Fischingen_TG.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

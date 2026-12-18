@@ -1756,6 +1756,19 @@
    "notiz": "Herrenhaus Trottenhof, weiss, dunkelbraune Läden und Holzlauben (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2022; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
    "foto": "https://commons.wikimedia.org/wiki/File:Herrenhaus_Trottenhof,_Weggis_LU_20221106-jag9889.jpg",
    "sicherheit": "tief"
+  },
+  {
+   "name": "Schleifeweg 3",
+   "lat": 47.228516,
+   "lon": 8.241348,
+   "fassade": "putz",
+   "wand": "#ecdfb0",
+   "laeden": null,
+   "dach": null,
+   "sockel": "#dedbd4",
+   "notiz": "Schleifeweg 3, Gebäude am Aabach, blassgelb, hellgraues Erdgeschoss (Farbe aus einem Wikimedia-Commons-Foto abgelesen, Adresse aus dem Dateititel oder der Commons-Kategorie: Jag9889, CC BY-SA 4.0, 2023; besonnte Teile, genähert; Zuordnung über die amtliche Adresse, unsicher).",
+   "foto": "https://commons.wikimedia.org/wiki/File:Schleifeweg_3-Geb%C3%A4ude_%C3%BCber_den_Aabach,_Ermensee_LU_20230526-jag9889.jpg",
+   "sicherheit": "tief"
   }
  ],
  "quellen": [

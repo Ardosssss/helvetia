@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 53 (18.12.2026)
+
+- Beide Live-Branches stehen auf e1fbee7. Neu sind 66 Fassaden aus Commons-Fotos mit Adresse im Dateititel oder in der Kategorie, aus 35 der 497 durchsuchten Orte.
+- Geändert sind nur Stildaten (`stil/kantone/*.json`, `media/stil.json`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 7631 Wahrzeichen.
+- Live-Test in Dachsen bei der Dorfstrasse 28:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+
 ## Fassaden aus Commons-Fotos in 497 Orten der Wikidata-Runde 22 (18.12.2026)
 
 Gleiches Verfahren wie in der Commons-Runde davor, jetzt für die 497 Orte der Wikidata-Runde 22 (Orte mit drei oder vier Wikidata-Objekten), jeweils im selben Ausschnitt. Die Pipeline lief in vier Teilen; zwei Hilfsagenten haben die Bögen gelesen. Doppelbelegungen prüfe ich vor dem Commit über Name und Lage.

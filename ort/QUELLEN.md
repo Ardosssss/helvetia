@@ -1230,6 +1230,38 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassadenfarben aus OpenStreetMap (18.12.2026)
+
+Neue unterste Stufe im Stilsystem. Wo weder ein Wahrzeichen noch eine erkannte Kirche liegt, übernimmt ein Spielgebäude die Fassadenfarbe, die OSM-Mitwirkende im Tag `building:colour` eingetragen haben. Quelle ist der Auszug `data/ch.osm.pbf` vom 21.11.2026, © OpenStreetMap-Mitwirkende, Lizenz ODbL. Neuer Pipeline-Schritt: `pipeline/osm_farben.py` → `stil/auto/osm_farben.json`; `pipeline/stil.py` liest die Datei nach den Kirchen.
+
+- **Bestand:** In der Schweiz tragen 6473 von rund 2,8 Millionen OSM-Gebäuden eine Fassadenfarbe.
+- **Zuordnung:** Der Schwerpunkt des OSM-Umrisses muss in einem Spielgebäude liegen, und die beiden Rechtecke müssen sich zu mindestens 50 % überdecken.
+  - Bei 1254 Gebäuden passte der Umriss nicht.
+  - 445 lagen auf keinem Spielgebäude.
+- **Farben:**
+  - Übernommen werden Hex-Werte und gedeckte Farbnamen.
+  - Nicht übernommen werden kräftige Farbnamen (1214, vor allem brown, yellow, red, blue, orange und green), sehr kräftige Hex-Werte (284) und fast Schwarz ohne Holz (9).
+  - Reines Weiss (#ffffff, «white») ist auf #eeede8 gesetzt. Das ist der Median von 1772 weissen Verputzfassaden aus den Fotoablesungen, weil Verputz nie reinweiss ist.
+- **Fassadenart:**
+  - Nur bei `building:material` = wood, timber_framing, brick, stone oder sandstone wird auch die Fassadenart gesetzt (Holz, Riegel, Backstein, Stein).
+  - Sonst bleibt die Fassadenart des Ortsprofils, und nur die Wandfarbe ändert sich.
+  - Diese Einträge haben keinen Namen und erscheinen nicht in der Ortsanzeige.
+- **Prüfung gegen die Fotoablesungen:**
+  - 35 Spielgebäude haben sowohl eine OSM-Farbe als auch eine Farbe aus einem freien Foto.
+  - Die mittlere Abweichung beträgt 10,7 ΔE (CIELAB); 49 % liegen unter 10 ΔE.
+  - Zum Vergleich: Zwei zufällig gewählte Fotofarben weichen im Mittel um 19,7 ΔE ab, 29 % liegen unter 10 ΔE.
+  - Die OSM-Farben sind also deutlich näher an der Wirklichkeit als eine zufällige Farbe, aber grob. Sie gelten als genähert, Sicherheit «tief».
+  - Auf diesen 35 Gebäuden gilt weiterhin der Eintrag aus dem Foto.
+- **Ergebnis:**
+  - 3255 Spielgebäude in `stil/auto/osm_farben.json`; 3212 davon werden neu eingefärbt, die übrigen haben schon einen Eintrag.
+  - `media/stil.json` hat jetzt 11 047 Einträge (7835 aus Fotos und Wikidata, 3212 aus OSM) und ist 1521 KB gross (vorher 1257 KB).
+  - Schwerpunkte sind das St. Galler Rheintal, Gampel-Steg im Wallis und Zürich-Oerlikon.
+- **Sichtprüfung** (lokal, vorher und nachher, Rheintal, Gampel, Oerlikon): keine Seitenfehler.
+  - Gampel: Viele Häuser sind jetzt hellgrau bis weiss statt dunkelbraun. Die Werte dort sind fein abgestuft, je Haus ein eigener Hex-Wert.
+  - Oerlikon: Eine Häuserzeile am Herbstweg ist jetzt hellblau (#add8e6 in OSM), dazu kommen einzelne rosa und gelbliche Häuser.
+  - Rheintal: Die Änderungen sind kaum sichtbar (meist Weiss und Hellgrau).
+  - Zu diesen Stellen gibt es auf Commons keine Fotos zum Gegenprüfen.
+
 ## Livegang 55 (18.12.2026)
 
 - Beide Live-Branches stehen auf e371207. Neu sind 128 Fassaden aus Commons-Fotos von zehn Fotografen, mit Adresse im Dateititel, aus 53 Gemeinden.

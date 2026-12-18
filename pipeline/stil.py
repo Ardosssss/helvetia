@@ -114,6 +114,17 @@ if os.path.exists(kf):
     for k in json.load(open(kf, encoding='utf-8'))['kirchen']:
         if bei(k): continue
         wahr.append({'name': k.get('name', ''), 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'fassade': 'kirche', 'wand': '#eeeae1'}); auto += 1
+# Fassadenfarben aus OpenStreetMap (pipeline/osm_farben.py, building:colour): nur Wandfarbe, bei Holz/Riegel/Backstein/Stein auch die Fassadenart;
+# ausdrückliche Wahrzeichen und Kirchen haben Vorrang. Ohne Namen: keine Anzeige in der Ortsanzeige.
+osm = 0; of = os.path.join(ROOT, 'stil', 'auto', 'osm_farben.json')
+if os.path.exists(of):
+    belegt = {(e['x0'], e['z0'], e['x1'], e['z1']) for e in wahr}
+    for k in json.load(open(of, encoding='utf-8'))['gebaeude']:
+        kk = (k['x0'], k['z0'], k['x1'], k['z1'])
+        if kk in belegt or not hexok(k.get('wand')): continue
+        e = {'name': '', 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'wand': k['wand']}
+        if k.get('fassade') in VARIANTEN: e['fassade'] = k['fassade']
+        wahr.append(e); belegt.add(kk); osm += 1
 bereiche.sort(key=lambda b: b['r'])
 out = dict(codes=CODES, raster=dict(x0=-180000, z0=-118000, step=500), kantone=kantone, bereiche=bereiche, wahrzeichen=wahr)
 # Vergleich mit dem bisherigen Ergebnis. Schutz: fehlen hier die Gebaeudedaten (Ordner r/, liegt nicht im Repository), fielen alle Wahrzeichen
@@ -140,6 +151,7 @@ else:
     json.dump(out, open(ziel, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{len(files)} Dateien: {len(kantone)} Kantone, {len(bereiche)} Bereiche, {len(wahr)} Wahrzeichen auf Spielgebaeuden -> media/stil.json ({os.path.getsize(ziel) // 1024} KB)')
 if auto: print(f'{auto} Kirchen automatisch erkannt (stil/auto/kirchen.json)')
+if osm: print(f'{osm} Fassadenfarben aus OpenStreetMap (stil/auto/osm_farben.json)')
 if aussen: print(f'{len(aussen)} Wahrzeichen liegen ausserhalb der Ortschaften mit Gebaeudedaten (werden aktiv, sobald dort Gebaeude geladen sind)')
 if warn:
     print(len(warn), 'Hinweise:'); [print('  -', w) for w in warn]

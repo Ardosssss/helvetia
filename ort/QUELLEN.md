@@ -1973,6 +1973,10 @@ Nach den Doppelbelegungen in der Commons-Runde habe ich alle 7495 Wahrzeichen pa
 - **31 Paare** sind automatisch erkannte Kirchen, deren Teile (Schiff, Turm, Chor) als eigene Einträge mit demselben Kirchenstil vorliegen. Sie sehen gleich aus; es gibt nichts zu korrigieren.
 - **Einige Paare** haben verschieden grosse Rahmen, die sich nur überdecken (zum Beispiel LAC und ehemaliges Grand Hotel Palace in Lugano, Kapellbrücke und Wasserturm in Luzern). Das Spiel ordnet ein Wahrzeichen nur dem Haus zu, dessen Mittelpunkt und Grösse auf 1,5 bzw. 2,5 m passen; hier trifft also jeder Eintrag sein eigenes Spielhaus.
 - **8 Paare** liegen wirklich auf demselben Spielhaus: Ring 3/5, 11/13 und 14/16 in der Bieler Altstadt sowie Hauptstrasse 41/43, 47/49, 53/55, 59/61 und 17/19 (Schloss-Beck) im Nidauer Stedtli. Dort hat swissBUILDINGS3D zwei Reihenhäuser zu einem Körper verschmolzen, und das Spiel zeigt die Farbe des ersten Eintrags. Die beiden Häuser getrennt zu färben, ginge nur mit getrennter Geometrie in den Regionsdaten; das bleibt offen.
+  - **Nachprüfung (19.12.2026):** Ich habe die beiden Farben je Paar verglichen (CIELAB-Abstand ΔE).
+    - Bei 6 der 8 Paare liegt der Unterschied unter 10 ΔE und ist im Spiel kaum sichtbar: Ring 11/13 (1,9), Ring 14/16 (6,1), Hauptstrasse 41/43 (6,8), 59/61 (6,7), 53/55 (8,0) und 17/19 (9,0).
+    - Deutlich verschieden sind nur Ring 3/5 in Biel (20,1; rosabeige gegen hellgrau) und Hauptstrasse 47/49 in Nidau (13,5; weiss gegen graugrün). Dort ist jeweils eine Hälfte des Spielhauses falsch gefärbt.
+    - Die übrigen 3212 Einträge aus OpenStreetMap liegen nie auf einem Haus, das schon einen Eintrag hat.
 
 ## Livegang 51 (18.12.2026)
 

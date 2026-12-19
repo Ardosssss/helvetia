@@ -95,13 +95,22 @@ for f in files:
             if why != 'kein Detailgebiet': warn.append(f'{w}: {why}')
             else: aussen.append(l.get('name', ''))
             continue
-        e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': fas}
+        e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': fas,
+             '_p': (round(wx(l['lon']), 1), round(wz(l['lat']), 1))}
         if fas is None: del e['fassade']
         for k in ('wand', 'laeden', 'dach', 'sockel'):      # sockel = eigene Farbe des Erdgeschosses
             if l.get(k) is not None:
                 if hexok(l[k]): e[k] = l[k]
                 else: warn.append(f'{w}: ungueltige Farbe "{k}"')
         wahr.append(e)
+# Zwei Wahrzeichen auf demselben Spielgebaeude (swissBUILDINGS3D hat zwei Reihenhaeuser zu einem Koerper verschmolzen): beide bekommen ihren
+# Adresspunkt (px, pz); das Spiel teilt die Waende an der Mittelsenkrechten der beiden Punkte und faerbt jede Haelfte nach ihrem Eintrag.
+_grp = {}
+for e in wahr: _grp.setdefault((e['x0'], e['z0'], e['x1'], e['z1']), []).append(e)
+for v in _grp.values():
+    if len(v) > 1 and math.dist(v[0]['_p'], v[1]['_p']) > 1:
+        for e in v[:2]: e['px'], e['pz'] = e['_p']
+for e in wahr: e.pop('_p', None)
 # automatisch erkannte Kirchen (pipeline/kirchen.py, OpenStreetMap): Fassade "kirche", weisser Verputz; ausdrückliche Wahrzeichen haben Vorrang
 auto = 0; kf = os.path.join(ROOT, 'stil', 'auto', 'kirchen.json')
 if os.path.exists(kf):

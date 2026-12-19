@@ -215,5 +215,10 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : mat === 'ziegel' ? C3(V.col) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
   // Erdgeschoss: eigene Farbe des Wahrzeichens ("sockel"), sonst wie die Obergeschosse bzw. das Material der Fassadenart
   const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.gc ? lm.gc : lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
-  _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; return _stOut;
+  // zweites Wahrzeichen auf demselben (verschmolzenen) Haus: Farben und Adresspunkte für die geteilte Wand (src/c_zone.js b3Build)
+  let sp = null;
+  if (lm && lm.px !== undefined) { const a = LMGRID.get(Math.floor(cx / 100) + ',' + Math.floor(cz / 100)) || [];
+    for (const l of a) if (l !== lm && l.px !== undefined && l.x0 === lm.x0 && l.z0 === lm.z0 && l.x1 === lm.x1 && l.z1 === lm.z1) {
+      sp = { ax: lm.px, az: lm.pz, bx: l.px, bz: l.pz, cu: l.wc || cu, cg: l.gc || (l.wc && V.gm === V.mat ? l.wc : cg) }; break; } }
+  _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
 }

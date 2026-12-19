@@ -348,18 +348,27 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;
         if (Math.hypot(qx - ax, qz - az) < .05 || Math.max(ya, yb) <= bot + .2) continue;
         ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, Math.max(ya, yb)); } } }
-    for (let i = 0; i < (FP ? 0 : nE); i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;
-      const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, ya = B3Y[a], yb = B3Y[b], hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
-      if (hi <= bot + .2) continue;
-      if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
-      if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); continue; }
+    // zwei Wahrzeichen auf einem verschmolzenen Reihenhaus (media/stil.json px/pz): Wände quer zur Linie der beiden Adresspunkte durch die Hausmitte teilen,
+    // jede Hälfte in der Farbe des Eintrags, dessen Adresspunkt auf ihrer Seite liegt (die Eingänge liegen oft nah an einem Ende, darum nicht ihre Mitte)
+    const SP = st.sp && !OH && !PH ? st.sp : null, C1 = [cr, cg, cb, gr_, gg_, gb_], C2 = SP ? [...SP.cu, ...SP.cg].map(v => Math.min(255, v * sd) | 0) : null,
+      sdx = SP ? SP.bx - SP.ax : 0, sdz = SP ? SP.bz - SP.az : 0, side = (x, z) => (x - cx) * sdx + (z - cz) * sdz;
+    const wand = (i, ax, az, ya, qx, qz, yb, C) => { const cr = C[0], cg = C[1], cb = C[2], gr_ = C[3], gg_ = C[4], gb_ = C[5], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) return;
+      const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
+      if (hi <= bot + .2) return;
+      if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }
+      if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }
       const up = (lo, A, Bq) => { if (!nb || hi - lo < 2.4) return [.02, .02]; if (lev) { const real = nfl ? (lo > bot + 1 ? nfl - 1 : nfl) : 0, est = Math.round((hi - lo) / 3.1), f = Math.max(1, real && Math.abs(real - est) <= Math.max(1, est * .4) ? real : est) / 2; return [f, f]; } return [Math.max(0, A - lo) / 6.2, Math.max(0, Bq - lo) / 6.2]; };
       if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / (gfTop - bot);
         quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, gr_, gg_, gb_, .68);
         if (ya > gfTop + .05 || yb > gfTop + .05) { const v = up(gfTop, ya, yb); quad(Wl, ax, az, qx, qz, ga, gb, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); } }
       else if (full) { const ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, gr_, gg_, gb_, .7); }
       else { const v = up(bot, ya, yb); quad(Wl, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); }
-      if (segOk && !FS) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); }
+      if (segOk && !FS) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); };
+    for (let i = 0; i < (FP ? 0 : nE); i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], ya = B3Y[a], yb = B3Y[b];
+      if (!SP) { wand(i, ax, az, ya, qx, qz, yb, C1); continue; }
+      const fa = side(ax, az), fb = side(qx, qz);
+      if (fa * fb < 0) { const t = fa / (fa - fb), mx = ax + (qx - ax) * t, mz = az + (qz - az) * t, my = ya + (yb - ya) * t; wand(i, ax, az, ya, mx, mz, my, fa < 0 ? C1 : C2); wand(i, mx, mz, my, qx, qz, yb, fb < 0 ? C1 : C2); }
+      else wand(i, ax, az, ya, qx, qz, yb, fa + fb < 0 ? C1 : C2); }
     /* Waende an Dachstufen (hoeherer Gebaeudeteil ueber tieferem Dach) */
     const ib = Math.max(bot, ymin - .3);
     for (let i = 0; i < nI; i++) { const a = U[i0 + i * 2], b = U[i0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) continue;

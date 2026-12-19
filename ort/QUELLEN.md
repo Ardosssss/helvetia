@@ -1230,6 +1230,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Zwei Reihenhäuser auf einem Spielhaus getrennt färben (19.12.2026)
+
+Bei 8 Spielhäusern in Biel (Ring 3/5, 11/13, 14/16) und Nidau (Hauptstrasse 17/19, 41/43, 47/49, 53/55, 59/61) hat swissBUILDINGS3D zwei Reihenhäuser zu einem Körper verschmolzen. Bisher zeigte das Spiel nur die Farbe des ersten Eintrags.
+
+- **Daten** (`pipeline/stil.py`): Liegen zwei Wahrzeichen auf demselben Spielhaus, bekommen beide in `media/stil.json` ihren amtlichen Adresspunkt (`px`, `pz`). Das betrifft 16 Einträge.
+- **Spiel** (`src/stil.js`, `src/c_zone.js`):
+  - Das Spiel teilt die Aussenwände dieses Hauses an einer Linie durch die Hausmitte, quer zur Verbindung der beiden Adresspunkte.
+  - Jede Hälfte bekommt Wand- und Erdgeschossfarbe des Eintrags, dessen Adresspunkt auf ihrer Seite liegt. Eine Wandkante, die über die Linie läuft, wird dort geteilt.
+  - Fassadenart, Läden und Dach bleiben die des ersten Eintrags.
+  - Für Beromünster und das Pilotgebiet Fläcke, die eigene Fassadenpläne haben, ändert sich nichts.
+- **Warum durch die Mitte:** Die Adresspunkte sind Eingänge und liegen oft nah an einem Ende des Hauses. Mit der Mitte zwischen den beiden Eingängen lief die Linie bei Ring 14/16 und Hauptstrasse 53/55 gar nicht durch das Haus. Dann hätte das ganze Haus die zweite Farbe bekommen. Die Hausmitte ist genähert, weil die wahre Grenze zwischen den beiden Häusern nicht in den Daten steht.
+- **Prüfung** (lokal, mit Zählern im Spielcode, die nur für diese Prüfung eingefügt und nicht committet sind):
+  - Bei allen 8 Häusern wird die Teilung ausgelöst.
+  - Jedes Haus hat Wandkanten in beiden Farben, und an der Linie werden 2 bis 8 Kanten geteilt.
+  - Ring 3/5: rosabeige (#caab9b) und hellgrau (#cad0d0); Hauptstrasse 47/49: weiss (#f0efea) und graugrün (#c9d0c0).
+  - 0 Seitenfehler.
+  - Auf den Übersichtsbildern ist die Teilung kaum zu sehen, weil diese Fassaden an engen Gassen stehen.
+  - Andere Häuser ändern sich nicht: Die Vorher-nachher-Bilder unterscheiden sich nur bei Fahrzeugen und Wasser.
+
 ## Livegang 57 (19.12.2026)
 
 - Beide Live-Branches stehen auf 85f205a. Neu ist die Fassadenart aus dem OSM-Baumaterial für 466 Spielgebäude ohne eigenen Eintrag (Holz, Backstein, Stein, Riegel, Sandstein).
@@ -2006,6 +2025,7 @@ Nach den Doppelbelegungen in der Commons-Runde habe ich alle 7495 Wahrzeichen pa
   - **Nachprüfung (19.12.2026):** Ich habe die beiden Farben je Paar verglichen (CIELAB-Abstand ΔE).
     - Bei 6 der 8 Paare liegt der Unterschied unter 10 ΔE und ist im Spiel kaum sichtbar: Ring 11/13 (1,9), Ring 14/16 (6,1), Hauptstrasse 41/43 (6,8), 59/61 (6,7), 53/55 (8,0) und 17/19 (9,0).
     - Deutlich verschieden sind nur Ring 3/5 in Biel (20,1; rosabeige gegen hellgrau) und Hauptstrasse 47/49 in Nidau (13,5; weiss gegen graugrün). Dort ist jeweils eine Hälfte des Spielhauses falsch gefärbt.
+    - Seit dem 19.12.2026 färbt das Spiel die beiden Hälften getrennt (siehe «Zwei Reihenhäuser auf einem Spielhaus getrennt färben»).
     - Die übrigen 3212 Einträge aus OpenStreetMap liegen nie auf einem Haus, das schon einen Eintrag hat.
 
 ## Livegang 51 (18.12.2026)

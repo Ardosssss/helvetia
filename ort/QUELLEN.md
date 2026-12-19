@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 56 (19.12.2026)
+
+- Beide Live-Branches stehen auf b73ea91. Neu sind die Fassadenfarben aus OpenStreetMap für 3212 Spielgebäude ohne eigenen Eintrag (neuer Pipeline-Schritt `pipeline/osm_farben.py`).
+- Geändert sind nur Pipeline und Stildaten (`pipeline/osm_farben.py`, `pipeline/stil.py`, `stil/auto/osm_farben.json`, `media/stil.json`, `stil/README.md`). Kein Spielcode, kein Upload auf R2.
+- Die Live-Seite liefert die neue `media/stil.json` mit 11 047 Einträgen.
+- Live-Test in Gampel bei der Drielgasse:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 12 von 13 Luftbildern über den Hintergrundweg.
+
 ## Fassadenfarben aus OpenStreetMap (18.12.2026)
 
 Neue unterste Stufe im Stilsystem. Wo weder ein Wahrzeichen noch eine erkannte Kirche liegt, übernimmt ein Spielgebäude die Fassadenfarbe, die OSM-Mitwirkende im Tag `building:colour` eingetragen haben. Quelle ist der Auszug `data/ch.osm.pbf` vom 21.11.2026, © OpenStreetMap-Mitwirkende, Lizenz ODbL. Neuer Pipeline-Schritt: `pipeline/osm_farben.py` → `stil/auto/osm_farben.json`; `pipeline/stil.py` liest die Datei nach den Kirchen.

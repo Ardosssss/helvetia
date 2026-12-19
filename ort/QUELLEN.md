@@ -1230,6 +1230,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Reihenhäuser in Biel: Teilung nach den OSM-Umrissen (19.12.2026)
+
+Nachtrag zur getrennten Färbung der verschmolzenen Reihenhäuser. Für die 3 Bieler Paare hat OpenStreetMap getrennte Umrisse mit den passenden Hausnummern. Für Nidau gibt es keine.
+
+- **Erster Versuch, verworfen:** die gemeinsame Kante der beiden OSM-Umrisse als Grenzwand. Die OSM-Umrisse liegen gegenüber den swissBUILDINGS3D-Körpern um einige Meter versetzt. Bei Ring 14/16 traf die Kante das Spielhaus deshalb nur am Rand, und das ganze Haus hätte die Farbe von Ring 16 bekommen.
+- **Jetzt:** Übernommen wird nur das Verhältnis.
+  - Aus den beiden OSM-Umrissen ergibt sich der Anteil des ersten Hauses entlang der Achse der beiden Adresspunkte: Ring 3: 0,50; Ring 11: 0,53; Ring 14: 0,43 (Flächenanteile 0,51 / 0,57 / 0,42).
+  - Das Spiel teilt das Spielhaus an dieser Stelle seiner Länge entlang derselben Achse. Ohne Anteil bleibt es bei der Hausmitte (Nidau).
+  - Eingetragen als Feld `anteil` in `stil/orte/biel.json`; `pipeline/stil.py` gibt es als `ta` weiter, `src/c_zone.js` liest es.
+  - Quelle: OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.11.2026 (Wege 925944420/925944419, 925944311/925944312, 925944339/925944340).
+- **Prüfung** (lokal, Zähler im Spielcode nur für diese Prüfung):
+  - Alle 8 Häuser haben Wandkanten in beiden Farben.
+  - Ring 14/16: 14 Kanten in der einen Farbe, 12 in der anderen, 4 geteilt.
+  - 0 Seitenfehler.
+  - Desktop-Prüfung (`pruefung_desktop_anteil.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 58 (19.12.2026)
 
 - Beide Live-Branches stehen auf 73a6902. Neu ist die getrennte Färbung der 8 verschmolzenen Reihenhäuser in Biel und Nidau.

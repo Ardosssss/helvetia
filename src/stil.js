@@ -219,6 +219,6 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   let sp = null;
   if (lm && lm.px !== undefined) { const a = LMGRID.get(Math.floor(cx / 100) + ',' + Math.floor(cz / 100)) || [];
     for (const l of a) if (l !== lm && l.px !== undefined && l.x0 === lm.x0 && l.z0 === lm.z0 && l.x1 === lm.x1 && l.z1 === lm.z1) {
-      sp = { ax: lm.px, az: lm.pz, bx: l.px, bz: l.pz, cu: l.wc || cu, cg: l.gc || (l.wc && V.gm === V.mat ? l.wc : cg) }; break; } }
+      sp = { ax: lm.px, az: lm.pz, bx: l.px, bz: l.pz, ta: lm.ta || 0, cu: l.wc || cu, cg: l.gc || (l.wc && V.gm === V.mat ? l.wc : cg) }; break; } }
   _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
 }

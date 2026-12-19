@@ -349,9 +349,13 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
         if (Math.hypot(qx - ax, qz - az) < .05 || Math.max(ya, yb) <= bot + .2) continue;
         ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, Math.max(ya, yb)); } } }
     // zwei Wahrzeichen auf einem verschmolzenen Reihenhaus (media/stil.json px/pz): Wände quer zur Linie der beiden Adresspunkte durch die Hausmitte teilen,
-    // jede Hälfte in der Farbe des Eintrags, dessen Adresspunkt auf ihrer Seite liegt (die Eingänge liegen oft nah an einem Ende, darum nicht ihre Mitte)
+    // jede Hälfte in der Farbe des Eintrags, dessen Adresspunkt auf ihrer Seite liegt (die Eingänge liegen oft nah an einem Ende, darum nicht ihre Mitte);
+    // ist der Anteil bekannt (ta), wird dort geteilt
     const SP = st.sp && !OH && !PH ? st.sp : null, C1 = [cr, cg, cb, gr_, gg_, gb_], C2 = SP ? [...SP.cu, ...SP.cg].map(v => Math.min(255, v * sd) | 0) : null,
-      sdx = SP ? SP.bx - SP.ax : 0, sdz = SP ? SP.bz - SP.az : 0, side = (x, z) => (x - cx) * sdx + (z - cz) * sdz;
+      sdx = SP ? SP.bx - SP.ax : 0, sdz = SP ? SP.bz - SP.az : 0;
+    let s0 = cx * sdx + cz * sdz;   // Teilung quer zur Achse A->B: in der Hausmitte oder beim bekannten Anteil von A (ta, z. B. aus getrennten OSM-Umrissen)
+    if (SP && SP.ta) { let pl = 1e9, ph = -1e9; for (let i = 0; i < nV; i++) { const q = B3X[i] * sdx + B3Z[i] * sdz; if (q < pl) pl = q; if (q > ph) ph = q; } s0 = pl + SP.ta * (ph - pl); }
+    const side = (x, z) => x * sdx + z * sdz - s0;
     const wand = (i, ax, az, ya, qx, qz, yb, C) => { const cr = C[0], cg = C[1], cb = C[2], gr_ = C[3], gg_ = C[4], gb_ = C[5], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) return;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) return;

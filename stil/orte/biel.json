@@ -1244,9 +1244,10 @@
    "fassade": "altstadt",
    "wand": "#caab9b",
    "laeden": null,
-   "notiz": "Wohnhaus um 1750: lachsrosa verputzt, Läden im Foto nicht deutlich. Wand: Farbton gemessen (#88756b) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
+   "notiz": "Wohnhaus um 1750: lachsrosa verputzt, Läden im Foto nicht deutlich. Wand: Farbton gemessen (#88756b) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.50 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_3.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "mittel",
+   "anteil": 0.5
   },
   {
    "name": "Ring 4 (Altstadt)",
@@ -1280,9 +1281,10 @@
    "fassade": "altstadt_laeden",
    "wand": "#c3c9cf",
    "laeden": "#6e7a85",
-   "notiz": "Wohnhaus um 1750/16. Jh.: hellgrau-bläulich verputzt, schiefergraue Jalousieläden. Wand: Farbton gemessen (#898d91) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
+   "notiz": "Wohnhaus um 1750/16. Jh.: hellgrau-bläulich verputzt, schiefergraue Jalousieläden. Wand: Farbton gemessen (#898d91) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.53 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_11.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "mittel",
+   "anteil": 0.53
   },
   {
    "name": "Ring 13 (Altstadt)",
@@ -1304,9 +1306,10 @@
    "fassade": "altstadt_laeden",
    "wand": "#c6aba3",
    "laeden": "#b8bab6",
-   "notiz": "Wohnhaus 16. Jh.: lachsrosa verputzt, hellgraue Läden. Wand: Farbton gemessen (#81716c) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
+   "notiz": "Wohnhaus 16. Jh.: lachsrosa verputzt, hellgraue Läden. Wand: Farbton gemessen (#81716c) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.43 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_14.jpg",
-   "sicherheit": "mittel"
+   "sicherheit": "mittel",
+   "anteil": 0.43
   },
   {
    "name": "Ring 16 (Altstadt)",

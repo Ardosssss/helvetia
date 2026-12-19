@@ -97,6 +97,9 @@ for f in files:
             continue
         e = {'name': l.get('name', ''), 'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'fassade': fas,
              '_p': (round(wx(l['lon']), 1), round(wz(l['lat']), 1))}
+        an = l.get('anteil')       # Anteil dieses Hauses am Spielgebaeude, das es mit dem Nachbarhaus teilt (entlang der Achse der beiden Adresspunkte)
+        if isinstance(an, (int, float)) and .1 <= an <= .9: e['_an'] = round(float(an), 2)
+        elif an is not None: warn.append(f'{w}: ungueltiger "anteil"')
         if fas is None: del e['fassade']
         for k in ('wand', 'laeden', 'dach', 'sockel'):      # sockel = eigene Farbe des Erdgeschosses
             if l.get(k) is not None:
@@ -110,7 +113,10 @@ for e in wahr: _grp.setdefault((e['x0'], e['z0'], e['x1'], e['z1']), []).append(
 for v in _grp.values():
     if len(v) > 1 and math.dist(v[0]['_p'], v[1]['_p']) > 1:
         for e in v[:2]: e['px'], e['pz'] = e['_p']
-for e in wahr: e.pop('_p', None)
+        # bekannter Anteil (z. B. aus getrennten OSM-Umrissen) statt der Hausmitte; das Spiel braucht ihn fuer den ersten Eintrag
+        if v[0].get('_an'): v[0]['ta'] = v[0]['_an']
+        elif v[1].get('_an'): v[0]['ta'] = round(1 - v[1]['_an'], 2)
+for e in wahr: e.pop('_p', None); e.pop('_an', None)
 # automatisch erkannte Kirchen (pipeline/kirchen.py, OpenStreetMap): Fassade "kirche", weisser Verputz; ausdrückliche Wahrzeichen haben Vorrang
 auto = 0; kf = os.path.join(ROOT, 'stil', 'auto', 'kirchen.json')
 if os.path.exists(kf):

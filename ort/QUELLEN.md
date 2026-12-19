@@ -1235,6 +1235,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - Beide Live-Branches stehen auf 73a6902. Neu ist die getrennte Färbung der 8 verschmolzenen Reihenhäuser in Biel und Nidau.
 - Geändert sind Spielcode (`src/stil.js`, `src/c_zone.js`, gebaut in `index.html`), `pipeline/stil.py` und `media/stil.json` (Adresspunkte bei 16 Einträgen). Kein Upload auf R2.
 - Vorprüfung lokal: Desktop-Prüfung (`ort/test/pruefung.js`, `pruefung_desktop_teilung.json`) mit Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+- Nachprüfung auf dem Handy (emuliert, Touch-Joystick; `pruefung_handy_teilung.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler; gleich wie vor der Änderung (`pruefung_handy_gebaeude.json`).
 - Die Live-Seite liefert den neuen Spielcode (geprüft am Text der neuen Wandteilung in `index.html`).
 - Live-Test bei Ring 3/5 in Biel und Hauptstrasse 47/49 in Nidau:
   - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;

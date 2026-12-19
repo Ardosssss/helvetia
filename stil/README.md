@@ -183,7 +183,7 @@ Die Taste TON schaltet alles ab.
 | `python3 pipeline/ref.py bild "File:…"` / `geo` / `nahe` / `wiki` / `seite` | freie Referenzfotos und Texte laden (gedrosselt, nach den Regeln von Wikimedia) |
 | `python3 pipeline/kantone.py` | Kantonsraster `media/kantone.png` aus swissBOUNDARIES3D |
 | `python3 pipeline/kirchen.py` | Kirchen und Kapellen aus OpenStreetMap erkennen → `stil/auto/kirchen.json`: sie bekommen automatisch die Fassade `kirche` (weiss), ausser ein Wahrzeichen sagt etwas anderes |
-| `python3 pipeline/osm_farben.py` | Fassadenfarben aus OpenStreetMap (`building:colour`, bei Holz/Riegel/Backstein/Stein auch `building:material`) → `stil/auto/osm_farben.json`: unterste Stufe, nur wo kein Wahrzeichen und keine Kirche ist; gedeckte Farben, ohne Namen in der Ortsanzeige. Farben genähert, Sicherheit «tief» |
+| `python3 pipeline/osm_farben.py` | Fassadenfarben aus OpenStreetMap (`building:colour`, bei Holz/Riegel/Backstein/Stein auch `building:material`; Gebäude nur mit einem dieser Materialien bekommen nur die Fassadenart) → `stil/auto/osm_farben.json`: unterste Stufe, nur wo kein Wahrzeichen und keine Kirche ist; gedeckte Farben, ohne Namen in der Ortsanzeige. Farben genähert, Sicherheit «tief» |
 
 Im Spiel zeigt die Ortsanzeige oben links den Namen eines erkannten Wahrzeichens, wenn man davor steht.
 

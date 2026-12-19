@@ -4,6 +4,7 @@ Ein Spielgebäude bekommt die Farbe nur, wenn der Schwerpunkt des OSM-Umrisses i
 (red, yellow, blue, green, brown ...), sehr kräftige Hex-Werte und fast Schwarz (ausser Holz) nicht. Reines Weiss (#ffffff,
 «white») wird auf den Median der Weisstöne aus den Fotoablesungen gesetzt, weil Verputz nie reinweiss ist.
 Das Material legt nur bei Holz, Riegel, Backstein und Stein die Fassadenart fest; sonst bleibt die Fassadenart des Ortsprofils.
+Gebäude ohne Farbe, aber mit einem dieser Materialien bekommen nur die Fassadenart; die Farbe kommt dann aus der Kantonspalette.
 Ergebnis: ../stil/auto/osm_farben.json (wird von stil.py gelesen; ausdrückliche Wahrzeichen und Kirchen haben Vorrang).
 Farben genähert, Sicherheit «tief»: building:colour ist eine Angabe der OSM-Mitwirkenden, oft nur ein Farbname.
   python3 osm_farben.py"""
@@ -28,7 +29,7 @@ def farbe(v):
     if re.fullmatch(r'#[0-9a-f]{3}', v): return '#' + ''.join(c * 2 for c in v[1:])
     return CSS.get(v)
 roh = []
-fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('building:colour'))
+fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('building:colour', 'building:material'))
 for o in fp:
     if not o.is_way() or 'building' not in o.tags: continue
     try: pts = [(n.lon, n.lat) for n in o.nodes]
@@ -56,24 +57,29 @@ def geb(lat, lon):
     return None, 'kein Spielgebaeude am Schwerpunkt'
 st = collections.Counter(); out = {}
 for oid, lat, lon, la0, lo0, la1, lo1, col, mat in roh:
-    h = farbe(col)
-    if not h: st['Farbe nicht uebernommen (kraeftiger Farbname)'] += 1; continue
+    MAT = {'wood': 'holz_dunkel', 'timber_framing': 'riegel_dunkel', 'brick': 'backstein', 'stone': 'stein', 'sandstone': 'sandstein'}
+    if not col and mat not in MAT: continue                 # nur Material ohne Aussagekraft (Verputz, Beton, Glas ...)
+    h = farbe(col) if col else None
+    if col and not h: st['Farbe nicht uebernommen (kraeftiger Farbname)'] += 1; continue
     b, why = geb(lat, lon)
     if not b: st[why] += 1; continue
     ox0, ox1, oz0, oz1 = wx(lo0), wx(lo1), wz(la1), wz(la0)
     inter = max(0, min(ox1, b['xb']) - max(ox0, b['xa'])) * max(0, min(oz1, b['zb']) - max(oz0, b['za']))
     uni = (ox1 - ox0) * (oz1 - oz0) + (b['xb'] - b['xa']) * (b['zb'] - b['za']) - inter
     if uni <= 0 or inter / uni < .5: st['Umriss passt nicht'] += 1; continue
-    if h == '#ffffff': h = WEISS
-    _, l, s = colorsys.rgb_to_hls(*(int(h[k:k + 2], 16) / 255 for k in (1, 3, 5)))
-    fas = {'wood': 'holz_dunkel' if l < .45 else 'holz_hell', 'timber_framing': 'riegel_dunkel', 'brick': 'backstein', 'stone': 'stein', 'sandstone': 'sandstein'}.get(mat)
-    if s > .6 and .3 < l < .85: st['zu kraeftig'] += 1; continue
-    if l < .2 and fas != 'holz_dunkel': st['fast schwarz'] += 1; continue
-    e = {'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'wand': h, 'osm': oid}
+    fas = MAT.get(mat)
+    e = {'x0': round(b['xa'], 1), 'z0': round(b['za'], 1), 'x1': round(b['xb'], 1), 'z1': round(b['zb'], 1), 'osm': oid}
+    if h:
+        if h == '#ffffff': h = WEISS
+        _, l, s = colorsys.rgb_to_hls(*(int(h[k:k + 2], 16) / 255 for k in (1, 3, 5)))
+        if mat == 'wood' and l >= .45: fas = 'holz_hell'
+        if s > .6 and .3 < l < .85: st['zu kraeftig'] += 1; continue
+        if l < .2 and fas != 'holz_dunkel': st['fast schwarz'] += 1; continue
+        e['wand'] = h
     if fas: e['fassade'] = fas
-    out.setdefault((e['x0'], e['z0'], e['x1'], e['z1']), e); st['uebernommen'] += 1
+    out.setdefault((e['x0'], e['z0'], e['x1'], e['z1']), e); st['uebernommen mit Farbe' if h else 'uebernommen nur Fassadenart'] += 1
 os.makedirs(os.path.join(ROOT, 'stil', 'auto'), exist_ok=True)
 json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL (building:colour, building:material), Auszug data/ch.osm.pbf',
            'gebaeude': sorted(out.values(), key=lambda e: (e['x0'], e['z0']))},
           open(os.path.join(ROOT, 'stil', 'auto', 'osm_farben.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(roh), 'OSM-Gebaeude mit building:colour;', dict(st), '->', len(out), 'Spielgebaeude (stil/auto/osm_farben.json)')
+print(len(roh), 'OSM-Gebaeude mit building:colour oder building:material;', dict(st), '->', len(out), 'Spielgebaeude (stil/auto/osm_farben.json)')

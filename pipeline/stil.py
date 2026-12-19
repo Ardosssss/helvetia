@@ -114,15 +114,17 @@ if os.path.exists(kf):
     for k in json.load(open(kf, encoding='utf-8'))['kirchen']:
         if bei(k): continue
         wahr.append({'name': k.get('name', ''), 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'fassade': 'kirche', 'wand': '#eeeae1'}); auto += 1
-# Fassadenfarben aus OpenStreetMap (pipeline/osm_farben.py, building:colour): nur Wandfarbe, bei Holz/Riegel/Backstein/Stein auch die Fassadenart;
+# Fassadenfarben aus OpenStreetMap (pipeline/osm_farben.py, building:colour): nur Wandfarbe, bei Holz/Riegel/Backstein/Stein auch die Fassadenart
+# (ohne Farbe nur die Fassadenart, Farbe aus der Kantonspalette);
 # ausdrückliche Wahrzeichen und Kirchen haben Vorrang. Ohne Namen: keine Anzeige in der Ortsanzeige.
 osm = 0; of = os.path.join(ROOT, 'stil', 'auto', 'osm_farben.json')
 if os.path.exists(of):
     belegt = {(e['x0'], e['z0'], e['x1'], e['z1']) for e in wahr}
     for k in json.load(open(of, encoding='utf-8'))['gebaeude']:
         kk = (k['x0'], k['z0'], k['x1'], k['z1'])
-        if kk in belegt or not hexok(k.get('wand')): continue
-        e = {'name': '', 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1'], 'wand': k['wand']}
+        if kk in belegt or not (hexok(k.get('wand')) or k.get('fassade') in VARIANTEN): continue
+        e = {'name': '', 'x0': k['x0'], 'z0': k['z0'], 'x1': k['x1'], 'z1': k['z1']}
+        if hexok(k.get('wand')): e['wand'] = k['wand']
         if k.get('fassade') in VARIANTEN: e['fassade'] = k['fassade']
         wahr.append(e); belegt.add(kk); osm += 1
 bereiche.sort(key=lambda b: b['r'])

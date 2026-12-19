@@ -1230,6 +1230,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassadenart aus dem OSM-Baumaterial (19.12.2026)
+
+Erweiterung von `pipeline/osm_farben.py`: Gebäude ohne `building:colour`, aber mit `building:material` = wood, timber_framing, brick, stone oder sandstone. Quelle ist derselbe OSM-Auszug vom 21.11.2026, © OpenStreetMap-Mitwirkende, ODbL.
+
+- **Was gesetzt wird:** nur die Fassadenart, keine Farbe.
+  - Zuordnung: Holz → `holz_dunkel`, Riegel → `riegel_dunkel`, Backstein → `backstein`, Stein → `stein`, Sandstein → `sandstein`.
+  - Die Farbe kommt wie bisher aus der Palette des Kantons bzw. Bereichs für dieses Material.
+  - Verputz, Beton, Glas und Metall ändern nichts, weil das Ortsprofil diese Fälle schon abdeckt.
+- **Zuordnung zum Spielgebäude:** gleich wie bei den Farben (Schwerpunkt im Spielgebäude, Rechtecke zu mindestens 50 % überdeckt).
+- **Ergebnis:**
+  - 485 Spielgebäude, davon 466 neu: 385 Holz, 39 Backstein, 31 Stein, 24 Riegel, 6 Sandstein (Zählung aller 485).
+  - Die übrigen 19 haben schon einen Eintrag aus Fotos, Wikidata oder als Kirche.
+  - `stil/auto/osm_farben.json` hat jetzt 3740 Gebäude, `media/stil.json` 11 513 Einträge (1561 KB).
+  - Gegenüber dem vorherigen Stand: 466 neu, 0 geändert, 0 entfallen.
+- **Sichtprüfung** (lokal, vorher und nachher; Goms bei 46,471 N / 8,241 E mit 47 Holzbauten in einem 400-m-Feld, dazu Wilderswil bei Interlaken): keine Seitenfehler.
+  - Goms: Viele Häuser sind jetzt dunkles Holz statt grau oder weiss verputzt.
+  - Wilderswil: Die Änderung ist kaum sichtbar.
+- **Genauigkeit:** Ob ein Holzhaus hell oder dunkel ist, sagt das Material nicht. Ich nehme dunkles Holz, weil das in der Schweiz häufiger vorkommt. Genähert, Sicherheit «tief».
+
 ## Livegang 56 (19.12.2026)
 
 - Beide Live-Branches stehen auf b73ea91. Neu sind die Fassadenfarben aus OpenStreetMap für 3212 Spielgebäude ohne eigenen Eintrag (neuer Pipeline-Schritt `pipeline/osm_farben.py`).

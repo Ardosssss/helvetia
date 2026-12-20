@@ -354,7 +354,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     const SP = st.sp && !OH && !PH ? st.sp : null, C1 = [cr, cg, cb, gr_, gg_, gb_], C2 = SP ? [...SP.cu, ...SP.cg].map(v => Math.min(255, v * sd) | 0) : null,
       sdx = SP ? SP.bx - SP.ax : 0, sdz = SP ? SP.bz - SP.az : 0;
     let s0 = cx * sdx + cz * sdz;   // Teilung quer zur Achse A->B: in der Hausmitte oder beim bekannten Anteil von A (ta, z. B. aus getrennten OSM-Umrissen)
-    if (SP && SP.ta) { let pl = 1e9, ph = -1e9; for (let i = 0; i < nV; i++) { const q = B3X[i] * sdx + B3Z[i] * sdz; if (q < pl) pl = q; if (q > ph) ph = q; } s0 = pl + SP.ta * (ph - pl); }
+    if (SP && SP.tg) s0 = (SP.tg[0] - x0) * sdx + (SP.tg[1] - z0) * sdz;   // bekannter Punkt der Grenzwand (z. B. aus GWR-Gebäudepunkten)
+    else if (SP && SP.ta) { let pl = 1e9, ph = -1e9; for (let i = 0; i < nV; i++) { const q = B3X[i] * sdx + B3Z[i] * sdz; if (q < pl) pl = q; if (q > ph) ph = q; } s0 = pl + SP.ta * (ph - pl); }
     const side = (x, z) => x * sdx + z * sdz - s0;
     const wand = (i, ax, az, ya, qx, qz, yb, C) => { const cr = C[0], cg = C[1], cb = C[2], gr_ = C[3], gg_ = C[4], gb_ = C[5], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) return;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;

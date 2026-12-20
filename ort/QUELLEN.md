@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Reihenhäuser in Nidau: Grenzwand aus dem Gebäuderegister (20.12.2026)
+
+Für die 5 Nidauer Paare (Hauptstrasse 17/19, 41/43, 47/49, 53/55, 59/61) gibt es in OpenStreetMap keine getrennten Umrisse. Bisher wurde dort in der Hausmitte geteilt. Jetzt kommt die Grenzwand aus dem Gebäude- und Wohnungsregister (GWR, BFS, OGD; lokaler Auszug Kanton Bern vom 20.11.2026).
+
+- **Daten:** EGID je Adresse aus den Eingängen; je Gebäude der Gebäudepunkt (GKODE/GKODN) und die Grundfläche (GAREA).
+  - 17: 232 m², 19: 149 m²; 41: 228, 43: 203; 47: 273, 49: 119; 53: 212, 55: 110; 59: 189, 61: 101.
+- **Grenzwand:**
+  - Der Punkt liegt auf der Verbindung der beiden Gebäudepunkte, gewichtet nach den Grundflächen. Das nimmt gleiche Haustiefe an, wie im Stedtli üblich.
+  - Das Spiel teilt quer zur Achse der beiden Adresspunkte durch diesen Punkt.
+  - GWR und swissBUILDINGS3D liegen im selben Koordinatensystem, darum gilt der Punkt direkt.
+  - Eingetragen als Feld `grenze` (mit `grenze_quelle`) in `stil/orte/nidau_port.json`; `pipeline/stil.py` gibt es als `tg` weiter, `src/c_zone.js` liest es.
+- **Verworfen:** Den Anteil direkt aus Fläche oder Gebäudepunkten am Rechteck des Spielhauses abzulesen, gab widersprüchliche Werte. Das Spielhaus deckt sich nicht genau mit den GWR-Gebäuden.
+- **Befund:** Bei Nr. 41 und 53 liegt die Grenze nah am Rand des Spielhauses, obwohl diese Häuser laut GWR grösser sind. Ihre GWR-Gebäudepunkte liegen am Rand oder ausserhalb des Spielhauses, ein Teil dieser Häuser steckt also in einem Nachbarkörper von swissBUILDINGS3D. Die Teilung folgt den Daten. Dieser Nachbarteil bekommt keine eigene Farbe; das bleibt offen.
+- **Prüfung** (lokal, Zähler im Spielcode nur für diese Prüfung):
+  - Alle 8 Paarhäuser (Biel und Nidau) haben Wandkanten in beiden Farben, 6 bis 15 Kanten werden je Haus geteilt.
+  - 0 Seitenfehler.
+  - Desktop-Prüfung (`pruefung_desktop_grenze.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 59 (20.12.2026)
 
 - Beide Live-Branches stehen auf b7555e8. Neu ist die Teilung der 3 Bieler Reihenhäuser (Ring 3/5, 11/13, 14/16) nach dem Anteil aus den getrennten OSM-Umrissen statt in der Hausmitte.

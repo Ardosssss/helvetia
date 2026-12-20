@@ -100,6 +100,9 @@ for f in files:
         an = l.get('anteil')       # Anteil dieses Hauses am Spielgebaeude, das es mit dem Nachbarhaus teilt (entlang der Achse der beiden Adresspunkte)
         if isinstance(an, (int, float)) and .1 <= an <= .9: e['_an'] = round(float(an), 2)
         elif an is not None: warn.append(f'{w}: ungueltiger "anteil"')
+        gr = l.get('grenze')       # Punkt auf der Grenzwand zum Nachbarhaus auf demselben Spielgebaeude [lat, lon] (z. B. aus GWR-Gebaeudepunkten)
+        if isinstance(gr, list) and len(gr) == 2 and all(isinstance(q, (int, float)) for q in gr): e['_gr'] = [round(wx(gr[1]), 1), round(wz(gr[0]), 1)]
+        elif gr is not None: warn.append(f'{w}: ungueltige "grenze"')
         if fas is None: del e['fassade']
         for k in ('wand', 'laeden', 'dach', 'sockel'):      # sockel = eigene Farbe des Erdgeschosses
             if l.get(k) is not None:
@@ -116,7 +119,9 @@ for v in _grp.values():
         # bekannter Anteil (z. B. aus getrennten OSM-Umrissen) statt der Hausmitte; das Spiel braucht ihn fuer den ersten Eintrag
         if v[0].get('_an'): v[0]['ta'] = v[0]['_an']
         elif v[1].get('_an'): v[0]['ta'] = round(1 - v[1]['_an'], 2)
-for e in wahr: e.pop('_p', None); e.pop('_an', None)
+        gr = v[0].get('_gr') or v[1].get('_gr')       # bekannter Punkt der Grenzwand hat Vorrang vor dem Anteil
+        if gr: v[0]['tg'] = gr; v[0].pop('ta', None)
+for e in wahr: e.pop('_p', None); e.pop('_an', None); e.pop('_gr', None)
 # automatisch erkannte Kirchen (pipeline/kirchen.py, OpenStreetMap): Fassade "kirche", weisser Verputz; ausdrückliche Wahrzeichen haben Vorrang
 auto = 0; kf = os.path.join(ROOT, 'stil', 'auto', 'kirchen.json')
 if os.path.exists(kf):

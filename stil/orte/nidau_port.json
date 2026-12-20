@@ -1566,6 +1566,11 @@
     },
     {
       "name": "Hauptstrasse 41 (Stedtli)",
+      "grenze": [
+        47.1254168,
+        7.2409047
+      ],
+      "grenze_quelle": "Grenzwand zu Hauptstrasse 43 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (228 und 203 m², BFS, OGD).",
       "lat": 47.125408,
       "lon": 7.240712,
       "kgs": null,
@@ -1590,6 +1595,11 @@
     },
     {
       "name": "Hauptstrasse 47 (Stedtli)",
+      "grenze": [
+        47.1252256,
+        7.2409511
+      ],
+      "grenze_quelle": "Grenzwand zu Hauptstrasse 49 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (273 und 119 m², BFS, OGD).",
       "lat": 47.125233,
       "lon": 7.240789,
       "kgs": null,
@@ -1614,6 +1624,11 @@
     },
     {
       "name": "Hauptstrasse 53 (Stedtli)",
+      "grenze": [
+        47.1250415,
+        7.2410361
+      ],
+      "grenze_quelle": "Grenzwand zu Hauptstrasse 55 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (212 und 110 m², BFS, OGD).",
       "lat": 47.12505,
       "lon": 7.240873,
       "kgs": null,
@@ -1650,6 +1665,11 @@
     },
     {
       "name": "Hauptstrasse 59 (Stedtli)",
+      "grenze": [
+        47.1248918,
+        7.241067
+      ],
+      "grenze_quelle": "Grenzwand zu Hauptstrasse 61 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (189 und 101 m², BFS, OGD).",
       "lat": 47.124901,
       "lon": 7.240929,
       "kgs": null,
@@ -1710,6 +1730,11 @@
     },
     {
       "name": "Schloss-Beck Café (Hauptstrasse 17)",
+      "grenze": [
+        47.1261488,
+        7.2405614
+      ],
+      "grenze_quelle": "Grenzwand zu Hauptstrasse 19 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (232 und 149 m², BFS, OGD).",
       "lat": 47.126129,
       "lon": 7.240377,
       "kgs": null,

@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 61 (20.12.2026)
+
+- Beide Live-Branches stehen auf d0becbb. Neu ist, dass 200 Wahrzeichen auf dem richtigen Haus liegen; ermittelt über die GWR-Gebäudepunkte (siehe «Wahrzeichen aufs richtige Haus»).
+- Geändert sind `pipeline/stil.py`, `pipeline/ref.py`, 24 Stildateien (Feld `haus`, in Biel und Nidau ohne `anteil` und `grenze`) und `media/stil.json`. Spielcode unverändert, kein Upload auf R2.
+- Live-Test in Murten, Hauptgasse:
+  - 0 Seitenfehler, 0 HTTP-Fehler, alle Objektdateien mit 200.
+  - Die Ortsanzeige nennt das Grosshaus des Venners Peter Schmid, das Wahrzeichen hängt also am neuen Haus.
+
 ## Wahrzeichen aufs richtige Haus: Gebäudepunkt aus dem GWR (20.12.2026)
 
 Die Paare in Biel und Nidau waren keine verschmolzenen Reihenhäuser. Der Adresspunkt liegt am Hausrand, und `pipeline/stil.py` nahm das kleinste Rechteck, das ihn enthält. Dieses Rechteck gehörte oft zum Nachbarhaus. Das eigene Spielhaus blieb ohne Farbe.

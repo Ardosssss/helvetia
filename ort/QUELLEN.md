@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 59 (20.12.2026)
+
+- Beide Live-Branches stehen auf b7555e8. Neu ist die Teilung der 3 Bieler Reihenhäuser (Ring 3/5, 11/13, 14/16) nach dem Anteil aus den getrennten OSM-Umrissen statt in der Hausmitte.
+- Geändert sind Spielcode (`src/stil.js`, `src/c_zone.js`, gebaut in `index.html`), `pipeline/stil.py`, `stil/orte/biel.json` und `media/stil.json` (Feld `ta` bei 3 Einträgen). Kein Upload auf R2.
+- Vorprüfung lokal: Desktop-Prüfung mit Fahrt 2/2, 9/9 Prüfwände, keine doppelte Geometrie, 0 Fehler.
+- Die Live-Seite liefert den neuen Spielcode (geprüft am Text der Anteil-Teilung in `index.html`).
+- Live-Test bei Ring 14/16 in Biel:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 22 von 23 Luftbildern über den Hintergrundweg.
+
 ## Reihenhäuser in Biel: Teilung nach den OSM-Umrissen (19.12.2026)
 
 Nachtrag zur getrennten Färbung der verschmolzenen Reihenhäuser. Für die 3 Bieler Paare hat OpenStreetMap getrennte Umrisse mit den passenden Hausnummern. Für Nidau gibt es keine.

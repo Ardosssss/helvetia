@@ -1064,6 +1064,8 @@
    "name": "Kloster Engelberg (Konventsbauten)",
    "lat": 46.820555,
    "lon": 8.409722,
+   "haus": [46.820555, 8.409722],
+   "haus_quelle": "Adresspunkt; er liegt im Grundriss dieses Spielhauses, aber 9.0 m ausserhalb des bisher gewählten (kleinstes umschliessendes Rechteck)",
    "kgs": 4247,
    "fassade": "putz_glatt",
    "wand": "#eeece6",

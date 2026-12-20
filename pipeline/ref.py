@@ -97,7 +97,19 @@ TYN = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhau
 VARIANTEN = ['putz', 'putz_glatt', 'altstadt', 'bemalt', 'laube', 'sandstein', 'kalkstein', 'riegel', 'chalet', 'holz_hell', 'holz_dunkel', 'schindel', 'engadin',
              'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz', 'altstadt_laeden']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-def _buildings(ix, iz):
+def _huelle(P):          # konvexe Huelle (Grundriss von oben inkl. Dachvorsprung)
+    P = sorted(set((round(x, 2), round(z, 2)) for x, z in P)); cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); lo, up = [], []
+    if len(P) < 3: return P
+    for q in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0: lo.pop()
+        lo.append(q)
+    for q in reversed(P):
+        while len(up) >= 2 and cr(up[-2], up[-1], q) <= 0: up.pop()
+        up.append(q)
+    return lo[:-1] + up[:-1]
+def in_huelle(x, z, H):
+    return len(H) >= 3 and all((H[(i + 1) % len(H)][0] - H[i][0]) * (z - H[i][1]) - (H[(i + 1) % len(H)][1] - H[i][1]) * (x - H[i][0]) >= -0.05 for i in range(len(H)))
+def _buildings(ix, iz, huelle=False):
     import zlib, struct
     out = []; x0, z0 = ix * 8000, iz * 8000
     f = os.path.join(ROOT, 'r', f'{ix}_{iz}.b3z')
@@ -111,12 +123,15 @@ def _buildings(ix, iz):
                 bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10; bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10; by = U[p + 10] / 10; g = U[p + 11] / 10
                 v = U[p + 12:p + 12 + nV * 3]; xs = [bx + v[i * 3] / 10 for i in range(nV)]; ys = [by + v[i * 3 + 1] / 10 for i in range(nV)]; zs = [bz + v[i * 3 + 2] / 10 for i in range(nV)]
                 out.append(dict(quelle='swissBUILDINGS3D', art=TYN[ty], stockwerke=nfl or None, xa=min(xs) + x0, xb=max(xs) + x0, za=min(zs) + z0, zb=max(zs) + z0, hoehe=round(max(ys) - (g or min(ys)), 1)))
+                if huelle: out[-1]['h'] = _huelle([(xs[i] + x0, zs[i] + z0) for i in range(nV)])
                 p += 12 + nV * 3 + nT * 3 + nE * 2 + nI * 2
     f = os.path.join(ROOT, 'r', f'{ix}_{iz}.json')
     if os.path.exists(f):
         for b in json.load(open(f)).get('bld', []):
             n = (len(b) - 5) // 2; xs = [b[5 + i * 2] / 10 + x0 for i in range(n)]; zs = [b[6 + i * 2] / 10 + z0 for i in range(n)]
-            if n >= 3: out.append(dict(quelle='OpenStreetMap', art=TYN[b[1] & 7], stockwerke=None, xa=min(xs), xb=max(xs), za=min(zs), zb=max(zs), hoehe=b[0] / 10))
+            if n >= 3:
+                out.append(dict(quelle='OpenStreetMap', art=TYN[b[1] & 7], stockwerke=None, xa=min(xs), xb=max(xs), za=min(zs), zb=max(zs), hoehe=b[0] / 10))
+                if huelle: out[-1]['h'] = _huelle(list(zip(xs, zs)))
     return out
 def cmd_gebaeude(lat, lon, r='40'):
     lat, lon, r = float(lat), float(lon), float(r); x = (lon - 8.225) * 76300; z = -(lat - 46.81) * 111200; ix, iz = math.floor(x / 8000), math.floor(z / 8000)

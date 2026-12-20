@@ -1230,6 +1230,36 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wahrzeichen aufs richtige Haus: Gebäudepunkt aus dem GWR (20.12.2026)
+
+Die Paare in Biel und Nidau waren keine verschmolzenen Reihenhäuser. Der Adresspunkt liegt am Hausrand, und `pipeline/stil.py` nahm das kleinste Rechteck, das ihn enthält. Dieses Rechteck gehörte oft zum Nachbarhaus. Das eigene Spielhaus blieb ohne Farbe.
+
+- **Prüfung aller Einträge** (`stil/kantone`, `stil/orte`, 7116 Wahrzeichen mit Koordinate):
+  - 6046 liegen höchstens 2 m neben einem Eingang im Gebäude- und Wohnungsregister (GWR, BFS, OGD; lokaler Auszug vom 20.11.2026).
+  - Über die EGID dieses Eingangs kommt der Gebäudepunkt (GKODE/GKODN). Gesucht ist das Spielhaus, dessen Grundriss den Punkt enthält. Als Grundriss gilt die konvexe Hülle von oben.
+  - Ergebnis: 6862 gleich, 247 auf einem anderen Haus laut GWR, 7 laut Grundriss allein.
+- **Umgesetzt (200 Einträge):**
+  - 184 Einträge: Der Grundriss des bisherigen Hauses enthält den Gebäudepunkt eines anderen Gebäudes, aber nicht den eigenen. Das neue Haus liegt höchstens 3 m vom Adresspunkt. 173 davon wechseln von einem Haus mit genau einem fremden GWR-Gebäude auf ein Haus mit genau dem eigenen.
+  - 10 Einträge: Das bisherige Haus hat keinen Gebäudepunkt, der Adresspunkt liegt mindestens 1 m ausserhalb seines Grundrisses und im Grundriss des Hauses mit dem eigenen Gebäudepunkt.
+  - 6 Einträge ohne GWR-Eingang: Der Adresspunkt liegt mindestens 1 m ausserhalb des bisherigen Grundrisses und innerhalb eines anderen.
+- **Datenformat:** Neues freiwilliges Feld `haus` mit `[lat, lon]`, einem Punkt sicher im richtigen Haus, dazu `haus_quelle`. `stil.py` sucht dafür das kleinste Spielhaus, dessen Grundriss den Punkt enthält. Die Felder sind als kleine Textänderung eingefügt; alle anderen Angaben sind unverändert.
+- **Nicht umgesetzt:**
+  - 9 Fälle, in denen der eigene Gebäudepunkt in beiden Grundrissen liegt.
+  - 7 Fälle, in denen das neue Haus mehr als 3 m vom Adresspunkt entfernt ist. Das sind tiefe Gebäude, die swissBUILDINGS3D in Vorder- und Hinterhaus teilt; das Foto zeigt die Strassenseite.
+  - 33 Fälle ohne Gebäudepunkt im bisherigen Haus, bei denen der Grundriss allein nicht klar entscheidet: Der Adresspunkt liegt im bisherigen Grundriss, weniger als 1 m daneben oder ausserhalb des neuen. Darunter ist der Hof zu Wil.
+  - 1 Fall ohne GWR-Eingang (Rathaus Winterthur), weil der Adresspunkt nur 0,7 m ausserhalb des bisherigen Grundrisses liegt.
+  - 4 Fälle, die nur wegen eines Suchfehlers im Prüfskript auftauchten (sehr grosse Gebäude), sind wieder entfernt.
+- **Folgen:**
+  - Von den 8 Paaren in Biel und Nidau bleibt keines; jedes Haus hat jetzt seinen eigenen Eintrag. Die Felder `anteil` (Biel) und `grenze` (Nidau) sind entfernt.
+  - Damit hat sich auch der offene Punkt aus Nidau erledigt, dass Teile der Häuser 41 und 53 in Nachbarkörpern ohne Farbe steckten.
+  - Es bleiben 2 Spielhäuser mit zwei Einträgen. Beide Einträge beschreiben jeweils dasselbe Gebäude: Hauptpost Herisau und Poststrasse 10 (gleiche EGID) sowie Burggasse 20 und Obergässli 2 in Biel (Eckhaus). Die Farben unterscheiden sich kaum.
+  - Die getrennte Färbung im Spiel bleibt für echte Paare erhalten.
+- **Ergebnis in `media/stil.json`:** 200 benannte Einträge auf anderen Häusern. 2 OSM-Farben sind weggefallen und 2 dazugekommen, weil frei gewordene oder neu belegte Häuser die OSM-Stufe anders treffen. Gesamtzahl unverändert: 11 513.
+- **Sichtprüfung** (lokal, vorher/nachher aus der Luft, Biel Ring, Nidau Stedtli, Bern Monbijou, Murten):
+  - Die Farben wandern jeweils ein Haus weiter. In Murten trägt das Haus neben Hauptgasse 43 nicht mehr die Laubenbögen des Grosshauses.
+  - Sonst bleibt alles gleich, 0 Seitenfehler.
+- **Prüfung:** Desktop-Prüfung (`pruefung_desktop_haus.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler. Der Spielcode ist unverändert.
+
 ## Livegang 60 (20.12.2026)
 
 - Beide Live-Branches stehen auf 11f8caa. Neu ist die Teilung der 5 Nidauer Reihenhäuser an der Grenzwand aus dem GWR statt in der Hausmitte.
@@ -1242,6 +1272,8 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
   - 23 von 24 Luftbildern über den Hintergrundweg.
 
 ## Reihenhäuser in Nidau: Grenzwand aus dem Gebäuderegister (20.12.2026)
+
+> Nachtrag 20.12.2026: zurückgenommen. Die Paare waren falsch zugeordnete Einträge, siehe «Wahrzeichen aufs richtige Haus».
 
 Für die 5 Nidauer Paare (Hauptstrasse 17/19, 41/43, 47/49, 53/55, 59/61) gibt es in OpenStreetMap keine getrennten Umrisse. Bisher wurde dort in der Hausmitte geteilt. Jetzt kommt die Grenzwand aus dem Gebäude- und Wohnungsregister (GWR, BFS, OGD; lokaler Auszug Kanton Bern vom 20.11.2026).
 
@@ -1271,6 +1303,8 @@ Für die 5 Nidauer Paare (Hauptstrasse 17/19, 41/43, 47/49, 53/55, 59/61) gibt e
   - 22 von 23 Luftbildern über den Hintergrundweg.
 
 ## Reihenhäuser in Biel: Teilung nach den OSM-Umrissen (19.12.2026)
+
+> Nachtrag 20.12.2026: zurückgenommen. Die Paare waren falsch zugeordnete Einträge, siehe «Wahrzeichen aufs richtige Haus».
 
 Nachtrag zur getrennten Färbung der verschmolzenen Reihenhäuser. Für die 3 Bieler Paare hat OpenStreetMap getrennte Umrisse mit den passenden Hausnummern. Für Nidau gibt es keine.
 

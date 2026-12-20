@@ -1347,6 +1347,8 @@
    "name": "Corso Enrico Pestalozzi 21a",
    "lat": 46.005795,
    "lon": 8.95414,
+   "haus": [46.0057943, 8.9544103],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 740751); der Adresspunkt liegt 5.7 m ausserhalb des Grundrisses des bisher gewählten Spielhauses",
    "fassade": "laube",
    "wand": "#c9bca2",
    "laeden": null,

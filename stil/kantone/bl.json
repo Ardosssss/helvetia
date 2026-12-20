@@ -1521,6 +1521,8 @@
    "name": "Baslerstrasse 4",
    "lat": 47.551037,
    "lon": 7.53699,
+   "haus": [47.5510372, 7.5369901],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 245025616); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 394631)",
    "fassade": "riegel_dunkel",
    "wand": "#efeeea",
    "laeden": "#3d6b3a",

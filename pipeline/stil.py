@@ -9,7 +9,7 @@ Wandfarben werden nach Material sortiert: helle/farbige -> Verputz, dunkle Braun
 Fehlen die Gebaeudedaten (Ordner r/), so dass bisherige Wahrzeichen wegfielen, wird nichts ueberschrieben (ausser mit --erzwingen)."""
 import colorsys, glob, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ref import TYN, VARIANTEN, _buildings
+from ref import TYN, VARIANTEN, _buildings, in_huelle
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 K = json.load(open(os.path.join(ROOT, 'data', 'stil', 'kantone_codes.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'stil', 'kantone_codes.json')) else None
 CODES = ['', 'ZH', 'BE', 'LU', 'UR', 'SZ', 'OW', 'NW', 'GL', 'ZG', 'FR', 'SO', 'BS', 'BL', 'SH', 'AR', 'AI', 'SG', 'GR', 'AG', 'TG', 'TI', 'VD', 'VS', 'NE', 'GE', 'JU']
@@ -67,6 +67,15 @@ def gebaeude_bei(lat, lon, r=25):
     if best: return best[1], None
     # weit und breit kein Gebaeude: der Punkt liegt ausserhalb der geladenen Ortschaften (kein Fehler der Datei)
     return None, ('kein Detailgebiet' if naechst > 150 else 'kein Gebaeude im Umkreis von 25 m')
+_hcache = {}
+def haus_bei(lat, lon):
+    # Spielhaus, dessen Grundriss (konvexe Huelle) den Punkt enthaelt, das kleinste davon. Fuer "haus": [lat, lon], einen Punkt sicher im
+    # richtigen Haus (z. B. GWR-Gebaeudepunkt), wenn der Adresspunkt am Rand liegt und das kleinste umschliessende Rechteck zum Nachbarhaus gehoert.
+    x, z = wx(lon), wz(lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    if not os.path.exists(os.path.join(ROOT, 'r', f'{ix}_{iz}.json')): return None
+    if (ix, iz) not in _hcache: _hcache[(ix, iz)] = _buildings(ix, iz, huelle=True)
+    H = [b for b in _hcache[(ix, iz)] if b['xa'] - .1 <= x <= b['xb'] + .1 and b['za'] - .1 <= z <= b['zb'] + .1 and in_huelle(x, z, b['h'])]
+    return min(H, key=lambda b: (b['xb'] - b['xa']) * (b['zb'] - b['za'])) if H else None
 kantone, bereiche, wahr, aussen = {}, [], [], []
 files = sorted(glob.glob(os.path.join(ROOT, 'stil', 'kantone', '*.json'))) + sorted(glob.glob(os.path.join(ROOT, 'stil', 'orte', '*.json')))
 for f in files:
@@ -91,6 +100,13 @@ for f in files:
         fas = l.get('fassade')        # "fassade": null = nur Name in der Ortsanzeige, das Aussehen bleibt beim Ortsprofil (braucht einen Namen)
         if not ((fas is None and 'fassade' in l and l.get('name')) or fas in VARIANTEN): warn.append(f'{w}: unbekannte Fassadenart "{fas}"'); continue
         b, why = gebaeude_bei(l['lat'], l['lon'])
+        hp = l.get('haus')
+        if hp is not None:
+            if isinstance(hp, list) and len(hp) == 2 and all(isinstance(q, (int, float)) for q in hp):
+                hb = haus_bei(*hp)
+                if hb: b, why = hb, None
+                else: warn.append(f'{w}: "haus" liegt in keinem Spielhaus')
+            else: warn.append(f'{w}: ungueltiges "haus"')
         if not b:
             if why != 'kein Detailgebiet': warn.append(f'{w}: {why}')
             else: aussen.append(l.get('name', ''))

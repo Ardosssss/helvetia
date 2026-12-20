@@ -1244,6 +1244,8 @@
    "name": "Gotthardstrasse 40",
    "lat": 46.618435,
    "lon": 8.567228,
+   "haus": [46.6185184, 8.5671716],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 233195); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 233196)",
    "fassade": "holz_dunkel",
    "wand": "#80504a",
    "laeden": null,

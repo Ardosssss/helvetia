@@ -1352,6 +1352,8 @@
    "name": "Reichsgasse 25",
    "lat": 46.850456,
    "lon": 9.533852,
+   "haus": [46.8503854, 9.5338668],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1738621); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 192033472)",
    "fassade": "putz",
    "wand": "#efefea",
    "laeden": null,

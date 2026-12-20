@@ -1556,6 +1556,8 @@
       "name": "Hauptstrasse 39 (Stedtli)",
       "lat": 47.125462,
       "lon": 7.24069,
+      "haus": [47.1255109, 7.2409034],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386020); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386021)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#efe8d8",
@@ -1566,13 +1568,10 @@
     },
     {
       "name": "Hauptstrasse 41 (Stedtli)",
-      "grenze": [
-        47.1254168,
-        7.2409047
-      ],
-      "grenze_quelle": "Grenzwand zu Hauptstrasse 43 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (228 und 203 m², BFS, OGD).",
       "lat": 47.125408,
       "lon": 7.240712,
+      "haus": [47.1254579, 7.2409343],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386021); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386037)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#f0efea",
@@ -1595,13 +1594,10 @@
     },
     {
       "name": "Hauptstrasse 47 (Stedtli)",
-      "grenze": [
-        47.1252256,
-        7.2409511
-      ],
-      "grenze_quelle": "Grenzwand zu Hauptstrasse 49 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (273 und 119 m², BFS, OGD).",
       "lat": 47.125233,
       "lon": 7.240789,
+      "haus": [47.1252768, 7.2409799],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386024); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386025)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#f0efea",
@@ -1624,13 +1620,10 @@
     },
     {
       "name": "Hauptstrasse 53 (Stedtli)",
-      "grenze": [
-        47.1250415,
-        7.2410361
-      ],
-      "grenze_quelle": "Grenzwand zu Hauptstrasse 55 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (212 und 110 m², BFS, OGD).",
       "lat": 47.12505,
       "lon": 7.240873,
+      "haus": [47.1250764, 7.2410223],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386027); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386028)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#dcdcd8",
@@ -1665,13 +1658,10 @@
     },
     {
       "name": "Hauptstrasse 59 (Stedtli)",
-      "grenze": [
-        47.1248918,
-        7.241067
-      ],
-      "grenze_quelle": "Grenzwand zu Hauptstrasse 61 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (189 und 101 m², BFS, OGD).",
       "lat": 47.124901,
       "lon": 7.240929,
+      "haus": [47.1249295, 7.2410723],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386030); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386031)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#d9dac6",
@@ -1730,13 +1720,10 @@
     },
     {
       "name": "Schloss-Beck Café (Hauptstrasse 17)",
-      "grenze": [
-        47.1261488,
-        7.2405614
-      ],
-      "grenze_quelle": "Grenzwand zu Hauptstrasse 19 auf demselben Spielgebäude: zwischen den GWR-Gebäudepunkten, gewichtet nach der GWR-Grundfläche (232 und 149 m², BFS, OGD).",
       "lat": 47.126129,
       "lon": 7.240377,
+      "haus": [47.1261967, 7.2405808],
+      "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1386012); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1386005)",
       "kgs": null,
       "fassade": "altstadt_laeden",
       "wand": "#c9d0c0",

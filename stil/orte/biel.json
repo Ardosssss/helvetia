@@ -1240,14 +1240,15 @@
    "name": "Ring 3 (Altstadt)",
    "lat": 47.141579,
    "lon": 7.246289,
+   "haus": [47.1415227, 7.2461953],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1754706); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1754708)",
    "kgs": null,
    "fassade": "altstadt",
    "wand": "#caab9b",
    "laeden": null,
-   "notiz": "Wohnhaus um 1750: lachsrosa verputzt, Läden im Foto nicht deutlich. Wand: Farbton gemessen (#88756b) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.50 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
+   "notiz": "Wohnhaus um 1750: lachsrosa verputzt, Läden im Foto nicht deutlich. Wand: Farbton gemessen (#88756b) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_3.jpg",
-   "sicherheit": "mittel",
-   "anteil": 0.5
+   "sicherheit": "mittel"
   },
   {
    "name": "Ring 4 (Altstadt)",
@@ -1277,14 +1278,15 @@
    "name": "Ring 11 (Altstadt)",
    "lat": 47.141811,
    "lon": 7.246252,
+   "haus": [47.141836, 7.2461438],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1754710); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1754711)",
    "kgs": null,
    "fassade": "altstadt_laeden",
    "wand": "#c3c9cf",
    "laeden": "#6e7a85",
-   "notiz": "Wohnhaus um 1750/16. Jh.: hellgrau-bläulich verputzt, schiefergraue Jalousieläden. Wand: Farbton gemessen (#898d91) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.53 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
+   "notiz": "Wohnhaus um 1750/16. Jh.: hellgrau-bläulich verputzt, schiefergraue Jalousieläden. Wand: Farbton gemessen (#898d91) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_11.jpg",
-   "sicherheit": "mittel",
-   "anteil": 0.53
+   "sicherheit": "mittel"
   },
   {
    "name": "Ring 13 (Altstadt)",
@@ -1302,19 +1304,22 @@
    "name": "Ring 14 (Altstadt)",
    "lat": 47.141747,
    "lon": 7.246617,
+   "haus": [47.1418046, 7.2466828],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1754712); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1754662)",
    "kgs": null,
    "fassade": "altstadt_laeden",
    "wand": "#c6aba3",
    "laeden": "#b8bab6",
-   "notiz": "Wohnhaus 16. Jh.: lachsrosa verputzt, hellgraue Läden. Wand: Farbton gemessen (#81716c) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo). Anteil am Spielgebäude, das dieses Haus mit dem Nachbarhaus teilt: 0.43 entlang der Achse der beiden Adresspunkte, aus den getrennten OSM-Umrissen (OpenStreetMap-Mitwirkende, ODbL).",
+   "notiz": "Wohnhaus 16. Jh.: lachsrosa verputzt, hellgraue Läden. Wand: Farbton gemessen (#81716c) bei trübem Dezemberlicht, Helligkeit angehoben; Läden nach Beschreibung (Näherung). Lage: amtliche Adresse (swisstopo).",
    "foto": "https://commons.wikimedia.org/wiki/File:Biel_Ring_14.jpg",
-   "sicherheit": "mittel",
-   "anteil": 0.43
+   "sicherheit": "mittel"
   },
   {
    "name": "Ring 16 (Altstadt)",
    "lat": 47.141758,
    "lon": 7.246591,
+   "haus": [47.141826, 7.246613],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1754714); der Adresspunkt liegt am Hausrand, und das bisher gewählte Spielhaus gehört zu einem anderen Gebäude (EGID 1754662)",
    "kgs": null,
    "fassade": "altstadt_laeden",
    "wand": "#cbaa98",

@@ -106,6 +106,10 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 Die Koordinate muss auf dem Dach des gemeinten Gebäudes liegen. `stil.py` sucht im Umkreis von 25 m das passende
 Gebäude und meldet Wahrzeichen, die auf keinem Gebäude liegen.
 
+Liegt die Koordinate am Hausrand (amtliche Adresse, Eingang), kann das kleinste umschliessende Rechteck zum Nachbarhaus gehören.
+Dann hilft das freiwillige Feld `"haus": [lat, lon]` mit einem Punkt sicher im richtigen Haus, z. B. dem GWR-Gebäudepunkt, und
+`"haus_quelle"` als Beleg. `stil.py` nimmt dafür das kleinste Spielhaus, dessen Grundriss (konvexe Hülle) den Punkt enthält.
+
 Was die Felder im Spiel bewirken:
 
 - `wand` färbt die Obergeschosse und – ohne `sockel` – auch das Erdgeschoss. `sockel` gibt dem Erdgeschoss (die untersten gut 3 m)

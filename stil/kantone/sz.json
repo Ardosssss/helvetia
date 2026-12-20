@@ -2263,6 +2263,8 @@
    "name": "Bahnhofstrasse 1 (Arth)",
    "lat": 47.049156,
    "lon": 8.549444,
+   "haus": [47.0491843, 8.5493123],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 255812); bestätigt durch den OSM-Hausumriss mit der Adresse «Bahnhofstrasse 1» (Weg 1220303323, OpenStreetMap-Mitwirkende, ODbL), der zu 97 % in diesem Spielhaus und zu 1 % im bisher gewählten liegt",
    "fassade": "gruenderzeit",
    "wand": "#a85547",
    "laeden": null,

@@ -1008,6 +1008,8 @@
    "name": "Eidgenössisches Getreidesilo Altdorf",
    "lat": 46.87003,
    "lon": 8.632659,
+   "haus": [46.8701369, 8.6327468],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 191703568); bestätigt durch den OSM-Hausumriss mit der Adresse «Eyschachen 9» (Weg 352083607, OpenStreetMap-Mitwirkende, ODbL), der zu 100 % in diesem Spielhaus und zu 0 % im bisher gewählten liegt",
    "kgs": 5786,
    "fassade": "putz_glatt",
    "wand": "#cfdccb",

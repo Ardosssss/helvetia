@@ -1230,6 +1230,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gegenprobe der Hauszuordnung mit OSM-Umrissen mit Adresse (20.12.2026)
+
+Unabhängige zweite Quelle: OSM-Hausumrisse, die selbst eine Adresse tragen (`addr:street` und `addr:housenumber`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.11.2026). Gemessen wird, welcher Anteil des Umrisses im Grundriss (konvexe Hülle) des Spielhauses liegt.
+
+- **Die 254 Fälle der GWR-Prüfung:**
+  - Von den umgesetzten Verschiebungen haben 93 einen OSM-Umriss mit passender Adresse. 90 liegen überwiegend im neuen Haus, 2 sind unklar, 1 spricht fürs alte.
+  - Dieser eine Fall, Rue Gabrielle-Perret-Gentil 4 in Genf, ist zurückgenommen: Der Umriss liegt zu 98 % im alten Haus.
+  - Von den offenen Fällen bestätigt OSM 8 klar mit der eigenen oder einer GWR-Nebenadresse. Sie sind nun verschoben: Bahnhofstrasse 18 (BE), Kantonsstrasse 3 (BL), Poststrasse 37 und Loëstrasse 1 (GR), Volksbadstrasse 4 (SG), Friedhofplatz 18 (SO), Bahnhofstrasse 1 in Arth (SZ) und das Getreidesilo Altdorf (UR).
+  - Bei 15 offenen Fällen bestätigt OSM das bisherige Haus.
+- **Alle 7116 Wahrzeichen:**
+  - 4222 haben in höchstens 60 m Entfernung einen OSM-Umriss mit derselben Adresse, aus dem Namen oder den GWR-Adressen derselben EGID.
+  - Bei 4161 davon (98,6 %) liegt mindestens die Hälfte des Umrisses im zugeordneten Spielhaus. 22 sind unklar, 39 zeigen auf ein anderes Haus.
+  - Von diesen 39 sind 7 verschoben. Bei ihnen stimmen alle drei Hinweise überein: GWR-Gebäudepunkt, OSM-Umriss mit genau der Adresse aus dem Namen und Adresspunkt höchstens 0,5 m am neuen Haus. Es sind Technikumstrasse 9 (Winterthur), Hüeblistrasse 35, Worblaufenstrasse 144, Boulevard James-Fazy 23 (Genf), Hauptstrasse 14 (TG), Winkel 8 und Grabenstrasse 35 (GR). Mehrere sassen bisher auf kleinen Nebenbauten von 16 bis 63 m².
+  - 3 weitere Fälle haben keine Wirkung, weil der GWR-Punkt in beiden Grundrissen liegt: Avenue d'Ouchy 70, Rue du Château 6 und Dorfstrasse 14. Ihre Felder sind wieder entfernt.
+  - 21 Fälle bleiben: GWR-Gebäudepunkt und Adresspunkt liegen im bisherigen Haus, nur OSM zeigt auf ein Nachbarhaus, oft 13 bis 50 m entfernt. Weitere 8 bleiben, weil der Name zwei Hausnummern hat, keine GWR-Angabe vorliegt oder der Umriss nur eine Nebenadresse trägt.
+- **Sichtprüfung auf Strassenhöhe** gegen die Referenzfotos (nur angesehen, nicht übernommen), vorher/nachher mit lokalem `stil.json`:
+  - **Biel, Ring 3** (Foto Commons «Biel Ring 3.jpg», CC BY-SA 4.0): Das Foto zeigt links das altrosa Ring 1, in der Mitte das lachsrosa Ring 3 und rechts ein grauweisses Haus. Nachher steht im Spiel genau diese Folge mit Ring 5 grau rechts; vorher war das Haus rechts ebenfalls lachsrosa.
+  - **Nidau, Hauptstrasse 53** (Commons «2020-Nidau-Hauptstrasse-53.jpg», CC BY-SA 4.0): Hellgraue Fassade mit grauen Läden. Nachher hat das Haus hinter dem Standpunkt die grauen Läden; vorher fehlten sie.
+  - **Murten, Grosshaus des Venners Peter Schmid** (KGS-Foto 9499, BABS): Gelber Kalkstein mit Laubenbögen. Nachher stehen die gelben Lauben im eigenen Haus von Hauptgasse 43, vorher war die Wand dort grau und glatt.
+  - **Bern, Monbijoustrasse 95** (Commons «Bern Monbijoustrasse 95–97.JPG», CC BY-SA 4.0): Nachher trägt das Haus die grünen Läden wie auf dem Foto. Der Blickwinkel ist schräg, das ist nur ein schwacher Beleg.
+- **Prüfung:** Desktop-Prüfung (`pruefung_desktop_haus2.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler. Der Spielcode ist unverändert.
+
 ## Livegang 61 (20.12.2026)
 
 - Beide Live-Branches stehen auf d0becbb. Neu ist, dass 200 Wahrzeichen auf dem richtigen Haus liegen; ermittelt über die GWR-Gebäudepunkte (siehe «Wahrzeichen aufs richtige Haus»).

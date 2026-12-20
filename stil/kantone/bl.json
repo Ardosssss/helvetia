@@ -1485,6 +1485,8 @@
    "name": "Kantonsstrasse 3",
    "lat": 47.459827,
    "lon": 7.742255,
+   "haus": [47.4598395, 7.7420442],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 417104); bestätigt durch den OSM-Hausumriss mit der Adresse «Kantonsstrasse 3» (Weg 254913896, OpenStreetMap-Mitwirkende, ODbL), der zu 87 % in diesem Spielhaus und zu 7 % im bisher gewählten liegt",
    "fassade": "hotel",
    "wand": "#eeeeea",
    "laeden": "#6c7078",

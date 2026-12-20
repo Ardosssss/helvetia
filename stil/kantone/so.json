@@ -694,6 +694,8 @@
    "name": "Friedhofplatz 18",
    "lat": 47.207409,
    "lon": 7.535932,
+   "haus": [47.2074416, 7.5360079],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1764669); bestätigt durch den OSM-Hausumriss mit der Adresse «Friedhofplatz 18» (Weg 53608415, OpenStreetMap-Mitwirkende, ODbL), der zu 99 % in diesem Spielhaus und zu 3 % im bisher gewählten liegt",
    "fassade": "altstadt_laeden",
    "wand": "#e6e5e2",
    "laeden": "#b8bcbc",

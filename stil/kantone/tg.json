@@ -1679,6 +1679,8 @@
    "name": "Hauptstrasse 14",
    "lat": 47.653751,
    "lon": 9.173036,
+   "haus": [47.6536596, 9.1729263],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 2336952); der OSM-Hausumriss mit derselben Adresse «Hauptstrasse 14» (Weg 661516152, OpenStreetMap-Mitwirkende, ODbL) liegt zu 100 % in diesem Spielhaus, und der Adresspunkt liegt an diesem Haus; das kleinste umschliessende Rechteck gehörte zu einem anderen",
    "fassade": "gruenderzeit",
    "wand": "#e5d8bb",
    "laeden": null,

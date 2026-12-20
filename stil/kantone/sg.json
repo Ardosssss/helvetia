@@ -1328,6 +1328,8 @@
    "name": "Volksbadstrasse 4",
    "lat": 47.428402,
    "lon": 9.384398,
+   "haus": [47.428315, 9.3846111],
+   "haus_quelle": "Gebäudepunkt aus dem eidg. Gebäude- und Wohnungsregister (GWR, EGID 1072907); bestätigt durch den OSM-Hausumriss mit der Adresse «Volksbadstrasse 6» (Weg 125066660, OpenStreetMap-Mitwirkende, ODbL), der zu 93 % in diesem Spielhaus und zu 2 % im bisher gewählten liegt",
    "fassade": "putz",
    "wand": "#e6b9a0",
    "laeden": null,

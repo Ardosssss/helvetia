@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 60 (20.12.2026)
+
+- Beide Live-Branches stehen auf 11f8caa. Neu ist die Teilung der 5 Nidauer Reihenhäuser an der Grenzwand aus dem GWR statt in der Hausmitte.
+- Geändert sind Spielcode (`src/stil.js`, `src/c_zone.js`, gebaut in `index.html`), `pipeline/stil.py`, `stil/orte/nidau_port.json` und `media/stil.json` (Feld `tg` bei 5 Einträgen). Kein Upload auf R2.
+- Vorprüfung lokal: Desktop-Prüfung mit Fahrt 2/2, 9/9 Prüfwände, keine doppelte Geometrie, 0 Fehler.
+- Die Live-Seite liefert den neuen Spielcode (geprüft am Text der GWR-Teilung in `index.html`).
+- Live-Test bei Hauptstrasse 53/55 in Nidau:
+  - 0 Seitenfehler, 0 Konsolenfehler, 0 HTTP-Fehler;
+  - Objektdateien mit Status 200;
+  - 23 von 24 Luftbildern über den Hintergrundweg.
+
 ## Reihenhäuser in Nidau: Grenzwand aus dem Gebäuderegister (20.12.2026)
 
 Für die 5 Nidauer Paare (Hauptstrasse 17/19, 41/43, 47/49, 53/55, 59/61) gibt es in OpenStreetMap keine getrennten Umrisse. Bisher wurde dort in der Hausmitte geteilt. Jetzt kommt die Grenzwand aus dem Gebäude- und Wohnungsregister (GWR, BFS, OGD; lokaler Auszug Kanton Bern vom 20.11.2026).

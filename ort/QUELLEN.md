@@ -1230,6 +1230,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dritte Gegenprobe: EGID aus swissBUILDINGS3D je Spielhaus (20.12.2026)
+
+swissBUILDINGS3D 3.0 (swisstopo, OGD) trägt bei rund 78 % der Gebäude die EGID des Gebäuderegisters. Ein Spielhaus, das unverändert aus swissBUILDINGS3D stammt, lässt sich darum direkt einem Registergebäude zuordnen. Ein Treffer gilt, wenn das Rechteck auf 0,4 m mit dem Spielhaus übereinstimmt; das sind die lokalen Kacheln unter `data/b3d/t2`. Verglichen wird mit der EGID des GWR-Eingangs am Adresspunkt.
+
+- **Alle Wahrzeichen mit GWR-Eingang** (6046):
+  - Bei 4410 trägt das Spielhaus eine EGID. 4394 davon stimmen mit der EGID der Adresse überein (99,6 %), 16 weichen ab.
+  - Bei 1348 Einträgen ist das Spielhaus zerlegt oder stammt aus OSM, bei 288 trägt es keine EGID; diese lassen sich so nicht prüfen.
+- **Die Verschiebungen der Livegänge 61 und 62** (Einträge mit `haus` und EGID):
+  - 148 bestätigt, 0 widersprochen, 60 nicht prüfbar.
+  - Zwei scheinbare Widersprüche (Oberdorfstrasse 2 in AR und St. Hilarius in Näfels) waren ein Fehler im Prüfskript: Das Zielhaus liegt über einer Regionsgrenze. Beide sitzen auf dem Haus mit ihrer EGID.
+- **Neu verschoben** (2 Einträge, je zwei Quellen einig):
+  - Hintere Hauptgasse 21 (AG): EGID aus swissBUILDINGS3D und OSM-Umriss mit Adresse zeigen aufs Nachbarhaus, der Adresspunkt liegt 2,3 m daneben.
+  - Kirchgasse 18 (TG): EGID aus swissBUILDINGS3D und GWR-Gebäudepunkt zeigen aufs Nachbarhaus.
+- **Die 21 Widersprüche zwischen GWR und OSM** aus der zweiten Gegenprobe:
+  - In 11 der 12 Fälle, die swissBUILDINGS3D entscheiden kann, liegt das GWR richtig und der OSM-Umriss am falschen Haus. Diese Einträge bleiben, wo sie sind.
+  - Der zwölfte ist Hintere Hauptgasse 21, jetzt verschoben. 9 Fälle sind nicht prüfbar.
+- **Die übrigen 12 Abweichungen** bleiben, wo sie sind. Bei 11 gibt es im Umkreis von 60 m kein Gebäude mit der EGID der Adresse in swissBUILDINGS3D. Bei Walther-Bringolf-Platz 7 ist das Gebäude mit dieser EGID im Spiel kein eigenes Haus.
+- **Prüfung:** Desktop-Prüfung (`pruefung_desktop_haus3.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler. Der Spielcode ist unverändert.
+
 ## Livegang 62 (20.12.2026)
 
 - Beide Live-Branches stehen auf 08fd568. Neu ist die Gegenprobe mit den OSM-Umrissen, die eine Adresse tragen: 15 weitere Wahrzeichen liegen jetzt auf dem richtigen Haus, die Verschiebung in Genf ist zurückgenommen.

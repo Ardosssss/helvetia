@@ -1791,6 +1791,8 @@
    "name": "Kirchgasse 18",
    "lat": 47.689735,
    "lon": 8.748912,
+   "haus": [47.6896617, 8.7489399],
+   "haus_quelle": "GWR-Gebäudepunkt des Spielhauses, das in swissBUILDINGS3D 3.0 (swisstopo) dieselbe EGID 2752352 trägt wie der GWR-Eingang der Adresse; das bisher gewählte Spielhaus trägt dort EGID 653163",
    "fassade": "bemalt",
    "wand": "#eeedea",
    "laeden": null,

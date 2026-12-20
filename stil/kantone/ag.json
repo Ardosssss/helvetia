@@ -2512,6 +2512,8 @@
    "name": "Hintere Hauptgasse 21",
    "lat": 47.28915,
    "lon": 7.946576,
+   "haus": [47.289231, 7.9465487],
+   "haus_quelle": "Mitte des Grundrisses des Spielhauses, das in swissBUILDINGS3D 3.0 (swisstopo) dieselbe EGID 621716 trägt wie der GWR-Eingang der Adresse; das bisher gewählte Spielhaus trägt dort EGID 263120486; der OSM-Hausumriss mit derselben Adresse «Hintere Hauptgasse 21» (Weg 192461931, OpenStreetMap-Mitwirkende, ODbL) liegt ebenfalls zu 62 % darin",
    "fassade": "putz",
    "wand": "#f4f1e6",
    "laeden": null,

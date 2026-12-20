@@ -1230,6 +1230,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnsteige aus OpenStreetMap (20.12.2026)
+
+- **Daten** (`pipeline/bahn.py`, gleiche Dateien `bahn/{ix}_{iz}.json`, Feld `b`):
+  - 4162 Bahnsteige mit `railway=platform`: Flächen und Multipolygone als Umriss, Linien mit ihrer Breite (`width`, sonst 3,5 m) als Fläche.
+  - Ohne Tunnel, ohne `location=underground` und ohne negative `level`/`layer`.
+  - Höhe über Schienenoberkante aus `height`, sonst 0,55 m (Schweizer Norm). Die Datenebene wächst auf 8,2 MB.
+- **Im Spiel** (`src/bahn.js`): waagrechte Betonplatte mit hellen Randsteinen (0,3 m) und Seitenwänden bis unter das Gelände.
+  - Höhe der Platte: Median des Spielgeländes entlang des Umrisses, plus Schienenoberkante (0,42 m), plus Bahnsteighöhe.
+- **Begehbar:** `ground()` in `src/c_zone.js` fragt über einen neuen Haken (`bodenHook`) die Bahnsteige ab. Die Figur steht auf der Platte und steigt an der Kante hinauf wie auf ein Trottoir.
+  - Probe am Bahnhof Biel: Figur auf 438,06 m, Gelände 437,09 m; das sind 0,97 m, wie gerechnet.
+- **Genähert:** Die Platte ist waagrecht, das Gelände unter den Gleisen folgt dem 25-m-Raster. Der Abstand zur Schiene schwankt darum etwas. Weisse Sicherheitslinien, Treppen und Unterführungen fehlen.
+- **Sichtprüfung** in Biel: Bahnsteige zwischen den Gleisen unter den Perrondächern aus swissBUILDINGS3D. Auf Bahnsteighöhe gesehen: Platten mit hellen Kanten, Gleise mit Schwellen, Masten mit Auslegern und Fahrdraht.
+- **Prüfung:** Desktop (`pruefung_desktop_bahnsteig.json`) und Handy (`pruefung_handy_bahnsteig.json`): je Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 65 (20.12.2026)
 
 - Beide Live-Branches stehen auf 71732fc. Neu sind die Bahngleise in der ganzen Schweiz (siehe «Bahngleise aus OpenStreetMap»).

@@ -33,7 +33,42 @@ for o in fp:
         x0, z0 = ix * 8000, iz * 8000
         reg[(ix, iz)].append([fl, spur] + [v for x, z in P for v in (round((x - x0) * 10), round((z - z0) * 10))])
     st['Gleise'] += 1
+# Bahnsteige (railway=platform): Flächen und Multipolygone als Umriss, Linien mit width (sonst 3,5 m) gepuffert; ohne Tunnel und Untergeschosse.
+# Eintrag: [hoehe_cm, x0, z0, x1, z1, ...] (äusserer Ring), Höhe über Schienenoberkante aus height, sonst 55 cm (Schweizer Norm).
+from shapely.geometry import LineString
+bst = collections.defaultdict(list)
+def unten(t):
+    try: lv = float((t.get('level') or '0').split(';')[0]); ly = float(t.get('layer') or 0)
+    except ValueError: lv = ly = 0
+    return t.get('tunnel') == 'yes' or t.get('location') == 'underground' or lv < 0 or ly < 0
+def hoehe(t):
+    try: h = float((t.get('height') or '').replace(',', '.').replace('m', '').strip()); return int(round(h * 100)) if .15 <= h <= 1.2 else 55
+    except ValueError: return 55
+def ablegen(ring, h):
+    if len(ring) < 3: return
+    keys = {(math.floor(x / 8000), math.floor(z / 8000)) for x, z in ring}
+    for ix, iz in keys:
+        x0, z0 = ix * 8000, iz * 8000
+        bst[(ix, iz)].append([h] + [v for x, z in ring for v in (round((x - x0) * 10), round((z - z0) * 10))])
+    st['Bahnsteige'] += 1
+fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('railway'))
+for o in fp:
+    t = o.tags
+    if t.get('railway') != 'platform' or unten(t): continue
+    try:
+        if o.is_area():
+            for r in o.outer_rings(): ablegen([(wx(n.lon), wz(n.lat)) for n in r][:-1], hoehe(t))
+        elif o.is_way() and not (len(o.nodes) > 3 and o.nodes[0].ref == o.nodes[-1].ref):
+            P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+            if len(P) < 2: continue
+            try: w = float((t.get('width') or '').replace(',', '.').replace('m', '').strip())
+            except ValueError: w = 3.5
+            if not 1.5 <= w <= 20: w = 3.5
+            g = LineString(P).buffer(w / 2, cap_style=2, join_style=2)
+            if g.geom_type == 'Polygon': ablegen(list(g.exterior.coords)[:-1], hoehe(t))
+    except Exception: st['Bahnsteig fehlerhaft'] += 1
 n = 0
-for (ix, iz), L in reg.items():
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': L}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':')); n += 1
+for k in set(reg) | set(bst):
+    ix, iz = k
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': reg.get(k, []), 'b': bst.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':')); n += 1
 print(dict(st), n, 'Regionen')

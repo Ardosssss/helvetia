@@ -154,9 +154,11 @@ function nearRoad(x, z, maxCls, maxD, noBridge, minCls) { let best = null, bd = 
   return best; }
 function nodeOpts(key) { let out = null; for (const S of roadSets) { const l = S.nodes.get(key); if (l) out = out ? out.concat(l) : l; } return out || []; }
 // Bodenhoehe inkl. Bruecken (y = aktuelle Hoehe des Objekts, damit man auch unter einer Bruecke durchkommt)
+let bodenHook = null;                                                  // weitere begehbare Flächen (src/bahn.js: Bahnsteige)
 function ground(x, z, y) { let g = H(x, z); const k = GK(Math.floor(x / 40), Math.floor(z / 40));
   for (const S of roadSets) { const tr = S.tgrid && S.tgrid.get(k); if (tr) { const tg = dorfTrottoir(S, tr, x, z) - .1; if (tg > g) g = tg; }   // erhöhtes Dorftrottoir (src/strassen.js)
     const a = S.bgrid.get(k); if (!a) continue; for (let q = 0; q < a.length; q += 2) { const rd = S.roads[a[q]], i = a[q + 1], P = rd.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1); if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) > rd.w / 2 + .35) continue; const s = rd.cum[i] + t * Math.sqrt(l2), yd = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .12; if (y >= yd - 2.6 && yd > g) g = yd; } }
+  if (bodenHook) { const b = bodenHook(x, z, y); if (b > g) g = b; }
   return g + .1; }
 
 // Strassen ragen über die Regionsgrenze: beim Bau fehlt dort oft noch die Nachbarregion (H = grobes Landesmodell), die Fahrbahn schwebt oder versinkt.

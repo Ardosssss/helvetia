@@ -4,7 +4,7 @@
    Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden. Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
-const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map() };   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
+const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map() };   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
 const bahnTex = canvasTex(64, 64, (g, w, h) => {                       // Schotter (Körnung) mit einer Betonschwelle je Bildhöhe (0,6 m); Schwelle über 76 % der Breite
   const r = mulberry(7); g.fillStyle = '#7d766c'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { const v = 85 + r() * 70 | 0; g.fillStyle = `rgb(${v + 6},${v},${v - 8})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
@@ -12,12 +12,19 @@ const bahnTex = canvasTex(64, 64, (g, w, h) => {                       // Schott
   for (let i = 0; i < 120; i++) { const v = 130 + r() * 40 | 0; g.fillStyle = `rgb(${v},${v - 2},${v - 6})`; g.fillRect(s0 + r() * (s1 - s0), h * .3 + r() * h * .4, 1, 1); } }, true);
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const bahnSchotterMat = new THREE.MeshLambertMaterial({ map: bahnTex, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-const bahnStahlMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const bahnStahlMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const bahnDrahtMat = new THREE.LineBasicMaterial({ color: 0x3a3c3e });
 const BAHN_FK = (cx, cz) => cx + ',' + cz;
-function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d || !d.g) return;
+function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
-  for (const e of d.g) { const n = (e.length - 2) / 2; if (n < 2) continue;
+  for (const e of d.b || []) { const n = (e.length - 1) / 2; if (n < 3) continue;                  // Bahnsteige: Umriss, Höhe über Schienenoberkante
+    const sig = 'b' + n + ',' + Math.round(x0 * 10 + e[1]) + ',' + Math.round(z0 * 10 + e[2]); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);
+    const R = new Float64Array(n * 2); let xa = 1e9, za = 1e9, xb = -1e9, zb = -1e9, mx = 0, mz = 0;
+    for (let i = 0; i < n; i++) { const x = x0 + e[1 + i * 2] / 10, z = z0 + e[2 + i * 2] / 10; R[i * 2] = x; R[i * 2 + 1] = z; xa = Math.min(xa, x); xb = Math.max(xb, x); za = Math.min(za, z); zb = Math.max(zb, z); mx += x / n; mz += z / n; }
+    const p = { h: e[0] / 100, R, n, xa, za, xb, zb, top: undefined };
+    for (let gx = Math.floor(xa / 40); gx <= Math.floor(xb / 40); gx++) for (let gz = Math.floor(za / 40); gz <= Math.floor(zb / 40); gz++) { const k = GK(gx, gz); let a = BAHN.B.get(k); if (!a) BAHN.B.set(k, a = []); a.push(p); }
+    const k = BAHN_FK(Math.floor(mx / BAHN_F), Math.floor(mz / BAHN_F)); let a = BAHN.ZB.get(k); if (!a) BAHN.ZB.set(k, a = []); a.push(p); neu.add(k); }
+  for (const e of d.g || []) { const n = (e.length - 2) / 2; if (n < 2) continue;
     const sig = e[0] + ',' + n + ',' + Math.round(x0 * 10 + e[2]) + ',' + Math.round(z0 * 10 + e[3]) + ',' + Math.round(x0 * 10 + e[e.length - 2]) + ',' + Math.round(z0 * 10 + e[e.length - 1]);
     if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);                    // Gleise über eine Regionsgrenze stehen in beiden Dateien
     const P = new Float64Array(n * 2), cum = new Float64Array(n); for (let i = 0; i < n; i++) { P[i * 2] = x0 + e[2 + i * 2] / 10; P[i * 2 + 1] = z0 + e[3 + i * 2] / 10; if (i) cum[i] = cum[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); }
@@ -33,6 +40,14 @@ function bahnStrasseY(x, z) { const h = H(x, z); return Math.max(ground(x, z, h 
 function bahnMastOrt(x, z, nx, nz, off) {                                // Mast neben dem Gleis; steht er in einer Strasse, an den Strassenrand rücken (höchstens 10 m weiter)
   for (let k = 0; k <= 20; k++) { const o = off + k * .5, mx = x + nx * o, mz = z + nz * o, r = nearRoad(mx, mz, 9, 8, true); if (!r || r.d > r.rd.w / 2 + .4) return [mx, mz, o]; }
   return null; }
+function bahnTop(p) { if (p.top !== undefined) return p.top;            // Bahnsteig waagrecht: Median des Geländes längs des Umrisses + Schienenoberkante (0,42 m) + Bahnsteighöhe
+  const Y = []; for (let i = 0; i < p.n; i++) { const ax = p.R[i * 2], az = p.R[i * 2 + 1], bx = p.R[(i + 1) % p.n * 2], bz = p.R[(i + 1) % p.n * 2 + 1], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 10)); for (let k = 0; k < m; k++) Y.push(H(ax + (bx - ax) * k / m, az + (bz - az) * k / m)); }
+  Y.sort((a, b) => a - b); return p.top = Y[Y.length >> 1] + .42 + p.h; }
+function bahnInnen(p, x, z) { let c = false; for (let i = 0, j = p.n - 1; i < p.n; j = i++) { const xi = p.R[i * 2], zi = p.R[i * 2 + 1], xj = p.R[j * 2], zj = p.R[j * 2 + 1]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
+function bahnBoden(x, z, y) { const a = BAHN.B.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (!a) return -1e9; let g = -1e9;   // für ground(): auf dem Bahnsteig stehen
+  for (const p of a) { if (x < p.xa || x > p.xb || z < p.za || z > p.zb || !bahnInnen(p, x, z)) continue; const t = bahnTop(p); if (y >= t - 2.6 && t - .1 > g) g = t - .1; }
+  return g; }
+bodenHook = bahnBoden;
 function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [], ox = c.x0, oz = c.z0;
   const tri = (A, B, C, col) => { TP.push(A[0] - ox, A[1], A[2] - oz, B[0] - ox, B[1], B[2] - oz, C[0] - ox, C[1], C[2] - oz); for (let k = 0; k < 3; k++) TC.push(col.r, col.g, col.b); };
   const quad = (A, B, C, D4, col) => { tri(A, B, C, col); tri(A, C, D4, col); };
@@ -69,6 +84,14 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         quad(A, B, up(B), up(A), MAST); quad(B, C, up(C), up(B), MAST); quad(C, D4, up(D4), up(C), MAST); quad(D4, A, up(A), up(D4), MAST);   // Mast (Vierkant, verzinkt)
         const ya = yt - .9, cx0 = mx - nx * mo2, cz0 = mz - nz * mo2;                                                                  // Ausleger bis über die Gleismitte
         quad([mx, ya, mz], [cx0, ya, cz0], [cx0, ya - .08, cz0], [mx, ya - .08, mz], MAST); quad([mx, ya + .5, mz], [cx0, ya - .05, cz0], [cx0, ya - .12, cz0], [mx, ya + .43, mz], MAST); } } }
+  const BETON = new THREE.Color('#bdbab2'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#e9e7e0');
+  for (const p of c.bst || []) { const t = bahnTop(p), V = []; let fl = 0; for (let i = 0; i < p.n; i++) { V.push(new THREE.Vector2(p.R[i * 2], p.R[i * 2 + 1])); const j = (i + 1) % p.n; fl += p.R[i * 2] * p.R[j * 2 + 1] - p.R[j * 2] * p.R[i * 2 + 1]; }
+    const sg = fl > 0 ? 1 : -1;                                                                                   // Umlaufsinn: Innenseite links bzw. rechts der Kante   // Bahnsteig: Platte, Seitenwände bis unter das Gelände, helle Kante
+    for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(V, [])) tri([V[a].x, t, V[a].y], [V[b].x, t, V[b].y], [V[d].x, t, V[d].y], BETON);
+    for (let i = 0; i < p.n; i++) { const ax = p.R[i * 2], az = p.R[i * 2 + 1], bx = p.R[(i + 1) % p.n * 2], bz = p.R[(i + 1) % p.n * 2 + 1], L = Math.hypot(bx - ax, bz - az), m = Math.max(1, Math.ceil(L / 5));
+      for (let k = 0; k < m; k++) { const x0 = ax + (bx - ax) * k / m, z0 = az + (bz - az) * k / m, x1 = ax + (bx - ax) * (k + 1) / m, z1 = az + (bz - az) * (k + 1) / m;
+        quad([x0, t, z0], [x1, t, z1], [x1, Math.min(t, H(x1, z1)) - .25, z1], [x0, Math.min(t, H(x0, z0)) - .25, z0], WAND);
+        const ix = -(bz - az) / L * sg * .3, iz = (bx - ax) / L * sg * .3; quad([x0, t + .006, z0], [x1, t + .006, z1], [x1 + ix, t + .006, z1 + iz], [x0 + ix, t + .006, z0 + iz], KANTE); } } }   // helle Randsteine, 0,3 m
   if (SP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(SU, 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnSchotterMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }
   if (TP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(TP, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(TC, 3)); g.computeVertexNormals();
@@ -85,7 +108,7 @@ function updBahn(px, pz) { const now = performance.now(); if (now - _bahnT < 400
     BAHN.R.set(k, 'laden'); (typeof fetch === 'function' ? fetch('bahn/' + k + '.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => bahnRegion(a, b, d)); }
   for (const c of [...BAHN.F.values()]) if (Math.hypot(c.x - px, c.z - pz) > BAHN_SICHT + 180) bahnFrei(c);
   let neu = 0; const c0 = Math.floor((px - BAHN_SICHT) / BAHN_F), c1 = Math.floor((px + BAHN_SICHT) / BAHN_F), d0 = Math.floor((pz - BAHN_SICHT) / BAHN_F), d1 = Math.floor((pz + BAHN_SICHT) / BAHN_F);
-  for (let cx = c0; cx <= c1 && neu < 2; cx++) for (let cz = d0; cz <= d1 && neu < 2; cz++) { const k = BAHN_FK(cx, cz), segs = BAHN.Z.get(k); if (!segs || BAHN.F.has(k)) continue;
+  for (let cx = c0; cx <= c1 && neu < 2; cx++) for (let cz = d0; cz <= d1 && neu < 2; cz++) { const k = BAHN_FK(cx, cz), segs = BAHN.Z.get(k) || [], bst = BAHN.ZB.get(k) || []; if ((!segs.length && !bst.length) || BAHN.F.has(k)) continue;
     const x = (cx + .5) * BAHN_F, z = (cz + .5) * BAHN_F; if (Math.hypot(x - px, z - pz) > BAHN_SICHT) continue;
     const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || R.state !== 'ready') continue;
-    const c = { k, x, z, x0: cx * BAHN_F, z0: cz * BAHN_F, segs, ms: null }; BAHN.F.set(k, c); bahnZelle(c); neu++; } }
+    const c = { k, x, z, x0: cx * BAHN_F, z0: cz * BAHN_F, segs, bst, ms: null }; BAHN.F.set(k, c); bahnZelle(c); neu++; } }

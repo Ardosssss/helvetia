@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 64 (20.12.2026)
+
+- Beide Live-Branches stehen auf 1eee44c. Neu ist die vierte Gegenprobe über die EGID aus dem KGS-Inventar: 7 Wahrzeichen liegen jetzt auf dem richtigen Haus.
+- Geändert sind 7 Stildateien (Feld `haus`) und `media/stil.json`. Spielcode unverändert, kein Upload auf R2.
+- Live-Test in Fischingen:
+  - 0 Seitenfehler, 0 HTTP-Fehler, alle Objektdateien mit 200.
+  - Die Ortsanzeige nennt Kloster Fischingen. Die Klosteranlage mit Kirche und Türmen ist im Bild.
+
 ## Vierte Gegenprobe: EGID aus dem KGS-Inventar (20.12.2026)
 
 Das Kulturgüterschutz-Inventar (BABS, OGD, lokaler Auszug `data/stil/kgs.json`) führt zu den meisten Objekten die EGID. Für die Wahrzeichen mit KGS-Nummer, deren Punkt oft nicht an einem Eingang liegt, ist das die direkteste Probe.

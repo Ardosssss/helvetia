@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## OSM-Fassadenfarben: Kalibrierung geprüft und verworfen (20.12.2026)
+
+Seit die Wahrzeichen auf den richtigen Häusern liegen, gibt es 41 Häuser mit OSM-Farbe (`building:colour`) und zugleich einer Fotofarbe.
+
+- **Abweichung:** im Mittel 11,9 ΔE (CIELAB), Median 7,8.
+- **Kalibrierung getestet:** Helligkeit verschoben, Buntheit gestaucht, fast weisse Werte auf das Foto-Weiss #eeede8 gesetzt. Gemessen mit Kreuzvalidierung, bei der je ein Paar ausgelassen wird.
+  - Ergebnis 12,0 ΔE gegenüber 11,95 ohne Korrektur, also keine Verbesserung.
+  - Die grössten Fehler sind einzelne falsche OSM-Angaben, keine systematische Verschiebung. Beispiele: «FloralWhite» beim ockerfarben bemalten Hotel des Balances, «darkgrey» beim dunkelblauen Park Tower, «#75767a» bei einem hellen Haus in der Rue du Collège.
+- **Folge:** Die OSM-Farben bleiben, wie sie sind; sie gelten weiterhin als genähert und als unterste Stufe. Auf Häusern mit Fotofarbe hat das Foto ohnehin Vorrang.
+- **Panoramax** (offene Strassenbilder, CC BY-SA) wäre eine Ergänzung zu Mapillary. Der Server ist in dieser Umgebung nicht freigegeben, und die Bilder liegen auf wechselnden Servern. Darum ist das nicht beantragt.
+
 ## Livegang 64 (20.12.2026)
 
 - Beide Live-Branches stehen auf 1eee44c. Neu ist die vierte Gegenprobe über die EGID aus dem KGS-Inventar: 7 Wahrzeichen liegen jetzt auf dem richtigen Haus.

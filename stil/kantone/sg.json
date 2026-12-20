@@ -1004,6 +1004,8 @@
    "name": "Hof zu Wil",
    "lat": 47.467609,
    "lon": 9.049971,
+   "haus": [47.4676819, 9.0502185],
+   "haus_quelle": "GWR-Gebäudepunkt der EGID 1060604 aus dem KGS-Inventar (BABS) zu diesem Objekt; der Adresspunkt liegt im Grundriss dieses Spielhauses, und der OSM-Hausumriss «Marktgasse 88» (OpenStreetMap-Mitwirkende, ODbL) liegt zu 97 % darin",
    "kgs": 8414,
    "fassade": "putz_glatt",
    "wand": "#e9e8e4",

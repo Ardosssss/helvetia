@@ -971,6 +971,8 @@
    "name": "Schloss Hallwyl",
    "lat": 47.323231,
    "lon": 8.194615,
+   "haus": [47.3233429, 8.1945598],
+   "haus_quelle": "GWR-Gebäudepunkt der EGID 190140970 aus dem KGS-Inventar (BABS) zu diesem Objekt; swissBUILDINGS3D 3.0 (swisstopo) trägt diese EGID am selben Spielhaus, das bisher gewählte trägt EGID 190140968",
    "kgs": 247,
    "fassade": "stein",
    "wand": "#bcae94",

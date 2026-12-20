@@ -937,6 +937,8 @@
    "name": "Augustinerkirche St. Moritz",
    "lat": 46.804522,
    "lon": 7.166757,
+   "haus": [46.8047448, 7.1666461],
+   "haus_quelle": "GWR-Gebäudepunkt der EGID 1526247 aus dem KGS-Inventar (BABS) zu diesem Objekt; swissBUILDINGS3D 3.0 (swisstopo) trägt diese EGID am selben Spielhaus, das bisher gewählte trägt EGID 502227532",
    "kgs": 2077,
    "fassade": "sandstein",
    "wand": "#a6a28f",

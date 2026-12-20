@@ -1230,6 +1230,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Vierte Gegenprobe: EGID aus dem KGS-Inventar (20.12.2026)
+
+Das Kulturgüterschutz-Inventar (BABS, OGD, lokaler Auszug `data/stil/kgs.json`) führt zu den meisten Objekten die EGID. Für die Wahrzeichen mit KGS-Nummer, deren Punkt oft nicht an einem Eingang liegt, ist das die direkteste Probe.
+
+- **572 Einträge** mit KGS-Nummer und EGID:
+  - Bei 493 liegt der GWR-Gebäudepunkt dieser EGID höchstens 1 m vom zugeordneten Spielhaus.
+  - Bei 72 liegt er in einem anderen Spielhaus, bei 7 in keinem oder die EGID hat keinen Punkt.
+- **Die 72 Abweichungen sind meist Sammel-EGIDs.** Eine KGS-Nummer gilt dann für eine ganze Anlage, und ihre EGID zeigt nur auf eines der Gebäude. Diese Einträge sind gewollt einzeln gesetzt und bleiben, wo sie sind. Beispiele:
+  - Stift Beromünster: Chorhöfe und Pfrundhäuser, Nord- und Südgruppe.
+  - Bundeshaus Ost und West.
+  - Kirche und Turm St. Peter in Zürich.
+  - Doppelhäuser in Trogen und Sarnen.
+  - Hotel Royal-St. Georges in Interlaken.
+  - Basler Stadttore, deren EGID beim Spalentor liegt.
+  - Einige EGIDs liegen Kilometer entfernt, etwa beim Rathaus Sarnen und beim Museggmagazin. Das sind Fehler im Inventar.
+- **Verschoben (7 Einträge mit eigener KGS-Nummer),** jeweils mit zwei übereinstimmenden Quellen:
+  - KGS-EGID und EGID aus swissBUILDINGS3D am Zielhaus: Schloss Hallwyl, Augustinerkirche St. Moritz (Freiburg), Haus zum Goldenen Ochsen (Schaffhausen; ersetzt den Grundriss-Hauspunkt aus Livegang 61), Kloster Fischingen, Chiesa Nuova (Locarno).
+  - KGS-EGID und Lage im Grundriss: Hof zu Wil (dazu der OSM-Umriss «Marktgasse 88») und Gare de Lausanne.
+  - Der Hof zu Wil teilt sein Spielhaus nun mit dem Schnetztor (Marktgasse 88, gleiche GWR-Gebäudeadresse). Beide sind weiss, das Spiel teilt die Wände an den Adresspunkten.
+- **Prüfung:** Desktop-Prüfung (`pruefung_desktop_haus4.json`): Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler. Der Spielcode ist unverändert.
+
 ## Livegang 63 (20.12.2026)
 
 - Beide Live-Branches stehen auf 153fa98. Neu ist die dritte Gegenprobe mit der EGID aus swissBUILDINGS3D. Hintere Hauptgasse 21 (Zofingen) und Kirchgasse 18 (TG) liegen jetzt auf dem Haus mit ihrer EGID.

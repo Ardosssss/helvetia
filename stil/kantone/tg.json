@@ -1044,6 +1044,8 @@
    "name": "Kloster Fischingen",
    "lat": 47.41219,
    "lon": 8.968634,
+   "haus": [47.411931, 8.968719],
+   "haus_quelle": "GWR-Gebäudepunkt der EGID 668874 aus dem KGS-Inventar (BABS) zu diesem Objekt; swissBUILDINGS3D 3.0 (swisstopo) trägt diese EGID am selben Spielhaus, das bisher gewählte trägt EGID 400076179",
    "kgs": 5003,
    "fassade": "kirche",
    "wand": "#efece6",

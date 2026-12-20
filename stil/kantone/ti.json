@@ -983,6 +983,8 @@
    "name": "Chiesa Nuova (Santa Maria Assunta)",
    "lat": 46.169481,
    "lon": 8.793729,
+   "haus": [46.169633, 8.793727],
+   "haus_quelle": "GWR-Gebäudepunkt der EGID 11122881 aus dem KGS-Inventar (BABS) zu diesem Objekt; swissBUILDINGS3D 3.0 (swisstopo) trägt diese EGID am selben Spielhaus, das bisher gewählte trägt EGID 192029265",
    "kgs": 5509,
    "fassade": "kirche",
    "wand": "#d6c9b6",

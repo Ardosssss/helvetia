@@ -882,6 +882,8 @@
       "name": "Gare de Lausanne",
       "lat": 46.517092,
       "lon": 6.629206,
+      "haus": [46.5170049, 6.6292065],
+      "haus_quelle": "GWR-Gebäudepunkt der EGID 2118828 aus dem KGS-Inventar (BABS) zu diesem Objekt; der Punkt des Eintrags liegt im Grundriss dieses Spielhauses",
       "kgs": 6126,
       "fassade": "sandstein",
       "wand": "#cbbf9f",

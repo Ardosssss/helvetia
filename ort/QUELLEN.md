@@ -1230,6 +1230,30 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahngleise aus OpenStreetMap (20.12.2026)
+
+Bisher zeigte das Spiel Bahnlinien nur als Schotterstreifen im Luftbild; die Pipeline übernahm aus OSM nur die Bahnhöfe als Ortsmarken. Jetzt gibt es eine eigene Gleisebene.
+
+- **Daten** (`pipeline/bahn.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.11.2026):
+  - Arten: `railway` = rail, narrow_gauge, light_rail, tram und funicular. Jedes Gleis ist in OSM meist ein eigener Weg.
+  - Ohne Tunnel (4335 Wege) und ohne stillgelegte oder geplante Strecken.
+  - Insgesamt 49 739 Gleise, rund 11 000 km: Hauptgleise Normalspur 5571 km, Bahnhofs- und Nebengleise 3341 km, Meterspur 1717 km, Tram 520 km.
+  - Je Region (8 km) eine Datei `bahn/{ix}_{iz}.json`, zusammen 7,5 MB in 470 Dateien. Die Dateien liegen im Repository und werden mit der Seite ausgeliefert; es gibt keinen Upload auf R2.
+  - Je Gleis: Achse auf 1 dm, Spurweite aus `gauge` (sonst 1435 mm bzw. 1000 mm für Schmalspur und Tram), Fahrleitung (`electrified=contact_line`), Brücke, Strassenbahn, Nebengleis, Standseilbahn und Zahnstange.
+- **Im Spiel** (`src/bahn.js`), gebaut je 200-m-Feld bis 420 m um die Figur (Handy 260 m):
+  - Schotterbett mit Böschungen und Betonschwellen im Abstand von 0,6 m.
+  - Zwei Schienen mit blankem Kopf und rostbraunen Flanken, bei Zahnradbahnen zusätzlich die Zahnstange.
+  - Bei Fahrleitung Vierkantmasten alle 55 m (Tram 40 m) mit Ausleger, Fahrdraht und Tragseil. Ein Mast, der in einer Strasse stünde, rückt an den Strassenrand.
+  - Strassenbahnen und Bahnübergänge liegen bündig in der Fahrbahn als Rillenschienen ohne Schotter, knapp über dem Fahrbahnband und unter den Markierungen.
+- **Genähert:**
+  - Masse: Normalspur-Schwelle 2,6 m, Fahrdraht 5,5 m (Tram 5,8 m) über Schienenoberkante, Mastabstand fest.
+  - Masten stehen je Gleis einzeln; Quertragwerke über mehrere Gleise gibt es nicht.
+  - Höhe aus dem Spielgelände (25-m-Raster) wie bei den Strassen; Dämme und Einschnitte sind darum geglättet.
+  - Brücken verlaufen gerade zwischen den Geländehöhen ihrer Enden, mit einer Betonplatte darunter. Bahnsteige und Signale fehlen.
+- **Aufwand** (Software-Grafik, gleiche Ansicht): Biel Bahnhof 615 000 statt 573 000 Dreiecke (+7 %), Basel SBB 778 000 statt 742 000 (+5 %); die Zahl der Zeichenaufrufe ist unverändert.
+- **Sichtprüfung:** Am Bahnhof Biel und in Basel SBB sind die Gleisfelder mit Schienen und Masten zu sehen. Auf der offenen Doppelspur bei Biel zeigen Schotter, Schwellen, Schienen, Masten und Fahrdraht. In Bern liegen die Tramschienen als feine Linien im Asphalt, die Masten stehen am Strassenrand. Seiten- oder Konsolenfehler gab es keine.
+- **Prüfung:** Desktop (`pruefung_desktop_bahn.json`) und Handy (`pruefung_handy_bahn.json`): je Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+
 ## OSM-Fassadenfarben: Kalibrierung geprüft und verworfen (20.12.2026)
 
 Seit die Wahrzeichen auf den richtigen Häusern liegen, gibt es 41 Häuser mit OSM-Farbe (`building:colour`) und zugleich einer Fotofarbe.

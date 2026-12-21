@@ -1230,6 +1230,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 69 (21.12.2026)
+
+- Beide Live-Branches stehen auf 2869b45. Neu sind die Rebberge (siehe «Rebberge aus OpenStreetMap»).
+- Geändert sind Spielcode (`src/reben.js`, `src/e_game.js`, gebaut in `index.html`) und die Rebdateien `reben/` (3,1 MB). Kein Upload auf R2.
+- Live-Test in Ligerz:
+  - Erster Lauf direkt nach dem Deploy: einmal HTTP 503 für `media/stil.json`. Die Datei war danach dreimal mit 200 abrufbar.
+  - Zweiter Lauf: 0 Seitenfehler, 0 HTTP-Fehler, alle Objekt-, Gleis-, Leitungs- und Rebdateien mit 200.
+  - Die Rebzeilen laufen den Hang hinunter bis zum Dorf und zur Bahnlinie.
+
 ## Rebberge aus OpenStreetMap (21.12.2026)
 
 Bisher waren Rebberge nur im Luftbild zu sehen, flach und ohne Rebzeilen.

@@ -2377,7 +2377,7 @@ function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350
     const c = { k, cx, cz, x, z, x0: cx * MZ_F, z0: cz * MZ_F, segs: MZ.Z.get(k), ms: null, kol: null }; MZ.F.set(k, c); mzZelle(c); neu++; } }
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
-   Sammelstellen, gelbe Fussgängerstreifen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
@@ -2404,7 +2404,17 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
   mk('post', [MB(.08, .95, .08, 0, .48, 0, '#6e7377'), MB(.42, .5, .3, 0, 1.15, .05, '#f0c000'), MB(.3, .03, .02, 0, 1.3, .21, '#222222')]);
   mk('poller', [MC(.1, .9, 0, .45, 0, '#5a5e62', 8), MC(.105, .08, 0, .78, 0, '#e8e8e4', 8)]);
   ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => mk('container' + i, [MB(1.4, 1.5, 1.5, 0, .75, 0, f), MB(1.42, .12, 1.52, 0, 1.56, 0, '#5c6064'), MB(.3, .06, .02, 0, 1.25, .76, '#222222')]));
+  mk('ampel', [MC(.06, 3.2, 0, 1.6, 0, '#55595d'), MB(.34, .95, .22, 0, 2.75, .1, '#1d1f21'), MC(.1, .03, 0, 3.05, .22, '#5a1712', 10, Math.PI / 2), MC(.1, .03, 0, 2.75, .22, '#5a4a12', 10, Math.PI / 2),
+    MC(.1, .03, 0, 2.45, .22, '#46e070', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: Rot und Gelb aus, Grün an (genähert)
   return V; })();
+// alle Strassen bis Klasse maxCls im Umkreis r: je Strasse der nächste Punkt (wie nearRoad)
+function moebStrassen(x, z, maxCls, r) { const out = new Map(), c0 = Math.floor((x - r) / 40), c1 = Math.floor((x + r) / 40), d0 = Math.floor((z - r) / 40), d1 = Math.floor((z + r) / 40);
+  for (const S of roadSets) { if (x < S.x0 - r || x > S.x1 + r || z < S.z0 - r || z > S.z1 + r) continue;
+    for (let cx = c0; cx <= c1; cx++) for (let cz = d0; cz <= d1; cz++) { const a = S.rgrid.get(GK(cx, cz)); if (!a) continue;
+      for (let q = 0; q < a.length; q += 2) { const rd = S.roads[a[q]], i = a[q + 1]; if (rd.cls > maxCls || rd.fl & 1) continue; const P = rd.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1;
+        const t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1), px = x1 + dx * t, pz = z1 + dz * t, d = Math.hypot(x - px, z - pz); if (d > r) continue; const o = out.get(rd);
+        if (!o || d < o.d) { const l = Math.sqrt(l2); out.set(rd, { rd, s: rd.cum[i] + t * l, x: px, z: pz, tx: dx / l, tz: dz / l, d }); } } } }
+  return [...out.values()]; }
 const MOEB_KOPF = new Set(['kopf', 'wandkopf']);
 const MOEB_FK = (cx, cz) => cx + ',' + cz;
 function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m) return;
@@ -2416,13 +2426,18 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [];                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set();                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
     if (t === 12) { const s = nearRoad(x, z, 6, 8, true); if (!s || s.rd.dorf || s.d > s.rd.w / 2 + 1) continue;                            // gelbe Balken 0,5 m, Abstand 0,5 m, 4 m lang, quer über die Fahrbahn (genähert)
       const nx = -s.tz, nz = s.tx, hw = s.rd.w / 2 - .25, n = Math.max(1, Math.floor(hw * 2 / 1.0)), o0 = -(n - 1) / 2;
       for (let k = 0; k < n; k++) { const o = (o0 + k) * 1.0, cx = s.x + nx * o, cz = s.z + nz * o; ZB.push([cx, cz, s.tx, s.tz, nx, nz]); } continue; }
+    if (t === 13) { const ST = moebStrassen(x, z, 5, 12), zur = ST.reduce((m, r) => Math.max(m, r.rd.w / 2), 0) + 1.5;                       // Ampel je Zufahrt: rechts der Fahrtrichtung vor dem Knoten (hinter der breitesten Querstrasse), zum Verkehr gedreht
+      for (const s of ST) { const lang = s.rd.cum[s.rd.n - 1], o = s.rd.w / 2 + .5;
+        for (const vor of [1, -1]) { const sv = s.s - vor * zur; if (sv < 1 || sv > lang - 1 || (vor > 0 ? s.s : lang - s.s) < zur + 3) continue;
+          const dx = s.tx * vor, dz = s.tz * vor, bx = s.x - dx * zur, bz = s.z - dz * zur; let [px, pz] = moebRand(bx - dz * o, bz + dx * o, 5, .5); const a = Math.atan2(-dx, -dz), key = Math.round(px / 4) + ',' + Math.round(pz / 4) + ',' + Math.round(a * 2);
+          if (AMP.has(key)) continue; AMP.add(key); I.push(['ampel', px, H(px, pz), pz, a, 1]); } } continue; }
     if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
       if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz); }

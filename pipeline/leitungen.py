@@ -1,0 +1,56 @@
+"""Freileitungen und Seilbahnen aus OpenStreetMap (ODbL) -> ../leitung/{ix}_{iz}.json, je Region (8 km) die Linien, die sie beruehren.
+
+Strom: power=line (Hochspannung, Gittermasten) und power=minor_line (Holz- oder Betonmasten); ohne Erdkabel (power=cable) und ohne Leitungen
+innerhalb von Unterwerken (line=busbar/bay). Seilbahnen: aerialway = cable_car, gondola, mixed_lift, chair_lift, drag_lift, t-bar, j-bar,
+platter, rope_tow. Jeder Punkt der Linie ist ein Mast bzw. eine Stuetze, bei Seilbahnen sind die Enden Stationen.
+Eintrag: [art, spannung_kV, leiter, x0, z0, h0, x1, z1, h1, ...], Koordinaten in Dezimetern relativ zur Region, h = Masthoehe in dm aus
+height (0 = unbekannt, das Spiel nimmt dann eine uebliche Hoehe), -1 = Station.
+art: 1 Hochspannung, 2 Niederspannung/Mittelspannung auf Masten, 4 Gondelbahn, 8 Sesselbahn, 16 Schlepplift, 32 Luftseilbahn (Pendelbahn)."""
+import os, re, json, math, collections
+import osmium
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'leitung'); os.makedirs(OUT, exist_ok=True)
+wx = lambda lon: (lon - 8.225) * 76300
+wz = lambda lat: -(lat - 46.81) * 111200
+SEIL = {'cable_car': 32, 'gondola': 4, 'mixed_lift': 4, 'chair_lift': 8, 'drag_lift': 16, 't-bar': 16, 'j-bar': 16, 'platter': 16, 'rope_tow': 16}
+def zahl(v, lo, hi):
+    try: f = float(str(v).replace(',', '.').replace('m', '').strip()); return f if lo <= f <= hi else None
+    except (TypeError, ValueError): return None
+# 1) Masthoehen aus den Knoten (power=tower/pole, aerialway=pylon)
+hoehe = {}
+class Kn(osmium.SimpleHandler):
+    def node(self, n):
+        t = n.tags
+        if t.get('power') in ('tower', 'pole', 'portal') or t.get('aerialway') == 'pylon':
+            h = zahl(t.get('height'), 3, 140)
+            if h: hoehe[n.id] = h
+Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'))
+# 2) Linien
+reg = collections.defaultdict(list); st = collections.Counter()
+fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
+for o in fp:
+    if not o.is_way(): continue
+    t = o.tags; pw = t.get('power'); aw = t.get('aerialway')
+    if pw in ('line', 'minor_line'):
+        if t.get('line') in ('busbar', 'bay') or t.get('location') in ('underground', 'underwater'): st['ohne (Unterwerk/Kabel)'] += 1; continue
+        kv = max([zahl(v, 100, 1e6) or 0 for v in (t.get('voltage') or '').split(';')] or [0]) / 1000
+        art = 1 if pw == 'line' and (kv == 0 or kv >= 50) else 2
+        lt = zahl((t.get('cables') or '').split(';')[0], 1, 24)
+        leiter = int(lt) if lt else (6 if art == 1 else 3)
+    elif aw in SEIL: art, kv, leiter = SEIL[aw], 0, 2
+    else: continue
+    try: P = [(wx(n.lon), wz(n.lat), n.ref) for n in o.nodes]
+    except Exception: st['ohne Koordinaten'] += 1; continue
+    if len(P) < 2: continue
+    H = []
+    for i, (x, z, ref) in enumerate(P):
+        if art >= 4 and i in (0, len(P) - 1): H.append(-1)
+        else: H.append(round(hoehe.get(ref, 0) * 10))
+    keys = {(math.floor(x / 8000), math.floor(z / 8000)) for x, z, _ in P}
+    for ix, iz in keys:
+        x0, z0 = ix * 8000, iz * 8000
+        reg[(ix, iz)].append([art, round(kv), leiter] + [v for (x, z, _), h in zip(P, H) for v in (round((x - x0) * 10), round((z - z0) * 10), h)])
+    st[{1: 'Hochspannung', 2: 'Masten klein', 4: 'Gondelbahn', 8: 'Sesselbahn', 16: 'Schlepplift', 32: 'Luftseilbahn'}[art]] += 1
+for (ix, iz), L in reg.items():
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': L}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
+print(dict(st), len(reg), 'Regionen', len(hoehe), 'Masthoehen')

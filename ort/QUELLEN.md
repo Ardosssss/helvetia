@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Freileitungen und Seilbahnen aus OpenStreetMap (21.12.2026)
+
+Hochspannungsleitungen und Seilbahnen prägen die Landschaft, fehlten im Spiel aber bisher.
+
+- **Daten** (`pipeline/leitungen.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026 von planet.osm.ch):
+  - `power=line`: Hochspannung ab 50 kV, 3812 Linien, rund 9200 km, etwa 55 000 Masten.
+  - `power=minor_line` und Leitungen unter 50 kV auf Masten: 6240 Linien, rund 4100 km.
+  - Ohne Erdkabel und ohne Leitungen in Unterwerken (`line=busbar/bay`).
+  - Seilbahnen (`aerialway`): 286 Pendelbahnen (`cable_car`), 166 Gondelbahnen, 357 Sesselbahnen und 1000 Schlepplifte.
+  - Jeder Linienpunkt ist ein Mast oder eine Stütze, die Enden einer Seilbahn sind Stationen. Masthöhe aus `height` an 675 Masten, sonst übliche Werte.
+  - Je Region eine Datei `leitung/{ix}_{iz}.json`, zusammen 5,5 MB in 651 Dateien, ausgeliefert mit der Seite. Es gibt keinen Upload auf R2.
+- **Im Spiel** (`src/leitung.js`), je 400-m-Feld; Hochspannung und Seilbahnen bis 1600 m (Handy 900 m), kleine Leitungen bis 420 m (Handy 250 m):
+  - **Hochspannung:** Gittermast mit vier Eckstielen, Kreuzverbänden und drei Traversen. Höhe nach Spannung: 380 kV 56 m, 220 kV 46 m, 110–150 kV 34 m, darunter 26 m. Dazu sechs Leiterseile und ein Erdseil (bei drei Leitern eine Traverse).
+  - **Durchhang:** 3 % der Spannweite, höchstens 18 m.
+  - **Kleine Leitungen:** Holzmast von 10 m mit Querträger und drei Leitern.
+  - **Seilbahnen:** Stütze mit Joch und zwei Seilen. Gondeln (rot, weiss, blau) alle 45 m, Sessel alle 14 m, bei Pendelbahnen zwei grosse Kabinen in der mittleren Spannweite. Die Stationen sind meist schon Gebäude aus swissBUILDINGS3D.
+- **Genähert:** Masttypen (alle Gittermasten in einer Form), Traversenbreiten, Durchhang, Gondelabstände und Farben. Masten sind nicht nach der Leitung gedreht, sondern nach der mittleren Richtung der beiden Spannweiten. Keine Kollision.
+- **Sichtprüfung:**
+  - Bei Beromünster stehen Gittermasten in der Feldflur, die Leiterseile hängen sichtbar durch.
+  - In Engelberg fahren Gondeln an den Seilen hinunter zur Talstation, an der Sesselbahn hängen Sessel zwischen den Stützen.
+- **Aufwand** (Software-Grafik, gleiche Ansicht):
+  - Hochspannung bei Beromünster: 237 500 statt 236 500 Dreiecke, 601 statt 591 Zeichenaufrufe.
+  - Engelberg: praktisch gleich (216 000 / 218 000 Dreiecke, Schwankung durch Nachladen).
+- **Prüfung:** Desktop (`pruefung_desktop_leitung.json`) und Handy (`pruefung_handy_leitung.json`): je Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler. Regionen und Luftbilder kamen dabei von R2 wie live, weil sie in diesem Container nicht lokal vorliegen.
+
 ## Livegang 66 (21.12.2026)
 
 - Beide Live-Branches stehen auf 2f0de01. Neu sind die begehbaren Bahnsteige (siehe «Bahnsteige aus OpenStreetMap»).

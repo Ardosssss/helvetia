@@ -1970,7 +1970,7 @@ function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); 
 /* ============================================================ Bahngleise (bahn/{ix}_{iz}.json, erzeugt von pipeline/bahn.py aus OpenStreetMap, ODbL)
    Jedes Gleis einzeln: Schotterbett mit Schwellen, zwei Schienen (Kopf blank, Flanken rostbraun), bei Zahnradbahnen die Zahnstange, bei Fahrleitung
    Masten mit Ausleger, Fahrdraht und Tragseil. Strassenbahnen und Bahnübergänge bündig in der Fahrbahn, ohne Schotter. Tunnel fehlen in den Daten.
-   Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden. Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
+   Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden, mit Pfeilern (Stein- und Bogenbrücken mit Rundbögen). Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
 const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map() };   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
@@ -2021,7 +2021,7 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
   const tri = (A, B, C, col) => { TP.push(A[0] - ox, A[1], A[2] - oz, B[0] - ox, B[1], B[2] - oz, C[0] - ox, C[1], C[2] - oz); for (let k = 0; k < 3; k++) TC.push(col.r, col.g, col.b); };
   const quad = (A, B, C, D4, col) => { tri(A, B, C, col); tri(A, C, D4, col); };
   const squad = (A, B, C, D4, ua, ub, va, vb) => { for (const [p, u, v] of [[A, ua, va], [B, ub, va], [C, ub, vb], [A, ua, va], [C, ub, vb], [D4, ua, vb]]) { SP.push(p[0] - ox, p[1], p[2] - oz); SU.push(u, v); } };
-  const KOPF = new THREE.Color('#b8bbbd'), FLANKE = new THREE.Color('#6a4b3b'), MAST = new THREE.Color('#8e9296'), STRASSE = new THREE.Color('#5c5e60');
+  const KOPF = new THREE.Color('#b8bbbd'), FLANKE = new THREE.Color('#6a4b3b'), MAST = new THREE.Color('#8e9296'), STRASSE = new THREE.Color('#5c5e60'), STEIN = new THREE.Color('#b5a78e');
   const L = c.segs; for (let q = 0; q < L.length; q += 2) { const w = L[q], i = L[q + 1], P = w.P;
     const ax = P[i * 2], az = P[i * 2 + 1], bx = P[i * 2 + 2], bz = P[i * 2 + 3], len = Math.hypot(bx - ax, bz - az); if (len < .05) continue;
     const tx = (bx - ax) / len, tz = (bz - az) / len, nx = -tz, nz = tx, g2 = w.spur / 2 + .035, Ls = w.spur + 1.1, Wt = Ls / .76, np = Math.max(1, Math.ceil(len / 3));
@@ -2035,7 +2035,18 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         squad(P0(-Wt / 2 - .9, -.25), P0(-Wt / 2, .25), P1(-Wt / 2, .25), P1(-Wt / 2 - .9, -.25), 0, .06, v0, v1);                      // Böschungen bis unter das Gelände
         squad(P0(Wt / 2, .25), P0(Wt / 2 + .9, -.25), P1(Wt / 2 + .9, -.25), P1(Wt / 2, .25), .94, 1, v0, v1);
         if (w.fl & 1) { quad(P0(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -1.1), P0(-Wt / 2 - .9, -1.1), MAST);         // Brückenplatte (Beton, genähert)
-          quad(P0(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -.25), P0(Wt / 2 + .9, -.25), MAST); quad(P0(-Wt / 2 - .9, -1.1), P1(-Wt / 2 - .9, -1.1), P1(Wt / 2 + .9, -1.1), P0(Wt / 2 + .9, -1.1), MAST); } }
+          quad(P0(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -.25), P0(Wt / 2 + .9, -.25), MAST); quad(P0(-Wt / 2 - .9, -1.1), P1(-Wt / 2 - .9, -1.1), P1(Wt / 2 + .9, -1.1), P0(Wt / 2 + .9, -1.1), MAST);
+          // Pfeiler ab 3 m Höhe: Beton alle 30 m; Stein- und Bogenbrücken (Flag 128) alle 18 m in Steinfarbe, dazwischen Rundbögen. Abstände und Masse genähert.
+          const stein = w.fl & 128, ab = stein ? 18 : 30, B = (Wt / 2 + .9) * .85, T = stein ? 1.4 : .8, col = stein ? STEIN : MAST;
+          for (let sp = Math.ceil(s0 / ab) * ab; sp < s1; sp += ab) { const f = (sp - s0) / (s1 - s0), x = x0 + (x1 - x0) * f, z = z0 + (z1 - z0) * f, yd = y0 + (y1 - y0) * f - 1.1, g = H(x, z) - .5; if (yd - g < 3.5) continue;
+            const V = (a, b, y) => [x + nx * a + tx * b, y, z + nz * a + tz * b], Bu = B * 1.1, Tu = T * 1.15;
+            quad(V(-Bu, -Tu, g), V(Bu, -Tu, g), V(B, -T, yd), V(-B, -T, yd), col); quad(V(Bu, Tu, g), V(-Bu, Tu, g), V(-B, T, yd), V(B, T, yd), col);
+            quad(V(Bu, -Tu, g), V(Bu, Tu, g), V(B, T, yd), V(B, -T, yd), col); quad(V(-Bu, Tu, g), V(-Bu, -Tu, g), V(-B, -T, yd), V(-B, T, yd), col); }
+          if (stein) { const r = ab / 2 - T, tief = (sv, x, z, yd) => { const u = Math.abs((((sv % ab) + ab) % ab) - ab / 2), d = u >= r ? 1 + r : 1 + r - Math.sqrt(r * r - u * u); return Math.min(d, yd - H(x, z) - .3); };
+            const ya = y0 - 1.1, yb = y1 - 1.1, da = tief(s0, x0, z0, ya), db = tief(s1, x1, z1, yb);
+            if (da > .2 && db > .2) { const Q0 = (o, y) => [x0 + nx * o, y, z0 + nz * o], Q1 = (o, y) => [x1 + nx * o, y, z1 + nz * o];   // Zwickelwände beidseitig und Bogenleibung
+              quad(Q0(-B, ya), Q1(-B, yb), Q1(-B, yb - db), Q0(-B, ya - da), col); quad(Q1(B, yb), Q0(B, ya), Q0(B, ya - da), Q1(B, yb - db), col);
+              quad(Q0(-B, ya - da), Q1(-B, yb - db), Q1(B, yb - db), Q0(B, ya - da), col); } } } }
       const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], rh = flush ? .004 : .15;
       const schienen = w.fl & 32 && !flush ? [-g2, g2, 0] : [-g2, g2];
       for (const o of schienen) { const a = o - .035, b = o + .035;                                                                 // Schiene: Kopf und beide Flanken

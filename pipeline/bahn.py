@@ -4,7 +4,8 @@ Uebernommen: railway = rail, narrow_gauge, light_rail, tram, funicular; jedes Gl
 Weggelassen: Tunnel (tunnel=yes/building_passage/covered, covered=yes), stillgelegte und geplante Strecken (andere railway-Werte).
 Eintrag: [flags, spurweite_mm, x0, z0, x1, z1, ...], Koordinaten in Dezimetern relativ zur Region (ix*8000, iz*8000).
 flags: 1 Bruecke, 2 Fahrleitung (electrified=contact_line), 4 Strassenbahn (im Strassenraum), 8 Nebengleis (service=yard/siding/spur/crossover),
-       16 Standseilbahn, 32 Zahnstange (railway:rack), 64 Stadtbahn (light_rail).
+       16 Standseilbahn, 32 Zahnstange (railway:rack), 64 Stadtbahn (light_rail), 128 Stein- bzw. Bogenbruecke (bridge:structure=arch oder
+       material/bridge:material = stone/masonry; das Spiel zeichnet dann Steinpfeiler mit Boegen).
 Spurweite: erste Zahl aus gauge, sonst 1435 (Normalspur) bzw. 1000 (narrow_gauge, Tram; die Schweizer Trams fahren auf Meterspur)."""
 import os, re, json, math, collections
 import osmium
@@ -27,7 +28,8 @@ for o in fp:
     spur = int(m.group(1)) if m else (1000 if art in ('narrow_gauge', 'tram') else 1435)
     fl = (1 if t.get('bridge') not in (None, 'no') else 0) | (2 if t.get('electrified') == 'contact_line' else 0) | (4 if art == 'tram' else 0) \
         | (8 if t.get('service') in ('yard', 'siding', 'spur', 'crossover') else 0) | (16 if art == 'funicular' else 0) \
-        | (32 if t.get('railway:rack') not in (None, 'no') else 0) | (64 if art == 'light_rail' else 0)
+        | (32 if t.get('railway:rack') not in (None, 'no') else 0) | (64 if art == 'light_rail' else 0) \
+        | (128 if t.get('bridge') not in (None, 'no') and (t.get('bridge:structure') == 'arch' or (t.get('material') or t.get('bridge:material')) in ('stone', 'masonry')) else 0)
     keys = {(math.floor(x / 8000), math.floor(z / 8000)) for x, z in P}
     for ix, iz in keys:
         x0, z0 = ix * 8000, iz * 8000

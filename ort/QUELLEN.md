@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
+
+Bisher lag ein Bahngleis auf einer Brücke als gerade Platte zwischen den Brückenenden. Bei hohen Viadukten schwebte es frei über dem Tal, etwa am Landwasserviadukt.
+
+- **Daten** (`pipeline/bahn.py`, OSM): 5821 Bahnbrücken, davon 155 als Viadukt markiert.
+  - Neues Flag 128 für Stein- und Bogenbrücken: `bridge:structure=arch` oder `material`/`bridge:material` = `stone`/`masonry`.
+  - Das trifft auf 31 Brückenstücke zu, darunter der Landwasserviadukt (Filisur) und mehrere Viadukte der Albula- und Berninalinie.
+- **Im Spiel** (`src/bahn.js`):
+  - Pfeiler, wo die Brückenplatte mindestens 3,5 m über dem Spielgelände liegt.
+  - Beton: Pfeiler alle 30 m.
+  - Stein- und Bogenbrücken: Pfeiler alle 18 m in Steinfarbe, dazwischen Rundbögen mit Zwickelwänden und Bogenleibung.
+  - Genähert sind Pfeilerabstände, Masse, Farben und die Bogenform. Die echten Spannweiten stehen nicht in OSM.
+- **Sichtprüfung:** Am Landwasserviadukt bei Filisur trägt eine Reihe Steinpfeiler mit Rundbögen das Gleis über das Tal.
+- **Prüfung** (`pruefung_desktop_pfeiler.json`, `pruefung_handy_pfeiler.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,60 m. Handy Fahrt 2 von 2, Abweichung 0,95 m, 8 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Gondeln und Sessel nach Platzzahl und Förderleistung (21.12.2026)
 
 Bisher waren alle Gondeln gleich gross und einfarbig, alle Sessel einfache Kästen in festem Abstand (Gondeln 45 m, Sessel 14 m).

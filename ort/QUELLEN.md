@@ -1230,6 +1230,32 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Rebberge aus OpenStreetMap (21.12.2026)
+
+Bisher waren Rebberge nur im Luftbild zu sehen, flach und ohne Rebzeilen.
+
+- **Daten** (`pipeline/reben.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - `landuse=vineyard` als Flächen und Multipolygone mit Löchern, Umriss auf 0,5 m vereinfacht.
+  - 8983 Flächen mit 144,4 km²; das passt zur amtlichen Rebfläche der Schweiz von rund 146 km².
+  - Je Region eine Datei `reben/{ix}_{iz}.json`, zusammen 3,1 MB in 279 Dateien, ausgeliefert mit der Seite. Kein Upload auf R2.
+- **Im Spiel** (`src/reben.js`), je 100-m-Feld bis 220 m um die Figur (Handy 140 m):
+  - Rebzeilen im Abstand von 1,9 m. Laubwand 1,25 m hoch und 0,5 m breit, in Stücken von 4 m dem Gelände folgend, mit Laubtextur und leicht wechselndem Grün.
+  - Zeilenrichtung hangabwärts aus dem Spielgelände; im flachen Gelände entlang der längsten Kante der Fläche.
+  - Auf Strassen und Wegen stehen keine Reben. Keine Kollision: Zwischen den Zeilen kann man gehen.
+- **Genähert:**
+  - Zeilenabstand, Höhe und Sommerlaub sind überall gleich.
+  - Die Zeilenrichtung ist geschätzt. Im Lavaux laufen viele Zeilen in Wirklichkeit quer zum Hang auf Terrassen; Trockenmauern und Stickel fehlen.
+  - Weiter weg zeigt das Luftbild die Reben.
+- **Aufwand** (Software-Grafik, gleiche Ansicht):
+  - Ligerz: 198 000 statt 170 000 Dreiecke.
+  - Lavaux: 397 000 statt 308 000 Dreiecke, das ist der dichteste Fall.
+  - Die Laubwand hat nur Oberseite und Längsseiten (6 Dreiecke je Stück); der erste Entwurf mit vollen Quadern kostete doppelt so viel.
+- **Sichtprüfung:** In Ligerz laufen die Rebzeilen den Hang hinunter bis zum Dorf, zur Bahnlinie und zum See. Im Lavaux überziehen sie die steilen Hänge über Epesses.
+- **Prüfung** (`pruefung_handy_reben.json`, `pruefung_desktop_reben2.json`):
+  - Handy: Fahrt 2 von 2 Zielen, 0 Kollisionen, grösste Abweichung von der Fahrbahnachse 1,30 m. Gehprobe 9 von 9 Wänden bei 0,42 m, keine doppelte Geometrie, 0 Seitenfehler. 7,9 Bilder/s.
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,68 m. Gehprobe 9 von 9, 0 Seitenfehler, 0 Fehler.
+  - Ein erster Desktop-Lauf (`pruefung_desktop_reben.json`) ergab 4,69 m Abweichung. Dabei liefen gleichzeitig OSM-Auswertungen und bremsten die Software-Grafik. Ohne diese Last ergab der zweite Lauf 1,68 m.
+
 ## Livegang 68 (21.12.2026)
 
 - Beide Live-Branches stehen auf 080fbc8. Neu sind Windräder, Funk- und Lichtmasten (siehe «Windräder, Funk- und Lichtmasten aus OpenStreetMap»).

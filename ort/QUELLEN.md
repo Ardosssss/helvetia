@@ -1230,6 +1230,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Windräder, Funk- und Lichtmasten aus OpenStreetMap (21.12.2026)
+
+- **Daten** (`pipeline/leitungen.py`, Feld `p` in den Dateien `leitung/{ix}_{iz}.json`):
+  - 82 Windkraftanlagen (`power=generator`, `generator:source=wind`). Rotordurchmesser aus `rotor:diameter` (sonst 80 m), Nabenhöhe aus `height` (sonst 1,05 × Rotordurchmesser).
+  - Masten (`man_made=mast`): 1591 Funkmasten (sonst 30 m), 3113 Lichtmasten (sonst 18 m) und 399 übrige Masten (sonst 20 m).
+  - Funktürme und Kamine fehlen bewusst, die meisten sind schon Gebäude in swissBUILDINGS3D.
+- **Im Spiel** (`src/leitung.js`):
+  - **Windrad:** weisser, sich verjüngender Turm, Maschinenhaus und Nabe, dazu ein Dreiblattrotor. Der Rotor dreht sich, grosse Anlagen mit etwa 14 Umdrehungen je Minute, kleine schneller. Alle Rotoren zeigen gegen Westsüdwest, die vorherrschende Windrichtung; das ist genähert.
+  - **Funkmast:** Gittermast mit Kreuzverbänden und drei Antennen.
+  - **Lichtmast:** Mast mit zwei Scheinwerferrahmen. Licht- und übrige Masten erscheinen nur nahe der Figur.
+- **Sichtprüfung:**
+  - Am Mont Crosin stehen die Windräder auf den Jurahöhen.
+  - Bei Hochdorf steht der Funkmast hinter einem Hof.
+  - Am Sportplatz in Sursee stehen die Lichtmasten an den Ecken des Feldes.
+- **Prüfung:** Desktop (`pruefung_desktop_windrad.json`) und Handy (`pruefung_handy_windrad.json`): je Fahrt 2/2, 0 Kollisionsproben, 9/9 Prüfwände blockiert und vorne frei, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 67 (21.12.2026)
 
 - Beide Live-Branches stehen auf 3ed6742. Neu sind die Freileitungen und Seilbahnen (siehe «Freileitungen und Seilbahnen aus OpenStreetMap»).

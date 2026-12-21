@@ -16,15 +16,27 @@ SEIL = {'cable_car': 32, 'gondola': 4, 'mixed_lift': 4, 'chair_lift': 8, 'drag_l
 def zahl(v, lo, hi):
     try: f = float(str(v).replace(',', '.').replace('m', '').strip()); return f if lo <= f <= hi else None
     except (TypeError, ValueError): return None
-# 1) Masthoehen aus den Knoten (power=tower/pole, aerialway=pylon)
-hoehe = {}
+# 1) Masthoehen aus den Knoten (power=tower/pole, aerialway=pylon); dazu Einzelbauwerke:
+#    Windkraftanlagen (power=generator, generator:source=wind), Funk- und Lichtmasten (man_made=mast) -> Feld 'p': [typ, hoehe_dm, rotor_dm, x, z]
+#    typ 1 Windrad (Nabenhoehe aus height, sonst 1,05 x Rotordurchmesser; Rotor aus rotor:diameter, sonst 80 m), 2 Funkmast (sonst 30 m),
+#    3 Lichtmast (sonst 18 m), 4 anderer Mast (sonst 20 m). Funktuerme und Kamine fehlen bewusst: meist schon Gebaeude in swissBUILDINGS3D.
+hoehe = {}; punkte = collections.defaultdict(list)
 class Kn(osmium.SimpleHandler):
     def node(self, n):
         t = n.tags
         if t.get('power') in ('tower', 'pole', 'portal') or t.get('aerialway') == 'pylon':
             h = zahl(t.get('height'), 3, 140)
             if h: hoehe[n.id] = h
-Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'))
+        typ = None
+        if t.get('power') == 'generator' and t.get('generator:source') == 'wind':
+            r = zahl(t.get('rotor:diameter') or t.get('rotor_diameter'), 3, 200) or 80; h = zahl(t.get('height'), 8, 220) or max(10, r * 1.05); typ = 1
+        elif t.get('man_made') == 'mast':
+            tt = t.get('tower:type') or ''; typ = 2 if 'communication' in tt else 3 if tt == 'lighting' else 4
+            h = zahl(t.get('height'), 4, 300) or {2: 30, 3: 18, 4: 20}[typ]; r = 0
+        if typ:
+            x, z = wx(n.location.lon), wz(n.location.lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+            punkte[(ix, iz)].append([typ, round(h * 10), round(r * 10), round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)])
+Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
 # 2) Linien
 reg = collections.defaultdict(list); st = collections.Counter()
 fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
@@ -51,6 +63,7 @@ for o in fp:
         x0, z0 = ix * 8000, iz * 8000
         reg[(ix, iz)].append([art, round(kv), leiter] + [v for (x, z, _), h in zip(P, H) for v in (round((x - x0) * 10), round((z - z0) * 10), h)])
     st[{1: 'Hochspannung', 2: 'Masten klein', 4: 'Gondelbahn', 8: 'Sesselbahn', 16: 'Schlepplift', 32: 'Luftseilbahn'}[art]] += 1
-for (ix, iz), L in reg.items():
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': L}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
-print(dict(st), len(reg), 'Regionen', len(hoehe), 'Masthoehen')
+for k in set(reg) | set(punkte):
+    ix, iz = k
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': reg.get(k, []), 'p': punkte.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
+print(dict(st), len(set(reg) | set(punkte)), 'Regionen', len(hoehe), 'Masthoehen', collections.Counter(p[0] for v in punkte.values() for p in v))

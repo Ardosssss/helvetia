@@ -1,0 +1,68 @@
+"""Strassenmoeblierung fuer die ganze Schweiz aus OpenStreetMap (ODbL) -> ../moebel/{ix}_{iz}.json, je Region (8 km).
+
+Lage aus OSM. Form und Farbe zeichnet das Spiel genaehert in Schweizer Normalausfuehrung (src/moebel.js); Punkte auf der Spielfahrbahn
+rueckt es an den Rand, Signale stellt es rechts der Fahrtrichtung zur naeheren Kreuzung.
+Eintrag: [typ, x, z, a], x/z in Dezimetern relativ zur Region (ix*8000, iz*8000).
+typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbekannt, negativ = Wandarm nach support/lamp_mount),
+     2 Sitzbank (amenity=bench; a = Blickrichtung in Grad + 1 aus direction, 0 = unbekannt; + 1000 ohne Lehne, backrest=no),
+     3 Hydrant (emergency=fire_hydrant, nur ueber Flur: ohne fire_hydrant:type = underground/wall/pipe; a = Farbe 0 rot, 1 gelb, 2 gruen, 3 blau, 4 grau),
+     4 Wanderwegweiser (tourism=information + information=guidepost),
+     5 Bushaltestelle (highway=bus_stop; a = 1 mit Unterstand, shelter=yes),
+     6 Signal Kein Vortritt (highway=give_way), 7 Signal Stop (highway=stop),
+     8 Abfalleimer (amenity=waste_basket), 9 Briefkasten (amenity=post_box), 10 Poller (barrier=bollard),
+     11 Sammelstelle (amenity=recycling mit recycling_type=container; a = Zahl der Sorten aus recycling:*=yes, hoechstens 6).
+Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
+(8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
+import os, re, json, math, collections
+import osmium
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'moebel'); os.makedirs(OUT, exist_ok=True)
+wx = lambda lon: (lon - 8.225) * 76300
+wz = lambda lat: -(lat - 46.81) * 111200
+_m = json.load(open(os.path.join(ROOT, 'ort', 'moebel.json')))
+_P = [v for k in ('lampen', 'hydranten', 'abfall', 'post', 'halt', 'signale') for v in _m[k]]
+MOEB = (min(p[0] for p in _P) - 200, max(p[0] for p in _P) + 200, min(p[1] for p in _P) - 200, max(p[1] for p in _P) + 200)
+UMG = (wx(8.14), wx(8.24), wz(47.25), wz(47.16))
+inbox = lambda b, x, z: b[0] < x < b[1] and b[2] < z < b[3]
+FARBE = {'red': 0, 'yellow': 1, 'green': 2, 'blue': 3, 'grey': 4, 'gray': 4, 'silver': 4}
+DIR = {'N': 0, 'NNE': 22, 'NE': 45, 'ENE': 67, 'E': 90, 'ESE': 112, 'SE': 135, 'SSE': 157, 'S': 180, 'SSW': 202, 'SW': 225, 'WSW': 247, 'W': 270, 'WNW': 292, 'NW': 315, 'NNW': 337}
+def zahl(v, lo, hi):
+    try: f = float(str(v).replace(',', '.').replace('m', '').strip()); return f if lo <= f <= hi else None
+    except (TypeError, ValueError): return None
+def typ(t):
+    hw = t.get('highway'); am = t.get('amenity')
+    if hw == 'street_lamp':
+        if t.get('support') == 'suspension' or t.get('lamp_mount') == 'suspension': return None
+        h = zahl(t.get('height'), 2, 20); wand = t.get('support') in ('wall_mounted', 'wall') or t.get('lamp_mount') in ('wall', 'wall_mounted')
+        return 1, (-1 if wand else 1) * int(round((h or 0) * 10)) or (-1 if wand else 0)
+    if am == 'bench':
+        d = t.get('direction'); g = DIR.get((d or '').upper()); g = g if g is not None else zahl(d, 0, 360)
+        return 2, (int(round(g)) % 360 + 1 if g is not None else 0) + (1000 if t.get('backrest') == 'no' else 0)
+    if t.get('emergency') == 'fire_hydrant':
+        if (t.get('fire_hydrant:type') or t.get('fire_hydrant:position') or '') in ('underground', 'wall', 'pipe', 'pond', 'sidewalk_underground'): return None
+        return 3, FARBE.get((t.get('colour') or '').lower(), 0)
+    if t.get('tourism') == 'information' and t.get('information') == 'guidepost': return 4, 0
+    if hw == 'bus_stop': return 5, 1 if t.get('shelter') == 'yes' else 0
+    if hw == 'give_way': return 6, 0
+    if hw == 'stop': return 7, 0
+    if am == 'waste_basket': return 8, 0
+    if am == 'post_box': return 9, 0
+    if t.get('barrier') == 'bollard': return 10, 0
+    if am == 'recycling' and t.get('recycling_type') == 'container':
+        return 11, max(1, min(6, sum(1 for k, v in t if k.startswith('recycling:') and v == 'yes')))
+    return None
+reg = collections.defaultdict(list); st = collections.Counter()
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE):
+    t = o.tags
+    if not t: continue
+    r = typ(t)
+    if not r: continue
+    k, a = r; x, z = wx(o.location.lon), wz(o.location.lat)
+    if k in (1, 3, 5, 6, 7, 8, 9) and inbox(MOEB, x, z) or k == 2 and inbox(UMG, x, z): st['Beromuenster'] += 1; continue
+    ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    reg[(ix, iz)].append([k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]); st[k] += 1
+for f in os.listdir(OUT):
+    if f.endswith('.json'): os.remove(os.path.join(OUT, f))
+for (ix, iz), m in reg.items():
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': m}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
+print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')

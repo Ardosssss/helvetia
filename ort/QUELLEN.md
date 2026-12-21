@@ -1230,6 +1230,43 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Strassenmöblierung für die ganze Schweiz aus OpenStreetMap (21.12.2026)
+
+Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
+
+- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 424 000 Punkte:
+
+  | Objekt | OSM | Anzahl |
+  |---|---|---|
+  | Sitzbänke | `amenity=bench`; Blickrichtung aus `direction`, ohne Lehne bei `backrest=no` | 105 614 |
+  | Strassenlampen | `highway=street_lamp`; Höhe aus `height`, Wandarm nach `support`/`lamp_mount`; ohne über der Strasse aufgehängte | 77 950 |
+  | Hydranten | `emergency=fire_hydrant` über Flur; Farbe aus `colour`, sonst rot | 58 481 |
+  | Wanderwegweiser | `tourism=information` + `information=guidepost` | 41 953 |
+  | Bushaltestellen | `highway=bus_stop`; Wartehalle bei `shelter=yes` | 37 722 |
+  | Signale | `highway=give_way` («Kein Vortritt») und `highway=stop` | 36 420 und 9 234 |
+  | Abfalleimer | `amenity=waste_basket` | 31 174 |
+  | Poller | `barrier=bollard` | 10 568 |
+  | Briefkästen | `amenity=post_box` | 8 415 |
+  | Sammelstellen | `amenity=recycling` mit `recycling_type=container`; Zahl der Container nach den Sorten `recycling:*` | 6 311 |
+
+  - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
+  - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
+- **Im Spiel** (`src/moebel.js`), je 200-m-Feld bis 130 m um die Figur (Handy 70 m), je Feld zu einer Geometrie zusammengefügt. Form und Farbe genähert, in Schweizer Normalausführung wie in Beromünster:
+  - Lampe: Mast 6 m (oder OSM-Höhe), Ausleger und LED-Kopf zur Fahrbahn; der Kopf leuchtet nachts. Wandarm 4,5 m.
+  - Wegweiser: grauer Pfosten mit drei gelben Pfeilen und weissem Standortschild. Die Pfeilrichtungen sind genähert.
+  - Haltestelle: Pfosten mit gelb-grüner Tafel quer zur Strasse, dazu die Wartehalle mit Dach, getönten Glaswänden und Sitzbank.
+  - Signale: rechts der Fahrtrichtung zur näheren Kreuzung, zum Verkehr gedreht.
+  - Sammelstelle: Reihe von Containern in Glasgrün, Braun, Weiss, Grau usw.
+  - Liegt ein Punkt in OSM auf der Spielfahrbahn, rückt er an deren Rand. Poller auf befahrbarer Spielfahrbahn fehlen.
+  - Keine Kollision.
+- **Aufwand** (Software-Grafik, gleiche Ansicht ohne und mit der Ebene, Bern-Kalcheggweg, Zürich, Bern-Kornhausbrücke): Zeichenaufrufe und Dreiecke unterscheiden sich nur im Rauschen zwischen zwei Läufen.
+  - Ein erster Entwurf mit 100-m-Feldern brauchte 58 bis 77 Zeichenaufrufe mehr.
+- **Sichtprüfung:**
+  - Bern: Bushaltestelle mit Wartehalle an der Schwarzenburgstrasse, davor ein roter Hydrant.
+  - Bern: gelber Wanderwegweiser am Schönausteg.
+  - Bei Bern steht an der Belpstrasse ein Signal «Kein Vortritt» rechts der Fahrbahn vor der Einmündung.
+- **Prüfung** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 
 Bisher lag ein Bahngleis auf einer Brücke als gerade Platte zwischen den Brückenenden. Bei hohen Viadukten schwebte es frei über dem Tal, etwa am Landwasserviadukt.
@@ -1361,7 +1398,7 @@ Bisher bekamen Windräder ohne Grössenangabe in OSM einen Rotor von 80 m. Ein W
 ## Leere Regionsdateien (21.12.2026)
 
 - Das Spiel fragt für jede geladene Region die Dateien der Ebenen `bahn/`, `leitung/`, `reben/` und `mauern/` ab. Regionen ohne Gleise, Leitungen, Reben oder Mauern hatten keine Datei; der Browser meldete dann einen 404-Fehler in der Konsole.
-- `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80.
+- `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80, später moebel 47.
 
 ## Livegang 69 (21.12.2026)
 

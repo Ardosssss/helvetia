@@ -10,7 +10,9 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      5 Bushaltestelle (highway=bus_stop; a = 1 mit Unterstand, shelter=yes),
      6 Signal Kein Vortritt (highway=give_way), 7 Signal Stop (highway=stop),
      8 Abfalleimer (amenity=waste_basket), 9 Briefkasten (amenity=post_box), 10 Poller (barrier=bollard),
-     11 Sammelstelle (amenity=recycling mit recycling_type=container; a = Zahl der Sorten aus recycling:*=yes, hoechstens 6).
+     11 Sammelstelle (amenity=recycling mit recycling_type=container; a = Zahl der Sorten aus recycling:*=yes, hoechstens 6),
+     12 Fussgaengerstreifen (highway=crossing bzw. crossing=* mit crossing:markings = zebra/yes/ladder..., crossing = zebra/marked oder
+        crossing_ref = zebra; nicht bei crossing:markings = no). Das Spiel zeichnet die gelben Balken quer ueber die naechste Spielfahrbahn.
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -48,6 +50,11 @@ def typ(t):
     if am == 'waste_basket': return 8, 0
     if am == 'post_box': return 9, 0
     if t.get('barrier') == 'bollard': return 10, 0
+    if hw == 'crossing' or t.get('crossing'):
+        mk = (t.get('crossing:markings') or '').lower()
+        if mk in ('no', 'surface', 'pictograms', 'dashes', 'lines'): return None
+        if mk.startswith(('zebra', 'yes', 'ladder')) or t.get('crossing') in ('zebra', 'marked') or t.get('crossing_ref') == 'zebra': return 12, 0
+        return None
     if am == 'recycling' and t.get('recycling_type') == 'container':
         return 11, max(1, min(6, sum(1 for k, v in t if k.startswith('recycling:') and v == 'yes')))
     return None

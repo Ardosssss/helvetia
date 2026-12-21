@@ -1234,7 +1234,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 
 Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
 
-- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 424 000 Punkte:
+- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 482 000 Punkte:
 
   | Objekt | OSM | Anzahl |
   |---|---|---|
@@ -1248,6 +1248,7 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   | Poller | `barrier=bollard` | 10 568 |
   | Briefkästen | `amenity=post_box` | 8 415 |
   | Sammelstellen | `amenity=recycling` mit `recycling_type=container`; Zahl der Container nach den Sorten `recycling:*` | 6 311 |
+  | Fussgängerstreifen | `highway=crossing` bzw. `crossing=*` mit `crossing:markings` = `zebra`/`yes`/`ladder…`, `crossing` = `zebra`/`marked` oder `crossing_ref=zebra` | 57 911 |
 
   - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
   - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
@@ -1257,6 +1258,7 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Haltestelle: Pfosten mit gelb-grüner Tafel quer zur Strasse, dazu die Wartehalle mit Dach, getönten Glaswänden und Sitzbank.
   - Signale: rechts der Fahrtrichtung zur näheren Kreuzung, zum Verkehr gedreht.
   - Sammelstelle: Reihe von Containern in Glasgrün, Braun, Weiss, Grau usw.
+  - Fussgängerstreifen: gelbe Balken, 0,5 m breit, 0,5 m Abstand, 4 m lang, quer über die nächste Spielfahrbahn (genähert). Nicht auf Brücken und nicht auf den Dorfstrassen von Beromünster, die eigene Streifen haben.
   - Liegt ein Punkt in OSM auf der Spielfahrbahn, rückt er an deren Rand. Poller auf befahrbarer Spielfahrbahn fehlen.
   - Keine Kollision.
 - **Aufwand** (Software-Grafik, gleiche Ansicht ohne und mit der Ebene, Bern-Kalcheggweg, Zürich, Bern-Kornhausbrücke): Zeichenaufrufe und Dreiecke unterscheiden sich nur im Rauschen zwischen zwei Läufen.
@@ -1265,7 +1267,9 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Bern: Bushaltestelle mit Wartehalle an der Schwarzenburgstrasse, davor ein roter Hydrant.
   - Bern: gelber Wanderwegweiser am Schönausteg.
   - Bei Bern steht an der Belpstrasse ein Signal «Kein Vortritt» rechts der Fahrbahn vor der Einmündung.
-- **Prüfung** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Zürich, Witikonerstrasse: gelbe Fussgängerstreifen quer über die Fahrbahn. Im ersten Entwurf waren die Balken unsichtbar, weil die Dreiecke nach unten zeigten; das ist behoben.
+- **Prüfung ohne Fussgängerstreifen** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung mit Fussgängerstreifen** (`pruefung_desktop_zebra.json`, `pruefung_handy_zebra.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,41 m, 7,7 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 

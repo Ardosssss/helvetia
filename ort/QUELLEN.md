@@ -1230,6 +1230,52 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gondeln und Sessel nach Platzzahl und Förderleistung (21.12.2026)
+
+Bisher waren alle Gondeln gleich gross und einfarbig, alle Sessel einfache Kästen in festem Abstand (Gondeln 45 m, Sessel 14 m).
+
+- **Daten** (`pipeline/leitungen.py`):
+  - Plätze je Kabine bzw. Sessel aus `aerialway:occupancy`: 938 von 999 Einträgen der Gondel-, Sessel- und Pendelbahnen (je Region gezählt).
+  - Abstand der Kabinen = 3600 s × Plätze ÷ Förderleistung (`aerialway:capacity`) × Fahrgeschwindigkeit, bei 386 Einträgen.
+    - Die Geschwindigkeit ist genähert: Gondelbahn 6 m/s, kuppelbare Sesselbahn (`aerialway:detachable=yes`) 5 m/s, feste Sesselbahn 2,3 m/s.
+    - Werte unter 8 m oder über 400 m gelten als unbekannt.
+  - Ohne Angabe bleiben die bisherigen Werte.
+- **Im Spiel** (`src/leitung.js`):
+  - **Gondel:** Grösse nach Plätzen, z. B. 4er 1,6 m, 8er 2,1 m, 10er 2,3 m breit, Gross- und 3S-Kabinen bis 3,2 × 3,4 m. Wagenkasten in der Farbe der Bahn (rot, weiss, blau, genähert), dunkles Fensterband und hellgraues Dach.
+  - **Sessel:** Breite nach Plätzen (0,55 m je Platz plus 0,3 m; 4er 2,5 m, 6er 3,6 m). Sitz, Rückenlehne und Schutzbügel.
+  - **Pendelbahn:** Kabinenlänge nach Plätzen (3 bis 11 m).
+  - Genähert sind Formen, Farben und die Geschwindigkeiten.
+- **Sichtprüfung:**
+  - Bei Martigny hängt eine 8er-Gondel mit Fensterband am Seil.
+  - Auf einer 6er-Sesselbahn darüber hängen breite Sessel mit Lehne im berechneten Abstand.
+- **Prüfung** (zusammen mit den Masttypen; `pruefung_*_seilbahn.json`, `pruefung_desktop_seilbahn2.json`):
+  - Handy: Fahrt 2 von 2, 0 Kollisionen, Abweichung 0,96 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler, 7,9 Bilder/s.
+  - Desktop, erster Lauf: Fahrt 2 von 2, 0 Kollisionen, aber 5,68 m Abweichung. Die Abweichung entstand an der langsamen Einmündung in den Fläcke (1 bis 1,5 m/s), wo schon frühere Läufe bei 1,5 Bildern/s ausreissen (4,69 m, 5,45 m, 5,7 m).
+  - Desktop, Wiederholung: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,59 m. Gehprobe 9 von 9, 0 Fehler.
+
+## Masttypen je Leitung aus OpenStreetMap (21.12.2026)
+
+Bisher hatten alle Hochspannungsmasten dieselbe Form (Gittermast mit drei Traversen) und alle kleinen Leitungen Holzmasten.
+
+- **Daten** (`pipeline/leitungen.py`, neues Feld `bauart` in jedem Leitungseintrag):
+  - Angaben an den Masten in OSM: `design` (1671 Masten), `structure` (1421), `material` an Masten (1777) und Stangen (9251).
+  - Masten einer Leitung sind meist gleich gebaut. Jede Leitung erhält deshalb die häufigste Angabe ihrer Masten (genähert). Das betrifft 932 Hochspannungsleitungen und 835 kleine Leitungen. Je Region gezählt sind das 1556 bzw. 979 Einträge.
+  - Kleine Leitungen (Einträge): Holz 654, Beton 240, Stahl 78.
+  - Hochspannung (Einträge): Vollwandmasten 647, Stahlgittermasten 652, Tonnenmasten 308, Donaumasten 104, Einebenenmasten 89, Vierebenenmasten 43, Dreieck 19.
+- **Im Spiel** (`src/leitung.js`):
+  - **Tonnenmast:** drei Traversen, je zwei Leiter. Das gilt auch für Leitungen ohne Angabe.
+  - **Donaumast:** unten eine breite Traverse mit vier Leitern, oben eine schmale mit zwei.
+  - **Einebenenmast:** eine Traverse mit allen Leitern.
+  - **Vierebenenmast:** vier Traversen (ab acht Leitern).
+  - **Vollwandmast** (`structure` = `solid`/`tubular`, oder Betonmasten bei Hochspannung): ein Mast, der sich nach oben verjüngt, statt eines Gittermasts. Die Farbe richtet sich nach dem Material: Beton grau, Stahl, Holz.
+  - **Kleine Leitungen:** Beton-, Stahl- oder Holzmast. Ohne Angabe gilt weiter Holz.
+  - Genähert sind Traversenhöhen und -breiten sowie die Mastdicke.
+- **Sichtprüfung:**
+  - Bei Wauwil trägt der Donaumast oben zwei und unten vier Leiter.
+  - Bei Murten hat der Tonnenmast drei Traversen.
+  - Bei Neuenburg hat die kleine Leitung graue Betonmasten.
+- **Prüfung** (`pruefung_desktop_masttyp.json`, `pruefung_handy_masttyp.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,28 m. Handy Fahrt 2 von 2, Abweichung 0,99 m. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Mauern, Zäune, Hecken und Leitplanken aus OpenStreetMap (21.12.2026)
 
 Bisher gab es Mauern, Zäune und Hecken nur im Umgebungsfeld Beromünster.
@@ -1271,7 +1317,7 @@ Bisher gab es Mauern, Zäune und Hecken nur im Umgebungsfeld Beromünster.
   - Eine Steinmauer fasst Gärten ein.
 - **Gehprobe** (`pruefung_mauern_geh.json`, Desktop): Die Figur geht aus 4 m senkrecht auf die Linie zu, bis sie steht.
   - Je 2 von 2 Stadtmauern (Murten), Mauern, Zäunen, Hecken und Stützmauern halten genau im Sollabstand auf: halbe Stärke plus 0,42 m, bei dünnen Mauern und Zäunen 0,42 m.
-  - Steinmauern: 1 von 2 hält im Sollabstand auf. Bei der zweiten stand 2,5 m davor ein anderes Hindernis, die Figur kam nicht bis zur Mauer.
+  - Steinmauern: 1 von 2 hält im Sollabstand auf. Vor der zweiten (Dorfstrasse, westlich von Bern) verläuft laut OSM 2,5 m davor eine 2 m hohe Hecke parallel zur Mauer. Die Figur hielt richtig an der Hecke an, 0,87 m vor deren Mitte.
   - 0 Seitenfehler.
 - **Prüfung** (`pruefung_desktop_mauern_ch.json`, `pruefung_handy_mauern_ch.json`; mit den neuen Windradgrössen und den leeren Regionsdateien):
   - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,28 m. Gehprobe 9 von 9 Wänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler.
@@ -1384,8 +1430,8 @@ Hochspannungsleitungen und Seilbahnen prägen die Landschaft, fehlten im Spiel a
   - **Hochspannung:** Gittermast mit vier Eckstielen, Kreuzverbänden und drei Traversen. Höhe nach Spannung: 380 kV 56 m, 220 kV 46 m, 110–150 kV 34 m, darunter 26 m. Dazu sechs Leiterseile und ein Erdseil (bei drei Leitern eine Traverse).
   - **Durchhang:** 3 % der Spannweite, höchstens 18 m.
   - **Kleine Leitungen:** Holzmast von 10 m mit Querträger und drei Leitern.
-  - **Seilbahnen:** Stütze mit Joch und zwei Seilen. Gondeln (rot, weiss, blau) alle 45 m, Sessel alle 14 m, bei Pendelbahnen zwei grosse Kabinen in der mittleren Spannweite. Die Stationen sind meist schon Gebäude aus swissBUILDINGS3D.
-- **Genähert:** Masttypen (alle Gittermasten in einer Form), Traversenbreiten, Durchhang, Gondelabstände und Farben. Masten sind nicht nach der Leitung gedreht, sondern nach der mittleren Richtung der beiden Spannweiten. Keine Kollision.
+  - **Seilbahnen:** Stütze mit Joch und zwei Seilen. Gondeln (rot, weiss, blau) alle 45 m, Sessel alle 14 m (seit «Gondeln und Sessel nach Platzzahl und Förderleistung» nach OSM, wo angegeben), bei Pendelbahnen zwei grosse Kabinen in der mittleren Spannweite. Die Stationen sind meist schon Gebäude aus swissBUILDINGS3D.
+- **Genähert:** Masttypen (seit «Masttypen je Leitung aus OpenStreetMap» je Leitung nach OSM, sonst Tonnenmast), Traversenbreiten, Durchhang, Gondelabstände und Farben. Masten sind nicht nach der Leitung gedreht, sondern nach der mittleren Richtung der beiden Spannweiten. Keine Kollision.
 - **Sichtprüfung:**
   - Bei Beromünster stehen Gittermasten in der Feldflur, die Leiterseile hängen sichtbar durch.
   - In Engelberg fahren Gondeln an den Seilen hinunter zur Talstation, an der Sesselbahn hängen Sessel zwischen den Stützen.

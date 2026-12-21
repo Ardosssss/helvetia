@@ -3,8 +3,16 @@
 Strom: power=line (Hochspannung, Gittermasten) und power=minor_line (Holz- oder Betonmasten); ohne Erdkabel (power=cable) und ohne Leitungen
 innerhalb von Unterwerken (line=busbar/bay). Seilbahnen: aerialway = cable_car, gondola, mixed_lift, chair_lift, drag_lift, t-bar, j-bar,
 platter, rope_tow. Jeder Punkt der Linie ist ein Mast bzw. eine Stuetze, bei Seilbahnen sind die Enden Stationen.
-Eintrag: [art, spannung_kV, leiter, x0, z0, h0, x1, z1, h1, ...], Koordinaten in Dezimetern relativ zur Region, h = Masthoehe in dm aus
-height (0 = unbekannt, das Spiel nimmt dann eine uebliche Hoehe), -1 = Station.
+Eintrag: [art, spannung_kV, leiter, bauart, x0, z0, h0, x1, z1, h1, ...], Koordinaten in Dezimetern relativ zur Region, h = Masthoehe in dm
+aus height (0 = unbekannt, das Spiel nimmt dann eine uebliche Hoehe), -1 = Station.
+bauart (je Leitung die haeufigste Angabe ihrer Masten in OSM; Masten einer Leitung sind meist gleich gebaut, genaehert):
+  Bits 0-2 design: 0 unbekannt, 1 barrel (Tonnenmast, drei Traversen), 2 donau / two-level (zwei Ebenen), 3 one-level (eine Ebene),
+         4 four-level (vier Ebenen), 5 triangle/delta (Dreieck);
+  Bit 3: Vollwandmast (structure = solid/tubular oder material = concrete bei Hochspannung) statt Gittermast;
+  Bits 4-5 Material der Masten kleiner Leitungen: 0 unbekannt, 1 Holz, 2 Beton, 3 Stahl.
+Bei Seilbahnen: Feld spannung_kV = Plaetze je Kabine bzw. Sessel (aerialway:occupancy, 0 = unbekannt), Feld bauart = Abstand der Kabinen in m
+  = 3600 s x Plaetze / Foerderleistung (aerialway:capacity) x Fahrgeschwindigkeit (genaehert: Gondelbahn 6 m/s, kuppelbare Sesselbahn 5 m/s,
+  feste Sesselbahn 2,3 m/s); 0 = unbekannt.
 art: 1 Hochspannung, 2 Niederspannung/Mittelspannung auf Masten, 4 Gondelbahn, 8 Sesselbahn, 16 Schlepplift, 32 Luftseilbahn (Pendelbahn)."""
 import os, re, json, math, collections
 import osmium
@@ -28,7 +36,10 @@ def zahl(v, lo, hi):
 #      - in der Schweiz weit weg von jeder BFE-Anlage: Kleinwindanlage (das BFE fuehrt alle grossen), OSM, sonst Nabe 12 m und Rotor 8 m (genaehert).
 #      Der Rotorradius bleibt immer unter der Nabenhoehe. 2 Funkmast (sonst 30 m),
 #    3 Lichtmast (sonst 18 m), 4 anderer Mast (sonst 20 m). Funktuerme und Kamine fehlen bewusst: meist schon Gebaeude in swissBUILDINGS3D.
-hoehe = {}; punkte = collections.defaultdict(list)
+hoehe = {}; punkte = collections.defaultdict(list); bau = {}
+DESIGN = {'barrel': 1, 'donau': 2, 'two-level': 2, 'donau;one-level': 2, 'h-frame_two-level': 2, 'one-level': 3, 'portal': 3, 'h-frame': 3, 'four-level': 4,
+          'triangle': 5, 'delta': 5, 'armless_triangle': 5, 'three-level': 1, 'asymmetric': 1}
+MAT = {'wood': 1, 'concrete': 2, 'reinforced_concrete': 2, 'steel': 3, 'metal': 3}
 def _bfe():
     f = os.path.join(ROOT, 'data', 'wea_bfe.json')
     if not os.path.exists(f):
@@ -70,6 +81,8 @@ class Kn(osmium.SimpleHandler):
         if t.get('power') in ('tower', 'pole', 'portal') or t.get('aerialway') == 'pylon':
             h = zahl(t.get('height'), 3, 140)
             if h: hoehe[n.id] = h
+            d = DESIGN.get(t.get('design')); m = MAT.get(t.get('material')); sv = t.get('structure') in ('solid', 'tubular')
+            if d or m or sv: bau[n.id] = (d or 0, sv, m or 0)
         typ = None
         if t.get('power') == 'generator' and t.get('generator:source') == 'wind':
             r, h = windrad(t, wx(n.location.lon), wz(n.location.lat)); typ = 1
@@ -81,7 +94,7 @@ class Kn(osmium.SimpleHandler):
             punkte[(ix, iz)].append([typ, round(h * 10), round(r * 10), round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)])
 Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
 # 2) Linien
-reg = collections.defaultdict(list); st = collections.Counter()
+reg = collections.defaultdict(list); st = collections.Counter(); ab_seil = 0
 fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
 for o in fp:
     if not o.is_way(): continue
@@ -92,11 +105,24 @@ for o in fp:
         art = 1 if pw == 'line' and (kv == 0 or kv >= 50) else 2
         lt = zahl((t.get('cables') or '').split(';')[0], 1, 24)
         leiter = int(lt) if lt else (6 if art == 1 else 3)
-    elif aw in SEIL: art, kv, leiter = SEIL[aw], 0, 2
+    elif aw in SEIL:
+        art, leiter = SEIL[aw], 2
+        occ = zahl(t.get('aerialway:occupancy'), 1, 200); cap = zahl(t.get('aerialway:capacity'), 50, 10000)
+        kv = int(occ) if occ else 0                                        # Seilbahnen: Feld 2 = Plaetze je Kabine bzw. Sessel (0 = unbekannt)
+        v = 6.0 if art == 4 else 5.0 if art == 8 and t.get('aerialway:detachable') == 'yes' else 2.3 if art == 8 else 0
+        ab_seil = int(round(3600 * occ / cap * v)) if occ and cap and v and art in (4, 8) else 0   # Abstand der Kabinen in m aus Foerderleistung und Platzzahl
+        if ab_seil and not 8 <= ab_seil <= 400: ab_seil = 0
+        st['Seilbahn mit Plaetzen'] += bool(occ); st['Seilbahn mit Abstand'] += bool(ab_seil)
     else: continue
     try: P = [(wx(n.lon), wz(n.lat), n.ref) for n in o.nodes]
     except Exception: st['ohne Koordinaten'] += 1; continue
     if len(P) < 2: continue
+    B = [bau[r] for _, _, r in P if r in bau]; ba = ab_seil if art >= 4 else 0
+    if B and art in (1, 2):
+        dz = collections.Counter(b[0] for b in B if b[0]); mz = collections.Counter(b[2] for b in B if b[2])
+        d = dz.most_common(1)[0][0] if dz else 0; m = mz.most_common(1)[0][0] if mz else 0
+        sv = sum(1 for b in B if b[1] or (art == 1 and b[2] == 2)) * 2 > len(B)
+        ba = d | (8 if sv else 0) | (m << 4); st['Bauart ' + ('Hochspannung' if art == 1 else 'klein')] += 1
     H = []
     for i, (x, z, ref) in enumerate(P):
         if art >= 4 and i in (0, len(P) - 1): H.append(-1)
@@ -104,7 +130,7 @@ for o in fp:
     keys = {(math.floor(x / 8000), math.floor(z / 8000)) for x, z, _ in P}
     for ix, iz in keys:
         x0, z0 = ix * 8000, iz * 8000
-        reg[(ix, iz)].append([art, round(kv), leiter] + [v for (x, z, _), h in zip(P, H) for v in (round((x - x0) * 10), round((z - z0) * 10), h)])
+        reg[(ix, iz)].append([art, round(kv), leiter, ba] + [v for (x, z, _), h in zip(P, H) for v in (round((x - x0) * 10), round((z - z0) * 10), h)])
     st[{1: 'Hochspannung', 2: 'Masten klein', 4: 'Gondelbahn', 8: 'Sesselbahn', 16: 'Schlepplift', 32: 'Luftseilbahn'}[art]] += 1
 for k in set(reg) | set(punkte):
     ix, iz = k

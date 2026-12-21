@@ -20,7 +20,8 @@
    "abstand": 3.98,
    "seitlich": 0,
    "vorFrei": false,
-   "ok": false
+   "ok": false,
+   "erklaerung": "Laut OSM verläuft 2,5 m vor der Mauer eine 2 m hohe Hecke (art 13) parallel zur Mauer; die Figur hielt an der Hecke an."
   },
   {
    "name": "Mauer",

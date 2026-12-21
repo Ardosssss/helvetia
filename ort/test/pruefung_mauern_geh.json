@@ -1,0 +1,127 @@
+{
+ "test": "Gehprobe an Mauern, Zäunen und Hecken der Ebene mauern/ (Desktop, Software-Grafik): Figur 4 m vor die Linie, vorwärts gehen, bis sie steht. Soll: halbe Stärke + 0,42 m bei Stärke ab 0,5 m, sonst 0,42 m.",
+ "datum": "2026-12-21",
+ "ergebnisse": [
+  {
+   "name": "Steinmauer",
+   "h": 1,
+   "dicke": 0.5,
+   "soll": 0.67,
+   "abstand": 0.67,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Steinmauer",
+   "h": 2,
+   "dicke": 0.5,
+   "soll": 0.67,
+   "abstand": 3.98,
+   "seitlich": 0,
+   "vorFrei": false,
+   "ok": false
+  },
+  {
+   "name": "Mauer",
+   "h": 1,
+   "dicke": 0.3,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Mauer",
+   "h": 1,
+   "dicke": 0.3,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Zaun",
+   "h": 4,
+   "dicke": 0,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Zaun",
+   "h": 2,
+   "dicke": 0,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Stuetzmauer",
+   "h": 2,
+   "dicke": 0.4,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Stuetzmauer",
+   "h": 2,
+   "dicke": 0.4,
+   "soll": 0.42,
+   "abstand": 0.42,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Stadtmauer",
+   "h": 5,
+   "dicke": 1.2,
+   "soll": 1.02,
+   "abstand": 1.02,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Stadtmauer",
+   "h": 5,
+   "dicke": 1.2,
+   "soll": 1.02,
+   "abstand": 1.02,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Hecke",
+   "h": 2,
+   "dicke": 0.9,
+   "soll": 0.87,
+   "abstand": 0.87,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  },
+  {
+   "name": "Hecke",
+   "h": 2,
+   "dicke": 0.9,
+   "soll": 0.87,
+   "abstand": 0.87,
+   "seitlich": 0,
+   "vorFrei": true,
+   "ok": true
+  }
+ ],
+ "fehler": []
+}

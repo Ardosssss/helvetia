@@ -1230,6 +1230,78 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Mauern, Zäune, Hecken und Leitplanken aus OpenStreetMap (21.12.2026)
+
+Bisher gab es Mauern, Zäune und Hecken nur im Umgebungsfeld Beromünster.
+
+- **Daten** (`pipeline/mauern_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Linien mit `barrier` = `wall`, `retaining_wall`, `city_wall`, `fence`, `hedge`, `guard_rail`, `jersey_barrier`. Geschlossene Wege gelten als Umriss.
+  - 185 349 Linien mit rund 8800 km: Hecken 3118 km, Zäune 2743 km, Mauern 1937 km, Stützmauern 607 km, Lärmschutzwände 182 km, Leitplanken 125 km, Stadt- und Burgmauern 31 km.
+  - Weggelassen:
+    - Trottoirkanten und Handläufe.
+    - Unterirdisches, Tunnel, Innenräume.
+    - Linien auf Brücken (`bridge` oder `layer` ab 1). Das Spiel kennt die Brückenhöhe hier nicht.
+    - Alles im Umgebungsfeld Beromünster (8,14–8,24° O, 47,16–47,25° N). Dort gelten weiter `ort/mauern.json` und `ort/umgebung.json`.
+  - **Lücken:**
+    - An Toren und Durchgängen auf der Linie: 50 155 Knoten mit `barrier` = `gate`, `lift_gate`, `stile`, `kissing_gate` usw. Breite aus `width`, sonst nach Art (Tor 3 m, Drehkreuz 1 m usw., genähert).
+    - Wo ein Weg oder eine Strasse die Linie in einem gemeinsamen Knoten kreuzt (12 868 Knoten). Breite aus `width`, sonst nach Strassenart (Fussweg 1,8 m, Feldweg 3,5 m, Hauptstrasse 9 m usw., genähert).
+  - **Höhe:**
+    - Aus `height`, wo vorhanden (4793 Linien).
+    - Sonst der Median der OSM-Höhenangaben desselben Untertyps (`fence_type` bzw. `wall`, ab 10 Angaben), sonst derselben Art (ab 50 Angaben), sonst ein genäherter Wert. Alle Höhen ohne eigene Angabe sind genähert.
+    - Ergebnis: Hecke 2 m, Maschendraht 2 m, Holzzaun 1,1 m, Elektrozaun 1,2 m, Geländer 1 m, Mauer 1 m, Stützmauer 2 m, Lärmschutzwand 2,5 m.
+    - Genähert sind Stadtmauer 5 m, Leitplanke 0,75 m, Betonleitwand 0,8 m und Lawinenverbau 3,5 m.
+  - Je Region eine Datei `mauern/{ix}_{iz}.json`, zusammen 12 MB in 692 Dateien, ausgeliefert mit der Seite. Kein Upload auf R2.
+- **Im Spiel** (`src/mauern.js`), je 200-m-Feld bis 260 m um die Figur (Handy 160 m), in Stücken von höchstens 4 m dem Gelände folgend:
+  - **Mauern:** Quader mit Krone und Stirnseiten an den Enden.
+    - Beton- oder Steinbild nach `wall` und `material` (Trockenmauer, Stein, Gabionen als Stein).
+    - Stärke genähert: Mauer 0,3 m, Steinmauer 0,5 m, Stadtmauer 1,2 m.
+    - Stützmauern ragen um die halbe Höhe über das geglättete Spielgelände, der Rest steckt im Boden (wie bei `ort/mauern.json`).
+  - **Zäune:** freigestellte Bildfläche, je nach `fence_type` Maschendraht (auch für Zäune ohne Angabe), Holzlatten, Weidezaun mit Drähten, Geländer, Querlatten, Leitplanke oder Lawinenverbau. Das Bild ist genähert.
+  - **Hecken:** Laubblock, 0,6 bis 1,2 m breit je nach Höhe, mit leicht wechselndem Grün.
+  - Nicht auf der Spielfahrbahn: Liegt ein Stück auf einer Strasse oder einem Weg (halbe Breite plus 0,3 m), fehlt es. An Strassen ist die Spielfahrbahn oft breiter als in Wirklichkeit, dort fehlen deshalb manche Mauern, Lärmschutzwände und Leitplanken.
+  - **Kollision** wie bei Hauswänden, auch für Autos. Mauern und Hecken ab 0,5 m Stärke halten an beiden Seitenflächen auf, dünnere an der Mittellinie. Niedrige lassen sich mit der Sprungtaste überklettern.
+- **Aufwand** (Software-Grafik, gleiche Ansicht ohne und mit der Ebene):
+  - Im dichtesten 200-m-Feld der Schweiz (4,9 km Linien, bei Lausanne): 731 statt 700 Zeichenaufrufe, 549 000 statt 515 000 Dreiecke.
+  - In Bern-Kirchenfeld und in Murten liegt der Unterschied im Rauschen zwischen zwei Läufen.
+  - Median je 200-m-Feld: 98 m Linien.
+- **Sichtprüfung:**
+  - In Murten steht die Ringmauer als Steinmauer zwischen den Türmen.
+  - In Belp läuft der 4 m hohe Flughafenzaun als Maschendraht entlang der Selhofenstrasse.
+  - Bei Bern-Kirchenfeld steht eine niedrige Betonmauer um einen Platz.
+  - Eine Steinmauer fasst Gärten ein.
+- **Gehprobe** (`pruefung_mauern_geh.json`, Desktop): Die Figur geht aus 4 m senkrecht auf die Linie zu, bis sie steht.
+  - Je 2 von 2 Stadtmauern (Murten), Mauern, Zäunen, Hecken und Stützmauern halten genau im Sollabstand auf: halbe Stärke plus 0,42 m, bei dünnen Mauern und Zäunen 0,42 m.
+  - Steinmauern: 1 von 2 hält im Sollabstand auf. Bei der zweiten stand 2,5 m davor ein anderes Hindernis, die Figur kam nicht bis zur Mauer.
+  - 0 Seitenfehler.
+- **Prüfung** (`pruefung_desktop_mauern_ch.json`, `pruefung_handy_mauern_ch.json`; mit den neuen Windradgrössen und den leeren Regionsdateien):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,28 m. Gehprobe 9 von 9 Wänden bei 0,42 m, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, 0 Kollisionen, Abweichung 0,96 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler, 8 Bilder/s.
+  - Die Fahrt und die Prüfwände liegen im Umgebungsfeld Beromünster, wo die neue Ebene bewusst fehlt. Die Kollision der neuen Ebene prüft die Gehprobe oben.
+
+## Windradgrössen nach dem Verzeichnis des BFE (21.12.2026)
+
+Bisher bekamen Windräder ohne Grössenangabe in OSM einen Rotor von 80 m. Ein Windrad ohne Angaben in Zürich stand so als 84-m-Anlage im Gleisfeld.
+
+- **Quelle:** Verzeichnis der Windenergieanlagen des Bundesamts für Energie (geo.admin-Ebene `ch.bfe.windenergieanlagen`, offene Daten, Cache `data/wea_bfe.json`).
+  - Es enthält 14 grosse Anlagen mit Rotordurchmesser und Nabenhöhe je Turbine, z. B. Mont Crosin mit 16 Turbinen (Vestas V90 und V112), Gries, Gotthard, Ste-Croix und Haldenstein.
+  - Einzelne Turbinenstandorte enthält es nicht.
+- **Regel** (`pipeline/leitungen.py`):
+  - **Bis 8 km um eine BFE-Anlage** (46 Windräder): Masse aus OSM, sonst die häufigste Turbine der Anlage. Ist `height` mehr als 1,25-mal die Nabenhöhe der Anlage, gilt es als Gesamthöhe.
+  - **Grosse Anlagen ausserhalb des Verzeichnisses** (Leistung ab 0,5 MW, `height` ab 50 m oder `rotor:diameter` ab 40 m) und Anlagen ausserhalb der Schweiz (7 Windräder):
+    - Masse aus OSM.
+    - Fehlt der Rotor, wird er aus der Leistung geschätzt (60 m × MW^0,6, genähert; 2 MW ergibt 91 m, 4,2 MW ergibt 142 m), sonst gilt 80 m.
+    - `height` über 150 m gilt als Gesamthöhe.
+    - Beispiel: Der neue Windpark Sur Grati bei Vallorbe (6 Anlagen, je 4,2 MW, 210 m hoch) fehlt im Verzeichnis. Im Spiel hat er jetzt 139 m Nabenhöhe und 142 m Rotor.
+  - **Übrige in der Schweiz** (29 Windräder): Kleinwindanlagen, denn das BFE führt alle grossen.
+    - Masse aus OSM, wo vorhanden (7).
+    - Sonst Nabe 12 m und Rotor 8 m (22, genähert). Das Zürcher Windrad ist jetzt eine Kleinanlage.
+  - Der Rotorradius bleibt immer unter der Nabenhöhe.
+
+## Leere Regionsdateien (21.12.2026)
+
+- Das Spiel fragt für jede geladene Region die Dateien der Ebenen `bahn/`, `leitung/`, `reben/` und `mauern/` ab. Regionen ohne Gleise, Leitungen, Reben oder Mauern hatten keine Datei; der Browser meldete dann einen 404-Fehler in der Konsole.
+- `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80.
+
 ## Livegang 69 (21.12.2026)
 
 - Beide Live-Branches stehen auf 2869b45. Neu sind die Rebberge (siehe «Rebberge aus OpenStreetMap»).

@@ -18,9 +18,52 @@ def zahl(v, lo, hi):
     except (TypeError, ValueError): return None
 # 1) Masthoehen aus den Knoten (power=tower/pole, aerialway=pylon); dazu Einzelbauwerke:
 #    Windkraftanlagen (power=generator, generator:source=wind), Funk- und Lichtmasten (man_made=mast) -> Feld 'p': [typ, hoehe_dm, rotor_dm, x, z]
-#    typ 1 Windrad (Nabenhoehe aus height, sonst 1,05 x Rotordurchmesser; Rotor aus rotor:diameter, sonst 80 m), 2 Funkmast (sonst 30 m),
+#    typ 1 Windrad, Groesse (Nabenhoehe, Rotordurchmesser) nach dem Verzeichnis der Windenergieanlagen des BFE (geo.admin-Ebene
+#      ch.bfe.windenergieanlagen, alle grossen Anlagen der Schweiz mit Rotordurchmesser und Nabenhoehe je Turbine):
+#      - bis 8 km um eine BFE-Anlage: rotor:diameter bzw. height aus OSM, sonst die haeufigste Turbine der Anlage; ist height deutlich
+#        hoeher als die Nabenhoehe der Anlage (> 1,25-fach), gilt height als Gesamthoehe (Nabe = height - Rotor/2);
+#      - grosse Anlagen ausserhalb des Verzeichnisses (generator:output:electricity ab 0,5 MW, height ab 50 m oder rotor:diameter ab 40 m;
+#        z. B. der neue Windpark Sur Grati) und alle ausserhalb der Schweiz (Landesgrenze BORDER aus src/a_core.js): OSM, sonst Rotor aus der
+#        Leistung (60 m x MW^0,6, genaehert; 2 MW -> 91 m, 4,2 MW -> 142 m), sonst 80 m; height ueber 150 m gilt als Gesamthoehe;
+#      - in der Schweiz weit weg von jeder BFE-Anlage: Kleinwindanlage (das BFE fuehrt alle grossen), OSM, sonst Nabe 12 m und Rotor 8 m (genaehert).
+#      Der Rotorradius bleibt immer unter der Nabenhoehe. 2 Funkmast (sonst 30 m),
 #    3 Lichtmast (sonst 18 m), 4 anderer Mast (sonst 20 m). Funktuerme und Kamine fehlen bewusst: meist schon Gebaeude in swissBUILDINGS3D.
 hoehe = {}; punkte = collections.defaultdict(list)
+def _bfe():
+    f = os.path.join(ROOT, 'data', 'wea_bfe.json')
+    if not os.path.exists(f):
+        import urllib.request
+        u = ('https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryEnvelope&geometry=2480000,1070000,2840000,1300000'
+             '&imageDisplay=1000,1000,96&mapExtent=2480000,1070000,2840000,1300000&tolerance=0&layers=all:ch.bfe.windenergieanlagen&returnGeometry=true&sr=2056&limit=200')
+        q = urllib.request.Request(u, headers={'User-Agent': 'helvetia-geodaten/1.0 (Spielprojekt; Fassadenfarben)'})
+        os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'wb').write(urllib.request.urlopen(q, timeout=60).read())
+    out = []
+    for r in json.load(open(f))['results']:
+        E, N = r['geometry']['x'], r['geometry']['y']; y = (E - 2600000) / 1e6; x = (N - 1200000) / 1e6     # swisstopo-Naeherungsformel LV95 -> WGS84
+        lon = (2.6779094 + 4.728982 * y + 0.791484 * y * x + 0.1306 * y * x * x - 0.0436 * y ** 3) * 100 / 36
+        lat = (16.9023892 + 3.238272 * x - 0.270978 * y * y - 0.002528 * x * x - 0.0447 * y * y * x - 0.0140 * x ** 3) * 100 / 36
+        T = collections.Counter(re.findall(r'<tur_diameter>([\d.]+)</tur_diameter><tur_hubheight>([\d.]+)</tur_hubheight>', r['attributes']['turbines']))
+        if T: (d, h), _ = T.most_common(1)[0]; out.append((wx(lon), wz(lat), float(d), float(h), r['attributes']['fac_name']))
+    return out
+BFE = _bfe()
+from shapely.geometry import Point, Polygon
+_b = open(os.path.join(ROOT, 'src', 'a_core.js')).read(); _b = _b[_b.index('const BORDER = ') + 15:]; _b = _b[:_b.index(']]') + 2]
+LAND = Polygon([(wx(a), wz(b)) for a, b in json.loads(_b)])
+wind_st = collections.Counter()
+def windrad(t, x, z):
+    r0 = zahl(t.get('rotor:diameter') or t.get('rotor_diameter'), 2, 200); h0 = zahl(t.get('height'), 5, 260)
+    m = re.match(r'\s*([\d.,]+)\s*(MW|kW|W)\b', t.get('generator:output:electricity') or '', re.I)
+    P = float(m.group(1).replace(',', '.')) * {'mw': 1, 'kw': 1e-3, 'w': 1e-6}[m.group(2).lower()] if m else None   # Leistung in MW
+    dm, f = min(((math.hypot(x - a, z - b), (a, b, d, h, n)) for a, b, d, h, n in BFE), default=(1e9, None))
+    if dm <= 8000:
+        r = r0 or f[2]; h = (h0 - r / 2 if h0 > f[3] * 1.25 else h0) if h0 else f[3]; wind_st['BFE-Anlage ' + f[4]] += 1
+    elif (P or 0) >= .5 or (h0 or 0) >= 50 or (r0 or 0) >= 40 or not LAND.contains(Point(x, z)):
+        r = r0 or (60 * P ** .6 if P and P >= .5 else 80); h = (h0 - r / 2 if h0 > 150 else h0) if h0 else r * 1.05
+        wind_st['gross, nicht im BFE-Verzeichnis' if LAND.contains(Point(x, z)) else 'ausserhalb der Schweiz'] += 1
+    else:
+        r = r0 or 8; h = h0 or 12; wind_st['Kleinwindanlage' + (' (OSM-Masse)' if r0 or h0 else ' (genaehert)')] += 1
+    if r / 2 >= h * .9: r = h * 1.2; wind_st['Rotor gekuerzt'] += 1
+    return r, h
 class Kn(osmium.SimpleHandler):
     def node(self, n):
         t = n.tags
@@ -29,7 +72,7 @@ class Kn(osmium.SimpleHandler):
             if h: hoehe[n.id] = h
         typ = None
         if t.get('power') == 'generator' and t.get('generator:source') == 'wind':
-            r = zahl(t.get('rotor:diameter') or t.get('rotor_diameter'), 3, 200) or 80; h = zahl(t.get('height'), 8, 220) or max(10, r * 1.05); typ = 1
+            r, h = windrad(t, wx(n.location.lon), wz(n.location.lat)); typ = 1
         elif t.get('man_made') == 'mast':
             tt = t.get('tower:type') or ''; typ = 2 if 'communication' in tt else 3 if tt == 'lighting' else 4
             h = zahl(t.get('height'), 4, 300) or {2: 30, 3: 18, 4: 20}[typ]; r = 0
@@ -66,4 +109,4 @@ for o in fp:
 for k in set(reg) | set(punkte):
     ix, iz = k
     json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': reg.get(k, []), 'p': punkte.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
-print(dict(st), len(set(reg) | set(punkte)), 'Regionen', len(hoehe), 'Masthoehen', collections.Counter(p[0] for v in punkte.values() for p in v))
+print(dict(wind_st)); print(dict(st), len(set(reg) | set(punkte)), 'Regionen', len(hoehe), 'Masthoehen', collections.Counter(p[0] for v in punkte.values() for p in v))

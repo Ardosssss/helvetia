@@ -26,6 +26,8 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      24 Informationstafel (information=board), 25 Hochsitz (amenity=hunting_stand), 26 Abfallsammelstelle (amenity=waste_disposal).
 Feld t: Tempo-Signale [x, z, fahrtrichtung_mrad, typ, wert]; typ 1 Hoechstgeschwindigkeit (CH:2.30[N] bzw. maxspeed), 2 «50 generell» (CH:2.30.1),
      3 Zonensignal (CH:2.59.1); Fahrtrichtung aus der Strassenseite (Rechtsverkehr), sonst forward/backward, sonst Winkel als Blickrichtung (genaehert).
+Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = lane; ohne Bruecken und Tunnel) [art, seite, x0, z0, x1, z1, ...] in Wegrichtung
+     (oneway=-1 umgedreht); art 1 unterbrochene Linie (advisory oder ohne Angabe), 2 durchgezogen (exclusive), + 4 Einbahnstrasse; seite 1 rechts, -1 links.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
@@ -149,10 +151,32 @@ for i, L in ORT.items():
     if i not in KNOTEN:
         for e in L: FREI_Z[(math.floor(e['x'] / 50), math.floor(e['z'] / 50))].append(e)
 FREI = {(cx + a, cz + b) for (cx, cz) in FREI_Z for a in (-1, 0, 1) for b in (-1, 0, 1)}
+VELO = collections.defaultdict(list)
+def velo(o):                                      # Velostreifen (cycleway[:both|:right|:left]=lane): [art, seite, x0, z0, x1, z1, ...]
+    t = o.tags
+    if t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no', 'building_passage') or t.get('bridge') not in (None, 'no'): return
+    S = []
+    for k_, seiten in (('cycleway', (1, -1)), ('cycleway:both', (1, -1)), ('cycleway:right', (1,)), ('cycleway:left', (-1,))):
+        if t.get(k_) == 'lane':
+            lane = t.get(k_ + ':lane') or t.get('cycleway:lane') or ''
+            for sd in seiten:
+                if sd not in [q[1] for q in S]: S.append((2 if lane == 'exclusive' else 1, sd))
+    if not S: return
+    try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+    except Exception: return
+    if len(P) < 2: return
+    one = 4 if t.get('oneway') in ('yes', '1') or t.get('junction') == 'roundabout' else 0
+    if t.get('oneway') == '-1': P = P[::-1]; one = 4
+    ix, iz = math.floor(P[0][0] / 8000), math.floor(P[0][1] / 8000)
+    for art, sd in S:
+        e = [art + one, sd]
+        for x, z in P: e += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)]
+        VELO[(ix, iz)].append(e); st['Velostreifen'] += 1; st['Velostreifen km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])) / 1000
 FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 'unclassified': 5, 'residential': 6, 'living_street': 7, 'service': 8}
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not o.is_way(): continue
     hw = o.tags.get('highway'); k = FAHR.get(hw)
+    velo(o)
     if k is None: continue
     N = list(o.nodes)
     try: XZ = [(wx(n.lon), wz(n.lat)) for n in N]
@@ -231,7 +255,7 @@ for e in ALLE:
     ort[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(math.atan2(tx, tz) * 1000), e['blau'], z1, z2]); st['Ortstafel'] += 1; st['Ortstafel blau'] += e['blau']
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz) in set(reg) | set(ort) | set(tempo_out):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: v for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle'))})
+print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo'))})

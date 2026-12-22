@@ -1,11 +1,11 @@
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map() };   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map() };   // V: Velostreifen-Stücke je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -64,6 +64,11 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
   for (const e of d.m) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); let a = MOEB.Z.get(k); if (!a) MOEB.Z.set(k, a = []); a.push(e[0], x, z, e[3]); neu.add(k); }
   for (const e of d.o || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, blau: e[3], n1: e[4], n2: e[5] || '' }); neu.add(k); }
+  for (const e of d.v || []) { const art = e[0], sd = e[1]; let s = 0, px = x0 + e[2] / 10, pz = z0 + e[3] / 10;   // Velostreifen in Stücke bis 40 m, je Stück ins Feld seiner Mitte; s = Lauflänge für das Strichmuster
+    for (let i = 4; i + 1 < e.length; i += 2) { const qx = x0 + e[i] / 10, qz = z0 + e[i + 1] / 10, L = Math.hypot(qx - px, qz - pz), n = Math.max(1, Math.ceil(L / 40));
+      for (let j = 0; j < n; j++) { const ax = px + (qx - px) * j / n, az = pz + (qz - pz) * j / n, bx = px + (qx - px) * (j + 1) / n, bz = pz + (qz - pz) * (j + 1) / n, k = MOEB_FK(Math.floor((ax + bx) / 2 / MOEB_F), Math.floor((az + bz) / 2 / MOEB_F));
+        if (!MOEB.Z.has(k)) MOEB.Z.set(k, []); let a = MOEB.V.get(k); if (!a) MOEB.V.set(k, a = []); a.push([ax, az, bx, bz, s + L * j / n, art, sd]); neu.add(k); }
+      s += L; px = qx; pz = qz; } }
   for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
   for (const e of d.t || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, tempo: true, typ: e[3], wert: e[4] }); neu.add(k); }
@@ -140,6 +145,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, moebZebraMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
   if (HS.length) moebHaltNamen(c, HS, ms);
+  const VS = MOEB.V.get(c.k); if (VS) moebVelo(c, VS, ms);
   const OT = MOEB.O.get(c.k) || [], POST = []; for (const o of OT) if (!o.tempo) moebOrtstafel(o, ms);
   for (const o of OT) if (o.tempo) moebTempo(o, c, ms, POST, OT);
   if (POST.length) { const m = new THREE.Mesh(merge(POST), moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; scene.add(m); ms.push(m); }
@@ -165,6 +171,32 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
   for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
+// Velostreifen: gelbe Linie (12 cm) im Abstand der Streifenbreite (höchstens 1,5 m, sonst 20 % der Fahrbahn) vom Fahrbahnrand, unterbrochen 1,5/1,5 m oder durchgezogen;
+// alle 50 m ein gelbes Velosymbol in Streifenmitte, zum Velo-Verkehr lesbar. Lage an der nächsten Spielfahrbahn (ohne Brücken). Masse genähert
+const moebVeloMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+let _moebPiktoMat = null;
+function moebVelo(c, VS, ms) { const P = [], Q = [], QU = [];
+  const lage = (x, z, dx, dz, sd, ab) => { const r = nearRoad(x, z, 6, 6, true); if (!r || r.d > 4) return null;
+    let tx = r.tx, tz = r.tz; if (tx * dx + tz * dz < 0) { tx = -tx; tz = -tz; } const lane = Math.min(1.5, r.rd.w * .2), o = (r.rd.w / 2 - lane * ab) * sd;
+    return [r.x - tz * o, r.z + tx * o, tx, tz]; };
+  const quad = (V, U) => { const up = ((V[1][0] - V[0][0]) * (V[2][2] - V[0][2]) - (V[1][2] - V[0][2]) * (V[2][0] - V[0][0])) < 0, I = up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+    for (const i of I) { (U ? Q : P).push(V[i][0] - c.x0, V[i][1], V[i][2] - c.z0); if (U) QU.push(U[i][0], U[i][1]); } };
+  const ecke = (p, w) => { const nx = -p[3] * w, nz = p[2] * w; return [[p[0] - nx, H(p[0] - nx, p[1] - nz) + .215, p[1] - nz], [p[0] + nx, H(p[0] + nx, p[1] + nz) + .215, p[1] + nz]]; };
+  for (const [ax, az, bx, bz, s0, art, sd] of VS) { const L = Math.hypot(bx - ax, bz - az); if (L < .1) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, voll = (art & 3) === 2;
+    const at = s => { const f = (s - s0) / L; return lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, 1); };
+    const k0 = Math.floor(s0 / 3), k1 = Math.floor((s0 + L) / 3);
+    for (let k = k0; k <= k1; k++) { const sa = Math.max(s0, k * 3), sb = Math.min(s0 + L, k * 3 + (voll ? 3 : 1.5)); if (sb - sa < .05) continue;
+      const pa = at(sa), pb = at(sb); if (!pa || !pb) continue; const A = ecke(pa, .06), B = ecke(pb, .06); quad([A[0], B[0], B[1], A[1]]); }
+    for (let m = Math.ceil((s0 - 25) / 50); 25 + m * 50 < s0 + L; m++) { const sm = 25 + m * 50, f = (sm - s0) / L, gegen = sd < 0 && !(art & 4);   // Gegenrichtung auf dem linken Streifen einer Zweirichtungsstrasse
+      const p = lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, .5); if (!p) continue; const tx = gegen ? -p[2] : p[2], tz = gegen ? -p[3] : p[3], rx = -tz, rz = tx;
+      const pt = (l, w) => { const x = p[0] + tx * l + rx * w, z = p[1] + tz * l + rz * w; return [x, H(x, z) + .217, z]; };
+      quad([pt(-.85, -.45), pt(-.85, .45), pt(.85, .45), pt(.85, -.45)], [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
+  if (P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, moebVeloMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  if (Q.length) { if (!_moebPiktoMat) _moebPiktoMat = new THREE.MeshLambertMaterial({ alphaTest: .5, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, map: canvasTex(128, 128, (g) => {   // Velo von der Seite, zum Fahrer hin aufrecht (gestreckt)
+      g.strokeStyle = '#f2c200'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; for (const x of [34, 94]) { g.beginPath(); g.arc(x, 90, 24, 0, TAU); g.stroke(); }
+      g.beginPath(); g.moveTo(34, 90); g.lineTo(56, 50); g.lineTo(62, 90); g.lineTo(34, 90); g.moveTo(56, 50); g.lineTo(88, 50); g.lineTo(62, 90); g.moveTo(88, 50); g.lineTo(94, 90); g.moveTo(88, 50); g.lineTo(84, 36); g.lineTo(96, 34); g.moveTo(48, 40); g.lineTo(62, 40); g.moveTo(54, 40); g.lineTo(56, 50); g.stroke(); }) });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(QU, 2)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, _moebPiktoMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); } }
 // Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name (auch für die Haltestellen im Gebiet Beromünster, src/umgebung.js)
 let _moebHM = null;
 function moebHaltNamen(c, HS, ms) { const g = _moebHM || (_moebHM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 48, PV = RH / .2;   // Zeile 512 × 48 Pixel = Schild W × 0,2 m

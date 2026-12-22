@@ -1230,6 +1230,34 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gelbe Velostreifen aus OpenStreetMap (22.12.2026)
+
+Bisher fehlten die Velostreifen auf den Strassen.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `v` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Grundlage sind Strassen mit `cycleway`, `cycleway:both`, `cycleway:right` oder `cycleway:left` = `lane`. Brücken und Tunnel sind weggelassen; dort gibt es im Spiel keine nahe Fahrbahn.
+  - Eintrag: `[art, seite, x0, z0, x1, z1, …]` in Wegrichtung; bei `oneway=-1` umgedreht.
+    - art 1: unterbrochene Linie, bei `…:lane=advisory` oder ohne Angabe.
+    - art 2: durchgezogen, bei `exclusive`.
+    - plus 4 bei Einbahnstrassen.
+    - seite 1 rechts, -1 links.
+  - **Ergebnis:** 34 379 Streifenzüge, 4354 km. Die Möbel-Ebene wächst um 3,1 MB auf 16 MB. Die grösste Datei (Zürich) hat 369 kB.
+  - Leere Möbel-Dateien enthalten jetzt auch `hn: []` und `v: []`.
+- **Im Spiel** (`src/moebel.js`, mit den Möbel-Feldern bis 130 m, Handy 70 m):
+  - Die Züge werden in Stücke bis 40 m geteilt, je Stück ins 200-m-Feld seiner Mitte. Das Strichmuster folgt der Lauflänge des ganzen Zugs.
+  - Alle 1,5 bzw. 3 m wird die nächste Spielfahrbahn gesucht (ohne Brücken, höchstens 4 m von der OSM-Linie). Von dort kommen Achse, Richtung und Breite.
+  - **Linie:** gelb, 12 cm breit. Sie liegt im Abstand der Streifenbreite vom Fahrbahnrand: 1,5 m, auf schmalen Strassen 20 % der Fahrbahnbreite. Unterbrochen 1,5 m Strich und 1,5 m Lücke, sonst durchgezogen.
+  - **Velosymbol:** alle 50 m ein gelbes Symbol (0,9 × 1,7 m) in der Streifenmitte, zum Velo-Verkehr lesbar. Auf dem linken Streifen einer Zweirichtungsstrasse ist es gedreht.
+  - Masse, Strichlängen und das Symbol sind genähert. Die Fahrbahnbreite im Spiel stammt aus `lanes` bzw. der Strassenklasse; die Streifen liegen innerhalb dieser Breite.
+  - **Bauzeit:** Das dichteste Feld (1405 m Streifen, an der Route du Simplon im Unterwallis) braucht im Browser 1,9 statt 0,3 ms (Median aus 5 Läufen, Software-Grafik).
+- **Sichtprüfung:**
+  - Zürich, Baslerstrasse: unterbrochene gelbe Linien an beiden Rändern.
+  - Bern, Jupiterstrasse: Linien und Velosymbole, das linke Symbol für die Gegenrichtung gedreht.
+  - Route du Simplon: mehrere Fahrbahnen mit Streifen und Symbolen.
+- **Prüfung** (`pruefung_desktop_velo.json`, `pruefung_handy_velo.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,7 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 7,8 Bilder/s, mittleres Bild 117 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 73 (22.12.2026)
 
 - Beide Live-Branches stehen auf 8b47927. Neu sind:

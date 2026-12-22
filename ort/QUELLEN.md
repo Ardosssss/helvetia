@@ -1230,6 +1230,45 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Tempo-Signale aus OpenStreetMap (22.12.2026)
+
+Bisher fehlten Signale zur Höchstgeschwindigkeit.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `t` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Eintrag: `[x, z, fahrtrichtung_mrad, typ, wert]`.
+  - Übernommene Signalarten:
+    - Höchstgeschwindigkeit (`CH:2.30[N]`, oder `maxspeed` mit Zahl im Tag `maxspeed`);
+    - «Höchstgeschwindigkeit 50 generell» (`CH:2.30.1`);
+    - Zonensignal (`CH:2.59.1`, ohne Zahl 30).
+  - Eine Tafel, die zugleich Ortstafel und Tempo-Signal ist (`city_limit;CH:2.30.1[50]`), ergibt beide.
+  - **Strasse:** wie bei den Ortstafeln. Gilt der Strassenknoten oder das nächste Strassenstück bis 25 m. 92 Signale ohne Strasse sind weggelassen.
+  - **Fahrtrichtung:**
+    - Steht das Signal neben der Strasse, gilt die Strassenseite: Bei Rechtsverkehr gilt eine Tafel für die Fahrtrichtung, in der sie rechts steht. Das betrifft 2275 Signale; mindestens 1,5 m Abstand zur Achse sind nötig.
+    - Steht es auf der Strasse, gilt `traffic_sign:direction` bzw. `direction` (`forward`/`backward`); das betrifft 215 Signale.
+    - Bleibt nur eine Winkelangabe, gilt sie als Blickrichtung der Tafel; das betrifft 21 Signale. Bei Signalen mit Winkel und Strassenseite zeigt der Winkel in 689 Fällen gegen die Fahrtrichtung, in 194 mit ihr. Gemeint ist also meist die Blickrichtung, sicher ist das nicht.
+    - 101 Signale ohne erkennbare Richtung sind weggelassen.
+  - **Ergebnis:** 2511 Signale. Darunter sind Höchstgeschwindigkeit 60 (633), 50 (474), 80 (325), 30 (321), 100 (192), 40 (119), 20, 70 und 120, sowie 220 «50 generell» und 183 Zonensignale 30.
+  - **Gegenprobe Ortstafeln:** Die Strassenseite stimmt bei 464 von 536 Ortstafeln mit der Richtung zum Ortskern überein. Für die Ortstafeln gilt weiter die Richtung zum Ortskern.
+  - Leere Möbel-Dateien enthalten jetzt auch `t: []`.
+- **Im Spiel** (`src/moebel.js`, mit den Möbel-Feldern bis 130 m, Handy 70 m):
+  - **Höchstgeschwindigkeit:** runde Tafel mit rotem Ring, weissem Grund und schwarzer Zahl. Durchmesser 0,6 m, ab 60 km/h 0,8 m.
+  - **«50 generell»:** weisse Rechtecktafel, 0,6 × 0,86 m, mit der Tafel 50 und dem Wort «generell» darunter.
+  - **Zonensignal:** gleiche Tafel mit dem Wort «ZONE» unter der Zahl.
+  - **Aufstellung:**
+    - Unterkante 1,6 m, grauer Rundpfosten, graue Rückseite.
+    - Rechts der Fahrbahn für die Fahrtrichtung, 0,9 m neben dem Fahrbahnrand, zum Verkehr gedreht.
+    - Gehört ein Signal bis 4 m zu einer gleich ausgerichteten Ortstafel, hängt es über der Ortstafel am selben Ort.
+  - Die Bilder der Tafeln gibt es je Art und Zahl nur einmal (höchstens etwa 13), gemeinsam für alle Signale.
+  - Masse, Schrift (Arial statt der Signalschrift), Montagehöhe und die Lage des Worts «ZONE» sind genähert.
+- **Sichtprüfung:**
+  - Cormagens (FR): Zonensignal 30 über der Ortstafel «Cormagens» mit «Cne La Sonnaz».
+  - An einer Seestrasse im Seeland (bei 47,007° N, 7,06° O): «50 generell».
+  - An der Transjurane: Tafel 80.
+  - Bei Längacker: Tafel 60.
+- **Prüfung** (`pruefung_desktop_tempo.json`, `pruefung_handy_tempo.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,28 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 8,4 Bilder/s, mittleres Bild 100 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 72 (22.12.2026)
 
 - Beide Live-Branches stehen auf 1e7469a. Neu sind:

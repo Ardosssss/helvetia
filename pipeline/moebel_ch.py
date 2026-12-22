@@ -116,11 +116,21 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     reg[(ix, iz)].append([15, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), g + 32 * ang]); st[15] += 1
 # Ortstafeln (traffic_sign=city_limit, mit name): Strasse unter der Tafel, Fahrtrichtung des einfahrenden Verkehrs zum gleichnamigen Ortskern
-ORT, PLACE, PL = {}, collections.defaultdict(list), []
+def tempo(t):                                      # Tempo-Signal: (typ, wert); 1 Hoechstgeschwindigkeit 2.30, 2 «50 generell» 2.30.1, 3 Zonen-Signal 2.59.1
+    ts = t.get('traffic_sign') or ''
+    m = re.search(r'CH:2\.30\[(\d+)\]', ts)
+    if m: return 1, int(m.group(1))
+    if 'CH:2.30.1' in ts: return 2, 50
+    if re.search(r'CH:2\.59\.1', ts): m = re.search(r'CH:2\.59\.1a?\[(\d+)\]', ts); return 3, int(m.group(1)) if m else 30
+    if re.search(r'(^|;)\s*(maxspeed|CH:2\.30)\s*(;|$)', ts) and (t.get('maxspeed') or '').isdigit(): return 1, int(t.get('maxspeed'))
+    return None
+ORT, PLACE, PL = collections.defaultdict(list), collections.defaultdict(list), []   # ORT: Knoten -> Tafeln (Ortstafel und/oder Tempo-Signal)
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place')):
     t = o.tags; x, z = wx(o.location.lon), wz(o.location.lat)
+    tw = tempo(t)
+    if tw: ORT[o.id].append({'x': x, 'z': z, 'art': 'tempo', 'typ': tw[0], 'wert': tw[1], 'dir': (t.get('traffic_sign:direction') or t.get('direction') or '').lower()})
     if 'city_limit' in (t.get('traffic_sign') or ''):
-        if t.get('name'): ORT[o.id] = {'x': x, 'z': z, 'name': t.get('name').strip(), 'dir': (t.get('traffic_sign:direction') or t.get('direction') or '').lower()}
+        if t.get('name'): ORT[o.id].append({'x': x, 'z': z, 'name': t.get('name').strip(), 'dir': (t.get('traffic_sign:direction') or t.get('direction') or '').lower()})
         else: st['Ortstafel ohne Namen'] += 1
     p = t.get('place')
     if t.get('name') and p in ('city', 'town', 'village', 'hamlet', 'suburb', 'quarter', 'neighbourhood', 'isolated_dwelling', 'locality'):
@@ -131,8 +141,9 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     for n in o.nodes:
         if n.ref in ORT: KNOTEN.add(n.ref)
 FREI_Z = collections.defaultdict(list)
-for i, e in ORT.items():
-    if i not in KNOTEN: FREI_Z[(math.floor(e['x'] / 50), math.floor(e['z'] / 50))].append(e)
+for i, L in ORT.items():
+    if i not in KNOTEN:
+        for e in L: FREI_Z[(math.floor(e['x'] / 50), math.floor(e['z'] / 50))].append(e)
 FREI = {(cx + a, cz + b) for (cx, cz) in FREI_Z for a in (-1, 0, 1) for b in (-1, 0, 1)}
 FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 'unclassified': 5, 'residential': 6, 'living_street': 7, 'service': 8}
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
@@ -154,23 +165,45 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
                         u = max(0, min(1, ((e['x'] - ax) * dx + (e['z'] - az) * dz) / l2)); d = math.hypot(ax + dx * u - e['x'], az + dz * u - e['z'])
                         if d < 25 and (d + 3 * k) < e.get('frei_d', 1e9):
                             l = math.sqrt(l2); ref = o.tags.get('ref') or ''
-                            e.update(frei_d=d + 3 * k, k=k, tx=dx / l, tz=dz / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
+                            e.update(frei_d=d + 3 * k, k=k, tx=dx / l, tz=dz / l, lat=((e['x'] - ax - dx * u) * -dz + (e['z'] - az - dz * u) * dx) / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
     for i, n in enumerate(N):
-        e = ORT.get(n.ref)
-        if not e or e.get('k', 99) <= k and 'frei_d' not in e: continue
-        e.pop('frei_d', None)
+        if n.ref not in ORT: continue
         try: a, b = N[max(0, i - 1)].location, N[min(len(N) - 1, i + 1)].location; tx, tz = wx(b.lon) - wx(a.lon), wz(b.lat) - wz(a.lat)
         except Exception: continue
         l = math.hypot(tx, tz)
         if l < .01: continue
         ref = o.tags.get('ref') or ''
-        e.update(k=k, tx=tx / l, tz=tz / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
+        for e in ORT[n.ref]:
+          if e.get('k', 99) <= k: continue
+          e.update(k=k, tx=tx / l, tz=tz / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
 def zeilen(n):                                    # Hauptname und kleine zweite Zeile (Gemeinde), wie auf der Tafel
     m = re.match(r'^(.*?)\s+((?:Gde\.?|Gemeinde|Gmde\.?|Comune di|Commune de|Comm\.?|Cne)\s.*)$', n)
     if m: return m.group(1), m.group(2)
     m = re.match(r'^(.*?)\s*\(([^()]+)\)$', n)            # Zusatz in Klammern, z. B. Lugnorre (Cne Mont-Vully), Berg (TG)
     return (m.group(1), m.group(2)) if m else (n, '')
-for e in ORT.values():
+def seite(e):                                    # Rechtsverkehr: die Tafel steht rechts der Fahrbahn fuer die Fahrtrichtung, fuer die sie gilt
+    l = e.get('lat')
+    if l is None or abs(l) < 1.5: return None
+    return (e['tx'], e['tz']) if l > 0 else (-e['tx'], -e['tz'])
+def kompass(d):
+    g = DIR.get(d.upper()); g = g if g is not None else zahl(d, 0, 360)
+    return None if g is None else (math.sin(math.radians(g)), -math.cos(math.radians(g)))
+tempo_out = collections.defaultdict(list)
+ALLE = [e for L in ORT.values() for e in L]
+for e in ALLE:
+    if e.get('art') != 'tempo': continue
+    if 'k' not in e: st['Tempo ohne Strasse'] += 1; continue
+    v = None; kv = kompass(e['dir']); sv = seite(e)
+    if kv and sv: st['Tempo Winkel wie Fahrtrichtung' if kv[0] * sv[0] + kv[1] * sv[1] > .5 else ('Tempo Winkel gegen Fahrtrichtung' if kv[0] * sv[0] + kv[1] * sv[1] < -.5 else 'Tempo Winkel quer')] += 1
+    if e['dir'] in ('forward', 'fw') and 'lat' not in e: v = (e['tx'], e['tz']); st['Tempo Richtung aus Tag'] += 1
+    elif e['dir'] in ('backward', 'bw') and 'lat' not in e: v = (-e['tx'], -e['tz']); st['Tempo Richtung aus Tag'] += 1
+    elif sv: v = sv; st['Tempo Richtung aus Strassenseite'] += 1
+    elif kv: v = (-kv[0], -kv[1]); st['Tempo Richtung aus Winkel'] += 1       # Winkel = Blickrichtung der Tafel (zum Fahrer), meist; genaehert
+    if not v: st['Tempo ohne Richtung'] += 1; continue
+    x, z = e['x'], e['z']; ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    tempo_out[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(math.atan2(v[0], v[1]) * 1000), e['typ'], e['wert']]); st['Tempo'] += 1
+for e in ALLE:
+    if e.get('art') == 'tempo': continue
     if 'k' not in e: st['Ortstafel ohne Strasse'] += 1; continue
     tx, tz = e['tx'], e['tz']
     if e['dir'] in ('backward', 'bw'): tx, tz = -tx, -tz
@@ -188,11 +221,13 @@ for e in ORT.values():
             if best: st['Ortstafel Kern genaehert'] += 1
         if not best or best[0] < 20: st['Ortstafel ohne Kern'] += 1; continue
         if (best[1] - e['x']) * tx + (best[2] - e['z']) * tz < 0: tx, tz = -tx, -tz
+        sv = seite(e)
+        if sv: st['Ortstafel Seite wie Kern' if sv[0] * tx + sv[1] * tz > 0 else 'Ortstafel Seite gegen Kern'] += 1
     x, z = e['x'], e['z']; ix, iz = math.floor(x / 8000), math.floor(z / 8000); z1, z2 = zeilen(e['name'])
     ort[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(math.atan2(tx, tz) * 1000), e['blau'], z1, z2]); st['Ortstafel'] += 1; st['Ortstafel blau'] += e['blau']
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz) in set(reg) | set(ort):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+for (ix, iz) in set(reg) | set(ort) | set(tempo_out):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: v for k, v in st.items() if str(k).startswith('Ortstafel')})
+print({k: v for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo'))})

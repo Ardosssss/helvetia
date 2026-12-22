@@ -1230,6 +1230,38 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Verkehrsinseln, Plateaus und Schwellen aus OpenStreetMap (22.12.2026)
+
+Bisher fehlten die Verkehrsberuhigungen auf den Strassen.
+
+- **Daten** (`pipeline/moebel_ch.py`, Möbel-Ebene `m`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Übernommen sind Knoten mit `traffic_calming`, die auf einer befahrbaren Strasse liegen:
+    - Typ 27 Verkehrsinsel (`island`): 1325;
+    - Typ 28 Plateau (`table`, `choked_table`): 3642;
+    - Typ 29 Schwelle (`hump`): 711;
+    - Typ 30 kurze Schwelle (`bump`, `mini_bumps`): 914;
+    - Typ 31 Kissen (`cushion`): 202.
+  - 434 solche Knoten liegen nicht auf einer Strasse und sind weggelassen.
+  - Bei Verkehrsinseln steht im Wert `a`, ob die Strasse eine Einbahnstrasse ist, und dann ihre Fahrtrichtung. Einengungen (`choker`) und Schikanen (`chicane`) sind nicht übernommen.
+- **Im Spiel** (`src/moebel.js`):
+  - **Verkehrsinsel:** auf der Achse der nächsten Spielfahrbahn, 1,6 × 6 m mit runden Enden, Randstein 19 cm über der Fahrbahn, Belag grau.
+    - An jedem Ende steht das blaue Signal 2.37 «Hindernis rechts umfahren» (weisser Pfeil nach rechts unten), zum ankommenden Verkehr gedreht. Bei Einbahnstrassen steht es nur am Anfang.
+    - Inseln auf Fahrbahnen unter 5 m Breite sind weggelassen.
+  - **Plateau:** 1,5 m Rampe, 4 m eben, 8 cm hoch.
+  - **Schwelle:** 3,7 m lang, 7 cm hoch, gerundet. Kurze Schwelle 0,9 m, 6 cm.
+  - **Kissen:** zwei Polster 1,8 × 3 m je Fahrstreifen.
+  - Plateaus, Schwellen und Kissen gehen über die Fahrbahnbreite (25 cm Rand). Sie sind etwas dunkler als die Fahrbahn.
+  - Masse, Farben und das Signalbild sind genähert. Keine Kollision: Autos fahren durch Inseln und über Schwellen ohne Stoss.
+- **Sichtprüfung:**
+  - Lanthen (FR): Insel mit Randstein und den beiden blauen Signalen.
+  - Bei Murten: Schwelle als dunklerer, leicht gewölbter Streifen über die Fahrbahn.
+  - Plateaus sind kaum zu sehen, weil sie flach sind und wie die Fahrbahn aussehen.
+- **Prüfung** (`pruefung_desktop_inseln.json`, `pruefung_desktop_inseln2.json`, `pruefung_handy_inseln.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+    - Im ersten Lauf betrug die Abweichung 4,7 m. Das war die bekannte langsame Einmündung in die Fläcke (-2498, -44089); dort liegt im Umkreis von 400 m keine Verkehrsberuhigung.
+    - Im zweiten Lauf betrug sie 2,55 m.
+  - Handy: Fahrt 2 von 2, Abweichung 1,3 m, 7,3 Bilder/s, mittleres Bild 117 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Gelbe Velostreifen aus OpenStreetMap (22.12.2026)
 
 Bisher fehlten die Velostreifen auf den Strassen.

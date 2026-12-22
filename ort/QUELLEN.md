@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 72 (22.12.2026)
+
+- Beide Live-Branches stehen auf 1e7469a. Neu sind:
+  - Parkfelder aus OSM, weiss bzw. gelb umrandet.
+  - Ortstafeln mit Namen an den Ortseingängen, blau an Hauptstrassen, sonst weiss.
+- Geändert sind Spielcode (`src/freizeit.js`, `src/moebel.js`, gebaut in `index.html`) und die Repo-Ebenen `freizeit/` und `moebel/`. Kein Upload auf R2.
+- Live-Test auf dem Zürcher Parkplatz und an den Ortstafeln St. Wolfgang und Freiburg:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien von `bahn/`, `leitung/`, `reben/`, `mauern/`, `moebel/` und `freizeit/` kamen mit 200.
+  - Die Parkfelder sind umrandet. Die Tafel «St. Wolfgang» mit «Gde Düdingen» steht rechts der Einfahrt.
+
 ## Ortstafeln aus OpenStreetMap (22.12.2026)
 
 Bisher standen an den Ortseingängen keine Ortstafeln.

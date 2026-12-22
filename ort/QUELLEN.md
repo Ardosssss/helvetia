@@ -1230,6 +1230,36 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Ladenschilder aus OpenStreetMap (22.12.2026)
+
+Bisher trugen die Häuser ausserhalb von Beromünster keine Namen von Läden und Gaststätten.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `l` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Eintrag: `[x, z, art, name, strasse?]`. Die Strasse kommt aus `addr:street` bzw. `addr:place`; 40 738 Einträge haben eine.
+  - Übernommen sind Punkte und Flächen mit Namen; Flächen am Mittelpunkt der Eckpunkte. Nur Erdgeschoss: `level` leer oder 0, nicht `location=underground/indoor`.
+  - Arten: 48 311 Läden (`shop`, ohne `vacant`), 27 786 Gaststätten (`restaurant`, `cafe`, `bar`, `pub`, `fast_food`, `ice_cream`), 1563 Apotheken, 2114 Banken, 991 Poststellen, 3176 Hotels. Zusammen 83 941.
+  - Weggelassen sind 99 im Umgebungsfeld Beromünster, wo es Schriftzüge nach Fotos gibt (`src/ort.js`).
+  - Die Möbel-Ebene wächst auf 19 MB. Leere Dateien enthalten auch `l: []`.
+- **Im Spiel** (`src/moebel.js`):
+  - **Wandwahl:** Gesucht werden die Aussenwände geschlossener Häuser bis 15 m (`objWaende`), nach Abstand.
+    - Die Aussenseite ist die Seite, die nicht innerhalb der Wände eines Hauses liegt (`objImInnern`). Vordächer und Lauben zählen dabei nicht.
+    - Zuerst gilt eine Wand, vor der in 5 m die Strasse der Adresse liegt. Dann eine Wand mit einer Strasse davor, sonst die nächste Wand.
+    - Wände unter 1,4 m und schon belegte Wandstücke sind ausgeschlossen.
+  - **Schild:** dunkle Tafel mit dem Namen in weisser, fetter Schrift (Arial), 0,5 m hoch, Mitte 3 m über dem Boden, 5 cm vor der Wand.
+    - Die Breite richtet sich nach dem Namen, 0,8 bis 5 m und höchstens die Wandlänge. Lange Namen werden schmaler gesetzt.
+  - **Apotheken:** dazu das grüne Kreuz auf einem Ausleger quer zur Wand, neben dem Schild.
+  - Höchstens 48 Schilder je 200-m-Feld, auf dem Handy 24. Je Feld gibt es ein gemeinsames Bild und ein Mesh; Bild und Material werden beim Entladen freigegeben.
+  - Farben, Masse, Schrift und Höhe sind genähert. Echte Schilder (Logos, Firmenfarben, Einzelbuchstaben) sind nicht nachgebildet.
+  - **Bauzeit:** Das dichteste Feld (Genf, 129 Läden, 48 Schilder) braucht im Browser 12,6 statt 2,6 ms (Median aus 5 Läufen, Software-Grafik, mit Adressregel). Das fällt einmal beim Bau des Felds an. Deshalb gilt auf dem Handy die Grenze von 24 Schildern.
+- **Sichtprüfung** (Bern, Neuengasse):
+  - «Stauffacher» und «Savoy» hängen über den Lauben an der Neuengasse, der Strasse ihrer Adresse.
+  - Im ersten Entwurf fanden 19 von 40 Läden keine Wand. Die Prüfung 0,6 m vor der Wand lag unter dem Dachvorsprung der Lauben, und die nächsten 8 Wände waren Brandmauern. Jetzt gilt die Grundrissprüfung, und alle Wände bis 15 m kommen in Frage.
+- **Prüfung** (`pruefung_desktop_laeden.json`, `pruefung_handy_laeden.json`, `pruefung_handy_laeden2.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,28 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,85 m, 7,6 Bilder/s, mittleres Bild 117 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy mit der Grenze von 24 Schildern: Fahrt 2 von 2, Abweichung 1,0 m, 7,7 Bilder/s, 9 von 9, 0 Fehler.
+  - Die Teststrecke liegt in Beromünster, wo keine Ladenschilder gezeichnet werden. Die Bildrate dort sagt deshalb nichts über Städte aus.
+
 ## Livegang 74 (22.12.2026)
 
 - Beide Live-Branches stehen auf e90ddfa. Neu sind:

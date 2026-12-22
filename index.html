@@ -2419,11 +2419,11 @@ function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen, Ladenschilder. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map() };   // V: Velostreifen-Stücke je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map(), L: new Map() };   // V: Velostreifen-Stücke je Feld; L: Läden je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -2447,6 +2447,7 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
       MB(1.36, .02, 4.4, 0, .365, 0, '#8c8b86'), [new THREE.CylinderGeometry(.68, .68, .02, 12, 1, false, -P / 2, P), '#8c8b86', TM(0, .365, 2.2)], [new THREE.CylinderGeometry(.68, .68, .02, 12, 1, false, P / 2, P), '#8c8b86', TM(0, .365, -2.2)]]);
     mk('umfahren', [MC(.04, 1.0, 0, .5, 0, grau), [new THREE.CylinderGeometry(.3, .3, .02, 20), bl, TM(0, 1.25, .045, 1, 1, 1, P / 2, 0, 0)],
       MB(.36, .08, .012, -.03, 1.28, .06, ws, 0, 0, -P / 4), MB(.17, .07, .012, .04, 1.14, .06, ws), MB(.07, .17, .012, .095, 1.195, .06, ws)]); }   // weisser Pfeil nach rechts unten
+  mk('apokreuz', [MB(.04, .04, .5, 0, 0, .25, '#7d8287'), MB(.06, .6, .2, 0, 0, .62, '#1f9a4a'), MB(.06, .2, .6, 0, 0, .62, '#1f9a4a')]);   // grünes Apothekenkreuz quer zur Wand (Ausleger 0,5 m)
   mk('abfall', [MC(.04, .9, 0, .45, 0, '#6e7377'), MC(.2, .55, 0, .78, .22, '#4e5a52', 8)]);
   mk('post', [MB(.08, .95, .08, 0, .48, 0, '#6e7377'), MB(.42, .5, .3, 0, 1.15, .05, '#f0c000'), MB(.3, .03, .02, 0, 1.3, .21, '#222222')]);
   mk('poller', [MC(.1, .9, 0, .45, 0, '#5a5e62', 8), MC(.105, .08, 0, .78, 0, '#e8e8e4', 8)]);
@@ -2492,6 +2493,8 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
       for (let j = 0; j < n; j++) { const ax = px + (qx - px) * j / n, az = pz + (qz - pz) * j / n, bx = px + (qx - px) * (j + 1) / n, bz = pz + (qz - pz) * (j + 1) / n, k = MOEB_FK(Math.floor((ax + bx) / 2 / MOEB_F), Math.floor((az + bz) / 2 / MOEB_F));
         if (!MOEB.Z.has(k)) MOEB.Z.set(k, []); let a = MOEB.V.get(k); if (!a) MOEB.V.set(k, a = []); a.push([ax, az, bx, bz, s + L * j / n, art, sd]); neu.add(k); }
       s += L; px = qx; pz = qz; } }
+  for (const e of d.l || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
+    let a = MOEB.L.get(k); if (!a) MOEB.L.set(k, a = []); a.push({ x, z, art: e[2], n: e[3], str: e[4] || '' }); neu.add(k); }
   for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
   for (const e of d.t || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, tempo: true, typ: e[3], wert: e[4] }); neu.add(k); }
@@ -2557,7 +2560,9 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
         if (g.b) { I.push(['schranke', px, py, pz, a, 1]); I.push(['schrankenarm', px, py + 1.15, pz, a, (g.b === 1 ? hw * 2 : hw) / 3]); }
         if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5; I.push(['blinklicht', qx, H(qx, qz), qz, a, 1]); } } } }
+  const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
   const ms = [];
+  if (LM) { scene.add(LM); ms.push(LM); }
   for (const [list, mat] of [[I, moebMat], [L, umgLampMat]]) { if (!list.length) continue; let n = 0; for (const it of list) n += MOEB_V[it[0]][0].length;
     const P = new Float32Array(n), N = new Float32Array(n), C = new Float32Array(n); let o = 0;
     for (const [k, x, y, z, a, sy] of list) { const [vp, vn, vc] = MOEB_V[k], cs = Math.cos(a), sn = Math.sin(a), X = x - c.x0, Z = z - c.z0;
@@ -2639,6 +2644,31 @@ function moebVelo(c, VS, ms) { const P = [], Q = [], QU = [];
       g.beginPath(); g.moveTo(34, 90); g.lineTo(56, 50); g.lineTo(62, 90); g.lineTo(34, 90); g.moveTo(56, 50); g.lineTo(88, 50); g.lineTo(62, 90); g.moveTo(88, 50); g.lineTo(94, 90); g.moveTo(88, 50); g.lineTo(84, 36); g.lineTo(96, 34); g.moveTo(48, 40); g.lineTo(62, 40); g.moveTo(54, 40); g.lineTo(56, 50); g.stroke(); }) });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(QU, 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, _moebPiktoMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); } }
+// Ladenschilder: Name weiss auf dunkler Tafel (0,5 m hoch, Mitte 3 m über dem Boden) an der nächsten Aussenwand eines geschlossenen Hauses bis 15 m: zuerst die Wand an der Strasse der Adresse (addr:street), dann Wände mit Strasse davor;
+// je Wandkante ohne Überlappung, sonst die nächste Wand. Apotheken mit grünem Kreuz quer zur Wand. Farben, Masse und Schrift genähert. Höchstens 48 Schilder je 200-m-Feld (Handy 24)
+let _moebLM = null;
+function moebLaeden(c, LS, I) { const g = _moebLM || (_moebLM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 64, PV = RH / .5;
+  const S = [], belegt = [];
+  for (const o of LS) { if (S.length >= (coarse ? 24 : 48)) break; const R = regions.get(RK(Math.floor(o.x / REG), Math.floor(o.z / REG))); if (!R || !R.b3) continue;
+    g.font = `bold 40px ${F}`; const tm = g.measureText(o.n).width / 40 * .3, K = [];
+    for (const [e, fx, fz, ux, uz, p, k, L] of objWaende(R, o.x, o.z, 15)) { if (L < 1.4) continue; if (K.length && K[0].sc <= e - (o.str ? 10 : 0)) break;   // nach Abstand; die Strasse der Adresse vor allen anderen
+      let nx = -uz, nz = ux; if (objImInnern(R, fx + nx * .4, fz + nz * .4)) { nx = -nx; nz = -nz; if (objImInnern(R, fx + nx * .4, fz + nz * .4)) continue; }   // Aussenseite: nicht innerhalb der Wände eines Hauses (Vordach und Lauben zählen nicht)
+      const r = nearRoad(fx + nx * 5, fz + nz * 5, 6, 8, true); K.push({ sc: e + (r ? (o.str && r.rd.name === o.str ? -10 : 0) : 6), fx, fz, ux, uz, nx, nz, L, p, k }); K.sort((a, b) => a.sc - b.sc); }
+    for (const w of K) { const Wd = Math.max(.8, Math.min(5, tm + .3, w.L - .2));
+      if (belegt.some(q => q.p === w.p && q.k === w.k && Math.abs((w.fx - q.x) * w.ux + (w.fz - q.z) * w.uz) < (Wd + q.w) / 2 + .2)) continue;
+      belegt.push({ p: w.p, k: w.k, x: w.fx, z: w.fz, w: Wd }); const y = H(w.fx, w.fz) + 3;
+      S.push({ x: w.fx + w.nx * .05, z: w.fz + w.nz * .05, y, rx: w.nz, rz: -w.nx, nx: w.nx, nz: w.nz, W: Wd, n: o.n, tm });   // rechts für den Betrachter vor der Wand
+      if (o.art === 3) { const sx = w.fx + w.nz * (Wd / 2 + .45), sz = w.fz - w.nx * (Wd / 2 + .45); I.push(['apokreuz', sx, y + .5, sz, Math.atan2(w.nx, w.nz), 1]); }
+      break; } }
+  if (!S.length) return null; const n = S.length;
+  const tex = canvasTex(RW, RH * n, (cx) => { cx.fillStyle = '#2b2f34'; cx.fillRect(0, 0, RW, RH * n); cx.fillStyle = '#f4f4f0'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    S.forEach((e, i) => { const sx = (RW / e.W) / PV * Math.min(1, (e.W - .2) / e.tm); cx.save(); cx.translate(RW / 2, RH * i + RH / 2 + 2); cx.scale(sx, 1); cx.font = `bold ${Math.round(.3 * PV)}px ${F}`; cx.fillText(e.n, 0, 0); cx.restore(); }); });
+  const P = [], UV = [], N = [];
+  S.forEach((e, i) => { const v0 = 1 - (i + 1) / n + .5 / (RH * n), v1 = 1 - i / n - .5 / (RH * n), w = e.W / 2, q = (s, yy) => [e.x + e.rx * s - c.x0, yy, e.z + e.rz * s - c.z0];
+    const V = [q(-w, e.y - .25), q(w, e.y - .25), q(w, e.y + .25), q(-w, e.y + .25)], T = [[0, v0], [1, v0], [1, v1], [0, v1]];
+    for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...V[k]); UV.push(...T[k]); N.push(e.nx, 0, e.nz); } });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  const mat = new THREE.MeshLambertMaterial({ map: tex }), m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.userData.frei = () => { tex.dispose(); mat.dispose(); }; return m; }
 // Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name (auch für die Haltestellen im Gebiet Beromünster, src/umgebung.js)
 let _moebHM = null;
 function moebHaltNamen(c, HS, ms) { const g = _moebHM || (_moebHM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 48, PV = RH / .2;   // Zeile 512 × 48 Pixel = Schild W × 0,2 m

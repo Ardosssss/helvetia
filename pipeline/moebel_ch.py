@@ -30,6 +30,8 @@ Feld t: Tempo-Signale [x, z, fahrtrichtung_mrad, typ, wert]; typ 1 Hoechstgeschw
      3 Zonensignal (CH:2.59.1); Fahrtrichtung aus der Strassenseite (Rechtsverkehr), sonst forward/backward, sonst Winkel als Blickrichtung (genaehert).
 Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = lane; ohne Bruecken und Tunnel) [art, seite, x0, z0, x1, z1, ...] in Wegrichtung
      (oneway=-1 umgedreht); art 1 unterbrochene Linie (advisory oder ohne Angabe), 2 durchgezogen (exclusive), + 4 Einbahnstrasse; seite 1 rechts, -1 links.
+Feld l: Laeden und Gaststaetten mit Namen (Erdgeschoss, nicht im Umgebungsfeld Beromuenster) [x, z, art, name, strasse?] (strasse aus addr:street); art 1 Laden (shop), 2 Gaststaette
+     (restaurant, cafe, bar, pub, fast_food, ice_cream), 3 Apotheke, 4 Bank, 5 Post, 6 Hotel; Flaechen am Mittelpunkt der Eckpunkte.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
@@ -274,12 +276,31 @@ for kt, x, z, ri in KALM.values():                # nur Knoten auf einer Fahrbah
     if ri is None: st['Beruhigung neben der Strasse'] += 1; continue
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     reg[(ix, iz)].append([kt, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), ri]); st[kt] += 1
+# Laeden und Gaststaetten mit Namen (Schild an der naechsten Hauswand im Spiel): [x, z, art, name]
+LART = {'restaurant': 2, 'cafe': 2, 'bar': 2, 'pub': 2, 'fast_food': 2, 'ice_cream': 2, 'pharmacy': 3, 'bank': 4, 'post_office': 5}
+laden = collections.defaultdict(list)
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('shop', 'amenity', 'tourism')):
+    t = o.tags; nm = (t.get('name') or '').strip()
+    if not nm or t.get('level') not in (None, '0', '0;1') or t.get('location') in ('underground', 'indoor'): continue
+    art = LART.get(t.get('amenity')) or (3 if t.get('healthcare') == 'pharmacy' and t.get('amenity') == 'pharmacy' else None) or (6 if t.get('tourism') == 'hotel' else None) or (1 if t.get('shop') and t.get('shop') != 'vacant' else None)
+    if not art: continue
+    if o.is_node(): x, z = wx(o.location.lon), wz(o.location.lat)
+    elif o.is_way():
+        try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+        except Exception: continue
+        if len(P) < 3: continue
+        P = P[:-1] if P[0] == P[-1] else P; x, z = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)
+    else: continue
+    if inbox(UMG, x, z): st['Laden Beromuenster'] += 1; continue
+    ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    ad = (t.get('addr:street') or t.get('addr:place') or '').strip(); st['Laden mit Strasse'] += bool(ad)
+    laden[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), art, nm[:40]] + ([ad] if ad else [])); st['Laden'] += 1; st['Laden art %d' % art] += 1
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo'))})
+print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden'))})
 # leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Moebel)
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

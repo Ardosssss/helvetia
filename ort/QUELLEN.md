@@ -1318,7 +1318,7 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
   - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
 - **Im Spiel** (`src/moebel.js`), je 200-m-Feld bis 130 m um die Figur (Handy 70 m), je Feld zu einer Geometrie zusammengefügt. Form und Farbe genähert, in Schweizer Normalausführung wie in Beromünster:
-  - Lampe: Mast 6 m (oder OSM-Höhe), Ausleger und LED-Kopf zur Fahrbahn; der Kopf leuchtet nachts. Wandarm 4,5 m.
+  - Lampe: Mast 6 m (oder OSM-Höhe), Ausleger und LED-Kopf zur Fahrbahn; der Kopf leuchtet nachts. Wandarm 4,5 m. Nachts liegt darunter ein warmer Lichtkegel auf dem Boden (Radius 1,25 × Masthöhe, höchstens 9 m), wie in Beromünster.
   - Wegweiser: grauer Pfosten mit drei gelben Pfeilen und weissem Standortschild. Die Pfeilrichtungen sind genähert.
   - Haltestelle: Pfosten mit gelb-grüner Tafel quer zur Strasse, dazu die Wartehalle mit Dach, getönten Glaswänden und Sitzbank.
   - Signale: rechts der Fahrtrichtung zur näheren Kreuzung, zum Verkehr gedreht.
@@ -1346,11 +1346,13 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Zürich, Witikonerstrasse: Ampelmasten an den Zufahrten der Kreuzung, rechts vor dem Fussgängerstreifen. Bern, Postgasse: Ampeln an der Einmündung.
   - Adelwil: Vollschranke über mehrere Gleise mit vier Antrieben an den Aussenkanten (im ersten Entwurf je Gleis doppelt). Zetzwil: Halbschranken mit Blinklicht an beiden Zufahrten.
   - Bern: Spielplatz mit Spielturm, Rutsche und Schaukel.
+  - Bern, nachts um 22 Uhr: Lampenköpfe leuchten, darunter liegen Lichtkegel auf dem Platz.
 - **Prüfung ohne Fussgängerstreifen** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Fussgängerstreifen** (`pruefung_desktop_zebra.json`, `pruefung_handy_zebra.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,41 m, 7,7 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Ampeln** (`pruefung_desktop_ampel.json`, `pruefung_handy_ampel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,76 m. Handy Fahrt 2 von 2, Abweichung 1,31 m, 8,6 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Bahnübergängen** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,71 m. Handy Fahrt 2 von 2, Abweichung 1,30 m, 8,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Spielgeräten** (`pruefung_desktop_spiel.json`, `pruefung_handy_spiel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,39 m. Handy Fahrt 2 von 2, Abweichung 0,86 m, 7,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung mit Lichtkegeln** (`pruefung_desktop_kegel.json`, `pruefung_handy_kegel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,68 m. Handy Fahrt 2 von 2, Abweichung 0,94 m, 6,8 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 

@@ -55,7 +55,7 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [];                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
@@ -82,7 +82,8 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       continue; }
     [x, z, r] = moebRand(x, z, t === 2 || t === 4 ? 7 : 6, t === 11 ? 1.1 : .5); const y = H(x, z);
     if (t === 1) { const h = Math.abs(v) / 10 || (v < 0 ? 4.5 : 6), a = zur(x, z, r && r.d < 25 ? r : nearRoad(x, z, 6, 25, true));            // Lampe: Kopf zur Fahrbahn
-      if (v < 0) { I.push(['wandarm', x, y + h, z, a, 1]); L.push(['wandkopf', x, y + h, z, a, 1]); } else { I.push(['mast', x, y, z, a, h], ['arm', x, y + h, z, a, 1]); L.push(['kopf', x, y + h, z, a, 1]); } }
+      if (v < 0) { I.push(['wandarm', x, y + h, z, a, 1]); L.push(['wandkopf', x, y + h, z, a, 1]); } else { I.push(['mast', x, y, z, a, h], ['arm', x, y + h, z, a, 1]); L.push(['kopf', x, y + h, z, a, 1]); }
+      const kx = x + Math.sin(a) * (v < 0 ? .6 : 1.0), kz = z + Math.cos(a) * (v < 0 ? .6 : 1.0); KG.push([kx, ground(kx, kz, H(kx, kz) + 2) + .07, kz, Math.min(9, h * 1.25)]); }   // Lichtkegel wie in Beromünster: auf der Fahrbahn, nicht darunter
     else if (t === 2) { const g = v % 1000, a = g ? Math.atan2(Math.sin((g - 1) * Math.PI / 180), -Math.cos((g - 1) * Math.PI / 180)) : r && r.d < 15 ? zur(x, z, r) : h2(Math.round(x * 3), Math.round(z * 3)) * TAU;
       I.push([v >= 1000 ? 'bank0' : 'bank', x, y, z, a, 1]); }                                                                                   // Bank: Blickrichtung aus direction, sonst zur Strasse
     else if (t === 3) I.push(['hydrant' + (v | 0) % 5, x, y, z, h2(Math.round(x * 3), Math.round(z * 3)) * TAU, 1]);
@@ -105,6 +106,9 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
         P[o] = X + px * cs + pz * sn; P[o + 1] = y + vp[i + 1] * sy; P[o + 2] = Z - px * sn + pz * cs; N[o] = nx * cs + nz * sn; N[o + 1] = vn[i + 1]; N[o + 2] = -nx * sn + nz * cs; C[o] = vc[i]; C[o + 1] = vc[i + 1]; C[o + 2] = vc[i + 2]; } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3));
     const m = new THREE.Mesh(g, mat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; m.castShadow = !coarse && mat === moebMat; scene.add(m); ms.push(m); }
+  if (KG.length) { const P = [], UV = [], X = []; for (const [x, y, z, r] of KG) { const k = P.length / 3, X0 = x - c.x0, Z0 = z - c.z0; P.push(X0 - r, y, Z0 - r, X0 + r, y, Z0 - r, X0 + r, y, Z0 + r, X0 - r, y, Z0 + r); UV.push(0, 0, 1, 0, 1, 1, 0, 1); X.push(k, k + 2, k + 1, k, k + 3, k + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(X); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x0, 0, c.z0); m.renderOrder = 2; ms.push(m); scene.add(m); }
   if (ZB.length) { const P = new Float32Array(ZB.length * 18); let o = 0;
     for (const [cx, cz, tx, tz, nx, nz] of ZB) { const V = [[-.25, -2], [.25, -2], [.25, 2], [-.25, 2]].map(([a, b]) => { const x = cx + nx * a + tx * b, z = cz + nz * a + tz * b; return [x - c.x0, H(x, z) + .21, z - c.z0]; });
       for (const i of [0, 1, 2, 0, 2, 3]) { P[o++] = V[i][0]; P[o++] = V[i][1]; P[o++] = V[i][2]; } }

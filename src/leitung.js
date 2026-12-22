@@ -1,6 +1,7 @@
 /* ============================================================ Freileitungen und Seilbahnen (leitung/{ix}_{iz}.json, erzeugt von pipeline/leitungen.py aus OpenStreetMap, ODbL)
    Hochspannung: Gittermasten (vier Eckstiele, Kreuzverbände) oder Vollwandmasten, Traversen nach Bauart (Tonnen-, Donau-, Einebenen-, Vierebenenmast; je Leitung
    aus OSM, sonst Tonnenmast), Leiterseile und Erdseil; kleinere Leitungen: Holz-, Beton- oder Stahlmasten (ohne Angabe Holz) mit drei Leitern.
+   Unterwerke (power=substation ab 400 m²): Portalreihen, Sammelschienen und Transformatoren, genähert (OSM kennt nur die Fläche).
    Seilbahnen: Stützen mit Querjoch, zwei Seile; Gondeln, Sessel bzw. die zwei Kabinen einer Pendelbahn genähert. Stationen sind meist Gebäude in swissBUILDINGS3D.
    Masthöhe aus OSM (height), sonst übliche Werte nach Spannung bzw. Art; Durchhang genähert (Hochspannung 3 % der Spannweite). Keine Kollision.
    Gebaut je 400-m-Feld: Hochspannung und Seilbahnen bis LEIT_SICHT, kleine Leitungen nur nahe der Figur. */
@@ -13,6 +14,8 @@ function leitRegion(ix, iz, d) { LEIT.R.set(ix + '_' + iz, true); if (!d) return
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
   for (const e of d.p || []) { const o = { typ: e[0], h: e[1] / 10, r: e[2] / 10, x: x0 + e[3] / 10, z: z0 + e[4] / 10 }, k = LEIT_FK(Math.floor(o.x / LEIT_F), Math.floor(o.z / LEIT_F));   // Windräder und Masten
     let a = LEIT.Z.get(k); if (!a) LEIT.Z.set(k, a = []); a.push(o, 0, 'p'); neu.add(k); }
+  for (const e of d.u || []) { const o = { uw: e[0], x: x0 + e[1] / 10, z: z0 + e[2] / 10, a: e[3] / 1000, L: e[4] / 10, W: e[5] / 10 }, k = LEIT_FK(Math.floor(o.x / LEIT_F), Math.floor(o.z / LEIT_F));   // Unterwerke
+    let a = LEIT.Z.get(k); if (!a) LEIT.Z.set(k, a = []); a.push(o, 0, 'u'); neu.add(k); }
   for (const e of d.l || []) { const n = (e.length - 4) / 3; if (n < 2) continue;
     const sig = e[0] + ',' + n + ',' + Math.round(x0 * 10 + e[4]) + ',' + Math.round(z0 * 10 + e[5]) + ',' + Math.round(x0 * 10 + e[e.length - 3]) + ',' + Math.round(z0 * 10 + e[e.length - 2]);
     if (LEIT.S.has(sig)) continue; LEIT.S.add(sig);
@@ -48,6 +51,20 @@ function leitZelle(c, px, pz) { const TP = [], TC = [], D = [], ms = [], ox = c.
     for (let k = 0; k < 4; k++) { const q = Q[k], r = Q[(k + 1) % 4]; quad([A[0] + q[0], A[1] + q[1], A[2] + q[2]], [A[0] + r[0], A[1] + r[1], A[2] + r[2]], [B[0] + r[0], B[1] + r[1], B[2] + r[2]], [B[0] + q[0], B[1] + q[1], B[2] + q[2]], col); } };
   const ANTENNE = new THREE.Color('#d9d9d4'), DUNKEL = new THREE.Color('#3c3f42'), STAHL = new THREE.Color('#8b9094'), HOLZ = new THREE.Color('#6d5c49'), BETON = new THREE.Color('#a9a69e'), GLAS = new THREE.Color('#2b3842'), DACH = new THREE.Color('#c9cbcc'), SITZ = new THREE.Color('#3b4248'), LIFT = new THREE.Color('#6f777d'), GONDEL = [new THREE.Color('#c8372d'), new THREE.Color('#e8e6e0'), new THREE.Color('#2f6fa8')];
   const L0 = c.e; for (let q = 0; q < L0.length; q += 3) { const L = L0[q], i = L0[q + 1], t = L0[q + 2];
+    if (t === 'u') { const o = L, ux = Math.cos(o.a), uz = Math.sin(o.a), vx = -uz, vz = ux, gr = o.uw === 1, hp = gr ? 14 : 8, sp = gr ? 14 : 9, wv = Math.max(4, Math.min(o.W - 6, gr ? 24 : 12));   // Unterwerk (genähert): Portalreihen, Sammelschienen, Transformatoren
+      const at = (u, v) => [o.x + ux * u + vx * v, o.z + uz * u + vz * v], n = Math.max(1, Math.floor((o.L - 12) / sp) + 1), u0 = -(n - 1) * sp / 2, TRAFO = new THREE.Color('#4d5257');
+      for (let i = 0; i < n; i++) { const u = u0 + i * sp, [ax, az] = at(u, -wv / 2), [bx, bz] = at(u, wv / 2), ya = H(ax, az) - .3, yb = H(bx, bz) - .3;
+        strebe([ax, ya, az], [ax, ya + hp, az], gr ? .5 : .32, STAHL); strebe([bx, yb, bz], [bx, yb + hp, bz], gr ? .5 : .32, STAHL); strebe([ax, ya + hp, az], [bx, yb + hp, bz], gr ? .4 : .26, STAHL);
+        for (const f of [-.25, 0, .25]) { const [cx, cz] = at(u, f * wv); strebe([cx, ya + hp, cz], [cx, ya + hp - 1.6, cz], .12, ANTENNE); } }   // Isolatorketten
+      if (n > 1) for (const f of [-.25, 0, .25]) for (const hf of [.62, 1]) { const [ax, az] = at(u0, f * wv), [bx, bz] = at(u0 + (n - 1) * sp, f * wv), ya = H(ax, az) + hp * hf - (hf === 1 ? 1.9 : .3), yb = H(bx, bz) + hp * hf - (hf === 1 ? 1.9 : .3);
+        D.push(ax - ox, ya, az - oz, bx - ox, yb, bz - oz); }                                                                           // Sammelschienen und Seile
+      const nt = Math.max(1, Math.min(6, Math.round(o.L * o.W / 3000))), vt = Math.min(o.W / 2 - 3, wv / 2 + 5);
+      for (let i = 0; i < nt; i++) { const u = (i - (nt - 1) / 2) * 9, [cx, cz] = at(u, vt), y = H(cx, cz) - .2, hx = 2, hz = 1.6, h = gr ? 4.5 : 3.2;                 // Transformator: Kasten
+        const V = (a, b, yy) => { const [px, pz] = at(u + a, vt + b); return [px, yy, pz]; };
+        quad(V(-hx, -hz, y + h), V(hx, -hz, y + h), V(hx, hz, y + h), V(-hx, hz, y + h), TRAFO);
+        for (const [a0, b0, a1, b1] of [[-hx, -hz, hx, -hz], [hx, -hz, hx, hz], [hx, hz, -hx, hz], [-hx, hz, -hx, -hz]]) quad(V(a0, b0, y), V(a1, b1, y), V(a1, b1, y + h), V(a0, b0, y + h), TRAFO);
+        strebe(V(0, 0, y + h), V(0, 0, y + h + 2.2), .3, ANTENNE); }
+      continue; }
     if (t === 'p') { const o = L, y = H(o.x, o.z) - .3;                                  // Windrad, Funk-, Licht- und andere Masten
       if (o.typ === 1) { const R = o.r / 2, hub = o.h + .3, g = new THREE.Group(), w = new THREE.Color('#e9eae6');
         g.position.set(o.x, y, o.z); g.rotation.y = -1.047;                                                               // Rotor gegen Westsüdwest (vorherrschender Wind)

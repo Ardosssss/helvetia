@@ -1247,6 +1247,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Sichtprüfung:** Im Kopfbahnhof Luzern stehen rot-weisse Prellböcke an den Gleisenden, an der Einfahrt Hauptsignale mit grünem Licht.
 - **Prüfung** (`pruefung_desktop_signale.json`, `pruefung_handy_signale.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 1,05 m, 6,9 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
+## Unterwerke aus OpenStreetMap (22.12.2026)
+
+Bisher endeten Hochspannungsleitungen auf leeren Flächen, wo in Wirklichkeit Schaltanlagen stehen.
+
+- **Daten** (`pipeline/leitungen.py`, neues Feld `u` in `leitung/{ix}_{iz}.json`):
+  - 389 Unterwerke (`power=substation`, Flächen ab 400 m², ohne unterirdische, Innenanlagen und Gebäude) als kleinstes umschliessendes Rechteck.
+  - Übertragung (`substation=transmission`, Median 8500 m²) oder übrige (Verteilung, Bahnstrom, Kraftwerk).
+  - Kleinere Trafostationen (Median 16–32 m²) sind meist Gebäude in swissBUILDINGS3D und bleiben weg.
+- **Im Spiel** (`src/leitung.js`), mit den Hochspannungsleitungen bis 1600 m (Handy 900 m). Die Ausstattung ist genähert, denn OSM kennt nur die Fläche:
+  - Reihen von Stahlportalen quer zur Längsachse: Übertragung 14 m hoch, alle 14 m; sonst 8 m hoch, alle 9 m. Breite bis 24 bzw. 12 m.
+  - Isolatorketten, drei Sammelschienen und drei Seile über alle Portale.
+  - Transformatoren am Rand: je 3000 m² einer, 1 bis 6; Kasten 4 × 3,2 m, Höhe 4,5 bzw. 3,2 m, mit Durchführung.
+- **Sichtprüfung:** Bei Schenkon (Sursee) stehen Portalreihen mit Sammelschienen und Transformatoren zwischen den einmündenden Gittermasten.
+- **Prüfung** (`pruefung_desktop_unterwerk.json`, `pruefung_handy_unterwerk.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,00 m, 8,4 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 70 (22.12.2026)
 
 - Beide Live-Branches stehen auf c629876. Neu sind 13 Commits:

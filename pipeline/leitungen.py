@@ -10,6 +10,9 @@ bauart (je Leitung die haeufigste Angabe ihrer Masten in OSM; Masten einer Leitu
          4 four-level (vier Ebenen), 5 triangle/delta (Dreieck);
   Bit 3: Vollwandmast (structure = solid/tubular oder material = concrete bei Hochspannung) statt Gittermast;
   Bits 4-5 Material der Masten kleiner Leitungen: 0 unbekannt, 1 Holz, 2 Beton, 3 Stahl.
+Feld 'u': Unterwerke (power=substation, Flaechen ab 400 m2) als kleinstes umschliessendes Rechteck [typ, cx, cz, winkel_mrad, laenge_dm, breite_dm];
+  typ 1 Uebertragung (substation=transmission, auch mit distribution), 2 Verteilung/Bahnstrom/Kraftwerk/sonst. Das Spiel stellt eine genaeherte
+  Ausstattung hinein (Portale, Sammelschienen, Transformatoren); OSM kennt nur die Flaeche.
 Bei Seilbahnen: Feld spannung_kV = Plaetze je Kabine bzw. Sessel (aerialway:occupancy, 0 = unbekannt), Feld bauart = Abstand der Kabinen in m
   = 3600 s x Plaetze / Foerderleistung (aerialway:capacity) x Fahrgeschwindigkeit (genaehert: Gondelbahn 6 m/s, kuppelbare Sesselbahn 5 m/s,
   feste Sesselbahn 2,3 m/s); 0 = unbekannt.
@@ -93,6 +96,26 @@ class Kn(osmium.SimpleHandler):
             x, z = wx(n.location.lon), wz(n.location.lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
             punkte[(ix, iz)].append([typ, round(h * 10), round(r * 10), round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)])
 Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
+# 1b) Unterwerke
+uw = collections.defaultdict(list)
+from shapely.geometry import Polygon
+class Uw(osmium.SimpleHandler):
+    def area(self, a):
+        t = a.tags
+        if t.get('power') != 'substation' or t.get('location') in ('underground', 'indoor') or t.get('building'): return
+        try: rings = [[(wx(n.lon), wz(n.lat)) for n in r] for r in a.outer_rings()]
+        except Exception: return
+        for R in rings:
+            if len(R) < 4: continue
+            P = Polygon(R)
+            if not P.is_valid: P = P.buffer(0)
+            if P.is_empty or P.geom_type != 'Polygon' or P.area < 400: continue
+            Q = list(P.minimum_rotated_rectangle.exterior.coords)[:4]; e1 = (Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]); e2 = (Q[2][0] - Q[1][0], Q[2][1] - Q[1][1])
+            l1, l2 = math.hypot(*e1), math.hypot(*e2); e, L, W = (e1, l1, l2) if l1 >= l2 else (e2, l2, l1)
+            c = P.centroid; ix, iz = math.floor(c.x / 8000), math.floor(c.y / 8000); typ = 1 if 'transmission' in (t.get('substation') or '') else 2
+            uw[(ix, iz)].append([typ, round((c.x - ix * 8000) * 10), round((c.y - iz * 8000) * 10), round(math.atan2(e[1], e[0]) * 1000), round(L * 10), round(W * 10)])
+Uw().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
+print('Unterwerke', sum(len(v) for v in uw.values()))
 # 2) Linien
 reg = collections.defaultdict(list); st = collections.Counter(); ab_seil = 0
 fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
@@ -132,7 +155,7 @@ for o in fp:
         x0, z0 = ix * 8000, iz * 8000
         reg[(ix, iz)].append([art, round(kv), leiter, ba] + [v for (x, z, _), h in zip(P, H) for v in (round((x - x0) * 10), round((z - z0) * 10), h)])
     st[{1: 'Hochspannung', 2: 'Masten klein', 4: 'Gondelbahn', 8: 'Sesselbahn', 16: 'Schlepplift', 32: 'Luftseilbahn'}[art]] += 1
-for k in set(reg) | set(punkte):
+for k in set(reg) | set(punkte) | set(uw):
     ix, iz = k
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': reg.get(k, []), 'p': punkte.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'l': reg.get(k, []), 'p': punkte.get(k, []), 'u': uw.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
 print(dict(wind_st)); print(dict(st), len(set(reg) | set(punkte)), 'Regionen', len(hoehe), 'Masthoehen', collections.Counter(p[0] for v in punkte.values() for p in v))

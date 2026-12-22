@@ -1230,9 +1230,9 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
-## Sportplätze und Schwimmbecken für die ganze Schweiz aus OpenStreetMap (22.12.2026)
+## Sportplätze, Schwimmbecken und Stege für die ganze Schweiz aus OpenStreetMap (22.12.2026)
 
-Bisher waren Sportplätze und Schwimmbecken ausserhalb von Beromünster nur flach im Luftbild zu sehen.
+Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromünster nur flach im Luftbild zu sehen.
 
 - **Daten** (`pipeline/freizeit.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
   - **Sportplätze** (`leisure=pitch`, Flächen) als kleinstes umschliessendes Rechteck mit Längsachse:
@@ -1241,7 +1241,7 @@ Bisher waren Sportplätze und Schwimmbecken ausserhalb von Beromünster nur flac
     - Weggelassen: 161 in Innenräumen oder überdacht (`indoor`, `covered`, `location`, `building`).
     - Weggelassen: 18 mit weniger als 3 oder mehr als 5000 m².
     - Weggelassen: 53 im Umgebungsfeld Beromünster, wo die bisherigen Becken aus `ort/umgebung.json` gelten.
-  - Je Region eine Datei `freizeit/{ix}_{iz}.json`, zusammen 5,1 MB in 772 Dateien (211 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
+  - Je Region eine Datei `freizeit/{ix}_{iz}.json`, zusammen 5,5 MB in 772 Dateien (200 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
 - **Im Spiel** (`src/freizeit.js`), je 200-m-Feld bis 170 m um die Figur (Handy 90 m):
   - **Fussball:** Tore an beiden Stirnseiten, zur Platzmitte gedreht, mit Bodenrahmen und Netz. Die Grösse richtet sich nach der Platzlänge: ab 85 m 7,32 × 2,44 m, ab 45 m 5 × 2 m, sonst 3 × 2 m.
   - **Allwetterplätze:** kleine Tore (3 × 2 m) an den Stirnseiten.
@@ -1250,8 +1250,16 @@ Bisher waren Sportplätze und Schwimmbecken ausserhalb von Beromünster nur flac
   - **Volleyball und Beachvolleyball:** Netz quer über die Mitte, Oberkante 2,43 m.
   - **Tischtennis:** Betontisch in der Platzmitte.
   - **Becken:** Wasserspiegel 0,1 m über dem Mittel der Randhöhen, Plattenrand 0,3 m breit. Am Hang reicht die Aussenkante bis unter den tiefsten Randpunkt, wie eine Terrasse. Wasserfarbe wie die Becken in Beromünster.
+  - **Stege** (`man_made=pier`; 4631 als Linie, Breite aus `width`, sonst 2 m genähert; 1487 als Fläche; 583 davon schwimmend):
+    - Holzdeck mit Seitenkanten, darunter Pfähle alle 3 m (Fläche: alle 4 m entlang des Rands). Schwimmende Stege haben keine Pfähle.
+    - Das Deck liegt 0,7 m über dem höchsten Wasserspiegel an seinen Punkten und Segmentmitten, schwimmende Stege 0,3 m.
+    - Gezählt wird auch die gezeichnete Seefläche. Sie ist zwischen den Uferpunkten aufgespannt und liegt am Ufer oft höher als der wahre Seespiegel. Ufernahe Stege liegen deshalb höher, am Bielersee bei Twann etwa 1,5 m über dem See. Sonst verschwand ihr landseitiger Teil unter der Wasserfläche.
+    - Ohne Wasser an den Punkten liegt das Deck 0,7 m über dem tiefsten Gelände.
+    - Die Figur kann auf den Stegen gehen (Bodenfunktion wie bei den Bahnsteigen).
   - Genähert sind Masse, Farben und die Lage der Geräte auf dem Platz. Keine Kollision.
 - **Sichtprüfung:**
+  - Zürich, Limmatquai: Holzsteg auf Pfählen entlang der Limmat. Im ersten Entwurf war das Deck fast schwarz, weil die Flächen falsch herum gewickelt waren und das beidseitige Material die Beleuchtung umdrehte. Das ist behoben, auch für den Beckenrand.
+  - Bielersee: Die Figur steht auf dem Steg über dem See (Standhöhe 430,8 m, Seespiegel 429,4 m).
   - Ruswil: Fussballtore an beiden Stirnseiten des Platzes.
   - Kriens: Tennisnetze quer über die Sandplätze.
   - Buochs: Becken mit hellem Plattenrand neben einem Haus.
@@ -1262,6 +1270,10 @@ Bisher waren Sportplätze und Schwimmbecken ausserhalb von Beromünster nur flac
     - Der erste Lauf direkt nach einem Neustart des Containers ergab nur 5,2 Bilder/s, bei gleicher Zeichenlast (156 Aufrufe, 211 000 Dreiecke).
     - Auf derselben Maschine ergab der Stand ohne die Ebene 6,7 Bilder/s und der Stand mit der Ebene im zweiten Lauf 6,8 Bilder/s. Das mittlere Bild dauerte beide Male 133 ms.
     - Die Maschine nach dem Neustart ist langsamer als die vorherige, dort waren es 7,5 bis 8,6 Bilder/s.
+- **Prüfung mit den Stegen** (`pruefung_desktop_stege.json`, `pruefung_desktop_stege2.json`, `pruefung_handy_stege.json`):
+  - Handy: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,08 m, 6,8 Bilder/s. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Desktop, erster Lauf: Fahrt 2 von 2, 0 Kollisionen, aber 4,70 m Abweichung, wieder an der langsamen Einmündung in den Fläcke (bei 1,3 Bildern/s).
+  - Desktop, Wiederholung: Abweichung 1,49 m. Gehprobe 9 von 9, 0 Fehler.
 
 ## Strassenmöblierung für die ganze Schweiz aus OpenStreetMap (21.12.2026)
 

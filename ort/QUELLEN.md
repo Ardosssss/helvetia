@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 73 (22.12.2026)
+
+- Beide Live-Branches stehen auf 8b47927. Neu sind:
+  - Tempo-Signale: Höchstgeschwindigkeit, «50 generell» und Zonensignal; an Ortstafeln über der Tafel.
+  - Haltestellennamen auf den Schildern der Bushaltestellen, auch im Gebiet Beromünster.
+- Geändert sind Spielcode (`src/moebel.js`, `src/umgebung.js`, gebaut in `index.html`) und die Repo-Ebene `moebel/`. Kein Upload auf R2.
+- Live-Test in Cormagens (Zonensignal über der Ortstafel), in Sempach (Haltestelle «Vogelwarte») und in Beromünster (Haltestelle «Beromünster Flecken»):
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien von `bahn/`, `leitung/`, `reben/`, `mauern/`, `moebel/` und `freizeit/` kamen mit 200.
+  - Signale und Namensschilder sind wie in der Vorschau zu sehen.
+
 ## Haltestellennamen auf den Bushaltestellen (22.12.2026)
 
 Das weisse Schild unter der Haltestellentafel war bisher leer.

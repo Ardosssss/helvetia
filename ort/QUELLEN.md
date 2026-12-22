@@ -1247,6 +1247,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Sichtprüfung:** Im Kopfbahnhof Luzern stehen rot-weisse Prellböcke an den Gleisenden, an der Einfahrt Hauptsignale mit grünem Licht.
 - **Prüfung** (`pruefung_desktop_signale.json`, `pruefung_handy_signale.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 1,05 m, 6,9 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
+## Livegang 71 (22.12.2026)
+
+- Beide Live-Branches stehen auf 7413427. Neu sind:
+  - Veloständer, Robidog, Parkuhren, Billett- und andere Automaten, Ladestationen.
+  - Unterwerke mit Portalen, Sammelschienen und Transformatoren.
+  - Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen.
+- Geändert sind Spielcode (`src/moebel.js`, `src/leitung.js`, gebaut in `index.html`) und die Repo-Ebenen `moebel/` und `leitung/`. Kein Upload auf R2.
+- Live-Test in Zürich (Veloständer), bei Schenkon (Unterwerk) und in Obwalden (Feuerstelle):
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien von `bahn/`, `leitung/`, `reben/`, `mauern/`, `moebel/` und `freizeit/` kamen mit 200.
+  - Die Velobügel stehen an der Strasse, die Portalreihen und Transformatoren im Unterwerk.
+
 ## Unterwerke aus OpenStreetMap (22.12.2026)
 
 Bisher endeten Hochspannungsleitungen auf leeren Flächen, wo in Wirklichkeit Schaltanlagen stehen.

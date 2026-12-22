@@ -165,7 +165,7 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
   for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
-// Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name
+// Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name (auch für die Haltestellen im Gebiet Beromünster, src/umgebung.js)
 let _moebHM = null;
 function moebHaltNamen(c, HS, ms) { const g = _moebHM || (_moebHM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 48, PV = RH / .2;   // Zeile 512 × 48 Pixel = Schild W × 0,2 m
   const L = HS.map(([x, y, z, a, n]) => { g.font = `bold 40px ${F}`; const tm = g.measureText(n).width / 40 * .12; return { x, y, z, a, n, tm, W: Math.max(.5, Math.min(1.3, tm + .1)) }; });   // Schrift 0,12 m

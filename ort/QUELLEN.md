@@ -1237,17 +1237,22 @@ Das weisse Schild unter der Haltestellentafel war bisher leer.
 - **Daten** (`pipeline/moebel_ch.py`, Feld `hn` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
   - Eintrag: `[x, z, name]`, an derselben Lage wie die Haltestelle im Feld `m`.
   - Übernommen ist der Name der Haltestelle (`name` von `highway=bus_stop`), so wie er in OSM steht. 5819 Namen enthalten den Ortsnamen mit Komma, die übrigen nur den Haltestellennamen. Die Hälfte ist höchstens 12 Zeichen lang, 95 % höchstens 24.
-  - 37 602 Namen. Im Gebiet Beromünster gelten weiter die 70 Haltestellen aus `ort/moebel.json` (`src/umgebung.js`). Sie haben dort Namen, ihr Schild ist aber noch leer.
+  - 37 602 Namen. Im Gebiet Beromünster gelten weiter die 70 Haltestellen aus `ort/moebel.json` (`src/umgebung.js`) mit ihren Namen. Sie bekommen dasselbe Schild (Nachtrag, siehe Prüfung).
 - **Im Spiel** (`src/moebel.js`):
   - Schwarze, fette Schrift (0,12 m, Arial, genähert) auf dem weissen Schild, 2 m über dem Boden.
   - Das Schild ist beidseitig beschriftet; auf der Rückseite ist die Schrift gespiegelt angelegt, damit sie lesbar bleibt.
   - Die Breite richtet sich nach dem Namen, 0,5 bis 1,3 m. Längere Namen werden schmaler gesetzt.
   - Je 200-m-Feld entsteht ein gemeinsames Bild mit einer Zeile je Name (höchstens 64) und ein einziges Mesh. Bild und Material werden beim Entladen des Felds freigegeben.
   - Ob die echte Tafel den Ortsnamen mitführt, ist je Betrieb verschieden; die Schrift zeigt den OSM-Namen.
-- **Sichtprüfung:** Sempach, Luzernerstrasse: Schild «Vogelwarte» unter der gelb-grünen Haltestellentafel, aus Fahrtrichtung lesbar.
+- **Sichtprüfung:**
+  - Sempach, Luzernerstrasse: Schild «Vogelwarte» unter der gelb-grünen Haltestellentafel, aus Fahrtrichtung lesbar.
+  - Nachtrag Beromünster: «Beromünster Flecken» an der Fläcke und «Gunzwil Dorf» an der Hauptstrasse.
 - **Prüfung** (`pruefung_desktop_haltnamen.json`, `pruefung_handy_haltnamen.json`):
   - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,08 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
   - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 8,3 Bilder/s, mittleres Bild 100 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung Nachtrag Beromünster** (`pruefung_desktop_haltnamen_bero.json`, `pruefung_handy_haltnamen_bero.json`; die Teststrecke führt durch Beromünster):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,3 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,91 m, 8,4 Bilder/s, mittleres Bild 100 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Tempo-Signale aus OpenStreetMap (22.12.2026)
 

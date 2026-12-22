@@ -124,7 +124,7 @@ function umgMoebelTeile(c, out, licht, draht, kegel = []) {
       t(UC(.11, .72, 10), f, 0, .36, 0); t(UC(.14, .06, 10), f, 0, .72, 0); t(new THREE.ConeGeometry(.12, .16, 10), '#cfd2d4', 0, .83, 0); for (const s of [-1, 1]) t(UC(.05, .14, 8), '#cfd2d4', s * .14, .5, 0, 0, 0, Math.PI / 2); t(UC(.13, .05, 10), '#7a7d80', 0, .02, 0); }
     else if (art === 'abfall') { const y = H(x, z), t = umgTeile(out, X, y, Z, 0); t(UC(.04, .9, 6), '#6e7377', 0, .45, 0); t(UC(.2, .55, 10), '#4e5a52', 0, .78, .22); }
     else if (art === 'post') { const y = H(x, z), r = nearRoad(x, z, 9, 20), a = r ? Math.atan2(r.x - x, r.z - z) : 0, t = umgTeile(out, X, y, Z, -a); t(UB(.08, .95, .08), '#6e7377', 0, .48, 0); t(UB(.42, .5, .3), '#f0c000', 0, 1.15, .05); t(UB(.3, .03, .02), '#222', 0, 1.3, .21); }
-    else if (art === 'halt') { const y = H(x, z), t = umgTeile(out, X, y, Z, -v[2]); t(UC(.04, 2.7, 8), '#8e9398', 0, 1.35, 0); t(UB(.5, .5, .03), '#f2c61c', 0, 2.4, .05); t(UB(.42, .42, .035), '#2f7a43', 0, 2.4, .05); t(UB(.5, .2, .03), '#f2f2ee', 0, 2.0, .05); }   // Haltestellentafel
+    else if (art === 'halt') { const y = H(x, z), t = umgTeile(out, X, y, Z, -v[2]); if (v[3] && c.hs && c.hs.length < 64) c.hs.push([x, y, z, v[2], v[3]]); t(UC(.04, 2.7, 8), '#8e9398', 0, 1.35, 0); t(UB(.5, .5, .03), '#f2c61c', 0, 2.4, .05); t(UB(.42, .42, .035), '#2f7a43', 0, 2.4, .05); t(UB(.5, .2, .03), '#f2f2ee', 0, 2.0, .05); }   // Haltestellentafel, Name aufs Schild (src/moebel.js moebHaltNamen)
     else if (art === 'signal') { const y = H(x, z), t = umgTeile(out, X, y, Z, -v[2]); t(UC(.03, 2.4, 6), '#8e9398', 0, 1.2, 0);
       if (v[3]) { t(new THREE.CylinderGeometry(.34, .34, .02, 8), '#f4f4f2', 0, 2.2, .04, Math.PI / 2, Math.PI / 8, 0); t(new THREE.CylinderGeometry(.31, .31, .03, 8), '#c4232b', 0, 2.2, .05, Math.PI / 2, Math.PI / 8, 0); }   // Stop
       else { t(new THREE.CylinderGeometry(.52, .52, .02, 3), '#c4232b', 0, 2.1, .04, Math.PI / 2, 0, 0); t(new THREE.CylinderGeometry(.36, .36, .03, 3), '#f4f4f2', 0, 2.12, .05, Math.PI / 2, 0, 0); } }   // Kein Vortritt: Spitze unten
@@ -260,7 +260,7 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     t(UC(.03, 2.3, 6), '#cfcac0', 0, 1.15, 0); t(new THREE.ConeGeometry(R, .42, 8), umgFarbe(f, '#e9e2d0'), 0, 2.34, 0);
     t(UC(.42, .04, 12), s < .5 ? '#e8e6e0' : '#6b4d34', 0, .72, 0); t(UC(.03, .72, 6), '#55595d', 0, .36, 0); const nS = 2 + (s * 3 | 0), sc = ['#f2f2ee', '#3b3f42', '#7d5a3c'][(s * 9 | 0) % 3];
     for (let k = 0; k < nS; k++) { const a = k / nS * TAU + .4; t(UB(.42, .05, .42), sc, Math.cos(a) * .78, .44, Math.sin(a) * .78, 0, -a, 0); t(UB(.05, .45, .42), sc, Math.cos(a) * .99, .68, Math.sin(a) * .99, 0, -a, 0); } }
-  const licht = [], draht = [], kegel = []; umgMoebelTeile(c, out, licht, draht, kegel);
+  const licht = [], draht = [], kegel = []; c.hs = []; umgMoebelTeile(c, out, licht, draht, kegel); if (c.hs.length) moebHaltNamen({ x0: c.x, z0: c.z }, c.hs, ms); c.hs = null;
   if (kegel.length) { const P = [], UV = [], I = []; for (const [x, y, z, r] of kegel) { const k = P.length / 3; P.push(x - r, y, z - r, x + r, y, z - r, x + r, y, z + r, x - r, y, z + r); UV.push(0, 0, 1, 0, 1, 1, 0, 1); I.push(k, k + 2, k + 1, k, k + 3, k + 2); }   // Lichtkegel mit UV (merge() hat keine)
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I); g.computeVertexNormals();
     const m = new THREE.Mesh(g, umgKegelMat); m.position.set(c.x, 0, c.z); m.renderOrder = 2; ms.push(m); }
@@ -314,7 +314,7 @@ function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.posi
 function umgAutoKante(q, y) { const R = regions.get(RK(Math.floor(q.x / REG), Math.floor(q.z / REG))); if (!R || !R.segs || q.R === R) return; q.R = R;     // Umriss als Kollisionskante (1,5 m hoch), je Region einmal
   const L = q.k === 'van' ? 2.75 : 2.3, W = q.k === 'van' ? 1.05 : .95, fx = Math.sin(q.a), fz = Math.cos(q.a), P = [[L, W], [L, -W], [-L, -W], [-L, W]].map(([l, w]) => [q.x + fx * l + fz * w, q.z + fz * l - fx * w]);
   for (let i = 0; i < 4; i++) regSeg(R, P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], y + 1.5); }
-function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgHeckeGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); } c.ms = null; }
+function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgHeckeGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; }
 let _umgT = 0;
 function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;
   for (const c of UMG.F.values()) { const d = Math.hypot(c.x - px, c.z - pz);

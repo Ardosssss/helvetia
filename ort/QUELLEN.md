@@ -1230,6 +1230,39 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Sportplätze und Schwimmbecken für die ganze Schweiz aus OpenStreetMap (22.12.2026)
+
+Bisher waren Sportplätze und Schwimmbecken ausserhalb von Beromünster nur flach im Luftbild zu sehen.
+
+- **Daten** (`pipeline/freizeit.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - **Sportplätze** (`leisure=pitch`, Flächen) als kleinstes umschliessendes Rechteck mit Längsachse:
+    - Fussball 4883, Tennis 3724, Allwetterplätze (`multi`) 2147, Basketball 1249, Beachvolleyball 805, Tischtennis 788, Volleyball 119.
+  - **Schwimmbecken** (`leisure=swimming_pool`, Flächen): 48 734 Umrisse, auf 0,15 m vereinfacht.
+    - Weggelassen: 161 in Innenräumen oder überdacht (`indoor`, `covered`, `location`, `building`).
+    - Weggelassen: 18 mit weniger als 3 oder mehr als 5000 m².
+    - Weggelassen: 53 im Umgebungsfeld Beromünster, wo die bisherigen Becken aus `ort/umgebung.json` gelten.
+  - Je Region eine Datei `freizeit/{ix}_{iz}.json`, zusammen 5,1 MB in 772 Dateien (211 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
+- **Im Spiel** (`src/freizeit.js`), je 200-m-Feld bis 170 m um die Figur (Handy 90 m):
+  - **Fussball:** Tore an beiden Stirnseiten, zur Platzmitte gedreht, mit Bodenrahmen und Netz. Die Grösse richtet sich nach der Platzlänge: ab 85 m 7,32 × 2,44 m, ab 45 m 5 × 2 m, sonst 3 × 2 m.
+  - **Allwetterplätze:** kleine Tore (3 × 2 m) an den Stirnseiten.
+  - **Tennis:** Netz quer über die Platzmitte, 0,914 m hoch. Umfasst eine Fläche mehrere Plätze, kommt je etwa 18 × 36 m ein Netz dazu.
+  - **Basketball:** Körbe (Ring auf 3,05 m) an beiden Stirnseiten.
+  - **Volleyball und Beachvolleyball:** Netz quer über die Mitte, Oberkante 2,43 m.
+  - **Tischtennis:** Betontisch in der Platzmitte.
+  - **Becken:** Wasserspiegel 0,1 m über dem Mittel der Randhöhen, Plattenrand 0,3 m breit. Am Hang reicht die Aussenkante bis unter den tiefsten Randpunkt, wie eine Terrasse. Wasserfarbe wie die Becken in Beromünster.
+  - Genähert sind Masse, Farben und die Lage der Geräte auf dem Platz. Keine Kollision.
+- **Sichtprüfung:**
+  - Ruswil: Fussballtore an beiden Stirnseiten des Platzes.
+  - Kriens: Tennisnetze quer über die Sandplätze.
+  - Buochs: Becken mit hellem Plattenrand neben einem Haus.
+- **Prüfung** (`pruefung_desktop_freizeit.json`, `pruefung_handy_freizeit.json`, `pruefung_handy_freizeit2.json`, `pruefung_handy_vergleich_alt.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,42 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,97 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Bildrate auf dem Handy:
+    - Der erste Lauf direkt nach einem Neustart des Containers ergab nur 5,2 Bilder/s, bei gleicher Zeichenlast (156 Aufrufe, 211 000 Dreiecke).
+    - Auf derselben Maschine ergab der Stand ohne die Ebene 6,7 Bilder/s und der Stand mit der Ebene im zweiten Lauf 6,8 Bilder/s. Das mittlere Bild dauerte beide Male 133 ms.
+    - Die Maschine nach dem Neustart ist langsamer als die vorherige, dort waren es 7,5 bis 8,6 Bilder/s.
+
 ## Strassenmöblierung für die ganze Schweiz aus OpenStreetMap (21.12.2026)
 
 Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
@@ -1417,7 +1450,7 @@ Bisher bekamen Windräder ohne Grössenangabe in OSM einen Rotor von 80 m. Ein W
 ## Leere Regionsdateien (21.12.2026)
 
 - Das Spiel fragt für jede geladene Region die Dateien der Ebenen `bahn/`, `leitung/`, `reben/` und `mauern/` ab. Regionen ohne Gleise, Leitungen, Reben oder Mauern hatten keine Datei; der Browser meldete dann einen 404-Fehler in der Konsole.
-- `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80, später moebel 47.
+- `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80, später moebel 47 und freizeit 211.
 
 ## Livegang 69 (21.12.2026)
 

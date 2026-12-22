@@ -244,7 +244,7 @@ function stream(px, pz, py) {
   updBahn(px, pz);
   updLeitung(px, pz);
   leitDreh();
-  updReben(px, pz); updMauern(px, pz); updMoebel(px, pz);
+  updReben(px, pz); updMauern(px, pz); updMoebel(px, pz); updFreizeit(px, pz);
   for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }

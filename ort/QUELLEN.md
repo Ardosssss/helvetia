@@ -1230,6 +1230,23 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnsignale und Prellböcke aus OpenStreetMap (22.12.2026)
+
+- **Daten** (`pipeline/bahn.py`, neues Feld `s` in `bahn/{ix}_{iz}.json`):
+  - Lichtsignale an den Gleisen: 4156 Haupt- bzw. kombinierte Signale (`railway:signal:main`/`combined`), 833 Vorsignale (nur `distant`), 159 Zwergsignale (`minor`).
+  - 2598 Prellböcke (`railway=buffer_stop`) an Gleisenden.
+  - Die Fahrtrichtung kommt aus dem Gleisverlauf am Knoten, bei `railway:signal:direction=backward` umgekehrt.
+  - Die Seite kommt aus `railway:signal:position`. Ohne Angabe steht das Signal links vom Gleis, weil links in OSM die häufigere Angabe ist (2742 gegenüber 1579).
+  - Weggelassen: Signale ohne Signalart (2579), reine Geschwindigkeitstafeln, Signale mit `direction=both` und Signale in Tunneln.
+- **Im Spiel** (`src/bahn.js`), mit den Gleisfeldern bis 420 m (Handy 260 m):
+  - Hauptsignal: Mast 4,8 m, schwarzer Schirm mit vier Lampen, das oberste grün leuchtend, darunter eine Bühne.
+  - Vorsignal: Mast 3,4 m mit kleinem Schirm. Zwergsignal: niedriger Kasten mit weissen Lampen.
+  - Die Signale stehen 2,4 m neben der Gleisachse (Zwergsignal 1,6 m) und zeigen zum Zug.
+  - Prellbock: Stahlrahmen mit rot-weissem Balken am Gleisende, zum Zug gedreht.
+  - Genähert sind Formen, Masse und das Signalbild (immer Fahrt frei).
+- **Sichtprüfung:** Im Kopfbahnhof Luzern stehen rot-weisse Prellböcke an den Gleisenden, an der Einfahrt Hauptsignale mit grünem Licht.
+- **Prüfung** (`pruefung_desktop_signale.json`, `pruefung_handy_signale.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 1,05 m, 6,9 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Sportplätze, Schwimmbecken und Stege für die ganze Schweiz aus OpenStreetMap (22.12.2026)
 
 Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromünster nur flach im Luftbild zu sehen.

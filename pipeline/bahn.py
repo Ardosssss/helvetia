@@ -6,6 +6,10 @@ Eintrag: [flags, spurweite_mm, x0, z0, x1, z1, ...], Koordinaten in Dezimetern r
 flags: 1 Bruecke, 2 Fahrleitung (electrified=contact_line), 4 Strassenbahn (im Strassenraum), 8 Nebengleis (service=yard/siding/spur/crossover),
        16 Standseilbahn, 32 Zahnstange (railway:rack), 64 Stadtbahn (light_rail), 128 Stein- bzw. Bogenbruecke (bridge:structure=arch oder
        material/bridge:material = stone/masonry; das Spiel zeichnet dann Steinpfeiler mit Boegen).
+Feld 's': Signale und Prellboecke [typ, x, z, fahrtrichtung_mrad, seite] (Dezimeter relativ zur Region). typ 1 Haupt- bzw. kombiniertes Signal
+(railway:signal:main/combined), 2 Vorsignal (nur distant), 3 Zwergsignal (minor), 5 Prellbock (railway=buffer_stop, Richtung zum Gleisende).
+Fahrtrichtung: Richtung des Gleises am Knoten, bei railway:signal:direction=backward umgekehrt; seite -1 links, 1 rechts (railway:signal:position,
+ohne Angabe links: in OSM die haeufigere Angabe). Signale ohne Signalart, mit direction=both und reine Geschwindigkeitstafeln fehlen.
 Spurweite: erste Zahl aus gauge, sonst 1435 (Normalspur) bzw. 1000 (narrow_gauge, Tram; die Schweizer Trams fahren auf Meterspur)."""
 import os, re, json, math, collections
 import osmium
@@ -14,9 +18,23 @@ OUT = os.path.join(ROOT, 'bahn'); os.makedirs(OUT, exist_ok=True)
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 ARTEN = {'rail', 'narrow_gauge', 'light_rail', 'tram', 'funicular'}
-reg = collections.defaultdict(list); st = collections.Counter()
+reg = collections.defaultdict(list); st = collections.Counter(); sig = {}; sigreg = collections.defaultdict(list); gesetzt = set()
+def sigtyp(t):
+    if t.get('railway') == 'buffer_stop': return 5, 1, 0
+    if t.get('railway') != 'signal': return None
+    d = t.get('railway:signal:direction'); dr = 1 if d == 'forward' else -1 if d == 'backward' else 0
+    if not dr: return None
+    sd = 1 if t.get('railway:signal:position') == 'right' else -1
+    if t.get('railway:signal:main') or t.get('railway:signal:combined'): return 1, dr, sd
+    if t.get('railway:signal:distant'): return 2, dr, sd
+    if t.get('railway:signal:minor'): return 3, dr, sd
+    return None
 fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('railway'))
 for o in fp:
+    if o.is_node():
+        q = sigtyp(o.tags)
+        if q: sig[o.id] = q
+        continue
     if not o.is_way(): continue
     t = o.tags; art = t.get('railway')
     if art not in ARTEN: continue
@@ -24,6 +42,18 @@ for o in fp:
     try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
     except Exception: st['ohne Koordinaten'] += 1; continue
     if len(P) < 2: continue
+    for i, n in enumerate(o.nodes):
+        q = sig.get(n.ref)
+        if not q or n.ref in gesetzt: continue
+        typ, dr, sd = q
+        if typ == 5:
+            if i not in (0, len(P) - 1): continue
+            a, b = (P[1], P[0]) if i == 0 else (P[-2], P[-1])                          # Richtung zum Gleisende
+        else:
+            a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]
+            if dr < 0: a, b = b, a
+        h = math.atan2(b[1] - a[1], b[0] - a[0]); x, z = P[i]; ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+        sigreg[(ix, iz)].append([typ, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(h * 1000), sd]); gesetzt.add(n.ref); st['Signal %d' % typ] += 1
     m = re.match(r'\s*(\d{3,4})', t.get('gauge') or '')
     spur = int(m.group(1)) if m else (1000 if art in ('narrow_gauge', 'tram') else 1435)
     fl = (1 if t.get('bridge') not in (None, 'no') else 0) | (2 if t.get('electrified') == 'contact_line' else 0) | (4 if art == 'tram' else 0) \
@@ -70,7 +100,7 @@ for o in fp:
             if g.geom_type == 'Polygon': ablegen(list(g.exterior.coords)[:-1], hoehe(t))
     except Exception: st['Bahnsteig fehlerhaft'] += 1
 n = 0
-for k in set(reg) | set(bst):
+for k in set(reg) | set(bst) | set(sigreg):
     ix, iz = k
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': reg.get(k, []), 'b': bst.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':')); n += 1
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': reg.get(k, []), 'b': bst.get(k, []), 's': sigreg.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':')); n += 1
 print(dict(st), n, 'Regionen')

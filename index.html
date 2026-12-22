@@ -1973,7 +1973,7 @@ function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); 
    Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden, mit Pfeilern (Stein- und Bogenbrücken mit Rundbögen). Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
-const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map() };   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
+const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map(), ZS: new Map() };   // ZS: Feld -> Signale und Prellböcke   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
 const bahnTex = canvasTex(64, 64, (g, w, h) => {                       // Schotter (Körnung) mit einer Betonschwelle je Bildhöhe (0,6 m); Schwelle über 76 % der Breite
   const r = mulberry(7); g.fillStyle = '#7d766c'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { const v = 85 + r() * 70 | 0; g.fillStyle = `rgb(${v + 6},${v},${v - 8})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
@@ -1984,6 +1984,18 @@ const bahnSchotterMat = new THREE.MeshLambertMaterial({ map: bahnTex, polygonOff
 const bahnStahlMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const bahnDrahtMat = new THREE.LineBasicMaterial({ color: 0x3a3c3e });
 const BAHN_FK = (cx, cz) => cx + ',' + cz;
+// Vorlagen für Signale und Prellböcke (Vorderseite +z, zum Zug), erst beim ersten Gebrauch gebaut; Formen und Farben genähert (Lichtsignale, oberes Licht grün)
+const bahnSigMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+let _bahnSigV = null;
+function bahnSigV() { if (_bahnSigV) return _bahnSigV; const V = {}, B = (w, h, d, x, y, z, c) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z)], L = (x, y, c) => [new THREE.CylinderGeometry(.09, .09, .04, 10), c, TM(x, y, .08, 1, 1, 1, Math.PI / 2, 0, 0)];
+  const mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };
+  const grau = '#7d8287', schwarz = '#1d1f21', aus = '#3a3a3a';
+  mk('haupt', [B(.16, 4.8, .16, 0, 2.4, -.1, grau), B(.7, 1.45, .1, 0, 4.45, 0, schwarz), L(0, 4.95, '#3ce070'), L(0, 4.6, aus), L(0, 4.25, aus), L(0, 3.9, aus), B(.9, .05, .5, 0, 3.6, -.1, grau)]);   // Hauptsignal mit Bühne
+  mk('vor', [B(.14, 3.4, .14, 0, 1.7, -.1, grau), B(.7, .7, .1, 0, 3.15, 0, schwarz), L(-.17, 3.3, '#3ce070'), L(.17, 3.0, aus), B(.6, .1, .03, 0, 2.6, .06, '#f2f2ee')]);   // Vorsignal
+  mk('zwerg', [B(.45, .65, .3, 0, .33, 0, schwarz), L(-.12, .52, '#e8e8e4'), L(.12, .52, '#e8e8e4'), L(0, .3, aus)]);   // Zwergsignal
+  const sb = []; for (let k = 0; k < 6; k++) sb.push(B(.4, .32, .14, -1 + k * .4, .8, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
+  mk('prellbock', [B(.18, 1.0, .18, -.75, .5, -.4, '#4a4d50'), B(.18, 1.0, .18, .75, .5, -.4, '#4a4d50'), B(.12, .12, 1.2, -.75, .3, -.9, '#4a4d50'), B(.12, .12, 1.2, .75, .3, -.9, '#4a4d50'), ...sb]);   // Prellbock: Stahlrahmen, rot-weisser Balken
+  return _bahnSigV = V; }
 function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
   for (const e of d.b || []) { const n = (e.length - 1) / 2; if (n < 3) continue;                  // Bahnsteige: Umriss, Höhe über Schienenoberkante
@@ -1993,6 +2005,8 @@ function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return
     const p = { h: e[0] / 100, R, n, xa, za, xb, zb, top: undefined };
     for (let gx = Math.floor(xa / 40); gx <= Math.floor(xb / 40); gx++) for (let gz = Math.floor(za / 40); gz <= Math.floor(zb / 40); gz++) { const k = GK(gx, gz); let a = BAHN.B.get(k); if (!a) BAHN.B.set(k, a = []); a.push(p); }
     const k = BAHN_FK(Math.floor(mx / BAHN_F), Math.floor(mz / BAHN_F)); let a = BAHN.ZB.get(k); if (!a) BAHN.ZB.set(k, a = []); a.push(p); neu.add(k); }
+  for (const e of d.s || []) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, sig = 's' + Math.round(x * 10) + ',' + Math.round(z * 10); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);   // Signale und Prellböcke
+    const k = BAHN_FK(Math.floor(x / BAHN_F), Math.floor(z / BAHN_F)); let a = BAHN.ZS.get(k); if (!a) BAHN.ZS.set(k, a = []); a.push([e[0], x, z, e[3] / 1000, e[4]]); neu.add(k); }
   for (const e of d.g || []) { const n = (e.length - 2) / 2; if (n < 2) continue;
     const sig = e[0] + ',' + n + ',' + Math.round(x0 * 10 + e[2]) + ',' + Math.round(z0 * 10 + e[3]) + ',' + Math.round(x0 * 10 + e[e.length - 2]) + ',' + Math.round(z0 * 10 + e[e.length - 1]);
     if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);                    // Gleise über eine Regionsgrenze stehen in beiden Dateien
@@ -2022,6 +2036,16 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
   const quad = (A, B, C, D4, col) => { tri(A, B, C, col); tri(A, C, D4, col); };
   const squad = (A, B, C, D4, ua, ub, va, vb) => { for (const [p, u, v] of [[A, ua, va], [B, ub, va], [C, ub, vb], [A, ua, va], [C, ub, vb], [D4, ua, vb]]) { SP.push(p[0] - ox, p[1], p[2] - oz); SU.push(u, v); } };
   const KOPF = new THREE.Color('#b8bbbd'), FLANKE = new THREE.Color('#6a4b3b'), MAST = new THREE.Color('#8e9296'), STRASSE = new THREE.Color('#5c5e60'), STEIN = new THREE.Color('#b5a78e');
+  if (c.sig && c.sig.length) { const V = bahnSigV(), SI = [];                                                                                // Signale neben dem Gleis, zum Zug gedreht; Prellbock am Gleisende
+    for (const [typ, x, z, h, sd] of c.sig) { const dx = Math.cos(h), dz = Math.sin(h), a = Math.atan2(-dx, -dz);
+      if (typ === 5) { const px = x - dx * .8, pz = z - dz * .8; SI.push(['prellbock', px, H(px, pz) + .25, pz, a]); continue; }
+      const o = typ === 3 ? 1.6 : 2.4, px = x - dz * o * sd, pz = z + dx * o * sd; SI.push([typ === 1 ? 'haupt' : typ === 2 ? 'vor' : 'zwerg', px, H(px, pz), pz, a]); }
+    let n = 0; for (const it of SI) n += V[it[0]][0].length; const Pp = new Float32Array(n), Nn = new Float32Array(n), Cc = new Float32Array(n); let o = 0;
+    for (const [k, x, y, z, a] of SI) { const [vp, vn, vc] = V[k], cs = Math.cos(a), sn = Math.sin(a), X = x - ox, Z = z - oz;
+      for (let i = 0; i < vp.length; i += 3, o += 3) { const px = vp[i], pz = vp[i + 2], nx = vn[i], nz = vn[i + 2]; Pp[o] = X + px * cs + pz * sn; Pp[o + 1] = y + vp[i + 1]; Pp[o + 2] = Z - px * sn + pz * cs;
+        Nn[o] = nx * cs + nz * sn; Nn[o + 1] = vn[i + 1]; Nn[o + 2] = -nx * sn + nz * cs; Cc[o] = vc[i]; Cc[o + 1] = vc[i + 1]; Cc[o + 2] = vc[i + 2]; } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(Pp, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); g.setAttribute('color', new THREE.BufferAttribute(Cc, 3));
+    const m = new THREE.Mesh(g, bahnSigMat); m.position.set(ox, 0, oz); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
   const L = c.segs; for (let q = 0; q < L.length; q += 2) { const w = L[q], i = L[q + 1], P = w.P;
     const ax = P[i * 2], az = P[i * 2 + 1], bx = P[i * 2 + 2], bz = P[i * 2 + 3], len = Math.hypot(bx - ax, bz - az); if (len < .05) continue;
     const tx = (bx - ax) / len, tz = (bz - az) / len, nx = -tz, nz = tx, g2 = w.spur / 2 + .035, Ls = w.spur + 1.1, Wt = Ls / .76, np = Math.max(1, Math.ceil(len / 3));
@@ -2088,10 +2112,10 @@ function updBahn(px, pz) { const now = performance.now(); if (now - _bahnT < 400
     BAHN.R.set(k, 'laden'); (typeof fetch === 'function' ? fetch('bahn/' + k + '.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => bahnRegion(a, b, d)); }
   for (const c of [...BAHN.F.values()]) if (Math.hypot(c.x - px, c.z - pz) > BAHN_SICHT + 180) bahnFrei(c);
   let neu = 0; const c0 = Math.floor((px - BAHN_SICHT) / BAHN_F), c1 = Math.floor((px + BAHN_SICHT) / BAHN_F), d0 = Math.floor((pz - BAHN_SICHT) / BAHN_F), d1 = Math.floor((pz + BAHN_SICHT) / BAHN_F);
-  for (let cx = c0; cx <= c1 && neu < 2; cx++) for (let cz = d0; cz <= d1 && neu < 2; cz++) { const k = BAHN_FK(cx, cz), segs = BAHN.Z.get(k) || [], bst = BAHN.ZB.get(k) || []; if ((!segs.length && !bst.length) || BAHN.F.has(k)) continue;
+  for (let cx = c0; cx <= c1 && neu < 2; cx++) for (let cz = d0; cz <= d1 && neu < 2; cz++) { const k = BAHN_FK(cx, cz), segs = BAHN.Z.get(k) || [], bst = BAHN.ZB.get(k) || [], sig = BAHN.ZS.get(k) || []; if ((!segs.length && !bst.length && !sig.length) || BAHN.F.has(k)) continue;
     const x = (cx + .5) * BAHN_F, z = (cz + .5) * BAHN_F; if (Math.hypot(x - px, z - pz) > BAHN_SICHT) continue;
     const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || R.state !== 'ready') continue;
-    const c = { k, x, z, x0: cx * BAHN_F, z0: cz * BAHN_F, segs, bst, ms: null }; BAHN.F.set(k, c); bahnZelle(c); neu++; } }
+    const c = { k, x, z, x0: cx * BAHN_F, z0: cz * BAHN_F, segs, bst, sig, ms: null }; BAHN.F.set(k, c); bahnZelle(c); neu++; } }
 /* ============================================================ Freileitungen und Seilbahnen (leitung/{ix}_{iz}.json, erzeugt von pipeline/leitungen.py aus OpenStreetMap, ODbL)
    Hochspannung: Gittermasten (vier Eckstiele, Kreuzverbände) oder Vollwandmasten, Traversen nach Bauart (Tonnen-, Donau-, Einebenen-, Vierebenenmast; je Leitung
    aus OSM, sonst Tonnenmast), Leiterseile und Erdseil; kleinere Leitungen: Holz-, Beton- oder Stahlmasten (ohne Angabe Holz) mit drei Leitern.

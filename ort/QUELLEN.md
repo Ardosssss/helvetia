@@ -1247,9 +1247,9 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Sichtprüfung:** Im Kopfbahnhof Luzern stehen rot-weisse Prellböcke an den Gleisenden, an der Einfahrt Hauptsignale mit grünem Licht.
 - **Prüfung** (`pruefung_desktop_signale.json`, `pruefung_handy_signale.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 1,05 m, 6,9 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
-## Sportplätze, Schwimmbecken und Stege für die ganze Schweiz aus OpenStreetMap (22.12.2026)
+## Sportplätze, Schwimmbecken, Stege und Friedhöfe für die ganze Schweiz aus OpenStreetMap (22.12.2026)
 
-Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromünster nur flach im Luftbild zu sehen.
+Bisher waren Sportplätze, Schwimmbecken, Bootsstege und Friedhöfe ausserhalb von Beromünster nur flach im Luftbild zu sehen.
 
 - **Daten** (`pipeline/freizeit.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
   - **Sportplätze** (`leisure=pitch`, Flächen) als kleinstes umschliessendes Rechteck mit Längsachse:
@@ -1258,7 +1258,7 @@ Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromüns
     - Weggelassen: 161 in Innenräumen oder überdacht (`indoor`, `covered`, `location`, `building`).
     - Weggelassen: 18 mit weniger als 3 oder mehr als 5000 m².
     - Weggelassen: 53 im Umgebungsfeld Beromünster, wo die bisherigen Becken aus `ort/umgebung.json` gelten.
-  - Je Region eine Datei `freizeit/{ix}_{iz}.json`, zusammen 5,5 MB in 772 Dateien (200 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
+  - Je Region eine Datei `freizeit/{ix}_{iz}.json`, zusammen 6,5 MB in 772 Dateien (183 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
 - **Im Spiel** (`src/freizeit.js`), je 200-m-Feld bis 170 m um die Figur (Handy 90 m):
   - **Fussball:** Tore an beiden Stirnseiten, zur Platzmitte gedreht, mit Bodenrahmen und Netz. Die Grösse richtet sich nach der Platzlänge: ab 85 m 7,32 × 2,44 m, ab 45 m 5 × 2 m, sonst 3 × 2 m.
   - **Allwetterplätze:** kleine Tore (3 × 2 m) an den Stirnseiten.
@@ -1273,11 +1273,18 @@ Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromüns
     - Gezählt wird auch die gezeichnete Seefläche. Sie ist zwischen den Uferpunkten aufgespannt und liegt am Ufer oft höher als der wahre Seespiegel. Ufernahe Stege liegen deshalb höher, am Bielersee bei Twann etwa 1,5 m über dem See. Sonst verschwand ihr landseitiger Teil unter der Wasserfläche.
     - Ohne Wasser an den Punkten liegt das Deck 0,7 m über dem tiefsten Gelände.
     - Die Figur kann auf den Stegen gehen (Bodenfunktion wie bei den Bahnsteigen).
+  - **Friedhöfe** (`landuse=cemetery`, `amenity=grave_yard`; 3216 Flächen ab 50 m², Umriss auf 0,5 m vereinfacht):
+    - Grabreihen im Abstand von 2,4 m entlang der längsten Kante der Fläche, je 1,1 m ein Grab: Grabstein (0,56 × 0,8 m, Höhe leicht wechselnd) und bepflanztes Beet.
+    - Etwa ein Viertel der Plätze bleibt leer. Frei bleiben 1 m am Rand, Wege und Strassen sowie alles unter Dächern und näher als 1,2 m an einer Hauswand (`objHaus` aus `src/objekte.js`).
+    - Eigene 50-m-Felder, deren Rand höchstens 90 m von der Figur entfernt ist. Auf dem Handy höchstens 35 m und nur Grabsteine ohne Beet.
+    - Je Grab 20 Dreiecke (Stein und Beet ohne Unterseite), auf dem Handy 10.
+    - Die Lage der einzelnen Gräber ist erfunden (Muster, genähert). OSM kennt die Friedhofsfläche, nicht die Gräber.
   - Genähert sind Masse, Farben und die Lage der Geräte auf dem Platz. Keine Kollision.
 - **Sichtprüfung:**
   - Zürich, Limmatquai: Holzsteg auf Pfählen entlang der Limmat. Im ersten Entwurf war das Deck fast schwarz, weil die Flächen falsch herum gewickelt waren und das beidseitige Material die Beleuchtung umdrehte. Das ist behoben, auch für den Beckenrand.
   - Bielersee: Die Figur steht auf dem Steg über dem See (Standhöhe 430,8 m, Seespiegel 429,4 m).
   - Ruswil: Fussballtore an beiden Stirnseiten des Platzes.
+  - Friedhöfe in Eschenbach und Bern-Bümpliz: Grabreihen mit Steinen und Beeten, Wege frei.
   - Kriens: Tennisnetze quer über die Sandplätze.
   - Buochs: Becken mit hellem Plattenrand neben einem Haus.
 - **Prüfung** (`pruefung_desktop_freizeit.json`, `pruefung_handy_freizeit.json`, `pruefung_handy_freizeit2.json`, `pruefung_handy_vergleich_alt.json`):
@@ -1287,6 +1294,15 @@ Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromüns
     - Der erste Lauf direkt nach einem Neustart des Containers ergab nur 5,2 Bilder/s, bei gleicher Zeichenlast (156 Aufrufe, 211 000 Dreiecke).
     - Auf derselben Maschine ergab der Stand ohne die Ebene 6,7 Bilder/s und der Stand mit der Ebene im zweiten Lauf 6,8 Bilder/s. Das mittlere Bild dauerte beide Male 133 ms.
     - Die Maschine nach dem Neustart ist langsamer als die vorherige, dort waren es 7,5 bis 8,6 Bilder/s.
+- **Aufwand der Friedhöfe** (Software-Grafik, gleiche Ansicht ohne und mit der Freizeit-Ebene, erster Entwurf mit 100-m-Feldern): Bern-Bümpliz 501 000 statt 442 000 Dreiecke, Eschenbach 453 000 statt 411 000, Zürich 941 000 statt 902 000. Die Zeichenaufrufe unterscheiden sich nur im Rauschen.
+- **Bildrate auf dem Handy** (Teststrecke Beromünster, 75 m neben dem Friedhof beim Stift; mittlere Bilddauer):
+  - Ohne Friedhöfe: 133 ms (zweimal gemessen, auch eine Variante, die die Friedhofsdaten nicht einliest).
+  - Erster Entwurf (100-m-Felder bis 50 m, drei Quader je Grab): 167 ms, zweimal.
+  - Weniger Dreiecke und kürzere Sicht, aber noch 100-m-Felder: 150 ms. Ein 100-m-Feld wird gebaut, sobald seine Mitte in Reichweite ist, und zeichnet dann Gräber bis weit über 100 m.
+  - Jetzt (50-m-Felder, Abstand zum Feldrand, Handy nur Grabsteine bis 35 m): 133 ms bei 326 gezeichneten Gräbern; der Aufbau der Felder dauerte zusammen 1,4 ms. Einzelne Läufe lagen bei 150 ms, das ist ein Schritt der Bildwiederholrate (16,7 ms).
+- **Prüfung** (`pruefung_desktop_friedhof_neu.json`, `pruefung_handy_friedhof_neu.json`; die Messreihe in `pruefung_handy_friedhof*.json`, `pruefung_handy_vergleich_alt2.json`, `pruefung_handy_variante_ohne_f.json`, `pruefung_handy_mess_fzg2.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,89 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,29 m, 6,6 Bilder/s, mittleres Bild 133 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit den Stegen** (`pruefung_desktop_stege.json`, `pruefung_desktop_stege2.json`, `pruefung_handy_stege.json`):
   - Handy: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,08 m, 6,8 Bilder/s. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
   - Desktop, erster Lauf: Fahrt 2 von 2, 0 Kollisionen, aber 4,70 m Abweichung, wieder an der langsamen Einmündung in den Fläcke (bei 1,3 Bildern/s).

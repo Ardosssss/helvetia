@@ -7,6 +7,8 @@ b: Schwimmbecken (leisure=swimming_pool, Flaechen; ohne indoor/covered/location=
    auf 0,15 m vereinfacht; Loecher weggelassen. Nicht im Umgebungsfeld Beromuenster (8.14-8.24 / 47.16-47.25), dort gilt ort/umgebung.json.
 s: Stege (man_made=pier, Wege): [art, breite_dm, x0, z0, x1, z1, ...]; art 1 Linie (Breite aus width, sonst 2 m, genaehert), 2 Flaeche (geschlossener
    Weg, Umriss), + 4 schwimmend (floating=yes). Auf 0,1 m vereinfacht. Das Spiel legt das Deck ueber den Wasserspiegel und macht es begehbar.
+f: Friedhoefe (landuse=cemetery, amenity=grave_yard, Flaechen) als Umriss [x0, z0, x1, z1, ...], auf 0,5 m vereinfacht, Loecher weggelassen.
+   Das Spiel legt darin Grabreihen an (genaehert).
 Koordinaten in Dezimetern relativ zur Region (ix*8000, iz*8000)."""
 import os, json, math, collections
 import osmium
@@ -17,11 +19,12 @@ wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 UMG = (wx(8.14), wx(8.24), wz(47.25), wz(47.16))
 SPORT = {'soccer': 1, 'tennis': 2, 'basketball': 3, 'beachvolleyball': 4, 'volleyball': 5, 'table_tennis': 6, 'multi': 7}
-reg = collections.defaultdict(lambda: {'p': [], 'b': [], 's': []}); st = collections.Counter()
+reg = collections.defaultdict(lambda: {'p': [], 'b': [], 's': [], 'f': []}); st = collections.Counter()
 class Hd(osmium.SimpleHandler):
     def area(self, a):
         t = a.tags; le = t.get('leisure')
-        if le not in ('pitch', 'swimming_pool'): return
+        if t.get('landuse') == 'cemetery' or t.get('amenity') == 'grave_yard': le = 'friedhof'
+        if le not in ('pitch', 'swimming_pool', 'friedhof'): return
         try: rings = [[(wx(n.lon), wz(n.lat)) for n in r] for r in a.outer_rings()]
         except Exception: return
         for R in rings:
@@ -30,6 +33,12 @@ class Hd(osmium.SimpleHandler):
             if not P.is_valid: P = P.buffer(0)
             if P.is_empty or P.geom_type != 'Polygon': continue
             c = P.centroid; ix, iz = math.floor(c.x / 8000), math.floor(c.y / 8000); x0, z0 = ix * 8000, iz * 8000
+            if le == 'friedhof':
+                if P.area < 50: continue
+                C = list(P.simplify(.5).exterior.coords)[:-1]
+                if len(C) < 3: continue
+                reg[(ix, iz)]['f'].append([v for x, z in C for v in (round((x - x0) * 10), round((z - z0) * 10))]); st['Friedhof'] += 1
+                continue
             if le == 'pitch':
                 s = SPORT.get((t.get('sport') or '').split(';')[0])
                 if not s or P.area < (2 if s == 6 else 20): continue

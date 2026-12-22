@@ -2,7 +2,7 @@
    Sportplätze (leisure=pitch) als Rechteck mit Längsachse: Fussballtore an den Stirnseiten (Grösse nach Platzlänge), Tennisnetze (je Platz von etwa 18 × 36 m eines),
    Basketballkörbe, Volleyballnetze, Tischtennistische, kleine Tore auf Allwetterplätzen. Schwimmbecken (leisure=swimming_pool) mit dem Umriss aus OSM:
    Wasserspiegel knapp über dem Gelände, Plattenrand (wie src/umgebung.js umgPool). Stege (man_made=pier): Holzdeck 0,7 m über dem Wasserspiegel (schwimmende 0,3 m)
-   mit Pfählen, begehbar (bodenHook). Friedhöfe (landuse=cemetery, amenity=grave_yard): Grabreihen, genähert. Masse und Farben genähert. Nur nahe der Figur; keine Kollision.
+   mit Pfählen, begehbar (bodenHook). Friedhöfe (landuse=cemetery, amenity=grave_yard): Grabreihen, genähert. Parkfelder (amenity=parking_space): Umrandung. Masse und Farben genähert. Nur nahe der Figur; keine Kollision.
    Im Umgebungsfeld Beromünster gelten für Becken weiter ort/umgebung.json. */
 const FZ_SICHT = coarse ? 90 : 170, FZ_F = 200;
 const FZ = { R: new Map(), Z: new Map(), F: new Map(), SG: new Map() };                          // SG: Stege je 40-m-Raster (begehbar)
@@ -22,6 +22,7 @@ const FZ_FK = (cx, cz) => cx + ',' + cz;
 function fzRegion(ix, iz, d) { FZ.R.set(ix + '_' + iz, true); if (!d) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set(), add = (x, z, e) => { const k = FZ_FK(Math.floor(x / FZ_F), Math.floor(z / FZ_F)); let a = FZ.Z.get(k); if (!a) FZ.Z.set(k, a = []); a.push(e); neu.add(k); };
   for (const p of d.p || []) { const x = x0 + p[1] / 10, z = z0 + p[2] / 10; add(x, z, { s: p[0], x, z, a: p[3] / 1000, L: p[4] / 10, W: p[5] / 10 }); }
+  for (const p of d.pp || []) { const x = x0 + p[1] / 10, z = z0 + p[2] / 10; add(x, z, { pp: p[0], x, z, a: p[3] / 1000, L: p[4] / 10, W: p[5] / 10 }); }   // Parkfelder
   for (const e of d.s || []) { const P = []; let xa = 1e9, za = 1e9, xb = -1e9, zb = -1e9;                                                   // Stege: Linie oder Fläche, Deck über dem Wasserspiegel
     for (let i = 2; i < e.length; i += 2) { const x = x0 + e[i] / 10, z = z0 + e[i + 1] / 10; P.push([x, z]); xa = Math.min(xa, x); xb = Math.max(xb, x); za = Math.min(za, z); zb = Math.max(zb, z); }
     const st = { steg: true, zu: (e[0] & 3) === 2, fl: !!(e[0] & 4), w: e[1] / 10, P, xa, xb, za, zb, y: null };
@@ -54,7 +55,17 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
   const sq = (A, B, C, D, n, col) => { for (const p of dreh(A, B, C, n) ? [A, C, B, A, D, C] : [A, B, C, A, C, D]) { SP.push(p[0] - c.x0, p[1], p[2] - c.z0); SN.push(n[0], n[1], n[2]); SC.push(col.r, col.g, col.b); } };
   const pfahl = (x, z, y0, y1) => { const r = .1; sq([x - r, y0, z + r], [x + r, y0, z + r], [x + r, y1, z + r], [x - r, y1, z + r], [0, 0, 1], PFAHL); sq([x + r, y0, z - r], [x - r, y0, z - r], [x - r, y1, z - r], [x + r, y1, z - r], [0, 0, -1], PFAHL);
     sq([x + r, y0, z + r], [x + r, y0, z - r], [x + r, y1, z - r], [x + r, y1, z + r], [1, 0, 0], PFAHL); sq([x - r, y0, z - r], [x - r, y0, z + r], [x - r, y1, z + r], [x - r, y1, z - r], [-1, 0, 0], PFAHL); };
+  const PL = [], PC = [], WEISS = new THREE.Color('#eceae4'), GELB = new THREE.Color('#e8c21c');                                                   // Parkfeld-Seitenlinien, 12 cm (genähert)
+  const linY = (x, z) => { const h = H(x, z), r = nearRoad(x, z, 9, 12, true); return r && r.d < r.rd.w / 2 + .3 ? h + .21 : h + .05; };   // auf dem Fahrbahnband bzw. dem Gelände
   for (const e of c.e) {
+    if (e.pp) { const RR = regions.get(RK(Math.floor(e.x / REG), Math.floor(e.z / REG))), hs = RR && objHaus(RR, e.x, e.z, 0); if (hs && hs.dach) continue;   // nicht unter Dächern
+      const ux = Math.cos(e.a), uz = Math.sin(e.a), vx = -uz, vz = ux, col = e.pp === 2 ? GELB : WEISS, hl = e.L / 2, hw = e.W / 2;   // ganze Umrandung, Linie mittig auf dem Feldrand
+      const E = [[-hl, -hw], [hl, -hw], [hl, hw], [-hl, hw]].map(([l, w]) => [e.x + ux * l + vx * w, e.z + uz * l + vz * w]);
+      for (let k = 0; k < 4; k++) { const [ax, az] = E[k], [bx, bz] = E[(k + 1) % 4], dl = Math.hypot(bx - ax, bz - az) || 1, wx = -(bz - az) / dl * .06, wz = (bx - ax) / dl * .06;
+        const ya = linY(ax, az), yb = linY(bx, bz), Q = [[ax - wx, ya, az - wz], [bx - wx, yb, bz - wz], [bx + wx, yb, bz + wz], [ax + wx, ya, az + wz]];
+        const up = ((Q[1][0] - Q[0][0]) * (Q[2][2] - Q[0][2]) - (Q[1][2] - Q[0][2]) * (Q[2][0] - Q[0][0])) < 0;   // Wicklung nach oben
+        for (const i of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { PL.push(Q[i][0] - c.x0, Q[i][1], Q[i][2] - c.z0); PC.push(col.r, col.g, col.b); } }
+      continue; }
     if (e.steg) { const y = fzStegY(e), yu = y - .25, col = tmp.copy(HOLZ).multiplyScalar(.9 + (e.xa * 7 + e.za * 3 & 15) / 75), P = e.P;   // Deck, Kanten, Pfähle (genähert: Holz)
       const fuss = (x, z) => { const w = waterLevel(x, z); return (w > -1e8 ? w : H(x, z)) - 1.2; };
       if (e.zu) { const tri = THREE.ShapeUtils.triangulateShape(P.map(([x, z]) => new THREE.Vector2(x, z)), []);
@@ -95,6 +106,8 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
         P[o] = X + px * cs + pz * sn; P[o + 1] = y + vp[i + 1]; P[o + 2] = Z - px * sn + pz * cs; N[o] = nx * cs + nz * sn; N[o + 1] = vn[i + 1]; N[o + 2] = -nx * sn + nz * cs; C[o] = vc[i]; C[o + 1] = vc[i + 1]; C[o + 2] = vc[i + 2]; } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3));
     const m = new THREE.Mesh(g, moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
+  if (PL.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(PL, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(PC, 3)); const nn = new Float32Array(PL.length); for (let i = 1; i < nn.length; i += 3) nn[i] = 1; g.setAttribute('normal', new THREE.BufferAttribute(nn, 3));
+    const m = new THREE.Mesh(g, fzLinieMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
   if (SP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(SN, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(SC, 3));
     const m = new THREE.Mesh(g, fzStegMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
   if (W.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(W, 3)); const nn = new Float32Array(W.length); for (let i = 1; i < nn.length; i += 3) nn[i] = 1; g.setAttribute('normal', new THREE.BufferAttribute(nn, 3));
@@ -103,6 +116,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
     const m = new THREE.Mesh(g, fzRandMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
 const fzRandMat = new THREE.MeshLambertMaterial({ color: 0xd9d5cc, side: THREE.DoubleSide });
+const fzLinieMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Parkfeldlinien
 const fzStegMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });                                                 // Stege: Holz, beidseitig (Unterseite vom Wasser aus sichtbar)                                                  // Beckenrand aus hellen Platten (wie umgPool)
 function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); }
 // Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche; Grabstein und bepflanztes Beet;

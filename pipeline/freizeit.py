@@ -7,6 +7,8 @@ b: Schwimmbecken (leisure=swimming_pool, Flaechen; ohne indoor/covered/location=
    auf 0,15 m vereinfacht; Loecher weggelassen. Nicht im Umgebungsfeld Beromuenster (8.14-8.24 / 47.16-47.25), dort gilt ort/umgebung.json.
 s: Stege (man_made=pier, Wege): [art, breite_dm, x0, z0, x1, z1, ...]; art 1 Linie (Breite aus width, sonst 2 m, genaehert), 2 Flaeche (geschlossener
    Weg, Umriss), + 4 schwimmend (floating=yes). Auf 0,1 m vereinfacht. Das Spiel legt das Deck ueber den Wasserspiegel und macht es begehbar.
+pp: Parkfelder (amenity=parking_space, Flaechen 5 bis 60 m2) als kleinstes umschliessendes Rechteck [art, cx, cz, winkel_mrad, laenge_dm, breite_dm];
+   art 1 normal, 2 Behindertenparkplatz (parking_space=disabled). Das Spiel zeichnet die Umrandung (genaehert: weiss bzw. gelb, 12 cm).
 f: Friedhoefe (landuse=cemetery, amenity=grave_yard, Flaechen) als Umriss [x0, z0, x1, z1, ...], auf 0,5 m vereinfacht, Loecher weggelassen.
    Das Spiel legt darin Grabreihen an (genaehert).
 Koordinaten in Dezimetern relativ zur Region (ix*8000, iz*8000)."""
@@ -19,12 +21,13 @@ wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 UMG = (wx(8.14), wx(8.24), wz(47.25), wz(47.16))
 SPORT = {'soccer': 1, 'tennis': 2, 'basketball': 3, 'beachvolleyball': 4, 'volleyball': 5, 'table_tennis': 6, 'multi': 7}
-reg = collections.defaultdict(lambda: {'p': [], 'b': [], 's': [], 'f': []}); st = collections.Counter()
+reg = collections.defaultdict(lambda: {'p': [], 'b': [], 's': [], 'f': [], 'pp': []}); st = collections.Counter()
 class Hd(osmium.SimpleHandler):
     def area(self, a):
         t = a.tags; le = t.get('leisure')
         if t.get('landuse') == 'cemetery' or t.get('amenity') == 'grave_yard': le = 'friedhof'
-        if le not in ('pitch', 'swimming_pool', 'friedhof'): return
+        if t.get('amenity') == 'parking_space' and t.get('location') not in ('underground', 'indoor', 'rooftop') and t.get('level') in (None, '0'): le = 'parkfeld'
+        if le not in ('pitch', 'swimming_pool', 'friedhof', 'parkfeld'): return
         try: rings = [[(wx(n.lon), wz(n.lat)) for n in r] for r in a.outer_rings()]
         except Exception: return
         for R in rings:
@@ -33,6 +36,12 @@ class Hd(osmium.SimpleHandler):
             if not P.is_valid: P = P.buffer(0)
             if P.is_empty or P.geom_type != 'Polygon': continue
             c = P.centroid; ix, iz = math.floor(c.x / 8000), math.floor(c.y / 8000); x0, z0 = ix * 8000, iz * 8000
+            if le == 'parkfeld':
+                if not 5 <= P.area <= 60: continue
+                Q = list(P.minimum_rotated_rectangle.exterior.coords)[:4]; e1 = (Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]); e2 = (Q[2][0] - Q[1][0], Q[2][1] - Q[1][1])
+                l1, l2 = math.hypot(*e1), math.hypot(*e2); e, L, W = (e1, l1, l2) if l1 >= l2 else (e2, l2, l1)
+                reg[(ix, iz)]['pp'].append([2 if t.get('parking_space') == 'disabled' else 1, round((c.x - x0) * 10), round((c.y - z0) * 10), round(math.atan2(e[1], e[0]) * 1000), round(L * 10), round(W * 10)]); st['Parkfeld'] += 1
+                continue
             if le == 'friedhof':
                 if P.area < 50: continue
                 C = list(P.simplify(.5).exterior.coords)[:-1]

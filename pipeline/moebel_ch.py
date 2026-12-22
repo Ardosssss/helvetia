@@ -13,7 +13,9 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      11 Sammelstelle (amenity=recycling mit recycling_type=container; a = Zahl der Sorten aus recycling:*=yes, hoechstens 6),
      12 Fussgaengerstreifen (highway=crossing bzw. crossing=* mit crossing:markings = zebra/yes/ladder..., crossing = zebra/marked oder
         crossing_ref = zebra; nicht bei crossing:markings = no). Das Spiel zeichnet die gelben Balken quer ueber die naechste Spielfahrbahn,
-     13 Lichtsignal (highway=traffic_signals). Das Spiel stellt je Zufahrt der Strassen am Knoten einen Ampelmast rechts vor die Kreuzung.
+     13 Lichtsignal (highway=traffic_signals). Das Spiel stellt je Zufahrt der Strassen am Knoten einen Ampelmast rechts vor die Kreuzung,
+     14 Bahnuebergang (railway=level_crossing) mit belegten Schranken oder Lichtern; a = Schranke (crossing:barrier) 1 half/yes, 2 double_half,
+        3 full, 0 keine; + 8 mit Licht (crossing:light=yes; bei Schranken immer). Ohne Angabe zu Schranke und Licht nicht uebernommen.
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -52,6 +54,9 @@ def typ(t):
     if am == 'post_box': return 9, 0
     if t.get('barrier') == 'bollard': return 10, 0
     if hw == 'traffic_signals': return 13, 0
+    if t.get('railway') == 'level_crossing':
+        b = {'half': 1, 'yes': 1, 'double_half': 2, 'full': 3}.get(t.get('crossing:barrier'), 0); li = t.get('crossing:light') == 'yes' or b > 0
+        return (14, b + (8 if li else 0)) if b or li else None
     if hw == 'crossing' or t.get('crossing'):
         mk = (t.get('crossing:markings') or '').lower()
         if mk in ('no', 'surface', 'pictograms', 'dashes', 'lines'): return None

@@ -1,6 +1,6 @@
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
-   Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
@@ -29,6 +29,11 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
   ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => mk('container' + i, [MB(1.4, 1.5, 1.5, 0, .75, 0, f), MB(1.42, .12, 1.52, 0, 1.56, 0, '#5c6064'), MB(.3, .06, .02, 0, 1.25, .76, '#222222')]));
   mk('ampel', [MC(.06, 3.2, 0, 1.6, 0, '#55595d'), MB(.34, .95, .22, 0, 2.75, .1, '#1d1f21'), MC(.1, .03, 0, 3.05, .22, '#5a1712', 10, Math.PI / 2), MC(.1, .03, 0, 2.75, .22, '#5a4a12', 10, Math.PI / 2),
     MC(.1, .03, 0, 2.45, .22, '#46e070', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: Rot und Gelb aus, Grün an (genähert)
+  const sb = []; for (let k = 0; k < 6; k++) sb.push(MB(.09, .5, .06, 0, .25 + k * .5, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
+  mk('schrankenarm', sb);                                                                                                                  // Schrankenbaum offen (senkrecht), 3 m, rot-weiss; Länge skaliert
+  mk('schranke', [MB(.3, 1.1, .3, 0, .55, 0, '#e8e8e4'), MB(.32, .08, .32, 0, 1.1, 0, '#c4232b')]);                                       // Antriebskasten
+  mk('blinklicht', [MC(.06, 2.4, 0, 1.2, 0, '#8e9398'), MB(.8, .32, .05, 0, 2.2, .04, '#1d1f21'), MC(.11, .04, -.22, 2.2, .08, '#b3261e', 10, Math.PI / 2), MC(.11, .04, .22, 2.2, .08, '#b3261e', 10, Math.PI / 2),
+    MB(.8, .12, .03, 0, 2.48, .04, '#f4f4f2')]);                                                                                                // Blinklicht mit zwei roten Lampen (genähert)
   return V; })();
 // alle Strassen bis Klasse maxCls im Umkreis r: je Strasse der nächste Punkt (wie nearRoad)
 function moebStrassen(x, z, maxCls, r) { const out = new Map(), c0 = Math.floor((x - r) / 40), c1 = Math.floor((x + r) / 40), d0 = Math.floor((z - r) / 40), d1 = Math.floor((z + r) / 40);
@@ -49,7 +54,7 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set();                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [];                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
@@ -61,6 +66,8 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set();         
         for (const vor of [1, -1]) { const sv = s.s - vor * zur; if (sv < 1 || sv > lang - 1 || (vor > 0 ? s.s : lang - s.s) < zur + 3) continue;
           const dx = s.tx * vor, dz = s.tz * vor, bx = s.x - dx * zur, bz = s.z - dz * zur; let [px, pz] = moebRand(bx - dz * o, bz + dx * o, 5, .5); const a = Math.atan2(-dx, -dz), key = Math.round(px / 4) + ',' + Math.round(pz / 4) + ',' + Math.round(a * 2);
           if (AMP.has(key)) continue; AMP.add(key); I.push(['ampel', px, H(px, pz), pz, a, 1]); } } continue; }
+    if (t === 14) { const s = nearRoad(x, z, 6, 8, true); if (!s) continue; let g = BUE.find(q => q.rd === s.rd && Math.abs(q.s0 - s.s) < 25 && Math.abs(q.s1 - s.s) < 25);   // Bahnübergang: Knoten derselben Strasse (je Gleis einer) zusammenfassen
+      if (!g) BUE.push(g = { rd: s.rd, s0: s.s, s1: s.s, b: 0, li: 0 }); g.s0 = Math.min(g.s0, s.s); g.s1 = Math.max(g.s1, s.s); g.b = Math.max(g.b, v & 7); g.li |= v & 8; continue; }
     if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
       if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz); }
@@ -80,6 +87,12 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set();         
     else if (t === 9) I.push(['post', x, y, z, zur(x, z, r), 1]);
     else if (t === 11) { const a = zur(x, z, r), n = Math.max(1, Math.min(6, v | 0)), ux = Math.cos(a), uz = -Math.sin(a);                         // Sammelstelle: Reihe von Containern
       for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 1.6, px = x + ux * o, pz = z + uz * o; I.push(['container' + k % 6, px, H(px, pz), pz, a, 1]); } } }
+  const tp = {};
+  for (const g of BUE) { const hw = g.rd.w / 2, lang = g.rd.cum[g.rd.n - 1];                                                                  // Schranken an den Aussenkanten: je Zufahrt rechts (Vollschranke auch links) 3,5 m vor dem äussersten Gleis
+    for (const [vor, sv] of [[1, g.s0 - 3.5], [-1, g.s1 + 3.5]]) { if (sv < 0 || sv > lang) continue; roadPos(g.rd, sv, tp); const dx = tp.tx * vor, dz = tp.tz * vor, a = Math.atan2(-dx, -dz);
+      for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
+        if (g.b) { I.push(['schranke', px, py, pz, a, 1]); I.push(['schrankenarm', px, py + 1.15, pz, a, (g.b === 1 ? hw * 2 : hw) / 3]); }
+        if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5; I.push(['blinklicht', qx, H(qx, qz), qz, a, 1]); } } } }
   const ms = [];
   for (const [list, mat] of [[I, moebMat], [L, umgLampMat]]) { if (!list.length) continue; let n = 0; for (const it of list) n += MOEB_V[it[0]][0].length;
     const P = new Float32Array(n), N = new Float32Array(n), C = new Float32Array(n); let o = 0;

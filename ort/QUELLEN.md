@@ -1234,7 +1234,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 
 Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
 
-- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 491 000 Punkte:
+- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 493 000 Punkte:
 
   | Objekt | OSM | Anzahl |
   |---|---|---|
@@ -1248,8 +1248,9 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   | Poller | `barrier=bollard` | 10 568 |
   | Briefkästen | `amenity=post_box` | 8 415 |
   | Sammelstellen | `amenity=recycling` mit `recycling_type=container`; Zahl der Container nach den Sorten `recycling:*` | 6 311 |
-  | Fussgängerstreifen | `highway=crossing` bzw. `crossing=*` mit `crossing:markings` = `zebra`/`yes`/`ladder…`, `crossing` = `zebra`/`marked` oder `crossing_ref=zebra` | 57 661 |
+  | Fussgängerstreifen | `highway=crossing` bzw. `crossing=*` mit `crossing:markings` = `zebra`/`yes`/`ladder…`, `crossing` = `zebra`/`marked` oder `crossing_ref=zebra` | 57 659 |
   | Lichtsignale | `highway=traffic_signals` | 9 339 |
+  | Bahnübergänge mit belegter Schranke oder Licht | `railway=level_crossing` mit `crossing:barrier` = `full`/`double_half`/`half`/`yes` oder `crossing:light=yes` | 2 396 |
 
   - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
   - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
@@ -1264,6 +1265,11 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
     - Der Mast steht rechts der Fahrtrichtung vor der Kreuzung, hinter der halben Breite der breitesten Strasse plus 1,5 m, und ist zum Verkehr gedreht.
     - Benachbarte Knoten derselben Kreuzung ergeben keine doppelten Masten.
     - Genähert: Grün leuchtet immer, Rot und Gelb sind aus. Ob ein Signal nur für eine Fahrtrichtung gilt (`traffic_signals:direction`), ist nicht berücksichtigt.
+  - Bahnübergänge, nur wo OSM Schranken oder Licht belegt (2396 von 6858):
+    - Alle Übergangsknoten derselben Strasse innerhalb von 25 m gelten als ein Übergang. Über mehrere Gleise führt OSM je Gleis einen Knoten; die Schranken stehen nur an den Aussenkanten.
+    - Je Zufahrt 3,5 m vor dem äussersten Gleis ein Antrieb mit offenem, rot-weissem Schrankenbaum rechts, bei Vollschranken auch links. Halbschranken reichen über die ganze, Doppelhalbschranken über die halbe Fahrbahn.
+    - Dazu ein Blinklicht mit zwei roten Lampen.
+    - Genähert sind Form, Masse und das Blinklicht; die Schranken stehen immer offen.
   - Liegt ein Punkt in OSM auf der Spielfahrbahn, rückt er an deren Rand. Poller auf befahrbarer Spielfahrbahn fehlen.
   - Keine Kollision.
 - **Aufwand** (Software-Grafik, gleiche Ansicht ohne und mit der Ebene, Bern-Kalcheggweg, Zürich, Bern-Kornhausbrücke): Zeichenaufrufe und Dreiecke unterscheiden sich nur im Rauschen zwischen zwei Läufen.
@@ -1274,9 +1280,11 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Bei Bern steht an der Belpstrasse ein Signal «Kein Vortritt» rechts der Fahrbahn vor der Einmündung.
   - Zürich, Witikonerstrasse: gelbe Fussgängerstreifen quer über die Fahrbahn. Im ersten Entwurf waren die Balken unsichtbar, weil die Dreiecke nach unten zeigten; das ist behoben.
   - Zürich, Witikonerstrasse: Ampelmasten an den Zufahrten der Kreuzung, rechts vor dem Fussgängerstreifen. Bern, Postgasse: Ampeln an der Einmündung.
+  - Adelwil: Vollschranke über mehrere Gleise mit vier Antrieben an den Aussenkanten (im ersten Entwurf je Gleis doppelt). Zetzwil: Halbschranken mit Blinklicht an beiden Zufahrten.
 - **Prüfung ohne Fussgängerstreifen** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Fussgängerstreifen** (`pruefung_desktop_zebra.json`, `pruefung_handy_zebra.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,41 m, 7,7 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Ampeln** (`pruefung_desktop_ampel.json`, `pruefung_handy_ampel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,76 m. Handy Fahrt 2 von 2, Abweichung 1,31 m, 8,6 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung mit Bahnübergängen** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,71 m. Handy Fahrt 2 von 2, Abweichung 1,30 m, 8,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 

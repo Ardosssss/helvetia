@@ -171,3 +171,6 @@ print(dict(st), len(reg), 'Regionen')
 print('Laenge km je Art:', {a: round(v / 1000) for a, v in sorted(laenge.items())})
 print('mit Hoehe aus OSM (Linien):', dict(sorted(mit_h.items())))
 print('Standardhoehe je Art:', DEF)
+# leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Eintraege)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

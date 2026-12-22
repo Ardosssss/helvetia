@@ -2,7 +2,7 @@
 
 Das Spiel fragt fuer jede geladene Spielregion die Datei {ix}_{iz}.json der Ebene ab. Fehlt sie (Region ohne Gleise, Leitungen, Reben
 oder Mauern), meldet der Browser einen 404-Fehler in der Konsole. Dieses Skript legt fuer jede Spielregion aus w/index.json (R2) ohne
-Datei eine leere an. Nach jedem Lauf von bahn.py, leitungen.py, reben.py, mauern_ch.py, moebel_ch.py oder freizeit.py erneut ausfuehren.
+Datei eine leere an. Nach jedem Lauf von bahn.py, leitungen.py oder reben.py erneut ausfuehren (mauern_ch.py, moebel_ch.py und freizeit.py rufen es am Ende selbst auf).
 Aufruf: python3 leere_regionen.py [pfad/zu/index.json]   (ohne Pfad: von R2 geladen)"""
 import os, sys, json, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')

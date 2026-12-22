@@ -88,3 +88,6 @@ for f in os.listdir(OUT):
 for (ix, iz), d in reg.items():
     json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', **d}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
 print(dict(sorted(st.items())), len(reg), 'Regionen')
+# leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Eintraege)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

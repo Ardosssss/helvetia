@@ -1765,6 +1765,10 @@ Bisher bekamen Windräder ohne Grössenangabe in OSM einen Rotor von 80 m. Ein W
 
 - Das Spiel fragt für jede geladene Region die Dateien der Ebenen `bahn/`, `leitung/`, `reben/` und `mauern/` ab. Regionen ohne Gleise, Leitungen, Reben oder Mauern hatten keine Datei; der Browser meldete dann einen 404-Fehler in der Konsole.
 - `pipeline/leere_regionen.py` legt für jede der 772 Spielregionen aus `w/index.json` eine leere Datei an, wo keine ist: bahn 302, leitung 110, reben 493, mauern 80, später moebel 47 und freizeit 211.
+- Nachtrag 22.12.2026: `mauern_ch.py`, `moebel_ch.py` und `freizeit.py` löschen vor dem Schreiben alle Dateien ihrer Ebene. Sie rufen jetzt am Ende selbst `leere_regionen.py` auf.
+  - Anlass war der Zwischenstand a25d8ad: Nach einem Lauf von `moebel_ch.py` fehlten dort 47 leere Möbel-Dateien.
+  - Behoben in f2b31e6. Dieser Stand war nie live.
+  - Die leeren Möbel-Dateien enthalten jetzt `m`, `o`, `t`, `hn` und `v`.
 
 ## Livegang 69 (21.12.2026)
 

@@ -1330,7 +1330,7 @@ Bisher waren Sportplätze, Schwimmbecken, Bootsstege und Friedhöfe ausserhalb v
 
 Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
 
-- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 502 000 Punkte:
+- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 532 000 Punkte:
 
   | Objekt | OSM | Anzahl |
   |---|---|---|
@@ -1348,6 +1348,11 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   | Lichtsignale | `highway=traffic_signals` | 9 339 |
   | Bahnübergänge mit belegter Schranke oder Licht | `railway=level_crossing` mit `crossing:barrier` = `full`/`double_half`/`half`/`yes` oder `crossing:light=yes` | 2 396 |
   | Spielgeräte | `playground` = `swing`, `basketswing`, `slide`, `sandpit`, `structure`, `playhouse`, `springy`, `seesaw`, `climbingframe`, `roundabout`, `basketrotator`, `climbingwall` (Punkte; Linien und Flächen am Schwerpunkt) | 8 343 |
+  | Veloabstellplätze | `amenity=bicycle_parking` im Freien (ohne `shed`, `building`, `underground`, `floor`, überdacht); Zahl der Bügel aus `capacity` | 6 972 |
+  | Robidog | `amenity=vending_machine` + `vending=excrement_bags` | 12 423 |
+  | Parkuhren, Billettautomaten | `vending=parking_tickets` bzw. `public_transport_tickets` | 3 036 und 2 709 |
+  | andere Automaten | `vending` = `drinks`, `food`, `sweets`, `coffee`, `snacks`, `newspapers`, `cigarettes` (im Freien) | 1 481 |
+  | Ladestationen | `amenity=charging_station` | 3 540 |
 
   - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
   - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
@@ -1367,6 +1372,8 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
     - Je Zufahrt 3,5 m vor dem äussersten Gleis ein Antrieb mit offenem, rot-weissem Schrankenbaum rechts, bei Vollschranken auch links. Halbschranken reichen über die ganze, Doppelhalbschranken über die halbe Fahrbahn.
     - Dazu ein Blinklicht mit zwei roten Lampen.
     - Genähert sind Form, Masse und das Blinklicht; die Schranken stehen immer offen.
+  - Veloständer: eine Reihe Stahlbügel, je zwei Plätze ein Bügel (2 bis 12, ohne Angabe 4), entlang der Strasse.
+  - Robidog: grüner Pfosten mit Säcklispender und Behälter. Parkuhr: grauer Pfeiler mit Anzeige. Billettautomat: hellgrauer Kasten mit blauer Front. Andere Automaten: roter Kasten. Ladestation: weisse Säule mit grünem Band. Formen und Farben genähert, alle zur Strasse gedreht.
   - Spielgeräte: die Modelle der Spielplätze von Beromünster (Schaukel, Rutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft) in zwei Farbvarianten. Linien und Flächen sind nach ihrer längsten Kante gedreht, Punkte zufällig. Die Geräte rücken von Wegen weg. Nicht im Umgebungsfeld Beromünster, das eigene Spielplätze hat.
   - Liegt ein Punkt in OSM auf der Spielfahrbahn, rückt er an deren Rand. Poller auf befahrbarer Spielfahrbahn fehlen.
   - Keine Kollision.
@@ -1381,12 +1388,14 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Adelwil: Vollschranke über mehrere Gleise mit vier Antrieben an den Aussenkanten (im ersten Entwurf je Gleis doppelt). Zetzwil: Halbschranken mit Blinklicht an beiden Zufahrten.
   - Bern: Spielplatz mit Spielturm, Rutsche und Schaukel.
   - Bern, nachts um 22 Uhr: Lampenköpfe leuchten, darunter liegen Lichtkegel auf dem Platz.
+  - Zürich: Veloständer an der Strasse, Robidog neben einer Bank, Billettautomat auf dem Perron Stadelhofen.
 - **Prüfung ohne Fussgängerstreifen** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Fussgängerstreifen** (`pruefung_desktop_zebra.json`, `pruefung_handy_zebra.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,41 m, 7,7 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Ampeln** (`pruefung_desktop_ampel.json`, `pruefung_handy_ampel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,76 m. Handy Fahrt 2 von 2, Abweichung 1,31 m, 8,6 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Bahnübergängen** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,71 m. Handy Fahrt 2 von 2, Abweichung 1,30 m, 8,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Spielgeräten** (`pruefung_desktop_spiel.json`, `pruefung_handy_spiel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,39 m. Handy Fahrt 2 von 2, Abweichung 0,86 m, 7,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Lichtkegeln** (`pruefung_desktop_kegel.json`, `pruefung_handy_kegel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,68 m. Handy Fahrt 2 von 2, Abweichung 0,94 m, 6,8 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung mit Veloständern, Robidog, Automaten und Ladestationen** (`pruefung_desktop_automaten.json`, `pruefung_handy_automaten.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 8,3 Bilder/s (nach einem Neustart des Containers). Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 

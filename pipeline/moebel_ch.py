@@ -18,7 +18,10 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
         3 full, 0 keine; + 8 mit Licht (crossing:light=yes; bei Schranken immer). Ohne Angabe zu Schranke und Licht nicht uebernommen,
      15 Spielgeraet (playground=*, Punkte; Linien und Flaechen am Schwerpunkt, Richtung der laengsten Kante); a = Geraet + 32 x (Richtung in Grad + 1,
         0 = unbekannt). Geraet: 1 Schaukel (swing, basketswing), 2 Rutsche, 3 Sandkasten, 4 Spielturm (structure, playhouse), 5 Federtier,
-        6 Wippe, 7 Klettergeruest, 8 Karussell (roundabout, basketrotator), 9 Kletterlandschaft (climbingwall). Nicht im Umgebungsfeld Beromuenster.
+        6 Wippe, 7 Klettergeruest, 8 Karussell (roundabout, basketrotator), 9 Kletterlandschaft (climbingwall). Nicht im Umgebungsfeld Beromuenster,
+     16 Veloabstellplatz (amenity=bicycle_parking, ohne shed/building/underground; a = Plaetze aus capacity, 0 = unbekannt),
+     17 Robidog (vending_machine, vending=excrement_bags), 18 Parkuhr (parking_tickets), 19 Billettautomat (public_transport_tickets),
+     20 anderer Automat (drinks, food, sweets, coffee, snacks, newspapers, cigarettes), 21 Ladestation (amenity=charging_station).
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -55,6 +58,14 @@ def typ(t):
     if hw == 'stop': return 7, 0
     if am == 'waste_basket': return 8, 0
     if am == 'post_box': return 9, 0
+    if am == 'bicycle_parking':
+        if t.get('bicycle_parking') in ('shed', 'building', 'underground', 'floor') or t.get('covered') == 'yes' or t.get('location') in ('underground', 'indoor'): return None
+        c = zahl(t.get('capacity'), 1, 200); return 16, int(c) if c else 0
+    if am == 'vending_machine':
+        v = (t.get('vending') or '').split(';')[0]
+        if t.get('indoor') == 'yes' or t.get('level') not in (None, '0'): return None
+        return {'excrement_bags': (17, 0), 'parking_tickets': (18, 0), 'public_transport_tickets': (19, 0)}.get(v) or ((20, 0) if v in ('drinks', 'food', 'sweets', 'coffee', 'snacks', 'newspapers', 'cigarettes') else None)
+    if am == 'charging_station': return 21, 0
     if t.get('barrier') == 'bollard': return 10, 0
     if hw == 'traffic_signals': return 13, 0
     if t.get('railway') == 'level_crossing':

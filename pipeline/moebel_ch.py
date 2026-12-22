@@ -21,7 +21,9 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
         6 Wippe, 7 Klettergeruest, 8 Karussell (roundabout, basketrotator), 9 Kletterlandschaft (climbingwall). Nicht im Umgebungsfeld Beromuenster,
      16 Veloabstellplatz (amenity=bicycle_parking, ohne shed/building/underground; a = Plaetze aus capacity, 0 = unbekannt),
      17 Robidog (vending_machine, vending=excrement_bags), 18 Parkuhr (parking_tickets), 19 Billettautomat (public_transport_tickets),
-     20 anderer Automat (drinks, food, sweets, coffee, snacks, newspapers, cigarettes), 21 Ladestation (amenity=charging_station).
+     20 anderer Automat (drinks, food, sweets, coffee, snacks, newspapers, cigarettes), 21 Ladestation (amenity=charging_station),
+     22 Picknicktisch (leisure=picnic_table; nicht im Umgebungsfeld Beromuenster), 23 Feuer- bzw. Grillstelle (leisure=firepit, amenity=bbq),
+     24 Informationstafel (information=board), 25 Hochsitz (amenity=hunting_stand), 26 Abfallsammelstelle (amenity=waste_disposal).
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -66,6 +68,11 @@ def typ(t):
         if t.get('indoor') == 'yes' or t.get('level') not in (None, '0'): return None
         return {'excrement_bags': (17, 0), 'parking_tickets': (18, 0), 'public_transport_tickets': (19, 0)}.get(v) or ((20, 0) if v in ('drinks', 'food', 'sweets', 'coffee', 'snacks', 'newspapers', 'cigarettes') else None)
     if am == 'charging_station': return 21, 0
+    if t.get('leisure') == 'picnic_table': return 22, 0
+    if t.get('leisure') == 'firepit' or am == 'bbq': return 23, 0
+    if t.get('information') == 'board' and t.get('indoor') != 'yes': return 24, 0
+    if am == 'hunting_stand': return 25, 0
+    if am == 'waste_disposal': return 26, 0
     if t.get('barrier') == 'bollard': return 10, 0
     if hw == 'traffic_signals': return 13, 0
     if t.get('railway') == 'level_crossing':
@@ -86,7 +93,7 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     r = typ(t)
     if not r: continue
     k, a = r; x, z = wx(o.location.lon), wz(o.location.lat)
-    if k in (1, 3, 5, 6, 7, 8, 9) and inbox(MOEB, x, z) or k == 2 and inbox(UMG, x, z): st['Beromuenster'] += 1; continue
+    if k in (1, 3, 5, 6, 7, 8, 9) and inbox(MOEB, x, z) or k in (2, 22) and inbox(UMG, x, z): st['Beromuenster'] += 1; continue
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     reg[(ix, iz)].append([k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]); st[k] += 1
 GER = {'swing': 1, 'basketswing': 1, 'slide': 2, 'sandpit': 3, 'structure': 4, 'playhouse': 4, 'springy': 5, 'seesaw': 6, 'climbingframe': 7, 'roundabout': 8, 'basketrotator': 8, 'climbingwall': 9}

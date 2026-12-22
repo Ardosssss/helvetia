@@ -1,7 +1,7 @@
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
@@ -35,6 +35,12 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
   mk('billett', [MB(.75, 1.8, .45, 0, .9, 0, '#d7d9db'), MB(.6, .5, .02, 0, 1.35, .23, '#2f4f7a'), MB(.32, .24, .02, 0, 1.4, .245, '#1d1f21'), MB(.75, .06, .5, 0, 1.83, 0, '#8e9398')]);   // Billettautomat (genähert)
   mk('automat', [MB(.9, 1.85, .8, 0, .92, 0, '#b8352b'), MB(.6, 1.1, .02, -.08, 1.1, .41, '#e8e6e0'), MB(.12, .3, .02, .33, 1.2, .41, '#1d1f21')]);
   mk('lade', [MB(.45, 1.4, .3, 0, .7, 0, '#ececea'), MB(.47, .1, .32, 0, 1.0, 0, '#3f9a4e'), MB(.2, .14, .02, 0, 1.2, .16, '#1d1f21'), MB(.08, .3, .08, .25, .8, .05, '#2b2d2f')]);   // Ladestation
+  { const p = []; umgBank(p, 0, 0, 0, 0, true); mk('picknick', p); } { const p = []; umgGeraet(p, 'feuerstelle', 0, 0, 0, 0, 1); mk('feuer', p); }   // wie in Beromünster
+  mk('infotafel', [MB(.1, 2.0, .1, -.6, 1.0, 0, '#6d5c49'), MB(.1, 2.0, .1, .6, 1.0, 0, '#6d5c49'), MB(1.25, .85, .06, 0, 1.35, .02, '#5c4a36'), MB(1.1, .7, .02, 0, 1.35, .06, '#e6e2d6'), MB(1.5, .05, .4, 0, 2.02, 0, '#5c4a36', -.25)]);   // Holztafel mit Dach
+  mk('hochsitz', [MB(.14, 4.2, .14, -.6, 2.1, -.6, '#6d5c49'), MB(.14, 4.2, .14, .6, 2.1, -.6, '#6d5c49'), MB(.14, 4.4, .14, -.6, 2.1, .9, '#6d5c49', -.18), MB(.14, 4.4, .14, .6, 2.1, .9, '#6d5c49', -.18),
+    MB(1.5, .08, 1.5, 0, 3.4, -.3, '#7d6446'), MB(1.5, .9, .05, 0, 3.85, .45, '#7d6446'), MB(1.5, .9, .05, 0, 3.85, -1.05, '#7d6446'), MB(.05, .9, 1.5, -.75, 3.85, -.3, '#7d6446'), MB(.05, .9, 1.5, .75, 3.85, -.3, '#7d6446'), MB(1.8, .06, 1.9, 0, 4.7, -.3, '#5c4a36', .12)]
+    .concat(Array.from({ length: 7 }, (_, k) => MB(.7, .05, .08, 0, .45 + k * .45, 1.0 - k * .08, '#7d6446'))));   // Hochsitz: Leiter, Kanzel mit Dach
+  mk('sammelcontainer', [MB(1.5, 1.3, 1.2, 0, .65, 0, '#3a3e42'), MB(1.55, .08, 1.25, 0, 1.33, 0, '#2b2d2f'), MB(.5, .3, .04, 0, 1.0, .61, '#5c6064')]);
   mk('ampel', [MC(.06, 3.2, 0, 1.6, 0, '#55595d'), MB(.34, .95, .22, 0, 2.75, .1, '#1d1f21'), MC(.1, .03, 0, 3.05, .22, '#5a1712', 10, Math.PI / 2), MC(.1, .03, 0, 2.75, .22, '#5a4a12', 10, Math.PI / 2),
     MC(.1, .03, 0, 2.45, .22, '#46e070', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: Rot und Gelb aus, Grün an (genähert)
   const sb = []; for (let k = 0; k < 6; k++) sb.push(MB(.09, .5, .06, 0, .25 + k * .5, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
@@ -76,6 +82,8 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
           if (AMP.has(key)) continue; AMP.add(key); I.push(['ampel', px, H(px, pz), pz, a, 1]); } } continue; }
     if (t === 14) { const s = nearRoad(x, z, 6, 8, true); if (!s) continue; let g = BUE.find(q => q.rd === s.rd && Math.abs(q.s0 - s.s) < 25 && Math.abs(q.s1 - s.s) < 25);   // Bahnübergang: Knoten derselben Strasse (je Gleis einer) zusammenfassen
       if (!g) BUE.push(g = { rd: s.rd, s0: s.s, s1: s.s, b: 0, li: 0 }); g.s0 = Math.min(g.s0, s.s); g.s1 = Math.max(g.s1, s.s); g.b = Math.max(g.b, v & 7); g.li |= v & 8; continue; }
+    if (t >= 22 && t <= 26) { let r; [x, z, r] = moebRand(x, z, 7, t === 25 ? 1.5 : .8); const nah = r && r.d < 20 ? r : null, a = t === 22 || t === 23 || t === 25 ? h2(Math.round(x * 3), Math.round(z * 3)) * TAU : zur(x, z, nah);
+      I.push([['picknick', 'feuer', 'infotafel', 'hochsitz', 'sammelcontainer'][t - 22], x, H(x, z), z, a, 1]); continue; }   // Tische, Feuerstellen, Hochsitze frei gedreht; Tafeln und Container zur Strasse
     if (t >= 16 && t <= 21) { let r; [x, z, r] = moebRand(x, z, 6, .6); const a = zur(x, z, r && r.d < 20 ? r : nearRoad(x, z, 6, 20, true)), y = H(x, z);   // Velos, Automaten, Ladestation: zur Strasse
       if (t === 16) { const n = Math.max(2, Math.min(12, v ? Math.ceil(v / 2) : 4)), ux = Math.cos(a), uz = -Math.sin(a);            // Bügel in einer Reihe, je zwei Plätze
         for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * .9, px = x + ux * o, pz = z + uz * o; I.push(['velobuegel', px, H(px, pz), pz, a + Math.PI / 2, 1]); } }

@@ -24,6 +24,9 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      20 anderer Automat (drinks, food, sweets, coffee, snacks, newspapers, cigarettes), 21 Ladestation (amenity=charging_station),
      22 Picknicktisch (leisure=picnic_table; nicht im Umgebungsfeld Beromuenster), 23 Feuer- bzw. Grillstelle (leisure=firepit, amenity=bbq),
      24 Informationstafel (information=board), 25 Hochsitz (amenity=hunting_stand), 26 Abfallsammelstelle (amenity=waste_disposal).
+Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
+     (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
+     blau = Hauptstrasse (trunk, primary oder secondary mit Nummer), sonst weiss (genaehert). Zweite Zeile: Gemeindezusatz (Gde ..., Commune de ...) oder Zusatz in Klammern.
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -86,7 +89,7 @@ def typ(t):
     if am == 'recycling' and t.get('recycling_type') == 'container':
         return 11, max(1, min(6, sum(1 for k, v in t if k.startswith('recycling:') and v == 'yes')))
     return None
-reg = collections.defaultdict(list); st = collections.Counter()
+reg = collections.defaultdict(list); ort = collections.defaultdict(list); st = collections.Counter()
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE):
     t = o.tags
     if not t: continue
@@ -112,8 +115,84 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     if inbox(UMG, x, z): st['Beromuenster'] += 1; continue
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     reg[(ix, iz)].append([15, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), g + 32 * ang]); st[15] += 1
+# Ortstafeln (traffic_sign=city_limit, mit name): Strasse unter der Tafel, Fahrtrichtung des einfahrenden Verkehrs zum gleichnamigen Ortskern
+ORT, PLACE, PL = {}, collections.defaultdict(list), []
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place')):
+    t = o.tags; x, z = wx(o.location.lon), wz(o.location.lat)
+    if 'city_limit' in (t.get('traffic_sign') or ''):
+        if t.get('name'): ORT[o.id] = {'x': x, 'z': z, 'name': t.get('name').strip(), 'dir': (t.get('traffic_sign:direction') or t.get('direction') or '').lower()}
+        else: st['Ortstafel ohne Namen'] += 1
+    p = t.get('place')
+    if t.get('name') and p in ('city', 'town', 'village', 'hamlet', 'suburb', 'quarter', 'neighbourhood', 'isolated_dwelling', 'locality'):
+        PLACE[t.get('name').strip()].append((x, z))
+        if p in ('city', 'town', 'village', 'hamlet'): PL.append((x, z))
+KNOTEN = set()                                    # Tafeln, die Knoten eines Wegs sind (Rest: neben der Strasse)
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.WAY).with_filter(osmium.filter.KeyFilter('highway')):
+    for n in o.nodes:
+        if n.ref in ORT: KNOTEN.add(n.ref)
+FREI_Z = collections.defaultdict(list)
+for i, e in ORT.items():
+    if i not in KNOTEN: FREI_Z[(math.floor(e['x'] / 50), math.floor(e['z'] / 50))].append(e)
+FREI = {(cx + a, cz + b) for (cx, cz) in FREI_Z for a in (-1, 0, 1) for b in (-1, 0, 1)}
+FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 'unclassified': 5, 'residential': 6, 'living_street': 7, 'service': 8}
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
+    if not o.is_way(): continue
+    hw = o.tags.get('highway'); k = FAHR.get(hw)
+    if k is None: continue
+    N = list(o.nodes)
+    try: XZ = [(wx(n.lon), wz(n.lat)) for n in N]
+    except Exception: XZ = None
+    if XZ and FREI:                               # Tafeln neben der Strasse: naechstes Segment bis 25 m
+        for i in range(len(XZ) - 1):
+            (ax, az), (bx, bz) = XZ[i], XZ[i + 1]
+            if (math.floor(ax / 50), math.floor(az / 50)) not in FREI and (math.floor(bx / 50), math.floor(bz / 50)) not in FREI: continue
+            dx, dz = bx - ax, bz - az; l2 = dx * dx + dz * dz
+            if l2 < 1e-4: continue
+            for cx in range(math.floor(min(ax, bx) / 50) - 1, math.floor(max(ax, bx) / 50) + 2):
+                for cz in range(math.floor(min(az, bz) / 50) - 1, math.floor(max(az, bz) / 50) + 2):
+                    for e in FREI_Z.get((cx, cz), ()):
+                        u = max(0, min(1, ((e['x'] - ax) * dx + (e['z'] - az) * dz) / l2)); d = math.hypot(ax + dx * u - e['x'], az + dz * u - e['z'])
+                        if d < 25 and (d + 3 * k) < e.get('frei_d', 1e9):
+                            l = math.sqrt(l2); ref = o.tags.get('ref') or ''
+                            e.update(frei_d=d + 3 * k, k=k, tx=dx / l, tz=dz / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
+    for i, n in enumerate(N):
+        e = ORT.get(n.ref)
+        if not e or e.get('k', 99) <= k and 'frei_d' not in e: continue
+        e.pop('frei_d', None)
+        try: a, b = N[max(0, i - 1)].location, N[min(len(N) - 1, i + 1)].location; tx, tz = wx(b.lon) - wx(a.lon), wz(b.lat) - wz(a.lat)
+        except Exception: continue
+        l = math.hypot(tx, tz)
+        if l < .01: continue
+        ref = o.tags.get('ref') or ''
+        e.update(k=k, tx=tx / l, tz=tz / l, blau=1 if hw in ('trunk', 'primary') or hw == 'secondary' and re.fullmatch(r'\d+[a-z]?', ref) else 0)
+def zeilen(n):                                    # Hauptname und kleine zweite Zeile (Gemeinde), wie auf der Tafel
+    m = re.match(r'^(.*?)\s+((?:Gde\.?|Gemeinde|Gmde\.?|Comune di|Commune de|Comm\.?|Cne)\s.*)$', n)
+    if m: return m.group(1), m.group(2)
+    m = re.match(r'^(.*?)\s*\(([^()]+)\)$', n)            # Zusatz in Klammern, z. B. Lugnorre (Cne Mont-Vully), Berg (TG)
+    return (m.group(1), m.group(2)) if m else (n, '')
+for e in ORT.values():
+    if 'k' not in e: st['Ortstafel ohne Strasse'] += 1; continue
+    tx, tz = e['tx'], e['tz']
+    if e['dir'] in ('backward', 'bw'): tx, tz = -tx, -tz
+    elif e['dir'] not in ('forward', 'fw'):
+        n1 = zeilen(e['name'])[0]; best = None
+        for nm in (e['name'], n1, n1.split(' (')[0], n1.split('/')[0].strip()):
+            for (px, pz) in PLACE.get(nm, []):
+                d = math.hypot(px - e['x'], pz - e['z'])
+                if d < 6000 and (best is None or d < best[0]): best = (d, px, pz)
+            if best: break
+        if not best:
+            for (px, pz) in PL:
+                d = math.hypot(px - e['x'], pz - e['z'])
+                if d < 2500 and (best is None or d < best[0]): best = (d, px, pz)
+            if best: st['Ortstafel Kern genaehert'] += 1
+        if not best or best[0] < 20: st['Ortstafel ohne Kern'] += 1; continue
+        if (best[1] - e['x']) * tx + (best[2] - e['z']) * tz < 0: tx, tz = -tx, -tz
+    x, z = e['x'], e['z']; ix, iz = math.floor(x / 8000), math.floor(z / 8000); z1, z2 = zeilen(e['name'])
+    ort[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(math.atan2(tx, tz) * 1000), e['blau'], z1, z2]); st['Ortstafel'] += 1; st['Ortstafel blau'] += e['blau']
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz), m in reg.items():
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': m}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'))
+for (ix, iz) in set(reg) | set(ort):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
+print({k: v for k, v in st.items() if str(k).startswith('Ortstafel')})

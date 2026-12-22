@@ -2419,11 +2419,11 @@ function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map() };
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map() };   // O: Ortstafeln je Feld
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -2480,6 +2480,8 @@ const MOEB_FK = (cx, cz) => cx + ',' + cz;
 function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
   for (const e of d.m) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); let a = MOEB.Z.get(k); if (!a) MOEB.Z.set(k, a = []); a.push(e[0], x, z, e[3]); neu.add(k); }
+  for (const e of d.o || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
+    let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, blau: e[3], n1: e[4], n2: e[5] || '' }); neu.add(k); }
   for (const k of neu) { const c = MOEB.F.get(k); if (c) moebFrei(c); } }
 // Punkt auf einer Fahrbahn (Strassen bis Klasse maxCls) an deren Rand rücken: gibt [x, z, Strasse] zurück
 function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true); if (!r || r.d >= r.rd.w / 2 + .3) return [x, z, r];
@@ -2552,8 +2554,29 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       for (const i of [0, 1, 2, 0, 2, 3]) { P[o++] = V[i][0]; P[o++] = V[i][1]; P[o++] = V[i][2]; } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, moebZebraMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  for (const o of MOEB.O.get(c.k) || []) moebOrtstafel(o, ms);
   c.ms = ms; }
-function moebFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; MOEB.F.delete(c.k); }
+// Ortstafel (Signal 4.27 Ortsbeginn auf Hauptstrassen blau, 4.29 auf Nebenstrassen weiss): rechts für den einfahrenden Verkehr, zu ihm gedreht. Schrift, Masse und Farben genähert
+const moebRueckMat = new THREE.MeshLambertMaterial({ color: 0x8e9396 });
+let _moebMess = null;
+function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif';
+  g.font = `bold 100px ${F}`; const w1 = g.measureText(o.n1).width / 100 * .3; g.font = `bold 100px ${F}`; const w2 = o.n2 ? g.measureText(o.n2).width / 100 * .14 : 0;   // Schrift 0,3 m bzw. 0,14 m (Kegelhöhe)
+  const W = Math.max(.9, Math.min(4.5, Math.max(w1, w2) + .4)), Hb = o.n2 ? .72 : .52, ppm = coarse ? 140 : 220, cw = Math.min(1024, Math.round(W * ppm)), ch = Math.round(Hb * cw / W);
+  const tex = canvasTex(cw, ch, (c, w, h) => { const k = w / W, blau = o.blau, bg = blau ? '#1060ad' : '#f4f4f1', fg = blau ? '#ffffff' : '#141414';
+    c.fillStyle = blau ? '#ffffff' : '#141414'; c.beginPath(); c.roundRect(0, 0, w, h, .05 * k); c.fill();
+    c.fillStyle = bg; c.beginPath(); c.roundRect(.03 * k, .03 * k, w - .06 * k, h - .06 * k, .035 * k); c.fill();
+    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; const sx = Math.min(1, (W - .3) / Math.max(w1, w2, .01));
+    c.save(); c.translate(w / 2, (o.n2 ? .29 : Hb / 2) * k); c.scale(sx, 1); c.font = `bold ${Math.round(.3 * k)}px ${F}`; c.fillText(o.n1, 0, 0); c.restore();
+    if (o.n2) { c.save(); c.translate(w / 2, .56 * k); c.scale(sx, 1); c.font = `bold ${Math.round(.14 * k)}px ${F}`; c.fillText(o.n2, 0, 0); c.restore(); } });
+  let x = o.x, z = o.z, dx = Math.sin(o.h), dz = Math.cos(o.h); const s = nearRoad(x, z, 6, 30, true);
+  if (s) { const vor = s.tx * dx + s.tz * dz >= 0 ? 1 : -1, ab = s.rd.w / 2 + 1.2 + W / 2; dx = s.tx * vor; dz = s.tz * vor; x = s.x - dz * ab; z = s.z + dx * ab; }   // rechts der Fahrtrichtung
+  const a = Math.atan2(-dx, -dz), y0 = H(x, z), unten = 1.4, top = unten + Hb;
+  const fm = new THREE.MeshLambertMaterial({ map: tex }), bm = new THREE.Mesh(new THREE.BoxGeometry(W, Hb, .04), [moebRueckMat, moebRueckMat, moebRueckMat, moebRueckMat, fm, moebRueckMat]);
+  bm.position.set(x, y0 + unten + Hb / 2, z); bm.rotation.y = a; bm.castShadow = !coarse; bm.userData.frei = () => { tex.dispose(); fm.dispose(); }; scene.add(bm); ms.push(bm);
+  const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
+  for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
+  const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
+function moebFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

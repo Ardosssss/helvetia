@@ -1230,6 +1230,41 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Ortstafeln aus OpenStreetMap (22.12.2026)
+
+Bisher standen an den Ortseingängen keine Ortstafeln.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `o` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Grundlage sind die Tafeln mit `traffic_sign=city_limit`. Davon tragen 2189 einen Namen (`name`). 481 Tafeln ohne Namen sind weggelassen, dort wird kein Name erfunden.
+  - **Strasse unter der Tafel:**
+    - Ist die Tafel ein Knoten einer Strasse, gilt diese Strasse. Bei mehreren gilt die höchste Klasse.
+    - Sonst gilt das nächste Strassenstück bis 25 m; höhere Klassen werden leicht bevorzugt.
+    - 19 Tafeln ohne Strasse in diesem Umkreis sind weggelassen.
+  - **Fahrtrichtung des einfahrenden Verkehrs:**
+    - Aus `traffic_sign:direction` bzw. `direction` (`forward`/`backward`), wenn angegeben.
+    - Sonst zum gleichnamigen Ortsknoten (`place`) bis 6 km.
+    - Gibt es keinen solchen Knoten, gilt der nächste Ort (`city`, `town`, `village`, `hamlet`) bis 2,5 km. Das betrifft 328 Tafeln, die Richtung ist dort genähert.
+    - 2 Tafeln ohne Ort sind weggelassen.
+  - **Farbe:** blau (Signal 4.27, Hauptstrasse) bei `trunk`, `primary` oder `secondary` mit Strassennummer, sonst weiss (Signal 4.29). Das ist genähert, weil OSM die Hauptstrassen nicht ausdrücklich führt.
+  - **Zweite Zeile:** Gemeindezusätze (`Gde …`, `Gemeinde …`, `Commune de …`, `Cne …`) und Zusätze in Klammern stehen klein in einer zweiten Zeile, zum Beispiel «Lugnorre» über «Cne Mont-Vully».
+  - **Ergebnis:** 2162 Tafeln, 839 blau und 1323 weiss.
+  - Leere Möbel-Dateien enthalten jetzt auch `o: []`.
+- **Im Spiel** (`src/moebel.js`, mit den Möbel-Feldern bis 130 m, Handy 70 m):
+  - **Lage:** rechts der Fahrbahn für den einfahrenden Verkehr, 1,2 m neben dem Fahrbahnrand, zu ihm gedreht. Ohne Spielstrasse in 30 m steht die Tafel am OSM-Punkt.
+  - **Tafel:**
+    - Schrift 0,3 m, zweite Zeile 0,14 m, fett, serifenlos (Arial statt der Signalschrift, genähert).
+    - Breite nach Namenslänge, mindestens 0,9 m und höchstens 4,5 m. Höhe 0,52 m, mit zweiter Zeile 0,72 m.
+    - Umrandung weiss bzw. schwarz. Unterkante 1,4 m über dem Boden, zwei graue Pfosten, graue Rückseite.
+  - Die Schrift entsteht je Tafel als Bild (220 Pixel je Meter, Handy 140). Bild und Material werden beim Entladen des Felds freigegeben.
+  - Masse, Farben und Montagehöhe sind genähert.
+- **Sichtprüfung:**
+  - Freiburg, Route de Tavel: blaue Tafel «Fribourg / Freiburg» rechts der Einfahrt.
+  - Vogelshus (FR): weisse Tafel an der Nebenstrasse.
+  - St. Wolfgang bei Düdingen: blaue Tafel «St. Wolfgang» mit «Gde Düdingen» darunter, gut lesbar.
+- **Prüfung** (`pruefung_desktop_ortstafel.json`, `pruefung_handy_ortstafel.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,95 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,29 m, 8 Bilder/s, mittleres Bild 117 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Parkfelder aus OpenStreetMap (22.12.2026)
 
 Bisher waren Parkplätze ausserhalb von Beromünster nur als Fläche im Luftbild zu sehen, ohne Markierung.

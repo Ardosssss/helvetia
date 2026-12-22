@@ -7,7 +7,7 @@ Aufruf: python3 leere_regionen.py [pfad/zu/index.json]   (ohne Pfad: von R2 gela
 import os, sys, json, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 URL = 'https://pub-fb46c74520864c0ab68934bf502da03f.r2.dev/w/index.json'
-LEER = {'bahn': {'g': [], 'b': []}, 'leitung': {'l': [], 'p': []}, 'reben': {'r': []}, 'mauern': {'m': []}, 'moebel': {'m': []}, 'freizeit': {'p': [], 'b': [], 's': [], 'f': [], 'pp': []}}
+LEER = {'bahn': {'g': [], 'b': []}, 'leitung': {'l': [], 'p': []}, 'reben': {'r': []}, 'mauern': {'m': []}, 'moebel': {'m': [], 'o': []}, 'freizeit': {'p': [], 'b': [], 's': [], 'f': [], 'pp': []}}
 if len(sys.argv) > 1: idx = json.load(open(sys.argv[1]))
 else:
     req = urllib.request.Request(URL, headers={'User-Agent': 'helvetia-geodaten/1.0 (Spielprojekt; Fassadenfarben)'})

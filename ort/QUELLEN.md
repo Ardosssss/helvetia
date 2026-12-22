@@ -1247,6 +1247,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Sichtprüfung:** Im Kopfbahnhof Luzern stehen rot-weisse Prellböcke an den Gleisenden, an der Einfahrt Hauptsignale mit grünem Licht.
 - **Prüfung** (`pruefung_desktop_signale.json`, `pruefung_handy_signale.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m. Handy Fahrt 2 von 2, Abweichung 1,05 m, 6,9 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
+## Livegang 70 (22.12.2026)
+
+- Beide Live-Branches stehen auf c629876. Neu sind 13 Commits:
+  - Mauern, Zäune, Hecken und Leitplanken.
+  - Windradgrössen nach BFE und leere Regionsdateien.
+  - Masttypen je Leitung, Gondeln und Sessel nach Platzzahl.
+  - Pfeiler und Bögen unter Bahnbrücken.
+  - Strassenmöblierung mit Lichtkegeln.
+  - Gelbe Fussgängerstreifen, Ampeln, Schranken an Bahnübergängen.
+  - Sportplätze, Schwimmbecken, begehbare Stege.
+  - Bahnsignale und Prellböcke, Spielgeräte, Grabreihen in Friedhöfen.
+- Geändert sind Spielcode (`src/mauern.js`, `src/moebel.js`, `src/freizeit.js`, `src/bahn.js`, `src/leitung.js`, `src/e_game.js`, `build.sh`, gebaut in `index.html`) und die Repo-Ebenen `mauern/`, `moebel/`, `freizeit/`, `bahn/`, `leitung/`, `reben/`. Kein Upload auf R2.
+- Live-Test in Luzern (Bahnhof), Zürich (Witikonerstrasse) und am Bielersee (Steg bei Twann):
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien von `bahn/`, `leitung/`, `reben/`, `mauern/`, `moebel/` und `freizeit/` kamen mit 200.
+  - Luzern: rot-weisse Prellböcke an den Gleisenden.
+  - Zürich: Ampeln, gelber Fussgängerstreifen, Wartehalle und Hydrant.
+  - Bielersee: Die Figur steht auf dem Steg über dem See.
+
 ## Sportplätze, Schwimmbecken, Stege und Friedhöfe für die ganze Schweiz aus OpenStreetMap (22.12.2026)
 
 Bisher waren Sportplätze, Schwimmbecken, Bootsstege und Friedhöfe ausserhalb von Beromünster nur flach im Luftbild zu sehen.

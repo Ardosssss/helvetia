@@ -24,6 +24,9 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      20 anderer Automat (drinks, food, sweets, coffee, snacks, newspapers, cigarettes), 21 Ladestation (amenity=charging_station),
      22 Picknicktisch (leisure=picnic_table; nicht im Umgebungsfeld Beromuenster), 23 Feuer- bzw. Grillstelle (leisure=firepit, amenity=bbq),
      24 Informationstafel (information=board), 25 Hochsitz (amenity=hunting_stand), 26 Abfallsammelstelle (amenity=waste_disposal).
+Feld t: Tempo-Signale [x, z, fahrtrichtung_mrad, typ, wert]; typ 1 Hoechstgeschwindigkeit (CH:2.30[N] bzw. maxspeed), 2 «50 generell» (CH:2.30.1),
+     3 Zonensignal (CH:2.59.1); Fahrtrichtung aus der Strassenseite (Rechtsverkehr), sonst forward/backward, sonst Winkel als Blickrichtung (genaehert).
+Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
      blau = Hauptstrasse (trunk, primary oder secondary mit Nummer), sonst weiss (genaehert). Zweite Zeile: Gemeindezusatz (Gde ..., Commune de ...) oder Zusatz in Klammern.
@@ -89,7 +92,7 @@ def typ(t):
     if am == 'recycling' and t.get('recycling_type') == 'container':
         return 11, max(1, min(6, sum(1 for k, v in t if k.startswith('recycling:') and v == 'yes')))
     return None
-reg = collections.defaultdict(list); ort = collections.defaultdict(list); st = collections.Counter()
+reg = collections.defaultdict(list); ort = collections.defaultdict(list); hname = collections.defaultdict(list); st = collections.Counter()
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE):
     t = o.tags
     if not t: continue
@@ -98,7 +101,8 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     k, a = r; x, z = wx(o.location.lon), wz(o.location.lat)
     if k in (1, 3, 5, 6, 7, 8, 9) and inbox(MOEB, x, z) or k in (2, 22) and inbox(UMG, x, z): st['Beromuenster'] += 1; continue
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
-    reg[(ix, iz)].append([k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]); st[k] += 1
+    e = [k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]; reg[(ix, iz)].append(e); st[k] += 1
+    if k == 5 and t.get('name'): hname[(ix, iz)].append([e[1], e[2], t.get('name').strip()]); st['Haltestellenname'] += 1
 GER = {'swing': 1, 'basketswing': 1, 'slide': 2, 'sandpit': 3, 'structure': 4, 'playhouse': 4, 'springy': 5, 'seesaw': 6, 'climbingframe': 7, 'roundabout': 8, 'basketrotator': 8, 'climbingwall': 9}
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('playground')):
     g = GER.get(o.tags.get('playground'))
@@ -228,6 +232,6 @@ for e in ALLE:
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
 for (ix, iz) in set(reg) | set(ort) | set(tempo_out):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: v for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo'))})
+print({k: v for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle'))})

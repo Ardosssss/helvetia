@@ -5,7 +5,7 @@
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map() };   // O: Ortstafeln je Feld
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map() };   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -64,6 +64,7 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
   for (const e of d.m) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); let a = MOEB.Z.get(k); if (!a) MOEB.Z.set(k, a = []); a.push(e[0], x, z, e[3]); neu.add(k); }
   for (const e of d.o || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, blau: e[3], n1: e[4], n2: e[5] || '' }); neu.add(k); }
+  for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
   for (const e of d.t || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, tempo: true, typ: e[3], wert: e[4] }); neu.add(k); }
   for (const k of neu) { const c = MOEB.F.get(k); if (c) moebFrei(c); } }
@@ -72,7 +73,7 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [], HS = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
@@ -101,7 +102,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz); }
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); continue; }
     if (t === 5) { [x, z, r] = moebRand(x, z, 5, .7); const y = H(x, z);                                                                       // Haltestelle: Tafel quer zur Strasse, Wartehalle zur Strasse
-      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]);
+      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);
       if (v === 1) { const az = zur(x, z, r), bx = x - Math.sin(az) * 1.2, bz = z - Math.cos(az) * 1.2; I.push(['unterstand', bx + Math.cos(az) * 2.2, H(bx, bz), bz - Math.sin(az) * 2.2, az, 1]); }
       continue; }
     [x, z, r] = moebRand(x, z, t === 2 || t === 4 ? 7 : 6, t === 11 ? 1.1 : .5); const y = H(x, z);
@@ -138,6 +139,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       for (const i of [0, 1, 2, 0, 2, 3]) { P[o++] = V[i][0]; P[o++] = V[i][1]; P[o++] = V[i][2]; } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, moebZebraMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  if (HS.length) moebHaltNamen(c, HS, ms);
   const OT = MOEB.O.get(c.k) || [], POST = []; for (const o of OT) if (!o.tempo) moebOrtstafel(o, ms);
   for (const o of OT) if (o.tempo) moebTempo(o, c, ms, POST, OT);
   if (POST.length) { const m = new THREE.Mesh(merge(POST), moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; scene.add(m); ms.push(m); }
@@ -163,6 +165,19 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
   for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
+// Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name
+let _moebHM = null;
+function moebHaltNamen(c, HS, ms) { const g = _moebHM || (_moebHM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 48, PV = RH / .2;   // Zeile 512 × 48 Pixel = Schild W × 0,2 m
+  const L = HS.map(([x, y, z, a, n]) => { g.font = `bold 40px ${F}`; const tm = g.measureText(n).width / 40 * .12; return { x, y, z, a, n, tm, W: Math.max(.5, Math.min(1.3, tm + .1)) }; });   // Schrift 0,12 m
+  const tex = canvasTex(RW, RH * L.length, (cx) => { cx.fillStyle = '#f2f2ee'; cx.fillRect(0, 0, RW, RH * L.length); cx.fillStyle = '#141414'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    L.forEach((e, i) => { const ph = RW / e.W, sx = ph / PV * Math.min(1, (e.W - .08) / e.tm); cx.save(); cx.translate(RW / 2, RH * i + RH / 2 + 1); cx.scale(sx, 1); cx.font = `bold ${Math.round(.12 * PV)}px ${F}`; cx.fillText(e.n, 0, 0); cx.restore(); }); });
+  const P = [], UV = [], N = [], n = L.length;
+  L.forEach((e, i) => { const ux = Math.cos(e.a), uz = -Math.sin(e.a), fx = Math.sin(e.a), fz = Math.cos(e.a), v0 = 1 - (i + 1) / n, v1 = 1 - i / n, w = e.W / 2, y0 = e.y + 1.9, y1 = e.y + 2.1;
+    for (const sg of [1, -1]) { const o = .05 + sg * .017, bx = e.x + fx * o - c.x0, bz = e.z + fz * o - c.z0, q = (s, yy) => [bx + ux * s * sg, yy, bz + uz * s * sg];   // Rückseite gespiegelt, damit die Schrift lesbar bleibt
+      const V = [q(-w, y0), q(w, y0), q(w, y1), q(-w, y1)], T = [[0, v0], [1, v0], [1, v1], [0, v1]];
+      for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...V[k]); UV.push(...T[k]); N.push(fx * sg, 0, fz * sg); } } });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  const mat = new THREE.MeshLambertMaterial({ map: tex }), m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.userData.frei = () => { tex.dispose(); mat.dispose(); }; scene.add(m); ms.push(m); }
 // Tempo-Signale (2.30 Höchstgeschwindigkeit, 2.30.1 «50 generell», 2.59.1 Zone): rechts der Fahrbahn für die Fahrtrichtung, zum Verkehr gedreht; Masse, Schrift und Farben genähert
 const MOEB_TEMPO = new Map();
 let _moebKreis = null;

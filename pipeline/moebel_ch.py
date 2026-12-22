@@ -15,7 +15,10 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
         crossing_ref = zebra; nicht bei crossing:markings = no). Das Spiel zeichnet die gelben Balken quer ueber die naechste Spielfahrbahn,
      13 Lichtsignal (highway=traffic_signals). Das Spiel stellt je Zufahrt der Strassen am Knoten einen Ampelmast rechts vor die Kreuzung,
      14 Bahnuebergang (railway=level_crossing) mit belegten Schranken oder Lichtern; a = Schranke (crossing:barrier) 1 half/yes, 2 double_half,
-        3 full, 0 keine; + 8 mit Licht (crossing:light=yes; bei Schranken immer). Ohne Angabe zu Schranke und Licht nicht uebernommen.
+        3 full, 0 keine; + 8 mit Licht (crossing:light=yes; bei Schranken immer). Ohne Angabe zu Schranke und Licht nicht uebernommen,
+     15 Spielgeraet (playground=*, Punkte; Linien und Flaechen am Schwerpunkt, Richtung der laengsten Kante); a = Geraet + 32 x (Richtung in Grad + 1,
+        0 = unbekannt). Geraet: 1 Schaukel (swing, basketswing), 2 Rutsche, 3 Sandkasten, 4 Spielturm (structure, playhouse), 5 Federtier,
+        6 Wippe, 7 Klettergeruest, 8 Karussell (roundabout, basketrotator), 9 Kletterlandschaft (climbingwall). Nicht im Umgebungsfeld Beromuenster.
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
 (8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
 import os, re, json, math, collections
@@ -75,6 +78,22 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     if k in (1, 3, 5, 6, 7, 8, 9) and inbox(MOEB, x, z) or k == 2 and inbox(UMG, x, z): st['Beromuenster'] += 1; continue
     ix, iz = math.floor(x / 8000), math.floor(z / 8000)
     reg[(ix, iz)].append([k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]); st[k] += 1
+GER = {'swing': 1, 'basketswing': 1, 'slide': 2, 'sandpit': 3, 'structure': 4, 'playhouse': 4, 'springy': 5, 'seesaw': 6, 'climbingframe': 7, 'roundabout': 8, 'basketrotator': 8, 'climbingwall': 9}
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('playground')):
+    g = GER.get(o.tags.get('playground'))
+    if not g: continue
+    if o.is_node(): x, z, ang = wx(o.location.lon), wz(o.location.lat), 0
+    elif o.is_way():
+        try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+        except Exception: continue
+        if len(P) < 2: continue
+        x, z = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)
+        a, b = max(zip(P, P[1:]), key=lambda e: math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]))
+        ang = int(round(math.degrees(math.atan2(b[0] - a[0], -(b[1] - a[1]))))) % 360 + 1      # Kompassrichtung der laengsten Kante
+    else: continue
+    if inbox(UMG, x, z): st['Beromuenster'] += 1; continue
+    ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+    reg[(ix, iz)].append([15, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), g + 32 * ang]); st[15] += 1
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
 for (ix, iz), m in reg.items():

@@ -1296,7 +1296,7 @@ Bisher waren Sportplätze, Schwimmbecken und Bootsstege ausserhalb von Beromüns
 
 Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur in Beromünster.
 
-- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 493 000 Punkte:
+- **Daten** (`pipeline/moebel_ch.py`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026), 502 000 Punkte:
 
   | Objekt | OSM | Anzahl |
   |---|---|---|
@@ -1313,6 +1313,7 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   | Fussgängerstreifen | `highway=crossing` bzw. `crossing=*` mit `crossing:markings` = `zebra`/`yes`/`ladder…`, `crossing` = `zebra`/`marked` oder `crossing_ref=zebra` | 57 659 |
   | Lichtsignale | `highway=traffic_signals` | 9 339 |
   | Bahnübergänge mit belegter Schranke oder Licht | `railway=level_crossing` mit `crossing:barrier` = `full`/`double_half`/`half`/`yes` oder `crossing:light=yes` | 2 396 |
+  | Spielgeräte | `playground` = `swing`, `basketswing`, `slide`, `sandpit`, `structure`, `playhouse`, `springy`, `seesaw`, `climbingframe`, `roundabout`, `basketrotator`, `climbingwall` (Punkte; Linien und Flächen am Schwerpunkt) | 8 343 |
 
   - Je Region eine Datei `moebel/{ix}_{iz}.json`, zusammen 9 MB in 772 Dateien (47 leer), ausgeliefert mit der Seite. Kein Upload auf R2.
   - Weggelassen im Gebiet der bisherigen Strassenmöblierung Beromünster (Ausdehnung von `ort/moebel.json` plus 200 m) und Bänke im Umgebungsfeld Beromünster: 1615 Punkte.
@@ -1332,6 +1333,7 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
     - Je Zufahrt 3,5 m vor dem äussersten Gleis ein Antrieb mit offenem, rot-weissem Schrankenbaum rechts, bei Vollschranken auch links. Halbschranken reichen über die ganze, Doppelhalbschranken über die halbe Fahrbahn.
     - Dazu ein Blinklicht mit zwei roten Lampen.
     - Genähert sind Form, Masse und das Blinklicht; die Schranken stehen immer offen.
+  - Spielgeräte: die Modelle der Spielplätze von Beromünster (Schaukel, Rutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft) in zwei Farbvarianten. Linien und Flächen sind nach ihrer längsten Kante gedreht, Punkte zufällig. Die Geräte rücken von Wegen weg. Nicht im Umgebungsfeld Beromünster, das eigene Spielplätze hat.
   - Liegt ein Punkt in OSM auf der Spielfahrbahn, rückt er an deren Rand. Poller auf befahrbarer Spielfahrbahn fehlen.
   - Keine Kollision.
 - **Aufwand** (Software-Grafik, gleiche Ansicht ohne und mit der Ebene, Bern-Kalcheggweg, Zürich, Bern-Kornhausbrücke): Zeichenaufrufe und Dreiecke unterscheiden sich nur im Rauschen zwischen zwei Läufen.
@@ -1343,10 +1345,12 @@ Bisher gab es Strassenlampen, Hydranten, Signale und andere Strassenmöbel nur i
   - Zürich, Witikonerstrasse: gelbe Fussgängerstreifen quer über die Fahrbahn. Im ersten Entwurf waren die Balken unsichtbar, weil die Dreiecke nach unten zeigten; das ist behoben.
   - Zürich, Witikonerstrasse: Ampelmasten an den Zufahrten der Kreuzung, rechts vor dem Fussgängerstreifen. Bern, Postgasse: Ampeln an der Einmündung.
   - Adelwil: Vollschranke über mehrere Gleise mit vier Antrieben an den Aussenkanten (im ersten Entwurf je Gleis doppelt). Zetzwil: Halbschranken mit Blinklicht an beiden Zufahrten.
+  - Bern: Spielplatz mit Spielturm, Rutsche und Schaukel.
 - **Prüfung ohne Fussgängerstreifen** (`pruefung_desktop_moebel.json`, `pruefung_handy_moebel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,79 m. Handy Fahrt 2 von 2, Abweichung 0,92 m, 7,5 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Fussgängerstreifen** (`pruefung_desktop_zebra.json`, `pruefung_handy_zebra.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,30 m. Handy Fahrt 2 von 2, Abweichung 1,41 m, 7,7 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Ampeln** (`pruefung_desktop_ampel.json`, `pruefung_handy_ampel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,76 m. Handy Fahrt 2 von 2, Abweichung 1,31 m, 8,6 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 - **Prüfung mit Bahnübergängen** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,71 m. Handy Fahrt 2 von 2, Abweichung 1,30 m, 8,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+- **Prüfung mit Spielgeräten** (`pruefung_desktop_spiel.json`, `pruefung_handy_spiel.json`): Desktop Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,39 m. Handy Fahrt 2 von 2, Abweichung 0,86 m, 7,1 Bilder/s. Je Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
 
 ## Pfeiler und Bögen unter Bahnbrücken (21.12.2026)
 

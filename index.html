@@ -2448,7 +2448,7 @@ function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen, Ladenschilder. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen, Ladenschilder, Viehroste und Schlagbäume. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
@@ -2533,7 +2533,7 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [], HS = [], BU = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [], HS = [], BU = [], GT = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
@@ -2550,6 +2550,8 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       if (v) { const h = (v - 1) * Math.PI / 180, dx = Math.sin(h), dz = Math.cos(h), q = s.tx * dx + s.tz * dz >= 0 ? -1 : 1; I.push(['umfahren', s.x + s.tx * 2.6 * q, y + .36, s.z + s.tz * 2.6 * q, a + (q > 0 ? 0 : Math.PI), 1]); }
       else for (const q of [1, -1]) I.push(['umfahren', s.x + s.tx * 2.6 * q, y + .36, s.z + s.tz * 2.6 * q, a + (q > 0 ? 0 : Math.PI), 1]);
       continue; }
+    if (t === 32 || t === 33) { const s = nearRoad(x, z, 7, 4, true), auf = s && s.d < 2.5, h = (v - 1) * Math.PI / 180;   // Viehrost bzw. Schlagbaum quer über den Weg (Spielfahrbahn, sonst OSM-Richtung, 3,5 m breit)
+      GT.push([t, auf ? s.x : x, auf ? s.z : z, auf ? s.tx : Math.sin(h), auf ? s.tz : Math.cos(h), auf ? s.rd.w : 3.5]); continue; }
     if (t >= 28 && t <= 31) { const s = nearRoad(x, z, 6, 6, true); if (!s || s.d > 3) continue; BU.push([s.x, s.z, s.tx, s.tz, s.rd.w, t]); continue; }   // Plateau, Schwelle, Kissen quer über die Fahrbahn
     if (t === 14) { const s = nearRoad(x, z, 6, 8, true); if (!s) continue; let g = BUE.find(q => q.rd === s.rd && Math.abs(q.s0 - s.s) < 25 && Math.abs(q.s1 - s.s) < 25);   // Bahnübergang: Knoten derselben Strasse (je Gleis einer) zusammenfassen
       if (!g) BUE.push(g = { rd: s.rd, s0: s.s, s1: s.s, b: 0, li: 0 }); g.s0 = Math.min(g.s0, s.s); g.s1 = Math.max(g.s1, s.s); g.b = Math.max(g.b, v & 7); g.li |= v & 8; continue; }
@@ -2610,6 +2612,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
   if (HS.length) moebHaltNamen(c, HS, ms);
   const VS = MOEB.V.get(c.k); if (VS) moebVelo(c, VS, ms);
   if (BU.length) moebSchwellen(c, BU, ms);
+  if (GT.length) moebGatter(c, GT, ms);
   const OT = MOEB.O.get(c.k) || [], POST = []; for (const o of OT) if (!o.tempo) moebOrtstafel(o, ms);
   for (const o of OT) if (o.tempo) moebTempo(o, c, ms, POST, OT);
   if (POST.length) { const m = new THREE.Mesh(merge(POST), moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; scene.add(m); ms.push(m); }
@@ -2635,6 +2638,18 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
   for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
+// Viehroste (Stahlstäbe quer über den Weg über einer dunklen Grube, 2,4 m lang, Betonränder) und Schlagbäume (weisser Pfosten rechts am Wegrand, rot-weisser Baum
+// offen, 80° hochgestellt; ob er in Wirklichkeit offen ist, sagt OSM nicht). Masse und Farben genähert, keine Kollision
+function moebGatter(c, GT, ms) { const T = [];
+  for (const [t, x, z, tx, tz, w] of GT) { const a = Math.atan2(tx, tz), y = H(x, z) + .17, X = x - c.x0, Z = z - c.z0;
+    if (t === 32) { T.push([new THREE.BoxGeometry(w, .02, 2.4), '#1c1c1c', TM(X, y - .03, Z, 1, 1, 1, 0, a, 0)]);
+      for (let k = 0; k < 11; k++) { const o = -1.1 + k * .22; T.push([new THREE.BoxGeometry(w, .04, .05), '#5d6166', TM(X + tx * o, y + .02, Z + tz * o, 1, 1, 1, 0, a, 0)]); }
+      for (const o of [-1.27, 1.27]) T.push([new THREE.BoxGeometry(w, .05, .15), '#9a9890', TM(X + tx * o, y + .005, Z + tz * o, 1, 1, 1, 0, a, 0)]); continue; }
+    const rx = -tz, rz = tx, px = X + rx * (w / 2 + .4), pz = Z + rz * (w / 2 + .4), yb = H(px + c.x0, pz + c.z0), L = w + .3, n = Math.max(2, Math.round(L / .5)), f = 10 * Math.PI / 180;
+    T.push([new THREE.BoxGeometry(.16, 1.0, .16), '#e6e6e0', TM(px, yb + .5, pz, 1, 1, 1, 0, a, 0)], [new THREE.BoxGeometry(.24, .22, .3), '#d8d8d2', TM(px, yb + 1.0, pz, 1, 1, 1, 0, a, 0)]);
+    for (let k = 0; k < n; k++) { const d = L / n * (k + .5), bx = px - rx * Math.sin(f) * d, bz = pz - rz * Math.sin(f) * d, by = yb + 1.05 + Math.cos(f) * d;
+      T.push([new THREE.BoxGeometry(.07, L / n, .07), k % 2 ? '#f2f2ee' : '#c8201e', TM(bx, by, bz, 1, 1, 1, 0, a, -f)]); } }
+  const g = merge(T); for (const [q] of T) q.dispose(); const m = new THREE.Mesh(g, moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Plateaus (table: 1,5 m Rampe, 4 m eben, 8 cm), Schwellen (hump 3,7 m, 7 cm; bump 0,9 m, 6 cm) und Kissen (cushion: zwei Polster 1,8 × 3 m, 7 cm) über die Fahrbahn; Profil und Farbe genähert, keine Kollision
 const moebSchwelleMat = new THREE.MeshLambertMaterial({ color: 0x4b4e52, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 function moebSchwellen(c, BU, ms) { const P = [];

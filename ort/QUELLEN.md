@@ -1230,6 +1230,37 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Viehroste und Schlagbäume aus OpenStreetMap (23.12.2026)
+
+Tore und Schranken liessen bisher nur Lücken in Mauern und Zäunen (`pipeline/mauern_ch.py`); gezeichnet waren sie nicht.
+
+- **Daten** (`pipeline/moebel_ch.py`, Möbel-Ebene `m`, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Typ 32 Viehrost (`barrier=cattle_grid`): 2213 Stück.
+  - Typ 33 Schlagbaum (`barrier=lift_gate`): 5010 Stück.
+  - Übernommen sind nur Knoten eines Wegs, auch auf Feldwegen und Pfaden. Der Wert `a` ist die Richtung des Wegs am Knoten in Grad + 1, befahrbare Strassen gehen vor.
+  - 70 solche Knoten liegen auf keinem Weg und sind weggelassen.
+  - Andere Tore (`gate` 23 918, `swing_gate`, `kissing_gate`, `stile`) bleiben wie bisher nur Lücken.
+- **Im Spiel** (`src/moebel.js`):
+  - **Lage:** Liegt eine Spielfahrbahn bis 2,5 m entfernt, gelten ihre Achse und Breite. Sonst gelten der OSM-Punkt, die OSM-Richtung und 3,5 m Breite.
+  - **Viehrost:**
+    - 11 Stahlstäbe quer über den Weg im Abstand von 22 cm, über einer dunklen Grube.
+    - 2,4 m lang, mit Betonrändern an beiden Seiten.
+  - **Schlagbaum:**
+    - Weisser Pfosten mit Gehäuse rechts am Wegrand (in Wegrichtung des OSM-Wegs).
+    - Rot-weiss gestreifter Baum, 30 cm länger als die Fahrbahn breit ist.
+    - Der Baum ist offen gezeichnet, 80° hochgestellt. Ob er in Wirklichkeit offen oder geschlossen ist, sagt OSM nicht; geschlossen würde er die fahrenden Autos scheinbar durchschneiden.
+  - Masse und Farben sind genähert. Keine Kollision.
+- **Sichtprüfung:**
+  - 8 km von Sarnen auf 1192 m: Viehrost quer über die Alpstrasse.
+  - 6 km von Sarnen am See: Schlagbaum hochgestellt am Strassenrand.
+- **Prüfung** (`pruefung_desktop_gatter.json`, `pruefung_handy_gatter.json`, `pruefung_handy_gatter2.json`, `pruefung_handy_vergleich_ff44eae.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,88 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, 9 von 9, 0 Fehler, Abweichung 0,96 bzw. 1,01 m.
+  - Bildrate auf dem Handy nach einem weiteren Neustart des Containers:
+    - Der erste Lauf ergab 6,5 Bilder/s (Median 133 ms).
+    - Auf derselben Maschine ergab der vorige Stand ff44eae 7,4 Bilder/s (117 ms) und der zweite Lauf des neuen Stands 7,5 Bilder/s (117 ms). Der erste Lauf war Schwankung.
+    - Der Lauf davor (9,5 bis 10,2 Bilder/s) lief auf einer schnelleren Maschine.
+
 ## Livegang 76 (23.12.2026)
 
 - Beide Live-Branches stehen auf ea1e9ce. Neu sind:

@@ -26,6 +26,7 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
      24 Informationstafel (information=board), 25 Hochsitz (amenity=hunting_stand), 26 Abfallsammelstelle (amenity=waste_disposal),
      Verkehrsberuhigung als Knoten einer Fahrbahn (traffic_calming): 27 Verkehrsinsel (island), 28 Plateau (table, choked_table), 29 Schwelle (hump),
      30 kurze Schwelle (bump, mini_bumps), 31 Kissen (cushion); a = 0 Zweirichtung, sonst Einbahn-Fahrtrichtung in Grad + 1.
+     32 Viehrost (barrier=cattle_grid), 33 Schlagbaum (barrier=lift_gate), als Knoten eines Wegs (auch track, path); a = Wegrichtung in Grad + 1.
 Feld t: Tempo-Signale [x, z, fahrtrichtung_mrad, typ, wert]; typ 1 Hoechstgeschwindigkeit (CH:2.30[N] bzw. maxspeed), 2 «50 generell» (CH:2.30.1),
      3 Zonensignal (CH:2.59.1); Fahrtrichtung aus der Strassenseite (Rechtsverkehr), sonst forward/backward, sonst Winkel als Blickrichtung (genaehert).
 Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = lane; ohne Bruecken und Tunnel) [art, seite, x0, z0, x1, z1, ...] in Wegrichtung
@@ -137,9 +138,10 @@ def tempo(t):                                      # Tempo-Signal: (typ, wert); 
 ORT, PLACE, PL = collections.defaultdict(list), collections.defaultdict(list), []   # ORT: Knoten -> Tafeln (Ortstafel und/oder Tempo-Signal)
 KALM = {}                                         # Verkehrsberuhigung auf der Fahrbahn: Knoten -> [typ, x, z, einbahn-richtung]
 KTYP = {'island': 27, 'table': 28, 'choked_table': 28, 'hump': 29, 'bump': 30, 'cushion': 31, 'mini_bumps': 30}
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place', 'traffic_calming')):
+BTYP = {'cattle_grid': 32, 'lift_gate': 33}             # Viehrost, Schlagbaum: Knoten eines Wegs, a = Wegrichtung in Grad + 1
+for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place', 'traffic_calming', 'barrier')):
     t = o.tags; x, z = wx(o.location.lon), wz(o.location.lat)
-    kt = KTYP.get(t.get('traffic_calming'))
+    kt = KTYP.get(t.get('traffic_calming')) or BTYP.get(t.get('barrier'))
     if kt: KALM[o.id] = [kt, x, z, None]
     tw = tempo(t)
     if tw: ORT[o.id].append({'x': x, 'z': z, 'art': 'tempo', 'typ': tw[0], 'wert': tw[1], 'dir': (t.get('traffic_sign:direction') or t.get('direction') or '').lower()})
@@ -185,12 +187,19 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     if not o.is_way(): continue
     hw = o.tags.get('highway'); k = FAHR.get(hw)
     velo(o)
+    if KALM:                                      # Viehroste und Schlagbaeume auf allen Wegen (auch track, path): Richtung des Wegs am Knoten
+        for i, n in enumerate(o.nodes):
+            e = KALM.get(n.ref)
+            if not e or e[0] < 32 or e[3] is not None and k is None: continue
+            try: a_, b_ = o.nodes[max(0, i - 1)].location, o.nodes[min(len(o.nodes) - 1, i + 1)].location; tx, tz = wx(b_.lon) - wx(a_.lon), wz(b_.lat) - wz(a_.lat)
+            except Exception: continue
+            if math.hypot(tx, tz) > .01: e[3] = int(round(math.degrees(math.atan2(tx, tz)))) % 360 + 1
     if k is None: continue
     if KALM:
         one = o.tags.get('oneway') in ('yes', '1', '-1') or o.tags.get('junction') == 'roundabout' or hw == 'motorway'
         for i, n in enumerate(o.nodes):
             e = KALM.get(n.ref)
-            if not e: continue
+            if not e or e[0] >= 32: continue
             e[3] = e[3] or 0
             if one:
                 try: a_, b_ = o.nodes[max(0, i - 1)].location, o.nodes[min(len(o.nodes) - 1, i + 1)].location; tx, tz = wx(b_.lon) - wx(a_.lon), wz(b_.lat) - wz(a_.lat)

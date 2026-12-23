@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Halte- und Wartelinien zu den Signalen «Stop» und «Kein Vortritt» (23.12.2026)
+
+Die Signale «Stop» und «Kein Vortritt» standen schon aus OSM im Spiel (`highway=stop`, `highway=give_way`, Möbel-Typen 7 und 6). Die zugehörigen Bodenmarkierungen fehlten.
+
+- **Grundlage:** Zu diesen Signalen gehört in der Schweiz eine Markierung auf der Fahrbahn: bei «Stop» die Haltelinie mit dem Schriftzug STOP, bei «Kein Vortritt» die Wartelinie. Die Lage ergibt sich aus dem Signalknoten. Neue Daten braucht es nicht.
+- **Im Spiel** (`src/moebel.js`):
+  - **Lage:** am Signalknoten, quer über den eigenen Fahrstreifen in Richtung der näheren Kreuzung (wie das Signal). Bei Einbahnstrassen geht sie über die ganze Breite.
+  - Nur wenn die Spielfahrbahn höchstens 3 m vom Knoten entfernt und mindestens 4 m breit ist. Nicht auf den Dorfstrassen von Beromünster.
+  - **Stop:** durchgezogene weisse Linie, 0,5 m breit. 2,5 bis 5,5 m davor steht der Schriftzug STOP auf dem Fahrstreifen, längs gestreckt und zum Fahrer lesbar.
+  - **Kein Vortritt:** Wartelinie aus weissen Strichen, 0,5 m lang mit 0,5 m Lücke und 0,3 m breit. Das Dreieck auf der Fahrbahn fehlt.
+  - Masse, Schrift und Abstände sind genähert.
+- **Sichtprüfung:**
+  - Kolben (LU): Haltelinie und STOP vor dem Stoppsignal. Im ersten Entwurf war der Schriftzug zu klein; jetzt ist er etwa 2,3 m lang.
+  - Stationsstrasse nahe der Autobahn (LU): unterbrochene Wartelinie beim Signal «Kein Vortritt».
+- **Prüfung** (`pruefung_desktop_haltelinie.json`, `pruefung_handy_haltelinie.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,7 m, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,98 m, 7,3 Bilder/s, mittleres Bild 117 ms, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 77 (23.12.2026)
 
 - Beide Live-Branches stehen auf 1882d67. Neu sind Viehroste über Alp- und Feldwegen und offene rot-weisse Schlagbäume an den Wegen.

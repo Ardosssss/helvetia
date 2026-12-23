@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 78 (23.12.2026)
+
+- Beide Live-Branches stehen auf 3e41b31. Neu sind Haltelinien mit dem Schriftzug STOP bei den Stoppsignalen und Wartelinien bei «Kein Vortritt».
+- Geändert ist nur der Spielcode (`src/moebel.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Kolben und an der Stationsstrasse (LU):
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Haltelinie, STOP und Wartelinie sind wie in der Vorschau zu sehen.
+
 ## Halte- und Wartelinien zu den Signalen «Stop» und «Kein Vortritt» (23.12.2026)
 
 Die Signale «Stop» und «Kein Vortritt» standen schon aus OSM im Spiel (`highway=stop`, `highway=give_way`, Möbel-Typen 7 und 6). Die zugehörigen Bodenmarkierungen fehlten.

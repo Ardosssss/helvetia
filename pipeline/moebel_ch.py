@@ -30,7 +30,8 @@ typ: 1 Strassenlampe (highway=street_lamp; a = Hoehe in dm aus height, 0 = unbek
 Feld t: Tempo-Signale [x, z, fahrtrichtung_mrad, typ, wert]; typ 1 Hoechstgeschwindigkeit (CH:2.30[N] bzw. maxspeed), 2 «50 generell» (CH:2.30.1),
      3 Zonensignal (CH:2.59.1); Fahrtrichtung aus der Strassenseite (Rechtsverkehr), sonst forward/backward, sonst Winkel als Blickrichtung (genaehert).
 Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = lane; ohne Bruecken und Tunnel) [art, seite, x0, z0, x1, z1, ...] in Wegrichtung
-     (oneway=-1 umgedreht); art 1 unterbrochene Linie (advisory oder ohne Angabe), 2 durchgezogen (exclusive), + 4 Einbahnstrasse; seite 1 rechts, -1 links.
+     (oneway=-1 umgedreht); art 1 unterbrochene Linie (advisory oder ohne Angabe), 2 durchgezogen (exclusive), + 4 Einbahnstrasse, + 8 Busspur
+     (busway[:both|:right|:left]=lane oder bus:lanes/psv:lanes mit designated am Rand); seite 1 rechts, -1 links.
 Feld l: Laeden und Gaststaetten mit Namen (Erdgeschoss, nicht im Umgebungsfeld Beromuenster) [x, z, art, name, strasse?] (strasse aus addr:street); art 1 Laden (shop), 2 Gaststaette
      (restaurant, cafe, bar, pub, fast_food, ice_cream), 3 Apotheke, 4 Bank, 5 Post, 6 Hotel; Flaechen am Mittelpunkt der Eckpunkte.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
@@ -171,6 +172,15 @@ def velo(o):                                      # Velostreifen (cycleway[:both
             lane = t.get(k_ + ':lane') or t.get('cycleway:lane') or ''
             for sd in seiten:
                 if sd not in [q[1] for q in S]: S.append((2 if lane == 'exclusive' else 1, sd))
+    for k_, seiten in (('busway', (1, -1)), ('busway:both', (1, -1)), ('busway:right', (1,)), ('busway:left', (-1,))):   # Busspuren: art + 8
+        if t.get(k_) == 'lane':
+            for sd in seiten:
+                if sd not in [q[1] for q in S if q[0] & 8]: S.append((2 + 8, sd))
+    for k_ in ('bus:lanes', 'psv:lanes'):
+        L = (t.get(k_) or '').split('|')
+        if len(L) > 1:
+            for sd, v in ((1, L[-1]), (-1, L[0])):
+                if v == 'designated' and sd not in [q[1] for q in S if q[0] & 8]: S.append((2 + 8, sd))
     if not S: return
     try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
     except Exception: return
@@ -181,7 +191,7 @@ def velo(o):                                      # Velostreifen (cycleway[:both
     for art, sd in S:
         e = [art + one, sd]
         for x, z in P: e += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)]
-        VELO[(ix, iz)].append(e); st['Velostreifen'] += 1; st['Velostreifen km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])) / 1000
+        VELO[(ix, iz)].append(e); nm = 'Busspur' if art & 8 else 'Velostreifen'; st[nm] += 1; st[nm + ' km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])) / 1000
 FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 'unclassified': 5, 'residential': 6, 'living_street': 7, 'service': 8}
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not o.is_way(): continue
@@ -309,7 +319,7 @@ for f in os.listdir(OUT):
 for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden):
     json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden'))})
+print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden', 'Bus'))})
 # leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Moebel)
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

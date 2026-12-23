@@ -2682,31 +2682,36 @@ function moebSchwellen(c, BU, ms) { const P = [];
   if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals();
   const m = new THREE.Mesh(g, moebSchwelleMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Velostreifen: gelbe Linie (12 cm) im Abstand der Streifenbreite (höchstens 1,5 m, sonst 20 % der Fahrbahn) vom Fahrbahnrand, unterbrochen 1,5/1,5 m oder durchgezogen;
-// alle 50 m ein gelbes Velosymbol in Streifenmitte, zum Velo-Verkehr lesbar. Lage an der nächsten Spielfahrbahn (ohne Brücken). Masse genähert
+// alle 50 m ein gelbes Velosymbol in Streifenmitte, zum Velo-Verkehr lesbar. Busspuren (art + 8): 3,1 m breit, durchgezogene gelbe Linie, alle 50 m «BUS» (15 m vor einem allfälligen Velosymbol). Lage an der nächsten Spielfahrbahn (ohne Brücken). Masse genähert
 const moebVeloMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
-let _moebPiktoMat = null;
+let _moebPiktoMat = null, _moebBusMat = null;
 function moebVelo(c, VS, ms) { const P = [], Q = [], QU = [];
-  const lage = (x, z, dx, dz, sd, ab) => { const r = nearRoad(x, z, 6, 6, true); if (!r || r.d > 4) return null;
-    let tx = r.tx, tz = r.tz; if (tx * dx + tz * dz < 0) { tx = -tx; tz = -tz; } const lane = Math.min(1.5, r.rd.w * .2), o = (r.rd.w / 2 - lane * ab) * sd;
+  const lage = (x, z, dx, dz, sd, ab, bus) => { const r = nearRoad(x, z, 6, 6, true); if (!r || r.d > 4) return null;   // Busspur 3,1 m (höchstens halbe Fahrbahn - 0,3 m)
+    let tx = r.tx, tz = r.tz; if (tx * dx + tz * dz < 0) { tx = -tx; tz = -tz; } const lane = bus ? Math.min(3.1, r.rd.w / 2 - .3) : Math.min(1.5, r.rd.w * .2), o = (r.rd.w / 2 - lane * ab) * sd;
+    if (bus && ab === 1 && r.rd.w / 2 - lane < .4) return null;                                                     // zu schmal für eine Trennlinie: nur der Schriftzug
     return [r.x - tz * o, r.z + tx * o, tx, tz]; };
-  const quad = (V, U) => { const up = ((V[1][0] - V[0][0]) * (V[2][2] - V[0][2]) - (V[1][2] - V[0][2]) * (V[2][0] - V[0][0])) < 0, I = up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
-    for (const i of I) { (U ? Q : P).push(V[i][0] - c.x0, V[i][1], V[i][2] - c.z0); if (U) QU.push(U[i][0], U[i][1]); } };
+  const BQ = [], BQU = [], quad = (V, U, bus) => { const up = ((V[1][0] - V[0][0]) * (V[2][2] - V[0][2]) - (V[1][2] - V[0][2]) * (V[2][0] - V[0][0])) < 0, I = up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+    const PP = U ? (bus ? BQ : Q) : P, UU = bus ? BQU : QU; for (const i of I) { PP.push(V[i][0] - c.x0, V[i][1], V[i][2] - c.z0); if (U) UU.push(U[i][0], U[i][1]); } };
   const ecke = (p, w) => { const nx = -p[3] * w, nz = p[2] * w; return [[p[0] - nx, H(p[0] - nx, p[1] - nz) + .215, p[1] - nz], [p[0] + nx, H(p[0] + nx, p[1] + nz) + .215, p[1] + nz]]; };
-  for (const [ax, az, bx, bz, s0, art, sd] of VS) { const L = Math.hypot(bx - ax, bz - az); if (L < .1) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, voll = (art & 3) === 2;
-    const at = s => { const f = (s - s0) / L; return lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, 1); };
+  for (const [ax, az, bx, bz, s0, art, sd] of VS) { const L = Math.hypot(bx - ax, bz - az); if (L < .1) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, voll = (art & 3) === 2, bus = !!(art & 8);
+    const at = s => { const f = (s - s0) / L; return lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, 1, bus); };
     const k0 = Math.floor(s0 / 3), k1 = Math.floor((s0 + L) / 3);
     for (let k = k0; k <= k1; k++) { const sa = Math.max(s0, k * 3), sb = Math.min(s0 + L, k * 3 + (voll ? 3 : 1.5)); if (sb - sa < .05) continue;
       const pa = at(sa), pb = at(sb); if (!pa || !pb) continue; const A = ecke(pa, .06), B = ecke(pb, .06); quad([A[0], B[0], B[1], A[1]]); }
-    for (let m = Math.ceil((s0 - 25) / 50); 25 + m * 50 < s0 + L; m++) { const sm = 25 + m * 50, f = (sm - s0) / L, gegen = sd < 0 && !(art & 4);   // Gegenrichtung auf dem linken Streifen einer Zweirichtungsstrasse
-      const p = lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, .5); if (!p) continue; const tx = gegen ? -p[2] : p[2], tz = gegen ? -p[3] : p[3], rx = -tz, rz = tx;
-      const pt = (l, w) => { const x = p[0] + tx * l + rx * w, z = p[1] + tz * l + rz * w; return [x, H(x, z) + .217, z]; };
-      quad([pt(-.85, -.45), pt(-.85, .45), pt(.85, .45), pt(.85, -.45)], [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
+    const s1 = bus ? 10 : 25; for (let m = Math.ceil((s0 - s1) / 50); s1 + m * 50 < s0 + L; m++) { const sm = s1 + m * 50, f = (sm - s0) / L, gegen = sd < 0 && !(art & 4);   // BUS 15 m vor dem Velosymbol   // Gegenrichtung auf dem linken Streifen einer Zweirichtungsstrasse
+      const p = lage(ax + (bx - ax) * f, az + (bz - az) * f, dx, dz, sd, .5, bus); if (!p) continue; const tx = gegen ? -p[2] : p[2], tz = gegen ? -p[3] : p[3], rx = -tz, rz = tx;
+      const pt = (l, w) => { const x = p[0] + tx * l + rx * w, z = p[1] + tz * l + rz * w; return [x, H(x, z) + .217, z]; }, hl = bus ? 2.0 : .85, hw = bus ? .8 : .45;   // BUS 1,6 × 4 m
+      quad([pt(-hl, -hw), pt(-hl, hw), pt(hl, hw), pt(hl, -hw)], [[0, 0], [1, 0], [1, 1], [0, 1]], bus); } }
   if (P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, moebVeloMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
   if (Q.length) { if (!_moebPiktoMat) _moebPiktoMat = new THREE.MeshLambertMaterial({ alphaTest: .5, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, map: canvasTex(128, 128, (g) => {   // Velo von der Seite, zum Fahrer hin aufrecht (gestreckt)
       g.strokeStyle = '#f2c200'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; for (const x of [34, 94]) { g.beginPath(); g.arc(x, 90, 24, 0, TAU); g.stroke(); }
       g.beginPath(); g.moveTo(34, 90); g.lineTo(56, 50); g.lineTo(62, 90); g.lineTo(34, 90); g.moveTo(56, 50); g.lineTo(88, 50); g.lineTo(62, 90); g.moveTo(88, 50); g.lineTo(94, 90); g.moveTo(88, 50); g.lineTo(84, 36); g.lineTo(96, 34); g.moveTo(48, 40); g.lineTo(62, 40); g.moveTo(54, 40); g.lineTo(56, 50); g.stroke(); }) });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(QU, 2)); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, _moebPiktoMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); } }
+    const m = new THREE.Mesh(g, _moebPiktoMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  if (BQ.length) { if (!_moebBusMat) _moebBusMat = new THREE.MeshLambertMaterial({ alphaTest: .5, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, map: canvasTex(128, 256, (g, W, Hh) => {   // gelbes «BUS», längs gestreckt
+      g.fillStyle = '#f2c200'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(W / 2, Hh / 2); g.scale(1, 4.5); g.font = 'bold 56px Arial, Helvetica, sans-serif'; g.fillText('BUS', 0, 0); g.restore(); }) });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BQ, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(BQU, 2)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, _moebBusMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); } }
 // Ladenschilder: Name weiss auf dunkler Tafel (0,5 m hoch, Mitte 3 m über dem Boden) an der nächsten Aussenwand eines geschlossenen Hauses bis 15 m: zuerst die Wand an der Strasse der Adresse (addr:street), dann Wände mit Strasse davor;
 // je Wandkante ohne Überlappung, sonst die nächste Wand. Apotheken mit grünem Kreuz quer zur Wand. Farben, Masse und Schrift genähert. Höchstens 48 Schilder je 200-m-Feld (Handy 24)
 let _moebLM = null;

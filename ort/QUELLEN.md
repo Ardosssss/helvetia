@@ -1230,6 +1230,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Busspuren aus OpenStreetMap (23.12.2026)
+
+Bisher fehlten die Busspuren auf den Strassen.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `v` der Möbel-Ebene wie die Velostreifen, Art + 8; OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Grundlage sind `busway`, `busway:both`, `busway:right` und `busway:left` = `lane`.
+  - Dazu kommen `bus:lanes` und `psv:lanes`, wenn die äusserste Spur rechts oder links `designated` ist.
+  - Brücken und Tunnel sind weggelassen.
+  - **Ergebnis:** 1325 Züge (je Seite einer), 75 km. Die meisten liegen in Genf (720 in den Regionen -20_8 und -21_8), dann in Luzern, Lausanne, Bern und Zürich.
+  - Die Velostreifen sind unverändert (34 379 Züge, 4354 km).
+- **Im Spiel** (`src/moebel.js`, zusammen mit den Velostreifen gezeichnet):
+  - **Breite:** Die Busspur ist 3,1 m breit, höchstens die halbe Fahrbahn weniger 0,3 m.
+  - **Linie:** durchgezogene gelbe Trennlinie, 12 cm breit. Auf Fahrbahnen, wo die Busspur fast die ganze Hälfte einnimmt, fehlt die Linie, und nur der Schriftzug bleibt.
+  - **Schriftzug:** alle 50 m ein gelbes «BUS» in der Spurmitte, längs gestreckt (1,6 × 4 m), zum Verkehr lesbar. Er liegt 15 m vor einem allfälligen Velosymbol, damit sich die beiden nicht überdecken.
+  - Masse, Linienart (in Wirklichkeit an Kreuzungen oft unterbrochen) und Schrift sind genähert. Die Fahrbahnbreite im Spiel stammt aus `lanes` bzw. der Strassenklasse.
+- **Sichtprüfung:**
+  - Zürich, Albisstrasse: gelbe Trennlinie der Busspur, «BUS» und daneben der Velostreifen mit Velosymbol. Im ersten Entwurf lag «BUS» auf dem Velosymbol und war zu wenig gestreckt.
+  - Genf, Voie Centrale: durchgezogene gelbe Linie der Busspur.
+- **Prüfung** (`pruefung_desktop_bus.json`, `pruefung_handy_bus.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,35 m, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,92 m, 7,6 Bilder/s, mittleres Bild 117 ms, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Andreaskreuz an den Bahnübergängen (23.12.2026)
 
 - Über den Blinklichtern der Bahnübergänge (`src/moebel.js`, Vorlage `blinklicht`) lag bisher nur ein weisses Band. Jetzt sitzt dort das Andreaskreuz: zwei gekreuzte weisse Balken (1,1 m) mit rotem Rand, Mitte 2,78 m über dem Boden. Der Mast ist dafür 3 m hoch.

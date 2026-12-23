@@ -52,8 +52,9 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
   const sb = []; for (let k = 0; k < 6; k++) sb.push(MB(.09, .5, .06, 0, .25 + k * .5, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
   mk('schrankenarm', sb);                                                                                                                  // Schrankenbaum offen (senkrecht), 3 m, rot-weiss; Länge skaliert
   mk('schranke', [MB(.3, 1.1, .3, 0, .55, 0, '#e8e8e4'), MB(.32, .08, .32, 0, 1.1, 0, '#c4232b')]);                                       // Antriebskasten
-  mk('blinklicht', [MC(.06, 2.4, 0, 1.2, 0, '#8e9398'), MB(.8, .32, .05, 0, 2.2, .04, '#1d1f21'), MC(.11, .04, -.22, 2.2, .08, '#b3261e', 10, Math.PI / 2), MC(.11, .04, .22, 2.2, .08, '#b3261e', 10, Math.PI / 2),
-    MB(.8, .12, .03, 0, 2.48, .04, '#f4f4f2')]);                                                                                                // Blinklicht mit zwei roten Lampen (genähert)
+  mk('blinklicht', [MC(.06, 3.0, 0, 1.5, 0, '#8e9398'), MB(.8, .32, .05, 0, 2.2, .04, '#1d1f21'), MC(.11, .04, -.22, 2.2, .08, '#b3261e', 10, Math.PI / 2), MC(.11, .04, .22, 2.2, .08, '#b3261e', 10, Math.PI / 2),
+    MB(1.16, .2, .015, 0, 2.78, .035, '#c4232b', 0, 0, .55), MB(1.16, .2, .015, 0, 2.78, .035, '#c4232b', 0, 0, -.55),
+    MB(1.1, .14, .02, 0, 2.78, .045, '#f4f4f2', 0, 0, .55), MB(1.1, .14, .02, 0, 2.78, .045, '#f4f4f2', 0, 0, -.55)]);                        // Blinklicht mit zwei roten Lampen, darüber das Andreaskreuz (weiss mit rotem Rand; genähert)
   return V; })();
 // alle Strassen bis Klasse maxCls im Umkreis r: je Strasse der nächste Punkt (wie nearRoad)
 function moebStrassen(x, z, maxCls, r) { const out = new Map(), c0 = Math.floor((x - r) / 40), c1 = Math.floor((x + r) / 40), d0 = Math.floor((z - r) / 40), d1 = Math.floor((z + r) / 40);

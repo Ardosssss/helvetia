@@ -1230,6 +1230,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Andreaskreuz an den Bahnübergängen (23.12.2026)
+
+- Über den Blinklichtern der Bahnübergänge (`src/moebel.js`, Vorlage `blinklicht`) lag bisher nur ein weisses Band. Jetzt sitzt dort das Andreaskreuz: zwei gekreuzte weisse Balken (1,1 m) mit rotem Rand, Mitte 2,78 m über dem Boden. Der Mast ist dafür 3 m hoch.
+- Die Lage der Übergänge und Blinklichter ist unverändert (OSM `railway=level_crossing` mit `crossing:light` bzw. Schranken). Form, Masse und der Winkel der Balken sind genähert. Die Rückseite ist rot statt grau, und das Zusatzkreuz für mehrgleisige Übergänge fehlt.
+- **Sichtprüfung:** Bahnübergang bei Werthenstein (LU): Kreuz auf dem Blinklichtmast über den roten Lampen.
+- **Prüfung** (`pruefung_desktop_andreaskreuz.json`, `pruefung_handy_andreaskreuz.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,67 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,19 m, 7,7 Bilder/s, mittleres Bild 117 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 78 (23.12.2026)
 
 - Beide Live-Branches stehen auf 3e41b31. Neu sind Haltelinien mit dem Schriftzug STOP bei den Stoppsignalen und Wartelinien bei «Kein Vortritt».

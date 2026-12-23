@@ -1230,6 +1230,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 76 (23.12.2026)
+
+- Beide Live-Branches stehen auf ea1e9ce. Neu sind:
+  - blaue Stationsschilder auf den Bahnsteigen;
+  - nachts beleuchtete Laden- und Stationsschilder.
+- Geändert sind Spielcode (`src/bahn.js`, `src/moebel.js`, gebaut in `index.html`), die Repo-Ebene `bahn/` (Feld `bn`) und `pipeline/bahn.py`. Kein Upload auf R2.
+- Live-Test in Luzern und Siselen-Finsterhennen:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Die Schilder «Luzern» und «Siselen-Finsterhennen» stehen wie in der Vorschau auf den Bahnsteigen.
+
 ## Laden- und Stationsschilder nachts beleuchtet (23.12.2026)
 
 - Die Schilder von Läden, Gaststätten, Apotheken, Banken, Post und Hotels (`src/moebel.js`) sowie die Stationsschilder (`src/bahn.js`) leuchten nachts. Ihr Bild ist auch das Bild des Eigenleuchtens.

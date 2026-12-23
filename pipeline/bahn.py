@@ -10,6 +10,7 @@ Feld 's': Signale und Prellboecke [typ, x, z, fahrtrichtung_mrad, seite] (Dezime
 (railway:signal:main/combined), 2 Vorsignal (nur distant), 3 Zwergsignal (minor), 5 Prellbock (railway=buffer_stop, Richtung zum Gleisende).
 Fahrtrichtung: Richtung des Gleises am Knoten, bei railway:signal:direction=backward umgekehrt; seite -1 links, 1 rechts (railway:signal:position,
 ohne Angabe links: in OSM die haeufigere Angabe). Signale ohne Signalart, mit direction=both und reine Geschwindigkeitstafeln fehlen.
+Feld 'bn': je Eintrag in 'b' der Name der naechsten Station (railway=station/halt mit name) bis 500 m vom Mittelpunkt des Bahnsteigs, sonst ''.
 Spurweite: erste Zahl aus gauge, sonst 1435 (Normalspur) bzw. 1000 (narrow_gauge, Tram; die Schweizer Trams fahren auf Meterspur)."""
 import os, re, json, math, collections
 import osmium
@@ -76,16 +77,15 @@ def unten(t):
 def hoehe(t):
     try: h = float((t.get('height') or '').replace(',', '.').replace('m', '').strip()); return int(round(h * 100)) if .15 <= h <= 1.2 else 55
     except ValueError: return 55
+PLAT, STAT = [], []                               # Bahnsteige (Ring, Hoehe); Stationen (railway=station/halt mit name) fuer die Stationsschilder
 def ablegen(ring, h):
     if len(ring) < 3: return
-    keys = {(math.floor(x / 8000), math.floor(z / 8000)) for x, z in ring}
-    for ix, iz in keys:
-        x0, z0 = ix * 8000, iz * 8000
-        bst[(ix, iz)].append([h] + [v for x, z in ring for v in (round((x - x0) * 10), round((z - z0) * 10))])
-    st['Bahnsteige'] += 1
+    PLAT.append((ring, h)); st['Bahnsteige'] += 1
+bnam = collections.defaultdict(list)
 fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('railway'))
 for o in fp:
     t = o.tags
+    if o.is_node() and t.get('railway') in ('station', 'halt') and t.get('name') and not unten(t): STAT.append((wx(o.location.lon), wz(o.location.lat), t.get('name').strip())); continue
     if t.get('railway') != 'platform' or unten(t): continue
     try:
         if o.is_area():
@@ -99,8 +99,21 @@ for o in fp:
             g = LineString(P).buffer(w / 2, cap_style=2, join_style=2)
             if g.geom_type == 'Polygon': ablegen(list(g.exterior.coords)[:-1], hoehe(t))
     except Exception: st['Bahnsteig fehlerhaft'] += 1
+SG = collections.defaultdict(list)
+for x, z, nm in STAT: SG[(math.floor(x / 500), math.floor(z / 500))].append((x, z, nm))
+for ring, h in PLAT:                              # Name der naechsten Station bis 500 m vom Mittelpunkt des Bahnsteigs
+    mx, mz = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring); best = None
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1):
+            for x, z, nm in SG.get((math.floor(mx / 500) + a, math.floor(mz / 500) + b), ()):
+                d = math.hypot(x - mx, z - mz)
+                if d < 500 and (best is None or d < best[0]): best = (d, nm)
+    nm = best[1] if best else ''; st['Bahnsteig mit Stationsname'] += bool(nm)
+    for ix, iz in {(math.floor(x / 8000), math.floor(z / 8000)) for x, z in ring}:
+        x0, z0 = ix * 8000, iz * 8000
+        bst[(ix, iz)].append([h] + [v for x, z in ring for v in (round((x - x0) * 10), round((z - z0) * 10))]); bnam[(ix, iz)].append(nm)
 n = 0
 for k in set(reg) | set(bst) | set(sigreg):
     ix, iz = k
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': reg.get(k, []), 'b': bst.get(k, []), 's': sigreg.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':')); n += 1
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'g': reg.get(k, []), 'b': bst.get(k, []), 'bn': bnam.get(k, []), 's': sigreg.get(k, [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False); n += 1
 print(dict(st), n, 'Regionen')

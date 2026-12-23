@@ -1,6 +1,6 @@
 /* ============================================================ Bahngleise (bahn/{ix}_{iz}.json, erzeugt von pipeline/bahn.py aus OpenStreetMap, ODbL)
    Jedes Gleis einzeln: Schotterbett mit Schwellen, zwei Schienen (Kopf blank, Flanken rostbraun), bei Zahnradbahnen die Zahnstange, bei Fahrleitung
-   Masten mit Ausleger, Fahrdraht und Tragseil. Strassenbahnen und Bahnübergänge bündig in der Fahrbahn, ohne Schotter. Tunnel fehlen in den Daten.
+   Masten mit Ausleger, Fahrdraht und Tragseil. Auf den Bahnsteigen Stationsschilder mit dem Namen der nächsten Station. Strassenbahnen und Bahnübergänge bündig in der Fahrbahn, ohne Schotter. Tunnel fehlen in den Daten.
    Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden, mit Pfeilern (Stein- und Bogenbrücken mit Rundbögen). Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
@@ -29,11 +29,11 @@ function bahnSigV() { if (_bahnSigV) return _bahnSigV; const V = {}, B = (w, h, 
   return _bahnSigV = V; }
 function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
-  for (const e of d.b || []) { const n = (e.length - 1) / 2; if (n < 3) continue;                  // Bahnsteige: Umriss, Höhe über Schienenoberkante
+  for (let bi = 0; bi < (d.b || []).length; bi++) { const e = d.b[bi], n = (e.length - 1) / 2; if (n < 3) continue;   // Bahnsteige: Umriss, Höhe über Schienenoberkante, Stationsname (bn)
     const sig = 'b' + n + ',' + Math.round(x0 * 10 + e[1]) + ',' + Math.round(z0 * 10 + e[2]); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);
     const R = new Float64Array(n * 2); let xa = 1e9, za = 1e9, xb = -1e9, zb = -1e9, mx = 0, mz = 0;
     for (let i = 0; i < n; i++) { const x = x0 + e[1 + i * 2] / 10, z = z0 + e[2 + i * 2] / 10; R[i * 2] = x; R[i * 2 + 1] = z; xa = Math.min(xa, x); xb = Math.max(xb, x); za = Math.min(za, z); zb = Math.max(zb, z); mx += x / n; mz += z / n; }
-    const p = { h: e[0] / 100, R, n, xa, za, xb, zb, top: undefined };
+    const p = { h: e[0] / 100, R, n, xa, za, xb, zb, top: undefined, name: (d.bn || [])[bi] || '' };
     for (let gx = Math.floor(xa / 40); gx <= Math.floor(xb / 40); gx++) for (let gz = Math.floor(za / 40); gz <= Math.floor(zb / 40); gz++) { const k = GK(gx, gz); let a = BAHN.B.get(k); if (!a) BAHN.B.set(k, a = []); a.push(p); }
     const k = BAHN_FK(Math.floor(mx / BAHN_F), Math.floor(mz / BAHN_F)); let a = BAHN.ZB.get(k); if (!a) BAHN.ZB.set(k, a = []); a.push(p); neu.add(k); }
   for (const e of d.s || []) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, sig = 's' + Math.round(x * 10) + ',' + Math.round(z * 10); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);   // Signale und Prellböcke
@@ -127,13 +127,41 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
       for (let k = 0; k < m; k++) { const x0 = ax + (bx - ax) * k / m, z0 = az + (bz - az) * k / m, x1 = ax + (bx - ax) * (k + 1) / m, z1 = az + (bz - az) * (k + 1) / m;
         quad([x0, t, z0], [x1, t, z1], [x1, Math.min(t, H(x1, z1)) - .25, z1], [x0, Math.min(t, H(x0, z0)) - .25, z0], WAND);
         const ix = -(bz - az) / L * sg * .3, iz = (bx - ax) / L * sg * .3; quad([x0, t + .006, z0], [x1, t + .006, z1], [x1 + ix, t + .006, z1 + iz], [x0 + ix, t + .006, z0 + iz], KANTE); } } }   // helle Randsteine, 0,3 m
+  bahnStationsschilder(c, ms, quad);
   if (SP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(SU, 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnSchotterMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }
   if (TP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(TP, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(TC, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnStahlMat); m.position.set(ox, 0, oz); m.castShadow = true; m.receiveShadow = true; ms.push(m); }
   if (D.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(D, 3)); const m = new THREE.LineSegments(g, bahnDrahtMat); m.position.set(ox, 0, oz); m.frustumCulled = false; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
-function bahnFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; BAHN.F.delete(c.k); }
+// Stationsschilder: auf Bahnsteigen mit Stationsnamen (nächste railway=station/halt bis 500 m) längs der Bahnsteigachse, alle rund 60 m (unter 40 m eines in der Mitte),
+// beidseitig: weisse Schrift auf dunkelblauer Tafel (0,5 m hoch, Mitte 2,7 m über dem Bahnsteig) auf zwei grauen Pfosten. Farben, Masse und Schrift genähert. Höchstens 24 je Feld
+const BAHN_PFOSTEN = new THREE.Color('#8e9398');
+let _bahnSM = null;
+function bahnStationsschilder(c, ms, quad) { const SS = [];
+  for (const p of c.bst || []) { if (!p.name || SS.length >= 24) continue; const t = bahnTop(p); let mx = 0, mz = 0, sxx = 0, szz = 0, sxz = 0;
+    for (let i = 0; i < p.n; i++) { mx += p.R[i * 2] / p.n; mz += p.R[i * 2 + 1] / p.n; }
+    for (let i = 0; i < p.n; i++) { const dx = p.R[i * 2] - mx, dz = p.R[i * 2 + 1] - mz; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; }
+    const ang = .5 * Math.atan2(2 * sxz, sxx - szz), ax = Math.cos(ang), az = Math.sin(ang); let s0 = 1e9, s1 = -1e9, q0 = 1e9, q1 = -1e9;   // Längsachse aus der Hauptrichtung der Eckpunkte
+    for (let i = 0; i < p.n; i++) { const dx = p.R[i * 2] - mx, dz = p.R[i * 2 + 1] - mz, sv = dx * ax + dz * az, qv = -dx * az + dz * ax; s0 = Math.min(s0, sv); s1 = Math.max(s1, sv); q0 = Math.min(q0, qv); q1 = Math.max(q1, qv); }
+    const L = s1 - s0; if (L < 15 || q1 - q0 < 2) continue; const cq = (q0 + q1) / 2, n = L < 40 ? 1 : Math.floor((L - 24) / 60) + 1;
+    for (let k = 0; k < n && SS.length < 24; k++) { const sv = n === 1 ? (s0 + s1) / 2 : s0 + 12 + (L - 24) * k / (n - 1); SS.push({ x: mx + ax * sv - az * cq, y: t, z: mz + az * sv + ax * cq, ax, az, n: p.name }); } }
+  if (!SS.length) return; const g = _bahnSM || (_bahnSM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 64, PV = RH / .5;
+  for (const e of SS) { g.font = `bold 40px ${F}`; e.tm = g.measureText(e.n).width / 40 * .28; e.W = Math.max(1.2, Math.min(4.5, e.tm + .5)); }
+  const N = SS.length, tex = canvasTex(RW, RH * N, (cx) => { cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    SS.forEach((e, i) => { const y0 = RH * i, k = RW / e.W; cx.fillStyle = '#f2f2ee'; cx.fillRect(0, y0, RW, RH); cx.fillStyle = '#1f2f6b'; cx.fillRect(.025 * k, y0 + .025 * PV, RW - .05 * k, RH - .05 * PV);
+      const sx = k / PV * Math.min(1, (e.W - .3) / e.tm); cx.fillStyle = '#ffffff'; cx.save(); cx.translate(RW / 2, y0 + RH / 2 + 2); cx.scale(sx, 1); cx.font = `bold ${Math.round(.28 * PV)}px ${F}`; cx.fillText(e.n, 0, 0); cx.restore(); }); });
+  const P = [], UV = [], NO = [];
+  SS.forEach((e, i) => { const v0 = 1 - (i + 1) / N + .5 / (RH * N), v1 = 1 - i / N - .5 / (RH * N), w = e.W / 2, ym = e.y + 2.7, nx = -e.az, nz = e.ax;
+    for (const sg of [1, -1]) { const ox = nx * sg * .03, oz = nz * sg * .03, q = (sv, yy) => [e.x + ox + e.ax * sv * sg - c.x0, yy, e.z + oz + e.az * sv * sg - c.z0];   // Rückseite gespiegelt angelegt
+      const V = [q(-w, ym - .25), q(w, ym - .25), q(w, ym + .25), q(-w, ym + .25)], T = [[0, v0], [1, v0], [1, v1], [0, v1]];
+      for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...V[k]); UV.push(...T[k]); NO.push(nx * sg, 0, nz * sg); } }
+    for (const sv of [-(w - .25), w - .25]) { const px = e.x + e.ax * sv, pz = e.z + e.az * sv, h = .04, y1 = ym + .25;   // Pfosten 8 × 8 cm
+      const C4 = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([a, b]) => [px + e.ax * a - e.az * b, pz + e.az * a + e.ax * b]);
+      for (let j = 0; j < 4; j++) { const [a, b] = [C4[j], C4[(j + 1) % 4]]; quad([a[0], e.y, a[1]], [b[0], e.y, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], BAHN_PFOSTEN); } } });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(NO, 3));
+  const mat = new THREE.MeshLambertMaterial({ map: tex }), m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.userData.frei = () => { tex.dispose(); mat.dispose(); }; ms.push(m); }
+function bahnFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; BAHN.F.delete(c.k); }
 let _bahnT = 0;
 function updBahn(px, pz) { const now = performance.now(); if (now - _bahnT < 400) return; _bahnT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

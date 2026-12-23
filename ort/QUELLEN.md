@@ -1230,6 +1230,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Stationsschilder auf den Bahnsteigen (23.12.2026)
+
+Bisher hatten die Bahnsteige keine Stationsschilder.
+
+- **Daten** (`pipeline/bahn.py`, Feld `bn` der Bahn-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Zu jedem Bahnsteig in `b` steht in `bn` an derselben Stelle der Name der nächsten Station (`railway=station` oder `halt` mit `name`, nicht unterirdisch). Gesucht wird bis 500 m vom Mittelpunkt des Bahnsteigs; ohne Treffer steht dort `''`.
+  - 3291 von 4170 Bahnsteigen haben einen Namen. Die übrigen liegen weiter als 500 m von einer benannten Station oder gehören zu Haltestellen ohne solche Station (etwa Tram); einzeln geprüft ist das nicht.
+  - Gleise, Bahnsteige und Signale sind unverändert, das ist mit einem Vergleich aller Dateien geprüft.
+- **Im Spiel** (`src/bahn.js`):
+  - **Lage:** Die Längsachse eines Bahnsteigs kommt aus der Hauptrichtung seiner Eckpunkte. Die Schilder stehen auf der Achsmitte quer zur Breite, alle rund 60 m mit 12 m Abstand zu den Enden. Unter 40 m Länge steht eines in der Mitte.
+  - **Schild:** weisse, fette Schrift (Arial) auf dunkelblauer Tafel mit hellem Rand, 0,5 m hoch, Mitte 2,7 m über dem Bahnsteig.
+    - Die Breite richtet sich nach dem Namen, 1,2 bis 4,5 m.
+    - Beidseitig lesbar, parallel zu den Gleisen, auf zwei grauen Pfosten.
+  - Höchstens 24 Schilder je Bahn-Feld. Je Feld gibt es ein gemeinsames Bild; es wird beim Entladen freigegeben.
+  - Farben, Masse, Schrift und Abstände sind genähert. Hängende Schilder unter Perrondächern und die Schilder der Privatbahnen sind nicht unterschieden.
+- **Sichtprüfung:** Siselen-Finsterhennen: blaues Schild «Siselen-Finsterhennen» auf zwei Pfosten am Bahnsteig.
+  - Luzern: Schild «Luzern» auf dem langen Bahnsteig zwischen Gleisen und Fahrleitung.
+  - Grenze: Am Südende des längsten Luzerner Bahnsteigs steht ein Schild auf Strassenhöhe vor dem Bahnhofsgebäude (Zentralstrasse). Der OSM-Umriss des Bahnsteigs reicht dort bis an die Halle, die im Spiel fehlt.
+- **Prüfung** (`pruefung_desktop_station.json`, `pruefung_handy_station.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,63 m. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,31 m, 9,5 Bilder/s, mittleres Bild 100 ms. Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Die höhere Bildrate kommt von der schnelleren Maschine nach dem Neustart des Containers (Desktop 2,7 statt 1,5 Bilder/s), nicht von dieser Änderung.
+
 ## Livegang 75 (23.12.2026)
 
 - Beide Live-Branches stehen auf 851b559. Neu sind die Ladenschilder: Läden, Gaststätten, Apotheken (mit grünem Kreuz), Banken, Poststellen und Hotels mit ihrem Namen an der Fassade.

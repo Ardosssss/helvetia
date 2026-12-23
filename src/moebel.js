@@ -250,7 +250,8 @@ function moebLaeden(c, LS, I) { const g = _moebLM || (_moebLM = document.createE
     const V = [q(-w, e.y - .25), q(w, e.y - .25), q(w, e.y + .25), q(-w, e.y + .25)], T = [[0, v0], [1, v0], [1, v1], [0, v1]];
     for (const k of [0, 1, 2, 0, 2, 3]) { P.push(...V[k]); UV.push(...T[k]); N.push(e.nx, 0, e.nz); } });
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
-  const mat = new THREE.MeshLambertMaterial({ map: tex }), m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.userData.frei = () => { tex.dispose(); mat.dispose(); }; return m; }
+  const mat = new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: nightMats.length ? nightMats[0].emissiveIntensity : 0 }), m = new THREE.Mesh(geo, mat);   // nachts beleuchtet (genähert)
+  nightMats.push(mat); m.position.set(c.x0, 0, c.z0); m.userData.frei = () => { const i = nightMats.indexOf(mat); if (i >= 0) nightMats.splice(i, 1); tex.dispose(); mat.dispose(); }; return m; }
 // Namensschilder der Haltestellen: schwarze Schrift auf dem weissen Schild unter der Haltestellentafel (2,0 m), beidseitig; je Feld ein Bild mit einer Zeile je Name (auch für die Haltestellen im Gebiet Beromünster, src/umgebung.js)
 let _moebHM = null;
 function moebHaltNamen(c, HS, ms) { const g = _moebHM || (_moebHM = document.createElement('canvas').getContext('2d')), F = 'Arial, Helvetica, sans-serif', RW = 512, RH = 48, PV = RH / .2;   // Zeile 512 × 48 Pixel = Schild W × 0,2 m

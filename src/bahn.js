@@ -160,7 +160,8 @@ function bahnStationsschilder(c, ms, quad) { const SS = [];
       const C4 = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([a, b]) => [px + e.ax * a - e.az * b, pz + e.az * a + e.ax * b]);
       for (let j = 0; j < 4; j++) { const [a, b] = [C4[j], C4[(j + 1) % 4]]; quad([a[0], e.y, a[1]], [b[0], e.y, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], BAHN_PFOSTEN); } } });
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(NO, 3));
-  const mat = new THREE.MeshLambertMaterial({ map: tex }), m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.userData.frei = () => { tex.dispose(); mat.dispose(); }; ms.push(m); }
+  const mat = new THREE.MeshLambertMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: nightMats.length ? nightMats[0].emissiveIntensity : 0 }), m = new THREE.Mesh(geo, mat);   // nachts beleuchtet (genähert)
+  nightMats.push(mat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.userData.frei = () => { const i = nightMats.indexOf(mat); if (i >= 0) nightMats.splice(i, 1); tex.dispose(); mat.dispose(); }; ms.push(m); }
 function bahnFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; BAHN.F.delete(c.k); }
 let _bahnT = 0;
 function updBahn(px, pz) { const now = performance.now(); if (now - _bahnT < 400) return; _bahnT = now;

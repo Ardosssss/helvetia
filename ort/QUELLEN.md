@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 90 (24.12.2026)
+
+- Beide Live-Branches stehen auf 4c2414e. Neu: Züge sind feste Hindernisse für Figur und Fahrzeuge; die Spitze eines fahrenden Zuges stösst die Figur zur Seite.
+- Geändert ist nur der Spielcode (`src/zuege.js`, `src/d_ent.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Sursee:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Die Figur läuft mit gedrückter W-Taste auf einen Regionalzug am Bahnsteig zu und bleibt wie in der Vorschau 1,90 m neben der Achse stehen.
+
 ## Züge sind fest (24.12.2026)
 
 - **Neu** (`src/zuege.js`, `src/d_ent.js`): Die Wagenkästen der fahrenden Züge sind Hindernisse. Die Masse stammen aus den Wagenmodellen: Länge, Breite und Höhe bis zum Dach.

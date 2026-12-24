@@ -1230,6 +1230,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Spur- und Randlinien auf Autobahnen und Einbahn-Hauptstrassen (24.12.2026)
+
+- Bisher hatten nur Zweirichtungsstrassen der Klassen 1 bis 3 eine Markierung (unterbrochene Mittellinie). Einbahn-Fahrbahnen hatten keine. Das betrifft auch die getrennten Richtungsfahrbahnen der Autobahnen.
+- **Neu** (`src/c_zone.js`, beim Bau der Strassen einer Region; nicht auf den Dorfstrassen von Beromünster):
+  - Einbahn-Fahrbahnen der Klassen 0 bis 2 bekommen Spurtrennlinien. Klasse 0 umfasst Autobahnen, Autostrassen und ihre Anschlüsse, die Klassen 1 und 2 Haupt- und Nebenstrassen.
+  - **Spurzahl:** aus der Breite, so wie die Pipeline sie aus `lanes` berechnet (3,2 m je Spur plus 0,8 m). Ohne `lanes` gilt die Standardbreite einer Einbahn-Hauptstrasse, 6,6 m, also 2 Spuren.
+  - **Spurtrennlinien:** weiss, 15 cm breit, gleichmässig zwischen 0,4 m Rand links und rechts verteilt.
+    - Klasse 0: 6 m Strich, 12 m Lücke.
+    - Klassen 1 und 2: 3 m Strich, 6 m Lücke.
+  - **Randlinien:** nur Klasse 0, durchgezogen weiss, 20 cm breit, 0,3 m innerhalb des Fahrbahnrands.
+  - Masse und Strichlängen sind genähert. Sperrflächen, Pfeile und Ausfahrtsmarkierungen fehlen.
+- **Sichtprüfung:** A1 bei Zürich (dreispurig, `lanes=3`): unterbrochene Spurtrennlinien und Randlinien auf beiden Richtungsfahrbahnen.
+- **Prüfung** (`pruefung_desktop_spurlinien.json`, `pruefung_handy_spurlinien.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,3 m, 9,2 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 83 (24.12.2026)
 
 - Beide Live-Branches stehen auf 0d76d7e. Neu sind die weisse Sicherheitslinie an den Bahnsteigkanten zum Gleis und der asphaltgraue Bahnsteigbelag.

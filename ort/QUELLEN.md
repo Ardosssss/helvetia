@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Möbel auf den Trottoirs angehoben (24.12.2026)
+
+- **Fehler:** Seit es Trottoirs gibt, stehen viele Möbel darauf. Bänke, Briefkästen, Abfalleimer, Haltestellentafeln und Lampen standen aber weiter auf Geländehöhe und steckten bis 29 cm im Trottoir.
+- **Behoben** (`src/moebel.js`, `moebZelle`):
+  - Ein Feld baut jetzt zuerst seine Trottoirs; ihre Vierecke kommen ins Raster der begehbaren Flächen.
+  - Danach wird alles, was auf einem Trottoir steht, um dessen Höhe angehoben: Möbel, Lampenmasten mit Arm und Kopf, die Namensschilder der Haltestellen und die Lichtkegel.
+  - Berücksichtigt sind die Trottoirs aller schon gebauten Felder. Steht ein Möbel auf einem Trottoirstück, das zu einem noch nicht gebauten Nachbarfeld gehört, bleibt es auf Geländehöhe; das betrifft nur Feldränder.
+  - Orts- und Tempotafeln stehen meist hinter dem Trottoir und sind nicht angepasst.
+- **Sichtprüfung:**
+  - Zürich, Elsastrasse: Briefkasten auf dem Trottoir.
+  - Zürich, Kehlhofstrasse: Haltestellentafel auf dem Trottoir.
+- **Prüfung** (`pruefung_desktop_moebel_trottoir.json`, `pruefung_handy_moebel_trottoir.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 10,9 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 85 (24.12.2026)
 
 - Beide Live-Branches stehen auf 6415359. Neu sind die Richtungspfeile auf den Fahrspuren vor Kreuzungen.

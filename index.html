@@ -2615,8 +2615,12 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
         if (g.b) { I.push(['schranke', px, py, pz, a, 1]); I.push(['schrankenarm', px, py + 1.15, pz, a, (g.b === 1 ? hw * 2 : hw) / 3]); }
         if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5; I.push(['blinklicht', qx, H(qx, qz), qz, a, 1]); } } } }
+  const MS0 = [], TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
   const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
-  const ms = [];
+  if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
+    for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
+    for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
+  const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
   for (const [list, mat] of [[I, moebMat], [L, umgLampMat]]) { if (!list.length) continue; let n = 0; for (const it of list) n += MOEB_V[it[0]][0].length;
     const P = new Float32Array(n), N = new Float32Array(n), C = new Float32Array(n); let o = 0;
@@ -2638,7 +2642,6 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
   if (BU.length) moebSchwellen(c, BU, ms);
   if (GT.length) moebGatter(c, GT, ms);
   if (HL.length) moebHaltelinien(c, HL, ms);
-  const TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, ms);
   const PFs = MOEB.PF.get(c.k); if (PFs) moebPfeile(c, PFs, ms);
   const OT = MOEB.O.get(c.k) || [], POST = []; for (const o of OT) if (!o.tempo) moebOrtstafel(o, ms);
   for (const o of OT) if (o.tempo) moebTempo(o, c, ms, POST, OT);

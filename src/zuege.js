@@ -5,11 +5,12 @@
    in Tunnelportale fahren sie hinein (Tunnel fehlen in den Daten). Kurven begrenzen das Tempo (v ≈ √(1,65·R)), ein vorausfahrender Zug ebenso.
    Kein Fahrplan. Zugarten, Masse, Farben und Tempi genähert: weiss mit dunklem Fensterband und roter Front ähnlich den SBB-Regionalzügen,
    Doppelstockzüge, Güterzüge mit roter Lok (Container-, Kessel- und Schiebewandwagen), rote Schmalspurzüge; vorne drei weisse Lichter, hinten zwei rote. */
-const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, t: 0, G: {}, BU: new Map(), BL: [] };   // BU: Möbelfeld -> Bahnübergänge, BL: alle gebauten Bahnübergänge
-const ZUG_MAX = coarse ? 2 : 3, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
+const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, pauseT: 0, t: 0, G: {}, BU: new Map(), BL: [] };   // BU: Möbelfeld -> Bahnübergänge, BL: alle gebauten Bahnübergänge
+const ZUG_MAX = coarse ? 2 : 3, ZUG_TMAX = coarse ? 2 : 4, ZUG_LMAX = ZUG_MAX + ZUG_TMAX, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
 const zugSegL = (w, i) => w.cum[i + 1] - w.cum[i];
 // Knotenverzeichnis (1-m-Raster) aller Gleise ausser Strassen- und Standseilbahn, für die Anschlüsse an den Gleisenden
-function zugGleis(w) { if (w.fl & 20) return; ZUG.ver++; const P = w.P;
+const zugArtOk = (w, w2) => w.fl & 4 ? w2.fl & 68 : !(w2.fl & 4);           // Trams nur auf Tram- und Stadtbahngleisen, Züge nie auf Tramgleisen
+function zugGleis(w) { if (w.fl & 16) return; ZUG.ver++; const P = w.P;
   for (let j = 0; j < w.n; j++) { const k = Math.round(P[j * 2]) + ',' + Math.round(P[j * 2 + 1]); let a = ZUG.V.get(k); if (!a) ZUG.V.set(k, a = []); a.push(w, j); }
   for (const e of [0, 1]) { const j = e ? w.n - 1 : 0, k = Math.floor(P[j * 2] / 500) + ',' + Math.floor(P[j * 2 + 1] / 500); let a = ZUG.E.get(k); if (!a) ZUG.E.set(k, a = []); a.push(w, e); } }   // Gleisenden im 500-m-Raster (Tunnellücken)
 function zugEnde(w, e) { const P = w.P, j = e ? w.n - 1 : 0, k = e ? w.n - 2 : 1, ux = P[j * 2] - P[k * 2], uz = P[j * 2 + 1] - P[k * 2 + 1], l = Math.hypot(ux, uz) || 1; return [P[j * 2], P[j * 2 + 1], ux / l, uz / l]; }   // Endpunkt, Richtung nach aussen
@@ -21,7 +22,7 @@ function zugWeiter(w, e) { const C = w.zW || (w.zW = [null, null]), c = C[e]; if
   const j = e ? w.n - 1 : 0, [ex, ez, hx, hz] = zugEnde(w, e);
   let r = null, bs = .77; const rx = Math.round(ex), rz = Math.round(ez);
   for (let a = rx - 1; a <= rx + 1; a++) for (let b = rz - 1; b <= rz + 1; b++) { const A = ZUG.V.get(a + ',' + b); if (!A) continue;
-    for (let q = 0; q < A.length; q += 2) { const w2 = A[q], j2 = A[q + 1], Q = w2.P; if (w2 === w && j2 === j) continue;
+    for (let q = 0; q < A.length; q += 2) { const w2 = A[q], j2 = A[q + 1], Q = w2.P; if ((w2 === w && j2 === j) || !zugArtOk(w, w2)) continue;
       if (Math.abs(Q[j2 * 2] - ex) > .8 || Math.abs(Q[j2 * 2 + 1] - ez) > .8) continue;
       for (const dd of [1, -1]) { const jn = j2 + dd; if (jn < 0 || jn >= w2.n) continue;
         const ux = Q[jn * 2] - Q[j2 * 2], uz = Q[jn * 2 + 1] - Q[j2 * 2 + 1], ul = Math.hypot(ux, uz); if (ul < .01) continue;
@@ -41,7 +42,7 @@ function zugSeite(w, e) { const C = w.zS || (w.zS = [null, null]), c = C[e]; if 
 function zugGegenende(w, e) { const C = w.zL || (w.zL = [null, null]), c = C[e]; if (c && c.v === ZUG.ver) return c.r;   // nächstes offenes Gleisende gegenüber (bis 5 km, beide Richtungen höchstens 35° daneben)
   const [ex, ez, hx, hz] = zugEnde(w, e); let best = null, bd = 1e9;
   for (let a = Math.floor((ex - 5000) / 500); a <= Math.floor((ex + 5000) / 500); a++) for (let b = Math.floor((ez - 5000) / 500); b <= Math.floor((ez + 5000) / 500); b++) { const A = ZUG.E.get(a + ',' + b); if (!A) continue;
-    for (let q = 0; q < A.length; q += 2) { const w2 = A[q], e2 = A[q + 1]; if (w2 === w && e2 === e) continue; const [bx, bz, vx, vz] = zugEnde(w2, e2), dx = bx - ex, dz = bz - ez, D = Math.hypot(dx, dz); if (D < 1 || D > 5000) continue;
+    for (let q = 0; q < A.length; q += 2) { const w2 = A[q], e2 = A[q + 1]; if ((w2 === w && e2 === e) || !zugArtOk(w, w2)) continue; const [bx, bz, vx, vz] = zugEnde(w2, e2), dx = bx - ex, dz = bz - ez, D = Math.hypot(dx, dz); if (D < 1 || D > 5000) continue;
       const ca = (dx * hx + dz * hz) / D, cb = -(dx * vx + dz * vz) / D; if (ca < .82 || cb < .82) continue; let sc = D * (2.05 - ca - cb); if (sc >= bd || zugWeiter(w2, e2) || zugPrell(bx, bz)) continue;
       const sa = zugSeite(w, e), sb = sa ? zugSeite(w2, e2) : 0; if (sa && sb === sa) { sc *= 3; if (sc >= bd) continue; }   // Doppelspur: Nachbargleis drüben auf der Gegenseite, sonst über Kreuz
       bd = sc; best = [w2, e2, bx, bz, vx, vz, D]; } }
@@ -72,14 +73,14 @@ function zugVor(c, ds) {                                                    // u
     if (a.typ === 2 || a.typ === 4) { c.ext = true; c.e = e; c.off = 0; c.d = 1; c.g = a.typ === 4 ? a : null; continue; }
     return ds; }
   return 0; }
-function zugEndY(w, e) { const Y = w.zY || (w.zY = [null, null]); if (Y[e] === null) { const j = e ? w.n - 1 : 0; Y[e] = bahnY(w, e ? w.cum[w.n - 1] : 0, w.P[j * 2], w.P[j * 2 + 1]) + .42; } return Y[e]; }
+function zugEndY(w, e) { const Y = w.zY || (w.zY = [null, null]); if (Y[e] === null) { const j = e ? w.n - 1 : 0, x = w.P[j * 2], z = w.P[j * 2 + 1]; Y[e] = w.fl & 4 ? bahnStrasseY(x, z) : bahnY(w, e ? w.cum[w.n - 1] : 0, x, z) + .42; } return Y[e]; }
 function zugOrt(c, o) { const w = c.w, P = w.P;                            // Lage auf Schienenoberkante (Gleishöhe + 0,42 m)
   if (c.ext && c.g) { const g = c.g, t = Math.min(1, Math.max(0, c.off / g.L)), u = 1 - t, b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
     o.x = b0 * g.A[0] + b1 * g.P1[0] + b2 * g.P2[0] + b3 * g.B[0]; o.z = b0 * g.A[1] + b1 * g.P1[1] + b2 * g.P2[1] + b3 * g.B[1]; o.y = g.yA + (g.yB - g.yA) * t - Math.min(8, .1 * Math.min(c.off, g.L - c.off)); return o; }   // im Tunnel 10 % abgesenkt: taucht am Portal ins Gelände
   if (c.ext) { const j = c.e ? w.n - 1 : 0, k = c.e ? w.n - 2 : 1; let ux = P[j * 2] - P[k * 2], uz = P[j * 2 + 1] - P[k * 2 + 1]; const l = Math.hypot(ux, uz) || 1;
     o.x = P[j * 2] + ux / l * c.off; o.z = P[j * 2 + 1] + uz / l * c.off; o.y = zugEndY(w, c.e) - Math.min(8, .1 * c.off); return o; }
   const L = zugSegL(w, c.i), f = L > 0 ? c.t / L : 0, i = c.i; o.x = P[i * 2] + (P[i * 2 + 2] - P[i * 2]) * f; o.z = P[i * 2 + 1] + (P[i * 2 + 3] - P[i * 2 + 1]) * f;
-  o.y = bahnY(w, w.cum[i] + c.t, o.x, o.z) + .42; return o; }
+  o.y = w.fl & 4 ? bahnStrasseY(o.x, o.z) : bahnY(w, w.cum[i] + c.t, o.x, o.z) + .42; return o; }   // Tram: Rillenschiene bündig in der Fahrbahn
 const zugKlon = c => Object.assign({}, c);
 function zugSteig(x, z) { const a = BAHN.B.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (!a) return null;
   for (const q of a) if (x >= q.xa && x <= q.xb && z >= q.za && z <= q.zb && bahnInnen(q, x, z)) return q; return null; }
@@ -110,9 +111,9 @@ function zugBauer() { const P = [], N = [], C = [], col = new THREE.Color(), a1 
   const geo = () => { if (!P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g; };
   return { tri, quad, hexa, kiste, stab, dach, zylinder, geo }; }
 function zugDrehgestelle(B, L, b) { for (const s of [-1, 1]) { B.kiste(-1.15, 1.15, .12, .88, s * b - 1.4, s * b + 1.4, ZUG_DREH); B.kiste(-1.32, 1.32, .5, .62, s * b - 1.1, s * b + 1.1, '#3a3d40'); } }
-function zugStromabnehmer(B, yt, zp) { const F = '#4b4f53';                // Scherenstromabnehmer bis zum Fahrdraht (5,5 m über Schienenoberkante)
-  B.kiste(-.75, .75, yt, yt + .16, zp - .55, zp + .55, '#5a5e62'); B.stab([0, yt + .16, zp + .6], [0, yt + .95, zp - .3], .045, F); B.stab([0, yt + .95, zp - .3], [0, 5.45, zp + .15], .035, F);
-  B.kiste(-.95, .95, 5.42, 5.5, zp + .06, zp + .24, '#33363a'); }
+function zugStromabnehmer(B, yt, zp, hk = 5.45) { const F = '#4b4f53';                // Scherenstromabnehmer bis zum Fahrdraht (5,5 m über Schienenoberkante)
+  B.kiste(-.75, .75, yt, yt + .16, zp - .55, zp + .55, '#5a5e62'); B.stab([0, yt + .16, zp + .6], [0, yt + .95, zp - .3], .045, F); B.stab([0, yt + .95, zp - .3], [0, hk, zp + .15], .035, F);
+  B.kiste(-.95, .95, hk - .03, hk + .05, zp + .06, zp + .24, '#33363a'); }
 // Personenwagen bzw. Lok: o = { W, L, b, y0 Kastenboden, y1 Dachansatz, dh Dachhöhe, baender [[ya, yb]], tueren [z], tb Türbreite, kab [Enden mit Führerstand ±1], farbe, stirn, tuer, pant [z], tief }
 function zugPersonenwagen(o) { const K = zugBauer(), G = zugBauer(), W = o.W, L = o.L, h = W / 2, kab = o.kab || [], zA = kab.includes(-1) ? -L / 2 + 2.1 : -L / 2, zB = kab.includes(1) ? L / 2 - 2.1 : L / 2;
   K.kiste(-h, h, o.y0, o.y1, zA, zB, o.farbe); K.dach(W, o.y1, o.dh, zA, zB, ZUG_DACH);
@@ -136,7 +137,8 @@ function zugPersonenwagen(o) { const K = zugBauer(), G = zugBauer(), W = o.W, L 
     K.hexa(e > 0 ? [Z(zN, -h, yS), Z(zN, h, yS), Z(zN, -h * .8, yT), Z(zN, h * .8, yT), Z(L / 2 - .7, -h + .2, yS), Z(L / 2 - .7, h - .2, yS), Z(L / 2 - 1.3, -h * .7, yT), Z(L / 2 - 1.3, h * .7, yT)]
       : [Z(L / 2 - .7, -h + .2, yS), Z(L / 2 - .7, h - .2, yS), Z(L / 2 - 1.3, -h * .7, yT), Z(L / 2 - 1.3, h * .7, yT), Z(zN, -h, yS), Z(zN, h, yS), Z(zN, -h * .8, yT), Z(zN, h * .8, yT)], o.stirn);
     for (const s of [-1, 1]) K.kiste(s > 0 ? h : -h - .015, s > 0 ? h + .015 : -h, yW + .1, yS - .05, e > 0 ? zN - 1.1 : -zN + .2, e > 0 ? zN - .2 : -zN + 1.1, ZUG_SCHEIBE); }   // Seitenfenster Führerstand
-  for (const zp of o.pant || []) zugStromabnehmer(K, o.y1 + o.dh, zp);
+  for (const zp of o.pant || []) zugStromabnehmer(K, o.y1 + o.dh, zp, o.fd);
+  if (o.sockel) for (const s of [-1, 1]) K.kiste(s > 0 ? h : -h - .008, s > 0 ? h + .008 : -h, o.y0, o.sockel[0], zA, zB, o.sockel[1]);   // farbiger Sockel (Tram)
   return { k: K.geo(), g: G.geo(), L, b: o.b, kab, W, hoch: o.y1 + o.dh, lu: o.y0 + .42, lo: [(yS + yT) / 2, .94] }; }
 function zugGueterwagen(art) { const K = zugBauer(), L = { contA: 19.7, contB: 19.7, kessel: 16.2, schiebe: 23 }[art], b = L * .36, R = '#3a3c3e';
   if (art !== 'schiebe') { K.kiste(-1.4, 1.4, .95, 1.25, -L / 2, L / 2, R); K.kiste(-1.2, 1.2, .62, .95, -L / 2 + 2.4, L / 2 - 2.4, ZUG_UNTER); }
@@ -160,71 +162,75 @@ const ZUG_TYP = {
   schmalWM: () => zugPersonenwagen({ W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-6, 6], tb: 1.2, farbe: ZUG_WEISS, pant: [-2.5] }),
   lok: () => zugPersonenwagen({ W: 2.95, L: 18.6, b: 5.7, y0: 1.15, y1: 3.75, dh: .32, kab: [-1, 1], farbe: ZUG_ROT, stirn: ZUG_ROT, pant: [-4.2, 4.2], ohneBalg: true, yW: 2.2, yS: 3.25,
     baender: [[2.4, 3.3]], tueren: [] }),
+  ...Object.fromEntries(['b', 'g', 'r', 'o'].flatMap(k => { const c = { b: '#1f5aa5', g: '#2f8a3e', r: '#c8202a', o: '#d4462c' }[k], T = { W: 2.4, y0: .32, y1: 3.2, dh: .26, baender: [[.98, 2.5]], tb: 1.3, farbe: ZUG_WEISS, yW: 1.0, yS: 2.6, fd: 5.78, sockel: [.92, c] };
+    return [['tramK' + k, () => zugPersonenwagen(Object.assign({}, T, { L: 9.6, b: 3.0, tueren: [-2.6], kab: [1], stirn: c }))], ['tramM' + k, () => zugPersonenwagen(Object.assign({}, T, { L: 7.6, b: 2.3, tueren: [0], pant: [0] }))]]; })),   // Tram: Niederflur, Sockel und Front in der Stadtfarbe (genähert)
   contA: () => zugGueterwagen('contA'), contB: () => zugGueterwagen('contB'), kessel: () => zugGueterwagen('kessel'), schiebe: () => zugGueterwagen('schiebe') };
 function zugTyp(n) { let G = ZUG.G[n]; if (G) return G; const V = ZUG_TYP[n](); G = ZUG.G[n] = Object.assign(V, { n: 0 }); ABM['zug_' + n] = [V.L / 2, V.W / 2 + .03, V.hoch];   // Kastenmasse für die Kollision (d_ent.js)
   G.mk = new THREE.InstancedMesh(V.k, ZUG_MAT, ZUG_CAP); G.mk.castShadow = !coarse; G.mk.receiveShadow = true; G.mk.frustumCulled = false; G.mk.count = 0; scene.add(G.mk);
   if (V.g) { G.mg = new THREE.InstancedMesh(V.g, n === 'lok' ? ZUG_GITTER : ZUG_GLAS, ZUG_CAP); G.mg.frustumCulled = false; G.mg.count = 0; scene.add(G.mg); }   // Lok: Lüftergitter statt Fenster, unbeleuchtet
   return G; }
 const ZUG_LAMPE = new THREE.BoxGeometry(.24, .18, .07);
-function zugLampen() { if (ZUG.lw) return; ZUG.lw = new THREE.InstancedMesh(ZUG_LAMPE, new THREE.MeshBasicMaterial({ color: '#fff7de' }), ZUG_MAX * 3); ZUG.lr = new THREE.InstancedMesh(ZUG_LAMPE, new THREE.MeshBasicMaterial({ color: '#ff2a1a' }), ZUG_MAX * 2);
+function zugLampen() { if (ZUG.lw) return; ZUG.lw = new THREE.InstancedMesh(ZUG_LAMPE, new THREE.MeshBasicMaterial({ color: '#fff7de' }), ZUG_LMAX * 3); ZUG.lr = new THREE.InstancedMesh(ZUG_LAMPE, new THREE.MeshBasicMaterial({ color: '#ff2a1a' }), ZUG_LMAX * 2);
   for (const m of [ZUG.lw, ZUG.lr]) { m.frustumCulled = false; m.count = 0; scene.add(m); } }
 
 // ---- Zugarten und Aufstellung
-function zugArt(w) { const r = Math.random();
+function zugArt(w) { const r = Math.random(); if (w.fl & 4) return 'tram';
   if (w.spur < 1.3 || w.fl & 32) return 'schmal';
   return r < .45 ? 'regio' : r < .72 ? 'dosto' : 'gueter'; }
 function zugZusammen(art, x, z) { const r = Math.random, F = [], sw = x > 47000 || (z > 18000 && x > -40000) ? 'schmal' : 'schmalW';   // Schmalspur rot in Graubünden, im Wallis und in Uri, sonst weiss mit roter Front (genähert)
   if (art === 'regio') { F.push(['regioK', false]); for (let i = 1 + (r() * 3 | 0); i > 0; i--) F.push(['regioM', false]); F.push(['regioK', true]); }
   else if (art === 'dosto') { F.push(['dostoK', false]); for (let i = 2 + (r() * 3 | 0); i > 0; i--) F.push(['dostoM', false]); F.push(['dostoK', true]); }
+  else if (art === 'tram') { const k = Math.hypot(x + 48450, z + 82290) < 15000 ? 'g' : Math.hypot(x + 59900, z + 15570) < 15000 ? 'r' : x < -120000 ? 'o' : 'b';   // Basel grün, Bern rot, Genf orangerot, sonst blau (Zürich)
+    F.push(['tramK' + k, false]); for (let i = 2 + (r() < .5 ? 1 : 0); i > 0; i--) F.push(['tramM' + k, false]); F.push(['tramK' + k, true]); }
   else if (art === 'schmal') { F.push([sw + 'K', false]); for (let i = r() * 2 | 0; i > 0; i--) F.push([sw + 'M', false]); F.push([sw + 'K', true]); }
   else { F.push(['lok', false]); const n = (coarse ? 5 : 8) + (r() * (coarse ? 3 : 7) | 0), A = ['contA', 'contB', 'kessel', 'schiebe'], a = A[r() * 4 | 0], b = A[r() * 4 | 0];
     for (let i = 0; i < n; i++) F.push([i < n / 2 ? a : (r() < .5 ? 'contA' : b === 'contA' ? 'contB' : b), false]); }
   return F.map(([typ, rev]) => ({ typ, rev, a: null, b: null, m: new THREE.Matrix4(), x: 0, z: 0, s: 0 })); }
-const ZUG_TEMPO = { regio: [33, .9, .8], dosto: [38, .6, .7], gueter: [26, .25, .4], schmal: [19, .6, .7] };   // Höchsttempo m/s, Anfahr- und Bremsverzögerung m/s²
+const ZUG_TEMPO = { tram: [14, 1.0, 1.1], regio: [33, .9, .8], dosto: [38, .6, .7], gueter: [26, .25, .4], schmal: [19, .6, .7] };   // Höchsttempo m/s, Anfahr- und Bremsverzögerung m/s²
 function zugBau(art, kopf) { const o = zugOrt(kopf, {}), F = zugZusammen(art, o.x, o.z), pr = zugKlon(kopf); pr.d = -pr.d; let len = 0;
   const geh = ds => zugVor(pr, ds) === 0, her = () => { const c = zugKlon(pr); c.d = -c.d; return c; };
-  for (const f of F) { const G = zugTyp(f.typ); if (!geh(G.L / 2 - G.b)) return null; f.a = her(); if (!geh(2 * G.b)) return null; f.b = her(); if (!geh(G.L / 2 - G.b + .6)) return null; len += G.L + .6; }
+  for (const f of F) { const G = zugTyp(f.typ); if (!geh(G.L / 2 - G.b)) return null; f.a = her(); if (!geh(2 * G.b)) return null; f.b = her(); const gap = art === 'tram' ? .25 : .6; if (!geh(G.L / 2 - G.b + gap)) return null; len += G.L + gap; }
   const [vmax, acc, br] = ZUG_TEMPO[art], vm = kopf.w.fl & 32 ? 8 : kopf.w.fl & 64 ? Math.min(vmax, 17) : vmax;
   return { art, F, kopf, schluss: her(), len, v: vm * .85, vmax: vm, acc, br, odo: 0, A: [], aT: 0, zust: 'fahrt', wt: 0, wf: 0, bedient: new Set(), gew: false, pts: [], halt: art !== 'gueter', qs: null, plan: null }; }
-function zugNeu(px, pz, erzw) {                                             // neuen Zug einsetzen: knapp ausserhalb der Gleis-Sichtweite Richtung Figur, oder aus einem Tunnelportal
+function zugNeu(px, pz, erzw, tram) {                                             // neuen Zug einsetzen: knapp ausserhalb der Gleis-Sichtweite Richtung Figur, oder aus einem Tunnelportal
   const r0 = erzw ? ZUG_SICHT * .3 : ZUG_SICHT + 60, r1 = erzw ? ZUG_SICHT : ZUG_SICHT + 200, K = [], T = [];
   const c0 = Math.floor((px - r1) / BAHN_F), c1 = Math.floor((px + r1) / BAHN_F), d0 = Math.floor((pz - r1) / BAHN_F), d1 = Math.floor((pz + r1) / BAHN_F);
   for (let cx = c0; cx <= c1; cx++) for (let cz = d0; cz <= d1; cz++) { const L = BAHN.Z.get(BAHN_FK(cx, cz)); if (!L) continue;
-    for (let q = 0; q < L.length; q += 2) { const w = L[q], i = L[q + 1], P = w.P; if (!(w.fl & 2) || w.fl & 28) continue;
+    for (let q = 0; q < L.length; q += 2) { const w = L[q], i = L[q + 1], P = w.P; if (tram ? !(w.fl & 4) || w.fl & 8 : !(w.fl & 2) || w.fl & 28) continue;   // Trams nur auf Tramgleisen
       const l = zugSegL(w, i); for (let t = Math.min(20, l / 2); t < l; t += 40) { const f = t / l, x = P[i * 2] + (P[i * 2 + 2] - P[i * 2]) * f, z = P[i * 2 + 1] + (P[i * 2 + 3] - P[i * 2 + 1]) * f, dd = Math.hypot(x - px, z - pz); if (dd >= r0 && dd <= r1) K.push([w, i, t]); }
-      if (!erzw) for (const e of [0, 1]) { if ((e ? w.n - 2 : 0) !== i) continue; const j = e ? w.n - 1 : 0, de = Math.hypot(P[j * 2] - px, P[j * 2 + 1] - pz); if (de < 50 || de > ZUG_SICHT) continue;
+      if (!erzw && !tram) for (const e of [0, 1]) { if ((e ? w.n - 2 : 0) !== i) continue; const j = e ? w.n - 1 : 0, de = Math.hypot(P[j * 2] - px, P[j * 2 + 1] - pz); if (de < 50 || de > ZUG_SICHT) continue;
         const a = zugAnschluss(w, e); if (a.typ === 4 || (a.typ === 2 && a.tun)) T.push([w, e, a]); } } }
-  const recht = (x, z, tx, tz) => { const rx = -tz, rz = tx, re = bahnGleisNah(x + rx * 4.3, z + rz * 4.3, 1.3), li = bahnGleisNah(x - rx * 4.3, z - rz * 4.3, 1.3); return re && !li ? 1 : li && !re ? -1 : 0; };   // Nachbargleis rechts (1) oder links (-1)
+  const ab = tram ? 3.2 : 4.3, tol = tram ? 1 : 1.3, recht = (x, z, tx, tz) => { const rx = -tz, rz = tx, re = bahnGleisNah(x + rx * ab, z + rz * ab, tol), li = bahnGleisNah(x - rx * ab, z - rz * ab, tol); return re && !li ? 1 : li && !re ? -1 : 0; };   // Nachbargleis rechts (1) oder links (-1)
   for (let v = 0; v < 8; v++) { const portal = T.length && (Math.random() < .5 || !K.length); let kopf;
     if (portal) { const [w, e, a] = T[Math.random() * T.length | 0], P = w.P, j = e ? w.n - 1 : 0, k = e ? w.n - 2 : 1, l = Math.hypot(P[j * 2] - P[k * 2], P[j * 2 + 1] - P[k * 2 + 1]) || 1;
       const tx = (P[k * 2] - P[j * 2]) / l, tz = (P[k * 2 + 1] - P[j * 2 + 1]) / l; if (recht(P[j * 2] + tx * 30, P[j * 2 + 1] + tz * 30, tx, tz) < 0) continue;   // Gleis für die Gegenrichtung
       kopf = { ext: true, w, e, off: Math.min(6 + Math.random() * 30, a.typ === 4 ? a.L * .8 : 99), d: -1, g: a.typ === 4 ? a : null }; }
     else { if (!K.length) return false; const [w, i, t] = K[Math.random() * K.length | 0], P = w.P, l = zugSegL(w, i); if (l < 1) continue;
       const tx = (P[i * 2 + 2] - P[i * 2]) / l, tz = (P[i * 2 + 3] - P[i * 2 + 1]) / l, mx = P[i * 2] + tx * t, mz = P[i * 2 + 1] + tz * t, s = recht(mx, mz, tx, tz);
-      const d = erzw ? (s || (Math.random() < .5 ? 1 : -1)) : (tx * (px - mx) + tz * (pz - mz) > 0 ? 1 : -1); if (!erzw && s && s !== d) continue;   // Linksverkehr: Nachbargleis rechts
+      const sv = tram ? -s : s, d = erzw ? (sv || (Math.random() < .5 ? 1 : -1)) : (tx * (px - mx) + tz * (pz - mz) > 0 ? 1 : -1); if (!erzw && sv && sv !== d) continue;   // Züge links (Nachbargleis rechts), Trams rechts wie der Strassenverkehr
       kopf = { w, i, t, d }; }
-    const o = zugOrt(kopf, {}); if (zugBelegt(o.x, o.z, erzw ? 150 : 400)) continue;
+    const o = zugOrt(kopf, {}); if (zugBelegt(o.x, o.z, erzw ? 150 : tram ? 200 : 400)) continue;
     const Z = zugBau(zugArt(kopf.w), kopf); if (!Z) continue; ZUG.L.push(Z); zugLampen(); zugZeichnen(px, pz); return true; }
   return false; }
 // ---- Vorausschau (alle 0,4 s): Kopfgleis, Bahnsteighalt, Kurven, vorausfahrender Zug -> Einschränkungen [Ort (Laufmeter), Tempo, Grund, Bahnsteige]
 function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[1] > 0 && e[0] < Z.odo && e[0] > Z.odo - Z.len), lim = Math.min(1100, Z.v * Z.v / (2 * Z.br) + 260), W = [];
   zugOrt(p, o); let lx = o.x, lz = o.z, d = 0, lauf = null;
   while (d < lim) { const rest = zugVor(p, 10); d += 10 - rest; zugOrt(p, o);
-    if (rest > 0) { A.push([Z.odo + d - 8, 0, 'ende']); break; }
+    if (rest > 0) { A.push([Z.odo + d - (Z.art === 'tram' ? 4 : 8), 0, 'ende']); break; }
     const hx = o.x - lx, hz = o.z - lz, hl = Math.hypot(hx, hz); lx = o.x; lz = o.z; if (hl < .5) continue;
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
-    if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - 40, 0, 'folge']); break; }
-    if (d < 320 && Z.v > 3 && Math.abs(o.x - camX) < 4 && Math.abs(o.z - camZ) < 4 && Math.hypot(o.x - camX, o.z - camZ) < 2.2 && ZUG.t - (Z.horn || -99) > 6) Z.horn = ZUG.t;   // Figur steht am Gleis vor dem Zug: Signalhorn (klang.js)
+    if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - (Z.art === 'tram' ? 20 : 40), 0, 'folge']); break; }
+    if (d < (Z.art === 'tram' ? 120 : 320) && Z.v > 3 && Math.abs(o.x - camX) < 4 && Math.abs(o.z - camZ) < 4 && Math.hypot(o.x - camX, o.z - camZ) < 2.2 && ZUG.t - (Z.horn || -99) > 6) Z.horn = ZUG.t;   // Figur steht am Gleis vor dem Zug: Signalhorn (klang.js)
     for (const b of ZUG.BL) if (Math.abs(o.x - b.x) < b.r + 8 && Math.abs(o.z - b.z) < b.r + 8 && Math.hypot(o.x - b.x, o.z - b.z) < b.r + 7 && (d < Z.v * 28 + 40 || (Z.v < 1 && d < 80))) b.zuBis = ZUG.t + 1.5;   // Bahnübergang voraus: etwa 28 s vorher schliessen
-    if (Z.halt && !Z.plan && !p.ext) { const nx = -hz / hl * 2.9, nz = hx / hl * 2.9, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
+    if (Z.halt && !Z.plan && !p.ext) { const ov = Z.art === 'tram' ? 2.2 : 2.9, nx = -hz / hl * ov, nz = hx / hl * ov, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
       if (q && !Z.bedient.has(q)) { if (!lauf) lauf = { a: d, b: d, qs: new Set() }; lauf.b = d; lauf.qs.add(q); }
-      else if (lauf) { if (lauf.b - lauf.a >= (Z.art === 'dosto' ? 200 : 40)) Z.plan = [Z.odo + lauf.b - 2, 0, 'halt', [...lauf.qs]]; lauf = null; } } }
+      else if (lauf) { if (lauf.b - lauf.a >= (Z.art === 'dosto' ? 200 : Z.art === 'tram' ? 15 : 40)) Z.plan = [Z.odo + lauf.b - 2, 0, 'halt', [...lauf.qs]]; lauf = null; } } }
   if (Z.plan && Z.plan[0] > Z.odo - 3) A.push(Z.plan); else Z.plan = null;   // einmal geplanter Halt bleibt bis zum Halten bestehen
   Z.A = A; }
 function zugWende(Z) { for (const f of Z.F) { f.a.d = -f.a.d; f.b.d = -f.b.d; } Z.kopf.d = -Z.kopf.d; Z.schluss.d = -Z.schluss.d; const k = Z.kopf; Z.kopf = Z.schluss; Z.schluss = k;
   Z.gew = !Z.gew; Z.A = []; Z.aT = 0; Z.v = 0; Z.plan = null; zugAmSteig(Z); }
-function zugAmSteig(Z) { for (const f of Z.F) for (const s of [-1, 1]) { const c = Math.cos(f.yaw || 0), sn = Math.sin(f.yaw || 0), q = zugSteig(f.x + c * 2.9 * s, f.z - sn * 2.9 * s); if (q) Z.bedient.add(q); } }   // Bahnsteige längs des stehenden Zuges gelten als bedient
+function zugAmSteig(Z) { const ov = Z.art === 'tram' ? 2.2 : 2.9; for (const f of Z.F) for (const s of [-1, 1]) { const c = Math.cos(f.yaw || 0), sn = Math.sin(f.yaw || 0), q = zugSteig(f.x + c * ov * s, f.z - sn * ov * s); if (q) Z.bedient.add(q); } }   // Bahnsteige längs des stehenden Zuges gelten als bedient
 function zugFahr(Z, dt) {
   Z.aT -= dt; if (Z.aT <= 0) { Z.aT = .4; zugSchau(Z); }
   if (Z.zust === 'steht') { Z.wt -= dt; if (Z.wt > 0) return; if (Z.grund === 'ende') zugWende(Z); else { for (const q of Z.qs || []) Z.bedient.add(q); zugAmSteig(Z); Z.plan = null; } Z.zust = 'fahrt'; Z.A = Z.A.filter(e => e[1] > 0); Z.aT = 0; return; }
@@ -234,7 +240,7 @@ function zugFahr(Z, dt) {
     else { if (rem < -2) continue; va = Math.min(va, Math.sqrt(2 * Z.br * Math.max(0, rem))); if (rem < sr) { sr = rem; stop = e; } } }
   if (stop && sr < 1.5 && Z.v < 1.3) { Z.v = 0;
     if (stop[2] === 'folge') { Z.wf += dt; if (Z.wf > 45) { Z.wf = 0; zugWende(Z); } return; }
-    Z.zust = 'steht'; Z.grund = stop[2]; Z.qs = stop[3]; Z.wt = stop[2] === 'ende' ? 90 + Math.random() * 60 : 22 + Math.random() * 20; return; }
+    Z.zust = 'steht'; Z.grund = stop[2]; Z.qs = stop[3]; const tr = Z.art === 'tram'; Z.wt = stop[2] === 'ende' ? (tr ? 40 : 90) + Math.random() * (tr ? 30 : 60) : (tr ? 12 : 22) + Math.random() * (tr ? 10 : 20); return; }
   Z.wf = 0; Z.v = Z.v < va ? Math.min(va, Z.v + Z.acc * dt) : Math.max(va, Z.v - Z.br * 1.6 * dt);
   const ds = Z.v * dt; if (ds <= 0) return;
   const rest = zugVor(Z.kopf, ds), m = ds - rest; if (rest > 0) { Z.v = 0; Z.zust = 'steht'; Z.grund = 'ende'; Z.wt = 90; }
@@ -252,11 +258,13 @@ function zugZeichnen(px, pz) { for (const k in ZUG.G) ZUG.G[k].n = 0; let nw = 0
     const vorn = Z.F[Z.gew ? Z.F.length - 1 : 0], hinten = Z.F[Z.gew ? 0 : Z.F.length - 1];
     for (const [f, aAus, weiss] of [[vorn, !Z.gew, true], [hinten, Z.gew, false]]) { if (!f.sicht) continue; const G = zugTyp(f.typ), zs = (aAus ? 1 : -1) * (f.rev ? -1 : 1), kab = G.kab.includes(zs);
       const P = [[-.85, G.lu, zs * (G.L / 2 + .04)], [.85, G.lu, zs * (G.L / 2 + .04)]]; if (weiss && kab && G.lo) P.push([0, G.lo[0], zs * (G.L / 2 - G.lo[1])]);
-      for (const [x, y, z] of P) { _zM.makeTranslation(x, y, z).premultiply(f.m); if (weiss && nw < ZUG_MAX * 3) ZUG.lw.setMatrixAt(nw++, _zM); else if (!weiss && nr < ZUG_MAX * 2) ZUG.lr.setMatrixAt(nr++, _zM); } } }
+      for (const [x, y, z] of P) { _zM.makeTranslation(x, y, z).premultiply(f.m); if (weiss && nw < ZUG_LMAX * 3) ZUG.lw.setMatrixAt(nw++, _zM); else if (!weiss && nr < ZUG_LMAX * 2) ZUG.lr.setMatrixAt(nr++, _zM); } } }
   for (const k in ZUG.G) { const G = ZUG.G[k]; G.mk.count = G.n; G.mk.visible = G.n > 0; G.mk.instanceMatrix.needsUpdate = true; if (G.mg) { G.mg.count = G.n; G.mg.visible = G.n > 0; G.mg.instanceMatrix.needsUpdate = true; } }
   if (ZUG.lw) { ZUG.lw.count = nw; ZUG.lr.count = nr; ZUG.lw.visible = nw > 0; ZUG.lr.visible = nr > 0; ZUG.lw.instanceMatrix.needsUpdate = ZUG.lr.instanceMatrix.needsUpdate = true; } }
 function updZuege(dt, px, pz) { ZUG.t += dt; zugBueUpd(dt);
-  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; if (ZUG.L.length < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 30 + Math.random() * 70; }   // im Mittel alle gut 60 s ein Zug (dichter als im Fahrplan, genähert)
+  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; let nT = 0; for (const Z of ZUG.L) if (Z.art === 'tram') nT++;
+    if (ZUG.L.length - nT < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 30 + Math.random() * 70;
+    if (nT < ZUG_TMAX && ZUG.t > ZUG.pauseT && zugNeu(px, pz, false, true)) ZUG.pauseT = ZUG.t + 12 + Math.random() * 25; }   // Trams: alle 12 bis 37 s eine (genähert)   // im Mittel alle gut 60 s ein Zug (dichter als im Fahrplan, genähert)
   if (!ZUG.L.length) { if (ZUG.lw && ZUG.lw.visible) zugZeichnen(px, pz); return; }
   for (const Z of ZUG.L) zugFahr(Z, dt);
   ZUG.L = ZUG.L.filter(Z => { const a = zugOrt(Z.kopf, _zA), da = Math.hypot(a.x - px, a.z - pz), b = zugOrt(Z.schluss, _zB), db = Math.hypot(b.x - px, b.z - pz);

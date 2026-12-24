@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trams in den Städten (24.12.2026)
+
+- **Neu** (`src/zuege.js`, `src/klang.js`): Auf den Tramgleisen der Repo-Ebene `bahn/` (OSM railway=tram, im Strassenraum) fahren Trams.
+  - **Einsetzen:** wie die Züge knapp ausserhalb der Gleis-Sichtweite in Richtung Figur; höchstens 4 gleichzeitig (Handy 2), alle 12 bis 37 s eine neue. Zusätzlich zu den Zügen.
+  - **Fahrweg:** Trams fahren nur auf Tram- und Stadtbahngleisen weiter, Züge nie auf Tramgleisen. Trams fahren rechts wie der Strassenverkehr, das Nachbargleis liegt links (Abstand 3,2 m statt 4,3 m).
+  - **Höhe:** auf der Fahrbahn, wie die bündigen Rillenschienen.
+  - **Halte:** an jedem Bahnsteig ab 15 m Länge (Prüfpunkte 2,2 m neben der Gleisachse), 12 bis 22 s. An Gleisenden wenden sie nach 40 bis 70 s.
+  - **Tempo:** höchstens 50 km/h; Kurven nach demselben Radiusgesetz wie bei den Zügen; Abstand zur vorausfahrenden Tram 20 m.
+  - **Modell** (genähert): Niederflurtram mit 4 bis 5 Modulen, 34 bis 42 m, 2,4 m breit; Führerstände an beiden Enden, Stromabnehmer bis zum Fahrdraht (5,8 m über der Fahrbahn). Weiss mit Sockel und Front in der Stadtfarbe: Zürich und übrige Orte blau, Basel grün, Bern rot, Genf orangerot.
+  - **Ton:** leiseres Rollgeräusch als bei Zügen; statt des Horns schlägt die Warnglocke zweimal, wenn die Figur auf dem Gleis vor der Tram steht (bis 120 m voraus).
+- **Prüfung beschleunigt** (Zürich, Paradeplatz, 300 s Spielzeit): 5 Trams eingesetzt, 11 Halte in den ersten 280 s (an Bahnsteigen bei Selnau, Stadelhofen, Central und an Haltestellen ohne Namen), 0 Fehler.
+- **Sichtprüfung:** Zürich, Bahnhofstrasse: Tram an der Haltestelle, Front und Seite.
+- **Rechenzeit:** 4 Trams mit 19 Modulen brauchen 0,027 ms je Bild, beim Einsetzen bis 4 ms; 4 Draw-Calls, 4636 Dreiecke.
+- **Grenzen:** Autos fahren durch Trams hindurch, weil sie Tram und Gleis nicht kennen. Trams warten nicht an Lichtsignalen. Es gibt keine Liniennummern.
+- **Prüfung** (`pruefung_desktop_tram.json`, `pruefung_handy_tram.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,55 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,86 m, 9,3 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 90 (24.12.2026)
 
 - Beide Live-Branches stehen auf 4c2414e. Neu: Züge sind feste Hindernisse für Figur und Fahrzeuge; die Spitze eines fahrenden Zuges stösst die Figur zur Seite.

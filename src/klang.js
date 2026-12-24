@@ -365,11 +365,13 @@ function klZuege(dt) {
       o.type = 'sawtooth'; o.frequency.value = 90; for (const g of [rg, hg, og, wg]) g.gain.value = 0;
       r.connect(rl); rl.connect(rg); rg.connect(k.inp); h.connect(hb); hb.connect(hg); hg.connect(k.inp); o.connect(ol); ol.connect(og); og.connect(k.inp); w.connect(wb); wb.connect(wg); wg.connect(k.inp); o.start();
       A = { k, rg, rl, hg, o, og, wg, q: [r, h, o, w], v: Z.v, horn: Z.horn || 0 }; KL.zuege.set(Z, A); }
-    const v = Z.v, f = clamp(v / 30, 0, 1.3), gu = Z.art === 'gueter' ? 1.35 : 1, bremst = v < A.v - .2 * dt && v > .3 && v < 7;
+    const v = Z.v, f = clamp(v / 30, 0, 1.3), gu = Z.art === 'gueter' ? 1.35 : Z.art === 'tram' ? .7 : 1, bremst = v < A.v - .2 * dt && v > .3 && v < 7;
     A.k.x = bx; A.k.z = bz; klPos(A.k);
     A.rg.gain.setTargetAtTime((.04 + .85 * f) * gu, t, .2); A.rl.frequency.setTargetAtTime(160 + 340 * f, t, .2); A.hg.gain.setTargetAtTime(.22 * f * f * gu, t, .2);
     A.o.frequency.setTargetAtTime(Z.art === 'gueter' ? 60 + v * 9 : 110 + v * 21, t, .2); A.og.gain.setTargetAtTime(v > .3 ? (Z.art === 'gueter' ? .05 : .035) : .012, t, .3);
     A.wg.gain.setTargetAtTime(bremst ? .1 : 0, t, .15); A.v = v;
+    if ((Z.horn || 0) > A.horn && Z.art === 'tram' && KL.buf.klingel) { A.horn = Z.horn; const k = zugOrt(Z.kopf, {}), hk = klKette(k.x, k.z, 2, 40);   // Tram: Warnglocke zweimal
+      for (const dt2 of [0, .35]) { const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = KL.buf.klingel; q.playbackRate.value = .78; g.gain.value = .6; q.connect(g); g.connect(hk.inp); q.start(t + dt2); } setTimeout(() => klWeg(hk), 1800); }
     if ((Z.horn || 0) > A.horn) { A.horn = Z.horn; const k = zugOrt(Z.kopf, {}), hk = klKette(k.x, k.z, 4, 120), e = ac.createGain(), lp = klFilter('lowpass', 2400, .8); e.gain.value = 0; e.connect(lp); lp.connect(hk.inp);
       for (const fr of [370, 466]) { const os = ac.createOscillator(); os.type = 'sawtooth'; os.frequency.value = fr; os.connect(e); os.start(t); os.stop(t + 1.6); }   // Zweiklang-Signalhorn (Tonhöhen genähert)
       e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.22, t + .06); e.gain.setValueAtTime(.22, t + 1.3); e.gain.linearRampToValueAtTime(0, t + 1.5); setTimeout(() => klWeg(hk), 2200); } }

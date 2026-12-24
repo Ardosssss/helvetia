@@ -1230,6 +1230,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Geräusche der Züge und Bahnübergänge (24.12.2026)
+
+- **Neu** (`src/klang.js`, `src/zuege.js`): Züge und Bahnübergänge sind zu hören. Wie die übrige Klanglandschaft wird alles im Browser mit WebAudio erzeugt, ohne Tondateien. Klangfarben, Tonhöhen und Lautstärken sind genähert.
+  - **Zug:** Er klingt als Linienquelle vom nächsten Punkt des Zuges aus, bis 450 m Abstand. Mit Stereo-Panorama, Abstand und Luftdämpfung wie die übrigen Quellen.
+    - tiefes Rollgeräusch, mit dem Tempo lauter und heller, bei Güterzügen kräftiger;
+    - Schienenrauschen um 2,2 kHz bei hohem Tempo;
+    - Fahrmotor als steigender Umrichterton (bei der Güterlok tiefer), im Stand leise;
+    - Bremsquietschen um 3,7 kHz beim Anhalten unter 25 km/h.
+  - **Signalhorn:** Zwei Töne (370 und 466 Hz) für 1,5 s, wenn die Figur oder ihr Fahrzeug höchstens 2,2 m neben dem Gleis vor einem fahrenden Zug steht, bis 320 m voraus. Danach frühestens wieder nach 6 s.
+  - **Bahnübergang:** Ein heller Glockenschlag um 1,25 kHz, zweimal je Sekunde, solange das Blinklicht an ist; hörbar bis 220 m.
+- **Gemessen** (Sempach, Übergang mit Vollschranken; Analyser an den Klangketten, Chromium ohne Kopfhörer):
+  - Zug in der Nähe: Effektivwert 0,03 bis 0,06;
+  - Glocke: Schläge bis 0,019;
+  - Horn: ausgelöst 0,4 s, nachdem die Figur auf den Übergang gestellt wurde;
+  - 0 Fehler.
+- **Prüfung** (`pruefung_desktop_klang_zug.json`, `pruefung_handy_klang_zug.json`, `pruefung_handy_klang_zug2.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,22 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, 9 von 9, 0 Fehler. Im ersten Lauf betrug die Abweichung 2,85 m (10 Bilder/s), in der Wiederholung 1,01 m (9,5 Bilder/s, mittleres Bild 100 ms). Solche einzelnen Ausreisser bei der Fahrt sind aus früheren Läufen bekannt.
+
 ## Livegang 88 (24.12.2026)
 
 - Beide Live-Branches stehen auf b7fce83. Neu: Bahnübergänge blinken und schliessen ihre Schranken, wenn ein Zug kommt; Autos warten davor. Züge fahren weniger dicht.

@@ -215,6 +215,7 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - 40, 0, 'folge']); break; }
+    if (d < 320 && Z.v > 3 && Math.abs(o.x - camX) < 4 && Math.abs(o.z - camZ) < 4 && Math.hypot(o.x - camX, o.z - camZ) < 2.2 && ZUG.t - (Z.horn || -99) > 6) Z.horn = ZUG.t;   // Figur steht am Gleis vor dem Zug: Signalhorn (klang.js)
     for (const b of ZUG.BL) if (Math.abs(o.x - b.x) < b.r + 8 && Math.abs(o.z - b.z) < b.r + 8 && Math.hypot(o.x - b.x, o.z - b.z) < b.r + 7 && (d < Z.v * 28 + 40 || (Z.v < 1 && d < 80))) b.zuBis = ZUG.t + 1.5;   // Bahnübergang voraus: etwa 28 s vorher schliessen
     if (Z.halt && !Z.plan && !p.ext) { const nx = -hz / hl * 2.9, nz = hx / hl * 2.9, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
       if (q && !Z.bedient.has(q)) { if (!lauf) lauf = { a: d, b: d, qs: new Set() }; lauf.b = d; lauf.qs.add(q); }

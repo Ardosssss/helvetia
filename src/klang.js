@@ -5,9 +5,10 @@
    Brunnenplätschern, Heuschrecken am Tag und Grillen am Abend auf Wiesen, Frösche am Wasser in der Nacht.
    Einzelne Stimmen mit festem Standort (man geht an ihnen vorbei): Amsel, Kohlmeise, Buchfink, Rotkehlchen, Zaunkönig, Hausrotschwanz, Feldlerche, Goldammer,
    Haussperling, Mauersegler, Rabenkrähe, Mäusebussard, Kuckuck, Buntspecht, Ringeltaube, Waldkauz; in den Alpen Alpendohle und Murmeltier.
-   Kuhherden mit Glocken und Treicheln auf Weiden, Kirchenglocken (Stundenschlag; Morgen-, Mittags- und Abendläuten), vorbeifahrende Autos des Spielverkehrs.
+   Kuhherden mit Glocken und Treicheln auf Weiden, Kirchenglocken (Stundenschlag; Morgen-, Mittags- und Abendläuten), vorbeifahrende Autos des Spielverkehrs,
+   fahrende Züge (Rollen, Fahrmotor, Bremsen, Signalhorn) und die Glocken der Bahnübergänge.
    Richtung und Entfernung: Stereo-Panorama zur Blickrichtung, Lautstärke nach Abstand, Luftdämpfung der Höhen, etwas Nachhall für Entferntes. */
-const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
+const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
   gust: .5, gustZ: .5, gustT: 0, stunde: null, lx: 0, lz: 0, fx: 0, fz: 1, rx: -1, rz: 0 };
 const KL_FREI = /theater|museum|schule|scheune|speicher|haus\b|bahnhof|station|hotel|restaurant|kaplanei|propstei|mission|baptist|viva kirche|egw\b|freikirche|neuapostol|methodist|chrischona|heilsarmee|adventist|pfingst|vineyard|\bicf\b|\bfeg\b|zeugen|evangelische gemeinde|gemeinde für christus|begegnung|mormon|moschee|synagog|tempel der/i;
 const KL_KIRCHE = /kirche|kapelle|chäppeli|chappeli|(^|\s|frau|gross)münster|kathedrale|\bdom\b|basilika|stift|kloster|église|eglise|chapelle|temple|collégiale|abbatiale|chiesa|cappella|oratorio|santuario|abbazia/i;
@@ -25,7 +26,7 @@ function klangStart() {
   KL.q.push(() => { KL.buf.braun = klRausch('braun', 7, 2); }, () => { KL.buf.rosa = klRausch('rosa', 6, 2); }, () => { KL.buf.weiss = klRausch('weiss', 5, 2); },
     () => { const h = ac.createConvolver(), g = ac.createGain(); h.buffer = klHallBuf(); g.gain.value = .9; h.connect(g); g.connect(KL.amb); KL.hall = h; },
     () => { KL.buf.brunnen = klBrunnenBuf(); }, () => { KL.buf.grillen = klGrillenBuf(); }, () => { KL.buf.heu = klHeuBuf(); }, () => { KL.buf.frosch = klFroschBuf(); },
-    () => { KL.buf.glocke = klGlockeBuf(); }, () => { KL.buf.kuhG = klKuhBuf(0); }, () => { KL.buf.kuhT = klKuhBuf(1); }, klBetten);
+    () => { KL.buf.glocke = klGlockeBuf(); }, () => { KL.buf.kuhG = klKuhBuf(0); }, () => { KL.buf.kuhT = klKuhBuf(1); }, () => { KL.buf.klingel = klKlingelBuf(); }, klBetten);
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (sound) ac.resume(); });
   const wecken = () => { if (ac && sound && ac.state === 'suspended' && !document.hidden) ac.resume(); };     // Browser ohne Nutzergeste: beim ersten Tippen/Klick starten
   for (const e of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(e, wecken, { passive: true });
@@ -76,6 +77,10 @@ function klGlockeBuf() {                             // Kirchenglocke, Schlagton
   for (const [r, v, T] of [[.5, .32, 10], [1, .5, 6.5], [1.2, .42, 4.8], [1.5, .2, 3.2], [2, .62, 3.6], [2.5, .2, 2.4], [2.67, .14, 2.1], [3, .17, 1.7], [4, .09, 1.1], [5.33, .05, .8]]) {
     klTeilton(d, sr, f * r, v, T, Math.random() * 6.3); klTeilton(d, sr, f * r * (1.0009 + Math.random() * .002), v * .55, T * .9, Math.random() * 6.3); }
   let l = 0; for (let i = 0; i < .03 * sr; i++) { const w = Math.random() * 2 - 1; l += .5 * (w - l); d[i] += (w - l) * .6 * Math.exp(-i / (.005 * sr)); }      // Klöppelanschlag
+  let pk = 0; for (let i = 0; i < L; i++) pk = Math.max(pk, Math.abs(d[i])); for (let i = 0; i < L; i++) d[i] *= .9 / pk; return b; }
+function klKlingelBuf() {                           // Läutwerk eines Bahnübergangs: heller Glockenschlag um 1.25 kHz (genähert)
+  const sr = 24000, L = Math.floor(.6 * sr), b = ac.createBuffer(1, L, sr), d = b.getChannelData(0);
+  for (const [r, v, T] of [[1, .6, .45], [1.004, .35, .4], [2.76, .3, .22], [5.4, .14, .1]]) klTeilton(d, sr, 1250 * r, v, T, Math.random() * 6.3);
   let pk = 0; for (let i = 0; i < L; i++) pk = Math.max(pk, Math.abs(d[i])); for (let i = 0; i < L; i++) d[i] *= .9 / pk; return b; }
 function klKuhBuf(treichel) {                        // Kuhglocke: gegossene Glocke (hell, länger) oder geschmiedete Treichel aus Blech (tief, dumpf, rasselnd)
   const sr = 24000, L = Math.floor((treichel ? 1.4 : 2.3) * sr), b = ac.createBuffer(1, L, sr), d = b.getChannelData(0), f = treichel ? 350 : 800;
@@ -344,6 +349,38 @@ function klAutos(dt) {
     A.k.x = c.x; A.k.z = c.z; klPos(A.k); A.sg.gain.setTargetAtTime(.15 + .55 * clamp(sp / 14, 0, 1.2), t, .1); A.bp.frequency.setTargetAtTime((500 + 45 * sp) * dop, t, .1); A.o.frequency.setTargetAtTime((38 + sp * 2.2) * dop, t, .1); }
 }
 
+/* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,
+   Fahrmotor als steigender Umrichterton, Bremsquietschen beim Anhalten; Signalhorn (zwei Töne), wenn die Figur am Gleis vor dem Zug steht.
+   Bahnübergänge: Glockenschlag zweimal je Sekunde, solange das Blinklicht an ist. Alles genähert. */
+function klZuege(dt) {
+  const t = ac.currentTime, halten = new Map();
+  for (const Z of ZUG.L) { const p = Z.pts; let bd = 1e9, bx = 0, bz = 0;
+    for (let i = 0; i + 3 < p.length; i += 2) { const x1 = p[i], z1 = p[i + 1], dx = p[i + 2] - x1, dz = p[i + 3] - z1, l2 = dx * dx + dz * dz || 1, u = clamp(((KL.lx - x1) * dx + (KL.lz - z1) * dz) / l2, 0, 1), x = x1 + dx * u, z = z1 + dz * u, d = Math.hypot(x - KL.lx, z - KL.lz);
+      if (d < bd) { bd = d; bx = x; bz = z; } }
+    if (bd < 450) halten.set(Z, [bx, bz]); }
+  for (const [Z, A] of KL.zuege) if (!halten.has(Z)) { A.k.g.gain.setTargetAtTime(0, t, .3); for (const q of A.q) q.stop(t + 1.2); setTimeout(() => klWeg(A.k), 1500); KL.zuege.delete(Z); }
+  for (const [Z, [bx, bz]] of halten) { let A = KL.zuege.get(Z);
+    if (!A) { const k = klKette(bx, bz, 1, 28), r = klSchleife(KL.buf.braun, 1), rl = klFilter('lowpass', 300, .7), rg = ac.createGain(), h = klSchleife(KL.buf.rosa, 1), hb = klFilter('bandpass', 2200, 1.1), hg = ac.createGain(),
+        o = ac.createOscillator(), ol = klFilter('lowpass', 1400, 1), og = ac.createGain(), w = klSchleife(KL.buf.weiss, 1), wb = klFilter('bandpass', 3700, 22), wg = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 90; for (const g of [rg, hg, og, wg]) g.gain.value = 0;
+      r.connect(rl); rl.connect(rg); rg.connect(k.inp); h.connect(hb); hb.connect(hg); hg.connect(k.inp); o.connect(ol); ol.connect(og); og.connect(k.inp); w.connect(wb); wb.connect(wg); wg.connect(k.inp); o.start();
+      A = { k, rg, rl, hg, o, og, wg, q: [r, h, o, w], v: Z.v, horn: Z.horn || 0 }; KL.zuege.set(Z, A); }
+    const v = Z.v, f = clamp(v / 30, 0, 1.3), gu = Z.art === 'gueter' ? 1.35 : 1, bremst = v < A.v - .2 * dt && v > .3 && v < 7;
+    A.k.x = bx; A.k.z = bz; klPos(A.k);
+    A.rg.gain.setTargetAtTime((.04 + .85 * f) * gu, t, .2); A.rl.frequency.setTargetAtTime(160 + 340 * f, t, .2); A.hg.gain.setTargetAtTime(.22 * f * f * gu, t, .2);
+    A.o.frequency.setTargetAtTime(Z.art === 'gueter' ? 60 + v * 9 : 110 + v * 21, t, .2); A.og.gain.setTargetAtTime(v > .3 ? (Z.art === 'gueter' ? .05 : .035) : .012, t, .3);
+    A.wg.gain.setTargetAtTime(bremst ? .1 : 0, t, .15); A.v = v;
+    if ((Z.horn || 0) > A.horn) { A.horn = Z.horn; const k = zugOrt(Z.kopf, {}), hk = klKette(k.x, k.z, 4, 120), e = ac.createGain(), lp = klFilter('lowpass', 2400, .8); e.gain.value = 0; e.connect(lp); lp.connect(hk.inp);
+      for (const fr of [370, 466]) { const os = ac.createOscillator(); os.type = 'sawtooth'; os.frequency.value = fr; os.connect(e); os.start(t); os.stop(t + 1.6); }   // Zweiklang-Signalhorn (Tonhöhen genähert)
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.22, t + .06); e.gain.setValueAtTime(.22, t + 1.3); e.gain.linearRampToValueAtTime(0, t + 1.5); setTimeout(() => klWeg(hk), 2200); } }
+  if (!KL.buf.klingel) return;
+  for (const b of ZUG.BL) { const d = Math.hypot(b.x - KL.lx, b.z - KL.lz); let B = KL.bue.get(b);
+    if (b.blink && d < 220) { if (!B) { B = { k: klKette(b.x, b.z, 2, 22), n: t }; KL.bue.set(b, B); }
+      klPos(B.k); while (B.n < t + .3) { if (B.n > t - .1) { const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = KL.buf.klingel; g.gain.value = .5; q.connect(g); g.connect(B.k.inp); q.start(B.n); } B.n += .5; } }
+    else if (B) { setTimeout(() => klWeg(B.k), 900); KL.bue.delete(b); } }
+  for (const [b, B] of KL.bue) if (!ZUG.BL.includes(b)) { klWeg(B.k); KL.bue.delete(b); }
+}
+
 /* ---------- Hauptschleife (aus frame) */
 function updKlang(dtSpiel, px, pz, py, fz) {
   if (!KL.an || !ac) return;
@@ -364,5 +401,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel);
+  klAutos(dtSpiel); klZuege(dt);
 }

@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Sicherheitslinie und Asphaltbelag auf den Bahnsteigen (24.12.2026)
+
+- **Sicherheitslinie** (`src/bahn.js`): An Bahnsteigkanten, vor denen in 1,8 m Abstand ein Gleis liegt (Gleisachse näher als 1,5 m), liegt jetzt eine weisse Linie, 0,85 bis 0,95 m innerhalb der Kante.
+  - Geprüft werden die Gleisachsen der Bahn-Felder ringsum (`bahnGleisNah`).
+  - Kanten ohne Gleis davor, etwa zur Strasse, bleiben ohne Linie.
+  - An Ecken sind die Linien nicht verbunden. Der Abstand ist genähert; er hängt in Wirklichkeit von der Geschwindigkeit der durchfahrenden Züge ab. Taktile Streifen fehlen.
+- **Belag:** Die Bahnsteigoberfläche ist jetzt asphaltgrau statt hellem Beton, mit den hellen Randsteinen wie bisher. Schweizer Bahnsteige sind meist so, und die Linie hebt sich erst so ab. Genähert; einzelne Bahnsteige sind in Wirklichkeit aus Beton oder gepflastert.
+- **Sichtprüfung:**
+  - Luzern: weisse Linie entlang der Gleisseite des Bahnsteigs.
+  - Siselen-Finsterhennen: grauer Bahnsteig mit hellem Randstein.
+  - Auf dem hellen Belag war die Linie zuerst kaum zu sehen.
+- **Prüfung** (`pruefung_desktop_sicherheitslinie.json`, `pruefung_handy_sicherheitslinie.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,19 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,87 m, 11,3 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler. Die Maschine war bei diesem Lauf wieder schneller.
+
 ## Livegang 82 (24.12.2026)
 
 - Beide Live-Branches stehen auf 28b9da2. Neu sind Trottoirs auch an Strassen mit separat erfassten Trottoirs; zusammen sind es 12 107 km Trottoirseite.

@@ -1,6 +1,6 @@
 /* ============================================================ Bahngleise (bahn/{ix}_{iz}.json, erzeugt von pipeline/bahn.py aus OpenStreetMap, ODbL)
    Jedes Gleis einzeln: Schotterbett mit Schwellen, zwei Schienen (Kopf blank, Flanken rostbraun), bei Zahnradbahnen die Zahnstange, bei Fahrleitung
-   Masten mit Ausleger, Fahrdraht und Tragseil. Auf den Bahnsteigen Stationsschilder mit dem Namen der nächsten Station. Strassenbahnen und Bahnübergänge bündig in der Fahrbahn, ohne Schotter. Tunnel fehlen in den Daten.
+   Masten mit Ausleger, Fahrdraht und Tragseil. Auf den Bahnsteigen Stationsschilder mit dem Namen der nächsten Station und die weisse Sicherheitslinie an den Kanten zum Gleis. Strassenbahnen und Bahnübergänge bündig in der Fahrbahn, ohne Schotter. Tunnel fehlen in den Daten.
    Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden, mit Pfeilern (Stein- und Bogenbrücken mit Rundbögen). Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
@@ -119,14 +119,16 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         quad(A, B, up(B), up(A), MAST); quad(B, C, up(C), up(B), MAST); quad(C, D4, up(D4), up(C), MAST); quad(D4, A, up(A), up(D4), MAST);   // Mast (Vierkant, verzinkt)
         const ya = yt - .9, cx0 = mx - nx * mo2, cz0 = mz - nz * mo2;                                                                  // Ausleger bis über die Gleismitte
         quad([mx, ya, mz], [cx0, ya, cz0], [cx0, ya - .08, cz0], [mx, ya - .08, mz], MAST); quad([mx, ya + .5, mz], [cx0, ya - .05, cz0], [cx0, ya - .12, cz0], [mx, ya + .43, mz], MAST); } } }
-  const BETON = new THREE.Color('#bdbab2'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#e9e7e0');
+  const BETON = new THREE.Color('#7c7e80'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#e9e7e0');   // Belag asphaltgrau (genähert), Randsteine hell
   for (const p of c.bst || []) { const t = bahnTop(p), V = []; let fl = 0; for (let i = 0; i < p.n; i++) { V.push(new THREE.Vector2(p.R[i * 2], p.R[i * 2 + 1])); const j = (i + 1) % p.n; fl += p.R[i * 2] * p.R[j * 2 + 1] - p.R[j * 2] * p.R[i * 2 + 1]; }
     const sg = fl > 0 ? 1 : -1;                                                                                   // Umlaufsinn: Innenseite links bzw. rechts der Kante   // Bahnsteig: Platte, Seitenwände bis unter das Gelände, helle Kante
     for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(V, [])) tri([V[a].x, t, V[a].y], [V[b].x, t, V[b].y], [V[d].x, t, V[d].y], BETON);
     for (let i = 0; i < p.n; i++) { const ax = p.R[i * 2], az = p.R[i * 2 + 1], bx = p.R[(i + 1) % p.n * 2], bz = p.R[(i + 1) % p.n * 2 + 1], L = Math.hypot(bx - ax, bz - az), m = Math.max(1, Math.ceil(L / 5));
+      const gl = L > 3 && bahnGleisNah((ax + bx) / 2 + (bz - az) / L * sg * 1.8, (az + bz) / 2 - (bx - ax) / L * sg * 1.8, 1.5);   // Kante zum Gleis: weisse Sicherheitslinie 0,9 m innerhalb
       for (let k = 0; k < m; k++) { const x0 = ax + (bx - ax) * k / m, z0 = az + (bz - az) * k / m, x1 = ax + (bx - ax) * (k + 1) / m, z1 = az + (bz - az) * (k + 1) / m;
         quad([x0, t, z0], [x1, t, z1], [x1, Math.min(t, H(x1, z1)) - .25, z1], [x0, Math.min(t, H(x0, z0)) - .25, z0], WAND);
-        const ix = -(bz - az) / L * sg * .3, iz = (bx - ax) / L * sg * .3; quad([x0, t + .006, z0], [x1, t + .006, z1], [x1 + ix, t + .006, z1 + iz], [x0 + ix, t + .006, z0 + iz], KANTE); } } }   // helle Randsteine, 0,3 m
+        const ix = -(bz - az) / L * sg * .3, iz = (bx - ax) / L * sg * .3; quad([x0, t + .006, z0], [x1, t + .006, z1], [x1 + ix, t + .006, z1 + iz], [x0 + ix, t + .006, z0 + iz], KANTE);   // helle Randsteine, 0,3 m
+        if (gl) { const f0 = 2.83, f1 = 3.17; quad([x0 + ix * f0, t + .007, z0 + iz * f0], [x1 + ix * f0, t + .007, z1 + iz * f0], [x1 + ix * f1, t + .007, z1 + iz * f1], [x0 + ix * f1, t + .007, z0 + iz * f1], BAHN_SICHER); } } } }
   bahnStationsschilder(c, ms, quad);
   if (SP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(SU, 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnSchotterMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }
@@ -134,6 +136,13 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
     const m = new THREE.Mesh(g, bahnStahlMat); m.position.set(ox, 0, oz); m.castShadow = true; m.receiveShadow = true; ms.push(m); }
   if (D.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(D, 3)); const m = new THREE.LineSegments(g, bahnDrahtMat); m.position.set(ox, 0, oz); m.frustumCulled = false; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
+// Gleis näher als r an (x, z)? (Gleisachsen der Bahn-Felder ringsum)
+const BAHN_SICHER = new THREE.Color('#f2f2ee');
+function bahnGleisNah(x, z, r) { const cx = Math.floor(x / BAHN_F), cz = Math.floor(z / BAHN_F);
+  for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) { const L = BAHN.Z.get(BAHN_FK(a, b)); if (!L) continue;
+    for (let q = 0; q < L.length; q += 2) { const P = L[q].P, i = L[q + 1], x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1);
+      if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) < r) return true; } }
+  return false; }
 // Stationsschilder: auf Bahnsteigen mit Stationsnamen (nächste railway=station/halt bis 500 m) längs der Bahnsteigachse, alle rund 60 m (unter 40 m eines in der Mitte),
 // beidseitig: weisse Schrift auf dunkelblauer Tafel (0,5 m hoch, Mitte 2,7 m über dem Bahnsteig) auf zwei grauen Pfosten. Farben, Masse und Schrift genähert. Höchstens 24 je Feld
 const BAHN_PFOSTEN = new THREE.Color('#8e9398');

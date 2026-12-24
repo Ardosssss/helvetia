@@ -37,6 +37,8 @@ Feld l: Laeden und Gaststaetten mit Namen (Erdgeschoss, nicht im Umgebungsfeld B
 Feld tw: Trottoirs an der Strasse (sidewalk=both/left/right/yes/separate bzw. sidewalk:<seite>=yes/separate an primary bis residential, ohne Bruecken
      und Tunnel) [seiten, x0, z0, x1, z1, ...] in Wegrichtung; seiten 1 rechts, 2 links, 3 beide. Bei separate liegt das Trottoir im Spiel am Fahrbahnrand;
      die Geometrie der separat erfassten Wege (footway=sidewalk) wird nicht verwendet.
+Feld pf: Richtungspfeile (turn:lanes bei Einbahn, turn:lanes:forward/backward) [x, z, fahrtrichtung_mrad, haelfte (0 ganze Breite, 1 rechte Haelfte), n,
+     code je Spur von links]: Punkt 15 m vor dem Wegende in Fahrtrichtung; code 1 links, 2 geradeaus, 4 rechts, 8 leicht links, 16 leicht rechts (Summe), 0 ohne Pfeil.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
@@ -184,6 +186,30 @@ def trottoir(o):                                   # Trottoirs an der Strasse (s
     ix, iz = math.floor(P[0][0] / 8000), math.floor(P[0][1] / 8000); e = [b]
     for x, z in P: e += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)]
     TW[(ix, iz)].append(e); st['Trottoir'] += 1; st['Trottoir km'] += sum(math.hypot(q[0] - p_[0], q[1] - p_[1]) for p_, q in zip(P, P[1:])) / 1000 * (2 if b == 3 else 1)
+PFEIL = collections.defaultdict(list)
+PCODE = {'left': 1, 'through': 2, 'right': 4, 'slight_left': 8, 'slight_right': 16, 'sharp_left': 1, 'sharp_right': 4}
+def pfeile(o):                                     # Richtungspfeile (turn:lanes[:forward|:backward]): [x, z, fahrtrichtung_mrad, haelfte, n, code1, ...] 15 m vor dem Wegende
+    t = o.tags
+    if t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no') or t.get('bridge') not in (None, 'no'): return
+    try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+    except Exception: return
+    if len(P) < 2: return
+    one = t.get('oneway') in ('yes', '1')
+    for k_, rev, half in (('turn:lanes', False, 0 if one else -1), ('turn:lanes:forward', False, 1), ('turn:lanes:backward', True, 1)):
+        v = t.get(k_)
+        if not v or half < 0: continue
+        Q = P[::-1] if rev else P
+        if t.get('oneway') == '-1' and k_ == 'turn:lanes': Q = P[::-1]
+        L = [sum(PCODE.get(x, 0) for x in l.split(';')) for l in v.split('|')]
+        if not any(L) or len(L) > 8: continue
+        d, i = 0, len(Q) - 1                       # vom Ende rueckwaerts 15 m
+        while i > 0:
+            sl = math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1])
+            if d + sl >= 15: f = (15 - d) / sl; x, z = Q[i][0] + (Q[i - 1][0] - Q[i][0]) * f, Q[i][1] + (Q[i - 1][1] - Q[i][1]) * f; hx, hz = Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]; break
+            d += sl; i -= 1
+        else: continue
+        ix, iz = math.floor(x / 8000), math.floor(z / 8000)
+        PFEIL[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(math.atan2(hx, hz) * 1000), half, len(L)] + L); st['Pfeilgruppe'] += 1
 def velo(o):                                      # Velostreifen (cycleway[:both|:right|:left]=lane): [art, seite, x0, z0, x1, z1, ...]
     t = o.tags
     if t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no', 'building_passage') or t.get('bridge') not in (None, 'no'): return
@@ -217,7 +243,7 @@ FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not o.is_way(): continue
     hw = o.tags.get('highway'); k = FAHR.get(hw)
-    velo(o); trottoir(o)
+    velo(o); trottoir(o); pfeile(o)
     if KALM:                                      # Viehroste und Schlagbaeume auf allen Wegen (auch track, path): Richtung des Wegs am Knoten
         for i, n in enumerate(o.nodes):
             e = KALM.get(n.ref)
@@ -337,10 +363,10 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     laden[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), art, nm[:40]] + ([ad] if ad else [])); st['Laden'] += 1; st['Laden art %d' % art] += 1
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden) | set(TW):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), []), 'tw': TW.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden) | set(TW) | set(PFEIL):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), []), 'tw': TW.get((ix, iz), []), 'pf': PFEIL.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden', 'Bus', 'Trottoir'))})
+print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden', 'Bus', 'Trottoir', 'Pfeil'))})
 # leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Moebel)
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

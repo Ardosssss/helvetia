@@ -1230,6 +1230,30 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Richtungspfeile auf den Fahrspuren (24.12.2026)
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `pf` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Grundlage sind Wege mit `turn:lanes` (nur bei Einbahnstrassen) bzw. `turn:lanes:forward` und `turn:lanes:backward`. `turn:lanes` an Zweirichtungsstrassen ist mehrdeutig und weggelassen, ebenso Brücken und Tunnel.
+  - Eintrag: `[x, z, fahrtrichtung_mrad, hälfte, n, code je Spur von links]` am Punkt 15 m vor dem Wegende in Fahrtrichtung.
+    - hälfte 0: ganze Breite (Einbahn); 1: rechte Hälfte.
+    - code: 1 links, 2 geradeaus, 4 rechts, 8 leicht links, 16 leicht rechts, als Summe. `sharp_*` zählt wie links/rechts.
+    - 0 ohne Pfeil: `none`, leer, `merge_*`.
+  - **Ergebnis:** 13 314 Pfeilgruppen. Die Möbel-Ebene wächst auf 27 MB.
+- **Im Spiel** (`src/moebel.js`):
+  - **Lage:** an der nächsten Spielfahrbahn bis Klasse 4 (höchstens 3 m vom Punkt, nicht auf den Dorfstrassen von Beromünster), zur Fahrtrichtung gedreht.
+  - **Spuren:** Die Spurbreite ist die Fahrbahnbreite weniger 0,8 m Rand, geteilt durch die Spurzahl; bei Zweirichtungsstrassen die rechte Hälfte. Unter 2,2 m Spurbreite fehlen die Pfeile, weil die Spielfahrbahn für die angegebenen Spuren zu schmal ist.
+  - **Pfeil:** weiss, 5 m lang, als Geometrie.
+    - Geradeaus: Schaft mit Spitze.
+    - Links und rechts: Abzweig quer mit Spitze.
+    - Leicht links und rechts: schräger Abzweig.
+  - Form, Grösse und die Lage 15 m vor der Kreuzung sind genähert. In Wirklichkeit stehen oft mehrere Pfeile hintereinander.
+- **Sichtprüfung:**
+  - Emmen, Seetalstrasse: links, geradeaus und geradeaus-rechts in drei Spuren vor der Kreuzung, auf den anderen Zufahrten weitere Pfeile.
+  - Zürich, Utoquai: Pfeile vor dem Fussgängerstreifen.
+- **Prüfung** (`pruefung_desktop_pfeile.json`, `pruefung_handy_pfeile.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,4 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,86 m, 9,6 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 84 (24.12.2026)
 
 - Beide Live-Branches stehen auf 822a738. Neu sind Spurtrennlinien auf Autobahnen und Einbahn-Hauptstrassen sowie Randlinien auf Autobahnen und Autostrassen.

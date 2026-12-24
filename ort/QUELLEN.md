@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 83 (24.12.2026)
+
+- Beide Live-Branches stehen auf 0d76d7e. Neu sind die weisse Sicherheitslinie an den Bahnsteigkanten zum Gleis und der asphaltgraue Bahnsteigbelag.
+- Geändert ist nur der Spielcode (`src/bahn.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Luzern und Siselen-Finsterhennen:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Belag und Linie sind wie in der Vorschau zu sehen.
+
 ## Sicherheitslinie und Asphaltbelag auf den Bahnsteigen (24.12.2026)
 
 - **Sicherheitslinie** (`src/bahn.js`): An Bahnsteigkanten, vor denen in 1,8 m Abstand ein Gleis liegt (Gleisachse näher als 1,5 m), liegt jetzt eine weisse Linie, 0,85 bis 0,95 m innerhalb der Kante.

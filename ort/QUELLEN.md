@@ -1244,7 +1244,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
   - Sempach, Linie Luzern–Olten, Übergang mit Vollschranken: Alle vier Bäume senken sich, kein Auto fuhr bei Blinklicht durch.
 - **Sichtprüfung:** Sempach bei Tag (offen, zu, mit wartenden Autos) und bei Nacht.
 - **Grenzen:** Fussgänger, Figur und die eigenen Fahrzeuge halten nicht an. Es gibt keine Glocke. Die Züge halten nicht für Autos.
-- **Prüfung** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`):
+- **Prüfung** (`pruefung_desktop_bue_zug.json`, `pruefung_handy_bue_zug.json`):
   - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
   - Handy: Fahrt 2 von 2, Abweichung 0,98 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
 

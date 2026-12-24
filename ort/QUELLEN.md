@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 89 (24.12.2026)
+
+- Beide Live-Branches stehen auf 7608abf. Neu: Züge sind zu hören (Rollen, Fahrmotor, Bremsen, Signalhorn), Bahnübergänge läuten, solange sie blinken.
+- Geändert ist nur der Spielcode (`src/klang.js`, `src/zuege.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Sempach am Übergang mit Vollschranken:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Audio läuft. Effektivwert des nahenden Zuges 0,014 bis 0,018, Glockenschläge bis 0,010.
+
 ## Geräusche der Züge und Bahnübergänge (24.12.2026)
 
 - **Neu** (`src/klang.js`, `src/zuege.js`): Züge und Bahnübergänge sind zu hören. Wie die übrige Klanglandschaft wird alles im Browser mit WebAudio erzeugt, ohne Tondateien. Klangfarben, Tonhöhen und Lautstärken sind genähert.

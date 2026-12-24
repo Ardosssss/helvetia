@@ -5,8 +5,8 @@
    in Tunnelportale fahren sie hinein (Tunnel fehlen in den Daten). Kurven begrenzen das Tempo (v ≈ √(1,65·R)), ein vorausfahrender Zug ebenso.
    Kein Fahrplan. Zugarten, Masse, Farben und Tempi genähert: weiss mit dunklem Fensterband und roter Front ähnlich den SBB-Regionalzügen,
    Doppelstockzüge, Güterzüge mit roter Lok (Container-, Kessel- und Schiebewandwagen), rote Schmalspurzüge; vorne drei weisse Lichter, hinten zwei rote. */
-const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, t: 0, G: {} };
-const ZUG_MAX = coarse ? 2 : 4, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
+const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, t: 0, G: {}, BU: new Map(), BL: [] };   // BU: Möbelfeld -> Bahnübergänge, BL: alle gebauten Bahnübergänge
+const ZUG_MAX = coarse ? 2 : 3, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
 const zugSegL = (w, i) => w.cum[i + 1] - w.cum[i];
 // Knotenverzeichnis (1-m-Raster) aller Gleise ausser Strassen- und Standseilbahn, für die Anschlüsse an den Gleisenden
 function zugGleis(w) { if (w.fl & 20) return; ZUG.ver++; const P = w.P;
@@ -215,6 +215,7 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - 40, 0, 'folge']); break; }
+    for (const b of ZUG.BL) if (Math.abs(o.x - b.x) < b.r + 8 && Math.abs(o.z - b.z) < b.r + 8 && Math.hypot(o.x - b.x, o.z - b.z) < b.r + 7 && (d < Z.v * 28 + 40 || (Z.v < 1 && d < 80))) b.zuBis = ZUG.t + 1.5;   // Bahnübergang voraus: etwa 28 s vorher schliessen
     if (Z.halt && !Z.plan && !p.ext) { const nx = -hz / hl * 2.9, nz = hx / hl * 2.9, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
       if (q && !Z.bedient.has(q)) { if (!lauf) lauf = { a: d, b: d, qs: new Set() }; lauf.b = d; lauf.qs.add(q); }
       else if (lauf) { if (lauf.b - lauf.a >= (Z.art === 'dosto' ? 200 : 40)) Z.plan = [Z.odo + lauf.b - 2, 0, 'halt', [...lauf.qs]]; lauf = null; } } }
@@ -253,11 +254,35 @@ function zugZeichnen(px, pz) { for (const k in ZUG.G) ZUG.G[k].n = 0; let nw = 0
       for (const [x, y, z] of P) { _zM.makeTranslation(x, y, z).premultiply(f.m); if (weiss && nw < ZUG_MAX * 3) ZUG.lw.setMatrixAt(nw++, _zM); else if (!weiss && nr < ZUG_MAX * 2) ZUG.lr.setMatrixAt(nr++, _zM); } } }
   for (const k in ZUG.G) { const G = ZUG.G[k]; G.mk.count = G.n; G.mk.visible = G.n > 0; G.mk.instanceMatrix.needsUpdate = true; if (G.mg) { G.mg.count = G.n; G.mg.visible = G.n > 0; G.mg.instanceMatrix.needsUpdate = true; } }
   if (ZUG.lw) { ZUG.lw.count = nw; ZUG.lr.count = nr; ZUG.lw.visible = nw > 0; ZUG.lr.visible = nr > 0; ZUG.lw.instanceMatrix.needsUpdate = ZUG.lr.instanceMatrix.needsUpdate = true; } }
-function updZuege(dt, px, pz) { ZUG.t += dt;
-  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; if (ZUG.L.length < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 4 + Math.random() * 14; }
+function updZuege(dt, px, pz) { ZUG.t += dt; zugBueUpd(dt);
+  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; if (ZUG.L.length < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 30 + Math.random() * 70; }   // im Mittel alle gut 60 s ein Zug (dichter als im Fahrplan, genähert)
   if (!ZUG.L.length) { if (ZUG.lw && ZUG.lw.visible) zugZeichnen(px, pz); return; }
   for (const Z of ZUG.L) zugFahr(Z, dt);
   ZUG.L = ZUG.L.filter(Z => { const a = zugOrt(Z.kopf, _zA), da = Math.hypot(a.x - px, a.z - pz), b = zugOrt(Z.schluss, _zB), db = Math.hypot(b.x - px, b.z - pz);
     if (Z.schluss.ext && !Z.schluss.g && Z.schluss.d > 0 && Z.schluss.off > 4) return false;   // ganz in einem Tunnel ohne Gegenportal
     return Math.min(da, db) < ZUG_SICHT + 260; });
   zugZeichnen(px, pz); }
+// ---- Bahnübergänge (Daten aus moebel.js): Blinklicht wechselt im Sekundentakt, Schranken senken sich 4 s danach in 6 s, öffnen 3 s nach dem letzten Wagen;
+//      Autos des Strassenverkehrs warten davor (d_ent.js, rd.bue). Zeiten genähert.
+const ZUG_ARM = (() => { const P = []; for (let k = 0; k < 6; k++) P.push([new THREE.BoxGeometry(.09, .5, .06), k % 2 ? '#f4f4f2' : '#c4232b', TM(0, .25 + k * .5, 0)]); return merge(P); })();   // wie die frühere Vorlage, 3 m lang
+const ZUG_BLINK = new THREE.CylinderGeometry(.1, .1, .02, 14).rotateX(Math.PI / 2);
+function zugBueNeu(k, L) { zugBueFrei(k); if (!L.length) return; ZUG.BU.set(k, L);
+  for (const b of L) { b.w = 0; b.zuBis = -1; b.an = 0; b.blink = false; ZUG.BL.push(b); b.reg = [[b.rd, { b, s0: b.s0, s1: b.s1 }]];
+    const len = b.rd.cum[b.rd.n - 1];                                                                                                          // liegt der Übergang am Ende des Strassenstücks, auch auf den anschliessenden eintragen
+    if (b.s0 < 12) for (const o of nodeOpts(b.rd.k0)) if (o.rd !== b.rd) { const l2 = o.rd.cum[o.rd.n - 1]; b.reg.push([o.rd, o.end === 0 ? { b, s0: -b.s1, s1: -b.s0 } : { b, s0: l2 + b.s0, s1: l2 + b.s1 }]); }
+    if (b.s1 > len - 12) for (const o of nodeOpts(b.rd.k1)) if (o.rd !== b.rd) { const l2 = o.rd.cum[o.rd.n - 1], e0 = len - b.s1, e1 = len - b.s0; b.reg.push([o.rd, o.end === 0 ? { b, s0: -e1, s1: -e0 } : { b, s0: l2 + e0, s1: l2 + e1 }]); }
+    for (const [rd, e] of b.reg) (rd.bue || (rd.bue = [])).push(e); }
+  if (!ZUG.arm) { ZUG.arm = new THREE.InstancedMesh(ZUG_ARM, new THREE.MeshLambertMaterial({ vertexColors: true }), 96); ZUG.bl = new THREE.InstancedMesh(ZUG_BLINK, new THREE.MeshBasicMaterial({ color: '#ff2a14' }), 48);
+    ZUG.arm.castShadow = !coarse; for (const m of [ZUG.arm, ZUG.bl]) { m.frustumCulled = false; m.count = 0; scene.add(m); } } }
+function zugBueFrei(k) { const L = ZUG.BU.get(k); if (!L) return; ZUG.BU.delete(k);
+  for (const b of L) { for (const [rd, e] of b.reg) { const a = rd.bue, i = a ? a.indexOf(e) : -1; if (i >= 0) a.splice(i, 1); } const j = ZUG.BL.indexOf(b); if (j >= 0) ZUG.BL.splice(j, 1); } }
+const _bE = new THREE.Euler(0, 0, 0, 'YZX'), _bQ = new THREE.Quaternion(), _bV = new THREE.Vector3(), _bS = new THREE.Vector3(), _bM = new THREE.Matrix4(), _bL = new THREE.Matrix4();
+function zugBueUpd(dt) { if (!ZUG.arm) return; let na = 0, nl = 0; const ph = Math.floor(ZUG.t * 2) % 2;
+  for (const b of ZUG.BL) {
+    for (const Z of ZUG.L) { const p = Z.pts, r = b.r + 14; for (let i = 0; i < p.length; i += 2) if (Math.abs(p[i] - b.x) < r && Math.abs(p[i + 1] - b.z) < r && Math.hypot(p[i] - b.x, p[i + 1] - b.z) < r) { b.zuBis = Math.max(b.zuBis, ZUG.t + 3); break; } }   // Zug auf dem Übergang
+    if (b.zuBis > ZUG.t) { b.an += dt; b.blink = true; if (b.an > 4) b.w = Math.min(1, b.w + dt / 6); }
+    else { b.an = 0; b.w = Math.max(0, b.w - dt / 6); b.blink = b.w > 0; }
+    const th = Math.PI / 2 * b.w * b.w * (3 - 2 * b.w);                                                                                       // sanft anfahren und abbremsen
+    for (const [x, y, z, a, l, sd] of b.arme) { if (na >= 96) break; _bE.set(0, a, th * sd, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, l / 3, 1)); ZUG.arm.setMatrixAt(na++, _bM); }
+    if (b.blink) for (const [x, y, z, a] of b.lampen) { if (nl >= 48) break; _bE.set(0, a, 0, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, 1, 1)); _bL.makeTranslation(ph ? .22 : -.22, 2.2, .105); ZUG.bl.setMatrixAt(nl++, _bM.multiply(_bL)); } }
+  ZUG.arm.count = na; ZUG.arm.visible = na > 0; ZUG.arm.instanceMatrix.needsUpdate = true; ZUG.bl.count = nl; ZUG.bl.visible = nl > 0; ZUG.bl.instanceMatrix.needsUpdate = true; }

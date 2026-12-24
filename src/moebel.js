@@ -147,17 +147,18 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
     else if (t === 9) I.push(['post', x, y, z, zur(x, z, r), 1]);
     else if (t === 11) { const a = zur(x, z, r), n = Math.max(1, Math.min(6, v | 0)), ux = Math.cos(a), uz = -Math.sin(a);                         // Sammelstelle: Reihe von Containern
       for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 1.6, px = x + ux * o, pz = z + uz * o; I.push(['container' + k % 6, px, H(px, pz), pz, a, 1]); } } }
-  const tp = {};
-  for (const g of BUE) { const hw = g.rd.w / 2, lang = g.rd.cum[g.rd.n - 1];                                                                  // Schranken an den Aussenkanten: je Zufahrt rechts (Vollschranke auch links) 3,5 m vor dem äussersten Gleis
+  const tp = {}, BQ = [];                                                                                                                       // BQ: Bahnübergänge für zuege.js (Schranken und Blinklicht bewegt)
+  for (const g of BUE) { const hw = g.rd.w / 2, lang = g.rd.cum[g.rd.n - 1], q = { rd: g.rd, s0: g.s0, s1: g.s1, arme: [], lampen: [] }; roadPos(g.rd, (g.s0 + g.s1) / 2, tp); q.x = tp.x; q.z = tp.z; q.r = (g.s1 - g.s0) / 2 + 3; BQ.push(q);                                                                  // Schranken an den Aussenkanten: je Zufahrt rechts (Vollschranke auch links) 3,5 m vor dem äussersten Gleis
     for (const [vor, sv] of [[1, g.s0 - 3.5], [-1, g.s1 + 3.5]]) { if (sv < 0 || sv > lang) continue; roadPos(g.rd, sv, tp); const dx = tp.tx * vor, dz = tp.tz * vor, a = Math.atan2(-dx, -dz);
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
-        if (g.b) { I.push(['schranke', px, py, pz, a, 1]); I.push(['schrankenarm', px, py + 1.15, pz, a, (g.b === 1 ? hw * 2 : hw) / 3]); }
-        if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5; I.push(['blinklicht', qx, H(qx, qz), qz, a, 1]); } } } }
+        if (g.b) { const e = ['schranke', px, py, pz, a, 1]; I.push(e); q.arme.push([e, g.b === 1 ? hw * 2 : hw, seite]); }       // Schrankenbaum zeichnet zuege.js (offen senkrecht, zu waagrecht)
+        if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5, e = ['blinklicht', qx, H(qx, qz), qz, a, 1]; I.push(e); q.lampen.push(e); } } } }
   const MS0 = [], TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
   const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
     for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
+  zugBueNeu(c.k, BQ.filter(q => q.arme.length || q.lampen.length).map(q => Object.assign(q, { arme: q.arme.map(([e, l, sd]) => [e[1], e[2] + 1.15, e[3], e[4], l, sd]), lampen: q.lampen.map(e => [e[1], e[2], e[3], e[4]]) })));   // nach dem Anheben auf Trottoirs
   const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
   for (const [list, mat] of [[I, moebMat], [L, umgLampMat]]) { if (!list.length) continue; let n = 0; for (const it of list) n += MOEB_V[it[0]][0].length;
@@ -389,7 +390,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

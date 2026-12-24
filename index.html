@@ -2167,8 +2167,8 @@ function updBahn(px, pz) { const now = performance.now(); if (now - _bahnT < 400
    in Tunnelportale fahren sie hinein (Tunnel fehlen in den Daten). Kurven begrenzen das Tempo (v ≈ √(1,65·R)), ein vorausfahrender Zug ebenso.
    Kein Fahrplan. Zugarten, Masse, Farben und Tempi genähert: weiss mit dunklem Fensterband und roter Front ähnlich den SBB-Regionalzügen,
    Doppelstockzüge, Güterzüge mit roter Lok (Container-, Kessel- und Schiebewandwagen), rote Schmalspurzüge; vorne drei weisse Lichter, hinten zwei rote. */
-const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, t: 0, G: {} };
-const ZUG_MAX = coarse ? 2 : 4, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
+const ZUG = { V: new Map(), E: new Map(), ver: 0, L: [], spawnT: 0, pause: 0, t: 0, G: {}, BU: new Map(), BL: [] };   // BU: Möbelfeld -> Bahnübergänge, BL: alle gebauten Bahnübergänge
+const ZUG_MAX = coarse ? 2 : 3, ZUG_SICHT = BAHN_SICHT, ZUG_CAP = coarse ? 24 : 56;
 const zugSegL = (w, i) => w.cum[i + 1] - w.cum[i];
 // Knotenverzeichnis (1-m-Raster) aller Gleise ausser Strassen- und Standseilbahn, für die Anschlüsse an den Gleisenden
 function zugGleis(w) { if (w.fl & 20) return; ZUG.ver++; const P = w.P;
@@ -2377,6 +2377,7 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - 40, 0, 'folge']); break; }
+    for (const b of ZUG.BL) if (Math.abs(o.x - b.x) < b.r + 8 && Math.abs(o.z - b.z) < b.r + 8 && Math.hypot(o.x - b.x, o.z - b.z) < b.r + 7 && (d < Z.v * 28 + 40 || (Z.v < 1 && d < 80))) b.zuBis = ZUG.t + 1.5;   // Bahnübergang voraus: etwa 28 s vorher schliessen
     if (Z.halt && !Z.plan && !p.ext) { const nx = -hz / hl * 2.9, nz = hx / hl * 2.9, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
       if (q && !Z.bedient.has(q)) { if (!lauf) lauf = { a: d, b: d, qs: new Set() }; lauf.b = d; lauf.qs.add(q); }
       else if (lauf) { if (lauf.b - lauf.a >= (Z.art === 'dosto' ? 200 : 40)) Z.plan = [Z.odo + lauf.b - 2, 0, 'halt', [...lauf.qs]]; lauf = null; } } }
@@ -2415,14 +2416,38 @@ function zugZeichnen(px, pz) { for (const k in ZUG.G) ZUG.G[k].n = 0; let nw = 0
       for (const [x, y, z] of P) { _zM.makeTranslation(x, y, z).premultiply(f.m); if (weiss && nw < ZUG_MAX * 3) ZUG.lw.setMatrixAt(nw++, _zM); else if (!weiss && nr < ZUG_MAX * 2) ZUG.lr.setMatrixAt(nr++, _zM); } } }
   for (const k in ZUG.G) { const G = ZUG.G[k]; G.mk.count = G.n; G.mk.visible = G.n > 0; G.mk.instanceMatrix.needsUpdate = true; if (G.mg) { G.mg.count = G.n; G.mg.visible = G.n > 0; G.mg.instanceMatrix.needsUpdate = true; } }
   if (ZUG.lw) { ZUG.lw.count = nw; ZUG.lr.count = nr; ZUG.lw.visible = nw > 0; ZUG.lr.visible = nr > 0; ZUG.lw.instanceMatrix.needsUpdate = ZUG.lr.instanceMatrix.needsUpdate = true; } }
-function updZuege(dt, px, pz) { ZUG.t += dt;
-  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; if (ZUG.L.length < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 4 + Math.random() * 14; }
+function updZuege(dt, px, pz) { ZUG.t += dt; zugBueUpd(dt);
+  if (ZUG.t > ZUG.spawnT) { ZUG.spawnT = ZUG.t + 2; if (ZUG.L.length < ZUG_MAX && ZUG.t > ZUG.pause && zugNeu(px, pz)) ZUG.pause = ZUG.t + 30 + Math.random() * 70; }   // im Mittel alle gut 60 s ein Zug (dichter als im Fahrplan, genähert)
   if (!ZUG.L.length) { if (ZUG.lw && ZUG.lw.visible) zugZeichnen(px, pz); return; }
   for (const Z of ZUG.L) zugFahr(Z, dt);
   ZUG.L = ZUG.L.filter(Z => { const a = zugOrt(Z.kopf, _zA), da = Math.hypot(a.x - px, a.z - pz), b = zugOrt(Z.schluss, _zB), db = Math.hypot(b.x - px, b.z - pz);
     if (Z.schluss.ext && !Z.schluss.g && Z.schluss.d > 0 && Z.schluss.off > 4) return false;   // ganz in einem Tunnel ohne Gegenportal
     return Math.min(da, db) < ZUG_SICHT + 260; });
   zugZeichnen(px, pz); }
+// ---- Bahnübergänge (Daten aus moebel.js): Blinklicht wechselt im Sekundentakt, Schranken senken sich 4 s danach in 6 s, öffnen 3 s nach dem letzten Wagen;
+//      Autos des Strassenverkehrs warten davor (d_ent.js, rd.bue). Zeiten genähert.
+const ZUG_ARM = (() => { const P = []; for (let k = 0; k < 6; k++) P.push([new THREE.BoxGeometry(.09, .5, .06), k % 2 ? '#f4f4f2' : '#c4232b', TM(0, .25 + k * .5, 0)]); return merge(P); })();   // wie die frühere Vorlage, 3 m lang
+const ZUG_BLINK = new THREE.CylinderGeometry(.1, .1, .02, 14).rotateX(Math.PI / 2);
+function zugBueNeu(k, L) { zugBueFrei(k); if (!L.length) return; ZUG.BU.set(k, L);
+  for (const b of L) { b.w = 0; b.zuBis = -1; b.an = 0; b.blink = false; ZUG.BL.push(b); b.reg = [[b.rd, { b, s0: b.s0, s1: b.s1 }]];
+    const len = b.rd.cum[b.rd.n - 1];                                                                                                          // liegt der Übergang am Ende des Strassenstücks, auch auf den anschliessenden eintragen
+    if (b.s0 < 12) for (const o of nodeOpts(b.rd.k0)) if (o.rd !== b.rd) { const l2 = o.rd.cum[o.rd.n - 1]; b.reg.push([o.rd, o.end === 0 ? { b, s0: -b.s1, s1: -b.s0 } : { b, s0: l2 + b.s0, s1: l2 + b.s1 }]); }
+    if (b.s1 > len - 12) for (const o of nodeOpts(b.rd.k1)) if (o.rd !== b.rd) { const l2 = o.rd.cum[o.rd.n - 1], e0 = len - b.s1, e1 = len - b.s0; b.reg.push([o.rd, o.end === 0 ? { b, s0: -e1, s1: -e0 } : { b, s0: l2 + e0, s1: l2 + e1 }]); }
+    for (const [rd, e] of b.reg) (rd.bue || (rd.bue = [])).push(e); }
+  if (!ZUG.arm) { ZUG.arm = new THREE.InstancedMesh(ZUG_ARM, new THREE.MeshLambertMaterial({ vertexColors: true }), 96); ZUG.bl = new THREE.InstancedMesh(ZUG_BLINK, new THREE.MeshBasicMaterial({ color: '#ff2a14' }), 48);
+    ZUG.arm.castShadow = !coarse; for (const m of [ZUG.arm, ZUG.bl]) { m.frustumCulled = false; m.count = 0; scene.add(m); } } }
+function zugBueFrei(k) { const L = ZUG.BU.get(k); if (!L) return; ZUG.BU.delete(k);
+  for (const b of L) { for (const [rd, e] of b.reg) { const a = rd.bue, i = a ? a.indexOf(e) : -1; if (i >= 0) a.splice(i, 1); } const j = ZUG.BL.indexOf(b); if (j >= 0) ZUG.BL.splice(j, 1); } }
+const _bE = new THREE.Euler(0, 0, 0, 'YZX'), _bQ = new THREE.Quaternion(), _bV = new THREE.Vector3(), _bS = new THREE.Vector3(), _bM = new THREE.Matrix4(), _bL = new THREE.Matrix4();
+function zugBueUpd(dt) { if (!ZUG.arm) return; let na = 0, nl = 0; const ph = Math.floor(ZUG.t * 2) % 2;
+  for (const b of ZUG.BL) {
+    for (const Z of ZUG.L) { const p = Z.pts, r = b.r + 14; for (let i = 0; i < p.length; i += 2) if (Math.abs(p[i] - b.x) < r && Math.abs(p[i + 1] - b.z) < r && Math.hypot(p[i] - b.x, p[i + 1] - b.z) < r) { b.zuBis = Math.max(b.zuBis, ZUG.t + 3); break; } }   // Zug auf dem Übergang
+    if (b.zuBis > ZUG.t) { b.an += dt; b.blink = true; if (b.an > 4) b.w = Math.min(1, b.w + dt / 6); }
+    else { b.an = 0; b.w = Math.max(0, b.w - dt / 6); b.blink = b.w > 0; }
+    const th = Math.PI / 2 * b.w * b.w * (3 - 2 * b.w);                                                                                       // sanft anfahren und abbremsen
+    for (const [x, y, z, a, l, sd] of b.arme) { if (na >= 96) break; _bE.set(0, a, th * sd, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, l / 3, 1)); ZUG.arm.setMatrixAt(na++, _bM); }
+    if (b.blink) for (const [x, y, z, a] of b.lampen) { if (nl >= 48) break; _bE.set(0, a, 0, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, 1, 1)); _bL.makeTranslation(ph ? .22 : -.22, 2.2, .105); ZUG.bl.setMatrixAt(nl++, _bM.multiply(_bL)); } }
+  ZUG.arm.count = na; ZUG.arm.visible = na > 0; ZUG.arm.instanceMatrix.needsUpdate = true; ZUG.bl.count = nl; ZUG.bl.visible = nl > 0; ZUG.bl.instanceMatrix.needsUpdate = true; }
 /* ============================================================ Freileitungen und Seilbahnen (leitung/{ix}_{iz}.json, erzeugt von pipeline/leitungen.py aus OpenStreetMap, ODbL)
    Hochspannung: Gittermasten (vier Eckstiele, Kreuzverbände) oder Vollwandmasten, Traversen nach Bauart (Tonnen-, Donau-, Einebenen-, Vierebenenmast; je Leitung
    aus OSM, sonst Tonnenmast), Leiterseile und Erdseil; kleinere Leitungen: Holz-, Beton- oder Stahlmasten (ohne Angabe Holz) mit drei Leitern.
@@ -2872,17 +2897,18 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
     else if (t === 9) I.push(['post', x, y, z, zur(x, z, r), 1]);
     else if (t === 11) { const a = zur(x, z, r), n = Math.max(1, Math.min(6, v | 0)), ux = Math.cos(a), uz = -Math.sin(a);                         // Sammelstelle: Reihe von Containern
       for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 1.6, px = x + ux * o, pz = z + uz * o; I.push(['container' + k % 6, px, H(px, pz), pz, a, 1]); } } }
-  const tp = {};
-  for (const g of BUE) { const hw = g.rd.w / 2, lang = g.rd.cum[g.rd.n - 1];                                                                  // Schranken an den Aussenkanten: je Zufahrt rechts (Vollschranke auch links) 3,5 m vor dem äussersten Gleis
+  const tp = {}, BQ = [];                                                                                                                       // BQ: Bahnübergänge für zuege.js (Schranken und Blinklicht bewegt)
+  for (const g of BUE) { const hw = g.rd.w / 2, lang = g.rd.cum[g.rd.n - 1], q = { rd: g.rd, s0: g.s0, s1: g.s1, arme: [], lampen: [] }; roadPos(g.rd, (g.s0 + g.s1) / 2, tp); q.x = tp.x; q.z = tp.z; q.r = (g.s1 - g.s0) / 2 + 3; BQ.push(q);                                                                  // Schranken an den Aussenkanten: je Zufahrt rechts (Vollschranke auch links) 3,5 m vor dem äussersten Gleis
     for (const [vor, sv] of [[1, g.s0 - 3.5], [-1, g.s1 + 3.5]]) { if (sv < 0 || sv > lang) continue; roadPos(g.rd, sv, tp); const dx = tp.tx * vor, dz = tp.tz * vor, a = Math.atan2(-dx, -dz);
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
-        if (g.b) { I.push(['schranke', px, py, pz, a, 1]); I.push(['schrankenarm', px, py + 1.15, pz, a, (g.b === 1 ? hw * 2 : hw) / 3]); }
-        if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5; I.push(['blinklicht', qx, H(qx, qz), qz, a, 1]); } } } }
+        if (g.b) { const e = ['schranke', px, py, pz, a, 1]; I.push(e); q.arme.push([e, g.b === 1 ? hw * 2 : hw, seite]); }       // Schrankenbaum zeichnet zuege.js (offen senkrecht, zu waagrecht)
+        if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5, e = ['blinklicht', qx, H(qx, qz), qz, a, 1]; I.push(e); q.lampen.push(e); } } } }
   const MS0 = [], TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
   const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
     for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
+  zugBueNeu(c.k, BQ.filter(q => q.arme.length || q.lampen.length).map(q => Object.assign(q, { arme: q.arme.map(([e, l, sd]) => [e[1], e[2] + 1.15, e[3], e[4], l, sd]), lampen: q.lampen.map(e => [e[1], e[2], e[3], e[4]]) })));   // nach dem Anheben auf Trottoirs
   const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
   for (const [list, mat] of [[I, moebMat], [L, umgLampMat]]) { if (!list.length) continue; let n = 0; for (const it of list) n += MOEB_V[it[0]][0].length;
@@ -3114,7 +3140,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);
@@ -3951,7 +3977,7 @@ let lastBump = 0; function bump() { const n = performance.now(); if (n - lastBum
 
 /* ============================================================ Verkehr auf dem echten Strassennetz */
 const traffic = [], _ep = { x: 0, z: 0, tx: 0, tz: 1 }, peds = [];
-function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, VT[kind].L * 1.25); sh.position.y = .07; m.add(sh); blobs.push(sh); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
+function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, VT[kind].L * 1.25); sh.position.y = .07; m.add(sh); blobs.push(sh); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ id: traffic.length, m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
 function resetNPC() { for (const t of traffic) { t.live = false; t.m.visible = false; } for (const p of peds) { p.live = false; p.P.g.visible = false; } }
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; return; } t.live = false; t.m.visible = false; }
@@ -3964,6 +3990,9 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.bue) for (const e of rd.bue) if (e.b.blink) { let dist = t.dir > 0 ? e.s0 - 5.5 - t.s : t.s - e.s1 - 5.5; if (dist <= -2 || dist >= 70) continue;   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
+      const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.s0 - 5.5 - u.s : u.s - e.s1 - 5.5; if (du > -2 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
+      want = Math.min(want, Math.max(0, (dist - .5) * .8)); }
     if (pv && d < pv.t.rad + t.t.rad && Math.abs(pv.y - t.y) < 3) { const ux = -dx / (d || 1), uz = -dz / (d || 1), vn = pv.vx * ux + pv.vz * uz; pv.x = t.x - ux * (pv.t.rad + t.t.rad); pv.z = t.z - uz * (pv.t.rad + t.t.rad); if (vn > 0) { pv.vx -= vn * ux * 1.3; pv.vz -= vn * uz * 1.3; if (vn > 5) bump(); if (vn > 3) { const st = (vn - 3) / 14, mx = (pv.x + t.x) / 2, mz = (pv.z + t.z) / 2; beschaedige(pv, st, mx, mz, true); beschaedige(t, st, mx, mz, false); } } t.wait = 2; t.sp = 0; }
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;
     if (t.s < 0 || t.s > rd.len) { const opts = nodeOpts(t.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));
@@ -5058,7 +5087,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, lauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updZuege(dt, c.x, c.z); } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); if (auto) updTraffic(dt, c.x, c.z, null); } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

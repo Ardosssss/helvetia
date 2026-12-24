@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnübergänge reagieren auf die Züge (24.12.2026)
+
+- **Neu** (`src/zuege.js`, `src/moebel.js`, `src/d_ent.js`): Die Bahnübergänge aus OSM (railway=level_crossing mit Schranken oder Lichtern, siehe Strassenmöblierung) reagieren auf die fahrenden Züge.
+  - **Schliessen:** etwa 28 s bevor ein Zug den Übergang erreicht (aus der Vorausschau des Zuges), auch wenn ein Zug näher als 80 m davor steht. Offen bleibt er erst 3 s nach dem letzten Wagen.
+  - **Blinklicht:** Die zwei roten Lampen blinken abwechselnd im Sekundentakt und leuchten auch nachts.
+  - **Schranken:** Die Bäume senken sich 4 s nach Beginn des Blinkens und brauchen 6 s bis waagrecht. Beim Öffnen heben sie sich ebenso in 6 s. Die Schrankenbäume zeichnet jetzt `zuege.js` statt der festen Vorlage in `moebel.js`.
+  - **Autos** des Strassenverkehrs halten bei Blinklicht 5,5 m vor dem äussersten Gleis an und stellen sich in einer Kolonne mit 6,5 m Abstand auf. Wer schon näher dran ist, fährt noch über den Übergang. Liegt der Übergang am Ende eines Strassenstücks, gilt er auch auf den anschliessenden Stücken.
+  - Alle Zeiten sind genähert.
+- **Zugdichte verringert:** Bei dichtem Verkehr blieben die Übergänge fast immer zu, weil laufend 3 bis 4 Züge in der Nähe fuhren. Jetzt fahren höchstens 3 Züge gleichzeitig (Handy weiterhin 2). Ein neuer Zug kommt alle 30 bis 100 s, das ist immer noch dichter als im Fahrplan.
+- **Prüfung beschleunigt** (Züge und Strassenverkehr zusammen, je 600 s Spielzeit):
+  - Malters, Übergang mit Blinklicht: Der Übergang öffnet und schliesst im Wechsel. Kein Auto fuhr bei Blinklicht durch, Autos warteten bis zu 8 in einer Kolonne.
+  - Sempach, Linie Luzern–Olten, Übergang mit Vollschranken: Alle vier Bäume senken sich, kein Auto fuhr bei Blinklicht durch.
+- **Sichtprüfung:** Sempach bei Tag (offen, zu, mit wartenden Autos) und bei Nacht.
+- **Grenzen:** Fussgänger, Figur und die eigenen Fahrzeuge halten nicht an. Es gibt keine Glocke. Die Züge halten nicht für Autos.
+- **Prüfung** (`pruefung_desktop_bue.json`, `pruefung_handy_bue.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,98 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 87 (24.12.2026)
 
 - Beide Live-Branches stehen auf 7cc493d. Neu: Auf den Hauptgleisen fahren Züge. Sie halten an Bahnsteigen, wenden an Kopfgleisen und fahren durch Tunnel.

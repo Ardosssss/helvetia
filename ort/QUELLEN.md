@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 86 (24.12.2026)
+
+- Beide Live-Branches stehen auf ac9db55. Neu: Möbel, Lampen und Haltestellentafeln auf Trottoirs stehen auf der Oberfläche.
+- Geändert ist nur der Spielcode (`src/moebel.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Zürich, Elsastrasse:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Der Briefkasten steht wie in der Vorschau auf dem Trottoir.
+
 ## Möbel auf den Trottoirs angehoben (24.12.2026)
 
 - **Fehler:** Seit es Trottoirs gibt, stehen viele Möbel darauf. Bänke, Briefkästen, Abfalleimer, Haltestellentafeln und Lampen standen aber weiter auf Geländehöhe und steckten bis 29 cm im Trottoir.

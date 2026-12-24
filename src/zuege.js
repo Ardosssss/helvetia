@@ -221,6 +221,9 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - (Z.art === 'tram' ? 20 : 40), 0, 'folge']); break; }
+    if (Z.art === 'tram' && d < 45 && !(ZUG.t < Z.autoIgn)) { let frei = !(Math.abs(o.x - camX) < 2.2 && Math.abs(o.z - camZ) < 2.2);   // Tram bremst für Autos und die Figur auf dem Gleis
+      if (frei) for (const t of traffic) if (t.live && Math.abs(t.x - o.x) < 2 && Math.abs(t.z - o.z) < 2) { frei = false; break; }
+      if (!frei) { A.push([Z.odo + d - 7, 0, 'auto']); break; } }
     if (d < (Z.art === 'tram' ? 120 : 320) && Z.v > 3 && Math.abs(o.x - camX) < 4 && Math.abs(o.z - camZ) < 4 && Math.hypot(o.x - camX, o.z - camZ) < 2.2 && ZUG.t - (Z.horn || -99) > 6) Z.horn = ZUG.t;   // Figur steht am Gleis vor dem Zug: Signalhorn (klang.js)
     for (const b of ZUG.BL) if (Math.abs(o.x - b.x) < b.r + 8 && Math.abs(o.z - b.z) < b.r + 8 && Math.hypot(o.x - b.x, o.z - b.z) < b.r + 7 && (d < Z.v * 28 + 40 || (Z.v < 1 && d < 80))) b.zuBis = ZUG.t + 1.5;   // Bahnübergang voraus: etwa 28 s vorher schliessen
     if (Z.halt && !Z.plan && !p.ext) { const ov = Z.art === 'tram' ? 2.2 : 2.9, nx = -hz / hl * ov, nz = hx / hl * ov, q = zugSteig(o.x + nx, o.z + nz) || zugSteig(o.x - nx, o.z - nz);
@@ -240,6 +243,7 @@ function zugFahr(Z, dt) {
     else { if (rem < -2) continue; va = Math.min(va, Math.sqrt(2 * Z.br * Math.max(0, rem))); if (rem < sr) { sr = rem; stop = e; } } }
   if (stop && sr < 1.5 && Z.v < 1.3) { Z.v = 0;
     if (stop[2] === 'folge') { Z.wf += dt; if (Z.wf > 45) { Z.wf = 0; zugWende(Z); } return; }
+    if (stop[2] === 'auto') { Z.wa = (Z.wa || 0) + dt; if (Z.wa > 6) { Z.wa = 0; Z.autoIgn = ZUG.t + 10; Z.aT = 0; } return; }   // nach 6 s Warten weiter (sonst kann es sich verkeilen)
     Z.zust = 'steht'; Z.grund = stop[2]; Z.qs = stop[3]; const tr = Z.art === 'tram'; Z.wt = stop[2] === 'ende' ? (tr ? 40 : 90) + Math.random() * (tr ? 30 : 60) : (tr ? 12 : 22) + Math.random() * (tr ? 10 : 20); return; }
   Z.wf = 0; Z.v = Z.v < va ? Math.min(va, Z.v + Z.acc * dt) : Math.max(va, Z.v - Z.br * 1.6 * dt);
   const ds = Z.v * dt; if (ds <= 0) return;
@@ -255,6 +259,7 @@ function zugZeichnen(px, pz) { for (const k in ZUG.G) ZUG.G[k].n = 0; let nw = 0
       const G = zugTyp(f.typ); f.sicht = Math.hypot(f.x - px, f.z - pz) < ZUG_SICHT + 40; if (!f.sicht || G.n >= ZUG_CAP) continue;
       G.mk.setMatrixAt(G.n, f.m); if (G.mg) G.mg.setMatrixAt(G.n, f.m); G.n++; }
     const so = zugOrt(Z.schluss, _zA); Z.pts.push(so.x, so.z);
+    let bx0 = 1e9, bz0 = 1e9, bx1 = -1e9, bz1 = -1e9; for (let i = 0; i < Z.pts.length; i += 2) { const x = Z.pts[i], z = Z.pts[i + 1]; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (z < bz0) bz0 = z; if (z > bz1) bz1 = z; } Z.bb = [bx0, bz0, bx1, bz1];
     const vorn = Z.F[Z.gew ? Z.F.length - 1 : 0], hinten = Z.F[Z.gew ? 0 : Z.F.length - 1];
     for (const [f, aAus, weiss] of [[vorn, !Z.gew, true], [hinten, Z.gew, false]]) { if (!f.sicht) continue; const G = zugTyp(f.typ), zs = (aAus ? 1 : -1) * (f.rev ? -1 : 1), kab = G.kab.includes(zs);
       const P = [[-.85, G.lu, zs * (G.L / 2 + .04)], [.85, G.lu, zs * (G.L / 2 + .04)]]; if (weiss && kab && G.lo) P.push([0, G.lo[0], zs * (G.L / 2 - G.lo[1])]);
@@ -310,3 +315,10 @@ function zugKreis(x, z, r, y) { let tr = false;                            // Kr
     else if (hl - Math.abs(u) < hw - Math.abs(w)) { eu = Math.sign(u) || 1; ew = 0; U = eu * (hl + r); V = w; } else { eu = 0; ew = Math.sign(w) || 1; U = u; V = ew * (hw + r); }
     x = f.x + U * fx + V * fz; z = f.z + U * fz - V * fx; hit.nx = eu * fx + ew * fz; hit.nz = eu * fz - ew * fx; const sg = Z.gew ? -1 : 1; hit.tvx = fx * Z.v * sg; hit.tvz = fz * Z.v * sg; tr = true; }
   hit.x = x; hit.z = z; return tr; }
+// Zug oder Tram auf dem Weg voraus (für den Strassenverkehr, d_ent.js): Prüfpunkte alle 3 m bis weit, Abstand zur Achse des Zuges unter 2,1 m
+function zugImWeg(x, z, dx, dz, weit) { const ex = x + dx * weit, ez = z + dz * weit, ax = Math.min(x, ex) - 3, bx = Math.max(x, ex) + 3, az = Math.min(z, ez) - 3, bz = Math.max(z, ez) + 3;
+  for (const Z of ZUG.L) { const p = Z.pts, b = Z.bb; if (!b || b[0] > bx || b[2] < ax || b[1] > bz || b[3] < az) continue;
+    for (let k = 2; k <= weit; k += 3) { const qx = x + dx * k, qz = z + dz * k;
+      for (let i = 0; i + 3 < p.length; i += 2) { const x1 = p[i], z1 = p[i + 1], sx = p[i + 2] - x1, sz = p[i + 3] - z1, l2 = sx * sx + sz * sz || 1, u = clamp(((qx - x1) * sx + (qz - z1) * sz) / l2, 0, 1);
+        if (Math.abs(qx - x1 - sx * u) < 2.1 && Math.abs(qz - z1 - sz * u) < 2.1 && Math.hypot(qx - x1 - sx * u, qz - z1 - sz * u) < 2.1) return true; } } }
+  return false; }

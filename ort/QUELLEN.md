@@ -1230,6 +1230,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Autos und Trams warten aufeinander (24.12.2026)
+
+- **Neu** (`src/zuege.js`, `src/d_ent.js`):
+  - **Autos** des Strassenverkehrs halten an, wenn ein Zug oder eine Tram ihren Weg kreuzt oder vor ihnen fährt. Geprüft wird alle 3 m bis 6 m plus 0,9 s Fahrweg voraus, mit 2,1 m Abstand zur Achse des Zuges. Danach fahren sie hinter der Tram her.
+  - **Trams** bremsen für Autos und für die Figur (oder ihr Fahrzeug) auf dem Gleis bis 45 m voraus und halten 7 m davor. Nach 6 s Warten fahren sie für 10 s weiter, ohne auf Autos zu achten. Sonst könnten sich Auto und Tram gegenseitig blockieren.
+- **Prüfung beschleunigt** (Zürich, Paradeplatz, Trams, Züge und Strassenverkehr zusammen, 400 s Spielzeit, 4 Trams, zusammen 1441 Tram-Sekunden): Ein Auto stand nur einmal 1,6 s lang in einer Tram, vermutlich ein Auto, das quer zur Tram fuhr. 0 Fehler.
+  - Mit dem vorherigen Stand ist derselbe Versuch nicht vergleichbar, weil dort der Strassenverkehr im Schnelllauf stillsteht (12 Fälle von Trams, die durch stehende Autos fuhren).
+- **Grenzen:** Fussgänger achten nicht auf Trams. Trams warten weiterhin nicht an Lichtsignalen.
+- **Prüfung** (`pruefung_desktop_tram_auto.json`, `pruefung_handy_tram_auto.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,44 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,98 m, 10,3 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 91 (24.12.2026)
 
 - Beide Live-Branches stehen auf a36016f. Neu: In den Städten fahren Trams auf den Tramgleisen, mit Halten und Warnglocke.

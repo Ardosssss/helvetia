@@ -1230,6 +1230,51 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fahrende Züge (24.12.2026)
+
+- **Neu** (`src/zuege.js`, im Build nach `src/bahn.js`): Züge fahren auf den Gleisen der Repo-Ebene `bahn/` (OpenStreetMap, ODbL). Es gibt keinen Fahrplan. Zugarten, Masse, Farben und Tempi sind genähert.
+- **Einsetzen:**
+  - nur auf elektrifizierten Hauptgleisen, also ohne Strassenbahn, Nebengleis und Standseilbahn;
+  - 60 bis 200 m ausserhalb der Gleis-Sichtweite (Desktop 420 m, Handy 260 m), in Richtung der Figur, oder aus einem Tunnelportal in Sichtweite;
+  - höchstens 4 Züge gleichzeitig (Handy 2). Wagen werden bis 40 m über die Gleis-Sichtweite hinaus gezeichnet; 260 m darüber hinaus verschwindet der Zug.
+- **Fahrweg:** Am Ende eines OSM-Gleiswegs fährt der Zug auf dem Anschlussgleis weiter, das am geradesten weiterführt (höchstens 40° Knick). Nebengleise nimmt er nur, wenn sonst nichts weiterführt. Auf Doppelspur gilt Linksverkehr wie in der Schweiz.
+- **Tunnel** fehlen in den Daten. Ein offenes Gleisende wird mit dem gegenüberliegenden offenen Gleisende verbunden:
+  - bis 5 km Abstand, beide Richtungen höchstens 35° daneben, nur als gegenseitig bestes Paar;
+  - über 150 m nur, wenn das Gelände vor beiden Enden ansteigt; auf Doppelspur nicht über Kreuz.
+  - Der Zug fährt auf einer Bezierkurve durch und senkt sich dabei mit 10 % ab. So taucht er am Portal ins Gelände und kommt am anderen Portal wieder heraus.
+  - Ohne Gegenstück fährt er geradeaus hinein und verschwindet.
+  - Beispiele bei Luzern: Gütsch- und Sonnenbergtunnel (200 m und 327 m, beide Gleise richtig gepaart), ein 66-m-Tunnel unter der Stadt. Die Kopfgleise im Bahnhof Luzern bleiben Kopfgleise.
+- **Halte und Wenden:**
+  - Regional- und Schmalspurzüge halten an jedem Bahnsteig ab 40 m Länge, Doppelstockzüge ab 200 m, Güterzüge nie.
+  - Ein Halt dauert 22 bis 42 s; die Spitze steht am Bahnsteigende.
+  - An Kopfgleisen (Prellbock oder ebenes Gleisende) hält der Zug 8 m vor dem Ende und fährt nach 90 bis 150 s in Gegenrichtung zurück.
+- **Tempo** (genähert): Regionalzug etwa 120 km/h, Doppelstockzug 135, Güterzug 95, Schmalspur 70, Zahnradstrecke 30, Stadtbahn 60. In Kurven gilt v = √(1,65 · R); R ergibt sich aus dem Richtungswechsel über 40 m. Zu einem vorausfahrenden Zug halten Züge 40 m Abstand.
+- **Modelle** (Masse und Farben genähert):
+  - Regionalzug: 3 bis 5 Wagen à 25 m. Weiss mit dunklem Fensterband, grauen Türen und roter Front mit dunkler Scheibe, ähnlich den SBB-Regionalzügen. Die Stromabnehmer reichen bis zum Fahrdraht.
+  - Doppelstockzug: 4 bis 6 Wagen à 26,8 m mit zwei Fensterbändern.
+  - Güterzug: rote Lok (18,6 m, zwei Führerstände) mit 8 bis 14 Wagen (Handy 5 bis 7): Container-, Kessel- und Schiebewandwagen. Die Containerfarben sind beliebig.
+  - Schmalspurzug: 2 bis 3 Wagen à 18 m. Rot in Graubünden, im Wallis und in Uri, sonst weiss mit roter Front.
+  - Vorne drei weisse Lichter (zwei unten, eines oben), hinten zwei rote. Die Scheiben sind nachts beleuchtet.
+- **Grenzen:**
+  - keine Kollision mit Figur oder Fahrzeugen, kein Geräusch;
+  - Schranken, Blinklichter und Strassenverkehr reagieren nicht auf Züge;
+  - die Höhe folgt den Gleisen auf dem Gelände des Spiels; an Portalen im Hang sind Gleis und Zug deshalb teils steil.
+- **Sichtprüfung:**
+  - Sempach, Linie Luzern–Olten: Regionalzug, Front und Seite;
+  - Sursee: Regionalzug hält am Bahnsteig, auch nachts mit beleuchteten Scheiben;
+  - Luzern: Schmalspurzüge der Zentralbahn im Kopfbahnhof;
+  - Gütsch: Doppelstockzug kommt aus dem Tunnel.
+- **Logik beschleunigt geprüft** (400 bis 600 s Spielzeit je Ort):
+  - Luzern: 6 Wenden am Kopfgleis;
+  - Sursee: 6 Halte;
+  - Gütsch: Züge fahren durch beide Tunnel;
+  - 0 Fehler.
+- **Rechenzeit:** 4 Züge mit 29 Wagen brauchen 0,035 ms je Bild, beim Einsetzen eines Zuges bis 6 ms. Dazu kommen 11 Draw-Calls und 6148 Dreiecke.
+- **Prüfung** (`pruefung_desktop_zuege.json`, `pruefung_handy_zuege.json`; in Beromünster gibt es keine Gleise):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,46 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,02 m, 8,6 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler. Ein zweiter Lauf ergab ebenfalls 8,6 Bilder/s.
+  - Vergleich im selben Zeitraum mit dem vorherigen Stand 4491097 (ohne Züge): 8,8 Bilder/s, mittleres Bild 100 ms. Der Unterschied zu den 10,9 Bilder/s von Livegang 86 kommt also von der Testmaschine, nicht von den Zügen.
+
 ## Livegang 86 (24.12.2026)
 
 - Beide Live-Branches stehen auf ac9db55. Neu: Möbel, Lampen und Haltestellentafeln auf Trottoirs stehen auf der Oberfläche.

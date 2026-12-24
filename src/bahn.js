@@ -42,9 +42,9 @@ function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return
     const sig = e[0] + ',' + n + ',' + Math.round(x0 * 10 + e[2]) + ',' + Math.round(z0 * 10 + e[3]) + ',' + Math.round(x0 * 10 + e[e.length - 2]) + ',' + Math.round(z0 * 10 + e[e.length - 1]);
     if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);                    // Gleise über eine Regionsgrenze stehen in beiden Dateien
     const P = new Float64Array(n * 2), cum = new Float64Array(n); for (let i = 0; i < n; i++) { P[i * 2] = x0 + e[2 + i * 2] / 10; P[i * 2 + 1] = z0 + e[3 + i * 2] / 10; if (i) cum[i] = cum[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); }
-    const w = { fl: e[0], spur: e[1] / 1000, P, cum, n };
+    const w = { fl: e[0], spur: e[1] / 1000, P, cum, n }; zugGleis(w);                 // auch ins Knotenverzeichnis der fahrenden Züge (zuege.js)
     for (let i = 0; i < n - 1; i++) { const k = BAHN_FK(Math.floor((P[i * 2] + P[i * 2 + 2]) / 2 / BAHN_F), Math.floor((P[i * 2 + 1] + P[i * 2 + 3]) / 2 / BAHN_F)); let a = BAHN.Z.get(k); if (!a) BAHN.Z.set(k, a = []); a.push(w, i); neu.add(k); } }
-  for (const k of neu) { const c = BAHN.F.get(k); if (c) bahnFrei(c); } }  // schon gebaute Felder mit neuen Gleisen neu bauen
+  for (const k of neu) { const c = BAHN.F.get(k); if (c) bahnFrei(c); } ZUG.ver++; }  // schon gebaute Felder mit neuen Gleisen neu bauen; Gleisenden der Züge neu prüfen
 function bahnY(w, s, x, z) { if (!(w.fl & 1)) return H(x, z);         // Brücke: gerade zwischen den Geländehöhen ihrer Enden
   if (w.ya === undefined) { w.ya = H(w.P[0], w.P[1]); w.yb = H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]); }
   return w.ya + (w.yb - w.ya) * s / (w.cum[w.n - 1] || 1); }

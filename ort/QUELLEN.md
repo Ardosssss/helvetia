@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 88 (24.12.2026)
+
+- Beide Live-Branches stehen auf b7fce83. Neu: Bahnübergänge blinken und schliessen ihre Schranken, wenn ein Zug kommt; Autos warten davor. Züge fahren weniger dicht.
+- Geändert ist nur der Spielcode (`src/zuege.js`, `src/moebel.js`, `src/d_ent.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2.
+- Live-Test in Sempach, Übergang mit Vollschranken an der Linie Luzern–Olten:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Alle vier Schrankenbäume sind wie in der Vorschau unten, während ein Zug naht.
+
 ## Bahnübergänge reagieren auf die Züge (24.12.2026)
 
 - **Neu** (`src/zuege.js`, `src/moebel.js`, `src/d_ent.js`): Die Bahnübergänge aus OSM (railway=level_crossing mit Schranken oder Lichtern, siehe Strassenmöblierung) reagieren auf die fahrenden Züge.

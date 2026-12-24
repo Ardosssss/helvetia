@@ -68,6 +68,8 @@ function updVehicle(v, dt, inp) {
   for (let s = 0; s < steps; s++) {
     const px = nx, pz = nz; nx += v.vx * h; nz += v.vz * h;
     for (const o of [T.L * .28, -T.L * .28]) { if (collide(nx + fx * o, nz + fz * o, T.rad * .8, v.y + .5, px + fx * o, pz + fz * o)) { nx = hit.x - fx * o; nz = hit.z - fz * o; const vn = v.vx * hit.nx + v.vz * hit.nz; if (vn < 0) { v.vx -= vn * hit.nx * 1.25; v.vz -= vn * hit.nz * 1.25; v.vx *= .82; v.vz *= .82; if (vn < -6 && v.driver) bump(); if (vn < -4) beschaedige(v, (-vn - 4) / 16, hit.x - hit.nx * T.rad * .8, hit.z - hit.nz * T.rad * .8, v.driver === chars[active]); } } }
+    if (ZUG.L.length) for (const o of [T.L * .28, -T.L * .28]) { if (zugKreis(nx + fx * o, nz + fz * o, T.rad * .8, v.y + .5)) { nx = hit.x - fx * o; nz = hit.z - fz * o;   // Züge: abprallen, vom fahrenden Zug weggestossen
+        const vn = (v.vx - hit.tvx) * hit.nx + (v.vz - hit.tvz) * hit.nz; if (vn < 0) { v.vx -= vn * hit.nx * 1.25; v.vz -= vn * hit.nz * 1.25; if (vn < -6 && v.driver) bump(); if (vn < -4) beschaedige(v, (-vn - 4) / 16, hit.x - hit.nx * T.rad * .8, hit.z - hit.nz * T.rad * .8, v.driver === chars[active]); } } }
     const wl = waterLevel(nx, nz), dep = wl > -1e8 ? wl - ground(nx, nz, v.y + 1) : 0, out = !insideCH(nx, nz);
     if (out || dep > 1.0) { if (v.driver === chars[active]) toast(dep > 1 ? 'Zu tief für dieses Fahrzeug.' : 'Landesgrenze – hier endet die Schweiz.'); v.vx *= -.3; v.vz *= -.3; nx = px; nz = pz; break; }
   }
@@ -194,6 +196,7 @@ function updChar(ch, dt, inp) {
     if (collide(nx, nz, .42, ch.y + .3, ch.x, ch.z)) { const hx = hit.nx, hz = hit.nz; ch.wand = { nx: hx, nz: hz, top: hit.top, t: now }; nx = hit.x; nz = hit.z; const vn = ch.vx * hx + ch.vz * hz; if (vn < 0) { ch.vx -= vn * hx; ch.vz -= vn * hz; } }   // an der Wand entlang gleiten
     for (const v of vehicles) { if (Math.abs(v.y - ch.y) > 2.5 || (v.t.heli && !v.grounded)) continue; if (autoStoss(ch, nx, nz, v.x, v.z, v.a, v.y, v.kind, now)) { nx = _as.x; nz = _as.z; } }   // Autos als Rechteck (Länge, Breite)
     for (const t of traffic) { if (!t.live || Math.abs(t.y - ch.y) > 2.5) continue; if (autoStoss(ch, nx, nz, t.x, t.z, t.a, t.y, t.kind, now)) { nx = _as.x; nz = _as.z; } }
+    if (ZUG.L.length && zugStossFigur(ch, nx, nz, now)) { nx = _as.x; nz = _as.z; }                                  // Züge (zuege.js)
     const pn = umgPoolAt(nx, nz), rand = pool && pool.rund ? !pn || !pn.rund : pn && pn.rund && !(pool && pool.rund);   // Rand eines Aufstellpools (1,15 m hoch): nur kletternd darüber
     if (rand && ch.y < (pn || pool).f + 1.15) { const P0 = pn || pool, dx = ch.x - P0.x, dz = ch.z - P0.z, d = Math.hypot(dx, dz) || 1, s0 = pn ? 1 : -1; ch.wand = { nx: dx / d * s0, nz: dz / d * s0, top: P0.f + 1.15, t: now }; ch.vx = ch.vz = 0; }
     else { const gn = boden(nx, nz, ch.y), stufe = ch.swim ? gn < wl + .7 : gn - ch.y < .55 || (!ch.grounded && gn < ch.y + .15);   // Bordstein, Stufe bis 0,55 m; aus dem Wasser an flachem Ufer

@@ -1230,6 +1230,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Züge sind fest (24.12.2026)
+
+- **Neu** (`src/zuege.js`, `src/d_ent.js`): Die Wagenkästen der fahrenden Züge sind Hindernisse. Die Masse stammen aus den Wagenmodellen: Länge, Breite und Höhe bis zum Dach.
+  - **Figur:** Sie gleitet an einem Zug entlang wie an einem Auto und kann ihn wie eine Wand erklettern. Erfasst sie die Spitze eines fahrenden Zuges (über 7 km/h), wird sie seitlich neben das Gleis gestossen und fliegt mit 7 m/s weg.
+  - **Fahrzeuge:** Die beiden Kollisionspunkte eines Autos prallen von den Wagen ab. Gerechnet wird mit dem Tempo relativ zum Zug; ein fahrender Zug stösst das Auto also weg. Ab 4 m/s Aufprall gibt es Schaden wie an einer Wand.
+  - Ein Zug auf einer Brücke über der Figur hält sie nicht auf. Geprüft wird nur, wenn die Figur höchstens 1,6 m unter der Schienenoberkante steht.
+- **Prüfung** (Sursee, Regionalzug am Bahnsteig):
+  - Figur 0,5 / 1,2 / 1,6 m neben der Wagenachse wird hinausgeschoben, bei 2,5 m nicht.
+  - Autoecke mit 1 m Radius 0,5 und 2,0 m neben der Achse prallt ab, bei 3,0 m nicht.
+  - Figur läuft mit gedrückter W-Taste auf den Zug zu und bleibt 1,90 m neben der Achse stehen (halbe Breite 1,45 m plus Figur 0,42 m).
+  - Vor der Spitze eines Zuges mit 28 m/s: zur Seite gestossen, 7 m/s.
+- **Grenzen:** Die Züge bremsen nicht für Figur oder Autos. Die Figur wird nicht verletzt. Fussgänger und der Strassenverkehr prallen nicht ab.
+- **Prüfung** (`pruefung_desktop_zug_stoss.json`, `pruefung_handy_zug_stoss.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,42 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,28 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 89 (24.12.2026)
 
 - Beide Live-Branches stehen auf 7608abf. Neu: Züge sind zu hören (Rollen, Fahrmotor, Bremsen, Signalhorn), Bahnübergänge läuten, solange sie blinken.

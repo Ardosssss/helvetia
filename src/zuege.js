@@ -137,7 +137,7 @@ function zugPersonenwagen(o) { const K = zugBauer(), G = zugBauer(), W = o.W, L 
       : [Z(L / 2 - .7, -h + .2, yS), Z(L / 2 - .7, h - .2, yS), Z(L / 2 - 1.3, -h * .7, yT), Z(L / 2 - 1.3, h * .7, yT), Z(zN, -h, yS), Z(zN, h, yS), Z(zN, -h * .8, yT), Z(zN, h * .8, yT)], o.stirn);
     for (const s of [-1, 1]) K.kiste(s > 0 ? h : -h - .015, s > 0 ? h + .015 : -h, yW + .1, yS - .05, e > 0 ? zN - 1.1 : -zN + .2, e > 0 ? zN - .2 : -zN + 1.1, ZUG_SCHEIBE); }   // Seitenfenster Führerstand
   for (const zp of o.pant || []) zugStromabnehmer(K, o.y1 + o.dh, zp);
-  return { k: K.geo(), g: G.geo(), L, b: o.b, kab, lu: o.y0 + .42, lo: [(yS + yT) / 2, .94] }; }
+  return { k: K.geo(), g: G.geo(), L, b: o.b, kab, W, hoch: o.y1 + o.dh, lu: o.y0 + .42, lo: [(yS + yT) / 2, .94] }; }
 function zugGueterwagen(art) { const K = zugBauer(), L = { contA: 19.7, contB: 19.7, kessel: 16.2, schiebe: 23 }[art], b = L * .36, R = '#3a3c3e';
   if (art !== 'schiebe') { K.kiste(-1.4, 1.4, .95, 1.25, -L / 2, L / 2, R); K.kiste(-1.2, 1.2, .62, .95, -L / 2 + 2.4, L / 2 - 2.4, ZUG_UNTER); }
   zugDrehgestelle(K, L, b);
@@ -148,7 +148,7 @@ function zugGueterwagen(art) { const K = zugBauer(), L = { contA: 19.7, contB: 1
   if (art === 'kessel') { K.zylinder(1.4, 12.6, 2.72, 0, '#cfd1d2'); K.kiste(-.42, .42, 4.0, 4.32, -.5, .5, '#b9bbbc'); K.kiste(-.35, .35, 4.12, 4.16, -6.2, 6.2, '#8e9194'); }
   if (art === 'schiebe') { K.kiste(-1.42, 1.42, .95, 1.25, -L / 2, L / 2, R); K.kiste(-1.42, 1.42, 1.25, 4.02, -L / 2 + .35, L / 2 - .35, '#a6aaad'); K.dach(2.84, 4.02, .26, -L / 2 + .35, L / 2 - .35, '#9a9ea1');
     for (const z of [-L / 4, 0, L / 4]) for (const s of [-1, 1]) K.kiste(s > 0 ? 1.42 : -1.445, s > 0 ? 1.445 : -1.42, 1.3, 3.98, z - .07, z + .07, '#6c7175'); }
-  return { k: K.geo(), g: null, L, b, kab: [], lu: 1.05, lo: null }; }
+  return { k: K.geo(), g: null, L, b, kab: [], lu: 1.05, lo: null, W: 2.85, hoch: art === 'kessel' ? 4.32 : art === 'schiebe' ? 4.28 : 3.86 }; }
 const ZUG_TYP = {
   regioK: () => zugPersonenwagen({ W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 5.2], tb: 1.3, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, yW: 1.95, yS: 3.15 }),
   regioM: () => zugPersonenwagen({ W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 7], tb: 1.3, farbe: ZUG_WEISS, pant: [-3] }),
@@ -161,7 +161,7 @@ const ZUG_TYP = {
   lok: () => zugPersonenwagen({ W: 2.95, L: 18.6, b: 5.7, y0: 1.15, y1: 3.75, dh: .32, kab: [-1, 1], farbe: ZUG_ROT, stirn: ZUG_ROT, pant: [-4.2, 4.2], ohneBalg: true, yW: 2.2, yS: 3.25,
     baender: [[2.4, 3.3]], tueren: [] }),
   contA: () => zugGueterwagen('contA'), contB: () => zugGueterwagen('contB'), kessel: () => zugGueterwagen('kessel'), schiebe: () => zugGueterwagen('schiebe') };
-function zugTyp(n) { let G = ZUG.G[n]; if (G) return G; const V = ZUG_TYP[n](); G = ZUG.G[n] = Object.assign(V, { n: 0 });
+function zugTyp(n) { let G = ZUG.G[n]; if (G) return G; const V = ZUG_TYP[n](); G = ZUG.G[n] = Object.assign(V, { n: 0 }); ABM['zug_' + n] = [V.L / 2, V.W / 2 + .03, V.hoch];   // Kastenmasse für die Kollision (d_ent.js)
   G.mk = new THREE.InstancedMesh(V.k, ZUG_MAT, ZUG_CAP); G.mk.castShadow = !coarse; G.mk.receiveShadow = true; G.mk.frustumCulled = false; G.mk.count = 0; scene.add(G.mk);
   if (V.g) { G.mg = new THREE.InstancedMesh(V.g, n === 'lok' ? ZUG_GITTER : ZUG_GLAS, ZUG_CAP); G.mg.frustumCulled = false; G.mg.count = 0; scene.add(G.mg); }   // Lok: Lüftergitter statt Fenster, unbeleuchtet
   return G; }
@@ -244,7 +244,7 @@ const _zA = {}, _zB = {}, _zE = new THREE.Euler(0, 0, 0, 'YXZ'), _zQ = new THREE
 function zugZeichnen(px, pz) { for (const k in ZUG.G) ZUG.G[k].n = 0; let nw = 0, nr = 0;
   for (const Z of ZUG.L) { Z.pts.length = 0; const ko = zugOrt(Z.kopf, _zA); Z.pts.push(ko.x, ko.z);
     for (const f of Z.F) { const a = zugOrt(f.a, _zA), b = zugOrt(f.b, _zB), dx = a.x - b.x, dz = a.z - b.z, hz = Math.hypot(dx, dz) || 1; Z.pts.push(a.x, a.z, b.x, b.z);
-      let yaw = Math.atan2(dx, dz), pit = Math.atan2(a.y - b.y, hz); f.x = (a.x + b.x) / 2; f.z = (a.z + b.z) / 2; f.yaw = yaw; if (f.rev) { yaw += Math.PI; pit = -pit; }
+      let yaw = Math.atan2(dx, dz), pit = Math.atan2(a.y - b.y, hz); f.x = (a.x + b.x) / 2; f.z = (a.z + b.z) / 2; f.y = (a.y + b.y) / 2; f.yaw = yaw; if (f.rev) { yaw += Math.PI; pit = -pit; }
       _zE.set(-pit, yaw, 0, 'YXZ'); _zQ.setFromEuler(_zE); f.m.compose(_zV.set(f.x, (a.y + b.y) / 2, f.z), _zQ, _zS);
       const G = zugTyp(f.typ); f.sicht = Math.hypot(f.x - px, f.z - pz) < ZUG_SICHT + 40; if (!f.sicht || G.n >= ZUG_CAP) continue;
       G.mk.setMatrixAt(G.n, f.m); if (G.mg) G.mg.setMatrixAt(G.n, f.m); G.n++; }
@@ -287,3 +287,18 @@ function zugBueUpd(dt) { if (!ZUG.arm) return; let na = 0, nl = 0; const ph = Ma
     for (const [x, y, z, a, l, sd] of b.arme) { if (na >= 96) break; _bE.set(0, a, th * sd, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, l / 3, 1)); ZUG.arm.setMatrixAt(na++, _bM); }
     if (b.blink) for (const [x, y, z, a] of b.lampen) { if (nl >= 48) break; _bE.set(0, a, 0, 'YZX'); _bQ.setFromEuler(_bE); _bM.compose(_bV.set(x, y, z), _bQ, _bS.set(1, 1, 1)); _bL.makeTranslation(ph ? .22 : -.22, 2.2, .105); ZUG.bl.setMatrixAt(nl++, _bM.multiply(_bL)); } }
   ZUG.arm.count = na; ZUG.arm.visible = na > 0; ZUG.arm.instanceMatrix.needsUpdate = true; ZUG.bl.count = nl; ZUG.bl.visible = nl > 0; ZUG.bl.instanceMatrix.needsUpdate = true; }
+// ---- Kollision: Wagenkästen als Rechtecke (Länge, Breite, Höhe) für Figur und Fahrzeuge (d_ent.js). Wer vorne von einem fahrenden Zug erfasst wird, fliegt zur Seite.
+function zugStossFigur(ch, nx, nz, now) { let x = nx, z = nz, ok = false;
+  for (const Z of ZUG.L) for (const f of Z.F) { if (f.y === undefined || Math.abs(f.x - x) > 16 || Math.abs(f.z - z) > 16 || ch.y < f.y - 1.6) continue;
+    if (!autoStoss(ch, x, z, f.x, f.z, f.yaw, f.y, 'zug_' + f.typ, now)) continue; x = _as.x; z = _as.z; ok = true;
+    const G = zugTyp(f.typ), fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), u = (x - f.x) * fx + (z - f.z) * fz, w = (x - f.x) * fz - (z - f.z) * fx;
+    if (Z.v > 2 && Math.abs(u) > G.L / 2 - .1) { const s = w >= 0 ? 1 : -1, hw = G.W / 2 + .6; x = f.x + u * fx + s * hw * fz; z = f.z + u * fz - s * hw * fx; ch.vx = s * fz * 7; ch.vz = -s * fx * 7; if (ch === chars[active]) bump(); } }
+  _as.x = x; _as.z = z; return ok; }
+function zugKreis(x, z, r, y) { let tr = false;                            // Kreis (Fahrzeugecke) gegen Wagenkästen; hit.tvx/tvz: Tempo des Zuges
+  for (const Z of ZUG.L) for (const f of Z.F) { if (f.y === undefined || Math.abs(f.x - x) > 18 || Math.abs(f.z - z) > 18) continue; const G = zugTyp(f.typ); if (y < f.y - 1.5 || y > f.y + G.hoch) continue;
+    const hl = G.L / 2, hw = G.W / 2, fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), dx = x - f.x, dz = z - f.z, u = dx * fx + dz * fz, w = dx * fz - dz * fx, cu = clamp(u, -hl, hl), cw = clamp(w, -hw, hw);
+    let eu = u - cu, ew = w - cw, U, V; const d2 = eu * eu + ew * ew; if (d2 >= r * r) continue;
+    if (d2 > 1e-8) { const d = Math.sqrt(d2); eu /= d; ew /= d; U = cu + eu * r; V = cw + ew * r; }
+    else if (hl - Math.abs(u) < hw - Math.abs(w)) { eu = Math.sign(u) || 1; ew = 0; U = eu * (hl + r); V = w; } else { eu = 0; ew = Math.sign(w) || 1; U = u; V = ew * (hw + r); }
+    x = f.x + U * fx + V * fz; z = f.z + U * fz - V * fx; hit.nx = eu * fx + ew * fz; hit.nz = eu * fz - ew * fx; const sg = Z.gew ? -1 : 1; hit.tvx = fx * Z.v * sg; hit.tvz = fz * Z.v * sg; tr = true; }
+  hit.x = x; hit.z = z; return tr; }

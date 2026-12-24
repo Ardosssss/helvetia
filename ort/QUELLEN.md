@@ -1230,6 +1230,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 82 (24.12.2026)
+
+- Beide Live-Branches stehen auf 28b9da2. Neu sind Trottoirs auch an Strassen mit separat erfassten Trottoirs; zusammen sind es 12 107 km Trottoirseite.
+- Geändert sind die Repo-Ebene `moebel/` (26 MB) und `pipeline/moebel_ch.py`. Der Spielcode ist unverändert. Kein Upload auf R2.
+- Live-Test in Genf, Rue de Fribourg:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Die neue Datei `moebel/-20_8.json` (2010 Trottoir-Einträge) wurde ausgeliefert.
+  - Die Trottoirs sind wie in der Vorschau zu sehen.
+
 ## Trottoirs auch an Strassen mit separat erfassten Trottoirs (24.12.2026)
 
 - Strassen mit `sidewalk=separate` (bzw. `sidewalk:both/left/right=separate`) haben ihre Trottoirs in OSM als eigene Wege. Die Angabe an der Strasse sagt aber sicher, dass auf dieser Seite ein Trottoir liegt.

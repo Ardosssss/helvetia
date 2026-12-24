@@ -1230,6 +1230,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trottoirs auch an Strassen mit separat erfassten Trottoirs (24.12.2026)
+
+- Strassen mit `sidewalk=separate` (bzw. `sidewalk:both/left/right=separate`) haben ihre Trottoirs in OSM als eigene Wege. Die Angabe an der Strasse sagt aber sicher, dass auf dieser Seite ein Trottoir liegt.
+- Diese Strassen bekommen jetzt dasselbe Trottoir am Rand der Spielfahrbahn (`pipeline/moebel_ch.py`, Feld `tw`). Die Geometrie der separaten Wege (`footway=sidewalk`) wird nicht verwendet. Bei `sidewalk:left=no` bzw. `sidewalk:right=no` fehlt die betreffende Seite.
+- **Ergebnis:** 36 149 Strassenzüge mehr. Zusammen sind es 75 910 Züge und 12 107 km Trottoirseite statt 6477 km. Die Möbel-Ebene wächst auf 26 MB.
+- **Bauzeit:** Das jetzt dichteste Feld (Genf, 2796 m Trottoirseite, 107 Stücke) braucht im Browser 12,4 statt 8,3 ms (Median aus 5 Läufen, Software-Grafik).
+- **Sichtprüfung:** Genf, Rue de Fribourg: Trottoirs auf beiden Seiten bis an die Häuser, dazu das Ladenschild «The Crowned Eagle».
+- **Prüfung** (`pruefung_desktop_trottoir_separat.json`, `pruefung_handy_trottoir_separat.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,24 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,99 m, 9,2 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 81 (24.12.2026)
 
 - Beide Live-Branches stehen auf 14f63cd. Neu: Die Trottoirs sind begehbar.
@@ -1271,7 +1282,7 @@ Bisher gab es Trottoirs nur auf den Dorfstrassen von Beromünster (`src/strassen
   - Brücken und Tunnel sind weggelassen.
   - Eintrag: `[seiten, x0, z0, x1, z1, …]` in Wegrichtung; seiten 1 rechts, 2 links, 3 beide.
   - **Ergebnis:** 41 213 Strassenzüge, zusammen 6477 km Trottoirseite. Die Möbel-Ebene wächst von 19 auf 24 MB.
-  - **Nicht übernommen:** Separat als eigene Wege erfasste Trottoirs (`footway=sidewalk`, rund 10 000 km). Ihre Lage passt nicht zuverlässig zur genäherten Fahrbahnbreite im Spiel. Strassen mit `sidewalk=separate` bleiben deshalb ohne Trottoir.
+  - **Nicht übernommen:** Separat als eigene Wege erfasste Trottoirs (`footway=sidewalk`, rund 10 000 km). Ihre Lage passt nicht zuverlässig zur genäherten Fahrbahnbreite im Spiel. Nachtrag: Strassen mit `sidewalk=separate` bekommen das Trottoir jetzt am Fahrbahnrand (siehe oben).
 - **Im Spiel** (`src/moebel.js`):
   - **Form:** 1,8 m breit am Rand der Spielfahrbahn. Die Oberfläche liegt 12 cm über der Fahrbahn, mit hellem Randstein zur Fahrbahn und einer Aussenkante bis unter das Gelände.
   - **Abtastung:** Alle 3 m (Handy 4 m) gilt die nächste Spielfahrbahn, ohne Brücken und ohne die Dorfstrassen von Beromünster. Punkte, deren nächste Fahrbahn nicht die des Stücks ist, zählen nicht.

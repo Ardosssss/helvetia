@@ -34,8 +34,9 @@ Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = l
      (busway[:both|:right|:left]=lane oder bus:lanes/psv:lanes mit designated am Rand); seite 1 rechts, -1 links.
 Feld l: Laeden und Gaststaetten mit Namen (Erdgeschoss, nicht im Umgebungsfeld Beromuenster) [x, z, art, name, strasse?] (strasse aus addr:street); art 1 Laden (shop), 2 Gaststaette
      (restaurant, cafe, bar, pub, fast_food, ice_cream), 3 Apotheke, 4 Bank, 5 Post, 6 Hotel; Flaechen am Mittelpunkt der Eckpunkte.
-Feld tw: Trottoirs an der Strasse (sidewalk=both/left/right/yes bzw. sidewalk:<seite>=yes an primary bis residential, ohne Bruecken und Tunnel)
-     [seiten, x0, z0, x1, z1, ...] in Wegrichtung; seiten 1 rechts, 2 links, 3 beide. Separat erfasste Trottoirs (footway=sidewalk) fehlen.
+Feld tw: Trottoirs an der Strasse (sidewalk=both/left/right/yes/separate bzw. sidewalk:<seite>=yes/separate an primary bis residential, ohne Bruecken
+     und Tunnel) [seiten, x0, z0, x1, z1, ...] in Wegrichtung; seiten 1 rechts, 2 links, 3 beide. Bei separate liegt das Trottoir im Spiel am Fahrbahnrand;
+     die Geometrie der separat erfassten Wege (footway=sidewalk) wird nicht verwendet.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
@@ -170,10 +171,12 @@ TW_HW = {'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'liv
 def trottoir(o):                                   # Trottoirs an der Strasse (sidewalk=both/left/right/yes, sidewalk:<seite>=yes): [seiten, x0, z0, ...]; seiten 1 rechts, 2 links
     t = o.tags
     if t.get('highway') not in TW_HW or t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no', 'building_passage') or t.get('bridge') not in (None, 'no'): return
-    sw = t.get('sidewalk') or ''; b = {'both': 3, 'yes': 3, 'right': 1, 'left': 2}.get(sw, 0)
-    if t.get('sidewalk:both') == 'yes': b |= 3
-    if t.get('sidewalk:right') == 'yes': b |= 1
-    if t.get('sidewalk:left') == 'yes': b |= 2
+    sw = t.get('sidewalk') or ''; b = {'both': 3, 'yes': 3, 'right': 1, 'left': 2, 'separate': 3}.get(sw, 0)   # separate: Trottoir als eigener Weg erfasst, hier am Fahrbahnrand gezeichnet
+    if t.get('sidewalk:both') in ('yes', 'separate'): b |= 3
+    if t.get('sidewalk:right') in ('yes', 'separate'): b |= 1
+    if t.get('sidewalk:left') in ('yes', 'separate'): b |= 2
+    if sw == 'separate' and (t.get('sidewalk:right') == 'no' or t.get('sidewalk:left') == 'no'): b &= ~(1 if t.get('sidewalk:right') == 'no' else 2)
+    if b and (sw == 'separate' or 'separate' in (t.get('sidewalk:both'), t.get('sidewalk:right'), t.get('sidewalk:left'))): st['Trottoir separat'] += 1
     if not b: return
     try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
     except Exception: return

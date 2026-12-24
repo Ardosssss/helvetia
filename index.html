@@ -2452,7 +2452,7 @@ function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map(), L: new Map(), TW: new Map() };   // V: Velostreifen-Stücke je Feld; L: Läden je Feld; TW: Trottoir-Stücke je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map(), L: new Map(), TW: new Map(), TG: new Map() };   // V: Velostreifen-Stücke je Feld; L: Läden je Feld; TW: Trottoir-Stücke je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -2649,8 +2649,19 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
 // Trottoirs an Strassen mit sidewalk-Angabe: 1,8 m breit am Rand der Spielfahrbahn, Oberfläche 12 cm über der Fahrbahn, Randstein zur Fahrbahn, Aussenkante bis
 // unter das Gelände. Alle 3 m (Handy 4 m) die nächste Spielfahrbahn (ohne Brücken, nicht die Dorfstrassen von Beromünster); unterbrochen, wo die Trottoirmitte auf einer
-// anderen Fahrbahn liegt (Kreuzungen, Einmündungen). Farben und Masse genähert; die Figur geht auf Fahrbahnhöhe
+// anderen Fahrbahn liegt (Kreuzungen, Einmündungen). Farben und Masse genähert; begehbar (moebTwBoden)
 const moebTwMat = new THREE.MeshLambertMaterial({ vertexColors: true }), MOEB_TW_OBEN = new THREE.Color('#5f6266'), MOEB_TW_RAND = new THREE.Color('#b9b7b0');
+// Trottoirs begehbar (bodenHook wie Bahnsteige und Stege): Vierecke im 20-m-Raster, Oberfläche 0,29 m über dem Gelände
+const MOEB_TG = (gx, gz) => gx + ',' + gz;
+function moebTgEintragen(c, Q) { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < 8; i += 2) { xa = Math.min(xa, Q[i]); xb = Math.max(xb, Q[i]); za = Math.min(za, Q[i + 1]); zb = Math.max(zb, Q[i + 1]); }
+  const e = { k: c.k, Q }; if (!c.tg) c.tg = new Set();
+  for (let gx = Math.floor(xa / 20); gx <= Math.floor(xb / 20); gx++) for (let gz = Math.floor(za / 20); gz <= Math.floor(zb / 20); gz++) { const k = MOEB_TG(gx, gz); let a = MOEB.TG.get(k); if (!a) MOEB.TG.set(k, a = []); a.push(e); c.tg.add(k); } }
+function moebTgFrei(c) { if (!c.tg) return; for (const k of c.tg) { const a = MOEB.TG.get(k); if (!a) continue; const b = a.filter(e => e.k !== c.k); if (b.length) MOEB.TG.set(k, b); else MOEB.TG.delete(k); } c.tg = null; }
+function moebImViereck(Q, x, z) { let sg = 0; for (let i = 0; i < 8; i += 2) { const ax = Q[i], az = Q[i + 1], bx = Q[(i + 2) % 8], bz = Q[(i + 3) % 8], cr = (bx - ax) * (z - az) - (bz - az) * (x - ax); if (cr === 0) continue; const s = cr > 0 ? 1 : -1; if (sg && s !== sg) return false; sg = s; } return true; }
+function moebTwBoden(x, z, y) { const a = MOEB.TG.get(MOEB_TG(Math.floor(x / 20), Math.floor(z / 20))); if (!a) return -1e9;
+  for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + .29; return y >= t - 2.6 ? t - .1 : -1e9; }
+  return -1e9; }
+{ const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = moebTwBoden(x, z, y); return b > a ? b : a; }; }
 function moebTrottoir(c, TS, ms) { const P = [], C = [], BR = 1.8, HB = .12;
   const quad = (A, B, Cc, D, col, nx, ny, nz) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
     const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0;
@@ -2664,6 +2675,7 @@ function moebTrottoir(c, TS, ms) { const P = [], C = [], BR = 1.8, HB = .12;
         const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR); return { ix, iz, ox, oz, nx, nz, hi: H(ix, iz), ho: H(ox, oz) }; });
       for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + HB, ye = e.hi + .17 + HB, yo = a.ho + .17 + HB, yp = e.ho + .17 + HB;
         quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche
+        moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz]);
         quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
         quad([a.ox, yo, a.oz], [e.ox, yp, e.oz], [e.ox, e.ho - .1, e.oz], [a.ox, a.ho - .1, a.oz], MOEB_TW_RAND, a.nx, 0, a.nz); } } }                       // Aussenkante
   if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
@@ -2803,7 +2815,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

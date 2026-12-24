@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trottoirs begehbar (24.12.2026)
+
+- Die Trottoirs aus dem Feld `tw` (`src/moebel.js`) hängen jetzt an der Bodenfunktion (`bodenHook`), wie die Bahnsteige und Stege. Die Figur steht auf der Trottoir-Oberfläche statt 12 cm darin.
+- **Umsetzung:**
+  - Beim Bau eines Felds kommt jedes Trottoirviereck in ein 20-m-Raster. Beim Entladen des Felds werden die Einträge wieder entfernt.
+  - Die Abfrage prüft, ob der Punkt im Viereck liegt. Die Standhöhe ist dann die Oberfläche, 0,29 m über dem Gelände. Das ist dieselbe Regel wie bei den Dorftrottoirs in Beromünster.
+- **Messung im Browser** (Zürich, Bellariastrasse, und Bern, Manuelstrasse; Fahrbahn 5,6 m breit):
+  - `ground` minus Gelände ergibt quer zur Strasse:
+    - 0,4 m vor dem Fahrbahnrand 0,1 (Fahrbahn, wie bisher);
+    - 0,3 / 0,9 / 1,5 m nach dem Rand 0,29 (Trottoir);
+    - 2,2 m nach dem Rand 0,1 (dahinter).
+- **Prüfung** (`pruefung_desktop_trottoir_boden.json`, `pruefung_handy_trottoir_boden.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,94 m, Gehprobe 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,86 m, 8,2 Bilder/s, mittleres Bild 117 ms, Gehprobe 9 von 9, 0 Fehler.
+
 ## Livegang 80 (24.12.2026)
 
 - Beide Live-Branches stehen auf 302d277. Neu sind die Trottoirs an Strassen mit Trottoir-Angabe in OSM, mit Randstein und Unterbrüchen an Kreuzungen.
@@ -1254,7 +1269,7 @@ Bisher gab es Trottoirs nur auf den Dorfstrassen von Beromünster (`src/strassen
   - **Kreuzungen:** Liegt die Trottoirmitte auf einer anderen Fahrbahn, ist das Trottoir dort unterbrochen.
   - **Grenzen:**
     - Die Ecken an Kreuzungen sind nicht gerundet.
-    - Die Figur geht auf Fahrbahnhöhe, also 12 cm im Trottoir.
+    - Nachtrag 24.12.2026: Die Trottoirs sind begehbar (siehe unten); vorher ging die Figur auf Fahrbahnhöhe, 12 cm im Trottoir.
     - Geparkte Autos am Strassenrand können auf dem Trottoir stehen.
     - Farben und Masse sind genähert.
   - **Bauzeit:** Das dichteste Feld (Luzern, 2141 m Trottoirseite) braucht im Browser 12,8 statt 6,5 ms (Median aus 5 Läufen, Software-Grafik). Mit 2 m Abstand waren es 24,6 ms.

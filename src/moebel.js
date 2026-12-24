@@ -1,11 +1,11 @@
 /* ============================================================ Strassenmöblierung der ganzen Schweiz (moebel/{ix}_{iz}.json, erzeugt von pipeline/moebel_ch.py aus OpenStreetMap, ODbL)
    Strassenlampen, Bänke, Hydranten, Wanderwegweiser, Bushaltestellen (mit Unterstand), Signale «Kein Vortritt» und «Stop», Abfalleimer, Briefkästen, Poller,
    Sammelstellen, gelbe Fussgängerstreifen, Ampeln an Lichtsignal-Knoten, Schranken und Blinklichter an Bahnübergängen, Spielgeräte, Veloständer, Robidog,
-   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen, Ladenschilder, Viehroste und Schlagbäume, Halte- und Wartelinien. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
+   Parkuhren, Billett- und andere Automaten, Ladestationen, Picknicktische, Feuerstellen, Informationstafeln, Hochsitze, Abfallsammelstellen, Ortstafeln mit Namen, Tempo-Signale, Haltestellennamen, gelbe Velostreifen, Verkehrsinseln, Plateaus und Schwellen, Ladenschilder, Viehroste und Schlagbäume, Halte- und Wartelinien, Trottoirs. Lage aus OSM; Form und Farbe genähert (Schweizer Normalausführung). Punkte auf der Spielfahrbahn rücken an den Rand, Signale stehen rechts der
    Fahrtrichtung zur näheren Kreuzung. Nur nahe der Figur, je 200-m-Feld zu einer Geometrie zusammengefügt (Leuchtenköpfe eigen, nachts leuchtend). Keine Kollision.
    Im Gebiet Beromünster gelten weiter ort/moebel.json und ort/umgebung.json (src/umgebung.js). */
 const MOEB_SICHT = coarse ? 70 : 130, MOEB_F = 200;
-const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map(), L: new Map() };   // V: Velostreifen-Stücke je Feld; L: Läden je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
+const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new Map(), V: new Map(), L: new Map(), TW: new Map() };   // V: Velostreifen-Stücke je Feld; L: Läden je Feld; TW: Trottoir-Stücke je Feld   // O: Ortstafeln und Tempo-Signale je Feld; HN: Haltestellennamen nach Lage (dm)
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
@@ -76,6 +76,11 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
       for (let j = 0; j < n; j++) { const ax = px + (qx - px) * j / n, az = pz + (qz - pz) * j / n, bx = px + (qx - px) * (j + 1) / n, bz = pz + (qz - pz) * (j + 1) / n, k = MOEB_FK(Math.floor((ax + bx) / 2 / MOEB_F), Math.floor((az + bz) / 2 / MOEB_F));
         if (!MOEB.Z.has(k)) MOEB.Z.set(k, []); let a = MOEB.V.get(k); if (!a) MOEB.V.set(k, a = []); a.push([ax, az, bx, bz, s + L * j / n, art, sd]); neu.add(k); }
       s += L; px = qx; pz = qz; } }
+  for (const e of d.tw || []) { const b = e[0]; let px = x0 + e[1] / 10, pz = z0 + e[2] / 10;   // Trottoirs: Stücke bis 40 m, je Stück ins Feld seiner Mitte
+    for (let i = 3; i + 1 < e.length; i += 2) { const qx = x0 + e[i] / 10, qz = z0 + e[i + 1] / 10, L = Math.hypot(qx - px, qz - pz), n = Math.max(1, Math.ceil(L / 40));
+      for (let j = 0; j < n; j++) { const ax = px + (qx - px) * j / n, az = pz + (qz - pz) * j / n, bx = px + (qx - px) * (j + 1) / n, bz = pz + (qz - pz) * (j + 1) / n, k = MOEB_FK(Math.floor((ax + bx) / 2 / MOEB_F), Math.floor((az + bz) / 2 / MOEB_F));
+        if (!MOEB.Z.has(k)) MOEB.Z.set(k, []); let a = MOEB.TW.get(k); if (!a) MOEB.TW.set(k, a = []); a.push([ax, az, bx, bz, b]); neu.add(k); }
+      px = qx; pz = qz; } }
   for (const e of d.l || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.L.get(k); if (!a) MOEB.L.set(k, a = []); a.push({ x, z, art: e[2], n: e[3], str: e[4] || '' }); neu.add(k); }
   for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
@@ -169,6 +174,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
   if (BU.length) moebSchwellen(c, BU, ms);
   if (GT.length) moebGatter(c, GT, ms);
   if (HL.length) moebHaltelinien(c, HL, ms);
+  const TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, ms);
   const OT = MOEB.O.get(c.k) || [], POST = []; for (const o of OT) if (!o.tempo) moebOrtstafel(o, ms);
   for (const o of OT) if (o.tempo) moebTempo(o, c, ms, POST, OT);
   if (POST.length) { const m = new THREE.Mesh(merge(POST), moebMat); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; scene.add(m); ms.push(m); }
@@ -194,6 +200,27 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pg = new THREE.BoxGeometry(.06, 1, .06), P = [], ux = Math.cos(a), uz = -Math.sin(a), ox = Math.sin(a) * -.05, oz = Math.cos(a) * -.05;   // zwei Pfosten hinter der Tafel
   for (const sg of [-1, 1]) { const px = x + ux * sg * (W / 2 - .2) + ox, pz = z + uz * sg * (W / 2 - .2) + oz, yb = H(px, pz) - y0 - .3, l = top - yb; P.push([pg, '#9aa0a3', TM(px - x, yb + l / 2, pz - z, 1, l, 1)]); }
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
+// Trottoirs an Strassen mit sidewalk-Angabe: 1,8 m breit am Rand der Spielfahrbahn, Oberfläche 12 cm über der Fahrbahn, Randstein zur Fahrbahn, Aussenkante bis
+// unter das Gelände. Alle 3 m (Handy 4 m) die nächste Spielfahrbahn (ohne Brücken, nicht die Dorfstrassen von Beromünster); unterbrochen, wo die Trottoirmitte auf einer
+// anderen Fahrbahn liegt (Kreuzungen, Einmündungen). Farben und Masse genähert; die Figur geht auf Fahrbahnhöhe
+const moebTwMat = new THREE.MeshLambertMaterial({ vertexColors: true }), MOEB_TW_OBEN = new THREE.Color('#5f6266'), MOEB_TW_RAND = new THREE.Color('#b9b7b0');
+function moebTrottoir(c, TS, ms) { const P = [], C = [], BR = 1.8, HB = .12;
+  const quad = (A, B, Cc, D, col, nx, ny, nz) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
+    const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0;
+    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(col.r, col.g, col.b); } };
+  for (const [ax, az, bx, bz, b] of TS) { const L = Math.hypot(bx - ax, bz - az); if (L < .5) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, n = Math.max(1, Math.round(L / (coarse ? 4 : 3))), S = [];   // alle 3 m (Handy 4 m)
+    const r0 = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r0 || r0.rd.dorf) continue;                          // Fahrbahn des Stücks (Mitte): andere Fahrbahnen an den Enden zählen nicht
+    for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n, r = nearRoad(x, z, 6, 6, true);
+      if (!r || r.d > 4 || r.rd !== r0.rd) { S.push(null); continue; } const sg = r.tx * dx + r.tz * dz >= 0 ? 1 : -1; S.push({ r, tx: r.tx * sg, tz: r.tz * sg }); }
+    for (const [bit, sd] of [[1, 1], [2, -1]]) { if (!(b & bit)) continue; const E = S.map(q => { if (!q) return null; const { r } = q, nx = -q.tz * sd, nz = q.tx * sd, w2 = r.rd.w / 2;
+        const mx = r.x + nx * (w2 + BR / 2), mz = r.z + nz * (w2 + BR / 2), o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== r.rd && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
+        const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR); return { ix, iz, ox, oz, nx, nz, hi: H(ix, iz), ho: H(ox, oz) }; });
+      for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + HB, ye = e.hi + .17 + HB, yo = a.ho + .17 + HB, yp = e.ho + .17 + HB;
+        quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche
+        quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
+        quad([a.ox, yo, a.oz], [e.ox, yp, e.oz], [e.ox, e.ho - .1, e.oz], [a.ox, a.ho - .1, a.oz], MOEB_TW_RAND, a.nx, 0, a.nz); } } }                       // Aussenkante
+  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, moebTwMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Markierungen zu den Signalen «Stop» (durchgezogene Haltelinie 0,5 m, davor «STOP» auf der Fahrbahn) und «Kein Vortritt» (Wartelinie aus 0,5-m-Strichen, 0,3 m breit)
 // am Signalknoten quer über den eigenen Fahrstreifen (Einbahn: ganze Breite). Masse genähert
 const moebWeissMat = new THREE.MeshLambertMaterial({ color: 0xf0f0ec, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });

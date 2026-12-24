@@ -34,6 +34,8 @@ Feld v: Velostreifen (cycleway, cycleway:both, cycleway:right, cycleway:left = l
      (busway[:both|:right|:left]=lane oder bus:lanes/psv:lanes mit designated am Rand); seite 1 rechts, -1 links.
 Feld l: Laeden und Gaststaetten mit Namen (Erdgeschoss, nicht im Umgebungsfeld Beromuenster) [x, z, art, name, strasse?] (strasse aus addr:street); art 1 Laden (shop), 2 Gaststaette
      (restaurant, cafe, bar, pub, fast_food, ice_cream), 3 Apotheke, 4 Bank, 5 Post, 6 Hotel; Flaechen am Mittelpunkt der Eckpunkte.
+Feld tw: Trottoirs an der Strasse (sidewalk=both/left/right/yes bzw. sidewalk:<seite>=yes an primary bis residential, ohne Bruecken und Tunnel)
+     [seiten, x0, z0, x1, z1, ...] in Wegrichtung; seiten 1 rechts, 2 links, 3 beide. Separat erfasste Trottoirs (footway=sidewalk) fehlen.
 Feld hn: Namen der Bushaltestellen (typ 5 mit name) [x, z, name], gleiche Lage wie der Eintrag in m.
 Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad, blau, name, zweite_zeile]; Fahrtrichtung des einfahrenden Verkehrs
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
@@ -163,6 +165,22 @@ for i, L in ORT.items():
         for e in L: FREI_Z[(math.floor(e['x'] / 50), math.floor(e['z'] / 50))].append(e)
 FREI = {(cx + a, cz + b) for (cx, cz) in FREI_Z for a in (-1, 0, 1) for b in (-1, 0, 1)}
 VELO = collections.defaultdict(list)
+TW = collections.defaultdict(list)
+TW_HW = {'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'primary_link', 'secondary_link', 'tertiary_link'}
+def trottoir(o):                                   # Trottoirs an der Strasse (sidewalk=both/left/right/yes, sidewalk:<seite>=yes): [seiten, x0, z0, ...]; seiten 1 rechts, 2 links
+    t = o.tags
+    if t.get('highway') not in TW_HW or t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no', 'building_passage') or t.get('bridge') not in (None, 'no'): return
+    sw = t.get('sidewalk') or ''; b = {'both': 3, 'yes': 3, 'right': 1, 'left': 2}.get(sw, 0)
+    if t.get('sidewalk:both') == 'yes': b |= 3
+    if t.get('sidewalk:right') == 'yes': b |= 1
+    if t.get('sidewalk:left') == 'yes': b |= 2
+    if not b: return
+    try: P = [(wx(n.lon), wz(n.lat)) for n in o.nodes]
+    except Exception: return
+    if len(P) < 2: return
+    ix, iz = math.floor(P[0][0] / 8000), math.floor(P[0][1] / 8000); e = [b]
+    for x, z in P: e += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)]
+    TW[(ix, iz)].append(e); st['Trottoir'] += 1; st['Trottoir km'] += sum(math.hypot(q[0] - p_[0], q[1] - p_[1]) for p_, q in zip(P, P[1:])) / 1000 * (2 if b == 3 else 1)
 def velo(o):                                      # Velostreifen (cycleway[:both|:right|:left]=lane): [art, seite, x0, z0, x1, z1, ...]
     t = o.tags
     if t.get('area') == 'yes' or t.get('tunnel') not in (None, 'no', 'building_passage') or t.get('bridge') not in (None, 'no'): return
@@ -196,7 +214,7 @@ FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not o.is_way(): continue
     hw = o.tags.get('highway'); k = FAHR.get(hw)
-    velo(o)
+    velo(o); trottoir(o)
     if KALM:                                      # Viehroste und Schlagbaeume auf allen Wegen (auch track, path): Richtung des Wegs am Knoten
         for i, n in enumerate(o.nodes):
             e = KALM.get(n.ref)
@@ -316,10 +334,10 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     laden[(ix, iz)].append([round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), art, nm[:40]] + ([ad] if ad else [])); st['Laden'] += 1; st['Laden art %d' % art] += 1
 for f in os.listdir(OUT):
     if f.endswith('.json'): os.remove(os.path.join(OUT, f))
-for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden):
-    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+for (ix, iz) in set(reg) | set(ort) | set(tempo_out) | set(VELO) | set(laden) | set(TW):
+    json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'm': reg.get((ix, iz), []), 'o': ort.get((ix, iz), []), 't': tempo_out.get((ix, iz), []), 'hn': hname.get((ix, iz), []), 'v': VELO.get((ix, iz), []), 'l': laden.get((ix, iz), []), 'tw': TW.get((ix, iz), [])}, open(os.path.join(OUT, f'{ix}_{iz}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print(dict(sorted(st.items(), key=lambda kv: str(kv[0]))), len(reg), 'Regionen')
-print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden', 'Bus'))})
+print({k: (round(v) if isinstance(v, float) else v) for k, v in st.items() if str(k).startswith(('Ortstafel', 'Tempo', 'Haltestelle', 'Velo', 'Laden', 'Bus', 'Trottoir'))})
 # leere Regionsdateien gleich mit anlegen (sonst 404 im Spiel fuer Regionen ohne Moebel)
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'leere_regionen.py')], check=False)

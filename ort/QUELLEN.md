@@ -1230,6 +1230,34 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trottoirs an Strassen mit Trottoir-Angabe (23.12.2026)
+
+Bisher gab es Trottoirs nur auf den Dorfstrassen von Beromünster (`src/strassen.js`). Sonst grenzte die Fahrbahn direkt ans Gelände.
+
+- **Daten** (`pipeline/moebel_ch.py`, Feld `tw` der Möbel-Ebene, OpenStreetMap-Mitwirkende, ODbL, Auszug vom 21.12.2026):
+  - Grundlage sind Strassen (`primary` bis `residential`, `living_street`, Zubringer) mit Trottoir-Angabe: `sidewalk=both/left/right/yes` oder `sidewalk:both/left/right=yes`.
+  - Brücken und Tunnel sind weggelassen.
+  - Eintrag: `[seiten, x0, z0, x1, z1, …]` in Wegrichtung; seiten 1 rechts, 2 links, 3 beide.
+  - **Ergebnis:** 41 213 Strassenzüge, zusammen 6477 km Trottoirseite. Die Möbel-Ebene wächst von 19 auf 24 MB.
+  - **Nicht übernommen:** Separat als eigene Wege erfasste Trottoirs (`footway=sidewalk`, rund 10 000 km). Ihre Lage passt nicht zuverlässig zur genäherten Fahrbahnbreite im Spiel. Strassen mit `sidewalk=separate` bleiben deshalb ohne Trottoir.
+- **Im Spiel** (`src/moebel.js`):
+  - **Form:** 1,8 m breit am Rand der Spielfahrbahn. Die Oberfläche liegt 12 cm über der Fahrbahn, mit hellem Randstein zur Fahrbahn und einer Aussenkante bis unter das Gelände.
+  - **Abtastung:** Alle 3 m (Handy 4 m) gilt die nächste Spielfahrbahn, ohne Brücken und ohne die Dorfstrassen von Beromünster. Punkte, deren nächste Fahrbahn nicht die des Stücks ist, zählen nicht.
+  - **Kreuzungen:** Liegt die Trottoirmitte auf einer anderen Fahrbahn, ist das Trottoir dort unterbrochen.
+  - **Grenzen:**
+    - Die Ecken an Kreuzungen sind nicht gerundet.
+    - Die Figur geht auf Fahrbahnhöhe, also 12 cm im Trottoir.
+    - Geparkte Autos am Strassenrand können auf dem Trottoir stehen.
+    - Farben und Masse sind genähert.
+  - **Bauzeit:** Das dichteste Feld (Luzern, 2141 m Trottoirseite) braucht im Browser 12,8 statt 6,5 ms (Median aus 5 Läufen, Software-Grafik). Mit 2 m Abstand waren es 24,6 ms.
+- **Sichtprüfung:**
+  - Zürich, Bellariastrasse, und Bern, Manuelstrasse: Trottoirs beidseits mit Randstein.
+  - Zürich, Scheideggstrasse: An der Einmündung enden die Trottoirs. Im ersten Entwurf knickten die Enden zur Querstrasse ab. Jetzt gilt nur die Fahrbahn der Stückmitte.
+  - Die Oberfläche war zuerst zu hell und ist jetzt dunkler.
+- **Prüfung** (`pruefung_desktop_trottoir.json`, `pruefung_handy_trottoir.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,08 m, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,29 m, 8 Bilder/s, mittleres Bild 117 ms, Gehprobe 9 von 9, keine doppelte Geometrie, 0 Fehler.
+
 ## Livegang 79 (23.12.2026)
 
 - Beide Live-Branches stehen auf cf432df. Neu sind:

@@ -3,8 +3,8 @@
    Stellung nach Ort der Figur (geografische Breite und Länge) und Sternzeit für das heutige Datum (Uhr des Geräts) zur Spieluhrzeit (MEZ, Sommerzeit April bis Oktober),
    also so, wie der Himmel heute über der Schweiz zu dieser Stunde steht. Sichtbar in der Dämmerung und nachts, unter dem Horizont ausgeblendet, nahe am Horizont schwächer;
    Berge und Wolken verdecken sie. Planeten Merkur, Venus, Mars, Jupiter und Saturn nach den Bahnelementen von P. Schlyter (geprüft an 7 Oppositionen und Konjunktionen, unter 1°). Mond: Lage und Phase nach einer vereinfachten Bahnrechnung (Elemente nach P. Schlyter, ohne Störungen; Fehler bis etwa 1°),
-   2,5-mal so gross wie die wahren 0,52° (sonst nur wenige Bildpunkte), mit schwachem Hof, die beleuchtete Seite zur Sonne gedreht; am Tag blass. Die Sonne des Spiels folgt weiter der vereinfachten Tagesbahn (src/e_game.js). */
-const HM = { S: null, laden: false, P: null, mond: null, nT: 0, phase: -1 };
+   2,5-mal so gross wie die wahren 0,52° (sonst nur wenige Bildpunkte), mit schwachem Hof, die beleuchtete Seite zur Sonne gedreht; am Tag blass. Die Sonne des Spiels folgt weiter der vereinfachten Tagesbahn (src/e_game.js); nachts kommt das Licht vom Mond (Richtung, Phase, Höhe; src/e_game.js updEnv). */
+const HM = { S: null, laden: false, P: null, mond: null, nT: 0, phase: -1, mondDir: null, mondK: 0 };                       // mondDir/mondK: Richtung und beleuchteter Anteil für das Nachtlicht (src/e_game.js updEnv)
 const HM_R = 400000, _hmV = new THREE.Vector3(), _hmW = new THREE.Vector3(), _hmM = new THREE.Matrix4();
 function hmLaden() { HM.laden = true; (typeof fetch === 'function' ? fetch('sterne/sterne.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { HM.S = d && d.s ? d.s : []; if (HM.S.length) hmBauen(); }); }
 function hmFarbe(ci) { const t = clamp((ci + .3) / 2.0, 0, 1); return [lerp(.75, 1, t * 1.6 > 1 ? 1 : t * 1.6), lerp(.85, .78, t), lerp(1, .55, t)]; }      // blauweiss (B−V −0,3) bis orange (B−V 1,7), genähert
@@ -63,7 +63,7 @@ function updHimmel(px, pz) { if (!started) return; if (!HM.laden) hmLaden(); if 
   if (!HM.PL) hmPlanetenBauen(); if (farben || !HM.PL[0].rd) HM.PL.forEach((o, k) => { o.rd = hmPlanet(HM_PL[k][3], jd - 2451543.5); });                           // Planeten: Lage alle 20 Bilder neu
   HM.PL.forEach(o => { hmRichtung(o.rd[0], o.rd[1], lst, phi, _hmW); const f = sstep(-.01, .12, _hmW.y) * nacht, p = o.g.attributes.position.array, c = o.g.attributes.color.array;
     p[0] = cam.x + _hmW.x * HM_R * .97; p[1] = cam.y + _hmW.y * HM_R * .97; p[2] = cam.z + _hmW.z * HM_R * .97; c[0] = o.c.r * f; c[1] = o.c.g * f; c[2] = o.c.b * f; o.g.attributes.position.needsUpdate = o.g.attributes.color.needsUpdate = true; o.m.visible = f > .01; });
-  const M = hmMond(jd); hmRichtung(M.mond[0], M.mond[1], lst, phi, _hmV); const up = _hmV.y; HM.mond.position.copy(cam).addScaledVector(_hmV, HM_R * .95); HM.mond.visible = up > -.02;
+  const M = hmMond(jd); hmRichtung(M.mond[0], M.mond[1], lst, phi, _hmV); const up = _hmV.y; (HM.mondDir || (HM.mondDir = new THREE.Vector3())).copy(_hmV); HM.mondK = M.k; HM.mond.position.copy(cam).addScaledVector(_hmV, HM_R * .95); HM.mond.visible = up > -.02;
   HM.mond.material.opacity = clamp(.35 + .65 * nacht, 0, 1) * sstep(-.02, .06, up); if (Math.abs(M.k - HM.phase) > .01) { HM.phase = M.k; hmMondBild(M.k); }
   HM.hof.position.copy(HM.mond.position); HM.hof.visible = HM.mond.visible; HM.hof.material.opacity = .22 * nacht * M.k * sstep(-.02, .06, up);   // Hof nur nachts, nach Phase
   hmRichtung(M.sonne[0], M.sonne[1], lst, phi, _hmW); _hmW.sub(_hmV.clone().multiplyScalar(_hmW.dot(_hmV))); const cu = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), cr = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);

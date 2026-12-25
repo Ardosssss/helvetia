@@ -1,0 +1,288 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 72.548,
+  "weg_m": 290,
+  "vmax": 11.5,
+  "abAchseMax": 0.92,
+  "kollisionsproben": 0,
+  "proben": 249,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.9,
+    -44029.9,
+    7.11,
+    0
+   ],
+   [
+    -2315.4,
+    -44032.1,
+    8.63,
+    0
+   ],
+   [
+    -2321,
+    -44034.3,
+    8.89,
+    0
+   ],
+   [
+    -2326.5,
+    -44036.4,
+    10.06,
+    0
+   ],
+   [
+    -2330.9,
+    -44038.1,
+    8.89,
+    0
+   ],
+   [
+    -2335.5,
+    -44039.8,
+    7.5,
+    0
+   ],
+   [
+    -2344.9,
+    -44043.5,
+    10.49,
+    0
+   ],
+   [
+    -2353.1,
+    -44046.6,
+    7.91,
+    0
+   ],
+   [
+    -2361.6,
+    -44049.9,
+    8.45,
+    0
+   ],
+   [
+    -2370.2,
+    -44053.2,
+    8.43,
+    0
+   ],
+   [
+    -2383.5,
+    -44058.4,
+    8.15,
+    0
+   ],
+   [
+    -2398.8,
+    -44064.3,
+    10.02,
+    0
+   ],
+   [
+    -2413.5,
+    -44070.3,
+    9.67,
+    0.05
+   ],
+   [
+    -2426.2,
+    -44076.4,
+    7.24,
+    0.2
+   ],
+   [
+    -2439.9,
+    -44084.2,
+    10.33,
+    0.14
+   ],
+   [
+    -2451.4,
+    -44092.1,
+    7.45,
+    0.02
+   ],
+   [
+    -2465.7,
+    -44097.8,
+    7.46,
+    0.92
+   ],
+   [
+    -2480,
+    -44097.4,
+    11.04,
+    0.51
+   ],
+   [
+    -2493.6,
+    -44094.6,
+    8.73,
+    0.3
+   ],
+   [
+    -2507.4,
+    -44090.3,
+    7.23,
+    0.06
+   ],
+   [
+    -2522.1,
+    -44085.4,
+    8.66,
+    0.01
+   ],
+   [
+    -2535.7,
+    -44080.9,
+    7.09,
+    0
+   ],
+   [
+    -2550.6,
+    -44076,
+    8.96,
+    0.01
+   ],
+   [
+    -2565.2,
+    -44071.2,
+    10.09,
+    0
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke",
+   "Aargauerstrasse"
+  ],
+  "fps": 9.2,
+  "frameMs": {
+   "median": 100,
+   "p95": 166.7
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 156,
+  "dreiecke": 208094,
+  "texturen": 167,
+  "geometrien": 1000
+ },
+ "fehler": []
+}

@@ -1230,6 +1230,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gleitschirmflieger über den Bergen (25.12.2026)
+
+- **Neu** (`src/flieger.js`): Tagsüber von 10 bis 17 Uhr kreisen bis zu 4 Gleitschirme (Handy 2) im Umkreis von 2,2 km (Handy 1,5 km). Sie folgen keinen Daten.
+  - **Ort:** über bergigem Gelände (Boden über 900 m, im Umkreis von 300 m mindestens 25 % Gefälle), mindestens 250 m auseinander.
+  - **Flug:** Kreise mit 35 bis 70 m Radius bei rund 9 m/s, mit Schräglage nach innen. In der Thermik steigen und sinken sie zwischen 150 und 700 m über Grund; der Kreis driftet langsam mit dem Wind.
+  - **Modell:** gewölbte Kappe, 10 m breit, aus 10 Zellen, zweifarbig in kräftigen Farben (6 Paare). Leinen zum Piloten im Gurtzeug 7 m darunter, mit Helm. Genähert.
+  - Keine Kollision, kein Klang.
+- **Prüfung beschleunigt** (Engelberg, 150 s Spielzeit): 4 Gleitschirme, 261 bis 591 m über Grund, höchstens 9,6 m/s.
+- **Sichtprüfung:** grün-gelber Schirm in Schräglage über den Bergen bei Engelberg. 0 Fehler.
+- **Fehler unterwegs:** Eine überzählige schliessende Klammer hatte zuerst das ganze Spiel am Laden gehindert. Die Syntaxprüfung des gebauten Skripts fand sie, bevor etwas live ging.
+- **Prüfung** (`pruefung_desktop_gleitschirme.json`, `pruefung_handy_gleitschirme.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,74 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,92 m, 9,2 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 111 (25.12.2026)
+
+- Beide Live-Branches stehen auf 44da91e. Neu: Wanderer mit Rucksack auf Pfaden ausserhalb der Orte.
+- Geändert ist nur der Spielcode (`src/d_ent.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test im Emmental:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 200 s Spielzeit: 5 Wanderer, alle mit Rucksack.
+
 ## Wanderer auf Pfaden (25.12.2026)
 
 - **Neu** (`src/d_ent.js`): Ausserhalb der Orte erscheinen tagsüber (7.30 bis 19.30 Uhr) Wanderer auf Fusswegen und Pfaden (OSM `footway`, `path`, `cycleway`, `steps`; Strassenklasse 7).

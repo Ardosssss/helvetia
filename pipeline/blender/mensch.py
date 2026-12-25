@@ -7,7 +7,8 @@ Ablauf (alles in Blender, ohne Oberfläche):
   4. Skelett mit den Gelenken der Spielfigur (src/d_ent.js animHuman): hips, armL/R, foreL/R, legL/R, shinL/R. Gebaut und gebunden mit 12° abgespreizten Armen;
      das Spiel (src/mensch.js) rechnet diese Abspreizung beim Binden heraus, die Ruhelage ohne Drehung hat hängende Arme.
      Gewichte automatisch (Blender «Bone Heat»), danach geschärft, damit Schulter und Hüfte bei grossen Winkeln nicht einfallen.
-  5. Bereich je Fläche als Eckfarbe (4 Bits: R, G, B je 0/1, Alpha 0 für Bit 3): 0 Haut, 1 Haare, 2 Oberteil, 3 Ärmel (Unterarm), 4 Hose, 5 Schuhe, 6 Iris, 7 Kragen, 8 Augenweiss, 9 Lippen.
+  5. Bereich je Fläche als Eckfarbe (4 Bits: R, G, B je 0/1, Alpha 0 für Bit 3): 0 Haut, 1 Haare, 2 Oberteil, 3 Ärmel (Unterarm), 4 Hose, 5 Schuhe, 6 Iris, 7 Kragen, 8 Augenweiss, 9 Lippen,
+     10 Oberarm, 11 Beine ab Mitte Oberschenkel (eigene Bereiche, damit z. B. Badekleidung Arme und Beine frei lässt).
      Welches Körperteil (Rumpf mit Kopf, Arme, Beine) eine Fläche ist, sagt der nächste Punkt der Bauteile; die Grenze im Teil legt eine Regel an der Fläche selbst fest
      (Taille, Ellbogen, Handgelenk, Schuhrand, Kragen, Haaransatz über der Schädelform). Das Spiel färbt die Bereiche je Figur (st.skin, st.hair, st.top, st.sleeve, st.bottom, st.shoes, st.collar).
   6. Export glb: mensch.glb mit den Netzen mensch_kurz und mensch_lang (lange Haare), mensch_grob.glb mit denselben in grob (_grob) und fern (_fern, ohne Gesichtsteile);
@@ -24,7 +25,7 @@ HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 from bau import B, S, Bau, rho, remesh                                 # gemeinsame Bauwerkzeuge (bau.py)
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'mensch.glb')
 FEIN, GROB, FERN = 3600, 1500, 600                        # Zieldreiecke des Körpers (nah, mittel, fern)
-HAUT, HAARE, OBEN, AERMEL, HOSE, SCHUHE, AUGEN, KRAGEN, WEISS, LIPPEN = range(10)   # Bereiche (Bits in R, G, B; Bit 3 als Alpha 0)
+HAUT, HAARE, OBEN, AERMEL, HOSE, SCHUHE, AUGEN, KRAGEN, WEISS, LIPPEN, OARM, BEINE = range(12)   # Bereiche (Bits in R, G, B; Bit 3 als Alpha 0)
 RUMPF, ARM_L, ARM_R, BEIN_L, BEIN_R = range(5)                                   # Körperteile (Rumpf mit Hals und Kopf)
 SCHAEDEL, LANGHAAR = ((0, 1.738, .006), (.079, .108, .097)), ((0, 1.63, -.058), (.082, .135, .05))
 SCHULTER, OBERARM, UNTERARM = (.20, 1.465, 0), .30, .26                  # Schultergelenk, Längen bis Ellbogen und Handgelenk
@@ -36,8 +37,8 @@ def bereich(teil, p, lang):
     x, y, z = p
     if teil in (ARM_L, ARM_R):
         ry = a_haltung(p, 1 if teil == ARM_L else -1, -1)[1]
-        return OBEN if ry > SCHULTER[1] - OBERARM else AERMEL if ry > SCHULTER[1] - OBERARM - UNTERARM else HAUT
-    if teil in (BEIN_L, BEIN_R): return SCHUHE if y < .088 else HOSE
+        return OARM if ry > SCHULTER[1] - OBERARM else AERMEL if ry > SCHULTER[1] - OBERARM - UNTERARM else HAUT
+    if teil in (BEIN_L, BEIN_R): return SCHUHE if y < .088 else BEINE if y < .76 else HOSE
     if y > 1.555:
         if lang and rho(p, LANGHAAR) < 1.04 and rho(p, SCHAEDEL) > .99: return HAARE
         ohr = abs(x) > .066 and abs(y - 1.735) < .036 and abs(z + .004) < .026; gesicht = z > 0 and y < 1.795

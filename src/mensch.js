@@ -1,7 +1,8 @@
 /* ============================================================ Menschenfigur aus Blender (modelle/mensch.glb und mensch_grob.glb, gebaut mit pipeline/blender/mensch.py; eigene Arbeit)
    Ein durchgehender, weich verformter Körper mit Skelett statt neun Einzelteilen. Die Gelenke heissen wie bisher (hips, armL/R, foreL/R, legL/R, shinL/R; Ruhelage ohne Drehung mit hängenden Armen),
    also bewegt animHuman sie unverändert. Schultern schmaler und Arme länger als bei der alten Figur (wirklichkeitsnäher). Bewegungen: Gehen, Rennen, Sitzen, Klettern, Schwimmen, Schlagen. Ein Zeichenaufruf je Figur statt neun.
-   Bereiche je Ecke (Haut, Haare und Brauen, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen) werden je Figur gefärbt. Lage, Normalen, Gewichte und Dreiecke teilen alle Figuren.
+   Bereiche je Ecke (Haut, Haare und Brauen, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen, Oberarm wie Oberteil oder st.oberarm,
+   Beine wie Hose oder st.beine) werden je Figur gefärbt. Lage, Normalen, Gewichte und Dreiecke teilen alle Figuren.
    Detailstufen nach Abstand: fein (4000 Dreiecke, mit Gesicht) bis 15 m, grob (1900) bis 45 m, fern (600, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
@@ -38,7 +39,7 @@ async function menschLaden() {                         // Desktop: fein (nah) au
 }
 function menschBauen(st) {                              // Figur mit Skelett, oder null, wenn das Modell fehlt
   const art = 'mensch_' + (st.long ? 'lang' : 'kurz'), S = MENSCH.V ? [art, art + '_grob', art + '_fern'].map(n => MENSCH.V[n]).filter(Boolean) : []; if (!S.length || !MENSCH.K) return null;
-  const lip = new THREE.Color(st.skin).lerp(_col.set(0x9c4a48), .4).getHex(), F = [st.skin, st.hair, st.top, st.sleeve || st.top, st.bottom, st.shoes, 0x2b211b, st.collar || st.top, 0xe9e5dc, lip].map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; });
+  const lip = new THREE.Color(st.skin).lerp(_col.set(0x9c4a48), .4).getHex(), F = [st.skin, st.hair, st.top, st.sleeve || st.top, st.bottom, st.shoes, 0x2b211b, st.collar || st.top, 0xe9e5dc, lip, st.oberarm !== undefined ? st.oberarm : st.top, st.beine !== undefined ? st.beine : st.bottom].map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; });
   const G = S.map(V => { const geo = new THREE.BufferGeometry(), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(F[V.reg[i]], i * 3);
     geo.setAttribute('position', V.pos); geo.setAttribute('normal', V.nor); geo.setAttribute('skinIndex', V.si); geo.setAttribute('skinWeight', V.sw); geo.setIndex(V.idx);
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.boundingSphere = MENSCH.kugel; return geo; });
@@ -54,4 +55,14 @@ function updMenschStufen() {                            // Detailstufe nach Abst
   const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
   for (const P of MENSCH.alle) { const g = P.g; if (!g.visible || !g.parent) continue; const G = P.stufen, T = G.length > 2 ? MENSCH_STUFEN : [25], d = Math.hypot(g.position.x - cx, g.position.y - cy, g.position.z - cz);
     let k = 0; while (k < T.length && k < G.length - 1 && d > T[k]) k++; if (P.koerper.geometry !== G[k]) P.koerper.geometry = G[k]; P.koerper.castShadow = d < 40; }
+}
+function menschStatisch(st, pose, stufe) {              // feste Haltung als gewöhnliche Geometrie für InstancedMesh (Badegäste, Schwimmer): Haut einmal auf der CPU nach dem Skelett verformt
+  const P = menschBauen(st); if (!P) return null; MENSCH.alle.pop(); blobs.pop();                 // nicht als bewegte Figur führen
+  const art = 'mensch_' + (st.long ? 'lang' : 'kurz'), namen = [art, art + '_grob', art + '_fern'].filter(n => MENSCH.V[n]), k = namen.indexOf(art + (stufe || '_fern')), m = P.koerper;
+  m.geometry = P.stufen[k >= 0 ? k : P.stufen.length - 1]; P.g.updateMatrixWorld(true); const lage = pose(P); P.g.updateMatrixWorld(true); m.skeleton.update();
+  const G = m.geometry, pos = G.attributes.position, nor = G.attributes.normal, n = pos.count, po = new Float32Array(n * 3), no = new Float32Array(n * 3), v = new THREE.Vector3(), q = new THREE.Vector3(), nm = lage ? new THREE.Matrix3().getNormalMatrix(lage) : null;
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i); q.fromBufferAttribute(nor, i).multiplyScalar(.01).add(v); m.applyBoneTransform(i, v); m.applyBoneTransform(i, q); q.sub(v).normalize();   // Normale als kurzer Pfeil mitverformt
+    if (lage) { v.applyMatrix4(lage); q.applyMatrix3(nm).normalize(); } po[i * 3] = v.x; po[i * 3 + 1] = v.y; po[i * 3 + 2] = v.z; no[i * 3] = q.x; no[i * 3 + 1] = q.y; no[i * 3 + 2] = q.z; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(po, 3)); g.setAttribute('normal', new THREE.BufferAttribute(no, 3)); g.setAttribute('color', G.attributes.color); g.setIndex(G.index);
+  return g;
 }

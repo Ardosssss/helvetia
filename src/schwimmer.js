@@ -4,10 +4,15 @@
    In rechteckigen Becken (Fläche über 85 % des umschliessenden Rechtecks) schwimmen sie in Bahnen von 2,5 m hin und her (0,8 bis 1,3 m/s) und wenden 1 m vor dem Rand,
    sonst ziehen sie langsam kreuz und quer. Sichtbar sind Kopf, Schultern und Arme an der Wasseroberfläche, im Wechsel der Kraularme (2 Haltungen). */
 const SW = { P: [], t: 0, nT: 0, M: null, B: new Map() }, SW_N = 24;
-function swModell(arm) { const K = zugBauer(), HAUT = '#e0b090';
+function swModell(arm) { const SB = swBlender(arm); if (SB) return SB; const K = zugBauer(), HAUT = '#e0b090';
   K.kiste(-.2, .2, -.08, .07, -.35, .05, HAUT); K.kiste(-.1, .1, -.02, .15, .08, .3, HAUT); K.kiste(-.105, .105, .12, .19, .07, .31, '#3a2a1e');                 // Schultern und Rücken, Kopf, Haar oder dunkle Badekappe
   const s = arm ? 1 : -1; K.kiste(s * .2 - .05, s * .2 + .05, -.04, .04, .05, .7, HAUT); K.kiste(-s * .2 - .05, -s * .2 + .05, -.12, -.02, -.75, -.3, HAUT);   // ein Arm vorn gestreckt, einer hinten unter Wasser
   return K.geo(); }
+function swBlender(arm) {                              // Schwimmer aus der Blender-Figur (src/mensch.js): kraulend, waagrecht knapp unter der Wasserfläche, ein Arm vorn gestreckt, einer zieht unter Wasser
+  return menschStatisch({ skin: 0xe0b090, hair: 0x3a2a1e, top: 0xe0b090, sleeve: 0xe0b090, oberarm: 0xe0b090, bottom: 0x1f2f5a, beine: 0xe0b090, shoes: 0xe0b090, collar: 0xe0b090 }, P => {
+    const V = arm ? P.armR : P.armL, Z = arm ? P.armL : P.armR; P.hips.rotation.x = Math.PI / 2 - .12; V.rotation.x = -2.9; Z.rotation.x = -.45; P.legL.rotation.x = -.12; P.legR.rotation.x = .12;   // fast waagrecht (Beine etwas tiefer), Gesicht im Wasser
+    P.g.updateMatrixWorld(true); const a = P.armL.getWorldPosition(new THREE.Vector3()), b = P.armR.getWorldPosition(new THREE.Vector3());
+    return new THREE.Matrix4().makeTranslation(-(a.x + b.x) / 2, -(a.y + b.y) / 2 - .11, -(a.z + b.z) / 2 + .05); }, '_grob'); }   // Rücken gerade an der Wasserfläche
 function swInit() { SW.M = [0, 1].map(a => { const m = new THREE.InstancedMesh(swModell(a), ZUG_MAT, SW_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
 function swInnen(R, x, z) { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const [xi, zi] = R[i], [xj, zj] = R[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
 // Lage eines Beckens: Mitte, Längsachse, Länge, Breite und ob es rechteckig ist (aus der längsten Kante)

@@ -10,13 +10,20 @@ function bdLaden() { BD.laden = true; (typeof fetch === 'function' ? fetch('stra
   BD.F = d && d.f ? d.f : []; for (const e of BD.F) { const n = e[1], P = []; let cx = 0, cz = 0; for (let i = 0; i < n; i++) { const x = e[2 + i * 2] / 10, z = e[3 + i * 2] / 10; P.push([x, z]); cx += x / n; cz += z / n; }
     let ar = 0; for (let i = 0; i < n; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % n]; ar += ax * bz - bx * az; } const f = { art: e[0], P, cx, cz, ar: Math.abs(ar) / 2, G: null }, k = Math.floor(cx / BD_FK) + ',' + Math.floor(cz / BD_FK);
     let l = BD.Z.get(k); if (!l) BD.Z.set(k, l = []); l.push(f); } }); }
+function bdBlender() {                                 // Badegäste aus der Blender-Figur (src/mensch.js): blau Männer mit Badehose, rot Frauen im Badeanzug mit langen Haaren
+  if (!MENSCH.V) return null; const HAUT = 0xe0b090, HAAR = 0x3a2a1e, wer = (c, frau) => ({ skin: HAUT, hair: HAAR, top: frau ? c : HAUT, sleeve: HAUT, oberarm: HAUT, bottom: c, beine: HAUT, shoes: HAUT, collar: HAUT, long: frau }),
+    boden = (g, dz) => { g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -b.min.y + .014, dz === undefined ? 0 : -(b.min.z + b.max.z) / 2 + dz); return g; },
+    liegen = st => boden(menschStatisch(st, P => { P.armL.rotation.z = .14; P.armR.rotation.z = -.14; return new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)); }), -.08),   // auf dem Rücken, Kopf vorn
+    sitzen = st => boden(menschStatisch(st, P => { P.hips.position.y = .17; P.hips.rotation.x = -.3; for (const [n, s] of [['L', 1], ['R', -1]]) { P['leg' + n].rotation.x = -Math.PI / 2 + .42; P['shin' + n].rotation.x = .25;   // Beine nach vorn, leicht angewinkelt
+      P['arm' + n].rotation.x = .8; P['arm' + n].rotation.z = .2 * s; } return null; }));                                                                                          // Arme nach hinten gestützt
+  return [liegen(wer(0x1f2f5a)), liegen(wer(0xc23030, true)), sitzen(wer(0x1f2f5a)), sitzen(wer(0xc23030, true))]; }
 function bdModelle() { const HAUT = '#e0b090', HAAR = '#3a2a1e', mk = (fn) => { const K = zugBauer(); fn((x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c)); return K.geo(); };
   const liegen = c => mk(B => { B(-.18, .18, .02, .2, -.05, .55, HAUT); B(-.19, .19, .02, .21, -.26, -.05, c); B(-.16, -.02, .02, .14, -1.0, -.26, HAUT); B(.02, .16, .02, .14, -1.0, -.26, HAUT);   // Rumpf, Badehose, Beine
     B(-.27, -.19, .02, .12, 0, .5, HAUT); B(.19, .27, .02, .12, 0, .5, HAUT); B(-.1, .1, .02, .22, .58, .8, HAUT); B(-.105, .105, .02, .14, .74, .83, HAAR); });   // Arme, Kopf, Haar
   const sitzen = c => mk(B => { B(-.18, .18, .28, .78, -.12, .1, HAUT); B(-.19, .19, .12, .3, -.14, .12, c); B(-.16, -.02, .04, .16, .1, .72, HAUT); B(.02, .16, .04, .16, .1, .72, HAUT);   // Rumpf, Badehose, Beine nach vorn
     B(-.27, -.2, .05, .6, -.3, -.2, HAUT); B(.2, .27, .05, .6, -.3, -.2, HAUT); B(-.1, .1, .8, 1.02, -.08, .12, HAUT); B(-.105, .105, .94, 1.05, -.1, .1, HAAR); });   // Arme nach hinten gestützt, Kopf
   const tuch = mk(B => B(-.42, .42, 0, .012, -1.05, .95, '#ffffff'));
-  return [liegen('#1f2f5a'), liegen('#c23030'), sitzen('#1f2f5a'), sitzen('#c23030'), tuch, swModell(0)]; }
+  const BB = bdBlender(); return BB ? [...BB, tuch, swModell(0)] : [liegen('#1f2f5a'), liegen('#c23030'), sitzen('#1f2f5a'), sitzen('#c23030'), tuch, swModell(0)]; }
 function bdInit() { BD.M = bdModelle().map((g, i) => { const m = new THREE.InstancedMesh(g, ZUG_MAT, i === 5 ? 24 : i === 4 ? 60 : 40); m.count = 0; m.visible = false; m.frustumCulled = false; if (i === 4) m.setColorAt(0, new THREE.Color()); scene.add(m); return m; }); }
 function bdRandAb(P, x, z) { let d = 1e9; for (let i = 0; i < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % P.length], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1, t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1); d = Math.min(d, Math.hypot(x - ax - dx * t, z - az - dz * t)); } return d; }
 // Plätze einer Fläche: an Land (Tücher) und im Wasser (Schwimmer), fest je Fläche; null, solange die Region fehlt

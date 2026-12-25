@@ -3968,7 +3968,8 @@ function objVisible(px, pz) { for (const R of regions.values()) if (R.state === 
 /* ============================================================ Menschenfigur aus Blender (modelle/mensch.glb und mensch_grob.glb, gebaut mit pipeline/blender/mensch.py; eigene Arbeit)
    Ein durchgehender, weich verformter Körper mit Skelett statt neun Einzelteilen. Die Gelenke heissen wie bisher (hips, armL/R, foreL/R, legL/R, shinL/R; Ruhelage ohne Drehung mit hängenden Armen),
    also bewegt animHuman sie unverändert. Schultern schmaler und Arme länger als bei der alten Figur (wirklichkeitsnäher). Bewegungen: Gehen, Rennen, Sitzen, Klettern, Schwimmen, Schlagen. Ein Zeichenaufruf je Figur statt neun.
-   Bereiche je Ecke (Haut, Haare und Brauen, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen) werden je Figur gefärbt. Lage, Normalen, Gewichte und Dreiecke teilen alle Figuren.
+   Bereiche je Ecke (Haut, Haare und Brauen, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen, Oberarm wie Oberteil oder st.oberarm,
+   Beine wie Hose oder st.beine) werden je Figur gefärbt. Lage, Normalen, Gewichte und Dreiecke teilen alle Figuren.
    Detailstufen nach Abstand: fein (4000 Dreiecke, mit Gesicht) bis 15 m, grob (1900) bis 45 m, fern (600, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
@@ -4005,7 +4006,7 @@ async function menschLaden() {                         // Desktop: fein (nah) au
 }
 function menschBauen(st) {                              // Figur mit Skelett, oder null, wenn das Modell fehlt
   const art = 'mensch_' + (st.long ? 'lang' : 'kurz'), S = MENSCH.V ? [art, art + '_grob', art + '_fern'].map(n => MENSCH.V[n]).filter(Boolean) : []; if (!S.length || !MENSCH.K) return null;
-  const lip = new THREE.Color(st.skin).lerp(_col.set(0x9c4a48), .4).getHex(), F = [st.skin, st.hair, st.top, st.sleeve || st.top, st.bottom, st.shoes, 0x2b211b, st.collar || st.top, 0xe9e5dc, lip].map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; });
+  const lip = new THREE.Color(st.skin).lerp(_col.set(0x9c4a48), .4).getHex(), F = [st.skin, st.hair, st.top, st.sleeve || st.top, st.bottom, st.shoes, 0x2b211b, st.collar || st.top, 0xe9e5dc, lip, st.oberarm !== undefined ? st.oberarm : st.top, st.beine !== undefined ? st.beine : st.bottom].map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; });
   const G = S.map(V => { const geo = new THREE.BufferGeometry(), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(F[V.reg[i]], i * 3);
     geo.setAttribute('position', V.pos); geo.setAttribute('normal', V.nor); geo.setAttribute('skinIndex', V.si); geo.setAttribute('skinWeight', V.sw); geo.setIndex(V.idx);
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.boundingSphere = MENSCH.kugel; return geo; });
@@ -4021,6 +4022,16 @@ function updMenschStufen() {                            // Detailstufe nach Abst
   const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
   for (const P of MENSCH.alle) { const g = P.g; if (!g.visible || !g.parent) continue; const G = P.stufen, T = G.length > 2 ? MENSCH_STUFEN : [25], d = Math.hypot(g.position.x - cx, g.position.y - cy, g.position.z - cz);
     let k = 0; while (k < T.length && k < G.length - 1 && d > T[k]) k++; if (P.koerper.geometry !== G[k]) P.koerper.geometry = G[k]; P.koerper.castShadow = d < 40; }
+}
+function menschStatisch(st, pose, stufe) {              // feste Haltung als gewöhnliche Geometrie für InstancedMesh (Badegäste, Schwimmer): Haut einmal auf der CPU nach dem Skelett verformt
+  const P = menschBauen(st); if (!P) return null; MENSCH.alle.pop(); blobs.pop();                 // nicht als bewegte Figur führen
+  const art = 'mensch_' + (st.long ? 'lang' : 'kurz'), namen = [art, art + '_grob', art + '_fern'].filter(n => MENSCH.V[n]), k = namen.indexOf(art + (stufe || '_fern')), m = P.koerper;
+  m.geometry = P.stufen[k >= 0 ? k : P.stufen.length - 1]; P.g.updateMatrixWorld(true); const lage = pose(P); P.g.updateMatrixWorld(true); m.skeleton.update();
+  const G = m.geometry, pos = G.attributes.position, nor = G.attributes.normal, n = pos.count, po = new Float32Array(n * 3), no = new Float32Array(n * 3), v = new THREE.Vector3(), q = new THREE.Vector3(), nm = lage ? new THREE.Matrix3().getNormalMatrix(lage) : null;
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i); q.fromBufferAttribute(nor, i).multiplyScalar(.01).add(v); m.applyBoneTransform(i, v); m.applyBoneTransform(i, q); q.sub(v).normalize();   // Normale als kurzer Pfeil mitverformt
+    if (lage) { v.applyMatrix4(lage); q.applyMatrix3(nm).normalize(); } po[i * 3] = v.x; po[i * 3 + 1] = v.y; po[i * 3 + 2] = v.z; no[i * 3] = q.x; no[i * 3 + 1] = q.y; no[i * 3 + 2] = q.z; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(po, 3)); g.setAttribute('normal', new THREE.BufferAttribute(no, 3)); g.setAttribute('color', G.attributes.color); g.setIndex(G.index);
+  return g;
 }
 /* ============================================================ Fahrzeuge */
 const VT = {
@@ -6091,10 +6102,15 @@ function updSeilfahrt(dt, px, pz) { if (!started) return; if (!SB.M) sbInit(); c
    In rechteckigen Becken (Fläche über 85 % des umschliessenden Rechtecks) schwimmen sie in Bahnen von 2,5 m hin und her (0,8 bis 1,3 m/s) und wenden 1 m vor dem Rand,
    sonst ziehen sie langsam kreuz und quer. Sichtbar sind Kopf, Schultern und Arme an der Wasseroberfläche, im Wechsel der Kraularme (2 Haltungen). */
 const SW = { P: [], t: 0, nT: 0, M: null, B: new Map() }, SW_N = 24;
-function swModell(arm) { const K = zugBauer(), HAUT = '#e0b090';
+function swModell(arm) { const SB = swBlender(arm); if (SB) return SB; const K = zugBauer(), HAUT = '#e0b090';
   K.kiste(-.2, .2, -.08, .07, -.35, .05, HAUT); K.kiste(-.1, .1, -.02, .15, .08, .3, HAUT); K.kiste(-.105, .105, .12, .19, .07, .31, '#3a2a1e');                 // Schultern und Rücken, Kopf, Haar oder dunkle Badekappe
   const s = arm ? 1 : -1; K.kiste(s * .2 - .05, s * .2 + .05, -.04, .04, .05, .7, HAUT); K.kiste(-s * .2 - .05, -s * .2 + .05, -.12, -.02, -.75, -.3, HAUT);   // ein Arm vorn gestreckt, einer hinten unter Wasser
   return K.geo(); }
+function swBlender(arm) {                              // Schwimmer aus der Blender-Figur (src/mensch.js): kraulend, waagrecht knapp unter der Wasserfläche, ein Arm vorn gestreckt, einer zieht unter Wasser
+  return menschStatisch({ skin: 0xe0b090, hair: 0x3a2a1e, top: 0xe0b090, sleeve: 0xe0b090, oberarm: 0xe0b090, bottom: 0x1f2f5a, beine: 0xe0b090, shoes: 0xe0b090, collar: 0xe0b090 }, P => {
+    const V = arm ? P.armR : P.armL, Z = arm ? P.armL : P.armR; P.hips.rotation.x = Math.PI / 2 - .12; V.rotation.x = -2.9; Z.rotation.x = -.45; P.legL.rotation.x = -.12; P.legR.rotation.x = .12;   // fast waagrecht (Beine etwas tiefer), Gesicht im Wasser
+    P.g.updateMatrixWorld(true); const a = P.armL.getWorldPosition(new THREE.Vector3()), b = P.armR.getWorldPosition(new THREE.Vector3());
+    return new THREE.Matrix4().makeTranslation(-(a.x + b.x) / 2, -(a.y + b.y) / 2 - .11, -(a.z + b.z) / 2 + .05); }, '_grob'); }   // Rücken gerade an der Wasserfläche
 function swInit() { SW.M = [0, 1].map(a => { const m = new THREE.InstancedMesh(swModell(a), ZUG_MAT, SW_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
 function swInnen(R, x, z) { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const [xi, zi] = R[i], [xj, zj] = R[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
 // Lage eines Beckens: Mitte, Längsachse, Länge, Breite und ob es rechteckig ist (aus der längsten Kante)
@@ -6285,13 +6301,20 @@ function bdLaden() { BD.laden = true; (typeof fetch === 'function' ? fetch('stra
   BD.F = d && d.f ? d.f : []; for (const e of BD.F) { const n = e[1], P = []; let cx = 0, cz = 0; for (let i = 0; i < n; i++) { const x = e[2 + i * 2] / 10, z = e[3 + i * 2] / 10; P.push([x, z]); cx += x / n; cz += z / n; }
     let ar = 0; for (let i = 0; i < n; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % n]; ar += ax * bz - bx * az; } const f = { art: e[0], P, cx, cz, ar: Math.abs(ar) / 2, G: null }, k = Math.floor(cx / BD_FK) + ',' + Math.floor(cz / BD_FK);
     let l = BD.Z.get(k); if (!l) BD.Z.set(k, l = []); l.push(f); } }); }
+function bdBlender() {                                 // Badegäste aus der Blender-Figur (src/mensch.js): blau Männer mit Badehose, rot Frauen im Badeanzug mit langen Haaren
+  if (!MENSCH.V) return null; const HAUT = 0xe0b090, HAAR = 0x3a2a1e, wer = (c, frau) => ({ skin: HAUT, hair: HAAR, top: frau ? c : HAUT, sleeve: HAUT, oberarm: HAUT, bottom: c, beine: HAUT, shoes: HAUT, collar: HAUT, long: frau }),
+    boden = (g, dz) => { g.computeBoundingBox(); const b = g.boundingBox; g.translate(0, -b.min.y + .014, dz === undefined ? 0 : -(b.min.z + b.max.z) / 2 + dz); return g; },
+    liegen = st => boden(menschStatisch(st, P => { P.armL.rotation.z = .14; P.armR.rotation.z = -.14; return new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2)); }), -.08),   // auf dem Rücken, Kopf vorn
+    sitzen = st => boden(menschStatisch(st, P => { P.hips.position.y = .17; P.hips.rotation.x = -.3; for (const [n, s] of [['L', 1], ['R', -1]]) { P['leg' + n].rotation.x = -Math.PI / 2 + .42; P['shin' + n].rotation.x = .25;   // Beine nach vorn, leicht angewinkelt
+      P['arm' + n].rotation.x = .8; P['arm' + n].rotation.z = .2 * s; } return null; }));                                                                                          // Arme nach hinten gestützt
+  return [liegen(wer(0x1f2f5a)), liegen(wer(0xc23030, true)), sitzen(wer(0x1f2f5a)), sitzen(wer(0xc23030, true))]; }
 function bdModelle() { const HAUT = '#e0b090', HAAR = '#3a2a1e', mk = (fn) => { const K = zugBauer(); fn((x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c)); return K.geo(); };
   const liegen = c => mk(B => { B(-.18, .18, .02, .2, -.05, .55, HAUT); B(-.19, .19, .02, .21, -.26, -.05, c); B(-.16, -.02, .02, .14, -1.0, -.26, HAUT); B(.02, .16, .02, .14, -1.0, -.26, HAUT);   // Rumpf, Badehose, Beine
     B(-.27, -.19, .02, .12, 0, .5, HAUT); B(.19, .27, .02, .12, 0, .5, HAUT); B(-.1, .1, .02, .22, .58, .8, HAUT); B(-.105, .105, .02, .14, .74, .83, HAAR); });   // Arme, Kopf, Haar
   const sitzen = c => mk(B => { B(-.18, .18, .28, .78, -.12, .1, HAUT); B(-.19, .19, .12, .3, -.14, .12, c); B(-.16, -.02, .04, .16, .1, .72, HAUT); B(.02, .16, .04, .16, .1, .72, HAUT);   // Rumpf, Badehose, Beine nach vorn
     B(-.27, -.2, .05, .6, -.3, -.2, HAUT); B(.2, .27, .05, .6, -.3, -.2, HAUT); B(-.1, .1, .8, 1.02, -.08, .12, HAUT); B(-.105, .105, .94, 1.05, -.1, .1, HAAR); });   // Arme nach hinten gestützt, Kopf
   const tuch = mk(B => B(-.42, .42, 0, .012, -1.05, .95, '#ffffff'));
-  return [liegen('#1f2f5a'), liegen('#c23030'), sitzen('#1f2f5a'), sitzen('#c23030'), tuch, swModell(0)]; }
+  const BB = bdBlender(); return BB ? [...BB, tuch, swModell(0)] : [liegen('#1f2f5a'), liegen('#c23030'), sitzen('#1f2f5a'), sitzen('#c23030'), tuch, swModell(0)]; }
 function bdInit() { BD.M = bdModelle().map((g, i) => { const m = new THREE.InstancedMesh(g, ZUG_MAT, i === 5 ? 24 : i === 4 ? 60 : 40); m.count = 0; m.visible = false; m.frustumCulled = false; if (i === 4) m.setColorAt(0, new THREE.Color()); scene.add(m); return m; }); }
 function bdRandAb(P, x, z) { let d = 1e9; for (let i = 0; i < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % P.length], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1, t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1); d = Math.min(d, Math.hypot(x - ax - dx * t, z - az - dz * t)); } return d; }
 // Plätze einer Fläche: an Land (Tücher) und im Wasser (Schwimmer), fest je Fläche; null, solange die Region fehlt

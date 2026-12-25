@@ -1235,6 +1235,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Badegäste und Schwimmer aus der Blender-Figur (25.12.2026)
+
+- **Was:** Die liegenden und sitzenden Badegäste (`src/strand.js`) und die Schwimmer in Seen, Flüssen und Becken (`src/schwimmer.js`) sind jetzt die Blender-Menschenfigur statt Quader.
+- **Feste Haltungen** (`menschStatisch` in `src/mensch.js`): Die Figur wird einmal in die Haltung gebracht, und die Haut wird auf der CPU nach dem Skelett verformt, Normalen eingeschlossen. Daraus entsteht eine gewöhnliche Geometrie. So bleiben es InstancedMesh mit gleich vielen Zeichenaufrufen.
+  - Liegend: auf dem Rücken, Arme leicht vom Körper.
+  - Sitzend: Oberkörper zurückgelehnt, Beine nach vorn und leicht angewinkelt, Arme nach hinten gestützt.
+  - Kraulend: fast waagrecht mit dem Rücken an der Wasserfläche, Gesicht im Wasser, ein Arm vorn gestreckt, einer zieht unter Wasser.
+  - Badegäste nutzen die ferne Stufe (600 Dreiecke), Schwimmer die grobe (1900).
+- **Kleidung:** Männer in blauer Badehose, Frauen im roten Badeanzug mit langen Haaren, Arme, Beine und Hals frei.
+  - Dafür hat die Menschenfigur zwei neue Bereiche: Oberarm und Beine ab Mitte Oberschenkel.
+  - Bei allen übrigen Figuren haben sie die Farbe von Oberteil bzw. Hose, das Aussehen bleibt gleich.
+  - `modelle/mensch.glb` neu exportiert: 378 kB, grob 240 kB.
+- **Prüfung** am Lido Luzern: 21 Badegäste an Land, 12 im Wasser. Nahbilder von Sitzenden (kurze Badehose, abgestützte Arme) und Schwimmern geprüft. 0 Fehler.
+  - Erster Wurf: Die Badehose färbte die ganzen Beine (darum der Beinbereich). Die Schwimmer lagen mit erhobenem Arm auf dem Wasser (darum eine eigene Kraulhaltung).
+- **Regression** (TAG badegaeste): Desktop 2/2 Ziele, 9/9 Wände, 2,4 Bilder/s; Handy 2/2, 9/9, 9,1 Bilder/s. 0 Fehler.
+
 ## Livegang 144 (25.12.2026)
 
 - **Stand:** Commit f5469fa (Wildtiere aus Blender) auf allen vier Zweigen.

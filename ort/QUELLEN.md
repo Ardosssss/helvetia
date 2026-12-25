@@ -1230,6 +1230,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Strassennamen an Kreuzungen (25.12.2026)
+
+- **Quelle:** Strassennamen aus den Regionsdaten (OpenStreetMap-Tag `name`, ODbL). OSM verzeichnet die Namenstafeln selbst nicht, darum ist ihre Lage genähert.
+- **Wo** (`src/strassennamen.js`):
+  - An Knoten mit mindestens drei Armen der Klassen 1 bis 5 (ohne Brücken), deren Strassen mindestens zwei verschiedene Namen tragen.
+  - Nur im Siedlungsgebiet: bis 150 m müssen mindestens drei solche Knoten liegen.
+- **Wie:**
+  - Ein grauer Pfosten (2,72 m) an der Ecke, deren Winkel am nächsten bei 90° liegt. Er steht 1,1 m neben beiden Fahrbahnen, nicht auf einer Strasse und nicht in einem Haus.
+  - Je Strasse eine Tafel parallel zu ihr, höchstens drei übereinander: 22 cm hoch, 55 bis 130 cm lang, blau mit weissem Rand und weisser Schrift, beidseitig lesbar.
+  - Blau-weiss ist in den meisten Gemeinden üblich, einzelne Gemeinden haben andere Farben. Farbe, Masse und Schrift sind genähert.
+- **Sichtweite:** gebaut in 200-m-Feldern bis 230 m von der Figur (Handy 160 m, Sparbetrieb 120 m).
+- **Prüfung:**
+  - Luzern, Neustadt: 124 Tafeln, darunter Stadthausstrasse/Winkelriedstrasse.
+  - Zürich, Bahnhofstrasse: 101 Tafeln, darunter Tiefenhöfe/Bahnhofstrasse.
+  - Beromünster: 45 Tafeln. Sursee: 18 Tafeln.
+  - Luzern, Lido (wenige Kreuzungen): keine Tafeln.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_strn.json`):
+  - Desktop: 2/2 Ziele, 1,39 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,97 m, 9/9 Wände, 11 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:** Tafeln an Hauswänden fehlen, und an grossen Kreuzungen steht nur ein Pfosten.
+
 ## Livegang 124 (25.12.2026)
 
 - **Stand:** Commit 0dd152e (Hunde an der Leine, Wartende an Bushaltestellen, Haltestellennamen wieder sichtbar) auf allen vier Zweigen.

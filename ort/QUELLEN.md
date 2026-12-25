@@ -1235,6 +1235,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 144 (25.12.2026)
+
+- **Stand:** Commit f5469fa (Wildtiere aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** `modelle/wild.glb` lädt mit allen 12 Netzen. Reh, Gämse und Steinbock, je sichernd und äsend, bei Beromünster in der Morgendämmerung. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Wildtiere aus Blender (25.12.2026)
 
 - **Was:** Rehe, Gämsen und Steinböcke sind jetzt in Blender gebaute, weiche Körper statt Quader (`pipeline/blender/wild.py`, eigene Arbeit). Ein gemeinsamer Huftierkörper hat Masse und Merkmale je Art (genähert):

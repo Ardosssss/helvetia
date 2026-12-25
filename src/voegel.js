@@ -22,7 +22,7 @@ function vgNeu(px, pz) {
   return false; }
 const _vgM = new THREE.Matrix4(), _vgQ = new THREE.Quaternion(), _vgE = new THREE.Euler(0, 0, 0, 'YXZ'), _vgP = new THREE.Vector3(), _vgS = new THREE.Vector3(1, 1, 1);
 function updVoegel(dt, px, pz) { if (!started) return; if (!VG.M) vgInit(); VG.t += dt; const tag = state.time >= 6 && state.time <= 21;
-  if (VG.t > VG.nT) { VG.nT = VG.t + 3; if (tag && VG.G.length < VG_MAX) vgNeu(px, pz); }
+  if (VG.t > VG.nT) { VG.nT = VG.t + 3; if (tag && VG.G.length < (SPAR ? Math.ceil(VG_MAX / 2) : VG_MAX)) vgNeu(px, pz); }
   VG.G = VG.G.filter(g => Math.hypot(g.x - px, g.z - pz) < VG_R + 250 && (tag || Math.hypot(g.x - px, g.z - pz) > 200));
   const n = {}; for (const a in VG.M) n[a] = [0, 0];
   for (const g of VG.G) { const A = VG_ART[g.art];
@@ -58,7 +58,7 @@ function wvNeu(px, pz) {
   return false; }
 const _wvM = new THREE.Matrix4(), _wvQ = new THREE.Quaternion(), _wvE = new THREE.Euler(0, 0, 0, 'YXZ'), _wvP = new THREE.Vector3(), _wvS = new THREE.Vector3(1, 1, 1);
 function updWasservoegel(dt, px, pz) { if (!started) return; if (!WV.M) wvInit(); WV.t += dt; const tag = state.time >= 6 && state.time <= 21;
-  if (WV.t > WV.nT) { WV.nT = WV.t + 3; if (tag && WV.G.length < WV_MAX) wvNeu(px, pz); }
+  if (WV.t > WV.nT) { WV.nT = WV.t + 3; if (tag && WV.G.length < (SPAR ? 1 : WV_MAX)) wvNeu(px, pz); }
   WV.G = WV.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 400 && (tag || Math.hypot(g.x - px, g.z - pz) > 150));
   const n = { schwan: 0, erpel: 0, ente: 0 };
   for (const g of WV.G) for (const b of g.T) { b.nW -= dt; b.ph += dt;

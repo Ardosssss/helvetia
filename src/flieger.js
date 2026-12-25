@@ -17,7 +17,7 @@ function gsOrt(px, pz) {                                                        
     if (GS.L.some(g => Math.hypot(g.cx - x, g.cz - z) < 250)) continue; return [x, z]; }
   return null; }
 function updFlieger(dt, px, pz) { if (!started) return; GS.t += dt; const tag = state.time >= 10 && state.time <= 17;
-  if (GS.t > GS.nT) { GS.nT = GS.t + 4; if (tag && GS.L.length < GS_MAX) { const o = gsOrt(px, pz); if (o) { const f = Math.random() * GS_FARBEN.length | 0; if (!GS.G[f]) GS.G[f] = gsModell(f);
+  if (GS.t > GS.nT) { GS.nT = GS.t + 4; if (tag && GS.L.length < (SPAR ? 1 : GS_MAX)) { const o = gsOrt(px, pz); if (o) { const f = Math.random() * GS_FARBEN.length | 0; if (!GS.G[f]) GS.G[f] = gsModell(f);
       const m = new THREE.Mesh(GS.G[f], GS_MAT); scene.add(m);
       const hg = 150 + Math.random() * 450; GS.L.push({ m, cx: o[0], cz: o[1], r: 35 + Math.random() * 35, w: Math.random() * TAU, dw: Math.random() < .5 ? 1 : -1, hg, vy: (Math.random() - .3) * 1.2, ph: Math.random() * 6 }); } } }
   GS.L = GS.L.filter(g => { if (Math.hypot(g.cx - px, g.cz - pz) > GS_R + 500 || (!tag && Math.hypot(g.cx - px, g.cz - pz) > 900)) { scene.remove(g.m); return false; }

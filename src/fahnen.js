@@ -21,7 +21,7 @@ function faLaden() { if (FA.laden) return; FA.laden = true;
 const _faM = new THREE.Matrix4(), _faQ = new THREE.Quaternion(), _faP = new THREE.Vector3(), _faS = new THREE.Vector3(), _faY = new THREE.Vector3(0, 1, 0);
 function updFahnen(dt, px, pz) { if (!started) return; faLaden(); if (!FA.daten) return; if (!FA.M) faInit(); FA.t += dt; FA.u.value = FA.t;
   if (FA.t < FA.nT) return; FA.nT = FA.t + 1.5;
-  const L = FA.daten.filter(f => Math.abs(f.x - px) < FA_R && Math.abs(f.z - pz) < FA_R).map(f => [Math.hypot(f.x - px, f.z - pz), f]).filter(q => q[0] < FA_R).sort((a, b) => a[0] - b[0]).slice(0, FA_N);
+  const L = FA.daten.filter(f => Math.abs(f.x - px) < FA_R && Math.abs(f.z - pz) < FA_R).map(f => [Math.hypot(f.x - px, f.z - pz), f]).filter(q => q[0] < FA_R).sort((a, b) => a[0] - b[0]).slice(0, SPAR ? FA_N / 2 : FA_N);
   const n = { mast: 0, kugel: 0, 1: 0, 2: 0 }, w = bootWind();                                                                                      // Fahne zeigt mit dem Wind
   for (const [, f] of L) { const R = regions.get(RK(Math.floor(f.x / REG), Math.floor(f.z / REG))); if (!R || R.state !== 'ready') continue;
     if (f.y === undefined) { const g = H(f.x, f.z), d = dachHoeheAt(f.x, f.z); f.y = d > g + 2 ? d : g; f.hh = f.h > 2 ? f.h : d > g + 2 ? 4 : 7; }                // auf dem Dach: kürzerer Mast

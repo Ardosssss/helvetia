@@ -121,7 +121,7 @@ function bootNeu(px, pz, sicht) {
       anker, nW: 0, nK: 30 + Math.random() * 120, wt: 0, fest: 0, ph: Math.random() * 6, kx: 0, kz: 0, krg: 0, sw: 0 }; B.za = B.a; BOOT.L.push(B); return true; }
   return false; }
 function bootWeg(B) { scene.remove(B.grp); if (B.kw) { scene.remove(B.kw); B.kw.material.dispose(); } }
-function updBoote(dt, px, pz) { if (!started) return; BOOT.t += dt; const tag = bootTag(), soll = Math.round(BOOT_MAX * tag);
+function updBoote(dt, px, pz) { if (!started) return; BOOT.t += dt; const tag = bootTag(), soll = Math.round(BOOT_MAX * tag * (SPAR ? .5 : 1));
   if (BOOT.t > BOOT.nT) { BOOT.nT = BOOT.t + 2; if (BOOT.L.length < soll) bootNeu(px, pz, true); }
   const wind = bootWind(), wfx = Math.sin(wind), wfz = Math.cos(wind);
   BOOT.L = BOOT.L.filter(B => { const d = Math.hypot(B.x - px, B.z - pz); if (d > BOOT_R + 300 || (BOOT.L.length > soll && d > 300) || (B.fest > 5 && d > 250)) { bootWeg(B); return false; }   // weit weg, zu viele, festgefahren

@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Sparbetrieb für langsame Geräte (25.12.2026)
+
+- **Bisher** (`src/e_game.js`): Liegt das mittlere Bild über 120 Bilder hinweg über 34 ms, schaltet das Spiel zuerst die Schatten ab und senkt dann die Pixeldichte schrittweise bis 1.
+- **Neu:** Ist auch das erreicht und das Spiel bleibt langsam, gilt als dritte Stufe der Sparbetrieb (`SPAR`, in `src/a_core.js`). Die Zier-Systeme halbieren ihre Obergrenze:
+  - Segel- und Motorboote, Vogelschwärme, Kuh- und Schafherden, Fahnenmasten, Wasserfälle und Boote an den Stegen (für neu gebaute Zellen);
+  - Gleitschirme, Murmeltiergruppen und Wasservogelgruppen auf 1.
+  - Bestehende Gruppen verschwinden erst, wenn sie ausser Reichweite kommen; Boote schon ab 300 m Abstand.
+- **Prüfung** (Luzern, je ein frischer Lauf mit und ohne Sparbetrieb): Boote 9 → 5, Vogelgruppen 4 → 2, Wasservogelgruppen 4 → 1; Hafenboote 141 in beiden Läufen, weil die Obergrenze je Zelle nicht erreicht war. 0 Fehler.
+- **Prüfung** (`pruefung_desktop_sparbetrieb.json`, `pruefung_handy_sparbetrieb.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,49 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 10,0 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler. Im Software-Renderer geht das Handy-Profil dabei in den Sparbetrieb.
+
+## Livegang 118 (25.12.2026)
+
+- Beide Live-Branches stehen auf 3f12b69. Neu: Fahnenmasten mit Schweizer Fahnen, mit der neuen Repo-Ebene `fahnen/fahnen.json`.
+- Geändert ist der Spielcode (`src/fahnen.js` neu, `src/e_game.js`, `build.sh`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Genf beim Pont du Mont-Blanc:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der neun Repo-Ebenen kamen mit 200, auch `fahnen/fahnen.json`.
+  - 120 Masten, 116 Schweizer Fahnen, 3 Werbefahnen.
+
 ## Fahnenmasten mit Schweizer Fahnen (25.12.2026)
 
 - **Daten:** `pipeline/fahnen.py` liest aus dem lokalen OSM-Auszug alle Punkte mit `man_made=flagpole`. Ergebnis `fahnen/fahnen.json`, 63 kB, 2970 Masten, Lizenz ODbL («© OpenStreetMap-Mitwirkende»). Die Art richtet sich nach `flag:type`, `flag:name` und `country`:

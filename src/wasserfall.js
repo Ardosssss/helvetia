@@ -34,4 +34,4 @@ function updWasserfall(dt, px, pz) { if (!started) return; wfLaden(); if (!WF.da
   if (WF.t > (WF.nT || 0)) { WF.nT = WF.t + 2;
     for (const [f, o] of WF.A) if (Math.hypot(f.x - px, f.z - pz) > WF_R + 300) { scene.remove(o.m); scene.remove(o.sp); o.m.geometry.dispose(); WF.A.delete(f); }
     const nah = WF.daten.filter(f => Math.abs(f.x - px) < WF_R && Math.abs(f.z - pz) < WF_R && !WF.A.has(f)).map(f => [Math.hypot(f.x - px, f.z - pz), f]).filter(q => q[0] < WF_R).sort((a, b) => a[0] - b[0]);
-    for (const [, f] of nah) { if (WF.A.size >= WF_MAX) break; const R = regions.get(RK(Math.floor(f.x / REG), Math.floor(f.z / REG))); if (!R || R.state !== 'ready') continue; WF.A.set(f, wfBau(f)); } } }
+    for (const [, f] of nah) { if (WF.A.size >= (SPAR ? WF_MAX / 2 : WF_MAX)) break; const R = regions.get(RK(Math.floor(f.x / REG), Math.floor(f.z / REG))); if (!R || R.state !== 'ready') continue; WF.A.set(f, wfBau(f)); } } }

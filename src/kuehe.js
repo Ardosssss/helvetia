@@ -44,7 +44,7 @@ function khNeu(px, pz) {
   return false; }
 const _khM = new THREE.Matrix4(), _khQ = new THREE.Quaternion(), _khE = new THREE.Euler(0, 0, 0, 'YXZ'), _khP = new THREE.Vector3(), _khS = new THREE.Vector3();
 function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t += dt;
-  if (KH.t > KH.nT) { KH.nT = KH.t + 2.5; if (KH.H.length < KH_MAX) khNeu(px, pz); }
+  if (KH.t > KH.nT) { KH.nT = KH.t + 2.5; if (KH.H.length < (SPAR ? Math.ceil(KH_MAX / 2) : KH_MAX)) khNeu(px, pz); }
   KH.H = KH.H.filter(h => Math.hypot(h.x - px, h.z - pz) < KH_R + 150);
   const n = KH.M.map(() => 0);
   for (const h of KH.H) { let sx = 0, sz = 0;
@@ -82,7 +82,7 @@ function mtNeu(px, pz) {
   return false; }
 const _mtM = new THREE.Matrix4(), _mtQ = new THREE.Quaternion(), _mtP = new THREE.Vector3(), _mtS = new THREE.Vector3(1, 1, 1), _mtY = new THREE.Vector3(0, 1, 0);
 function updMurmeltiere(dt, px, pz) { if (!started) return; if (!MT.M) { MT.M = [0, 1].map(s => { const m = new THREE.InstancedMesh(mtModell(s), ZUG_MAT, MT_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
-  MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < MT_MAX && H(px, pz) > 1500) mtNeu(px, pz); }
+  MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < (SPAR ? 1 : MT_MAX) && H(px, pz) > 1500) mtNeu(px, pz); }
   MT.G = MT.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 320); const n = [0, 0];
   for (const g of MT.G) { const d = Math.hypot(g.x - px, g.z - pz);
     if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau

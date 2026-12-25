@@ -128,7 +128,7 @@ const BOOT_HAFEN_MAX = coarse ? 90 : 260;
 function fzBoote(e, c, BB) { const P = e.P, hw = e.w / 2;
   if (SCH.daten && SCH.daten.some(r => [[r.P[0], r.P[1]], [r.P[r.n * 2 - 2], r.P[r.n * 2 - 1]]].some(([qx, qz]) => P.some(([x, z]) => Math.hypot(x - qx, z - qz) < 80)))) return;   // Schiffsstation
   for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 4) continue; const ux = (bx - ax) / l, uz = (bz - az) / l;
-    for (let t = 2; t < l - 1; t += 3.4) for (const sg of [-1, 1]) { if (BB.n >= BOOT_HAFEN_MAX) return; const px = ax + ux * t, pz = az + uz * t;
+    for (let t = 2; t < l - 1; t += 3.4) for (const sg of [-1, 1]) { if (BB.n >= (SPAR ? BOOT_HAFEN_MAX / 2 : BOOT_HAFEN_MAX)) return; const px = ax + ux * t, pz = az + uz * t;
       const h = Math.abs(Math.sin(px * 12.9898 + pz * 78.233 + sg * 3.7) * 43758.5453) % 1; if (h > .6) continue;                                  // fester Zufall nach Ort
       const art = h < .3 ? 'segel' : 'motor', T = bootTyp(art, (h * 997 | 0) % BOOT_RUMPF.length, true), nx = -uz * sg, nz = ux * sg, m = hw + .5 + T.L / 2 + .3, cx = px + nx * m, cz = pz + nz * m;
       let ok = true; for (const f of [-T.L / 2 - .3, 0, T.L / 2 + .5]) for (const q of [-T.W / 2, T.W / 2]) if (waterLevel(cx + nx * f + ux * q, cz + nz * f + uz * q) < -1e8) ok = false;

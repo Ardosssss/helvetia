@@ -98,11 +98,11 @@ function fgSpuren(cam) { if (!FG.spur) { const MX = 1400, g = new THREE.BufferGe
 function fgLichter() { if (!FG.lichter) { const mk = (sz, sc) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(400 * 3), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(400 * 3), 3).setUsage(THREE.DynamicDrawUsage));
       const m = new THREE.Points(g, new THREE.PointsMaterial({ size: sz, sizeAttenuation: false, map: SCH_SCHEIN[0].map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); m.frustumCulled = false; m.renderOrder = 3; sc.add(m); return { m, g, n: 0 }; };
     FG.lichter = { kn: mk(7, scene), kf: mk(7, bgScene), gn: mk(18, scene), gf: mk(18, bgScene) }; }
-  const Li = FG.lichter, T = fgTag(), nacht = 1 - T.day * .8, v = _fgV; for (const k in Li) Li[k].n = 0;
+  const Li = FG.lichter, T = fgTag(), nacht = 1 - T.day * .95, v = _fgV; for (const k in Li) Li[k].n = 0;
   const put = (o, p, lx, ly, lz, r, g, b) => { if (o.n >= 400) return; v.set(lx, ly, lz).applyEuler(p.m.rotation).add(p.m.position); o.g.attributes.position.array.set([v.x, v.y, v.z], o.n * 3); o.g.attributes.color.array.set([r, g, b], o.n * 3); o.n++; };
   for (const p of FG.L) { const k = p.nah ? Li.kn : Li.kf, gr = p.nah ? Li.gn : Li.gf, ph = (FG.t + p.ph) % 1, blitz = ph < .05 || (ph > .12 && ph < .17) ? 1 : 0, dreh = (FG.t * 1.1 + p.ph) % 1 < .12 ? 1 : 0;
     put(k, p, 18.05, -.2, -3.2, nacht, .05 * nacht, .03 * nacht); put(k, p, -18.05, -.2, -3.2, .05 * nacht, nacht, .1 * nacht);                                   // links rot, rechts grün
-    if (blitz) { put(k, p, 18.05, -.2, -3.5, 1, 1, 1); put(k, p, -18.05, -.2, -3.5, 1, 1, 1); put(k, p, 0, .9, -18.9, 1, 1, 1); }                                        // Blitzlichter
-    if (dreh) { put(k, p, 0, 2.05, -2, 1, .12, .06); put(k, p, 0, -2.05, 2, 1, .12, .06); }                                                                              // Drehlicht oben und unten
+    const bl = p.nah ? 1 : .3 + .7 * nacht; if (blitz) { put(k, p, 18.05, -.2, -3.5, bl, bl, bl); put(k, p, -18.05, -.2, -3.5, bl, bl, bl); put(k, p, 0, .9, -18.9, bl, bl, bl); }   // Blitzlichter, weit weg am Tag schwach
+    if (dreh) { put(k, p, 0, 2.05, -2, bl, .12 * bl, .06 * bl); put(k, p, 0, -2.05, 2, bl, .12 * bl, .06 * bl); }                                                                              // Drehlicht oben und unten
     if (p.art !== 0 && p.y - p.platz.ele < 3000) { const s = .55 + .45 * nacht; put(gr, p, 3, -1.15, 4.95, s, s * .97, s * .9); put(gr, p, -3, -1.15, 4.95, s, s * .97, s * .9); } }   // Landescheinwerfer an der Flügelvorderkante
   for (const k in Li) { const o = Li[k]; o.g.setDrawRange(0, o.n); o.g.attributes.position.needsUpdate = o.g.attributes.color.needsUpdate = true; } }

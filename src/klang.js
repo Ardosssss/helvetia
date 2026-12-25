@@ -361,6 +361,8 @@ function klVoegel() {                                  // Rufe der sichtbaren Vo
   const t = ac.currentTime;
   for (const e of MT.pfiff.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 300) continue; const k = klKette(e[0], e[1], .5, 35), f = (2700 + Math.random() * 400); let u = t + .05;   // Murmeltier pfeift beim Flüchten (src/kuehe.js)
     for (let i = 0; i < 2 + Math.random() * 3; i++) { klTon(k.inp, u, [f * 1.08, f], .16, .55); klTon(k.inp, u, [f * 2.1, f * 2], .16, .05); u += .45 + Math.random() * .3; } setTimeout(() => klWeg(k), (u - t + 1) * 1000); }
+  for (const e of WD.ruf.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 300) continue; const k = klKette(e[0], e[1], .7, 40); let u = t + .1;   // Reh schreckt (src/wild.js): rauer, tiefer Bellruf, 2 bis 4 Mal
+    for (let i = 0; i < 2 + Math.random() * 3 | 0; i++) { klRauschTon(k.inp, u, .28, 900, 2.2, .5, 600, 70); klTon(k.inp, u, [420, 300], .26, .18, 'sawtooth'); u += .9 + Math.random() * .8; } setTimeout(() => klWeg(k), (u - t + 1) * 1000); }
   for (const g of VG.G) { if (Math.hypot(g.x - KL.lx, g.z - KL.lz) > 350) continue; if (g.kn === undefined) g.kn = t + Math.random() * 4; if (t < g.kn) continue;
     const b = g.B[Math.random() * g.B.length | 0], k = klKette(b.x, b.z, g.hg, g.art === 'milan' ? 45 : 30), p = .92 + Math.random() * .16; let u = t + .05;
     if (g.art === 'dohle') { const n = 1 + Math.random() * 3 | 0; for (let i = 0; i < n; i++) { const f = (3200 + Math.random() * 900) * p, d = .25 + Math.random() * .2; klTriller(k.inp, u, f * .9, f * 1.15, d, 38 + Math.random() * 12, .4, f * .06, 'sine'); u += d + .15 + Math.random() * .3; } g.kn = u + 1.5 + Math.random() * 5; }   // Alpendohle: hoher Triller

@@ -1230,6 +1230,34 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wildtiere: Rehe am Waldrand, Gämsen und Steinböcke (25.12.2026)
+
+- **Grundlage:** genähert, nicht nach Beobachtungsdaten. Ob ein Ort passt, entscheiden Luftbildfarbe, Höhe und Hangneigung (`src/wild.js`).
+- **Rehe:**
+  - In der Morgen- und Abenddämmerung (5.30–9.30 und 16.30–21.30 Uhr) 1 bis 3 Tiere auf Wiesen unter 1700 m.
+  - Dort muss das Luftbild grün sein wie bei den Kühen, und in einer von acht Richtungen muss bis 45 m Wald liegen (sehr dunkles Grün).
+  - Nicht in Orten und mindestens 15 m von Strassen entfernt. Sommerfell rotbraun mit weissem Spiegel, Widerrist 0,75 m.
+- **Gämsen:** Gruppen von 3 bis 8 Tieren (manchmal einzeln) zwischen 1500 und 2800 m an steilen Hängen (etwa 25 bis 55 Grad), auf Alpweide oder Fels, ohne Schnee. Braun mit dunklem Aalstrich, weisses Gesicht mit schwarzen Streifen, kurze Krucken.
+- **Steinböcke:** Gruppen von 2 bis 6 Tieren zwischen 1900 und 3100 m im Fels und auf steinigem Rasen (graues bis graugrünes Luftbild). Graubraun mit hellem Bauch und Bart, lange, nach hinten gebogene Hörner.
+- **Verhalten:**
+  - Die Tiere äsen oder stehen und sichern; am Hang sind sie höchstens 17° geneigt.
+  - Kommt die Figur zu nahe (Reh 70 m, Gämse 90 m, Steinbock 35 m), fliehen sie von ihr weg. Rehe springen dabei und geben einen rauen Schreckruf ab (`src/klang.js`).
+  - Nach 7 s sind sie verschwunden, und die Stelle bleibt 4 Minuten leer.
+- **Menge:** höchstens 2 Gruppen je Art (Handy und Sparbetrieb 1), 60 bis 320 m von der Figur, nicht im Blickfeld auftauchend. 6 Draw-Calls.
+- **Dazu:** Die Blitz- und Drehlichter weit entfernter Flugzeuge sind am Tag schwächer, die Positionslichter am Tag fast unsichtbar.
+- **Prüfung:**
+  - Ländliches Gebiet bei Beromünster um 7 Uhr: 2 Rehgruppen am Waldrand; die Flucht mit Schreckruf funktioniert.
+  - Jochpass (2150 m) um 11 Uhr: 2 Gämsen- und 2 Steinbockgruppen.
+  - Trübsee: eine einzelne Gämse.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_wild.json`):
+  - Desktop: 2/2 Ziele, 1,45 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,94 m, 9/9 Wände, 10,8 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:**
+  - Die Verbreitung ist nicht nach Wildtierdaten: Steinböcke gibt es in Wirklichkeit nur in bestimmten Kolonien.
+  - Keine Bewegung der Beine; kein Winterfell.
+
 ## Livegang 126 (25.12.2026)
 
 - **Stand:** Commit 87322f1 (Verkehrsflugzeuge) auf allen vier Zweigen.

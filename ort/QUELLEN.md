@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Rufe der sichtbaren Vögel (25.12.2026)
+
+- **Neu** (`src/klang.js`, `klVoegel`): Die sichtbaren Vogelgruppen rufen an ihrer eigenen Position, bis 350 m. Alles genähert.
+  - Krähenschwärme krächzen alle 3 bis 12 s, 2 bis 4 Rufe (die bisherige Krähenstimme).
+  - Möwen rufen alle 2 bis 6 s 1 bis 4 kurze, abfallende «kjau».
+  - Rotmilane pfeifen alle 12 bis 37 s gedehnt, mit drei kurzen Nachrufen.
+- Die übrigen Vogelstimmen (unsichtbare Singvögel an festen Orten) bleiben wie bisher.
+- **Prüfung** mit Ton (Luzern, 64 s): Bei allen Gruppen innerhalb 350 m rückt der nächste Rufzeitpunkt laufend vor; eine Möwengruppe auf 369 m blieb still. Pegel am Umgebungsbus vorhanden; 0 Fehler, keine Klang-Warnungen.
+- **Prüfung** (`pruefung_desktop_vogelrufe.json`, `pruefung_handy_vogelrufe.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,49 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,96 m, 9,6 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 113 (25.12.2026)
+
+- Beide Live-Branches stehen auf ca23bcb. Neu: Vögel in der Luft (Möwen, Krähen, Rotmilane).
+- Geändert ist nur der Spielcode (`src/voegel.js` neu, `src/e_game.js`, `build.sh`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Nach 120 s Spielzeit: 3 Möwenschwärme (10, 12 und 10 Tiere) und 1 Krähenschwarm (7).
+
 ## Vögel in der Luft (25.12.2026)
 
 - **Neu** (`src/voegel.js`): Tagsüber (6 bis 21 Uhr) fliegen in der Nähe der Figur Vögel. Sie folgen keinen Daten.
@@ -1244,7 +1264,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
   - Luzern: 4 Möwenschwärme (9 bis 12 Tiere), 16 bis 60 m über dem Wasser.
   - Emmental: 3 Krähenschwärme und 1 Rotmilan, 12 bis 87 m über Grund.
   - Bilder: Möwen über dem Luzerner Ufer, Krähen über dem Emmental. 0 Fehler.
-- **Grenzen:** kein eigener Vogelruf zu den Schwärmen (die Vogelstimmen bleiben wie bisher), keine Vögel am Boden.
+- **Grenzen:** keine Vögel am Boden. Die Rufe der Schwärme kamen im nächsten Schritt dazu.
 - **Prüfung** (`pruefung_desktop_voegel.json`, `pruefung_handy_voegel.json`):
   - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
   - Handy: Fahrt 2 von 2, Abweichung 1,31 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.

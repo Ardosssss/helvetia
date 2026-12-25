@@ -343,6 +343,14 @@ function klAutos(dt) {
 /* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,
    Fahrmotor als steigender Umrichterton, Bremsquietschen beim Anhalten; Signalhorn (zwei Töne), wenn die Figur am Gleis vor dem Zug steht.
    Bahnübergänge: Glockenschlag zweimal je Sekunde, solange das Blinklicht an ist. Alles genähert. */
+function klVoegel() {                                  // Rufe der sichtbaren Vogelgruppen (src/voegel.js) bis 350 m: Krähen krächzen, Möwen rufen «kjau», Milane pfeifen (genähert)
+  const t = ac.currentTime;
+  for (const g of VG.G) { if (Math.hypot(g.x - KL.lx, g.z - KL.lz) > 350) continue; if (g.kn === undefined) g.kn = t + Math.random() * 4; if (t < g.kn) continue;
+    const b = g.B[Math.random() * g.B.length | 0], k = klKette(b.x, b.z, g.hg, g.art === 'milan' ? 45 : 30), p = .92 + Math.random() * .16; let u = t + .05;
+    if (g.art === 'kraehe') { const n = 2 + Math.random() * 3 | 0; for (let i = 0; i < n; i++) { klKrah(k.inp, u, p); u += .42 + Math.random() * .25; } g.kn = u + 3 + Math.random() * 9; }
+    else if (g.art === 'moewe') { const n = 1 + Math.random() * 4 | 0; for (let i = 0; i < n; i++) { const dd = .22 + Math.random() * .12; klTon(k.inp, u, [1500 * p, 2100 * p, 1250 * p], dd, .12, 'sawtooth'); klTon(k.inp, u, [1500 * p, 2100 * p, 1250 * p], dd, .3, 'sine'); u += dd + .1 + Math.random() * .15; } g.kn = u + 2 + Math.random() * 6; }
+    else { klTon(k.inp, u, [2700 * p, 3100 * p, 2300 * p], .8, .3, 'sine', [7, 50]); u += .9; for (let i = 0; i < 3; i++) { klTon(k.inp, u, [2900 * p, 2500 * p], .14, .22, 'sine'); u += .2; } g.kn = u + 12 + Math.random() * 25; }
+    setTimeout(() => klWeg(k), (u - t + 1.5) * 1000); } }
 function klBoot() {                                    // Aussenbordmotor des nächsten fahrenden Motorboots (src/schiffe.js) bis 300 m: Zweitakt-Summen nach Tempo (genähert)
   const t = ac.currentTime; let best = null, bd = 300; for (const B of BOOT.L) if (B.art === 'motor' && B.v > .5) { const d = Math.hypot(B.x - KL.lx, B.z - KL.lz); if (d < bd) { bd = d; best = B; } }
   let A = KL.boot; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .3); if (!A.aus) A.aus = t + 1.5; else if (t > A.aus) { A.o.stop(); A.n.stop(); klWeg(A.k); KL.boot = null; } } return; }
@@ -416,5 +424,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel();
 }

@@ -1230,6 +1230,23 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kursschiffe und Fähren auf den Seen (25.12.2026)
+
+- **Daten:** `pipeline/faehren.py` liest aus dem lokalen OSM-Auszug `data/ch.osm.pbf` (Auszug vom 21.11.2026) alle Wege mit `route=ferry`. Ergebnis `schiffe/faehren.json`:
+  - 474 Linien mit zusammen 1585 km, 87 kB; Punkte in Dezimetern, ausgedünnt mit Douglas-Peucker 3 m.
+  - Art: Autofähre, wenn `motor_vehicle` oder `motorcar` = `yes`/`designated` (4 Linien), sonst Kursschiff.
+  - Lizenz ODbL («© OpenStreetMap-Mitwirkende»).
+- **Neu** (`src/schiffe.js`): Auf Linien ab 300 m Länge fahren Schiffe in der Nähe der Figur.
+  - **Anzahl:** höchstens 3 (Handy 2), bis 2 km (Handy 1,3 km). Neue Schiffe erscheinen 250 m bis 1,8 km entfernt, nur auf Wasser und mindestens 300 m von anderen Schiffen.
+  - **Fahrt:** Kursschiff 6,7 m/s (24 km/h), Autofähre 5 m/s. Vor dem Steg bremsen sie ab, legen 40 bis 90 s an und fahren dann zurück. Leichtes Schaukeln; Höhe ist der Seespiegel aus der Wassermaske.
+  - **Modell:** Kursschiff 48 m mit zwei Decks, Autofähre 50 m mit offenem Autodeck. Dunkler Rumpf, weisser Aufbau mit roter Linie, Fensterbänder, Kamin, Mast und Schweizer Fahne. Nachts leuchten die Fenster, dazu Positionslichter (rot backbord, grün steuerbord, weiss am Mast). Genähert, nicht nach einzelnen Schiffen.
+- **Prüfung beschleunigt** (Luzern, 300 s Spielzeit): 419 nutzbare Linien; 3 Kursschiffe auf dem Vierwaldstättersee (Seespiegel 433,6 m), 3 Halte am Steg. 0 Fehler.
+- **Sichtprüfung:** Luzern bei Tag und bei Nacht aus 45 m (Figur schwimmt).
+- **Grenzen:** keine Fahrpläne, keine Kollision mit der Figur, keine Bugwelle. Die Schiffe folgen der OSM-Linie, auch wo diese über einen Uferstreifen der Wassermaske führt.
+- **Prüfung** (`pruefung_desktop_schiffe.json`, `pruefung_handy_schiffe.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,96 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,95 m, 8,8 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 101 (25.12.2026)
 
 - Beide Live-Branches stehen auf 6095a85. Neu: Auf den Bahnsteigen stehen Wartende, die beim Halt eines Zuges einsteigen.

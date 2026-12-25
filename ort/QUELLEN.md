@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 121 (25.12.2026)
+
+- Beide Live-Branches stehen auf f01ef2a. Neu: Wegweiser für Wanderwege und Velorouten, mit der neuen Repo-Ebene `wegweiser/` (772 Dateien).
+- Geändert sind der Spielcode (`src/wegweiser.js` neu, `src/e_game.js`, `build.sh`, gebaut in `index.html`) und die neue Ebene. Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Beromünster und im Emmental:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der zehn Repo-Ebenen kamen mit 200, auch die 4 Wegweiser-Regionsdateien.
+  - Beromünster: 4 Pfosten mit 12 gelben Schildern; Emmental: 4 Pfosten mit 9.
+
 ## Wegweiser für Wanderwege und Velorouten (25.12.2026)
 
 - **Daten:** `pipeline/wegweiser.py` liest aus dem lokalen OSM-Auszug alle Punkte mit `information=guidepost`. Ergebnis je Region (8 km) `wegweiser/{ix}_{iz}.json`, zusammen 665 kB, Lizenz ODbL («© OpenStreetMap-Mitwirkende»):

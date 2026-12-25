@@ -1231,6 +1231,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 139 (25.12.2026)
+
+- **Stand:** Commit 1b1cbb3 (Mondlicht) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Bei Beromünster um 23 Uhr ist der Mond zu 95 % beleuchtet und 43,8° hoch. Das Nachtlicht hat Stärke 0,73 und kommt aus 43,8° Höhe, wie lokal. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Mondlicht (25.12.2026)
 
 - **Was:** Nachts kommt das gerichtete Licht der Szene jetzt aus der Richtung des wirklichen Mondes (`src/himmel.js`, Lage wie dort gerechnet). Bisher kam es aus einer festen Richtung mit fester Stärke 0,55.

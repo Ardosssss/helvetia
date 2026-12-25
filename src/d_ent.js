@@ -14,11 +14,12 @@ const SPECIAL = [
   [{ id: 's2a', name: 'Spezial 2 · Sport', base: 'sport', paint: 0xb3261e, stripe: 0xf2f2f0, boost: 1.18 }, { id: 's2b', name: 'Spezial 2 · Limousine', base: 'sedan', paint: 0xf2f2f0, stripe: 0x15171a, boost: 1.2 }]
 ];
 const geoCache = new Map();
+const VL = {};                                                                // Lage der Lampen je Fahrzeugart [Höhe, halbe Länge, seitlich] (aus vehGeo)
 function vehGeo(kind, paint, stripe) {
   const key = kind + paint + (stripe || ''); if (geoCache.has(key)) return geoCache.get(key);
   const P = [], gl = 0x1a2733, dk = 0x1c1e21, B = (...a) => P.push(box(...a));
   const wheels = (r, w, x, zf, zr, rr = r) => { for (const sx of [-1, 1]) { P.push([new THREE.CylinderGeometry(r, r, w, 12), 0x121315, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr, rr, w * (rr > r ? 1.5 : 1), 12), 0x121315, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(r * .55, r * .55, w + .02, 8), 0x9aa0a6, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr * .55, rr * .55, w * (rr > r ? 1.5 : 1) + .02, 8), 0x9aa0a6, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)]); } };
-  const lights = (y, z, x = .62) => { B(.42, .15, .08, -x, y, z, 0xfff3c4); B(.42, .15, .08, x, y, z, 0xfff3c4); B(.42, .13, .08, -x, y + .03, -z, 0xc81e1e); B(.42, .13, .08, x, y + .03, -z, 0xc81e1e); };
+  const lights = (y, z, x = .62) => { VL[kind] = [y, z, x]; B(.42, .15, .08, -x, y, z, 0xfff3c4); B(.42, .15, .08, x, y, z, 0xfff3c4); B(.42, .13, .08, -x, y + .03, -z, 0xc81e1e); B(.42, .13, .08, x, y + .03, -z, 0xc81e1e); };
   // Karosserie aus der Seitenansicht (Profil z, y über die Breite extrudiert, Kanten gerundet): Unterbau in Wagenfarbe, Fensterband, Dach, B-Säule
   const K = (pts, w, col, bev = .06) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([z, y]) => new THREE.Vector2(z, y))), { depth: Math.max(.02, w - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 3 }); g.translate(0, 0, -(w - 2 * bev) / 2); g.rotateY(-Math.PI / 2); g.computeVertexNormals(); P.push([g, col]); };
   if (kind === 'sedan') { K([[-2.2, .34], [2.18, .34], [2.26, .55], [2.18, .8], [1.15, .93], [-1.45, .97], [-2.18, .91], [-2.27, .6]], 1.8, paint); K([[1.12, .93], [.42, 1.36], [-.8, 1.36], [-1.43, .97]], 1.6, gl, .04); K([[.45, 1.34], [.38, 1.42], [-.78, 1.42], [-.84, 1.34]], 1.64, paint, .03);
@@ -358,3 +359,22 @@ function updPeds(dt, px, pz, pv) {
     p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
   }
 }
+
+/* ============================================================ Fahrzeuglichter bei Nacht: Scheinwerfer, Schlusslichter und Lichtkegel auf der Fahrbahn
+   für den Strassenverkehr und die Fahrzeuge bis 250 m um die Figur; sichtbar, sobald es dämmert (Helligkeit wie die übrigen Nachtlichter). Kegel 4,5 m breit, 16 m lang (genähert). */
+let FZL = null; const _flM = new THREE.Matrix4(), _flT = new THREE.Matrix4(), _flK = new THREE.Matrix4().compose(new THREE.Vector3(0, 0, 0), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), new THREE.Vector3(4.5, 16, 1));
+function updFzLicht(px, pz) { const n = nightMats.length ? nightMats[0].emissiveIntensity / .95 : 0;
+  if (!FZL) { if (n < .2) return; const lg = new THREE.BoxGeometry(.4, .14, .03), tex = canvasTex(32, 128, (g, w, h) => { const im = g.createImageData(w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = 1 - y / (h - 1), u = Math.abs(x / (w - 1) - .5) * 2, br = .25 + .75 * v, e = clamp((br - u) / .25, 0, 1), a = Math.pow(1 - v, 1.4) * e * (v < .04 ? v / .04 : 1), o = (y * w + x) * 4;
+        im.data[o] = 255; im.data[o + 1] = 244; im.data[o + 2] = 214; im.data[o + 3] = a * 255; } g.putImageData(im, 0, 0); });
+    FZL = { w: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#fff6d8' }), 240), r: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#ff2414' }), 240),
+      k: new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).translate(0, -.5, 0), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 120) };
+    for (const m of Object.values(FZL)) { m.frustumCulled = false; m.count = 0; scene.add(m); } }
+  if (n < .2) { for (const m of Object.values(FZL)) m.visible = false; return; }
+  let nw = 0, nr = 0, nk = 0; FZL.k.material.opacity = .55 * Math.min(1, n);
+  const setze = (m, kind) => { const L = VL[kind]; if (!L || nk >= 120) return; const [y, z, x] = L;
+    for (const sx of [-x, x]) { _flT.makeTranslation(sx, y, z + .045); FZL.w.setMatrixAt(nw++, _flM.multiplyMatrices(m, _flT)); _flT.makeTranslation(sx, y + .03, -z - .045); FZL.r.setMatrixAt(nr++, _flM.multiplyMatrices(m, _flT)); }
+    _flT.makeTranslation(0, .07, z + .3).multiply(_flK); FZL.k.setMatrixAt(nk++, _flM.multiplyMatrices(m, _flT)); };   // Kegel liegt flach und reicht nach vorne
+  for (const t of traffic) { if (!t.live || !t.m.visible || Math.abs(t.x - px) > 250 || Math.abs(t.z - pz) > 250) continue; t.m.updateMatrix(); setze(t.m.matrix, t.kind); }
+  for (const v of vehicles) { if (!v.driver || !v.g.visible || (v.t.heli) || Math.abs(v.x - px) > 250 || Math.abs(v.z - pz) > 250) continue; v.g.updateMatrix(); setze(v.g.matrix, v.kind); }
+  for (const [m, c] of [[FZL.w, nw], [FZL.r, nr], [FZL.k, nk]]) { m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = true; } }

@@ -1230,6 +1230,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fahrzeuglichter bei Nacht (25.12.2026)
+
+- **Neu** (`src/d_ent.js`): Sobald es dämmert, haben die Autos und Busse des Strassenverkehrs und die gefahrenen Fahrzeuge bis 250 m um die Figur Licht:
+  - zwei Scheinwerfer und zwei Schlusslichter an den Lampen des Modells;
+  - einen Lichtkegel auf der Fahrbahn vor dem Fahrzeug, 4,5 m breit und 16 m lang, nach vorne auslaufend.
+  - Die Helligkeit folgt den übrigen Nachtlichtern (Fenster, Strassenlampen). Parkierte Fahrzeuge ohne Fahrer bleiben dunkel. Masse genähert.
+- **Sichtprüfung** (22.18 Uhr):
+  - Sursee, Centralstrasse: Lichtkegel eines Autos auf der Strasse.
+  - Zürich, Zeugwartgasse: Bus von der Seite.
+- **Grenzen:** Die Lichtkegel beleuchten keine Fassaden und andere Fahrzeuge (nur eine helle Fläche auf der Fahrbahn). Bremslichter fehlen.
+- **Prüfung** (`pruefung_desktop_autolicht.json`, `pruefung_handy_autolicht.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,45 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,97 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 94 (25.12.2026)
 
 - Beide Live-Branches stehen auf c87c1b6. Neu: Busse halten an Haltestellen; Postautos auf dem Land, Stadtbusse in der Stadtfarbe.

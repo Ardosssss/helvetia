@@ -1230,6 +1230,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 112 (25.12.2026)
+
+- Beide Live-Branches stehen auf 2ba3e24. Neu: Gleitschirmflieger über den Bergen.
+- Geändert ist nur der Spielcode (`src/flieger.js` neu, `src/e_game.js`, `build.sh`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test bei Engelberg:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 150 s Spielzeit: 4 Gleitschirme, 191 bis 308 m über Grund.
+- **Nachtprobe der Fahrzeuglichter** nach der Verschiebung an die Karosseriekante (Sursee, 22 Uhr): Scheinwerfer von vorn, rote Rücklichter von hinten und der Lichtkegel auf der Strasse sind zu sehen. 0 Fehler.
+
 ## Gleitschirmflieger über den Bergen (25.12.2026)
 
 - **Neu** (`src/flieger.js`): Tagsüber von 10 bis 17 Uhr kreisen bis zu 4 Gleitschirme (Handy 2) im Umkreis von 2,2 km (Handy 1,5 km). Sie folgen keinen Daten.

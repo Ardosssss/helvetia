@@ -11,11 +11,11 @@ Netze: kuh_steht, kuh_grast (fein, Desktop) und kuh_steht_grob, kuh_grast_grob (
 Masse wie die bisherige Kuh in src/kuehe.js: Rumpf bis 1,35 m hoch, Kopf vorn (+z). Spielachsen: y oben, +z vorn, +x links.
 Aufruf: python3 kuh.py (Python mit dem Modul bpy) oder blender -b -P kuh.py
 """
-import bpy, bmesh, math, os, sys
+import bpy, math, os, sys
 from mathutils import Vector, kdtree
 
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
-from bau import B, S, Bau, remesh                                        # gemeinsame Bauwerkzeuge (bau.py)
+from bau import Bau, remesh, rahmen as kopfrahmen, lokal_zu_welt, welt_zu_lokal, tier_zubehoer, bereiche_setzen, statisch_exportieren   # gemeinsame Bauwerkzeuge (bau.py)
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'kuh.glb')
 FEIN, GROB = 1500, 650                                                   # Zieldreiecke des Körpers
@@ -26,18 +26,7 @@ HALTUNG = {                                                              # Genic
     'grast': ((0, .62, 1.17), (0, -1, .2), [(0, 1.08, .52, .13, .19), (0, .95, .8, .125, .17), (0, .73, 1.08, .11, .14)])}
 
 
-def rahmen(haltung):
-    P, F, _ = HALTUNG[haltung]; P = Vector(P); F = Vector(F).normalized(); X = Vector((1, 0, 0)); U = F.cross(X).normalized()
-    if U.y < 0: U = -U
-    return P, X, U, F
-
-
-def lokal_zu_welt(q, fr):
-    P, X, U, F = fr; return P + X * q[0] + U * q[1] + F * q[2]
-
-
-def welt_zu_lokal(p, fr):
-    P, X, U, F = fr; d = Vector(p) - P; return (d.dot(X), d.dot(U), d.dot(F))
+def rahmen(haltung): return kopfrahmen(*HALTUNG[haltung][:2])
 
 
 def fleck(p):
@@ -90,40 +79,17 @@ def koerper(haltung):
     return K, fr
 
 
-def zubehoer(me, fr, haltung):
-    """Augen, Riemen und Glocke als eigene Teile (nicht verschmolzen, scharfe Farbgrenzen)."""
-    bm = bmesh.new(); bm.from_mesh(me); teile = {}
-    def dazu(T, marke):
-        m2 = bpy.data.meshes.new('t'); T.bm.to_mesh(m2); T.bm.free(); n0 = len(bm.faces); bm.from_mesh(m2); bpy.data.meshes.remove(m2); bm.faces.ensure_lookup_table()
-        for f in bm.faces[n0:]: teile[f.index] = marke
-    for s in (-1, 1):
-        T = Bau(); T.tf = lambda q: lokal_zu_welt(q, fr); T.ellipsoid((.104 * s, -.005, .13), (.016, .018, .02), AUGE, n=8); dazu(T, AUGE)
-    hals = HALTUNG[haltung][2]; a, b = Vector(hals[1][:3]), Vector(hals[2][:3]); c = a + (b - a) * .35; t = (b - a).normalized()
-    X = Vector((1, 0, 0)); U = t.cross(X).normalized(); r1, r2 = .14, .195                                                                # Riemen um den Hals
-    ring = [(c.x + X.x * r1 * math.cos(w) + U.x * r2 * math.sin(w), c.y + X.y * r1 * math.cos(w) + U.y * r2 * math.sin(w), c.z + X.z * r1 * math.cos(w) + U.z * r2 * math.sin(w), .02, .012)
-            for w in [2 * math.pi * k / 16 for k in range(17)]]
-    T = Bau(); T.roehre(ring, RIEMEN, n=4, schritte=1, quer=tuple(t), kappe=(0, 0)); dazu(T, RIEMEN)
-    unten = c - U * r2 if (c - U * r2).y < (c + U * r2).y else c + U * r2                                                                 # tiefster Punkt des Riemens
-    T = Bau(); T.roehre([(unten.x, unten.y + .005, unten.z, .03, .03), (unten.x, unten.y - .05, unten.z, .045, .045), (unten.x, unten.y - .12, unten.z, .065, .06)], GLOCKE, n=10, schritte=2); dazu(T, GLOCKE)
-    bm.to_mesh(me); bm.free(); return teile
-
-
 def kuh(name, haltung, ziel):
     K, fr = koerper(haltung); baum = kdtree.KDTree(len(K.punkte))
     for i, p in enumerate(K.punkte): baum.insert(p, i)
     baum.balance()
     marke = lambda p: bereich(K.marken[baum.find(p)[1]], p, fr)
     roh = K.objekt(name + '_roh'); me = remesh(roh, ziel, marke, .5); bpy.data.objects.remove(roh)
-    zus = zubehoer(me, fr, haltung)
+    hals = HALTUNG[haltung][2]
+    zus = tier_zubehoer(me, fr, (hals[1][:3], hals[2][:3]), ((.104, -.005, .13), (.016, .018, .02)), (.14, .195), .065, (AUGE, RIEMEN, GLOCKE))   # Augen, Riemen, Glocke
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
     for p in me.polygons: p.use_smooth = True
-    ca = me.color_attributes.new('bereich', 'FLOAT_COLOR', 'CORNER')
-    for p in me.polygons:
-        if p.index in zus: m = zus[p.index]
-        else: c = sum((me.vertices[i].co for i in p.vertices), Vector()) / len(p.vertices); m = marke(Vector(S(c)))
-        col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
-        for li in p.loop_indices: ca.data[li].color = col
-    me.color_attributes.active_color = ca
+    bereiche_setzen(me, marke, zus)
     return o, len(me.polygons)
 
 
@@ -133,8 +99,5 @@ for name, haltung, ziel in (('kuh_steht', 'steht', FEIN), ('kuh_grast', 'grast',
     o, n = kuh(name, haltung, ziel); zahl[name] = n
 mz = lokal_zu_welt((0, -.05, .56), rahmen('grast')); print('Maul grasend bei', tuple(round(v, 3) for v in mz))
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
-bpy.ops.object.select_all(action='DESELECT')
-for n in zahl: bpy.data.objects[n].select_set(True)
-bpy.ops.export_scene.gltf(filepath=ZIEL, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_skins=False, export_animations=False, export_normals=True,
-                          export_tangents=False, export_materials='NONE', export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True)
+statisch_exportieren(ZIEL, zahl)
 print('Dreiecke:', zahl, '| Datei', os.path.getsize(ZIEL), 'Bytes')

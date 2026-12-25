@@ -37,6 +37,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helle Sterne (Lage, Helligkeit, Farbindex) | HYG Database v4.1 (astronexus), `hygdata_v41.csv` von `raw.githubusercontent.com/astronexus/HYG-Database`; Auszug `sterne/sterne.json` (pipeline/sterne.py) | Abruf 25.12.2026 | CC BY-SA 4.0 (Namensnennung, Weitergabe unter gleichen Bedingungen; gilt auch für `sterne/sterne.json`) |
 | Menschenfigur (Form, Skelett, Gewichte, Bereiche) | Eigene Arbeit: `pipeline/blender/mensch.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/mensch.glb`, `modelle/mensch_grob.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. Blender ist nur Werkzeug, seine Ausgaben gehören dem Ersteller. |
 | Kuh (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/kuh.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/kuh.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Schaf (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/schaf.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schaf.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1232,6 +1233,23 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Schafe aus Blender (25.12.2026)
+
+- **Was:** Auch die Schafe sind jetzt in Blender gebaut statt aus Quadern (`pipeline/blender/schaf.py`, eigene Arbeit).
+  - Vlies aus einem Grundkörper und 40 Wollbuckeln, die das Voxel-Remesh zu einer buschigen Oberfläche verschmilzt.
+  - Dünne Beine mit Klauen, Wollschwanz, wolliger Hals.
+  - Kopf mit hängenden Ohren, dunklerem Maul und Augen, Riemen mit kleiner Glocke.
+- **Haltungen:** stehend und grasend (Maul 8 cm über Grund).
+- **Netz:** fein 1370 Dreiecke (Desktop), grob 770 (Handy), Datei `modelle/schaf.glb` 126 kB.
+- **Rassen im Spiel** (`src/kuehe.js`, Farben wie bisher, genähert): weisses Alpenschaf und schwarzbraunes Bergschaf. Weiterhin ein InstancedMesh je Rasse und Haltung.
+- **Code:** Kuh und Schaf teilen im Spiel den Lader (`tierLaden`) und den Farbbau je Bereich (`tierGeo`). In Blender teilen sie Kopfrahmen, Zubehör, Bereichsfarben und Export (`bau.py`).
+- **Prüfung:**
+  - Herde bei Beromünster im Test auf Schafe umgestellt: weisse und braune Schafe, stehend und grasend.
+  - Kühe nach der Umstellung von `kuh.py` unverändert (gleiche Dreiecke und Dateigrösse).
+  - Bild geprüft. 0 Fehler.
+- **Regression** (TAG schaf): Desktop 2/2 Ziele, 9/9 Wände, 2,5 Bilder/s; Handy 2/2, 9/9, 9,4 Bilder/s. 0 Fehler.
+  - Die Desktop-Bildrate ist mit Mensch-, Kuh- und Schafmodellen wieder bei den früheren 2,5. Das bestätigt, dass die tieferen Werte der Läufe mensch3 und kuh am Testrechner lagen.
 
 ## Livegang 142 (25.12.2026)
 

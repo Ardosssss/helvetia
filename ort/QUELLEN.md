@@ -35,6 +35,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 | Helle Sterne (Lage, Helligkeit, Farbindex) | HYG Database v4.1 (astronexus), `hygdata_v41.csv` von `raw.githubusercontent.com/astronexus/HYG-Database`; Auszug `sterne/sterne.json` (pipeline/sterne.py) | Abruf 25.12.2026 | CC BY-SA 4.0 (Namensnennung, Weitergabe unter gleichen Bedingungen; gilt auch für `sterne/sterne.json`) |
+| Menschenfigur (Form, Skelett, Gewichte, Bereiche) | Eigene Arbeit: `pipeline/blender/mensch.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/mensch.glb`, `modelle/mensch_grob.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. Blender ist nur Werkzeug, seine Ausgaben gehören dem Ersteller. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1230,6 +1231,37 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Menschenfigur aus Blender (25.12.2026)
+
+- **Was:** Alle Menschen, die das Spiel mit `makeHuman` baut, sind jetzt ein durchgehender, weich verformter Körper mit Skelett statt neun Einzelteilen. Das betrifft die Spielfiguren, Fussgänger, Sitzende auf Bänken, Kinder, Wartende, Gäste auf Terrassen, Fussball und Tennis.
+  - Alte Figur: Kapseln und Kugeln je Glied, sichtbare Fugen, grosser Kopf.
+  - Neue Figur: verschmolzene Haut mit Schultern, Ellbogen, Knien und Hüfte, die sich beim Bewegen weich verformen. Kopf mit Augenweiss und Iris, Brauen, Nase, Lippen und Ohren. Wirklichkeitsnähere Proportionen: schmalere Schultern (rund 50 cm), längere Arme, kleinerer Kopf.
+- **Bau** (`pipeline/blender/mensch.py`, eigene Arbeit, Blender ohne Oberfläche):
+  - Körperteile als anatomisch geformte Röhren (Rumpf, Arme, Hände mit Daumen, Beine mit Knie und Wade, Schuhe mit Sohle, Hals) und Ellipsoide (Schädel, Kiefer, Nase, Ohren, Haare).
+  - Voxel-Remesh (5,5 mm) verschmilzt sie zu einer geschlossenen Haut, danach Glätten und Reduzieren. An Farbgrenzen bleibt das Netz feiner.
+  - Drei Detailstufen, je mit kurzen und langen Haaren: fein 4000 Dreiecke, grob 1900, fern 600 (ohne Gesichtsteile).
+  - Skelett mit den bisherigen Gelenken (Hüfte, Ober- und Unterarme, Ober- und Unterschenkel), Gewichte automatisch (Blender «Bone Heat»), geschärft.
+  - Gebaut und gebunden mit 12° abgespreizten Armen, damit Arme und Rumpf nicht verschmelzen.
+  - Bereiche je Fläche: Haut, Haare, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen. Die Grenzen folgen Regeln: Taille, Ellbogen, Handgelenk, Schuhrand, Kragen, Haaransatz.
+  - Export als glb: `modelle/mensch.glb` (364 kB, fein) und `modelle/mensch_grob.glb` (231 kB, grob und fern). Das Handy lädt nur die grobe Datei.
+- **Im Spiel** (`src/mensch.js`):
+  - Eigener kleiner glb-Leser, da das Spiel three.js ohne Zusatzlader einbindet.
+  - Jede Figur teilt Lage, Normalen, Gewichte und Dreiecke und hat nur eigene Farben und ein eigenes Skelett.
+  - `animHuman` bewegt die Gelenke unverändert: Gehen, Rennen, Sitzen, Klettern, Schwimmen, Schlagen.
+  - Detailstufe nach Abstand zur Kamera: fein bis 15 m, grob bis 45 m, dann fern. Auf dem Handy grob bis 25 m, dann fern. Schatten werfen nur Figuren bis 40 m.
+  - Eigenes Material und eigenes Schattenmaterial: Der Renderer muss so nicht bei jedem Wechsel zwischen verformten und starren Körpern das Shaderprogramm neu wählen.
+  - Fehlt die Datei, baut das Spiel die alte Figur.
+- **Prüfung:**
+  - Sieben Haltungen nebeneinander (Stehen, Gehen, Rennen, Klettern, Sitzen, Schlag, Kraulen): Körper bleibt geschlossen, keine Risse an Schultern und Hüfte.
+  - Zeichenaufrufe in derselben Szene bei Beromünster: 533 statt 674 (−21 %), Dreiecke 461 000 statt 472 000.
+  - Bildvergleich vorher und nachher geprüft. 0 Fehler.
+  - Bildzeit in der ruhenden Szene: neue Figur 374,6 ms, alte Figur 373,7 ms. Ohne die Figuren 372 bzw. 367 ms, die Figuren kosten also kaum Zeit.
+- **Regression** (TAG mensch3):
+  - Desktop: 2/2 Ziele, Abweichung 1,4 m, 9/9 Wände, 503 Zeichenaufrufe, 1,8 Bilder/s.
+  - Handy: 2/2 Ziele, 0,92 m, 9/9 Wände, 150 Zeichenaufrufe, 9,3 Bilder/s.
+  - 0 Fehler.
+  - Die Desktop-Bildrate liegt unter früheren Läufen (2,5 bis 2,7). Derselbe Lauf mit der alten Figur ergab zur selben Zeit ebenfalls 1,8 Bilder/s (Bildzeit 550 ms, 600 Zeichenaufrufe). Der Testrechner war langsamer, an der Figur liegt es nicht.
 
 ## Livegang 140 (25.12.2026)
 

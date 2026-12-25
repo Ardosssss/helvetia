@@ -128,6 +128,7 @@ function updHeli(v, dt, inp) {
 /* ============================================================ Menschen */
 const humanMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 function makeHuman(st) {
+  const PS = menschBauen(st); if (PS) return PS;                                     // Figur aus Blender mit Skelett (src/mensch.js), sonst Einzelteile wie bisher
   const g = new THREE.Group(), hips = new THREE.Group(); hips.position.y = .93; g.add(hips);
   const cap = (r, len) => new THREE.CapsuleGeometry(r, len, 4, 10), sph = (r, a = 10, b = 8) => new THREE.SphereGeometry(r, a, b), M = parts => { const m = new THREE.Mesh(merge(parts), humanMat); m.castShadow = true; return m; };
   const up = [[cap(.155, .30), st.top, TM(0, .33, 0, 1.2, 1, .8)], [sph(.17), st.bottom, TM(0, .04, 0, 1.12, .7, .85)], [new THREE.CylinderGeometry(.05, .06, .1, 8), st.skin, TM(0, .68, 0)], [sph(.112, 14, 10), st.skin, TM(0, .81, .005, .92, 1.14, 1)],

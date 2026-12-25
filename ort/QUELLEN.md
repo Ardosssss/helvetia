@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 122 (25.12.2026)
+
+- Beide Live-Branches stehen auf 92f0122. Neu: Menschen auf Sitzbänken.
+- Geändert ist nur der Spielcode (`src/sitzende.js` neu, `src/moebel.js`, `src/e_game.js`, `build.sh`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern um 11 Uhr:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der zehn Repo-Ebenen kamen mit 200.
+  - 87 Bänke in den geladenen Zellen, 4 Personen sitzen.
+
 ## Menschen auf Sitzbänken (25.12.2026)
 
 - **Neu** (`src/sitzende.js`): Tagsüber von 8 bis 20 Uhr sitzen Menschen auf den Sitzbänken der Strassenmöblierung (OSM `amenity=bench`, `src/moebel.js`). Sie folgen keinen Daten.

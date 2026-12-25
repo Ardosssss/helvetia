@@ -272,6 +272,9 @@ function objWasserY(R, x, z) {       // Höhe der gezeichneten Wasserfläche bei
       if (!det) continue; const l1 = ((lx - ax) * cz - cx * (lz - az)) / det, l2 = (qx * (lz - az) - (lx - ax) * qz) / det; if (l1 < -1e-6 || l2 < -1e-6 || l1 + l2 > 1 + 1e-6) continue;
       const yy = A[a + 1] + (A[q + 1] - A[a + 1]) * l1 + (A[c + 1] - A[a + 1]) * l2; if (y === null || yy > y) y = yy; } }
   return y; }
+function wasserSicht(x, z) {         // sichtbare Wasserhöhe für Figur und Kamera: Seespiegel, aber nicht unter der gezeichneten Fläche (liegt zwischen den Uferpunkten bis über 1 m höher)
+  const wl = waterLevel(x, z); if (wl < -1e8) return wl; const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))), wy = R ? objWasserY(R, x, z) : null;
+  return wy !== null && wy - .08 > wl ? wy - .08 : wl; }
 function objWasserA(R, x, z) {       // Fläche (m²) des Gewässers, in dem (x, z) liegt (grösstes, ohne Inseln); 0 = keines
   const P = R.wpolys; if (!P) return 0; if (!R.wbb) objUfer(R, x, z); const lx = x - R.x0, lz = z - R.z0, F = r => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j].x - r[i].x) * (r[j].y + r[i].y); return Math.abs(s / 2); }; let best = 0;
   for (let k = 0; k < P.length; k++) { const b = R.wbb[k]; if (lx < b[0] || lx > b[1] || lz < b[2] || lz > b[3]) continue; let inn = false;

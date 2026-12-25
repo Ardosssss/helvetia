@@ -178,7 +178,7 @@ function updChar(ch, dt, inp) {
   let mx = 0, mz = 0, run = false;
   if (inp) { const fx = Math.sin(camYaw), fz = Math.cos(camYaw); mx = fx * inp.iy - fz * inp.ix; mz = fz * inp.iy + fx * inp.ix; run = inp.run; }
   const mag = Math.min(1, Math.hypot(mx, mz)), boden = (x, z, y) => { let g = ground(x, z, y + 1); const pl = umgPoolAt(x, z); if (pl) g = Math.min(g, pl.f); const d = dachHoeheAt(x, z); if (d > g && y > d - .8) g = d; return g; };
-  let wl = waterLevel(ch.x, ch.z); const pool = umgPoolAt(ch.x, ch.z); if (pool && pool.w > wl) wl = pool.w;
+  let wl = wasserSicht(ch.x, ch.z); const pool = umgPoolAt(ch.x, ch.z); if (pool && pool.w > wl) wl = pool.w;
   const g0 = boden(ch.x, ch.z, ch.y), tief = wl - g0;
   ch.swim = wl > -1e8 && tief > 1.15 && ch.y < wl + .4;
   const wat = !ch.swim && wl > -1e8 && tief > .35 && ch.y < wl - .1;                         // waten: Wasser bis über die Knie

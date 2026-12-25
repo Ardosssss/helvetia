@@ -1230,6 +1230,32 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Seespiegel flach und auf richtiger Höhe; Schwimmen an der sichtbaren Oberfläche (25.12.2026)
+
+- **Fehler:** Die Ecken der gezeichneten Wasserflächen lagen auf `rawH` an den Umrisspunkten. Das Höhenmodell hat ein 25-m-Gitter, darum mischt `rawH` dort See und Ufer.
+  - Die Seen waren dadurch zu hoch und nicht flach: Bei Luzern schwankte die Fläche zwischen 434,4 und 435,6 m, der Vierwaldstättersee liegt auf 433,6 m.
+  - Die Figur schwamm nach dem tieferen Raster-Seespiegel, lag also bis 1,4 m zu tief und war unter der sichtbaren Oberfläche verschwunden.
+- **Neu** (`src/c_zone.js`, `wasserSpiegel`, `wasserEcke`):
+  - Je Wasserfläche werden die Gitterpunkte in der Wassermaske nahe dem Umriss gesammelt. Liegen sie innerhalb von 0,6 m (10. bis 90. Perzentil), ist es ein See: Alle Ecken kommen auf ihren Median, die Fläche ist flach.
+  - Sonst (Fluss mit Gefälle, oder See und Fluss in einer Fläche wie bei Luzern) bekommt jede Ecke den 30-%-Wert der Gitterpunkte in der Maske im Umkreis von rund 40 m, nie mehr als bisher.
+- **Schwimmen und Kamera** (`wasserSicht` in `src/objekte.js`): Schwimmhöhe und Mindesthöhe der Kamera richten sich nach dem Seespiegel, aber nie unter der gezeichneten Fläche.
+- **Prüfung** (Prüfkamera vom Wasser aufs Ufer, Figur im Wasser):
+  - Luzern: Fläche 433,6 m wie der Raster-Seespiegel (vorher bis 435,6 m); Schiff auf 433,68 m; Figur schwimmt an der Oberfläche.
+  - Zürich: 405,75 m, flach.
+  - Bern, Aare beim Schwellenmätteli: 497,93 m statt 498,59 m. Die Stufe am Wehr ist wie vorher da.
+  - 0 Fehler.
+- **Prüfung** (`pruefung_desktop_seespiegel.json`, `pruefung_handy_seespiegel.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,71 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,79 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 103 (25.12.2026)
+
+- Beide Live-Branches stehen auf 4637dc5. Neu: Kielwasser, Positionslichter mit Sichtsektoren und Schiffsklang; Schiffe auf der gezeichneten Seefläche.
+- Geändert ist nur der Spielcode (`src/schiffe.js`, `src/klang.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 300 s Spielzeit: 3 Kursschiffe, alle mit Kielwasser und 4 Lichtern; 3 Halte am Steg, höchstens 6,7 m/s.
+
 ## Kielwasser, Lichter und Klang der Schiffe (25.12.2026)
 
 - **Kielwasser** (`src/schiffe.js`, `schKielTex`): ein flaches Netz knapp über der Wasserfläche, vom Bug bis 150 m (Handy 90 m) hinter das Heck. Es schaukelt nicht mit dem Schiff und folgt dem Gefälle der gezeichneten Wasserfläche.

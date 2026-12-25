@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schwimmer in grossen Becken (25.12.2026)
+
+- **Grundlage:** genähert, nicht nach Daten. Die Becken stammen aus OpenStreetMap (`leisure=swimming_pool`, `src/freizeit.js`). Becken ab 250 m² merkt sich `src/freizeit.js` je Feld (`FZ.BK`); so gross sind meist öffentliche Bäder.
+- **Wann und wie viele** (`src/schwimmer.js`):
+  - Von 9 bis 19 Uhr schwimmen dort Menschen, etwa einer je 35 m², mit festem Zufall je Becken 40 bis 100 % davon.
+  - Höchstens 12 je Becken und 24 insgesamt (Handy 10, Sparbetrieb 8), nur bis 120 m von der Figur.
+- **Wie sie schwimmen:**
+  - Rechteckige Becken (Fläche über 85 % des umschliessenden Rechtecks, Längsachse aus der längsten Kante): in Bahnen von 2,5 m hin und her mit 0,8 bis 1,3 m/s, Wende 1 m vor dem Rand.
+  - Andere Becken: langsam kreuz und quer, ohne den Rand zu verlassen.
+- **Darstellung:** Kopf mit dunklem Haar oder dunkler Badekappe, Schultern und Arme an der Wasseroberfläche, im Wechsel der Kraularme (2 Haltungen, 2 Draw-Calls).
+- **Prüfung:**
+  - Zürich, Freibad Letzigraben: 3 grosse Becken (das Schwimmerbecken 51 × 18 m ist rechteckig), 12 Schwimmer.
+  - Bern, Marzili: 3 rechteckige Becken (2 × 25 m, 1 × 50 m), 22 Schwimmer.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_schwimm.json`):
+  - Desktop: 2/2 Ziele, 1,81 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,98 m, 9/9 Wände, 9,2 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:** Keine Badegäste auf der Liegewiese, kein Wetter- und Jahreszeitbezug.
+
 ## Livegang 130 (25.12.2026)
 
 - **Stand:** Commit 4cc726b (fahrende Seilbahnen) auf allen vier Zweigen.

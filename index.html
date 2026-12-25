@@ -3424,7 +3424,7 @@ function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 3
    mit Pfählen, begehbar (bodenHook). Friedhöfe (landuse=cemetery, amenity=grave_yard): Grabreihen, genähert. Parkfelder (amenity=parking_space): Umrandung. Masse und Farben genähert. Nur nahe der Figur; keine Kollision.
    Im Umgebungsfeld Beromünster gelten für Becken weiter ort/umgebung.json. */
 const FZ_SICHT = coarse ? 90 : 170, FZ_F = 200;
-const FZ = { R: new Map(), Z: new Map(), F: new Map(), SG: new Map() };                          // SG: Stege je 40-m-Raster (begehbar)
+const FZ = { R: new Map(), Z: new Map(), F: new Map(), SG: new Map(), BK: new Map() };          // SG: Stege je 40-m-Raster (begehbar); BK: grosse Becken je Feld (src/schwimmer.js)
 const fzWasserMat = new THREE.MeshPhongMaterial({ color: 0x67bcd4, shininess: 90, specular: 0x7a8a90, side: THREE.DoubleSide });
 const FZ_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };   // Vorlagen, Vorderseite +z (zum Platz)
   const weiss = '#f2f2ee', netz = '#3a3d40';
@@ -3468,7 +3468,7 @@ function fzBoden(x, z, y) { const a = FZ.SG.get(GK(Math.floor(x / 40), Math.floo
     const t = fzStegY(st); if (y >= t - 2.6 && t - .1 > g) g = t - .1; }
   return g; }
 { const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = fzBoden(x, z, y); return b > a ? b : a; }; }
-function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                                // I: Vorlagen [Name, x, y, z, Winkel]; W: Wasserdreiecke; RP/RN: Beckenrand
+function fzZelle(c) { const I = [], W = [], RP = [], RN = [], BK = [];                                // I: Vorlagen [Name, x, y, z, Winkel]; W: Wasserdreiecke; RP/RN: Beckenrand
   const SP = [], SN = [], SC = [], HOLZ = new THREE.Color('#8a6f4e'), PFAHL = new THREE.Color('#5a4632'), tmp = new THREE.Color();
   const dreh = (A, B, C, n) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2]; return (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0; };   // Wicklung passend zur Normale (sonst dreht das beidseitige Material die Beleuchtung um)
   const sq = (A, B, C, D, n, col) => { for (const p of dreh(A, B, C, n) ? [A, C, B, A, D, C] : [A, B, C, A, C, D]) { SP.push(p[0] - c.x0, p[1], p[2] - c.z0); SN.push(n[0], n[1], n[2]); SC.push(col.r, col.g, col.b); } };
@@ -3504,6 +3504,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
       continue; }
     if (e.R) { const R = e.R, n = R.length; let y = 0, ymin = 1e9; for (const [x, z] of R) { const h = H(x, z); y += h; ymin = Math.min(ymin, h); } y = y / n + .1;   // Becken: Wasser knapp über dem mittleren Randpunkt (am Hang wie auf einer Terrasse), Plattenrand 0,3 m
       let ar = 0; for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % n]; ar += ax * bz - bx * az; } const sg = ar > 0 ? 1 : -1;   // Umlaufsinn: Rand nach aussen
+      if (Math.abs(ar) / 2 >= 250) BK.push({ R, y, ar: Math.abs(ar) / 2 });                                                                 // grosses Becken (ab 250 m², meist öffentlich): Schwimmer
       const tri = THREE.ShapeUtils.triangulateShape(R.map(([x, z]) => new THREE.Vector2(x, z)), []);
       for (const t of tri) for (const i of t) W.push(R[i][0] - c.x0, y, R[i][1] - c.z0);
       for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % n], l = Math.hypot(bx - ax, bz - az) || 1, ox = (bz - az) / l * .3 * sg, oz = -(bx - ax) / l * .3 * sg, yt = y + .04, yb = Math.min(y - .25, ymin - .1);
@@ -3537,7 +3538,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
     const m = new THREE.Mesh(g, fzRandMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
   if (BB.P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BB.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(BB.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(BB.C, 3));
     const m = new THREE.Mesh(g, ZUG_MAT); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
-  for (const m of ms) scene.add(m); c.ms = ms; }
+  for (const m of ms) scene.add(m); c.ms = ms; if (BK.length) FZ.BK.set(c.k, BK); }
 const fzRandMat = new THREE.MeshLambertMaterial({ color: 0xd9d5cc, side: THREE.DoubleSide });
 const fzLinieMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Parkfeldlinien
 const fzStegMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });                                                 // Stege: Holz, beidseitig (Unterseite vom Wasser aus sichtbar)                                                  // Beckenrand aus hellen Platten (wie umgPool)
@@ -3556,7 +3557,7 @@ function fzBoote(e, c, BB) { const P = e.P, hw = e.w / 2;
       for (let k = 0; k < gp.length; k += 3) { const lx = gp[k], lz = gp[k + 2], qx = gn[k], qz = gn[k + 2];
         BB.P.push(X + lx * cs + lz * sn, y + gp[k + 1], Z - lx * sn + lz * cs); BB.N.push(qx * cs + qz * sn, gn[k + 1], -qx * sn + qz * cs); BB.C.push(gc[k], gc[k + 1], gc[k + 2]); }
       BB.n++; BOOT.nh = (BOOT.nh || 0) + 1; } } }
-function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); }
+function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); FZ.BK.delete(c.k); }
 // Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche; Grabstein und bepflanztes Beet;
 // etwa ein Viertel der Plätze leer, 1 m Rand frei, nicht auf Wegen und Strassen, nicht unter Dächern und nicht näher als 1,2 m an Hauswänden. Eigene 50-m-Felder, deren Rand höchstens FZG_SICHT entfernt ist (viele kleine Teile).
 const FZG_SICHT = coarse ? 35 : 90, FZG_F = 50, FZG = { Z: new Map(), F: new Map() };
@@ -5964,6 +5965,43 @@ function updSeilfahrt(dt, px, pz) { if (!started) return; if (!SB.M) sbInit(); c
     const Lu = B.cU[B.cU.length - 1], N = Math.max(1, Math.floor(Lu / B.ab)), ab = Lu / N, s0 = ((SB.t + B.ph) * B.v) % ab;                                         // Umlauf: gleichmässig verteilt
     for (let j = 0; j < N; j++) zeige(B.U, B.cU, (s0 + j * ab) % Lu); }
   SB.n = n[0] + n[1] + n[2]; SB.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }); }
+/* ============================================================ Schwimmer in grossen Becken (genähert, nicht nach Daten)
+   In Schwimmbecken ab 250 m² (src/freizeit.js, OSM leisure=swimming_pool; so gross sind meist öffentliche Bäder) schwimmen von 9 bis 19 Uhr Menschen,
+   etwa einer je 35 m² (fester Zufall je Becken 40 bis 100 %), höchstens 12 je Becken und 24 insgesamt (Handy 10, Sparbetrieb 8), nur bis 120 m von der Figur.
+   In rechteckigen Becken (Fläche über 85 % des umschliessenden Rechtecks) schwimmen sie in Bahnen von 2,5 m hin und her (0,8 bis 1,3 m/s) und wenden 1 m vor dem Rand,
+   sonst ziehen sie langsam kreuz und quer. Sichtbar sind Kopf, Schultern und Arme an der Wasseroberfläche, im Wechsel der Kraularme (2 Haltungen). */
+const SW = { P: [], t: 0, nT: 0, M: null, B: new Map() }, SW_N = 24;
+function swModell(arm) { const K = zugBauer(), HAUT = '#e0b090';
+  K.kiste(-.2, .2, -.08, .07, -.35, .05, HAUT); K.kiste(-.1, .1, -.02, .15, .08, .3, HAUT); K.kiste(-.105, .105, .12, .19, .07, .31, '#3a2a1e');                 // Schultern und Rücken, Kopf, Haar oder dunkle Badekappe
+  const s = arm ? 1 : -1; K.kiste(s * .2 - .05, s * .2 + .05, -.04, .04, .05, .7, HAUT); K.kiste(-s * .2 - .05, -s * .2 + .05, -.12, -.02, -.75, -.3, HAUT);   // ein Arm vorn gestreckt, einer hinten unter Wasser
+  return K.geo(); }
+function swInit() { SW.M = [0, 1].map(a => { const m = new THREE.InstancedMesh(swModell(a), ZUG_MAT, SW_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
+function swInnen(R, x, z) { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const [xi, zi] = R[i], [xj, zj] = R[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
+// Lage eines Beckens: Mitte, Längsachse, Länge, Breite und ob es rechteckig ist (aus der längsten Kante)
+function swForm(b) { if (b.form) return b.form; const R = b.R; let best = 0, ux = 1, uz = 0;
+  for (let i = 0; i < R.length; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % R.length], l = Math.hypot(bx - ax, bz - az); if (l > best) { best = l; ux = (bx - ax) / l; uz = (bz - az) / l; } }
+  let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (const [x, z] of R) { const a = x * ux + z * uz, c = -x * uz + z * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, c); b1 = Math.max(b1, c); }
+  const L = a1 - a0, W = b1 - b0, am = (a0 + a1) / 2, bm = (b0 + b1) / 2; return b.form = { ux, uz, L, W, cx: am * ux - bm * uz, cz: am * uz + bm * ux, recht: b.ar > .85 * L * W }; }
+const _swM = new THREE.Matrix4(), _swQ = new THREE.Quaternion(), _swP = new THREE.Vector3(), _swS = new THREE.Vector3(1, 1, 1), _swY = new THREE.Vector3(0, 1, 0);
+function updSchwimmer(dt, px, pz) { if (!started) return; if (!SW.M) swInit(); SW.t += dt; const tag = state.time >= 9 && state.time <= 19, max = SPAR ? 8 : coarse ? 10 : SW_N;
+  if (SW.t > SW.nT) { SW.nT = SW.t + 1.5; const B = [];                                                                                                                // Becken in der Nähe, Schwimmer verteilen
+    if (tag) for (const L of FZ.BK.values()) for (const b of L) { const f = swForm(b), d = Math.hypot(f.cx - px, f.cz - pz); if (d < 120) B.push([d, b]); } B.sort((a, b) => a[0] - b[0]);
+    const soll = new Map(); let n = 0; for (const [, b] of B) { const f = b.form, k = Math.min(12, Math.round(b.ar / 35 * (.4 + .6 * h2(Math.round(f.cx), Math.round(f.cz))))); const m = Math.min(k, max - n); if (m > 0) { soll.set(b, m); n += m; } }
+    SW.P = SW.P.filter(s => (soll.get(s.b) || 0) > 0); for (const [b, m] of soll) { const da = SW.P.filter(s => s.b === b); da.slice(m).forEach(s => s.weg = true); SW.P = SW.P.filter(s => !s.weg);
+      const f = b.form, bahnen = Math.max(1, Math.floor(f.W / 2.5));
+      for (let i = da.length; i < m; i++) { const r = Math.random, bahn = (SW.P.filter(s => s.b === b).length) % bahnen;
+        const s = { b, bahn, a: r() * (f.L - 2) - (f.L / 2 - 1), q: f.recht ? (bahn + .5) * f.W / bahnen - f.W / 2 : (r() - .5) * f.W * .7, dir: r() < .5 ? 1 : -1, v: .8 + r() * .5, ph: r() * 6, w: r() * TAU };
+        if (!f.recht) { s.v = .3 + r() * .2; } SW.P.push(s); } } }
+  const n = [0, 0];
+  for (const s of SW.P) { const b = s.b, f = b.form; let x, z, a;
+    if (f.recht) { s.a += s.dir * s.v * dt; const lim = f.L / 2 - 1; if (s.a > lim) { s.a = lim; s.dir = -1; } else if (s.a < -lim) { s.a = -lim; s.dir = 1; }                    // Bahn hin und her
+      x = f.cx + f.ux * s.a - f.uz * s.q; z = f.cz + f.uz * s.a + f.ux * s.q; a = Math.atan2(f.ux * s.dir, f.uz * s.dir); }
+    else { s.w += (Math.random() - .5) * dt * .8; const nx = f.cx + f.ux * s.a - f.uz * s.q + Math.sin(s.w) * s.v * dt, nz = f.cz + f.uz * s.a + f.ux * s.q + Math.cos(s.w) * s.v * dt;   // kreuz und quer
+      if (swInnen(b.R, nx + Math.sin(s.w) * 1.2, nz + Math.cos(s.w) * 1.2)) { const dx = nx - f.cx, dz = nz - f.cz; s.a = dx * f.ux + dz * f.uz; s.q = -dx * f.uz + dz * f.ux; } else s.w += Math.PI * .6;
+      x = f.cx + f.ux * s.a - f.uz * s.q; z = f.cz + f.uz * s.a + f.ux * s.q; a = s.w; }
+    s.ph += dt * (f.recht ? 1.6 : .8); const pose = Math.floor(s.ph) % 2, m = SW.M[pose]; if (n[pose] >= SW_N) continue;
+    _swQ.setFromAxisAngle(_swY, a); _swP.set(x, b.y + Math.sin(s.ph * 3) * .02, z); _swM.compose(_swP, _swQ, _swS); m.setMatrixAt(n[pose]++, _swM); }
+  SW.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
 /* ============================================================ Spielablauf in der durchgehenden 1:1-Welt */
 let busy = false, started = false, camYaw = 0, camPitch = .28, camZoom = 1, lastCamInput = -9, camSnap = true, startT = 0, portalCool = 0;
 const state = { money: 200, time: 17.05, mission: null, lastHub: null };
@@ -6239,7 +6277,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updWild(dt, px, pz); updWasserfall(dt, px, pz); updFahnen(dt, px, pz); updWegweiser(dt, px, pz); updFlugzeuge(dt, px, pz); updSeilfahrt(dt, px, pz); updSitzende(dt, px, pz); updKinder(dt, px, pz); updBuswartende(dt, px, pz); updTerrassen(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updHunde(); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updWild(dt, px, pz); updWasserfall(dt, px, pz); updFahnen(dt, px, pz); updWegweiser(dt, px, pz); updFlugzeuge(dt, px, pz); updSeilfahrt(dt, px, pz); updSitzende(dt, px, pz); updKinder(dt, px, pz); updBuswartende(dt, px, pz); updTerrassen(dt, px, pz); updSchwimmer(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updHunde(); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;
@@ -6293,7 +6331,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, MT, WF, FA, WW, SN, FG, WD, TU, TRS, SB, SITZ, BANK, KIND, SPIEL, BW, get SPAR() { return SPAR; }, spar(v) { SPAR = !!v; }, wasserfallLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasserfall(dt, c.x, c.z); }, flugzeugeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlugzeuge(dt, c.x, c.z); }, wildLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWild(dt, c.x, c.z); }, terrassenLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updTerrassen(dt, c.x, c.z); }, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, MT, WF, FA, WW, SN, FG, WD, TU, TRS, SB, SW, FZ, SITZ, BANK, KIND, SPIEL, BW, get SPAR() { return SPAR; }, spar(v) { SPAR = !!v; }, wasserfallLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasserfall(dt, c.x, c.z); }, flugzeugeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlugzeuge(dt, c.x, c.z); }, wildLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWild(dt, c.x, c.z); }, terrassenLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updTerrassen(dt, c.x, c.z); }, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

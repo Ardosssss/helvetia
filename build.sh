@@ -7,7 +7,7 @@ body() {
   cat src/head.html
   echo '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>'
   echo '<script>'; echo '(() => {'
-  cat src/a_core.js src/b_world.js src/stil.js src/c_zone.js src/strassen.js src/pilot.js src/ort.js src/umgebung.js src/bahn.js src/zuege.js src/ampeln.js src/schiffe.js src/leitung.js src/reben.js src/mauern.js src/moebel.js src/freizeit.js src/objekte.js src/d_ent.js src/sitzende.js src/navigation.js src/ortsfotos.js src/klang.js src/wiese.js src/kuehe.js src/flieger.js src/voegel.js src/wasserfall.js src/fahnen.js src/wegweiser.js src/strassennamen.js src/flugzeuge.js src/wild.js src/turmuhren.js src/terrassen.js src/seilfahrt.js src/e_game.js
+  cat src/a_core.js src/b_world.js src/stil.js src/c_zone.js src/strassen.js src/pilot.js src/ort.js src/umgebung.js src/bahn.js src/zuege.js src/ampeln.js src/schiffe.js src/leitung.js src/reben.js src/mauern.js src/moebel.js src/freizeit.js src/objekte.js src/d_ent.js src/sitzende.js src/navigation.js src/ortsfotos.js src/klang.js src/wiese.js src/kuehe.js src/flieger.js src/voegel.js src/wasserfall.js src/fahnen.js src/wegweiser.js src/strassennamen.js src/flugzeuge.js src/wild.js src/turmuhren.js src/terrassen.js src/seilfahrt.js src/schwimmer.js src/e_game.js
   echo '})();'; echo '</script>'
 }
 if [ "$1" = "artifact" ]; then

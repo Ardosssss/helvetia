@@ -5,7 +5,7 @@
    mit Pfählen, begehbar (bodenHook). Friedhöfe (landuse=cemetery, amenity=grave_yard): Grabreihen, genähert. Parkfelder (amenity=parking_space): Umrandung. Masse und Farben genähert. Nur nahe der Figur; keine Kollision.
    Im Umgebungsfeld Beromünster gelten für Becken weiter ort/umgebung.json. */
 const FZ_SICHT = coarse ? 90 : 170, FZ_F = 200;
-const FZ = { R: new Map(), Z: new Map(), F: new Map(), SG: new Map() };                          // SG: Stege je 40-m-Raster (begehbar)
+const FZ = { R: new Map(), Z: new Map(), F: new Map(), SG: new Map(), BK: new Map() };          // SG: Stege je 40-m-Raster (begehbar); BK: grosse Becken je Feld (src/schwimmer.js)
 const fzWasserMat = new THREE.MeshPhongMaterial({ color: 0x67bcd4, shininess: 90, specular: 0x7a8a90, side: THREE.DoubleSide });
 const FZ_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };   // Vorlagen, Vorderseite +z (zum Platz)
   const weiss = '#f2f2ee', netz = '#3a3d40';
@@ -49,7 +49,7 @@ function fzBoden(x, z, y) { const a = FZ.SG.get(GK(Math.floor(x / 40), Math.floo
     const t = fzStegY(st); if (y >= t - 2.6 && t - .1 > g) g = t - .1; }
   return g; }
 { const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = fzBoden(x, z, y); return b > a ? b : a; }; }
-function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                                // I: Vorlagen [Name, x, y, z, Winkel]; W: Wasserdreiecke; RP/RN: Beckenrand
+function fzZelle(c) { const I = [], W = [], RP = [], RN = [], BK = [];                                // I: Vorlagen [Name, x, y, z, Winkel]; W: Wasserdreiecke; RP/RN: Beckenrand
   const SP = [], SN = [], SC = [], HOLZ = new THREE.Color('#8a6f4e'), PFAHL = new THREE.Color('#5a4632'), tmp = new THREE.Color();
   const dreh = (A, B, C, n) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2]; return (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0; };   // Wicklung passend zur Normale (sonst dreht das beidseitige Material die Beleuchtung um)
   const sq = (A, B, C, D, n, col) => { for (const p of dreh(A, B, C, n) ? [A, C, B, A, D, C] : [A, B, C, A, C, D]) { SP.push(p[0] - c.x0, p[1], p[2] - c.z0); SN.push(n[0], n[1], n[2]); SC.push(col.r, col.g, col.b); } };
@@ -85,6 +85,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
       continue; }
     if (e.R) { const R = e.R, n = R.length; let y = 0, ymin = 1e9; for (const [x, z] of R) { const h = H(x, z); y += h; ymin = Math.min(ymin, h); } y = y / n + .1;   // Becken: Wasser knapp über dem mittleren Randpunkt (am Hang wie auf einer Terrasse), Plattenrand 0,3 m
       let ar = 0; for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % n]; ar += ax * bz - bx * az; } const sg = ar > 0 ? 1 : -1;   // Umlaufsinn: Rand nach aussen
+      if (Math.abs(ar) / 2 >= 250) BK.push({ R, y, ar: Math.abs(ar) / 2 });                                                                 // grosses Becken (ab 250 m², meist öffentlich): Schwimmer
       const tri = THREE.ShapeUtils.triangulateShape(R.map(([x, z]) => new THREE.Vector2(x, z)), []);
       for (const t of tri) for (const i of t) W.push(R[i][0] - c.x0, y, R[i][1] - c.z0);
       for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % n], l = Math.hypot(bx - ax, bz - az) || 1, ox = (bz - az) / l * .3 * sg, oz = -(bx - ax) / l * .3 * sg, yt = y + .04, yb = Math.min(y - .25, ymin - .1);
@@ -118,7 +119,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
     const m = new THREE.Mesh(g, fzRandMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
   if (BB.P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BB.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(BB.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(BB.C, 3));
     const m = new THREE.Mesh(g, ZUG_MAT); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
-  for (const m of ms) scene.add(m); c.ms = ms; }
+  for (const m of ms) scene.add(m); c.ms = ms; if (BK.length) FZ.BK.set(c.k, BK); }
 const fzRandMat = new THREE.MeshLambertMaterial({ color: 0xd9d5cc, side: THREE.DoubleSide });
 const fzLinieMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Parkfeldlinien
 const fzStegMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });                                                 // Stege: Holz, beidseitig (Unterseite vom Wasser aus sichtbar)                                                  // Beckenrand aus hellen Platten (wie umgPool)
@@ -137,7 +138,7 @@ function fzBoote(e, c, BB) { const P = e.P, hw = e.w / 2;
       for (let k = 0; k < gp.length; k += 3) { const lx = gp[k], lz = gp[k + 2], qx = gn[k], qz = gn[k + 2];
         BB.P.push(X + lx * cs + lz * sn, y + gp[k + 1], Z - lx * sn + lz * cs); BB.N.push(qx * cs + qz * sn, gn[k + 1], -qx * sn + qz * cs); BB.C.push(gc[k], gc[k + 1], gc[k + 2]); }
       BB.n++; BOOT.nh = (BOOT.nh || 0) + 1; } } }
-function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); }
+function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); FZ.BK.delete(c.k); }
 // Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche; Grabstein und bepflanztes Beet;
 // etwa ein Viertel der Plätze leer, 1 m Rand frei, nicht auf Wegen und Strassen, nicht unter Dächern und nicht näher als 1,2 m an Hauswänden. Eigene 50-m-Felder, deren Rand höchstens FZG_SICHT entfernt ist (viele kleine Teile).
 const FZG_SICHT = coarse ? 35 : 90, FZG_F = 50, FZG = { Z: new Map(), F: new Map() };

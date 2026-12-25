@@ -38,6 +38,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Menschenfigur (Form, Skelett, Gewichte, Bereiche) | Eigene Arbeit: `pipeline/blender/mensch.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/mensch.glb`, `modelle/mensch_grob.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. Blender ist nur Werkzeug, seine Ausgaben gehören dem Ersteller. |
 | Kuh (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/kuh.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/kuh.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Schaf (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/schaf.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schaf.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Reh, Gämse, Steinbock (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/wild.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wild.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1233,6 +1234,23 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Wildtiere aus Blender (25.12.2026)
+
+- **Was:** Rehe, Gämsen und Steinböcke sind jetzt in Blender gebaute, weiche Körper statt Quader (`pipeline/blender/wild.py`, eigene Arbeit). Ein gemeinsamer Huftierkörper hat Masse und Merkmale je Art (genähert):
+  - Reh: schlank, grosse Lauscher, weisser Spiegel am Hinterteil, kurzer Wedel.
+  - Gämse: dunkler Aalstrich, helles Gesicht mit dunklen Streifen, kurze schwarze Krucken mit Haken.
+  - Steinbock: kräftig, heller Bauch, Kinnbart, grosse nach hinten gebogene Hörner mit Wülsten.
+  - Alle mit Sprunggelenk, Schalen und Augen.
+- **Haltungen:** sichernd mit erhobenem Kopf und äsend (Äser 5 bis 7 cm über Grund).
+- **Netz:** fein 1160 Dreiecke (Desktop), grob 560 (Handy), 12 Netze in `modelle/wild.glb` (314 kB).
+- **Im Spiel** (`src/wild.js`): Farben wie bisher, weiterhin ein InstancedMesh je Art und Haltung. Geladen mit Kuh und Schaf (`tierLaden`). Fehlt die Datei, bleiben die Quadertiere.
+- **Prüfung:**
+  - Je Art ein Tier sichernd und eines äsend nebeneinander bei Beromünster in der Morgendämmerung.
+  - Der Spiegel des Rehs war im ersten Wurf zu gross (ganzes Hinterteil). Jetzt ist er auf das hintere Ende um den Wedel begrenzt.
+  - Bildvergleich mit den Quadertieren geprüft. 0 Fehler.
+- **Regression** (TAG wildblender): Desktop 2/2 Ziele, 9/9 Wände, 1,8 Bilder/s; Handy 2/2, 9/9, 9,2 Bilder/s. 0 Fehler.
+  - Die Desktop-Bildrate schwankt zwischen den Läufen (schaf 2,5, hier 1,8). Bei der Testfahrt um 13 Uhr sind keine Rehe unterwegs, die Schwankung kommt vom Testrechner.
 
 ## Livegang 143 (25.12.2026)
 

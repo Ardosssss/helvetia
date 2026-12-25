@@ -5399,7 +5399,7 @@ function khSchaf(fell, gras) { const SB = tierGeo(KUH.S, 'schaf_' + (gras ? 'gra
   return K.geo(); }
 /* Kühe aus Blender (modelle/kuh.glb, pipeline/blender/kuh.py, eigene Arbeit): weicher Körper mit Hüfthöckern, Euter, Wamme, Klauen, Hörnern, Riemen und Glocke,
    stehend und grasend; Bereiche je Ecke, hier nach Rasse gefärbt (Holstein mit Flecken und Blesse). Handy: grobe Stufe. Fehlt die Datei, bleiben die Kühe aus Quadern. */
-const KUH = { V: null, S: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
+const KUH = { V: null, S: null, W: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
   braun: ['#77675a', '#7d6e61', '#77675a', '#6a5b50', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#3f352e', '#77675a', '#6a5b50'],
   fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2', '#d8a59c', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f0ebe2', '#9a5833', '#f0ebe2'],
   holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f2f2ee', '#f2f2ee', '#f2f2ee'] };
@@ -5410,7 +5410,7 @@ async function tierLaden(datei) {                       // statische Netze mit B
     return Object.keys(V).length ? V : null;
   } catch (e) { console.warn('Tiermodell (' + datei + ') nicht geladen:', e.message); return null; }
 }
-async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); }
+async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js)
 function tierGeo(V0, art, F) { const V = V0 && ((coarse && V0[art + '_grob']) || V0[art] || V0[art + '_grob']); if (!V || !F) return null;   // Geometrie mit Farben je Bereich
   const C = F.map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; }), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(C[V.reg[i]] || C[0], i * 3);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(V.idx); return g; }
@@ -5873,9 +5873,16 @@ function fgLichter() { if (!FG.lichter) { const mk = (sz, sc) => { const g = new
    Steinböcke: Gruppen von 2 bis 6 Tieren zwischen 1900 und 3100 m im Fels und auf steinigen Rasen (graues bis graugrünes Luftbild); Böcke mit langen, gebogenen Hörnern.
    Die Tiere äsen (Kopf unten) oder stehen und sichern. Kommt die Figur zu nahe (Reh 70 m, Gämse 90 m, Steinbock 35 m), fliehen sie von ihr weg (Rehe mit einem Schreckruf,
    Klang: src/klang.js klVoegel, WD.ruf) und verschwinden nach einigen Sekunden; die Stelle bleibt dann leer.
-   Höchstens 2 Gruppen je Art (Handy und Sparbetrieb 1), 60 bis 320 m von der Figur, nicht vor den Augen auftauchend. 6 Draw-Calls (je Art und Haltung ein InstancedMesh). */
+   Höchstens 2 Gruppen je Art (Handy und Sparbetrieb 1), 60 bis 320 m von der Figur, nicht vor den Augen auftauchend. 6 Draw-Calls (je Art und Haltung ein InstancedMesh).
+   Modelle aus Blender (modelle/wild.glb, siehe wdModell). */
 const WD = { G: [], t: 0, nT: 0, M: null, ruf: [], leer: [] }, WD_N = 24, WD_ARTEN = ['reh', 'gams', 'stein'];
-function wdModell(art, aes) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), S = (a, b, r, c) => K.stab(a, b, r, c);
+/* Wildtiere aus Blender (modelle/wild.glb, pipeline/blender/wild.py, eigene Arbeit): weiche Körper mit Artmerkmalen (Reh mit Spiegel, Gämse mit Aalstrich, Gesichtsstreifen
+   und Krucken, Steinbock mit hellem Bauch, Bart und gebogenen Hörnern), sichernd und äsend. Farben wie bisher (genähert). Fehlt die Datei, bleiben die Tiere aus Quadern. */
+const WILD_FARBE = {   // Fell, Unterbein, Kopf, Äser, Horn, Spiegel, Aalstrich, Bauch, Gesichtsstreifen, Augen, Schalen, Bart
+  reh: ['#9b5a2e', '#7a4a2a', '#9b5a2e', '#2a201a', '#8a7a62', '#f0ece2', '#9b5a2e', '#b07a50', '#9b5a2e', '#141210', '#2a201a', '#9b5a2e'],
+  gams: ['#8a6a4a', '#3a2a1e', '#e8e0d0', '#1e1814', '#1e1814', '#8a6a4a', '#1e1814', '#8a6a4a', '#1e1814', '#141210', '#1e1814', '#8a6a4a'],
+  stein: ['#7b6f60', '#4a4036', '#6f6456', '#3a332c', '#8a7a62', '#7b6f60', '#7b6f60', '#a09482', '#6f6456', '#141210', '#2a241e', '#3a332c'] };
+function wdModell(art, aes) { const WB = tierGeo(KUH.W, art + '_' + (aes ? 'aest' : 'steht'), WILD_FARBE[art]); if (WB) return WB; const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), S = (a, b, r, c) => K.stab(a, b, r, c);
   const F = { reh: ['#9b5a2e', '#7a4a2a', '#9b5a2e', '#2a201a'], gams: ['#8a6a4a', '#3a2a1e', '#e8e0d0', '#1e1814'], stein: ['#7b6f60', '#4a4036', '#6f6456', '#3a332c'] }[art], [FELL, BEIN, KOPF, D] = F;
   const g = art === 'stein' ? 1.12 : 1, h = art === 'reh' ? .45 : art === 'gams' ? .5 : .55;                                                            // Widerristhöhe Reh 0,75 m, Gämse 0,82 m, Steinbock 0,93 m
   const rh = art === 'reh' ? .3 : art === 'gams' ? .32 : .34 * g; B(-.16 * g, .16 * g, h, h + rh, -.45 * g, .4 * g, FELL);                                 // Rumpf

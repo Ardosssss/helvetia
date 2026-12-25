@@ -125,7 +125,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
       continue; }
     if (t === 15) { const g = v & 31, ang = v >> 5, n = ['', 'schaukel', 'rutsche_frei', 'sandkasten', 'spielturm', 'federtier', 'wippe', 'klettergeruest', 'karussell', 'kletterlandschaft'][g]; if (!n) continue;   // Spielgerät, Richtung aus der längsten Kante
       [x, z] = moebRand(x, z, 7, 1.6); const a = ang ? Math.atan2(Math.sin((ang - 1) * Math.PI / 180), -Math.cos((ang - 1) * Math.PI / 180)) : h2(Math.round(x * 3), Math.round(z * 3)) * TAU;
-      I.push(['sp_' + n + (1 + (Math.round(x) + Math.round(z) & 1)), x, H(x, z), z, a, 1]); continue; }
+      I.push(['sp_' + n + (1 + (Math.round(x) + Math.round(z) & 1)), x, H(x, z), z, a, 1]); (SPIEL.get(c.k) || SPIEL.set(c.k, []).get(c.k)).push({ x, y: H(x, z), z, n }); continue; }   // Spielgeräte für die Kinder (src/sitzende.js)
     if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
       if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz);
@@ -392,8 +392,8 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-const BANK = new Map();                                // Sitzbänke je Zelle (Lage, Blickrichtung)
-function moebFrei(c) { BANK.delete(c.k); moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); vortrittNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+const BANK = new Map(), SPIEL = new Map();             // Sitzbänke (Lage, Blickrichtung) und Spielgeräte je Zelle
+function moebFrei(c) { BANK.delete(c.k); SPIEL.delete(c.k); moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); vortrittNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

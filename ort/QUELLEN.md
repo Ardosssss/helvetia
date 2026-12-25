@@ -1230,6 +1230,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kinder auf Spielplätzen (25.12.2026)
+
+- **Neu** (`src/sitzende.js`, Abschnitt Kinder): Von 9 bis 19 Uhr spielen bei den Spielgeräten der Strassenmöblierung (OSM `playground=*`, `src/moebel.js`) Kinder. Sie folgen keinen Daten.
+  - **Ort:** Geräte bis 60 m von der Figur; Geräte im Abstand bis 18 m gelten als ein Spielplatz.
+  - **Anzahl:** 1 bis 3 Kinder je Spielplatz (fester Zufall), höchstens 8 (Handy 4).
+  - **Verhalten:** Sie gehen um die Geräte, bleiben stehen oder sitzen im Sandkasten.
+  - **Aussehen:** kleine Figuren (0,5- bis 0,65-fach) in bunter Kleidung. Genähert.
+- **Prüfung:** Luzern, Spielplatz am See (18 Geräte bis 60 m): 8 Kinder; ein zweiter Spielplatz in Luzern (8 Geräte): 2 Kinder. Bild: Kinder beim Rutschenturm. 0 Fehler.
+- **Grenzen:** Die Kinder benutzen die Geräte nicht (kein Schaukeln, kein Rutschen) und stossen nicht mit Geräten zusammen.
+- **Prüfung** (`pruefung_desktop_kinder.json`, `pruefung_handy_kinder.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,87 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 122 (25.12.2026)
 
 - Beide Live-Branches stehen auf 92f0122. Neu: Menschen auf Sitzbänken.

@@ -285,26 +285,16 @@ function klSaenger(U, Z, dt) {
 }
 
 /* ---------- Kuhherden auf Weiden: Glocken (gegossen) und Treicheln (Blech); grasen = vereinzelt, gehen = im Schritt */
-function klWeideOk(x, z) { if (waterLevel(x, z) > -1e8) return false; let n = 0;
-  for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;
-    for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 40 || x > cx + 440 || z < cz - 40 || z > cz + 440) continue; const T = R.tr.U;
-      for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 1600 && ++n > 4) return false; } }
-    if (klFeld(Math.floor(x / 400), Math.floor(z / 400)) > 60) return false; }
-  return true; }
-function klHerden(U, Z, dt) {
-  const t = ac.currentTime, h = Z.h, hoehe = U.alt < 450 ? .45 : U.alt < 900 ? .8 : U.alt < 2400 ? 1 : 0, zeit = sstep(5.5, 7, h) * (1 - sstep(20.5, 22, h)) * .85 + .15,
-    weide = U.wiese * (1 - U.siedlung) * (1 - .7 * U.wald) * hoehe * zeit * (1 - sstep(25, 140, U.flug)), soll = weide > .55 ? 2 : weide > .25 ? 1 : 0;
-  for (let j = KL.herden.length - 1; j >= 0; j--) { const H0 = KL.herden[j]; klPos(H0.k);
-    if (Math.hypot(H0.x - KL.lx, H0.z - KL.lz) > 650 || (soll === 0 && H0.k.d > 300)) { klWeg(H0.k); KL.herden.splice(j, 1); continue; }
+function klHerden(U, Z, dt) {                           // Kuhglocken der sichtbaren Herden (src/kuehe.js): grasende Kühe läuten oft, stehende selten, gehende im Schritt
+  const t = ac.currentTime;
+  if (KL.buf.kuhG && KL.buf.kuhT) for (const h of KH.H) if (h.mx !== undefined && Math.hypot(h.mx - KL.lx, h.mz - KL.lz) < 650 && !KL.herden.some(q => q.h === h))
+    KL.herden.push({ h, k: klKette(h.mx, h.mz, 1, 22), kuehe: h.K.map(kuh => { const tr = Math.random() < .3; return { kuh, tr, f: tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4), v: klRnd(.5, 1), next: t + klRnd(.2, 4), schritt: klRnd(.55, .75) }; }) });
+  for (let j = KL.herden.length - 1; j >= 0; j--) { const H0 = KL.herden[j];
+    if (!KH.H.includes(H0.h) || Math.hypot(H0.h.mx - KL.lx, H0.h.mz - KL.lz) > 650) { klWeg(H0.k); KL.herden.splice(j, 1); continue; }
+    H0.k.x = H0.h.mx; H0.k.z = H0.h.mz; klPos(H0.k);
     for (const c of H0.kuehe) { if (t < c.next - .1) continue; const s = Math.max(t + .05, c.next), buf = c.tr ? KL.buf.kuhT : KL.buf.kuhG, schlag = (u, v) => { const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = buf; q.playbackRate.value = c.f * klRnd(.985, 1.015); g.gain.value = v * c.v; q.connect(g); g.connect(H0.k.inp); q.start(u); };
-      if (c.geht > 0) { schlag(s, klRnd(.6, 1)); if (Math.random() < .5) schlag(s + klRnd(.12, .2), klRnd(.3, .6)); c.geht--; c.next = s + c.schritt * klRnd(.92, 1.08); }
-      else { schlag(s, klRnd(.25, .9)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(1, 6); if (Math.random() < .06) { c.geht = 4 + Math.random() * 8 | 0; c.schritt = klRnd(.55, .75); } } } }
-  if (KL.herden.length < soll && KL.buf.kuhG && KL.buf.kuhT && Math.random() < dt * .25) {
-    for (let v = 0; v < 6; v++) { const wink = Math.random() * TAU, d = klRnd(70, 260), x = KL.lx + Math.cos(wink) * d, z = KL.lz + Math.sin(wink) * d;
-      if (!klWeideOk(x, z) || KL.herden.some(q => Math.hypot(q.x - x, q.z - z) < 200)) continue;
-      const n = U.alt > 1200 ? 5 + Math.random() * 9 | 0 : 3 + Math.random() * 6 | 0, kuehe = [];
-      for (let k = 0; k < n; k++) { const tr = Math.random() < .3; kuehe.push({ tr, f: tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4), v: klRnd(.5, 1), next: t + klRnd(.2, 4), geht: 0, schritt: .6 }); }
-      KL.herden.push({ x, z, kuehe, k: klKette(x, z, 1, 22) }); break; } }
+      if (c.kuh.zust === 'geh') { schlag(s, klRnd(.6, 1)); if (Math.random() < .5) schlag(s + klRnd(.12, .2), klRnd(.3, .6)); c.next = s + c.schritt * klRnd(.92, 1.08); }
+      else { const g = c.kuh.gras; schlag(s, klRnd(g ? .3 : .2, g ? .9 : .6)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(g ? 1 : 3, g ? 5 : 10); } } }
 }
 
 /* ---------- Kirchenglocken: Stundenschlag zur vollen Spielstunde; Morgen-, Mittags- und Abendläuten mit dem ganzen Geläut */

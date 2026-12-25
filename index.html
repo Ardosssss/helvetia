@@ -4939,26 +4939,16 @@ function klSaenger(U, Z, dt) {
 }
 
 /* ---------- Kuhherden auf Weiden: Glocken (gegossen) und Treicheln (Blech); grasen = vereinzelt, gehen = im Schritt */
-function klWeideOk(x, z) { if (waterLevel(x, z) > -1e8) return false; let n = 0;
-  for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;
-    for (const C of R.tr.ch) { const cx = C.x0 + R.x0, cz = C.z0 + R.z0; if (x < cx - 40 || x > cx + 440 || z < cz - 40 || z > cz + 440) continue; const T = R.tr.U;
-      for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = cx + T[p] / 4 - x, dz = cz + T[p + 1] / 4 - z; if (dx * dx + dz * dz < 1600 && ++n > 4) return false; } }
-    if (klFeld(Math.floor(x / 400), Math.floor(z / 400)) > 60) return false; }
-  return true; }
-function klHerden(U, Z, dt) {
-  const t = ac.currentTime, h = Z.h, hoehe = U.alt < 450 ? .45 : U.alt < 900 ? .8 : U.alt < 2400 ? 1 : 0, zeit = sstep(5.5, 7, h) * (1 - sstep(20.5, 22, h)) * .85 + .15,
-    weide = U.wiese * (1 - U.siedlung) * (1 - .7 * U.wald) * hoehe * zeit * (1 - sstep(25, 140, U.flug)), soll = weide > .55 ? 2 : weide > .25 ? 1 : 0;
-  for (let j = KL.herden.length - 1; j >= 0; j--) { const H0 = KL.herden[j]; klPos(H0.k);
-    if (Math.hypot(H0.x - KL.lx, H0.z - KL.lz) > 650 || (soll === 0 && H0.k.d > 300)) { klWeg(H0.k); KL.herden.splice(j, 1); continue; }
+function klHerden(U, Z, dt) {                           // Kuhglocken der sichtbaren Herden (src/kuehe.js): grasende Kühe läuten oft, stehende selten, gehende im Schritt
+  const t = ac.currentTime;
+  if (KL.buf.kuhG && KL.buf.kuhT) for (const h of KH.H) if (h.mx !== undefined && Math.hypot(h.mx - KL.lx, h.mz - KL.lz) < 650 && !KL.herden.some(q => q.h === h))
+    KL.herden.push({ h, k: klKette(h.mx, h.mz, 1, 22), kuehe: h.K.map(kuh => { const tr = Math.random() < .3; return { kuh, tr, f: tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4), v: klRnd(.5, 1), next: t + klRnd(.2, 4), schritt: klRnd(.55, .75) }; }) });
+  for (let j = KL.herden.length - 1; j >= 0; j--) { const H0 = KL.herden[j];
+    if (!KH.H.includes(H0.h) || Math.hypot(H0.h.mx - KL.lx, H0.h.mz - KL.lz) > 650) { klWeg(H0.k); KL.herden.splice(j, 1); continue; }
+    H0.k.x = H0.h.mx; H0.k.z = H0.h.mz; klPos(H0.k);
     for (const c of H0.kuehe) { if (t < c.next - .1) continue; const s = Math.max(t + .05, c.next), buf = c.tr ? KL.buf.kuhT : KL.buf.kuhG, schlag = (u, v) => { const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = buf; q.playbackRate.value = c.f * klRnd(.985, 1.015); g.gain.value = v * c.v; q.connect(g); g.connect(H0.k.inp); q.start(u); };
-      if (c.geht > 0) { schlag(s, klRnd(.6, 1)); if (Math.random() < .5) schlag(s + klRnd(.12, .2), klRnd(.3, .6)); c.geht--; c.next = s + c.schritt * klRnd(.92, 1.08); }
-      else { schlag(s, klRnd(.25, .9)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(1, 6); if (Math.random() < .06) { c.geht = 4 + Math.random() * 8 | 0; c.schritt = klRnd(.55, .75); } } } }
-  if (KL.herden.length < soll && KL.buf.kuhG && KL.buf.kuhT && Math.random() < dt * .25) {
-    for (let v = 0; v < 6; v++) { const wink = Math.random() * TAU, d = klRnd(70, 260), x = KL.lx + Math.cos(wink) * d, z = KL.lz + Math.sin(wink) * d;
-      if (!klWeideOk(x, z) || KL.herden.some(q => Math.hypot(q.x - x, q.z - z) < 200)) continue;
-      const n = U.alt > 1200 ? 5 + Math.random() * 9 | 0 : 3 + Math.random() * 6 | 0, kuehe = [];
-      for (let k = 0; k < n; k++) { const tr = Math.random() < .3; kuehe.push({ tr, f: tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4), v: klRnd(.5, 1), next: t + klRnd(.2, 4), geht: 0, schritt: .6 }); }
-      KL.herden.push({ x, z, kuehe, k: klKette(x, z, 1, 22) }); break; } }
+      if (c.kuh.zust === 'geh') { schlag(s, klRnd(.6, 1)); if (Math.random() < .5) schlag(s + klRnd(.12, .2), klRnd(.3, .6)); c.next = s + c.schritt * klRnd(.92, 1.08); }
+      else { const g = c.kuh.gras; schlag(s, klRnd(g ? .3 : .2, g ? .9 : .6)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(g ? 1 : 3, g ? 5 : 10); } } }
 }
 
 /* ---------- Kirchenglocken: Stundenschlag zur vollen Spielstunde; Morgen-, Mittags- und Abendläuten mit dem ganzen Geläut */
@@ -5177,6 +5167,61 @@ function updWiese(px, pz, py, fz) {
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter
 }
 function wiesenNeu() { WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern
+/* ============================================================ Kühe auf den Weiden (genähert, nicht nach Daten)
+   Herden von 3 bis 9 Kühen (über 1200 m bis 14: Alpweiden) dort, wo das Luftbild Wiese zeigt (wie src/wiese.js: grün, nicht Wald, nicht Acker), ausserhalb der Orte,
+   abseits von Strassen, Gebäuden, Bäumen und Wasser, nicht steiler als etwa 30 Grad, unter 2300 m. Rassen nach Landesteil genähert: im Westen mehr Fleckvieh
+   (rotbraun mit weissem Kopf und weissen Beinen), sonst mehr Braunvieh (graubraun), dazu Holstein (schwarz mit weissem Bauch und weissen Beinen).
+   Die Kühe grasen (Kopf unten), stehen oder gehen langsam ein paar Meter; jede trägt eine Glocke. Die Glocken (src/klang.js klHerden) folgen den sichtbaren Herden.
+   Darstellung: je Fell und Haltung ein InstancedMesh (6 Draw-Calls für alle Kühe). Keine Kollision mit der Figur. */
+const KH = { H: [], t: 0, nT: 0, M: null }, KH_MAX = coarse ? 3 : 6, KH_R = coarse ? 300 : 450, KH_KMAX = coarse ? 36 : 80, KH_FELL = ['braun', 'fleck', 'holstein'];
+function khModell(fell, gras) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+  const F = { braun: ['#77675a', '#77675a', '#77675a', '#6a5b50'], fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2'], holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f'] }[fell], [RUMPF, BAUCH, BEIN, KOPF] = F, KLAUE = '#2a2420';
+  B(-.3, .3, .72, 1.32, -.8, .75, RUMPF); if (fell !== 'braun') B(-.305, .305, .72, .88, -.6, .55, BAUCH);                                              // Rumpf, heller Bauch
+  for (const sx of [-.19, .19]) for (const z of [-.62, .55]) { B(sx - .07, sx + .07, .08, .5, z - .07, z + .07, BEIN); B(sx - .075, sx + .075, .5, .78, z - .08, z + .08, RUMPF); B(sx - .075, sx + .075, 0, .08, z - .075, z + .075, KLAUE); }   // Beine
+  B(-.14, .14, .6, .74, -.55, -.25, '#d8a59c'); B(-.03, .03, .55, 1.3, -.83, -.79, RUMPF); B(-.05, .05, .42, .58, -.84, -.78, KLAUE);                      // Euter, Schwanz mit Quaste
+  if (!gras) { B(-.17, .17, 1.0, 1.36, .7, 1.0, RUMPF); B(-.14, .14, 1.04, 1.42, .95, 1.42, KOPF); B(-.11, .11, 1.04, 1.18, 1.42, 1.56, '#3b302b');          // Hals, Kopf, Maul
+    for (const s of [-1, 1]) { B(s * .14, s * .27, 1.32, 1.38, 1.0, 1.1, KOPF); B(s * .06, s * .12, 1.42, 1.5, 1.02, 1.08, '#e6dcc2'); }                    // Ohren, kurze Hörner
+    B(-.07, .07, .86, 1.0, 1.0, 1.12, '#b8902e'); B(-.08, .08, 1.0, 1.04, .98, 1.14, '#3a2a1e'); }                                                         // Glocke am Riemen
+  else { K.hexa([[-.17, 1.0, .7], [.17, 1.0, .7], [-.17, 1.32, .7], [.17, 1.32, .7], [-.15, .42, 1.12], [.15, .42, 1.12], [-.15, .74, 1.12], [.15, .74, 1.12]], RUMPF);   // Hals nach unten
+    B(-.14, .14, .14, .58, 1.08, 1.38, KOPF); B(-.11, .11, .03, .15, 1.1, 1.36, '#3b302b'); for (const s of [-1, 1]) B(s * .14, s * .27, .5, .56, 1.12, 1.22, KOPF);   // Kopf am Boden
+    B(-.07, .07, .4, .54, .98, 1.1, '#b8902e'); }
+  return K.geo(); }
+function khInit() { KH.M = []; for (const f of KH_FELL) for (const g of [0, 1]) { const m = new THREE.InstancedMesh(khModell(f, g), ZUG_MAT, KH_KMAX); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); KH.M.push(m); } }
+function khWeide(x, z) { const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
+  if (!(G >= R * .98 && G >= Bc * 1.06 && L > 52 && L < 200)) return false; if (waterLevel(x, z) > -1e8 || wiDichte(x, z) > 25) return false;
+  if (PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 60)) return false; const nr = nearRoad(x, z, 9, 14); if (nr && nr.d < nr.rd.w / 2 + 7) return false;
+  const y = H(x, z); if (y > 2300 || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > .58) return false; return !collide(x, z, 1.4, y + 1); }
+function khNeu(px, pz) {
+  for (let v = 0; v < 10; v++) { const w = Math.random() * TAU, d = 90 + Math.random() * (KH_R * .9 - 90), x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
+    if (KH.H.some(h => Math.hypot(h.x - x, h.z - z) < 220) || !khWeide(x, z)) continue; let n = 0; for (let k = 0; k < 8; k++) if (khWeide(x + Math.sin(k * TAU / 8) * 25, z + Math.cos(k * TAU / 8) * 25)) n++; if (n < 6) continue;
+    if (d < 250) { ZUG_W.kg.center.set(x, H(x, z) + 1, z); ZUG_W.kg.radius = 30; const im = ZUG_W.fr.intersectsSphere(ZUG_W.kg); ZUG_W.kg.radius = 1.2; if (im) continue; }   // nicht vor den Augen auftauchen
+    const alp = H(x, z) > 1200, soll = alp ? 6 + Math.random() * 9 | 0 : 3 + Math.random() * 7 | 0, rw = x < -40000 ? .5 : .15, K = [];
+    for (let k = 0; k < soll * 3 && K.length < soll; k++) { const r = Math.sqrt(Math.random()) * 26, a = Math.random() * TAU, cx = x + Math.sin(a) * r, cz = z + Math.cos(a) * r;
+      if (!khWeide(cx, cz) || K.some(c => Math.hypot(c.x - cx, c.z - cz) < 2.6)) continue; const q = Math.random();
+      K.push({ x: cx, z: cz, y: H(cx, cz), a: Math.random() * TAU, za: 0, fell: q < rw ? 1 : q < rw + .2 ? 2 : 0, gras: Math.random() < .6, zust: 'gras', t: Math.random() * 20, tx: cx, tz: cz, p: 0, s: .94 + Math.random() * .12, nY: 0 }); }
+    if (K.length < 3) continue; KH.H.push({ x, z, K }); return true; }
+  return false; }
+const _khM = new THREE.Matrix4(), _khQ = new THREE.Quaternion(), _khE = new THREE.Euler(0, 0, 0, 'YXZ'), _khP = new THREE.Vector3(), _khS = new THREE.Vector3();
+function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t += dt;
+  if (KH.t > KH.nT) { KH.nT = KH.t + 2.5; if (KH.H.length < KH_MAX && KH.H.reduce((s, h) => s + h.K.length, 0) < KH_KMAX - 14) khNeu(px, pz); }
+  KH.H = KH.H.filter(h => Math.hypot(h.x - px, h.z - pz) < KH_R + 150);
+  const n = KH.M.map(() => 0);
+  for (const h of KH.H) { let sx = 0, sz = 0;
+    for (const c of h.K) { c.t -= dt;
+      if (c.t <= 0) { const q = Math.random();                                                                                                       // neuer Zustand: grasen, stehen oder ein Stück gehen
+        if (q < .55) { c.zust = 'gras'; c.gras = true; c.t = 10 + Math.random() * 30; }
+        else if (q < .85) { c.zust = 'steh'; c.gras = false; c.t = 5 + Math.random() * 15; }
+        else { const r = Math.sqrt(Math.random()) * 24, a = Math.random() * TAU, tx = h.x + Math.sin(a) * r, tz = h.z + Math.cos(a) * r;
+          if (khWeide(tx, tz)) { c.zust = 'geh'; c.gras = false; c.tx = tx; c.tz = tz; c.t = 25; } else { c.zust = 'steh'; c.t = 4; } } }
+      if (c.zust === 'geh') { const dx = c.tx - c.x, dz = c.tz - c.z, d = Math.hypot(dx, dz); c.za = Math.atan2(dx, dz);
+        if (d < .5) { c.zust = 'gras'; c.gras = true; c.t = 10 + Math.random() * 25; } else if (Math.abs(angDiff(c.a, c.za)) < .5) { c.x += dx / d * .6 * dt; c.z += dz / d * .6 * dt; } }
+      else if (c.zust === 'gras' && Math.sin(KH.t * .3 + c.s * 40) > .7) { c.x += Math.sin(c.a) * .06 * dt; c.z += Math.cos(c.a) * .06 * dt; }          // grasend ein paar Schritte weiter
+      if (c.zust === 'geh') c.a += clamp(angDiff(c.a, c.za), -.6 * dt, .6 * dt);
+      c.nY -= dt; if (c.nY <= 0) { c.nY = .4; c.y = H(c.x, c.z); c.p = Math.atan2(H(c.x - Math.sin(c.a) * .8, c.z - Math.cos(c.a) * .8) - H(c.x + Math.sin(c.a) * .8, c.z + Math.cos(c.a) * .8), 1.6); }   // am Hang geneigt
+      const mi = c.fell * 2 + (c.gras ? 1 : 0), m = KH.M[mi]; if (n[mi] >= KH_KMAX) continue;
+      _khE.set(c.p, c.a, 0); _khQ.setFromEuler(_khE); _khP.set(c.x, c.y, c.z); _khS.setScalar(c.s); _khM.compose(_khP, _khQ, _khS); m.setMatrixAt(n[mi]++, _khM); sx += c.x; sz += c.z; }
+    h.mx = sx / h.K.length; h.mz = sz / h.K.length; }
+  KH.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
 /* ============================================================ Spielablauf in der durchgehenden 1:1-Welt */
 let busy = false, started = false, camYaw = 0, camPitch = .28, camZoom = 1, lastCamInput = -9, camSnap = true, startT = 0, portalCool = 0;
 const state = { money: 200, time: 17.05, mission: null, lastHub: null };
@@ -5452,7 +5497,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;
@@ -5506,7 +5551,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

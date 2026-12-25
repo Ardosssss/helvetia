@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kühe auf den Weiden (25.12.2026)
+
+- **Neu** (`src/kuehe.js`): Auf Weiden in der Nähe der Figur grasen Kuhherden. Sie folgen keinen Daten.
+  - **Ort:** wo das Luftbild Wiese zeigt (wie bei den Grasbüscheln: grün, nicht Wald, nicht Acker). Ausgeschlossen sind Orte (Radius plus 60 m), Felder mit mehr als 25 Gebäuden je 400 m, Strassen (bis 7 m vom Rand), Gebäude, Bäume und Wasser, Hänge steiler als etwa 30° und Lagen über 2300 m. Von 8 Punkten im Abstand von 25 m müssen 6 ebenfalls Wiese sein.
+  - **Herden:** 3 bis 9 Kühe, über 1200 m (Alpweiden) 6 bis 14. Höchstens 6 Herden mit zusammen 80 Kühen bis 450 m (Handy 3 Herden, 36 Kühe, 300 m). Näher als 250 m erscheinen sie nur ausserhalb des Blickfelds.
+  - **Rassen:** Braunvieh (graubraun), Fleckvieh (rotbraun, weisser Kopf und weisse Beine) und Holstein (schwarz, weisser Bauch und weisse Beine). Westlich von etwa 7,7° Ost (Emmental, Bern, Westschweiz) ist die Hälfte Fleckvieh, sonst 15 %; Holstein 20 %. Genähert.
+  - **Verhalten:** grasen mit gesenktem Kopf, stehen, gehen langsam (0,6 m/s) ein paar Meter auf der Weide; am Hang geneigt. Jede Kuh trägt eine Glocke.
+  - **Darstellung:** je Rasse und Haltung ein InstancedMesh, also 6 Draw-Calls für alle Kühe. Keine Kollision mit der Figur.
+- **Glocken** (`src/klang.js`, `klHerden`): Bisher läuteten Glocken an zufälligen Stellen, ohne sichtbare Kühe. Jetzt läuten sie genau an den sichtbaren Herden (bis 650 m): Grasende Kühe läuten oft, stehende selten, gehende im Schritt.
+- **Prüfung:**
+  - Alp bei Engelberg (1363 m): 6 Herden mit 7 bis 14 Kühen (42 Braunvieh, 9 Fleckvieh, 10 Holstein); 42 grasen, 11 stehen, 8 gehen.
+  - Emmental: grasendes Braunvieh und Holstein unter einer Hochspannungsleitung.
+  - Klang bei Engelberg: alle Glockenherden gehören zu sichtbaren Herden, Pegel an den Ketten vorhanden; 0 Fehler, keine Klang-Warnungen.
+- **Prüfung** (`pruefung_desktop_kuehe.json`, `pruefung_handy_kuehe.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,45 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,95 m, 9,3 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 106 (25.12.2026)
+
+- Beide Live-Branches stehen auf d136159. Neu: Boote an den Stegen.
+- Geändert ist nur der Spielcode (`src/freizeit.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Zürich, Hafen Enge:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - 305 Boote an den Stegen in der Umgebung.
+
 ## Boote an den Stegen (25.12.2026)
 
 - **Neu** (`src/freizeit.js`, `fzBoote`): An den Linienstegen aus OSM (`man_made=pier`) liegen Boote. Sie folgen keinen Daten.

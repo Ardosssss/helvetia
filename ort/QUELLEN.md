@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gartenwirtschaften und Terrassen (25.12.2026)
+
+- **Quelle:** Gaststätten mit Plätzen im Freien aus OpenStreetMap (ODbL): `pipeline/terrassen.py` → `terrassen/terrassen.json`, 112 kB.
+  - Übernommen sind `amenity=restaurant`, `cafe`, `ice_cream`, `bar`, `pub`, `biergarten`, wenn `outdoor_seating=yes` (oder `beer_garden=yes`) gesetzt ist; Biergärten immer.
+  - Ergebnis: 5838 Einträge, davon 3886 Restaurants, 1184 Cafés, 656 Bars und 112 Biergärten.
+- **Tische** (`src/terrassen.js`):
+  - Bei den 6 nächsten Gaststätten bis 120 m von der Figur (Handy 4 bis 80 m, Sparbetrieb 3).
+  - Vom OSM-Punkt aus geht es Richtung nächste Strasse bis vor die Hauswand, dann in bis zu drei Reihen parallel zur Strasse: 8 Tische, in Biergärten 12.
+  - Je Tisch zwei Stühle einander gegenüber.
+  - Nicht auf der Fahrbahn (1 m Abstand, in Fussgängerzonen 1,2 m von der Mitte), nicht im Haus, nicht im Wasser und nicht am steilen Hang. Auf erhöhten Trottoirs stehen sie auf deren Höhe.
+- **Sonnenschirme:** von 9 bis 20 Uhr schachbrettartig über jedem zweiten Tisch, in einer Farbe je Gaststätte (weiss, beige, rot, grün, blau, gelb; genähert).
+- **Gäste:**
+  - Zu den Öffnungszeiten sitzen Gäste an 30 bis 80 % der Plätze (fester Zufall je Gaststätte), höchstens 8 (Handy 4), mit den Unterarmen auf dem Tisch.
+  - Öffnungszeiten (genähert): Restaurant 11.30–14 und 18–22.30 Uhr, Café 8–18.30, Bar 16–1, Biergarten 11–22.
+- **Prüfung:**
+  - Zürich, Niederdorf: 30 Tische mit 17 Schirmen und 8 Gästen, unter anderem vor der Raclette Factory.
+  - Luzern, Unter der Egg (Gasthaus Schiff): 41 Tische mit 21 blauen Schirmen und 8 Gästen.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_terr.json`):
+  - Desktop: 2/2 Ziele, 1,75 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,4 m, 9/9 Wände, 11,4 Bilder/s.
+  - 0 Fehler.
+- **Fehler vor dem Commit gefunden:** Die erste Fassung hiess `trInit` wie die Funktion der echten Bäume in `src/c_zone.js` und hätte sie überschrieben. Umbenannt in `trsInit`; seither prüfe ich auch doppelte Funktionsnamen.
+- **Grenzen:** OSM verzeichnet nur, dass es Plätze im Freien gibt; Lage, Zahl der Tische, Masse und Farben sind genähert.
+
 ## Livegang 128 (25.12.2026)
 
 - **Stand:** Commit 514b559 (Turmuhren) auf allen vier Zweigen.

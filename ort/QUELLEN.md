@@ -1230,6 +1230,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wanderer auf Pfaden (25.12.2026)
+
+- **Neu** (`src/d_ent.js`): Ausserhalb der Orte erscheinen tagsüber (7.30 bis 19.30 Uhr) Wanderer auf Fusswegen und Pfaden (OSM `footway`, `path`, `cycleway`, `steps`; Strassenklasse 7).
+  - **Anzahl:** höchstens 5 zugleich (Handy 2), 30 bis 180 m von der Figur entfernt.
+  - **Aussehen:** dieselben Figuren wie die Fussgänger, mit Rucksack in fünf Farben (genähert).
+  - In den Orten bleibt es bei den bisherigen Fussgängern, ohne Rucksack.
+- **Prüfung beschleunigt** (200 s Spielzeit):
+  - Emmental: 5 Wanderer, alle auf Pfaden.
+  - Bild: zwei Wanderer mit orangem und grünem Rucksack auf einer Wegbrücke über die Emme. 0 Fehler.
+  - Vor der Begrenzung wurden im Emmental alle 26 Fussgänger zu Wanderern.
+- **Grenze:** Bei Trübsee und am Weissenstein enthält der Regionsdatensatz kaum Pfade (bei Trübsee einer im Umkreis von 1,5 km); dort erscheinen keine Wanderer.
+- **Prüfung** (`pruefung_desktop_wanderer.json`, `pruefung_handy_wanderer.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,81 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,89 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 110 (25.12.2026)
+
+- Beide Live-Branches stehen auf 19a7880. Neu: Schafe auf den Alpweiden.
+- Geändert ist nur der Spielcode (`src/kuehe.js`, `src/klang.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test bei Trübsee:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Nach 85 s: 3 Schafherden (18, 11 und 10 Tiere) und 3 Kuhherden.
+
 ## Schafe auf den Alpweiden (25.12.2026)
 
 - **Neu** (`src/kuehe.js`, gleiche Logik wie die Kühe): Schafherden mit 8 bis 24 Tieren.

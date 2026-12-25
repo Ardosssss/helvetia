@@ -15,6 +15,10 @@ function glbLesen(buf) {                                // glb (glTF 2.0, binär
     return { a: new C(bin, (v.byteOffset || 0) + (a.byteOffset || 0), a.count * k), k, norm: a.normalized ? (C === Uint8Array ? 255 : C === Uint16Array ? 65535 : 1) : 0 }; };
   return { js, acc };
 }
+function glbBereich(f) {                              // Bereich je Ecke aus COLOR_0: Bits in R, G, B (je 0/1), Bit 3 als Alpha 0 (pipeline/blender/bau.py)
+  const n = f.a.length / f.k, reg = new Uint8Array(n), h = (f.norm || 1) / 2;
+  for (let i = 0; i < n; i++) reg[i] = (f.a[i * f.k] > h) + 2 * (f.a[i * f.k + 1] > h) + 4 * (f.a[i * f.k + 2] > h) + (f.k > 3 && f.a[i * f.k + 3] < h ? 8 : 0);
+  return reg; }
 async function menschLaden() {                         // Desktop: fein (nah) aus mensch.glb, grob und fern aus mensch_grob.glb, Handy nur mensch_grob.glb
   for (const datei of coarse ? ['modelle/mensch_grob.glb'] : ['modelle/mensch.glb', 'modelle/mensch_grob.glb'])
     try { const r = await fetch(datei); if (!r.ok) continue; const { js, acc } = glbLesen(await r.arrayBuffer()), sk = js.skins[0], m = new THREE.Matrix4(), welt = {}, eltern = {};
@@ -25,8 +29,7 @@ async function menschLaden() {                         // Desktop: fein (nah) au
       for (const k of K) { const ek = k.e && K.find(q => q.n === k.e);                  // Unterarm und Unterschenkel hängen in der Ruhelage senkrecht unter dem Elternglied;
         if (ek && ek.e) { ek.q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), k.d.clone().normalize()); k.p = new THREE.Vector3(0, -k.d.length(), 0); } else k.p = k.d; }   // die Abspreizung beim Binden (A-Haltung) merkt sich das Elternglied als Drehung
       if (!K.some(k => k.n === 'hips')) continue; const V = MENSCH.V || {};
-      for (const nd of js.nodes) { if (nd.mesh === undefined) continue; const pr = js.meshes[nd.mesh].primitives[0], A = pr.attributes, f = acc(A.COLOR_0), j = acc(A.JOINTS_0), w = acc(A.WEIGHTS_0), n = f.a.length / f.k, reg = new Uint8Array(n), h = (f.norm || 1) / 2;
-        for (let i = 0; i < n; i++) reg[i] = (f.a[i * f.k] > h) + 2 * (f.a[i * f.k + 1] > h) + 4 * (f.a[i * f.k + 2] > h) + (f.k > 3 && f.a[i * f.k + 3] < h ? 8 : 0);   // Bit 3 im Alpha
+      for (const nd of js.nodes) { if (nd.mesh === undefined) continue; const pr = js.meshes[nd.mesh].primitives[0], A = pr.attributes, j = acc(A.JOINTS_0), w = acc(A.WEIGHTS_0), reg = glbBereich(acc(A.COLOR_0));
         const sw = w.norm ? Float32Array.from(w.a, x => x / w.norm) : w.a, ix = acc(pr.indices).a;
         V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: new THREE.BufferAttribute(acc(A.NORMAL).a, 3), si: new THREE.Uint16BufferAttribute(Uint16Array.from(j.a), 4),
           sw: new THREE.BufferAttribute(sw, 4), idx: new THREE.BufferAttribute(ix instanceof Uint8Array ? Uint16Array.from(ix) : ix, 1), reg, dr: ix.length / 3 }; }

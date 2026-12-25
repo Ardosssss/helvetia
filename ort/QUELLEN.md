@@ -36,6 +36,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
 | Helle Sterne (Lage, Helligkeit, Farbindex) | HYG Database v4.1 (astronexus), `hygdata_v41.csv` von `raw.githubusercontent.com/astronexus/HYG-Database`; Auszug `sterne/sterne.json` (pipeline/sterne.py) | Abruf 25.12.2026 | CC BY-SA 4.0 (Namensnennung, Weitergabe unter gleichen Bedingungen; gilt auch für `sterne/sterne.json`) |
 | Menschenfigur (Form, Skelett, Gewichte, Bereiche) | Eigene Arbeit: `pipeline/blender/mensch.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/mensch.glb`, `modelle/mensch_grob.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. Blender ist nur Werkzeug, seine Ausgaben gehören dem Ersteller. |
+| Kuh (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/kuh.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/kuh.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1231,6 +1232,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Kühe aus Blender (25.12.2026)
+
+- **Was:** Die Kühe auf den Weiden sind jetzt in Blender gebaute, weiche Körper statt Quader (`pipeline/blender/kuh.py`, eigene Arbeit).
+  - Rumpf mit Hüft- und Sitzbeinhöckern, Widerrist und Wamme.
+  - Vier Beine mit Knie, Sprunggelenk und Klauen, Euter mit Zitzen, Schwanz mit Quaste.
+  - Hals und Kopf mit Ohren, kurzen Hörnern und Augen, Riemen mit Glocke.
+- **Haltungen:** stehend (Kopf leicht gesenkt) und grasend (Maul am Boden, 6 cm über Grund). Kopf und Hals sind je Haltung in einem eigenen Kopfrahmen gebaut.
+- **Netz:** Voxel-Remesh und Glätten wie bei der Menschenfigur. Die gemeinsamen Werkzeuge liegen jetzt in `pipeline/blender/bau.py`.
+  - Fein 1770 Dreiecke (Desktop), grob 920 (Handy), Datei `modelle/kuh.glb` 175 kB.
+- **Rassen im Spiel** (`src/kuehe.js`, Farben wie bisher, genähert):
+  - Braunvieh graubraun mit dunklem Maul.
+  - Fleckvieh rotbraun mit weissem Kopf, weissem Bauch und weissen Unterbeinen.
+  - Holstein schwarz mit weissen Flecken, weisser Blesse, weissem Bauch und weissen Unterbeinen.
+  - Weiterhin ein InstancedMesh je Rasse und Haltung (6 Zeichenaufrufe für alle Kühe).
+- **Schafe** bleiben vorerst aus Quadern. Fehlt die Datei, baut das Spiel die alten Quaderkühe.
+- **Prüfung:**
+  - Weide bei Beromünster: Herde mit Fleckvieh und Braunvieh, grasend und stehend. Dazu eine Holstein-Herde, stehend.
+  - Bildvergleich mit den Quaderkühen geprüft. 0 Fehler.
+- **Regression** (TAG kuh): Desktop 2/2 Ziele, 9/9 Wände, 1,7 Bilder/s (Testrechner weiterhin langsamer, siehe Menschenfigur); Handy 2/2, 9/9, 8,9 Bilder/s. 0 Fehler.
 
 ## Livegang 141 (25.12.2026)
 

@@ -3,7 +3,8 @@
    abseits von Strassen, Gebäuden, Bäumen und Wasser, nicht steiler als etwa 30 Grad, unter 2300 m. Rassen nach Landesteil genähert: im Westen mehr Fleckvieh
    (rotbraun mit weissem Kopf und weissen Beinen), sonst mehr Braunvieh (graubraun), dazu Holstein (schwarz mit weissem Bauch und weissen Beinen).
    Die Kühe grasen (Kopf unten), stehen oder gehen langsam ein paar Meter; jede trägt eine Glocke. Die Glocken (src/klang.js klHerden) folgen den sichtbaren Herden.
-   Darstellung: je Fell und Haltung ein InstancedMesh (6 Draw-Calls für alle Kühe, 4 für alle Schafe). Keine Kollision mit der Figur. */
+   Darstellung: je Fell und Haltung ein InstancedMesh (6 Draw-Calls für alle Kühe, 4 für alle Schafe). Keine Kollision mit der Figur.
+   Die Kühe kommen aus Blender (modelle/kuh.glb, siehe khBlender), die Schafe sind noch aus Quadern gebaut. */
 const KH = { H: [], t: 0, nT: 0, M: null }, KH_MAX = coarse ? 3 : 6, KH_R = coarse ? 300 : 450, KH_KMAX = coarse ? 36 : 80, KH_SMAX = coarse ? 40 : 100, KH_FELL = ['braun', 'fleck', 'holstein', 'schaf', 'schafbraun'];
 /* Schafe (gleiche Logik): Herden von 8 bis 24 Tieren, bis 2700 m und bis etwa 40 Grad steil; über 1800 m 60 % der Herden, ab 1200 m 25 %, darunter 8 %. Weisses Alpenschaf (75 %) und
    schwarzbraunes Bergschaf (25 %), genähert; kleinere, hellere Glocken. */
@@ -13,7 +14,23 @@ function khSchaf(fell, gras) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1
   if (!gras) { B(-.1, .1, .62, .86, .42, .72, KOPF); B(-.07, .07, .62, .72, .72, .8, '#2a2420'); for (const q of [-1, 1]) B(q * .1, q * .2, .78, .82, .5, .58, KOPF); B(-.04, .04, .5, .6, .4, .48, '#b8902e'); }   // Kopf, Maul, Ohren, Glocke
   else { B(-.1, .1, .05, .32, .48, .72, KOPF); B(-.07, .07, .01, .08, .5, .7, '#2a2420'); for (const q of [-1, 1]) B(q * .1, q * .2, .26, .3, .52, .6, KOPF); B(-.04, .04, .3, .4, .44, .52, '#b8902e'); }
   return K.geo(); }
-function khModell(fell, gras) { if (fell.startsWith('schaf')) return khSchaf(fell, gras); const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+/* Kühe aus Blender (modelle/kuh.glb, pipeline/blender/kuh.py, eigene Arbeit): weicher Körper mit Hüfthöckern, Euter, Wamme, Klauen, Hörnern, Riemen und Glocke,
+   stehend und grasend; Bereiche je Ecke, hier nach Rasse gefärbt (Holstein mit Flecken und Blesse). Handy: grobe Stufe. Fehlt die Datei, bleiben die Kühe aus Quadern. */
+const KUH = { V: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
+  braun: ['#77675a', '#7d6e61', '#77675a', '#6a5b50', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#3f352e', '#77675a', '#6a5b50'],
+  fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2', '#d8a59c', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f0ebe2', '#9a5833', '#f0ebe2'],
+  holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f2f2ee', '#f2f2ee', '#f2f2ee'] };
+async function kuhLaden() {
+  try { const r = await fetch('modelle/kuh.glb'); if (!r.ok) return; const { js, acc } = glbLesen(await r.arrayBuffer()), V = {};
+    for (const nd of js.nodes) { if (nd.mesh === undefined) continue; const pr = js.meshes[nd.mesh].primitives[0], A = pr.attributes, ix = acc(pr.indices).a;
+      V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: new THREE.BufferAttribute(acc(A.NORMAL).a, 3), idx: new THREE.BufferAttribute(ix instanceof Uint8Array ? Uint16Array.from(ix) : ix, 1), reg: glbBereich(acc(A.COLOR_0)) }; }
+    if (V.kuh_steht || V.kuh_steht_grob) KUH.V = V;
+  } catch (e) { console.warn('Kuh (modelle/kuh.glb) nicht geladen:', e.message); }
+}
+function khBlender(fell, gras) { const art = 'kuh_' + (gras ? 'grast' : 'steht'), V = KUH.V && ((coarse && KUH.V[art + '_grob']) || KUH.V[art] || KUH.V[art + '_grob']), F = KUH_FARBE[fell]; if (!V || !F) return null;
+  const C = F.map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; }), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(C[V.reg[i]] || C[0], i * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(V.idx); return g; }
+function khModell(fell, gras) { if (fell.startsWith('schaf')) return khSchaf(fell, gras); const KB = khBlender(fell, gras); if (KB) return KB; const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
   const F = { braun: ['#77675a', '#77675a', '#77675a', '#6a5b50'], fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2'], holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f'] }[fell], [RUMPF, BAUCH, BEIN, KOPF] = F, KLAUE = '#2a2420';
   B(-.3, .3, .72, 1.32, -.8, .75, RUMPF); if (fell !== 'braun') B(-.305, .305, .72, .88, -.6, .55, BAUCH);                                              // Rumpf, heller Bauch
   for (const sx of [-.19, .19]) for (const z of [-.62, .55]) { B(sx - .07, sx + .07, .08, .5, z - .07, z + .07, BEIN); B(sx - .075, sx + .075, .5, .78, z - .08, z + .08, RUMPF); B(sx - .075, sx + .075, 0, .08, z - .075, z + .075, KLAUE); }   // Beine

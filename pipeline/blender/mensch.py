@@ -16,11 +16,12 @@ Ablauf (alles in Blender, ohne Oberfläche):
 Masse in Metern, Spielachsen: y oben, +z vorn, +x links der Figur. Blender: (x, -z, y).
 Aufruf: python3 mensch.py  (Python mit dem Modul bpy, z. B. pip install bpy) oder blender -b -P mensch.py
 """
-import bpy, bmesh, math, os
+import bpy, bmesh, math, os, sys
 from mathutils import Vector, kdtree
 from mathutils.bvhtree import BVHTree
 
-HIER = os.path.dirname(os.path.abspath(__file__))
+HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
+from bau import B, S, Bau, rho, remesh                                 # gemeinsame Bauwerkzeuge (bau.py)
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'mensch.glb')
 FEIN, GROB, FERN = 3600, 1500, 600                        # Zieldreiecke des Körpers (nah, mittel, fern)
 HAUT, HAARE, OBEN, AERMEL, HOSE, SCHUHE, AUGEN, KRAGEN, WEISS, LIPPEN = range(10)   # Bereiche (Bits in R, G, B; Bit 3 als Alpha 0)
@@ -28,10 +29,6 @@ RUMPF, ARM_L, ARM_R, BEIN_L, BEIN_R = range(5)                                  
 SCHAEDEL, LANGHAAR = ((0, 1.738, .006), (.079, .108, .097)), ((0, 1.63, -.058), (.082, .135, .05))
 SCHULTER, OBERARM, UNTERARM = (.20, 1.465, 0), .30, .26                  # Schultergelenk, Längen bis Ellbogen und Handgelenk
 A_WINKEL = .21                                                           # Arme beim Bauen und Binden 12° abgespreizt (A-Haltung), damit sie nicht mit dem Rumpf verschmelzen
-
-
-def rho(p, e):
-    (cx, cy, cz), (rx, ry, rz) = e; return math.sqrt(((p[0] - cx) / rx) ** 2 + ((p[1] - cy) / ry) ** 2 + ((p[2] - cz) / rz) ** 2)
 
 
 def bereich(teil, p, lang):
@@ -54,77 +51,6 @@ def a_haltung(p, s, richtung=1):
     """Punkt eines Arms (gebaut hängend) um das Schultergelenk nach aussen drehen (richtung -1: zurück); s = +1 links, -1 rechts."""
     dx, dy = p[0] - SCHULTER[0] * s, p[1] - SCHULTER[1]; w = A_WINKEL * s * richtung; c, si = math.cos(w), math.sin(w)
     return Vector((SCHULTER[0] * s + dx * c - dy * si, SCHULTER[1] + dx * si + dy * c, p[2]))
-
-
-def B(x, y, z): return Vector((x, -z, y))                  # Spiel -> Blender
-def S(v): return (v.x, v.z, -v.y)                          # Blender -> Spiel
-
-
-def glatt(ks, n):
-    """Catmull-Rom durch die Stützwerte ks (Listen gleicher Länge), n Schritte je Abschnitt."""
-    out = []
-    for i in range(len(ks) - 1):
-        a, b, c, d = ks[max(0, i - 1)], ks[i], ks[i + 1], ks[min(len(ks) - 1, i + 2)]
-        for s in range(n):
-            t = s / n
-            out.append([.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(len(b))])
-    out.append(list(ks[-1]))
-    return out
-
-
-class Bau:
-    def __init__(self):
-        self.bm = bmesh.new(); self.punkte = []; self.marken = []; self.tf = None
-
-    def _ring(self, c, t, ra, rb, n, quer):
-        t = t.normalized(); s = quer - t * quer.dot(t)
-        if s.length < 1e-6: s = Vector((0, 0, 1)) - t * t.z
-        s.normalize(); u = t.cross(s)
-        return [c + s * (ra * math.cos(2 * math.pi * k / n)) + u * (rb * math.sin(2 * math.pi * k / n)) for k in range(n)]
-
-    def roehre(self, ks, marke, n=28, schritte=5, quer=(1, 0, 0), kappe=(1, 1)):
-        """ks: Stützwerte (x, y, z, ra, rb) in Spielachsen; ra quer (Richtung quer), rb senkrecht dazu. marke: Bereich oder Funktion(Spielpunkt) -> Bereich."""
-        P = glatt(ks, schritte); q = Vector(quer); C = [Vector(p[:3]) for p in P]; ringe = []
-        for i, p in enumerate(P):
-            t = C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]
-            ringe.append(self._ring(C[i], t, p[3], p[4], n, q))
-        for ende, sg in ((0, -1), (len(P) - 1, 1)):        # runde Enden
-            if not kappe[0 if ende == 0 else 1]: continue
-            t = (C[min(ende + 1, len(C) - 1)] - C[max(ende - 1, 0)]).normalized() * sg; r = min(P[ende][3], P[ende][4]); zus = []
-            for k in range(1, 5):
-                f = math.cos(k / 5 * math.pi / 2); h = math.sin(k / 5 * math.pi / 2) * r * .85
-                zus.append(self._ring(C[ende] + t * h, t * sg, P[ende][3] * f, P[ende][4] * f, n, q))
-            spitze = C[ende] + t * r * .85
-            if ende == 0: ringe = zus[::-1] + ringe; kopf = spitze
-            else: ringe = ringe + zus; fuss = spitze
-        if self.tf:
-            ringe = [[self.tf(p) for p in r] for r in ringe]
-            if kappe[0]: kopf = self.tf(kopf)
-            if kappe[1]: fuss = self.tf(fuss)
-        self._netz(ringe, kopf if kappe[0] else None, fuss if kappe[1] else None, marke)
-
-    def _netz(self, ringe, a, b, marke):
-        bm = self.bm; V = [[bm.verts.new(B(*p)) for p in r] for r in ringe]; n = len(ringe[0])
-        for i in range(len(V) - 1):
-            for k in range(n): bm.faces.new((V[i][k], V[i][(k + 1) % n], V[i + 1][(k + 1) % n], V[i + 1][k]))
-        if a is not None:
-            va = bm.verts.new(B(*a)); [bm.faces.new((V[0][(k + 1) % n], V[0][k], va)) for k in range(n)]
-        if b is not None:
-            vb = bm.verts.new(B(*b)); [bm.faces.new((V[-1][k], V[-1][(k + 1) % n], vb)) for k in range(n)]
-        for r in ringe:
-            for p in r: self._merk(p, marke)
-
-    def ellipsoid(self, c, r, marke, n=32):
-        bm2 = bmesh.new(); bmesh.ops.create_uvsphere(bm2, u_segments=n, v_segments=n // 2, radius=1)
-        for v in bm2.verts:
-            p = Vector((c[0] + v.co.x * r[0], c[1] + v.co.y * r[1], c[2] + v.co.z * r[2])); v.co = B(*p); self._merk(p, marke)
-        me = bpy.data.meshes.new('tmp'); bm2.to_mesh(me); bm2.free(); self.bm.from_mesh(me); bpy.data.meshes.remove(me)
-
-    def _merk(self, p, marke):
-        p = Vector(p); self.punkte.append(p); self.marken.append(marke(p) if callable(marke) else marke)
-
-    def objekt(self, name):
-        me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
 
 
 def koerper(lang):
@@ -152,20 +78,6 @@ def koerper(lang):
     K.ellipsoid((0, 1.768, -.016), (.086, .102, .1), RUMPF)                                                                                                                       # Haare (Kappe über dem Schädel)
     if lang: K.ellipsoid(*LANGHAAR, RUMPF)                                                                                                                                       # lange Haare am Rücken
     return K
-
-
-def remesh(o, ziel, marke):
-    """Voxel-Remesh und Glätten, dann Reduzieren auf ziel Dreiecke. Ecken an Bereichsgrenzen (marke(Spielpunkt) -> Bereich) bleiben fein, damit Kragen, Gürtellinie und Ärmel glatt verlaufen."""
-    o.modifiers.new('rm', 'REMESH').mode = 'VOXEL'; o.modifiers['rm'].voxel_size = .0055; o.modifiers['rm'].adaptivity = 0
-    sm = o.modifiers.new('gl', 'LAPLACIANSMOOTH'); sm.iterations = 6; sm.lambda_factor = .6; sm.use_volume_preserve = True
-    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear()
-    lab = [marke(Vector(S(v.co))) for v in me.vertices]; nb = [[] for _ in me.vertices]
-    for e in me.edges: a, b = e.vertices; nb[a].append(b); nb[b].append(a)
-    grenze = {i for i in range(len(lab)) if any(lab[j] != lab[i] for j in nb[i])}
-    t = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(t); vg = t.vertex_groups.new(name='grenze'); vg.add(list(grenze), 0.85, 'REPLACE')
-    n = sum(len(p.vertices) - 2 for p in me.polygons)
-    dz = t.modifiers.new('dz', 'DECIMATE'); dz.ratio = ziel / n; dz.use_collapse_triangulate = True; dz.vertex_group = 'grenze'; dz.invert_vertex_group = True; dz.vertex_group_factor = 1
-    dg = bpy.context.evaluated_depsgraph_get(); out = bpy.data.meshes.new_from_object(t.evaluated_get(dg)); bpy.data.objects.remove(t); bpy.data.meshes.remove(me); return out
 
 
 def gesicht(me):

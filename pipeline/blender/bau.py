@@ -1,0 +1,150 @@
+"""Gemeinsame Bauwerkzeuge für die Blender-Modelle von Helvetia (pipeline/blender/mensch.py, kuh.py; eigene Arbeit).
+
+Röhren mit glatt verlaufenden Ellipsen-Querschnitten und Ellipsoide in Spielachsen (y oben, +z vorn), Voxel-Remesh zu einer geschlossenen Haut,
+Glätten und Reduzieren mit feinerem Netz an Bereichsgrenzen. Spiel (x, y, z) = Blender (x, -z, y) wie beim glTF-Export mit y oben.
+"""
+import bpy, bmesh, math
+from mathutils import Vector
+
+
+def B(x, y, z): return Vector((x, -z, y))                  # Spiel -> Blender
+def S(v): return (v.x, v.z, -v.y)                          # Blender -> Spiel
+
+
+def glatt(ks, n):
+    """Catmull-Rom durch die Stützwerte ks (Listen gleicher Länge), n Schritte je Abschnitt."""
+    out = []
+    for i in range(len(ks) - 1):
+        a, b, c, d = ks[max(0, i - 1)], ks[i], ks[i + 1], ks[min(len(ks) - 1, i + 2)]
+        for s in range(n):
+            t = s / n
+            out.append([.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(len(b))])
+    out.append(list(ks[-1]))
+    return out
+
+
+class Bau:
+    def __init__(self):
+        self.bm = bmesh.new(); self.punkte = []; self.marken = []; self.tf = None
+
+    def _ring(self, c, t, ra, rb, n, quer):
+        t = t.normalized(); s = quer - t * quer.dot(t)
+        if s.length < 1e-6: s = Vector((0, 0, 1)) - t * t.z
+        s.normalize(); u = t.cross(s)
+        return [c + s * (ra * math.cos(2 * math.pi * k / n)) + u * (rb * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+    def roehre(self, ks, marke, n=28, schritte=5, quer=(1, 0, 0), kappe=(1, 1)):
+        """ks: Stützwerte (x, y, z, ra, rb) in Spielachsen; ra quer (Richtung quer), rb senkrecht dazu. marke: Bereich oder Funktion(Spielpunkt) -> Bereich."""
+        P = glatt(ks, schritte); q = Vector(quer); C = [Vector(p[:3]) for p in P]; ringe = []
+        for i, p in enumerate(P):
+            t = C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]
+            ringe.append(self._ring(C[i], t, p[3], p[4], n, q))
+        for ende, sg in ((0, -1), (len(P) - 1, 1)):        # runde Enden
+            if not kappe[0 if ende == 0 else 1]: continue
+            t = (C[min(ende + 1, len(C) - 1)] - C[max(ende - 1, 0)]).normalized() * sg; r = min(P[ende][3], P[ende][4]); zus = []
+            for k in range(1, 5):
+                f = math.cos(k / 5 * math.pi / 2); h = math.sin(k / 5 * math.pi / 2) * r * .85
+                zus.append(self._ring(C[ende] + t * h, t * sg, P[ende][3] * f, P[ende][4] * f, n, q))
+            spitze = C[ende] + t * r * .85
+            if ende == 0: ringe = zus[::-1] + ringe; kopf = spitze
+            else: ringe = ringe + zus; fuss = spitze
+        if self.tf:
+            ringe = [[self.tf(p) for p in r] for r in ringe]
+            if kappe[0]: kopf = self.tf(kopf)
+            if kappe[1]: fuss = self.tf(fuss)
+        self._netz(ringe, kopf if kappe[0] else None, fuss if kappe[1] else None, marke)
+
+    def _netz(self, ringe, a, b, marke):
+        bm = self.bm; V = [[bm.verts.new(B(*p)) for p in r] for r in ringe]; n = len(ringe[0])
+        for i in range(len(V) - 1):
+            for k in range(n): bm.faces.new((V[i][k], V[i][(k + 1) % n], V[i + 1][(k + 1) % n], V[i + 1][k]))
+        if a is not None:
+            va = bm.verts.new(B(*a)); [bm.faces.new((V[0][(k + 1) % n], V[0][k], va)) for k in range(n)]
+        if b is not None:
+            vb = bm.verts.new(B(*b)); [bm.faces.new((V[-1][k], V[-1][(k + 1) % n], vb)) for k in range(n)]
+        for r in ringe:
+            for p in r: self._merk(p, marke)
+
+    def ellipsoid(self, c, r, marke, n=32):
+        bm2 = bmesh.new(); bmesh.ops.create_uvsphere(bm2, u_segments=n, v_segments=n // 2, radius=1)
+        for v in bm2.verts:
+            p = Vector((c[0] + v.co.x * r[0], c[1] + v.co.y * r[1], c[2] + v.co.z * r[2]))
+            if self.tf: p = Vector(self.tf(p))
+            v.co = B(*p); self._merk(p, marke)
+        me = bpy.data.meshes.new('tmp'); bm2.to_mesh(me); bm2.free(); self.bm.from_mesh(me); bpy.data.meshes.remove(me)
+
+    def _merk(self, p, marke):
+        p = Vector(p); self.punkte.append(p); self.marken.append(marke(p) if callable(marke) else marke)
+
+    def objekt(self, name):
+        me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
+
+
+def rho(p, e):
+    (cx, cy, cz), (rx, ry, rz) = e; return math.sqrt(((p[0] - cx) / rx) ** 2 + ((p[1] - cy) / ry) ** 2 + ((p[2] - cz) / rz) ** 2)
+
+
+def remesh(o, ziel, marke, schutz=.85):
+    """Voxel-Remesh und Glätten, dann Reduzieren auf ziel Dreiecke. Ecken an Bereichsgrenzen (marke(Spielpunkt) -> Bereich) bleiben feiner (schutz 0 bis 1), damit Grenzen glatt verlaufen."""
+    o.modifiers.new('rm', 'REMESH').mode = 'VOXEL'; o.modifiers['rm'].voxel_size = .0055; o.modifiers['rm'].adaptivity = 0
+    sm = o.modifiers.new('gl', 'LAPLACIANSMOOTH'); sm.iterations = 6; sm.lambda_factor = .6; sm.use_volume_preserve = True
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear()
+    lab = [marke(Vector(S(v.co))) for v in me.vertices]; nb = [[] for _ in me.vertices]
+    for e in me.edges: a, b = e.vertices; nb[a].append(b); nb[b].append(a)
+    grenze = {i for i in range(len(lab)) if any(lab[j] != lab[i] for j in nb[i])}
+    t = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(t); vg = t.vertex_groups.new(name='grenze'); vg.add(list(grenze), schutz, 'REPLACE')
+    n = sum(len(p.vertices) - 2 for p in me.polygons)
+    dz = t.modifiers.new('dz', 'DECIMATE'); dz.ratio = ziel / n; dz.use_collapse_triangulate = True; dz.vertex_group = 'grenze'; dz.invert_vertex_group = True; dz.vertex_group_factor = 1
+    dg = bpy.context.evaluated_depsgraph_get(); out = bpy.data.meshes.new_from_object(t.evaluated_get(dg)); bpy.data.objects.remove(t); bpy.data.meshes.remove(me); return out
+
+
+def rahmen(P, F):
+    """Kopfrahmen aus Genick P und Blickrichtung F (zum Maul): Ursprung, seitlich, oben, vorn."""
+    P = Vector(P); F = Vector(F).normalized(); X = Vector((1, 0, 0)); U = F.cross(X).normalized()
+    if U.y < 0: U = -U
+    return P, X, U, F
+
+
+def lokal_zu_welt(q, fr):
+    P, X, U, F = fr; return P + X * q[0] + U * q[1] + F * q[2]
+
+
+def welt_zu_lokal(p, fr):
+    P, X, U, F = fr; d = Vector(p) - P; return (d.dot(X), d.dot(U), d.dot(F))
+
+
+def tier_zubehoer(me, fr, hals, auge, riemen, glocke, marken):
+    """Augen (auge: Lage im Kopfrahmen und Radien), Riemen um den Hals (riemen: Radien quer und hoch) und Glocke (glocke: Radius unten) als eigene Teile.
+    hals: zwei Punkte der Halsachse, der Riemen sitzt dazwischen. marken: Bereiche (Auge, Riemen, Glocke). Gibt {Flächennummer: Bereich} zurück."""
+    bm = bmesh.new(); bm.from_mesh(me); teile = {}; AUGE, RIEMEN, GLOCKE = marken
+    def dazu(T, marke):
+        m2 = bpy.data.meshes.new('t'); T.bm.to_mesh(m2); T.bm.free(); n0 = len(bm.faces); bm.from_mesh(m2); bpy.data.meshes.remove(m2); bm.faces.ensure_lookup_table()
+        for f in bm.faces[n0:]: teile[f.index] = marke
+    (ax, ay, az), r = auge
+    for s in (-1, 1):
+        T = Bau(); T.tf = lambda q: lokal_zu_welt(q, fr); T.ellipsoid((ax * s, ay, az), r, AUGE, n=8); dazu(T, AUGE)
+    a, b = Vector(hals[0]), Vector(hals[1]); c = a + (b - a) * .35; t = (b - a).normalized(); X = Vector((1, 0, 0)); U = t.cross(X).normalized(); r1, r2 = riemen
+    ring = [tuple(c + X * (r1 * math.cos(w)) + U * (r2 * math.sin(w))) + (r1 * .14, r1 * .085) for w in [2 * math.pi * k / 16 for k in range(17)]]
+    T = Bau(); T.roehre(ring, RIEMEN, n=4, schritte=1, quer=tuple(t), kappe=(0, 0)); dazu(T, RIEMEN)
+    u = c - U * r2 if (c - U * r2).y < (c + U * r2).y else c + U * r2; g = glocke
+    T = Bau(); T.roehre([(u.x, u.y + .005, u.z, g * .46, g * .46), (u.x, u.y - g * .77, u.z, g * .7, g * .7), (u.x, u.y - g * 1.85, u.z, g, g * .92)], GLOCKE, n=10, schritte=2); dazu(T, GLOCKE)
+    bm.to_mesh(me); bm.free(); return teile
+
+
+def bereiche_setzen(me, marke, zusatz):
+    """Bereich je Fläche als Eckfarbe (Bits in R, G, B, Bit 3 als Alpha 0): aus zusatz oder marke(Flächenmitte in Spielachsen)."""
+    ca = me.color_attributes.new('bereich', 'FLOAT_COLOR', 'CORNER')
+    for p in me.polygons:
+        if p.index in zusatz: m = zusatz[p.index]
+        else: c = sum((me.vertices[i].co for i in p.vertices), Vector()) / len(p.vertices); m = marke(Vector(S(c)))
+        col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
+        for li in p.loop_indices: ca.data[li].color = col
+    me.color_attributes.active_color = ca
+
+
+def statisch_exportieren(ziel, namen):
+    """Netze ohne Skelett als glb exportieren."""
+    bpy.ops.object.select_all(action='DESELECT')
+    for n in namen: bpy.data.objects[n].select_set(True)
+    bpy.ops.export_scene.gltf(filepath=ziel, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_skins=False, export_animations=False, export_normals=True,
+                              export_tangents=False, export_materials='NONE', export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True)

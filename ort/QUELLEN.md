@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegänge 116 und 117 (25.12.2026)
+
+- **Livegang 116** (2bb4392): Alpendohlen und Murmeltiere. **Livegang 117** (34e7ef4): Wasserfälle mit der neuen Repo-Ebene `wasserfall/faelle.json`. Kein Upload auf R2. Selbst live geschaltet.
+- Beide gemeinsam auf dem Stand 34e7ef4 live geprüft:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der acht Repo-Ebenen kamen mit 200, auch `wasserfall/faelle.json`.
+  - Trübsee: 3 Alpendohlenschwärme (14, 11 und 19 Tiere) und 3 Murmeltiergruppen (3, 5 und 5).
+  - Lauterbrunnen: 9 Wasserfälle in der Nähe, darunter Staubbachfall, Spissbachfall und Buchenbachfall; im Tal Krähen und Rotmilane.
+
 ## Wasserfälle (25.12.2026)
 
 - **Daten:** `pipeline/wasserfaelle.py` liest aus dem lokalen OSM-Auszug (Auszug vom 21.11.2026) alle Punkte und Linien mit `waterway=waterfall` oder `natural=waterfall`. Ergebnis `wasserfall/faelle.json`, 57 kB, Lizenz ODbL («© OpenStreetMap-Mitwirkende»):

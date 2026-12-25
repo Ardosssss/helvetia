@@ -1,0 +1,293 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 73.632,
+  "weg_m": 290,
+  "vmax": 11.59,
+  "abAchseMax": 1.4,
+  "kollisionsproben": 0,
+  "proben": 254,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.9,
+    -44029.9,
+    7.11,
+    0
+   ],
+   [
+    -2315,
+    -44031.9,
+    8.81,
+    0
+   ],
+   [
+    -2320.5,
+    -44034,
+    8.35,
+    0
+   ],
+   [
+    -2326.1,
+    -44036.2,
+    8.66,
+    0
+   ],
+   [
+    -2331.7,
+    -44038.4,
+    10.18,
+    0
+   ],
+   [
+    -2338.8,
+    -44041.1,
+    7.69,
+    0
+   ],
+   [
+    -2348.6,
+    -44044.9,
+    8.24,
+    0
+   ],
+   [
+    -2357.2,
+    -44048.2,
+    7.85,
+    0
+   ],
+   [
+    -2365.2,
+    -44051.3,
+    7.74,
+    0
+   ],
+   [
+    -2376,
+    -44055.4,
+    9.38,
+    0
+   ],
+   [
+    -2391.3,
+    -44061.4,
+    8.77,
+    0
+   ],
+   [
+    -2406.6,
+    -44067.4,
+    7.66,
+    0.06
+   ],
+   [
+    -2418.8,
+    -44073.4,
+    8.43,
+    0.74
+   ],
+   [
+    -2430.8,
+    -44079.1,
+    9.08,
+    0.43
+   ],
+   [
+    -2443.8,
+    -44086.8,
+    8.17,
+    0.17
+   ],
+   [
+    -2456.1,
+    -44094.9,
+    9.38,
+    0.33
+   ],
+   [
+    -2468.7,
+    -44097.9,
+    8.98,
+    0.92
+   ],
+   [
+    -2483.3,
+    -44097,
+    7.51,
+    0.35
+   ],
+   [
+    -2495.9,
+    -44094,
+    8.29,
+    0.27
+   ],
+   [
+    -2506.7,
+    -44091.4,
+    2.72,
+    0.77
+   ],
+   [
+    -2516.6,
+    -44087.9,
+    7.34,
+    0.59
+   ],
+   [
+    -2530.3,
+    -44082.8,
+    9.7,
+    0.1
+   ],
+   [
+    -2545,
+    -44077.8,
+    7.34,
+    0.03
+   ],
+   [
+    -2559.6,
+    -44073.1,
+    7.93,
+    0.01
+   ],
+   [
+    -2573.4,
+    -44068.8,
+    8.53,
+    0.21
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 9.5,
+  "frameMs": {
+   "median": 100,
+   "p95": 166.6
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 206,
+  "dreiecke": 228910,
+  "texturen": 171,
+  "geometrien": 1373
+ },
+ "fehler": []
+}

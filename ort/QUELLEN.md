@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Blinker beim Abbiegen; Lampen an der Karosseriekante (25.12.2026)
+
+- **Blinker** (`src/d_ent.js`):
+  - **Planung:** Jedes Verkehrsfahrzeug wählt den nächsten Strassenabschnitt schon 35 m vor dem Ende (bisher erst am Ende).
+  - **Wann es blinkt:** Gibt es dort mindestens zwei Möglichkeiten (also eine Kreuzung) und weicht die Richtung um mehr als 20° ab, blinkt es zur Seite des Abbiegens. Eine blosse Kurve ohne Abzweigung bleibt ohne Blinker.
+  - **Darstellung:** orange Lampen vorn und hinten an der Seite, 1,5-mal je Sekunde, auch am Tag. Nach dem Abbiegen blinkt es noch 1,5 s.
+  - Ist der geplante Abschnitt beim Erreichen besetzt, nimmt das Fahrzeug einen anderen freien.
+- **Lampen** (`vehGeo`): Scheinwerfer, Rücklichter, Brems- und Blinklichter sitzen jetzt an der gemessenen Vorder- und Hinterkante jedes Modells. Bisher steckten die Rücklichter von Limousine, Sportwagen und Geländewagen in der Kantenrundung der Karosserie und waren am Tag nicht zu sehen.
+- **Prüfung beschleunigt** (Sursee, 300 s Spielzeit):
+  - 16 % der Fahrzeug-Proben blinken, links und rechts etwa gleich oft.
+  - Bei 246 von 251 Abschnittswechseln nahm das Fahrzeug den geplanten Abschnitt.
+  - Alle 60 verfolgten Abbiegevorgänge mit Blinker gingen in die angezeigte Richtung (rechts blinken: Kurs dreht um rund −90°).
+- **Sichtprüfung:** Limousine von hinten mit roten Rücklichtern und orangem Blinker rechts; für das Prüfbild wurde die Blinkphase eingefroren. 0 Fehler.
+- **Grenzen:** Spurwechsel und Überholen gibt es im Verkehr nicht, darum auch keinen Blinker dafür. Traktoren haben keine Lampen.
+- **Prüfung** (`pruefung_desktop_blinker.json`, `pruefung_handy_blinker.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,39 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,40 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 108 (25.12.2026)
 
 - Beide Live-Branches stehen auf fee5c8e. Neu: Lieferwagen, Lastwagen und Traktoren im Verkehr; Lieferwagen und Lastwagen in der Garage.

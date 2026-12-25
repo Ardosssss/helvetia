@@ -21,7 +21,7 @@ function vehGeo(kind, paint, stripe) {
   const key = kind + paint + (stripe || ''); if (geoCache.has(key)) return geoCache.get(key);
   const P = [], gl = 0x1a2733, dk = 0x1c1e21, B = (...a) => P.push(box(...a));
   const wheels = (r, w, x, zf, zr, rr = r) => { for (const sx of [-1, 1]) { P.push([new THREE.CylinderGeometry(r, r, w, 12), 0x121315, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr, rr, w * (rr > r ? 1.5 : 1), 12), 0x121315, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(r * .55, r * .55, w + .02, 8), 0x9aa0a6, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr * .55, rr * .55, w * (rr > r ? 1.5 : 1) + .02, 8), 0x9aa0a6, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)]); } };
-  const lights = (y, z, x = .62) => { VL[kind] = [y, z, x]; B(.42, .15, .08, -x, y, z, 0xfff3c4); B(.42, .15, .08, x, y, z, 0xfff3c4); B(.42, .13, .08, -x, y + .03, -z, 0xc81e1e); B(.42, .13, .08, x, y + .03, -z, 0xc81e1e); };
+  let LP = null; const lights = (y, z, x = .62) => { LP = [y, z, x]; };                     // Lampen erst nach der Karosserie setzen (an deren gemessene Vorder- und Hinterkante)
   // Karosserie aus der Seitenansicht (Profil z, y über die Breite extrudiert, Kanten gerundet): Unterbau in Wagenfarbe, Fensterband, Dach, B-Säule
   const K = (pts, w, col, bev = .06) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([z, y]) => new THREE.Vector2(z, y))), { depth: Math.max(.02, w - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 3 }); g.translate(0, 0, -(w - 2 * bev) / 2); g.rotateY(-Math.PI / 2); g.computeVertexNormals(); P.push([g, col]); };
   if (kind === 'sedan') { K([[-2.2, .34], [2.18, .34], [2.26, .55], [2.18, .8], [1.15, .93], [-1.45, .97], [-2.18, .91], [-2.27, .6]], 1.8, paint); K([[1.12, .93], [.42, 1.36], [-.8, 1.36], [-1.43, .97]], 1.6, gl, .04); K([[.45, 1.34], [.38, 1.42], [-.78, 1.42], [-.84, 1.34]], 1.64, paint, .03);
@@ -38,6 +38,8 @@ function vehGeo(kind, paint, stripe) {
     lights(.95, 4.9, .95); wheels(.52, .34, 1.08, 3.55, -2.6); wheels(.52, .34, 1.08, -3.85, -3.85); }                                                     // (Masse genähert)
   else if (kind === 'tractor') { B(1.0, .8, 2.3, 0, 1.25, .75, paint); B(1.3, .5, 1.5, 0, 1.0, -.7, paint); P.push([taperBox(1.34, 1.25, 1.4, .88, .85), gl, TM(0, 1.9, -.75)]); B(1.2, .07, 1.25, 0, 2.55, -.75, paint); B(.12, 1.0, .12, .38, 2.1, 1.3, dk); B(.9, .3, .1, 0, 1.2, 1.92, 0xfff3c4); wheels(.48, .3, .72, 1.35, -.75, .85); }
   else if (kind === 'heli') { P.push([new THREE.SphereGeometry(1, 14, 10), paint, TM(0, 1.75, .4, 1.15, 1.15, 2.1)], [new THREE.SphereGeometry(1, 12, 8), gl, TM(0, 1.9, 1.35, 1.0, .92, 1.25)]); B(.34, .34, 4.4, 0, 2.05, -3.4, paint); B(.1, 1.3, .7, 0, 2.6, -5.4, 0xf2f2f0); B(1.5, .08, .5, 0, 2.2, -5.2, 0xf2f2f0); B(.5, .5, .5, 0, 2.95, .2, dk); B(.1, .1, 3.4, -1.0, .06, .4, dk); B(.1, .1, 3.4, 1.0, .06, .4, dk); for (const sx of [-1, 1]) for (const z of [-.5, 1.3]) B(.07, .9, .07, sx * .95, .5, z, dk); B(2.34, .22, .5, 0, 1.75, .3, 0xf2f2f0); }
+  if (LP) { const [y, z, x] = LP, g0 = merge(P); g0.computeBoundingBox(); const zf = Math.max(z, g0.boundingBox.max.z - .02), zr = Math.max(z, -g0.boundingBox.min.z - .02); g0.dispose();   // sonst stecken sie in der Kantenrundung
+    VL[kind] = [y, zf + .04, x, zr + .04]; for (const sx of [-x, x]) { B(.42, .15, .08, sx, y, zf, 0xfff3c4); B(.42, .13, .08, sx, y + .03, -zr, 0xc81e1e); } }
   const g = merge(P); geoCache.set(key, g); return g;
 }
 const vehMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x555555 });
@@ -328,10 +330,11 @@ function verkehrArt(rd, x, z) { const q = Math.random(), ort = PLACES.some(p => 
   if (!ort && rd.cls >= 3 && q < .12) return 'tractor'; if (rd.cls <= 2 && q > .88) return 'truck'; if (q > .76) return 'van';
   const r = Math.random(); return r < .6 ? 'sedan' : r < .86 ? 'suv' : 'sport'; }
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
-  if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null;
+  if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null; t.blink = 0; t.blinkT = 0; t.planRd = null; t.plan = null;
     if (t.kind !== 'bus') { const k = verkehrArt(h.rd, h.x, h.z); if (k !== t.kind) { t.kind = k; t.t = VT[k]; t.paint = k === 'tractor' ? TRAKTOR_LACK[Math.random() * 4 | 0] : PAINT[Math.random() * PAINT.length | 0]; t.m.geometry = vehGeo(k, t.paint);   // Art wechseln (Geometrie aus dem Vorrat)
       const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : 3.2, 1, VT[k].L * 1.25); } }
     if (t.kind === 'bus') { const lv = busLack(h.x, h.z); if (t.lv !== lv) { t.lv = lv; t.m.geometry = vehGeo('bus', lv); } } return; } t.live = false; t.m.visible = false; }
+const _bl1 = {}, _bl2 = {};
 function updTraffic(dt, px, pz, pv) {
   for (const t of traffic) {
     if (!t.live) { if (Math.random() < .12) placeTraffic(t, px, pz, false); continue; }
@@ -355,11 +358,16 @@ function updTraffic(dt, px, pz, pv) {
       const L = (t.t.L + u.t.L) / 2 + 2.5; want = Math.min(want, gap < L ? 0 : Math.max(0, u.sp) + (gap - L) * .6); }
     t.bremst = want < t.sp - .6 || (want < .2 && t.sp < 1.5);                                                                                 // Bremslichter (updFzLicht)
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;
+    if ((t.dir > 0 ? rd.len - t.s : t.s) < 35 && t.planRd !== rd) { t.planRd = rd; t.plan = null; const po = nodeOpts(t.dir > 0 ? rd.k1 : rd.k0).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));   // nächstes Stück 35 m vorher wählen
+      if (po.length) { const o = t.plan = po[Math.random() * po.length | 0]; roadPos(rd, t.dir > 0 ? rd.len : 0, _bl1); roadPos(o.rd, o.end === 0 ? Math.min(6, o.rd.len) : Math.max(0, o.rd.len - 6), _bl2);
+        const sg = o.end === 0 ? 1 : -1, cx = _bl1.tx * t.dir, cz = _bl1.tz * t.dir, nx = _bl2.tx * sg, nz = _bl2.tz * sg, w = Math.atan2(cx * nz - cz * nx, cx * nx + cz * nz);
+        if (po.length >= 2 && Math.abs(w) > .35) { t.blink = w > 0 ? 1 : -1; t.blinkT = 0; } } }                                                   // an Kreuzungen beim Abbiegen blinken (+1 rechts, -1 links)
+    if (t.blinkT > 0) { t.blinkT -= dt; if (t.blinkT <= 0) t.blink = 0; }
     if (t.s < 0 || t.s > rd.len) { const opts = nodeOpts(t.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));
       let frei = opts.filter(o => !traffic.some(u => u !== t && u.live && u.rd === o.rd && u.dir === (o.end === 0 ? 1 : -1) && (o.end === 0 ? u.s : o.rd.len - u.s) < (t.t.L + u.t.L) / 2 + 2));   // Anfang des nächsten Stücks frei?
       if (opts.length && !frei.length) { t.s = clamp(t.s, 0, rd.len); t.sp = 0; t.endW = (t.endW || 0) + dt;                              // sonst am Ende warten; nach 12 s ausser Sicht (über 80 m) neu einsetzen, damit sich nichts verkeilt
         if (t.endW > 12 && Math.hypot(t.x - px, t.z - pz) > 80) { t.endW = 0; t.live = false; t.m.visible = false; continue; } }
-      else if (opts.length) { t.endW = 0; const o = frei[Math.random() * frei.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
+      else if (opts.length) { t.endW = 0; const o = (t.plan && frei.find(q => q.rd === t.plan.rd && q.end === t.plan.end)) || frei[Math.random() * frei.length | 0]; if (t.blink) t.blinkT = 1.5; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
     const y = ground(t.x, t.z, t.y + 1), y2 = ground(t.x + dirx * 3, t.z + dirz * 3, y + 1), ta = Math.atan2(dirx, dirz); t.a = isNaN(t.a) ? ta : t.a + angDiff(t.a, ta) * Math.min(1, dt * 7); t.y = y; t.m.position.set(t.x, y, t.z); t.m.rotation.set(-Math.atan2(y2 - y, 3), t.a, 0);
   }
 }
@@ -403,14 +411,17 @@ function updFzLicht(px, pz) { const n = nightMats.length ? nightMats[0].emissive
         im.data[o] = 255; im.data[o + 1] = 244; im.data[o + 2] = 214; im.data[o + 3] = a * 255; } g.putImageData(im, 0, 0); });
     FZL = { w: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#fff6d8' }), 240), r: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#ff2414' }), 240),
       b: new THREE.InstancedMesh(new THREE.BoxGeometry(.44, .17, .03), new THREE.MeshBasicMaterial({ color: '#ff1408' }), 240),
+      o: new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .13, .05), new THREE.MeshBasicMaterial({ color: '#ff9a12' }), 240),
       k: new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).translate(0, -.5, 0), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 120) };
     for (const m of Object.values(FZL)) { m.frustumCulled = false; m.count = 0; scene.add(m); } }
-  let nw = 0, nr = 0, nk = 0, nb = 0; FZL.k.material.opacity = .55 * Math.min(1, n);
-  const setze = (m, kind, bremst) => { const L = VL[kind]; if (!L || nk >= 120) return; const [y, z, x] = L;
-    if (bremst) for (const sx of [-x, x]) { _flT.makeTranslation(sx, y + .03, -z - .06); FZL.b.setMatrixAt(nb++, _flM.multiplyMatrices(m, _flT)); }   // Bremslichter auch am Tag
+  let nw = 0, nr = 0, nk = 0, nb = 0, no = 0; FZL.k.material.opacity = .55 * Math.min(1, n); const bt = performance.now() / 1000;
+  const setze = (m, kind, bremst, blinkAn) => { const L = VL[kind]; if (!L || nk >= 120) return; const [y, z, x, zr] = L;
+    if (blinkAn && no < 236) { const sx = blinkAn > 0 ? -x - .12 : x + .12; _flT.makeTranslation(sx, y, z + .02); FZL.o.setMatrixAt(no++, _flM.multiplyMatrices(m, _flT)); _flT.makeTranslation(sx, y + .03, -zr - .02); FZL.o.setMatrixAt(no++, _flM.multiplyMatrices(m, _flT)); }   // Blinker vorn und hinten (rechts = -x)
+    if (bremst) for (const sx of [-x, x]) { _flT.makeTranslation(sx, y + .03, -zr - .03); FZL.b.setMatrixAt(nb++, _flM.multiplyMatrices(m, _flT)); }   // Bremslichter auch am Tag
     if (!nacht) return;
-    for (const sx of [-x, x]) { _flT.makeTranslation(sx, y, z + .045); FZL.w.setMatrixAt(nw++, _flM.multiplyMatrices(m, _flT)); _flT.makeTranslation(sx, y + .03, -z - .045); FZL.r.setMatrixAt(nr++, _flM.multiplyMatrices(m, _flT)); }
+    for (const sx of [-x, x]) { _flT.makeTranslation(sx, y, z + .01); FZL.w.setMatrixAt(nw++, _flM.multiplyMatrices(m, _flT)); _flT.makeTranslation(sx, y + .03, -zr - .01); FZL.r.setMatrixAt(nr++, _flM.multiplyMatrices(m, _flT)); }
     _flT.makeTranslation(0, .07, z + .3).multiply(_flK); FZL.k.setMatrixAt(nk++, _flM.multiplyMatrices(m, _flT)); };   // Kegel liegt flach und reicht nach vorne
-  for (const t of traffic) { if (!t.live || !t.m.visible || Math.abs(t.x - px) > 250 || Math.abs(t.z - pz) > 250 || (!nacht && !t.bremst)) continue; t.m.updateMatrix(); setze(t.m.matrix, t.kind, t.bremst); }
+  for (const t of traffic) { if (!t.live || !t.m.visible || Math.abs(t.x - px) > 250 || Math.abs(t.z - pz) > 250 || (!nacht && !t.bremst && !t.blink)) continue; const an = t.blink && (bt * 1.5 + t.id * .13) % 1 < .5 ? t.blink : 0;   // Blinker 1,5-mal je Sekunde
+    t.m.updateMatrix(); setze(t.m.matrix, t.kind, t.bremst, an); }
   if (nacht) for (const v of vehicles) { if (!v.driver || !v.g.visible || (v.t.heli) || Math.abs(v.x - px) > 250 || Math.abs(v.z - pz) > 250) continue; v.g.updateMatrix(); setze(v.g.matrix, v.kind, false); }
-  for (const [m, c] of [[FZL.w, nw], [FZL.r, nr], [FZL.k, nk], [FZL.b, nb]]) { m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = true; } }
+  for (const [m, c] of [[FZL.w, nw], [FZL.r, nr], [FZL.k, nk], [FZL.b, nb], [FZL.o, no]]) { m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = true; } }

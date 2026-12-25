@@ -1230,6 +1230,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 97 (25.12.2026)
+
+- Beide Live-Branches stehen auf 8f780d0. Neu: Autos halten Abstand zum Vorderwagen und haben Bremslichter.
+- Geändert ist nur der Spielcode (`src/d_ent.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern, Zentralstrasse:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sechs Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 400 s Spielzeit: 654 Überlappungsschritte. Das ist deutlich mehr als in der Vorschau (0 bis 33), aber weniger als vorher (8216). Vermutliche Ursache: Nach 4 s Warten am Strassenende fährt ein Auto auch auf ein besetztes Stück. Wird im nächsten Schritt verbessert.
+
 ## Autos halten Abstand, Bremslichter (25.12.2026)
 
 - **Fehler:** Die Autos des Strassenverkehrs fuhren ineinander, wenn ein schnelleres ein langsameres einholte. Neue Autos wurden auch auf wartende Kolonnen gesetzt.

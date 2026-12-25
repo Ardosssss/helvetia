@@ -340,8 +340,9 @@ function updTraffic(dt, px, pz, pv) {
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;
     if (t.s < 0 || t.s > rd.len) { const opts = nodeOpts(t.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));
       let frei = opts.filter(o => !traffic.some(u => u !== t && u.live && u.rd === o.rd && u.dir === (o.end === 0 ? 1 : -1) && (o.end === 0 ? u.s : o.rd.len - u.s) < (t.t.L + u.t.L) / 2 + 2));   // Anfang des nächsten Stücks frei?
-      if (opts.length && !frei.length && (t.endW = (t.endW || 0) + dt) < 4) { t.s = clamp(t.s, 0, rd.len); t.sp = 0; }                         // sonst am Ende warten, höchstens 4 s (kein Verkeilen)
-      else if (opts.length) { if (!frei.length) frei = opts; t.endW = 0; const o = frei[Math.random() * frei.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
+      if (opts.length && !frei.length) { t.s = clamp(t.s, 0, rd.len); t.sp = 0; t.endW = (t.endW || 0) + dt;                              // sonst am Ende warten; nach 12 s ausser Sicht (über 80 m) neu einsetzen, damit sich nichts verkeilt
+        if (t.endW > 12 && Math.hypot(t.x - px, t.z - pz) > 80) { t.endW = 0; t.live = false; t.m.visible = false; continue; } }
+      else if (opts.length) { t.endW = 0; const o = frei[Math.random() * frei.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
     const y = ground(t.x, t.z, t.y + 1), y2 = ground(t.x + dirx * 3, t.z + dirz * 3, y + 1), ta = Math.atan2(dirx, dirz); t.a = isNaN(t.a) ? ta : t.a + angDiff(t.a, ta) * Math.min(1, dt * 7); t.y = y; t.m.position.set(t.x, y, t.z); t.m.rotation.set(-Math.atan2(y2 - y, 3), t.a, 0);
   }
 }

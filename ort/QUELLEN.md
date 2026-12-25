@@ -1230,6 +1230,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wasserfälle (25.12.2026)
+
+- **Daten:** `pipeline/wasserfaelle.py` liest aus dem lokalen OSM-Auszug (Auszug vom 21.11.2026) alle Punkte und Linien mit `waterway=waterfall` oder `natural=waterfall`. Ergebnis `wasserfall/faelle.json`, 57 kB, Lizenz ODbL («© OpenStreetMap-Mitwirkende»):
+  - 1509 Punkte, davon 259 mit Höhe (Tag `height`), und 17 Linien.
+  - **Fliessrichtung:** für 1442 Punkte vom Gewässer (`waterway=river/stream/…`), auf dem der Punkt liegt; OSM-Gewässer sind in Fliessrichtung gezeichnet.
+- **Neu** (`src/wasserfall.js`): In der Nähe der Figur (bis 1,4 km, Handy 0,9 km; höchstens 14 bzw. 6 Fälle) liegt ein fliessendes Wasserband auf dem Gelände.
+  - **Verlauf:** vom OSM-Punkt 3 m bachaufwärts in Fliessrichtung bergab, bis die OSM-Höhe erreicht ist oder das Gelände flach wird (höchstens 150 m). Ohne Fliessrichtung nimmt es den steilsten Abstieg, bei Linien quer zur Linie.
+  - **Breite:** nach OSM; Linien so breit wie die Linie; sonst 2,5 bis 8 m je nach Höhe. Hohe Fälle (über 30 m) werden nach unten bis 1,8-fach breiter wie ein Schleier.
+  - **Darstellung:** weiss-bläuliche Streifen ziehen bergab; am Fuss Gischt, nachts schwächer.
+  - **Klang** (`src/klang.js`, `klFall`): Rauschen des nächsten Falls bis 400 m, lauter mit Fallhöhe und Breite.
+  - Alles genähert.
+- **Prüfung:**
+  - Lauterbrunnen: 8 Fälle in der Nähe, darunter Staubbachfall, Spissbachfall und Buchenbachfall; Bild: zwei Schleier an der Felswand des Tals.
+  - Giessbach: die Giessbachfälle I bis VII, im Wald von Bäumen verdeckt.
+  - Rheinfall: zwei Linien mit 70 und 127 m Breite über der Gischt im Luftbild.
+  - 0 Fehler.
+- **Grenzen:** Das Höhenmodell hat ein 25-m-Gitter. Ein senkrechter Fall liegt darum als steiles Band am Hang, und die volle Höhe hoher Fälle (Staubbach 297 m) wird oft nicht erreicht: Das Band endet dort, wo das Gelände flach wird (Staubbach 121 m). Kein frei fallender Strahl, keine Kollision.
+- **Prüfung** (`pruefung_desktop_wasserfaelle.json`, `pruefung_handy_wasserfaelle.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,91 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Alpendohlen und Murmeltiere (25.12.2026)
 
 - **Alpendohlen** (`src/voegel.js`): Über 1700 m fliegen statt Krähen Schwärme von 6 bis 20 Alpendohlen, schwarz mit gelbem Schnabel. Sie rufen mit dem bisherigen hohen Dohlentriller (`klVoegel`). Rotmilane erscheinen nur unter 1500 m.

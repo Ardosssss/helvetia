@@ -8,7 +8,7 @@
    Kuhherden mit Glocken und Treicheln auf Weiden, Kirchenglocken (Stundenschlag; Morgen-, Mittags- und Abendläuten), vorbeifahrende Autos des Spielverkehrs,
    fahrende Züge (Rollen, Fahrmotor, Bremsen, Signalhorn) und die Glocken der Bahnübergänge.
    Richtung und Entfernung: Stereo-Panorama zur Blickrichtung, Lautstärke nach Abstand, Luftdämpfung der Höhen, etwas Nachhall für Entferntes. */
-const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), boot: null, kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
+const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), boot: null, fall: null, kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
   gust: .5, gustZ: .5, gustT: 0, stunde: null, lx: 0, lz: 0, fx: 0, fz: 1, rx: -1, rz: 0 };
 const KL_FREI = /theater|museum|schule|scheune|speicher|haus\b|bahnhof|station|hotel|restaurant|kaplanei|propstei|mission|baptist|viva kirche|egw\b|freikirche|neuapostol|methodist|chrischona|heilsarmee|adventist|pfingst|vineyard|\bicf\b|\bfeg\b|zeugen|evangelische gemeinde|gemeinde für christus|begegnung|mormon|moschee|synagog|tempel der/i;
 const KL_KIRCHE = /kirche|kapelle|chäppeli|chappeli|(^|\s|frau|gross)münster|kathedrale|\bdom\b|basilika|stift|kloster|église|eglise|chapelle|temple|collégiale|abbatiale|chiesa|cappella|oratorio|santuario|abbazia/i;
@@ -343,6 +343,13 @@ function klAutos(dt) {
 /* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,
    Fahrmotor als steigender Umrichterton, Bremsquietschen beim Anhalten; Signalhorn (zwei Töne), wenn die Figur am Gleis vor dem Zug steht.
    Bahnübergänge: Glockenschlag zweimal je Sekunde, solange das Blinklicht an ist. Alles genähert. */
+function klFall() {                                    // Rauschen des nächsten Wasserfalls (src/wasserfall.js) bis 400 m: Band- und Tiefpassrauschen, lauter mit Fallhöhe und Breite (genähert)
+  const t = ac.currentTime; let best = null, bd = 400; for (const o of WF.A.values()) { const d = Math.hypot(o.ux - KL.lx, o.uz - KL.lz); if (d < bd) { bd = d; best = o; } }
+  let A = KL.fall; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .5); if (!A.aus) A.aus = t + 2; else if (t > A.aus) { A.a.stop(); A.b.stop(); klWeg(A.k); KL.fall = null; } } return; }
+  const st = clamp(Math.sqrt(best.fall * Math.min(best.w, 30)) / 12, .15, 1.5);
+  if (!A) { const k = klKette(best.ux, best.uz, 2, 30), a = klSchleife(KL.buf.rosa, 1), ab = klFilter('bandpass', 700, .5), b = klSchleife(KL.buf.braun, 1), bl = klFilter('lowpass', 300, .7), g = ac.createGain();
+    g.gain.value = 0; a.connect(ab); ab.connect(g); b.connect(bl); bl.connect(g); g.connect(k.inp); A = KL.fall = { k, a, b, g, aus: 0 }; }
+  A.aus = 0; A.k.x = best.ux; A.k.z = best.uz; A.k.ref = 20 + 30 * st; klPos(A.k); A.g.gain.setTargetAtTime(.5 * st, t, .5); }
 function klVoegel() {                                  // Rufe der sichtbaren Vogelgruppen (src/voegel.js) bis 350 m: Krähen krächzen, Möwen rufen «kjau», Milane pfeifen (genähert)
   const t = ac.currentTime;
   for (const e of MT.pfiff.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 300) continue; const k = klKette(e[0], e[1], .5, 35), f = (2700 + Math.random() * 400); let u = t + .05;   // Murmeltier pfeift beim Flüchten (src/kuehe.js)
@@ -427,5 +434,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall();
 }

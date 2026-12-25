@@ -6,6 +6,7 @@ const VT = {
   bus:     { name: 'Alpenbus',     max: 28, acc: 6,  brake: 20, turn: 1.5, grip: 8, off: .5,  L: 11,  rad: 2.5, camD: 19, camH: 5.2, reach: 7.5 },
   van:     { name: 'Lieferwagen',  max: 38, acc: 10, brake: 26, turn: 2.2, grip: 7, off: .6,  L: 5.4, rad: 1.6, camD: 10.5, camH: 3.0, reach: 4.4 },
   truck:   { name: 'Lastwagen',    max: 25, acc: 5,  brake: 18, turn: 1.4, grip: 8, off: .4,  L: 10,  rad: 2.4, camD: 17, camH: 5.0, reach: 7.0 },
+  velo:    { name: 'Velo',         max: 12, acc: 3,  brake: 8,  turn: 2.6, grip: 9, off: .4,  L: 1.8, rad: .5,  camD: 6,  camH: 2.2, reach: 2.5 },
   tractor: { name: 'Traktor',      max: 12, acc: 6,  brake: 20, turn: 2.0, grip: 9, off: 1,   L: 3.6, rad: 1.5, camD: 9.5, camH: 3.2, reach: 4.2 },
   heli:    { name: 'Helikopter',   max: 62, acc: 0,  brake: 0,  turn: 1.7, grip: 0, off: 1,   L: 9,   rad: 2.2, camD: 17, camH: 3.5, reach: 5.5, heli: true }
 };
@@ -33,6 +34,10 @@ function vehGeo(kind, paint, stripe) {
   else if (kind === 'van') { B(2.0, 1.85, 4.2, 0, 1.43, -.55, paint); B(1.98, .95, 1.15, 0, .98, 2.08, paint); B(1.86, .8, .08, 0, 1.92, 1.56, gl); B(2.02, .55, .9, 0, 1.95, 1.0, gl); B(2.04, .24, 5.34, 0, .46, -.05, dk); lights(.98, 2.66, .74); wheels(.38, .28, .9, 1.75, -1.85); }   // Lieferwagen, Wohnmobil (nur stehend im Fokusgebiet)
   else if (kind === 'bus') { const post = !(paint > 0) || paint === 0xf4c400, kb = post ? 0xf4c400 : 0xf2f2f0;   // Postauto gelb mit rotem Band, Stadtbus weiss mit Sockel und Band in der Stadtfarbe (genähert)
     if (!post) B(2.53, .62, 11.03, 0, .95, 0, paint); B(2.5, 2.5, 11, 0, 1.85, 0, kb); B(2.54, .95, 10.2, 0, 2.3, -.1, gl); B(2.3, .9, .1, 0, 2.3, 5.5, gl); B(2.52, .12, 11.02, 0, 3.1, 0, 0xf6f6f2); B(2.54, .16, 11.02, 0, 1.2, 0, post ? 0xc62828 : paint); B(2.52, .3, 11.04, 0, .62, 0, dk); lights(.95, 5.5, .9); wheels(.5, .34, 1.1, 3.7, -3.4); }
+  else if (kind === 'velo') { const R = 0x18191b, haut = 0xe6b594; for (const z of [.55, -.5]) P.push([new THREE.TorusGeometry(.33, .025, 6, 20), R, TM(0, .35, z, 1, 1, 1, 0, Math.PI / 2, 0)]);   // Velo mit Fahrer (genähert): Räder,
+    B(.04, .04, 1.0, 0, .62, 0, paint); B(.04, .5, .04, 0, .58, -.28, paint); B(.04, .05, .5, 0, .86, .22, paint); B(.5, .04, .04, 0, 1.05, .5, R); B(.12, .05, .22, 0, .92, -.3, R);   // Rahmen, Lenker, Sattel
+    B(.3, .55, .2, 0, 1.3, -.12, paint); B(.12, .12, .3, 0, 1.52, .08, haut); B(.2, .22, .22, 0, 1.72, -.05, haut); B(.22, .1, .26, 0, 1.84, -.05, 0x2a2d33);   // Oberkörper (vorgeneigt), Arme, Kopf, Helm
+    for (const s of [-1, 1]) { B(.11, .42, .12, s * .1, .82, -.12, 0x23262b); B(.1, .4, .1, s * .1, .5, .05, 0x23262b); } }                                        // Beine
   else if (kind === 'truck') { B(2.45, 2.45, 2.1, 0, 1.75, 3.85, paint); B(2.3, .95, .08, 0, 2.35, 4.91, gl); B(2.47, .7, 1.2, 0, 2.3, 3.9, gl); B(2.5, .34, 2.14, 0, .62, 3.85, dk);   // Lastwagen: Kabine mit Scheiben,
     B(2.5, 2.8, 7.1, 0, 2.5, -.85, 0xe9e9e5); B(2.52, .12, 7.12, 0, 1.15, -.85, paint); B(2.0, .5, 9.6, 0, .78, -.2, dk); B(2.3, .18, .1, 0, .7, -4.45, 0xc81e1e);   // Kofferaufbau weiss mit Zierstreifen, Fahrgestell
     lights(.95, 4.9, .95); wheels(.52, .34, 1.08, 3.55, -2.6); wheels(.52, .34, 1.08, -3.85, -3.85); }                                                     // (Masse genähert)
@@ -327,12 +332,12 @@ function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h
 // Fahrzeugart beim Einsetzen (nicht für Busse): Lieferwagen überall, Lastwagen auf Autobahn und Hauptstrassen, Traktoren auf Nebenstrassen ausserhalb der Orte (Anteile genähert)
 const TRAKTOR_LACK = [0x2d6a4f, 0x9b1c1c, 0x1f4e8c, 0xd2691e];
 function verkehrArt(rd, x, z) { const q = Math.random(), ort = PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 150);
-  if (!ort && rd.cls >= 3 && q < .12) return 'tractor'; if (rd.cls <= 2 && q > .88) return 'truck'; if (q > .76) return 'van';
+  if (!ort && rd.cls >= 3 && q < .12) return 'tractor'; if (rd.cls >= 3 && q > .12 && q < (ort ? .22 : .17)) return 'velo'; if (rd.cls <= 2 && q > .88) return 'truck'; if (q > .76) return 'van';   // Velos auf Neben- und Quartierstrassen
   const r = Math.random(); return r < .6 ? 'sedan' : r < .86 ? 'suv' : 'sport'; }
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null; t.blink = 0; t.blinkT = 0; t.planRd = null; t.plan = null;
     if (t.kind !== 'bus') { const k = verkehrArt(h.rd, h.x, h.z); if (k !== t.kind) { t.kind = k; t.t = VT[k]; t.paint = k === 'tractor' ? TRAKTOR_LACK[Math.random() * 4 | 0] : PAINT[Math.random() * PAINT.length | 0]; t.m.geometry = vehGeo(k, t.paint);   // Art wechseln (Geometrie aus dem Vorrat)
-      const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : 3.2, 1, VT[k].L * 1.25); } }
+      const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : k === 'velo' ? .9 : 3.2, 1, VT[k].L * 1.25); } }
     if (t.kind === 'bus') { const lv = busLack(h.x, h.z); if (t.lv !== lv) { t.lv = lv; t.m.geometry = vehGeo('bus', lv); } } return; } t.live = false; t.m.visible = false; }
 const _bl1 = {}, _bl2 = {};
 function updTraffic(dt, px, pz, pv) {
@@ -340,7 +345,7 @@ function updTraffic(dt, px, pz, pv) {
     if (!t.live) { if (Math.random() < .12) placeTraffic(t, px, pz, false); continue; }
     const rd = t.rd; if (!roadSets.has(rd.set)) { t.live = false; t.m.visible = false; continue; }
     if (t.kaputt) { if (Math.hypot(px - t.x, pz - t.z) > 620) placeTraffic(t, px, pz, false); continue; }   // Wrack bleibt stehen
-    roadPos(rd, t.s, _ep); let want = [28, 15, 14, 12, 8][rd.cls] * (.8 + t.want / 70); if (t.kind === 'tractor') want = Math.min(want, 7); else if (t.kind === 'truck') want = Math.min(want, 22); const lane = rd.fl & 2 ? 0 : Math.min(rd.w / 4, 1.7), dirx = _ep.tx * t.dir, dirz = _ep.tz * t.dir; t.x = _ep.x - dirz * lane; t.z = _ep.z + dirx * lane;   // Traktor 25 km/h, Lastwagen 80 km/h
+    roadPos(rd, t.s, _ep); let want = [28, 15, 14, 12, 8][rd.cls] * (.8 + t.want / 70); if (t.kind === 'tractor') want = Math.min(want, 7); else if (t.kind === 'truck') want = Math.min(want, 22); else if (t.kind === 'velo') want = Math.min(want, 4.5 + (t.id % 5) * .4); const lane = t.kind === 'velo' ? Math.max(0, rd.w / 2 - .75) : rd.fl & 2 ? 0 : Math.min(rd.w / 4, 1.7), dirx = _ep.tx * t.dir, dirz = _ep.tz * t.dir; t.x = _ep.x - dirz * lane; t.z = _ep.z + dirx * lane;   // Traktor 25 km/h, Lastwagen 80 km/h
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
@@ -354,7 +359,8 @@ function updTraffic(dt, px, pz, pv) {
     if (ZUG.L.length && want > 0 && zugImWeg(t.x, t.z, dirx, dirz, 6 + t.sp * .9)) want = 0;                          // Zug oder Tram voraus: warten
     if (rd.bue) for (const e of rd.bue) if (e.b.blink) want = warteVor(t, rd, t.dir > 0 ? e.s0 - 5.5 : e.s1 + 5.5, want);   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
     if (pv && d < pv.t.rad + t.t.rad && Math.abs(pv.y - t.y) < 3) { const ux = -dx / (d || 1), uz = -dz / (d || 1), vn = pv.vx * ux + pv.vz * uz; pv.x = t.x - ux * (pv.t.rad + t.t.rad); pv.z = t.z - uz * (pv.t.rad + t.t.rad); if (vn > 0) { pv.vx -= vn * ux * 1.3; pv.vz -= vn * uz * 1.3; if (vn > 5) bump(); if (vn > 3) { const st = (vn - 3) / 14, mx = (pv.x + t.x) / 2, mz = (pv.z + t.z) / 2; beschaedige(pv, st, mx, mz, true); beschaedige(t, st, mx, mz, false); } } t.wait = 2; t.sp = 0; }
-    for (const u of traffic) { if (u === t || !u.live || u.rd !== rd || u.dir !== t.dir) continue; const gap = (u.s - t.s) * t.dir; if (gap <= 0 || gap > 12 + t.sp * 1.6) continue;   // Abstand zum Vorderwagen
+    for (const u of traffic) { if (u === t || !u.live || u.rd !== rd || u.dir !== t.dir || (u.kind === 'velo' && t.kind !== 'velo' && rd.w >= 6.5)) continue;   // breite Strasse: Autos fahren am Velo vorbei
+      const gap = (u.s - t.s) * t.dir; if (gap <= 0 || gap > 12 + t.sp * 1.6) continue;   // Abstand zum Vorderwagen
       const L = (t.t.L + u.t.L) / 2 + 2.5; want = Math.min(want, gap < L ? 0 : Math.max(0, u.sp) + (gap - L) * .6); }
     t.bremst = want < t.sp - .6 || (want < .2 && t.sp < 1.5);                                                                                 // Bremslichter (updFzLicht)
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;

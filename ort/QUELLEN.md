@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Velofahrer im Verkehr (25.12.2026)
+
+- **Neu** (`src/d_ent.js`): Velos sind eine eigene Verkehrsart.
+  - **Wo:** auf Neben- und Quartierstrassen (Klasse 3 und 4), in Orten rund 10 % der Verkehrsfahrzeuge, ausserhalb 5 %.
+  - **Fahrt:** 16 bis 22 km/h (je Fahrer etwas anders), am rechten Fahrbahnrand.
+  - **Überholen:** Autos fahren auf Strassen ab 6,5 m Breite am Velo vorbei, auf schmaleren folgen sie ihm.
+  - **Modell:** Velo mit Fahrer (Rahmen und Trikot in der Lackfarbe, Helm), ohne Tretbewegung; genähert.
+  - **Klang:** ohne Motor.
+  - **Garage:** Das Velo ist auch selbst fahrbar.
+- **Prüfung beschleunigt** (je 300 s Spielzeit):
+  - Sursee: 7 % der Fahrzeug-Proben sind Velos; Beromünster: 11 %.
+  - Velos höchstens 6,1 m/s, im Mittel 5 bis 5,4 m/s.
+  - Keine Überlappung auf derselben Strasse in derselben Richtung, ausser dem erlaubten Vorbeifahren auf breiten Strassen.
+  - Bilder: Velofahrer in Sursee und Beromünster. 0 Fehler.
+- **Fehler unterwegs:** Ein Kommentar mitten in der Zeile hatte die Zweige für Lastwagen und Lieferwagen abgeschnitten. Er ist behoben, bevor etwas live ging. Seither prüft ein Skript jede Änderung auf Code hinter `//`.
+- **Grenzen:** keine Velowege abseits der Strassen, keine Velolampen.
+- **Prüfung** (`pruefung_desktop_velos.json`, `pruefung_handy_velos.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,41 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,99 m, 9,9 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 119 (25.12.2026)
 
 - Beide Live-Branches stehen auf b9f2c90. Neu: Sparbetrieb als dritte Stufe der Leistungsanpassung.

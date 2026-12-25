@@ -327,7 +327,7 @@ function klLaeuten() {
 /* ---------- Vorbeifahrende Autos (Spielverkehr): Reifenrauschen und Motor, mit Dopplereffekt */
 function klAutos(dt) {
   const t = ac.currentTime, nah = [];
-  for (const c of traffic) if (c.live) { const d = Math.hypot(c.x - KL.lx, c.z - KL.lz); if (d < 85) nah.push([d, c]); }
+  for (const c of traffic) if (c.live && c.kind !== 'velo') { const d = Math.hypot(c.x - KL.lx, c.z - KL.lz); if (d < 85) nah.push([d, c]); }   // Velos ohne Motor
   nah.sort((a, b) => a[0] - b[0]); const halten = new Set(nah.slice(0, 4).map(q => q[1]));
   for (const [c, A] of KL.autos) if (!halten.has(c)) { A.k.g.gain.setTargetAtTime(0, t, .15); A.s.stop(t + .6); A.o.stop(t + .6); setTimeout(() => klWeg(A.k), 900); KL.autos.delete(c); }
   for (const c of halten) { let A = KL.autos.get(c);

@@ -1231,6 +1231,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Badegäste an Seen und Flüssen (25.12.2026)
+
+- **Quelle:** OpenStreetMap (ODbL), `pipeline/strand.py` → `strand/strand.json` (160 kB): 738 Flächen, davon 471 Strände, 126 Strandbäder und 141 Badeflächen.
+  - Übernommen sind `natural=beach`, `leisure=beach_resort` und `leisure=swimming_area` ab 100 m² und bis 200 000 m², Umriss auf höchstens 24 Punkte vereinfacht.
+  - Dazu Punkte mit `leisure=beach_resort` oder `amenity=public_bath` und `bath:type=lake/river` als Kreis von 15 m.
+- **An Land** (`src/strand.js`, genähert):
+  - Von 10 bis 19 Uhr liegen und sitzen bis 200 m von der Figur (Handy 120 m) Badegäste auf Badetüchern.
+  - Etwa einer je 40 m², mit festem Zufall je Fläche 40 bis 100 % davon, höchstens 30 je Fläche.
+  - Nicht auf Wegen, in Häusern, im Wasser oder am steilen Hang.
+  - Liegende und Sitzende (mit den Armen nach hinten gestützt) in dunkelblauer oder roter Badekleidung, auf Tüchern in sieben Farben.
+- **Im Wasser:** halb so viele (höchstens 12 je Fläche) schwimmen langsam kreuz und quer bis 25 m vor dem Ufer bzw. innerhalb der Badefläche, an der sichtbaren Wasseroberfläche.
+- **Menge:** insgesamt höchstens 60 an Land und 24 im Wasser (Handy 24 und 10, Sparbetrieb 16 und 6). 6 Draw-Calls.
+- **Prüfung:**
+  - Luzern, Strand beim Lido: 21 an Land, 12 im Wasser.
+  - Zürich, Strandbad am See: 30 an Land, 12 im Wasser.
+  - Bilder geprüft. 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_strand.json`):
+  - Desktop: 2/2 Ziele, 1,5 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,39 m, 9/9 Wände, 9,5 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:** Keine Jahreszeit und kein Wetter: Die Badegäste sind an jedem Spieltag da. Keine Sonnenschirme, keine Kinder.
+
 ## Livegang 135 (25.12.2026)
 
 - **Stand:** Commit f27a1d9 (Sternenhimmel und Mond) auf allen vier Zweigen.

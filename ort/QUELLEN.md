@@ -1231,6 +1231,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 135 (25.12.2026)
+
+- **Stand:** Commit f27a1d9 (Sternenhimmel und Mond) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:**
+  - Bei Beromünster um 23 Uhr: 2072 Sterne geladen (`sterne/sterne.json` mit 200), Mond zu 95 % beleuchtet auf 43,7° Höhe.
+  - 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Sternenhimmel und Mond (25.12.2026)
 
 - **Quelle der Sterne:** HYG Database v4.1 (David Nash, astronexus, https://github.com/astronexus/HYG-Database), Lizenz CC BY-SA 4.0.

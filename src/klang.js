@@ -333,10 +333,11 @@ function klAutos(dt) {
   for (const c of halten) { let A = KL.autos.get(c);
     if (!A) { const k = klKette(c.x, c.z, .5, 9), s = klSchleife(KL.buf.rosa, 1), bp = klFilter('bandpass', 900, .7), o = ac.createOscillator(), lp = klFilter('lowpass', 260, .8), og = ac.createGain(), sg = ac.createGain();
       o.type = 'sawtooth'; o.frequency.value = 55; og.gain.value = .05; sg.gain.value = .55; s.connect(bp); bp.connect(sg); sg.connect(k.inp); o.connect(lp); lp.connect(og); og.connect(k.inp); o.start();
-      A = { k, s, o, bp, sg, lx: c.x, lz: c.z }; KL.autos.set(c, A); }
+      A = { k, s, o, og, bp, sg, lx: c.x, lz: c.z }; KL.autos.set(c, A); }
     const vx = (c.x - A.lx) / Math.max(dt, .016), vz = (c.z - A.lz) / Math.max(dt, .016); A.lx = c.x; A.lz = c.z;
     const dx = KL.lx - c.x, dz = KL.lz - c.z, d = Math.max(1, Math.hypot(dx, dz)), vr = clamp((vx * dx + vz * dz) / d, -40, 40), dop = 343 / (343 - vr), sp = clamp(Math.hypot(vx, vz), 0, 40);
-    A.k.x = c.x; A.k.z = c.z; klPos(A.k); A.sg.gain.setTargetAtTime(.15 + .55 * clamp(sp / 14, 0, 1.2), t, .1); A.bp.frequency.setTargetAtTime((500 + 45 * sp) * dop, t, .1); A.o.frequency.setTargetAtTime((38 + sp * 2.2) * dop, t, .1); }
+    A.k.x = c.x; A.k.z = c.z; klPos(A.k); A.sg.gain.setTargetAtTime(.15 + .55 * clamp(sp / 14, 0, 1.2), t, .1); A.bp.frequency.setTargetAtTime((500 + 45 * sp) * dop, t, .1); const di = c.kind === 'truck' || c.kind === 'bus' ? 1 : c.kind === 'tractor' ? 2 : 0;   // Diesel: Lastwagen und Bus tief, Traktor tief und laut (genähert)
+    A.o.frequency.setTargetAtTime((di === 1 ? 24 + sp * 1.5 : di === 2 ? 28 + sp * 4 : 38 + sp * 2.2) * dop, t, .1); A.og.gain.setTargetAtTime(di === 1 ? .11 : di === 2 ? .14 : .05, t, .2); }
 }
 
 /* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,

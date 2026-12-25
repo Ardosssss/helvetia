@@ -1230,6 +1230,33 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Lieferwagen, Lastwagen und Traktoren im Verkehr (25.12.2026)
+
+- **Neu** (`src/d_ent.js`): Ausser Bussen wählt jedes Verkehrsfahrzeug seine Art beim Einsetzen neu, nach Strasse und Ort (Anteile genähert):
+  - **Traktor:** auf Nebenstrassen (Klasse 3 und 4) ausserhalb der Orte (Radius plus 150 m) 12 %; höchstens 25 km/h, Lack grün, rot, blau oder orange.
+  - **Lastwagen:** auf Autobahnen und Hauptstrassen (Klasse 0 bis 2) 12 %; 10 m mit Kabine und weissem Kofferaufbau, höchstens 80 km/h.
+  - **Lieferwagen:** überall rund 12 %.
+  - Die übrigen sind Limousinen, Geländewagen und Sportwagen wie bisher. Die Modelle kommen aus dem Geometrievorrat, also ohne Neubau beim Wechsel.
+- **Garage:** Lieferwagen und Lastwagen sind jetzt auch selbst fahrbar.
+- **Klang** (`klAutos`): Lastwagen und Busse mit tiefem Dieselton, Traktoren tief und lauter.
+- **Prüfung beschleunigt** (je 300 s Spielzeit, ein Rechenschritt 0,05 s):
+  - Emmental: 168 Traktor-Proben, höchstens 7 m/s; Lastwagen höchstens 15,9 m/s.
+  - Sursee an der A2: 224 Lastwagen-Proben, höchstens 17,9 m/s.
+  - Kein Fahrzeug überlappt ein anderes auf derselben Strasse in derselben Richtung.
+- **Sichtprüfung:** roter Traktor auf einer Emmentaler Strasse, Lastwagen in Sursee, Lieferwagen. 0 Fehler.
+- **Fehler unterwegs:** Ein Kommentar mitten in der Zeile schnitt zuerst die Spurberechnung ab, sodass im Schnelllauf kein Auto fuhr. Er ist behoben, bevor etwas live ging.
+- **Prüfung** (`pruefung_desktop_verkehrsarten.json`, `pruefung_handy_verkehrsarten.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,52 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,39 m, 10,0 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
+## Livegang 107 (25.12.2026)
+
+- Beide Live-Branches stehen auf c2cd78b. Neu: Kühe auf den Weiden; die Kuhglocken läuten an den sichtbaren Herden.
+- Geändert ist nur der Spielcode (`src/kuehe.js` neu, `src/klang.js`, `src/e_game.js`, `build.sh`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test bei Engelberg:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Nach 85 s: 4 Herden mit 35 Kühen.
+
 ## Kühe auf den Weiden (25.12.2026)
 
 - **Neu** (`src/kuehe.js`): Auf Weiden in der Nähe der Figur grasen Kuhherden. Sie folgen keinen Daten.

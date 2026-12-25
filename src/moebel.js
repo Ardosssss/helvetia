@@ -141,7 +141,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
       if (v < 0) { I.push(['wandarm', x, y + h, z, a, 1]); L.push(['wandkopf', x, y + h, z, a, 1]); } else { I.push(['mast', x, y, z, a, h], ['arm', x, y + h, z, a, 1]); L.push(['kopf', x, y + h, z, a, 1]); }
       const kx = x + Math.sin(a) * (v < 0 ? .6 : 1.0), kz = z + Math.cos(a) * (v < 0 ? .6 : 1.0); KG.push([kx, ground(kx, kz, H(kx, kz) + 2) + .07, kz, Math.min(9, h * 1.25)]); }   // Lichtkegel wie in Beromünster: auf der Fahrbahn, nicht darunter
     else if (t === 2) { const g = v % 1000, a = g ? Math.atan2(Math.sin((g - 1) * Math.PI / 180), -Math.cos((g - 1) * Math.PI / 180)) : r && r.d < 15 ? zur(x, z, r) : h2(Math.round(x * 3), Math.round(z * 3)) * TAU;
-      I.push([v >= 1000 ? 'bank0' : 'bank', x, y, z, a, 1]); }                                                                                   // Bank: Blickrichtung aus direction, sonst zur Strasse
+      I.push([v >= 1000 ? 'bank0' : 'bank', x, y, z, a, 1]); (BANK.get(c.k) || BANK.set(c.k, []).get(c.k)).push({ x, y, z, a }); }   // Bänke für die Sitzenden (src/sitzende.js)                                                                                   // Bank: Blickrichtung aus direction, sonst zur Strasse
     else if (t === 3) I.push(['hydrant' + (v | 0) % 5, x, y, z, h2(Math.round(x * 3), Math.round(z * 3)) * TAU, 1]);
     else if (t === 4) I.push(['wegweiser', x, y, z, r ? Math.atan2(r.tx, r.tz) : 0, 1]);
     else if (t === 8) I.push(['abfall', x, y, z, zur(x, z, r), 1]);
@@ -392,7 +392,8 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); vortrittNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+const BANK = new Map();                                // Sitzbänke je Zelle (Lage, Blickrichtung)
+function moebFrei(c) { BANK.delete(c.k); moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); vortrittNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

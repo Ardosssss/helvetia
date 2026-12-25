@@ -1230,6 +1230,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Menschen auf Sitzbänken (25.12.2026)
+
+- **Neu** (`src/sitzende.js`): Tagsüber von 8 bis 20 Uhr sitzen Menschen auf den Sitzbänken der Strassenmöblierung (OSM `amenity=bench`, `src/moebel.js`). Sie folgen keinen Daten.
+  - **Belegung:** rund ein Drittel der Bänke bis 70 m, nach einem festen Zufall je Bank; davon gut ein Viertel mit zwei Personen, sonst eine links oder rechts.
+  - **Anzahl:** höchstens 10 Personen (Handy 5).
+  - **Haltung:** Oberschenkel waagrecht, Unterschenkel senkrecht, Hände im Schoss, leichtes Atmen. Kleidung zufällig, genähert.
+  - Verlässt die Figur die Umgebung (über 90 m) oder wird es Abend, stehen sie wieder auf; die Figuren kommen aus einem eigenen kleinen Vorrat.
+- **Prüfung:** Luzern, Schweizerhofquai: 11 Bänke bis 70 m, 4 Personen; Bild: Person auf einer Bank am Quai. 0 Fehler.
+- **Grenze:** Im Umgebungsfeld Beromünster stellt die Strassenmöblierung keine Bänke; dort sitzt niemand.
+- **Prüfung** (`pruefung_desktop_sitzende.json`, `pruefung_handy_sitzende.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,37 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,05 m, 10,5 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 121 (25.12.2026)
 
 - Beide Live-Branches stehen auf f01ef2a. Neu: Wegweiser für Wanderwege und Velorouten, mit der neuen Repo-Ebene `wegweiser/` (772 Dateien).

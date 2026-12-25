@@ -1231,6 +1231,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Helikopterflüge (25.12.2026)
+
+- **Quelle:** OpenStreetMap (ODbL), `pipeline/helipads.py` → `helikopter/plaetze.json` (10 kB): 543 Landeplätze (`aeroway=helipad/heliport`, Punkte und Flächenmitten).
+  - Davon 30 bei Spitälern (Notfall-Angabe, Spital-Merkmal oder Spital/Klinik im Namen), 11 Heliports, 502 übrige.
+- **Flug** (`src/helikopter.js`, genähert, nicht nach Daten):
+  - Liegt ein Landeplatz bis 6 km von der Figur, kommt alle 3 bis 8 Minuten ein Helikopter von einem Platz 8 bis 25 km entfernt. Ein Spital wird bevorzugt von einem anderen Spital oder Heliport angeflogen.
+  - Reiseflug mit 55 m/s auf 250 m über Grund, mindestens 150 m über dem Gelände voraus. Ab 1,5 km Abbremsen und Sinkflug, senkrechte Landung.
+  - Liegt der Platz auf einem Gebäude, landet der Helikopter auf dem Dach (Höhe aus den Dachflächen).
+  - 60 bis 120 s am Boden mit laufendem Rotor, dann senkrechtes Abheben auf 40 m und Abflug in eine neue Richtung. Höchstens ein Helikopter zugleich.
+  - Modell des Spielhelikopters in Rot mit weissem Streifen, ohne Beschriftung. Positionslichter, Blitzlicht am Heck und rotes Drehlicht unten.
+- **Klang:** Rotorschlag bis 3 km, tiefes Rauschen im Takt der Blätter (genähert 18 Hz), am Boden leiser.
+- **Prüfung:**
+  - Beromünster: Anflug aus 13 km, Landung genau auf dem Platz (653,1 m ü. M.), Abheben und Abflug.
+  - Luzern, Kantonsspital: Landung auf dem Dach in 533,3 m ü. M., 66 m über dem Gelände. Die «H»-Markierung im Luftbild liegt etwa 20 m daneben, der OSM-Punkt weicht ab.
+  - Klang: 63 m neben dem gelandeten Helikopter hörbar, nach dem Wegflug abgebaut.
+  - Bilder geprüft. 0 Fehler.
+- **Regression** (TAG helikopter): Desktop 2/2 Ziele, 9/9 Wände, 2,7 fps; Handy 2/2, 9/9, 9,0 fps.
+
 ## Livegang 139 (25.12.2026)
 
 - **Stand:** Commit 1b1cbb3 (Mondlicht) auf allen vier Zweigen.

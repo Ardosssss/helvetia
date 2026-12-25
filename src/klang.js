@@ -8,7 +8,7 @@
    Kuhherden mit Glocken und Treicheln auf Weiden, Kirchenglocken (Stundenschlag; Morgen-, Mittags- und Abendläuten), vorbeifahrende Autos des Spielverkehrs,
    fahrende Züge (Rollen, Fahrmotor, Bremsen, Signalhorn) und die Glocken der Bahnübergänge.
    Richtung und Entfernung: Stereo-Panorama zur Blickrichtung, Lautstärke nach Abstand, Luftdämpfung der Höhen, etwas Nachhall für Entferntes. */
-const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), boot: null, fall: null, jet: null, kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
+const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), boot: null, fall: null, jet: null, heli: null, kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
   gust: .5, gustZ: .5, gustT: 0, stunde: null, lx: 0, lz: 0, fx: 0, fz: 1, rx: -1, rz: 0 };
 const KL_FREI = /theater|museum|schule|scheune|speicher|haus\b|bahnhof|station|hotel|restaurant|kaplanei|propstei|mission|baptist|viva kirche|egw\b|freikirche|neuapostol|methodist|chrischona|heilsarmee|adventist|pfingst|vineyard|\bicf\b|\bfeg\b|zeugen|evangelische gemeinde|gemeinde für christus|begegnung|mormon|moschee|synagog|tempel der/i;
 const KL_KIRCHE = /kirche|kapelle|chäppeli|chappeli|(^|\s|frau|gross)münster|kathedrale|\bdom\b|basilika|stift|kloster|église|eglise|chapelle|temple|collégiale|abbatiale|chiesa|cappella|oratorio|santuario|abbazia/i;
@@ -367,6 +367,12 @@ function klSport() {                                   // Ballkontakte (src/tenn
   KL.seilT = t + B.ab / B.v / 2;                                                                                                                                 // zwei Seile: halber Abstand
   const x = L.P[i * 2], z = L.P[i * 2 + 1], k = klKette(x, z, leitHoehe(L, i), 35); let u = t + .03; for (let r = 0; r < 4; r++) { klRauschTon(k.inp, u, .035, 900 + r * 60, 2.5, .45); klTon(k.inp, u, 160, .04, .12, 'square'); u += .11 + Math.random() * .03; }
   setTimeout(() => klWeg(k), (u - t + .6) * 1000); }
+function klHeli() {                                    // Rotorschlag des Helikopters (src/helikopter.js) bis 3 km: tiefes Rauschen, im Takt der Blätter gepulst (genähert 18 Hz)
+  const t = ac.currentTime, h = HK.H, yb = H(KL.lx, KL.lz); let A = KL.heli; const d = h ? Math.hypot(h.x - KL.lx, h.z - KL.lz, h.y - yb) : 1e9;
+  if (d > 3000) { if (A) { A.g.gain.setTargetAtTime(0, t, .8); if (!A.aus) A.aus = t + 3; else if (t > A.aus) { A.n.stop(); A.l.stop(); klWeg(A.k); KL.heli = null; } } return; }
+  if (!A) { const k = klKette(h.x, h.z, 0, 150), n = klSchleife(KL.buf.braun, 1), lp = klFilter('lowpass', 520, .9), m = ac.createGain(), l = ac.createOscillator(), ld = ac.createGain(), g = ac.createGain();
+    l.type = 'triangle'; l.frequency.value = 18; ld.gain.value = .45; m.gain.value = .55; g.gain.value = 0; n.connect(lp); lp.connect(m); l.connect(ld); ld.connect(m.gain); m.connect(g); g.connect(k.inp); l.start(); A = KL.heli = { k, n, l, g, aus: 0 }; }
+  A.aus = 0; A.k.x = h.x; A.k.z = h.z; A.k.h = h.y - yb; klPos(A.k); A.g.gain.setTargetAtTime(h.phase === 'boden' ? .45 : .7, t, .5); }
 function klJet() {                                     // Triebwerke des nächsten Flugzeugs im An- oder Abflug (src/flugzeuge.js) bis 6 km: tiefes Grollen und Rauschen, beim Start lauter (genähert)
   const t = ac.currentTime, yb = H(KL.lx, KL.lz); let best = null, bd = 6000; for (const p of FG.L) if (p.art) { const d = Math.hypot(p.x - KL.lx, p.z - KL.lz, p.y - yb); if (d < bd) { bd = d; best = p; } }
   let A = KL.jet; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .8); if (!A.aus) A.aus = t + 3; else if (t > A.aus) { A.a.stop(); A.b.stop(); klWeg(A.k); KL.jet = null; } } return; }
@@ -460,5 +466,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn(); klSport();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn(); klSport(); klHeli();
 }

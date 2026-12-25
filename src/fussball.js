@@ -4,7 +4,7 @@
    Der Nächste jeder Mannschaft läuft zum Ball, die übrigen halten ihre Plätze zwischen Ball und eigenem Tor; am Ball wird zum Mitspieler gepasst oder aufs gegnerische Tor
    geschossen. Der Ball rollt mit Reibung, prallt nicht ab und kommt nach einem Tor oder im Aus in die Mitte bzw. an die Linie zurück. Gelaufen wird mit der Laufbewegung der Figuren.
    Nur ein Spiel zugleich; ohne Kollision mit der Figur. */
-const FB = { S: null, t: 0, nT: 0, P: [], ball: null, pool: null };
+const FB = { S: null, t: 0, nT: 0, P: [], ball: null, pool: null, klang: [] };                        // klang: Ballkontakte [x, z, Schuss] für src/klang.js
 function fbFigur(top, hose) { const P = makeHuman({ skin: [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32][Math.random() * 5 | 0], hair: [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a][Math.random() * 4 | 0], top, bottom: hose, shoes: 0x141414, long: false });
   P.g.scale.setScalar(.92 + Math.random() * .12); scene.add(P.g); return P; }
 function fbEnde() { if (!FB.S) return; for (const s of FB.P) s.P.g.visible = false; FB.P = []; if (FB.ball) FB.ball.visible = false; FB.S = null; }
@@ -41,7 +41,7 @@ function updFussball(dt, px, pz) { if (!started) return; FB.t += dt; const t = s
     if (Math.hypot(s.u - b.u, s.v - b.v) < .7 && Math.hypot(b.vu, b.vv) < 4) {                                                                             // am Ball: Pass oder Schuss
       const mit = FB.P.filter(q => q.team === s.team && q !== s && !q.tw && (q.u - s.u) * vor > 2), schuss = (L2 - b.u * vor) < e.L * .3 || !mit.length || Math.random() < .2;
       const zu = schuss ? vor * L2 : mit[Math.random() * mit.length | 0].u, zv = schuss ? (Math.random() - .5) * 5 : mit[Math.random() * mit.length | 0].v, l = Math.hypot(zu - b.u, zv - b.v) || 1, v = schuss ? 14 + Math.random() * 6 : 6 + l * .35;
-      b.vu = (zu - b.u) / l * v; b.vv = (zv - b.v) / l * v; }
+      b.vu = (zu - b.u) / l * v; b.vv = (zv - b.v) / l * v; const [kx, kz] = fbWelt(e, b.u, b.v); if (FB.klang.length < 16) FB.klang.push([kx, kz, schuss ? 1 : 0]); }
     s.ph += dt * (2 + s.sp * 1.6); animHuman(s.P, s.ph, clamp(s.sp / 3, 0, 1), s.sp > 2.5, false);
     const [x, z] = fbWelt(e, s.u, s.v); s.P.g.position.set(x, H(x, z), z); s.P.g.rotation.set(0, s.a, 0); }
   const [bx, bz] = fbWelt(e, b.u, b.v); FB.ball.position.set(bx, H(bx, bz) + .11, bz); }

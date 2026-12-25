@@ -85,7 +85,7 @@ function updMurmeltiere(dt, px, pz) { if (!started) return; if (!MT.M) { MT.M = 
   MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < (SPAR ? 1 : MT_MAX) && H(px, pz) > 1500) mtNeu(px, pz); }
   MT.G = MT.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 320); const n = [0, 0];
   for (const g of MT.G) { const d = Math.hypot(g.x - px, g.z - pz);
-    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
+    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag && MT.pfiff.length < 8) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
     for (const b of g.T) { b.t -= dt; if (b.t <= 0) { b.t = 5 + Math.random() * 15; b.sitz = Math.random() < .45; b.a += (Math.random() - .5) * 2; }
       const s = b.sitz ? 1 : 0; if (n[s] >= MT_N) continue; _mtQ.setFromAxisAngle(_mtY, b.a); _mtP.set(b.x, b.y, b.z); _mtM.compose(_mtP, _mtQ, _mtS); MT.M[s].setMatrixAt(n[s]++, _mtM); } }
   MT.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }

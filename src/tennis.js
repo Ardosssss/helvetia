@@ -3,7 +3,7 @@
    auf bis zu 2 Plätzen (Handy 1, nicht im Sparbetrieb; fester Zufall je Platz: jeder zweite) je zwei Spieler ein Einzel. Der Ball fliegt im Bogen übers Netz (1,1 bis 1,6 s),
    der Rückspieler läuft seitlich zum Treffpunkt und schlägt mit Armschwung; nach 3 bis 12 Schlägen geht ein Ball ins Netz, dann Aufschlag von der Grundlinie.
    Kleidung weiss oder hell, Ball gelb. Ohne Kollision mit der Figur. */
-const TNS = { C: [], t: 0, nT: 0, pool: null, ball: null };
+const TNS = { C: [], t: 0, nT: 0, pool: null, ball: null, klang: [] };                                // klang: Schläge [x, z, Aufschlag] für src/klang.js
 function tnInit() { const n = coarse ? 2 : 4, tops = [0xf2f2ee, 0xf2f2ee, 0x8fc1e3, 0xf4b6c2, 0xd9e8a4];
   TNS.pool = Array.from({ length: n }, (_, i) => { const P = makeHuman({ skin: [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48][i % 4], hair: [0x2a1d14, 0x6b4a2a, 0xb8925a, 0x14110f][(i * 3) % 4], top: tops[(i * 7) % tops.length], bottom: 0xf2f2ee, shoes: 0xf2f2ee, long: i % 3 === 2 });
     P.g.visible = false; scene.add(P.g); return P; });
@@ -15,7 +15,7 @@ function tnPlaetze(px, pz, rad) { const L = [];
         if (d < rad && h2(Math.round(x), Math.round(z)) < .5) L.push({ x, z, ux, uz, vx, vz, d, k: Math.round(x) + ',' + Math.round(z) }); } }
   return L.sort((a, b) => a.d - b.d); }
 function tnPos(c, u, v) { return [c.x + c.ux * u + c.vx * v, c.z + c.uz * u + c.vz * v]; }
-function tnFlug(c, von, seite) { const r = Math.random; c.f = { u0: von.u, v0: von.v, h0: von.h, u1: -seite * (8 + r() * 3.5), v1: (r() - .5) * 8, t: 0, d: 1.1 + r() * .5, an: -seite }; c.schlaege++; }   // Ball zum anderen Spieler
+function tnFlug(c, von, seite) { const r = Math.random; const [hx, hz] = tnPos(c, von.u, von.v); if (TNS.klang.length < 16) TNS.klang.push([hx, hz, von.h > 2 ? 1 : 0]); c.f = { u0: von.u, v0: von.v, h0: von.h, u1: -seite * (8 + r() * 3.5), v1: (r() - .5) * 8, t: 0, d: 1.1 + r() * .5, an: -seite }; c.schlaege++; }   // Ball zum anderen Spieler
 function updTennis(dt, px, pz) { if (!started) return; TNS.t += dt; const t = state.time, zeit = t >= 8 && t <= 21;
   if (TNS.t > TNS.nT) { TNS.nT = TNS.t + 2; if (!TNS.pool) tnInit(); const rad = coarse ? 80 : 120, max = SPAR || !zeit ? 0 : coarse ? 1 : 2, L = max ? tnPlaetze(px, pz, rad).slice(0, max) : [];
     const alt = new Map(TNS.C.map(c => [c.k, c])); TNS.C = L.map((q, i) => alt.get(q.k) || Object.assign(q, { S: [{ u: -12, v: 0 }, { u: 12, v: 0 }], f: null, pause: 1 + Math.random() * 2, auf: 0, schlaege: 0, ziel: 3 + Math.random() * 9 | 0, schwung: [0, 0] }));

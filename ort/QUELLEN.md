@@ -1231,6 +1231,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Klang: Ballkontakte und Seilbahnstützen (25.12.2026)
+
+- **Tennis und Fussball** (`src/klang.js`, klSport, genähert):
+  - Jeder Schlag (`src/tennis.js`) ergibt ein helles, kurzes «Plopp», beim Aufschlag lauter.
+  - Jeder Pass oder Schuss (`src/fussball.js`) ergibt einen dumpfen Stoss, beim Schuss lauter.
+  - Hörbar bis 90 m, mit Richtung und Entfernung.
+- **Seilbahnstützen:** An der nächsten Stütze einer Umlaufbahn bis 120 m klacken die Rollen viermal kurz, wenn ein Fahrzeug vorbeifährt. Der Takt ist der halbe Fahrzeugabstand durch das Tempo (zwei Seile), nur während der Betriebszeit.
+- **Speicher:** Die Ereignislisten für den Klang wachsen ohne eingeschalteten Ton nicht mehr unbegrenzt.
+  - Neu: Schläge (`TNS.klang`) und Ballkontakte (`FB.klang`), höchstens 16.
+  - Bisher schon vorhanden und jetzt ebenfalls begrenzt: Murmeltierpfiffe (`MT.pfiff`, seit Livegang 116) und Schreckrufe der Rehe (`WD.ruf`), höchstens 8.
+- **Prüfung** mit Ton:
+  - Tennisplätze Beromünster: 2 bis 4 Schläge je Runde werden abgespielt, danach ist die Liste leer.
+  - Sportplatz Beromünster: 1 bis 2 Ballkontakte je Runde.
+  - Trübsee: Das Rollenklacken wiederholt sich alle 2 bis 3 s.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_sportklang.json`):
+  - Desktop: 2/2 Ziele, 1,73 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,28 m, 9/9 Wände, 9,4 Bilder/s.
+  - 0 Fehler.
+
 ## Livegang 136 (25.12.2026)
 
 - **Stand:** Commit 4665c73 (Badegäste) auf allen vier Zweigen.

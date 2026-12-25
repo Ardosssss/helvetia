@@ -51,7 +51,7 @@ function updWild(dt, px, pz) { if (!started) return; if (!WD.M) wdInit(); WD.t +
   WD.G = WD.G.filter(g => { const d = Math.hypot(g.x - px, g.z - pz); if (d > 420 || (g.art === 'reh' && !daemmer && !g.flucht) || (g.flucht && g.flucht > 7)) { if (g.flucht) WD.leer.push([g.x, g.z, WD.t + 240]); return false; } return true; });
   const n = WD.M.map(() => 0);
   for (const g of WD.G) { const ai = WD_ARTEN.indexOf(g.art), nah = g.art === 'reh' ? 70 : g.art === 'gams' ? 90 : 35;
-    if (!g.flucht) { for (const b of g.T) if (Math.hypot(b.x - px, b.z - pz) < nah) { g.flucht = .001; const dx = g.x - px, dz = g.z - pz, l = Math.hypot(dx, dz) || 1; g.fx = dx / l; g.fz = dz / l; if (g.art === 'reh') WD.ruf.push([b.x, b.z]); break; } }
+    if (!g.flucht) { for (const b of g.T) if (Math.hypot(b.x - px, b.z - pz) < nah) { g.flucht = .001; const dx = g.x - px, dz = g.z - pz, l = Math.hypot(dx, dz) || 1; g.fx = dx / l; g.fz = dz / l; if (g.art === 'reh' && WD.ruf.length < 8) WD.ruf.push([b.x, b.z]); break; } }
     else g.flucht += dt;
     for (const b of g.T) {
       if (g.flucht) { const v = g.art === 'reh' ? 9 : g.art === 'gams' ? 6.5 : 3, za = Math.atan2(g.fx, g.fz) + (b.s - 1) * 2; b.a += clamp(angDiff(b.a, za), -4 * dt, 4 * dt); b.aes = false;   // Flucht von der Figur weg

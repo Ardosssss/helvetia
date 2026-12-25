@@ -5111,6 +5111,16 @@ function klPosthorn() {                               // Dreiklanghorn der Posta
     const k = klKette(c.x, c.z, 1.5, 70); let u = t + .05;
     for (const [f, dd] of [[554.4, .38], [659.3, .38], [440, .75]]) { klTon(k.inp, u, f, dd, .16, 'sawtooth'); klTon(k.inp, u, f * 2, dd, .05, 'square'); klTon(k.inp, u, f / 2, dd, .08, 'triangle'); u += dd + .04; }
     setTimeout(() => klWeg(k), (u - t + 1.5) * 1000); } }
+function klSport() {                                   // Ballkontakte (src/tennis.js, src/fussball.js) bis 90 m: Tennis hell «plopp», Fussball dumpfer Stoss; Seilbahnstützen: Rollen klacken, wenn ein Fahrzeug vorbeifährt (genähert)
+  const t = ac.currentTime;
+  for (const e of TNS.klang.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 90) continue; const k = klKette(e[0], e[1], 1, 25); klRauschTon(k.inp, t + .02, .05, 1500, 3, e[2] ? .7 : .5); klTon(k.inp, t + .02, [700, 420], .06, .25, 'triangle'); setTimeout(() => klWeg(k), 600); }
+  for (const e of FB.klang.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 90) continue; const k = klKette(e[0], e[1], .2, e[2] ? 30 : 20); klRauschTon(k.inp, t + .02, .08, 380, 1.5, e[2] ? .9 : .55); klTon(k.inp, t + .02, [150, 80], .1, e[2] ? .5 : .3, 'sine'); setTimeout(() => klWeg(k), 700); }
+  if (!SB.L.length) return; if (KL.seilT === undefined) KL.seilT = 0; if (t < KL.seilT) return;                                                                // nächste Stütze einer Umlaufbahn bis 120 m
+  let best = null, bd = 120; for (const L of SB.L) { if (L.art === 32 || !L._sb) continue; for (let i = 1; i < L.n - 1; i++) { const d = Math.hypot(L.P[i * 2] - KL.lx, L.P[i * 2 + 1] - KL.lz); if (d < bd) { bd = d; best = [L, i]; } } }
+  if (!best) { KL.seilT = t + 2; return; } const [L, i] = best, B = L._sb, lauf = state.time >= 8.5 && state.time <= 17; if (!lauf) { KL.seilT = t + 3; return; }
+  KL.seilT = t + B.ab / B.v / 2;                                                                                                                                 // zwei Seile: halber Abstand
+  const x = L.P[i * 2], z = L.P[i * 2 + 1], k = klKette(x, z, leitHoehe(L, i), 35); let u = t + .03; for (let r = 0; r < 4; r++) { klRauschTon(k.inp, u, .035, 900 + r * 60, 2.5, .45); klTon(k.inp, u, 160, .04, .12, 'square'); u += .11 + Math.random() * .03; }
+  setTimeout(() => klWeg(k), (u - t + .6) * 1000); }
 function klJet() {                                     // Triebwerke des nächsten Flugzeugs im An- oder Abflug (src/flugzeuge.js) bis 6 km: tiefes Grollen und Rauschen, beim Start lauter (genähert)
   const t = ac.currentTime, yb = H(KL.lx, KL.lz); let best = null, bd = 6000; for (const p of FG.L) if (p.art) { const d = Math.hypot(p.x - KL.lx, p.z - KL.lz, p.y - yb); if (d < bd) { bd = d; best = p; } }
   let A = KL.jet; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .8); if (!A.aus) A.aus = t + 3; else if (t > A.aus) { A.a.stop(); A.b.stop(); klWeg(A.k); KL.jet = null; } } return; }
@@ -5204,7 +5214,7 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn(); klSport();
 }
 /* ============================================================ Wiesen: Gras und Wiesenblumen im Nahbereich des Spielers, ganze Schweiz.
    Wo das Luftbild Wiese zeigt (grün, nicht zu dunkel = kein Wald, nicht bräunlich = kein Acker), nicht auf Strassen, an Mauern oder im Wasser,
@@ -5389,7 +5399,7 @@ function updMurmeltiere(dt, px, pz) { if (!started) return; if (!MT.M) { MT.M = 
   MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < (SPAR ? 1 : MT_MAX) && H(px, pz) > 1500) mtNeu(px, pz); }
   MT.G = MT.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 320); const n = [0, 0];
   for (const g of MT.G) { const d = Math.hypot(g.x - px, g.z - pz);
-    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
+    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag && MT.pfiff.length < 8) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
     for (const b of g.T) { b.t -= dt; if (b.t <= 0) { b.t = 5 + Math.random() * 15; b.sitz = Math.random() < .45; b.a += (Math.random() - .5) * 2; }
       const s = b.sitz ? 1 : 0; if (n[s] >= MT_N) continue; _mtQ.setFromAxisAngle(_mtY, b.a); _mtP.set(b.x, b.y, b.z); _mtM.compose(_mtP, _mtQ, _mtS); MT.M[s].setMatrixAt(n[s]++, _mtM); } }
   MT.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
@@ -5821,7 +5831,7 @@ function updWild(dt, px, pz) { if (!started) return; if (!WD.M) wdInit(); WD.t +
   WD.G = WD.G.filter(g => { const d = Math.hypot(g.x - px, g.z - pz); if (d > 420 || (g.art === 'reh' && !daemmer && !g.flucht) || (g.flucht && g.flucht > 7)) { if (g.flucht) WD.leer.push([g.x, g.z, WD.t + 240]); return false; } return true; });
   const n = WD.M.map(() => 0);
   for (const g of WD.G) { const ai = WD_ARTEN.indexOf(g.art), nah = g.art === 'reh' ? 70 : g.art === 'gams' ? 90 : 35;
-    if (!g.flucht) { for (const b of g.T) if (Math.hypot(b.x - px, b.z - pz) < nah) { g.flucht = .001; const dx = g.x - px, dz = g.z - pz, l = Math.hypot(dx, dz) || 1; g.fx = dx / l; g.fz = dz / l; if (g.art === 'reh') WD.ruf.push([b.x, b.z]); break; } }
+    if (!g.flucht) { for (const b of g.T) if (Math.hypot(b.x - px, b.z - pz) < nah) { g.flucht = .001; const dx = g.x - px, dz = g.z - pz, l = Math.hypot(dx, dz) || 1; g.fx = dx / l; g.fz = dz / l; if (g.art === 'reh' && WD.ruf.length < 8) WD.ruf.push([b.x, b.z]); break; } }
     else g.flucht += dt;
     for (const b of g.T) {
       if (g.flucht) { const v = g.art === 'reh' ? 9 : g.art === 'gams' ? 6.5 : 3, za = Math.atan2(g.fx, g.fz) + (b.s - 1) * 2; b.a += clamp(angDiff(b.a, za), -4 * dt, 4 * dt); b.aes = false;   // Flucht von der Figur weg
@@ -6023,7 +6033,7 @@ function updSchwimmer(dt, px, pz) { if (!started) return; if (!SW.M) swInit(); S
    Der Nächste jeder Mannschaft läuft zum Ball, die übrigen halten ihre Plätze zwischen Ball und eigenem Tor; am Ball wird zum Mitspieler gepasst oder aufs gegnerische Tor
    geschossen. Der Ball rollt mit Reibung, prallt nicht ab und kommt nach einem Tor oder im Aus in die Mitte bzw. an die Linie zurück. Gelaufen wird mit der Laufbewegung der Figuren.
    Nur ein Spiel zugleich; ohne Kollision mit der Figur. */
-const FB = { S: null, t: 0, nT: 0, P: [], ball: null, pool: null };
+const FB = { S: null, t: 0, nT: 0, P: [], ball: null, pool: null, klang: [] };                        // klang: Ballkontakte [x, z, Schuss] für src/klang.js
 function fbFigur(top, hose) { const P = makeHuman({ skin: [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32][Math.random() * 5 | 0], hair: [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a][Math.random() * 4 | 0], top, bottom: hose, shoes: 0x141414, long: false });
   P.g.scale.setScalar(.92 + Math.random() * .12); scene.add(P.g); return P; }
 function fbEnde() { if (!FB.S) return; for (const s of FB.P) s.P.g.visible = false; FB.P = []; if (FB.ball) FB.ball.visible = false; FB.S = null; }
@@ -6060,7 +6070,7 @@ function updFussball(dt, px, pz) { if (!started) return; FB.t += dt; const t = s
     if (Math.hypot(s.u - b.u, s.v - b.v) < .7 && Math.hypot(b.vu, b.vv) < 4) {                                                                             // am Ball: Pass oder Schuss
       const mit = FB.P.filter(q => q.team === s.team && q !== s && !q.tw && (q.u - s.u) * vor > 2), schuss = (L2 - b.u * vor) < e.L * .3 || !mit.length || Math.random() < .2;
       const zu = schuss ? vor * L2 : mit[Math.random() * mit.length | 0].u, zv = schuss ? (Math.random() - .5) * 5 : mit[Math.random() * mit.length | 0].v, l = Math.hypot(zu - b.u, zv - b.v) || 1, v = schuss ? 14 + Math.random() * 6 : 6 + l * .35;
-      b.vu = (zu - b.u) / l * v; b.vv = (zv - b.v) / l * v; }
+      b.vu = (zu - b.u) / l * v; b.vv = (zv - b.v) / l * v; const [kx, kz] = fbWelt(e, b.u, b.v); if (FB.klang.length < 16) FB.klang.push([kx, kz, schuss ? 1 : 0]); }
     s.ph += dt * (2 + s.sp * 1.6); animHuman(s.P, s.ph, clamp(s.sp / 3, 0, 1), s.sp > 2.5, false);
     const [x, z] = fbWelt(e, s.u, s.v); s.P.g.position.set(x, H(x, z), z); s.P.g.rotation.set(0, s.a, 0); }
   const [bx, bz] = fbWelt(e, b.u, b.v); FB.ball.position.set(bx, H(bx, bz) + .11, bz); }
@@ -6069,7 +6079,7 @@ function updFussball(dt, px, pz) { if (!started) return; FB.t += dt; const t = s
    auf bis zu 2 Plätzen (Handy 1, nicht im Sparbetrieb; fester Zufall je Platz: jeder zweite) je zwei Spieler ein Einzel. Der Ball fliegt im Bogen übers Netz (1,1 bis 1,6 s),
    der Rückspieler läuft seitlich zum Treffpunkt und schlägt mit Armschwung; nach 3 bis 12 Schlägen geht ein Ball ins Netz, dann Aufschlag von der Grundlinie.
    Kleidung weiss oder hell, Ball gelb. Ohne Kollision mit der Figur. */
-const TNS = { C: [], t: 0, nT: 0, pool: null, ball: null };
+const TNS = { C: [], t: 0, nT: 0, pool: null, ball: null, klang: [] };                                // klang: Schläge [x, z, Aufschlag] für src/klang.js
 function tnInit() { const n = coarse ? 2 : 4, tops = [0xf2f2ee, 0xf2f2ee, 0x8fc1e3, 0xf4b6c2, 0xd9e8a4];
   TNS.pool = Array.from({ length: n }, (_, i) => { const P = makeHuman({ skin: [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48][i % 4], hair: [0x2a1d14, 0x6b4a2a, 0xb8925a, 0x14110f][(i * 3) % 4], top: tops[(i * 7) % tops.length], bottom: 0xf2f2ee, shoes: 0xf2f2ee, long: i % 3 === 2 });
     P.g.visible = false; scene.add(P.g); return P; });
@@ -6081,7 +6091,7 @@ function tnPlaetze(px, pz, rad) { const L = [];
         if (d < rad && h2(Math.round(x), Math.round(z)) < .5) L.push({ x, z, ux, uz, vx, vz, d, k: Math.round(x) + ',' + Math.round(z) }); } }
   return L.sort((a, b) => a.d - b.d); }
 function tnPos(c, u, v) { return [c.x + c.ux * u + c.vx * v, c.z + c.uz * u + c.vz * v]; }
-function tnFlug(c, von, seite) { const r = Math.random; c.f = { u0: von.u, v0: von.v, h0: von.h, u1: -seite * (8 + r() * 3.5), v1: (r() - .5) * 8, t: 0, d: 1.1 + r() * .5, an: -seite }; c.schlaege++; }   // Ball zum anderen Spieler
+function tnFlug(c, von, seite) { const r = Math.random; const [hx, hz] = tnPos(c, von.u, von.v); if (TNS.klang.length < 16) TNS.klang.push([hx, hz, von.h > 2 ? 1 : 0]); c.f = { u0: von.u, v0: von.v, h0: von.h, u1: -seite * (8 + r() * 3.5), v1: (r() - .5) * 8, t: 0, d: 1.1 + r() * .5, an: -seite }; c.schlaege++; }   // Ball zum anderen Spieler
 function updTennis(dt, px, pz) { if (!started) return; TNS.t += dt; const t = state.time, zeit = t >= 8 && t <= 21;
   if (TNS.t > TNS.nT) { TNS.nT = TNS.t + 2; if (!TNS.pool) tnInit(); const rad = coarse ? 80 : 120, max = SPAR || !zeit ? 0 : coarse ? 1 : 2, L = max ? tnPlaetze(px, pz, rad).slice(0, max) : [];
     const alt = new Map(TNS.C.map(c => [c.k, c])); TNS.C = L.map((q, i) => alt.get(q.k) || Object.assign(q, { S: [{ u: -12, v: 0 }, { u: 12, v: 0 }], f: null, pause: 1 + Math.random() * 2, auf: 0, schlaege: 0, ziel: 3 + Math.random() * 9 | 0, schwung: [0, 0] }));

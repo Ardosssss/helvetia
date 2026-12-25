@@ -357,6 +357,16 @@ function klPosthorn() {                               // Dreiklanghorn der Posta
     const k = klKette(c.x, c.z, 1.5, 70); let u = t + .05;
     for (const [f, dd] of [[554.4, .38], [659.3, .38], [440, .75]]) { klTon(k.inp, u, f, dd, .16, 'sawtooth'); klTon(k.inp, u, f * 2, dd, .05, 'square'); klTon(k.inp, u, f / 2, dd, .08, 'triangle'); u += dd + .04; }
     setTimeout(() => klWeg(k), (u - t + 1.5) * 1000); } }
+function klSport() {                                   // Ballkontakte (src/tennis.js, src/fussball.js) bis 90 m: Tennis hell «plopp», Fussball dumpfer Stoss; Seilbahnstützen: Rollen klacken, wenn ein Fahrzeug vorbeifährt (genähert)
+  const t = ac.currentTime;
+  for (const e of TNS.klang.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 90) continue; const k = klKette(e[0], e[1], 1, 25); klRauschTon(k.inp, t + .02, .05, 1500, 3, e[2] ? .7 : .5); klTon(k.inp, t + .02, [700, 420], .06, .25, 'triangle'); setTimeout(() => klWeg(k), 600); }
+  for (const e of FB.klang.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 90) continue; const k = klKette(e[0], e[1], .2, e[2] ? 30 : 20); klRauschTon(k.inp, t + .02, .08, 380, 1.5, e[2] ? .9 : .55); klTon(k.inp, t + .02, [150, 80], .1, e[2] ? .5 : .3, 'sine'); setTimeout(() => klWeg(k), 700); }
+  if (!SB.L.length) return; if (KL.seilT === undefined) KL.seilT = 0; if (t < KL.seilT) return;                                                                // nächste Stütze einer Umlaufbahn bis 120 m
+  let best = null, bd = 120; for (const L of SB.L) { if (L.art === 32 || !L._sb) continue; for (let i = 1; i < L.n - 1; i++) { const d = Math.hypot(L.P[i * 2] - KL.lx, L.P[i * 2 + 1] - KL.lz); if (d < bd) { bd = d; best = [L, i]; } } }
+  if (!best) { KL.seilT = t + 2; return; } const [L, i] = best, B = L._sb, lauf = state.time >= 8.5 && state.time <= 17; if (!lauf) { KL.seilT = t + 3; return; }
+  KL.seilT = t + B.ab / B.v / 2;                                                                                                                                 // zwei Seile: halber Abstand
+  const x = L.P[i * 2], z = L.P[i * 2 + 1], k = klKette(x, z, leitHoehe(L, i), 35); let u = t + .03; for (let r = 0; r < 4; r++) { klRauschTon(k.inp, u, .035, 900 + r * 60, 2.5, .45); klTon(k.inp, u, 160, .04, .12, 'square'); u += .11 + Math.random() * .03; }
+  setTimeout(() => klWeg(k), (u - t + .6) * 1000); }
 function klJet() {                                     // Triebwerke des nächsten Flugzeugs im An- oder Abflug (src/flugzeuge.js) bis 6 km: tiefes Grollen und Rauschen, beim Start lauter (genähert)
   const t = ac.currentTime, yb = H(KL.lx, KL.lz); let best = null, bd = 6000; for (const p of FG.L) if (p.art) { const d = Math.hypot(p.x - KL.lx, p.z - KL.lz, p.y - yb); if (d < bd) { bd = d; best = p; } }
   let A = KL.jet; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .8); if (!A.aus) A.aus = t + 3; else if (t > A.aus) { A.a.stop(); A.b.stop(); klWeg(A.k); KL.jet = null; } } return; }
@@ -450,5 +460,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn(); klSport();
 }

@@ -1230,6 +1230,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Vögel in der Luft (25.12.2026)
+
+- **Neu** (`src/voegel.js`): Tagsüber (6 bis 21 Uhr) fliegen in der Nähe der Figur Vögel. Sie folgen keinen Daten.
+  - **Arten** (genähert):
+    - Möwenschwärme mit 5 bis 12 Tieren, wo im Umkreis von 60 m Wasser ist; weiss mit grauen Flügeln und schwarzen Spitzen.
+    - Krähenschwärme mit 6 bis 14 Tieren über offenem Land, selten in Orten.
+    - Einzelne Rotmilane, die 50 bis 150 m über Feldern kreisen; rotbraun mit gegabeltem Schwanz.
+  - **Flug:** Schwärme fliegen locker um einen wandernden Mittelpunkt, 15 bis 60 m über Grund oder Wasser, und bleiben in der Nähe. Die Flügel schlagen (zwei Stellungen); Möwen und Milane gleiten oft.
+  - **Anzahl:** höchstens 4 Gruppen (Handy 2) bis 450 m (Handy 300 m).
+  - **Darstellung:** je Art und Flügelstellung ein InstancedMesh, also 6 Draw-Calls.
+- **Prüfung beschleunigt** (120 s Spielzeit):
+  - Luzern: 4 Möwenschwärme (9 bis 12 Tiere), 16 bis 60 m über dem Wasser.
+  - Emmental: 3 Krähenschwärme und 1 Rotmilan, 12 bis 87 m über Grund.
+  - Bilder: Möwen über dem Luzerner Ufer, Krähen über dem Emmental. 0 Fehler.
+- **Grenzen:** kein eigener Vogelruf zu den Schwärmen (die Vogelstimmen bleiben wie bisher), keine Vögel am Boden.
+- **Prüfung** (`pruefung_desktop_voegel.json`, `pruefung_handy_voegel.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,31 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 112 (25.12.2026)
 
 - Beide Live-Branches stehen auf 2ba3e24. Neu: Gleitschirmflieger über den Bergen.

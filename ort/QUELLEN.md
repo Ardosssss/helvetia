@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Lichtsignale schalten (25.12.2026)
+
+- **Neu** (`src/ampeln.js`, `src/moebel.js`, `src/d_ent.js`, `src/zuege.js`): Die Lichtsignale aus OSM (highway=traffic_signals, siehe Strassenmöblierung) schalten. Bisher leuchteten sie fest grün.
+  - **Gruppen:** Je Knoten werden die Zufahrten nach Richtung in zwei Gruppen geteilt; gleich- und gegenläufige Zufahrten bilden eine Gruppe.
+  - **Ablauf wie in der Schweiz:** Rot – Rot-Gelb (1,5 s) – Grün – Gelb (3 s) – Rot, zwischen den Gruppen 2 s alles Rot. Die Gruppe mit der breiteren Strasse hat 24 s Grün, die andere 16 s.
+  - **Fussgängersignal** (nur eine Gruppe): 30 s Grün und 14 s Rot.
+  - Jeder Knoten beginnt zu einer anderen Zeit. Es gibt keine Anforderung durch Fahrzeuge oder Fussgänger. Zeiten genähert.
+  - **Lampen:** Die Vorlage hat jetzt drei dunkle Lampen; die leuchtende Lampe wird darübergelegt, auch nachts hell.
+  - **Autos** halten bei Rot und Rot-Gelb vor dem Mast, bei Gelb nur, wenn sie noch mehr als 12 m davor sind. Sie stellen sich in einer Kolonne mit 6,5 m Abstand auf. Steht der Mast nahe am Anfang eines Strassenstücks, gilt das Signal auch auf dem Stück davor.
+  - **Trams** halten ebenso, wenn ihr Gleis bis 7 m an der Haltelinie einer Zufahrt in ihrer Fahrtrichtung vorbeiführt.
+- **Prüfung beschleunigt** (Zürich, Paradeplatz, 7 Knoten mit 20 Zufahrten, 300 s Spielzeit):
+  - Autos fuhren 25 Mal über eine Haltelinie, 0 Mal bei Rot; zusammen warteten sie 568 s.
+  - Trams fuhren nie bei Rot über eine Haltelinie. An diesen Knoten mussten sie nicht halten, ihr Gleis führte nicht durch eine Zufahrt mit Rot.
+  - Die Überlappung von Autos und Trams schwankt zwischen den Läufen: 1 bis 2 Fälle mit 1,6 bis 8,6 s in rund 24 Minuten Tramfahrt.
+- **Sichtprüfung:** Zürich, Börsenstrasse: rotes Licht an einem Signal; Bleicherweg: grünes Licht.
+- **Grenzen:** Linksabbieger haben keine eigene Phase. Fussgänger und Figur beachten die Signale nicht. Der Strassenverkehr biegt an Knoten weiterhin zufällig ab.
+- **Prüfung** (`pruefung_desktop_ampel.json`, `pruefung_handy_ampel.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,69 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,30 m, 9,2 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 92 (25.12.2026)
 
 - Beide Live-Branches stehen auf b9e4249. Neu: Autos halten vor Zügen und Trams auf ihrem Weg; Trams bremsen für Autos und die Figur auf dem Gleis.

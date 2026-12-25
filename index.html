@@ -2383,6 +2383,8 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - (Z.art === 'tram' ? 20 : 40), 0, 'folge']); break; }
+    if (Z.art === 'tram' && d < 70) { let rot = false; for (const z of AMPEL.L) { if (Math.abs(z.bx - o.x) > 7 || Math.abs(z.bz - o.z) > 7 || z.dx * hx + z.dz * hz < .7 * hl) continue;   // Lichtsignal voraus in Fahrtrichtung
+        const st = ampelZustand(z); if (st !== 2 && !(st === 3 && d < 15)) { rot = true; break; } } if (rot) { A.push([Z.odo + d - 2, 0, 'ampel']); break; } }
     if (Z.art === 'tram' && d < 45 && !(ZUG.t < Z.autoIgn)) { let frei = !(Math.abs(o.x - camX) < 2.2 && Math.abs(o.z - camZ) < 2.2);   // Tram bremst für Autos und die Figur auf dem Gleis
       if (frei) for (const t of traffic) if (t.live && Math.abs(t.x - o.x) < 2 && Math.abs(t.z - o.z) < 2) { frei = false; break; }
       if (!frei) { A.push([Z.odo + d - 7, 0, 'auto']); break; } }
@@ -2405,6 +2407,7 @@ function zugFahr(Z, dt) {
     else { if (rem < -2) continue; va = Math.min(va, Math.sqrt(2 * Z.br * Math.max(0, rem))); if (rem < sr) { sr = rem; stop = e; } } }
   if (stop && sr < 1.5 && Z.v < 1.3) { Z.v = 0;
     if (stop[2] === 'folge') { Z.wf += dt; if (Z.wf > 45) { Z.wf = 0; zugWende(Z); } return; }
+    if (stop[2] === 'ampel') return;
     if (stop[2] === 'auto') { Z.wa = (Z.wa || 0) + dt; if (Z.wa > 6) { Z.wa = 0; Z.autoIgn = ZUG.t + 10; Z.aT = 0; } return; }   // nach 6 s Warten weiter (sonst kann es sich verkeilen)
     Z.zust = 'steht'; Z.grund = stop[2]; Z.qs = stop[3]; const tr = Z.art === 'tram'; Z.wt = stop[2] === 'ende' ? (tr ? 40 : 90) + Math.random() * (tr ? 30 : 60) : (tr ? 12 : 22) + Math.random() * (tr ? 10 : 20); return; }
   Z.wf = 0; Z.v = Z.v < va ? Math.min(va, Z.v + Z.acc * dt) : Math.max(va, Z.v - Z.br * 1.6 * dt);
@@ -2484,6 +2487,36 @@ function zugImWeg(x, z, dx, dz, weit) { const ex = x + dx * weit, ez = z + dz * 
       for (let i = 0; i + 3 < p.length; i += 2) { const x1 = p[i], z1 = p[i + 1], sx = p[i + 2] - x1, sz = p[i + 3] - z1, l2 = sx * sx + sz * sz || 1, u = clamp(((qx - x1) * sx + (qz - z1) * sz) / l2, 0, 1);
         if (Math.abs(qx - x1 - sx * u) < 2.1 && Math.abs(qz - z1 - sz * u) < 2.1 && Math.hypot(qx - x1 - sx * u, qz - z1 - sz * u) < 2.1) return true; } } }
   return false; }
+/* ============================================================ Lichtsignale mit Phasen (Knoten aus moebel.js, OSM highway=traffic_signals)
+   Je Knoten werden die Zufahrten nach Richtung in zwei Gruppen geteilt (gleich- und gegenläufige Zufahrten zusammen). Ablauf wie in der Schweiz:
+   Rot – Rot-Gelb (1,5 s) – Grün – Gelb (3 s) – Rot; zwischen den Gruppen 2 s alles Rot. Die Gruppe mit der breiteren Strasse hat 24 s Grün, die andere 16 s.
+   Nur eine Gruppe (Fussgängersignal auf gerader Strecke): 30 s Grün, 14 s Rot. Jeder Knoten beginnt zu einer anderen Zeit. Zeiten genähert, ohne Anforderung.
+   Autos (d_ent.js, rd.ampel) halten bei Rot und Rot-Gelb vor dem Mast, bei Gelb nur, wenn sie noch mehr als 12 m davor sind; Trams ebenso (zuege.js). */
+const AMPEL = { F: new Map(), L: [], t: 0, m: null };
+const AMPEL_LAMPE = new THREE.CylinderGeometry(.095, .095, .02, 14).rotateX(Math.PI / 2), AMPEL_Y = [3.05, 2.75, 2.45];   // Rot, Gelb, Grün (Höhe am Mast)
+function ampelNeu(k, JL) { ampelFrei(k); if (!JL.length) return; AMPEL.F.set(k, JL);
+  for (const J of JL) { const d0 = J.zu[0]; let wa = 0, wb = 0;
+    for (const z of J.zu) { z.g = Math.abs(z.dx * d0.dx + z.dz * d0.dz) > .7 ? 0 : 1; if (z.g) wb = Math.max(wb, z.w); else wa = Math.max(wa, z.w); }
+    J.zwei = J.zu.some(z => z.g); const ga = wa >= wb ? 24 : 16, gb = wa >= wb ? 16 : 24; J.gr = [ga, gb]; J.zyk = J.zwei ? ga + gb + 10 : 47.5;
+    J.off = ((Math.abs(Math.round(d0.bx * 7 + d0.bz * 13)) % 997) / 997) * J.zyk;
+    for (const z of J.zu) { z.J = J; const [x, y, zz, a] = [z.e[1], z.e[2], z.e[3], z.e[4]], M = new THREE.Matrix4().compose(new THREE.Vector3(x, y, zz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a), new THREE.Vector3(1, 1, 1));
+      z.M = AMPEL_Y.map(h => M.clone().multiply(new THREE.Matrix4().makeTranslation(0, h, .235)));
+      z.reg = [[z.rd, { z, sv: z.sv, vor: z.vor }]]; const len = z.rd.cum[z.rd.n - 1];                                                   // auch auf dem Strassenstück davor eintragen, wenn der Mast nahe am Anfang steht
+      if (z.vor > 0 && z.sv < 45) for (const o of nodeOpts(z.rd.k0)) if (o.rd !== z.rd) { const l2 = o.rd.cum[o.rd.n - 1]; z.reg.push([o.rd, o.end === 0 ? { z, sv: -z.sv, vor: -1 } : { z, sv: l2 + z.sv, vor: 1 }]); }
+      if (z.vor < 0 && z.sv > len - 45) for (const o of nodeOpts(z.rd.k1)) if (o.rd !== z.rd) { const l2 = o.rd.cum[o.rd.n - 1], e = len - z.sv; z.reg.push([o.rd, o.end === 0 ? { z, sv: -e, vor: -1 } : { z, sv: l2 + e, vor: 1 }]); }
+      for (const [rd, e] of z.reg) (rd.ampel || (rd.ampel = [])).push(e); AMPEL.L.push(z); } }
+  if (!AMPEL.m) { AMPEL.m = ['#ff2a1a', '#ffb21a', '#3cff6e'].map(c => { const m = new THREE.InstancedMesh(AMPEL_LAMPE, new THREE.MeshBasicMaterial({ color: c }), 400); m.frustumCulled = false; m.count = 0; scene.add(m); return m; }); } }
+function ampelFrei(k) { const JL = AMPEL.F.get(k); if (!JL) return; AMPEL.F.delete(k);
+  for (const J of JL) for (const z of J.zu) { for (const [rd, e] of z.reg || []) { const a = rd.ampel, i = a ? a.indexOf(e) : -1; if (i >= 0) a.splice(i, 1); } const j = AMPEL.L.indexOf(z); if (j >= 0) AMPEL.L.splice(j, 1); } }
+// Zustand einer Zufahrt: 0 Rot, 1 Rot-Gelb, 2 Grün, 3 Gelb
+function ampelZustand(z) { const J = z.J, t = (AMPEL.t + J.off) % J.zyk;
+  if (!J.zwei) return t < 30 ? 2 : t < 33 ? 3 : t < 46 ? 0 : 1;
+  const [ga, gb] = J.gr, p = z.g ? (t - ga - 5 + J.zyk) % J.zyk : t, gg = z.g ? gb : ga;   // Gruppe 1 ist um Grün A + 5 s versetzt
+  return p < gg ? 2 : p < gg + 3 ? 3 : p >= J.zyk - 1.5 ? 1 : 0; }
+function updAmpeln(dt) { AMPEL.t += dt; if (!AMPEL.m) return; const n = [0, 0, 0];
+  for (const z of AMPEL.L) { const s = ampelZustand(z), an = s === 0 ? [0] : s === 1 ? [0, 1] : s === 2 ? [2] : [1];
+    for (const i of an) if (n[i] < 400) AMPEL.m[i].setMatrixAt(n[i]++, z.M[i]); }
+  AMPEL.m.forEach((m, i) => { m.count = n[i]; m.visible = n[i] > 0; m.instanceMatrix.needsUpdate = true; }); }
 /* ============================================================ Freileitungen und Seilbahnen (leitung/{ix}_{iz}.json, erzeugt von pipeline/leitungen.py aus OpenStreetMap, ODbL)
    Hochspannung: Gittermasten (vier Eckstiele, Kreuzverbände) oder Vollwandmasten, Traversen nach Bauart (Tonnen-, Donau-, Einebenen-, Vierebenenmast; je Leitung
    aus OSM, sonst Tonnenmast), Leiterseile und Erdseil; kleinere Leitungen: Holz-, Beton- oder Stahlmasten (ohne Angabe Holz) mit drei Leitern.
@@ -2834,7 +2867,7 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
     .concat(Array.from({ length: 7 }, (_, k) => MB(.7, .05, .08, 0, .45 + k * .45, 1.0 - k * .08, '#7d6446'))));   // Hochsitz: Leiter, Kanzel mit Dach
   mk('sammelcontainer', [MB(1.5, 1.3, 1.2, 0, .65, 0, '#3a3e42'), MB(1.55, .08, 1.25, 0, 1.33, 0, '#2b2d2f'), MB(.5, .3, .04, 0, 1.0, .61, '#5c6064')]);
   mk('ampel', [MC(.06, 3.2, 0, 1.6, 0, '#55595d'), MB(.34, .95, .22, 0, 2.75, .1, '#1d1f21'), MC(.1, .03, 0, 3.05, .22, '#5a1712', 10, Math.PI / 2), MC(.1, .03, 0, 2.75, .22, '#5a4a12', 10, Math.PI / 2),
-    MC(.1, .03, 0, 2.45, .22, '#46e070', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: Rot und Gelb aus, Grün an (genähert)
+    MC(.1, .03, 0, 2.45, .22, '#1d3a26', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: alle drei Lampen dunkel; welche leuchtet, zeichnet ampeln.js
   const sb = []; for (let k = 0; k < 6; k++) sb.push(MB(.09, .5, .06, 0, .25 + k * .5, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
   mk('schrankenarm', sb);                                                                                                                  // Schrankenbaum offen (senkrecht), 3 m, rot-weiss; Länge skaliert
   mk('schranke', [MB(.3, 1.1, .3, 0, .55, 0, '#e8e8e4'), MB(.32, .08, .32, 0, 1.1, 0, '#c4232b')]);                                       // Antriebskasten
@@ -2880,18 +2913,18 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
     if (t === 12) { const s = nearRoad(x, z, 6, 8, true); if (!s || s.rd.dorf || s.d > s.rd.w / 2 + 1) continue;                            // gelbe Balken 0,5 m, Abstand 0,5 m, 4 m lang, quer über die Fahrbahn (genähert)
       const nx = -s.tz, nz = s.tx, hw = s.rd.w / 2 - .25, n = Math.max(1, Math.floor(hw * 2 / 1.0)), o0 = -(n - 1) / 2;
       for (let k = 0; k < n; k++) { const o = (o0 + k) * 1.0, cx = s.x + nx * o, cz = s.z + nz * o; ZB.push([cx, cz, s.tx, s.tz, nx, nz]); } continue; }
-    if (t === 13) { const ST = moebStrassen(x, z, 5, 12), zur = ST.reduce((m, r) => Math.max(m, r.rd.w / 2), 0) + 1.5;                       // Ampel je Zufahrt: rechts der Fahrtrichtung vor dem Knoten (hinter der breitesten Querstrasse), zum Verkehr gedreht
+    if (t === 13) { const ST = moebStrassen(x, z, 5, 12), zur = ST.reduce((m, r) => Math.max(m, r.rd.w / 2), 0) + 1.5, J = { zu: [] }; AK.push(J);   // J: Knoten mit seinen Zufahrten (für ampeln.js)                       // Ampel je Zufahrt: rechts der Fahrtrichtung vor dem Knoten (hinter der breitesten Querstrasse), zum Verkehr gedreht
       for (const s of ST) { const lang = s.rd.cum[s.rd.n - 1], o = s.rd.w / 2 + .5;
         for (const vor of [1, -1]) { const sv = s.s - vor * zur; if (sv < 1 || sv > lang - 1 || (vor > 0 ? s.s : lang - s.s) < zur + 3) continue;
           const dx = s.tx * vor, dz = s.tz * vor, bx = s.x - dx * zur, bz = s.z - dz * zur; let [px, pz] = moebRand(bx - dz * o, bz + dx * o, 5, .5); const a = Math.atan2(-dx, -dz), key = Math.round(px / 4) + ',' + Math.round(pz / 4) + ',' + Math.round(a * 2);
-          if (AMP.has(key)) continue; AMP.add(key); I.push(['ampel', px, H(px, pz), pz, a, 1]); } } continue; }
+          if (AMP.has(key)) continue; AMP.add(key); const e = ['ampel', px, H(px, pz), pz, a, 1]; I.push(e); J.zu.push({ e, rd: s.rd, sv, vor, dx, dz, bx, bz, w: s.rd.w }); } } continue; }
     if (t === 27) { const s = nearRoad(x, z, 6, 6, true); if (!s || s.d > 2.5 || s.rd.w < 5) continue; const a = Math.atan2(s.tx, s.tz), y = H(s.x, s.z) + .01;   // Verkehrsinsel auf der Achse, Signale an den Enden zum Verkehr
       I.push(['insel', s.x, y, s.z, a, 1]);
       if (v) { const h = (v - 1) * Math.PI / 180, dx = Math.sin(h), dz = Math.cos(h), q = s.tx * dx + s.tz * dz >= 0 ? -1 : 1; I.push(['umfahren', s.x + s.tx * 2.6 * q, y + .36, s.z + s.tz * 2.6 * q, a + (q > 0 ? 0 : Math.PI), 1]); }
@@ -2944,6 +2977,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
     for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
+  ampelNeu(c.k, AK.filter(J => J.zu.length));                                                                                              // Lichtsignale schalten (ampeln.js), nach dem Anheben
   zugBueNeu(c.k, BQ.filter(q => q.arme.length || q.lampen.length).map(q => Object.assign(q, { arme: q.arme.map(([e, l, sd]) => [e[1], e[2] + 1.15, e[3], e[4], l, sd]), lampen: q.lampen.map(e => [e[1], e[2], e[3], e[4]]) })));   // nach dem Anheben auf Trottoirs
   const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
@@ -3176,7 +3210,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);
@@ -4029,6 +4063,10 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.ampel) for (const e of rd.ampel) { if (e.vor !== t.dir) continue; const st = ampelZustand(e.z); if (st === 2) continue;   // Lichtsignal: bei Rot warten, bei Gelb nur, wenn noch genug Weg zum Anhalten
+      let dist = t.dir > 0 ? e.sv - 1 - t.s : t.s - e.sv - 1; if (dist <= -1.5 || dist >= 70 || (st === 3 && dist < 12)) continue;
+      const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.sv - 1 - u.s : u.s - e.sv - 1; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
+      want = Math.min(want, Math.max(0, (dist - .5) * .8)); }
     if (ZUG.L.length && want > 0 && zugImWeg(t.x, t.z, dirx, dirz, 6 + t.sp * .9)) want = 0;                          // Zug oder Tram voraus: warten
     if (rd.bue) for (const e of rd.bue) if (e.b.blink) { let dist = t.dir > 0 ? e.s0 - 5.5 - t.s : t.s - e.s1 - 5.5; if (dist <= -2 || dist >= 70) continue;   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
       const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.s0 - 5.5 - u.s : u.s - e.s1 - 5.5; if (du > -2 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
@@ -5112,7 +5150,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updAmpeln(dt); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;
@@ -5166,7 +5204,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); if (auto) updTraffic(dt, c.x, c.z, null); } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

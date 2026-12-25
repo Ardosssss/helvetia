@@ -221,6 +221,8 @@ function zugSchau(Z) { const p = zugKlon(Z.kopf), o = {}, A = Z.A.filter(e => e[
     const an = Math.atan2(hx, hz); W.push(an); if (W.length > 5) W.shift();
     if (W.length === 5) { let da = Math.abs(an - W[0]); if (da > Math.PI) da = 2 * Math.PI - da; const R = 40 / Math.max(da, 1e-4); if (R < 2500) { const vl = Math.sqrt(1.65 * R); if (vl < Z.vmax) A.push([Z.odo + d - 20, vl, 'kurve']); } }
     if (zugBelegt(o.x, o.z, 2.2, Z)) { A.push([Z.odo + d - (Z.art === 'tram' ? 20 : 40), 0, 'folge']); break; }
+    if (Z.art === 'tram' && d < 70) { let rot = false; for (const z of AMPEL.L) { if (Math.abs(z.bx - o.x) > 7 || Math.abs(z.bz - o.z) > 7 || z.dx * hx + z.dz * hz < .7 * hl) continue;   // Lichtsignal voraus in Fahrtrichtung
+        const st = ampelZustand(z); if (st !== 2 && !(st === 3 && d < 15)) { rot = true; break; } } if (rot) { A.push([Z.odo + d - 2, 0, 'ampel']); break; } }
     if (Z.art === 'tram' && d < 45 && !(ZUG.t < Z.autoIgn)) { let frei = !(Math.abs(o.x - camX) < 2.2 && Math.abs(o.z - camZ) < 2.2);   // Tram bremst für Autos und die Figur auf dem Gleis
       if (frei) for (const t of traffic) if (t.live && Math.abs(t.x - o.x) < 2 && Math.abs(t.z - o.z) < 2) { frei = false; break; }
       if (!frei) { A.push([Z.odo + d - 7, 0, 'auto']); break; } }
@@ -243,6 +245,7 @@ function zugFahr(Z, dt) {
     else { if (rem < -2) continue; va = Math.min(va, Math.sqrt(2 * Z.br * Math.max(0, rem))); if (rem < sr) { sr = rem; stop = e; } } }
   if (stop && sr < 1.5 && Z.v < 1.3) { Z.v = 0;
     if (stop[2] === 'folge') { Z.wf += dt; if (Z.wf > 45) { Z.wf = 0; zugWende(Z); } return; }
+    if (stop[2] === 'ampel') return;
     if (stop[2] === 'auto') { Z.wa = (Z.wa || 0) + dt; if (Z.wa > 6) { Z.wa = 0; Z.autoIgn = ZUG.t + 10; Z.aT = 0; } return; }   // nach 6 s Warten weiter (sonst kann es sich verkeilen)
     Z.zust = 'steht'; Z.grund = stop[2]; Z.qs = stop[3]; const tr = Z.art === 'tram'; Z.wt = stop[2] === 'ende' ? (tr ? 40 : 90) + Math.random() * (tr ? 30 : 60) : (tr ? 12 : 22) + Math.random() * (tr ? 10 : 20); return; }
   Z.wf = 0; Z.v = Z.v < va ? Math.min(va, Z.v + Z.acc * dt) : Math.max(va, Z.v - Z.br * 1.6 * dt);

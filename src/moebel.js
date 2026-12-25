@@ -48,7 +48,7 @@ const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts
     .concat(Array.from({ length: 7 }, (_, k) => MB(.7, .05, .08, 0, .45 + k * .45, 1.0 - k * .08, '#7d6446'))));   // Hochsitz: Leiter, Kanzel mit Dach
   mk('sammelcontainer', [MB(1.5, 1.3, 1.2, 0, .65, 0, '#3a3e42'), MB(1.55, .08, 1.25, 0, 1.33, 0, '#2b2d2f'), MB(.5, .3, .04, 0, 1.0, .61, '#5c6064')]);
   mk('ampel', [MC(.06, 3.2, 0, 1.6, 0, '#55595d'), MB(.34, .95, .22, 0, 2.75, .1, '#1d1f21'), MC(.1, .03, 0, 3.05, .22, '#5a1712', 10, Math.PI / 2), MC(.1, .03, 0, 2.75, .22, '#5a4a12', 10, Math.PI / 2),
-    MC(.1, .03, 0, 2.45, .22, '#46e070', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: Rot und Gelb aus, Grün an (genähert)
+    MC(.1, .03, 0, 2.45, .22, '#1d3a26', 10, Math.PI / 2), MB(.3, .04, .14, 0, 3.12, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.82, .26, '#1d1f21'), MB(.3, .04, .14, 0, 2.52, .26, '#1d1f21')]);   // Lichtsignal: alle drei Lampen dunkel; welche leuchtet, zeichnet ampeln.js
   const sb = []; for (let k = 0; k < 6; k++) sb.push(MB(.09, .5, .06, 0, .25 + k * .5, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
   mk('schrankenarm', sb);                                                                                                                  // Schrankenbaum offen (senkrecht), 3 m, rot-weiss; Länge skaliert
   mk('schranke', [MB(.3, 1.1, .3, 0, .55, 0, '#e8e8e4'), MB(.32, .08, .32, 0, 1.1, 0, '#c4232b')]);                                       // Antriebskasten
@@ -94,18 +94,18 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
     if (t === 12) { const s = nearRoad(x, z, 6, 8, true); if (!s || s.rd.dorf || s.d > s.rd.w / 2 + 1) continue;                            // gelbe Balken 0,5 m, Abstand 0,5 m, 4 m lang, quer über die Fahrbahn (genähert)
       const nx = -s.tz, nz = s.tx, hw = s.rd.w / 2 - .25, n = Math.max(1, Math.floor(hw * 2 / 1.0)), o0 = -(n - 1) / 2;
       for (let k = 0; k < n; k++) { const o = (o0 + k) * 1.0, cx = s.x + nx * o, cz = s.z + nz * o; ZB.push([cx, cz, s.tx, s.tz, nx, nz]); } continue; }
-    if (t === 13) { const ST = moebStrassen(x, z, 5, 12), zur = ST.reduce((m, r) => Math.max(m, r.rd.w / 2), 0) + 1.5;                       // Ampel je Zufahrt: rechts der Fahrtrichtung vor dem Knoten (hinter der breitesten Querstrasse), zum Verkehr gedreht
+    if (t === 13) { const ST = moebStrassen(x, z, 5, 12), zur = ST.reduce((m, r) => Math.max(m, r.rd.w / 2), 0) + 1.5, J = { zu: [] }; AK.push(J);   // J: Knoten mit seinen Zufahrten (für ampeln.js)                       // Ampel je Zufahrt: rechts der Fahrtrichtung vor dem Knoten (hinter der breitesten Querstrasse), zum Verkehr gedreht
       for (const s of ST) { const lang = s.rd.cum[s.rd.n - 1], o = s.rd.w / 2 + .5;
         for (const vor of [1, -1]) { const sv = s.s - vor * zur; if (sv < 1 || sv > lang - 1 || (vor > 0 ? s.s : lang - s.s) < zur + 3) continue;
           const dx = s.tx * vor, dz = s.tz * vor, bx = s.x - dx * zur, bz = s.z - dz * zur; let [px, pz] = moebRand(bx - dz * o, bz + dx * o, 5, .5); const a = Math.atan2(-dx, -dz), key = Math.round(px / 4) + ',' + Math.round(pz / 4) + ',' + Math.round(a * 2);
-          if (AMP.has(key)) continue; AMP.add(key); I.push(['ampel', px, H(px, pz), pz, a, 1]); } } continue; }
+          if (AMP.has(key)) continue; AMP.add(key); const e = ['ampel', px, H(px, pz), pz, a, 1]; I.push(e); J.zu.push({ e, rd: s.rd, sv, vor, dx, dz, bx, bz, w: s.rd.w }); } } continue; }
     if (t === 27) { const s = nearRoad(x, z, 6, 6, true); if (!s || s.d > 2.5 || s.rd.w < 5) continue; const a = Math.atan2(s.tx, s.tz), y = H(s.x, s.z) + .01;   // Verkehrsinsel auf der Achse, Signale an den Enden zum Verkehr
       I.push(['insel', s.x, y, s.z, a, 1]);
       if (v) { const h = (v - 1) * Math.PI / 180, dx = Math.sin(h), dz = Math.cos(h), q = s.tx * dx + s.tz * dz >= 0 ? -1 : 1; I.push(['umfahren', s.x + s.tx * 2.6 * q, y + .36, s.z + s.tz * 2.6 * q, a + (q > 0 ? 0 : Math.PI), 1]); }
@@ -158,6 +158,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), BUE = []
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
     for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
+  ampelNeu(c.k, AK.filter(J => J.zu.length));                                                                                              // Lichtsignale schalten (ampeln.js), nach dem Anheben
   zugBueNeu(c.k, BQ.filter(q => q.arme.length || q.lampen.length).map(q => Object.assign(q, { arme: q.arme.map(([e, l, sd]) => [e[1], e[2] + 1.15, e[3], e[4], l, sd]), lampen: q.lampen.map(e => [e[1], e[2], e[3], e[4]]) })));   // nach dem Anheben auf Trottoirs
   const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
@@ -390,7 +391,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

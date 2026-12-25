@@ -310,6 +310,10 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.ampel) for (const e of rd.ampel) { if (e.vor !== t.dir) continue; const st = ampelZustand(e.z); if (st === 2) continue;   // Lichtsignal: bei Rot warten, bei Gelb nur, wenn noch genug Weg zum Anhalten
+      let dist = t.dir > 0 ? e.sv - 1 - t.s : t.s - e.sv - 1; if (dist <= -1.5 || dist >= 70 || (st === 3 && dist < 12)) continue;
+      const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.sv - 1 - u.s : u.s - e.sv - 1; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
+      want = Math.min(want, Math.max(0, (dist - .5) * .8)); }
     if (ZUG.L.length && want > 0 && zugImWeg(t.x, t.z, dirx, dirz, 6 + t.sp * .9)) want = 0;                          // Zug oder Tram voraus: warten
     if (rd.bue) for (const e of rd.bue) if (e.b.blink) { let dist = t.dir > 0 ? e.s0 - 5.5 - t.s : t.s - e.s1 - 5.5; if (dist <= -2 || dist >= 70) continue;   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
       const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.s0 - 5.5 - u.s : u.s - e.s1 - 5.5; if (du > -2 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }

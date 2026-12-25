@@ -1230,6 +1230,45 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Verkehrsflugzeuge: Reiseflug mit Kondensstreifen, An- und Abflüge Zürich und Genf (25.12.2026)
+
+- **Quellen:**
+  - Pisten der Flughäfen Zürich (LSZH) und Genf (LSGG) aus OpenStreetMap (`aeroway=runway`, ODbL): `pipeline/pisten.py` → `flugzeuge/pisten.json`.
+    Enthalten sind je Pistenende die Schwelle, die Richtung und die Länge, dazu die Flugplatzhöhe aus `ele` (Zürich 432 m).
+  - Genf fehlt im Landesauszug als Flugplatzfläche (sie reicht über die Grenze). Darum gelten dort die Lage an der Piste und die Höhe 430 m nach AIP.
+  - Das Betriebskonzept ist vereinfacht nach den veröffentlichten Regeln.
+- **Reiseflug** (`src/flugzeuge.js`):
+  - Bis 5 Flugzeuge (Handy 3, Sparbetrieb 2) kreuzen in 9 bis 12 km Höhe geradeaus mit 225 bis 255 m/s, bis 45 km von der Figur.
+  - Die Kondensstreifen beginnen kurz hinter dem Flugzeug, werden mit dem Alter breiter (14 m bis rund 300 m), treiben mit dem Höhenwind und verblassen.
+  - Ihre Dauer (6 s, 30 s, 90 s oder 4 min) und der Wind (aus Westen ±40°, 15–45 m/s) wechseln mit jedem Spieltag. Das ist genähert und nicht aus Wetterdaten.
+- **An- und Abflüge**, wenn die Figur bis 45 km vom Flughafen entfernt ist:
+  - Zürich: 7–21 Uhr Landungen auf Piste 14, Starts auf 28 und 16; 21–23.30 Uhr Landungen auf 28, Starts auf 32; 6–7 Uhr Landungen auf 34 (Südanflug), Starts auf 32; Nachtflugsperre 23.30–6 Uhr.
+  - Genf: 6–24 Uhr Landungen und Starts auf Piste 22; an jedem vierten Spieltag (Bise) auf 04.
+  - Anflug geradeaus auf dem 3°-Gleitpfad ab 20 km, Aufsetzen 350 m hinter der Schwelle, Ausrollen bis zum Abbiegen.
+  - Start: Anrollen, Abheben bei 82 m/s, Steigflug 8°, Fahrwerk ab 120 m eingefahren, ab 6 km eine leichte Kurve; weg ab 28 km oder 4500 m über dem Platz.
+  - Je Flughafen alle 80 bis 140 s eine Landung und dazwischen ein Start. Das läuft in Echtzeit statt in Spielzeit, damit die Abstände wie in Wirklichkeit bleiben (ein Spieltag dauert nur 20 Minuten).
+- **Flugzeug** (genähert, Kurz- und Mittelstreckenjet):
+  - 38 m lang, 36 m Spannweite.
+  - Rumpf mit Bug und Heck, Cockpitfenster, gepfeilte Flügel mit Winglets, Leitwerk, zwei Triebwerke, Fahrwerk.
+  - Weiss mit grauem Bauch, Leitwerk weiss, rot, dunkel- oder hellblau, ohne Beschriftung und ohne Logos.
+- **Lichter:** Positionslichter (rot links, grün rechts, nachts hell), Doppelblitze an den Flügelspitzen und am Heck, rotes Drehlicht oben und unten; Landescheinwerfer unter 3000 m über dem Platz.
+- **Darstellung:** Bis 12 km von der Kamera gehört das Flugzeug zur Nahszene, weiter weg zum Hintergrund (Sicht bis 600 km, von Bergen verdeckt).
+- **Klang** (`src/klang.js`): Triebwerke des nächsten Flugzeugs im An- oder Abflug bis 6 km, tiefes Grollen und Rauschen, beim Start lauter (genähert).
+- **Prüfung:**
+  - Unter dem Anflug auf Piste 14: ein Flugzeug im Anflug in 1025 m ü. M., 11 km vor der Schwelle. Das stimmt mit dem 3°-Pfad überein.
+  - Starts auf 16 in Zürich, auf 22 in Genf und um 22 Uhr auf 32 in Zürich: Abheben nach rund 1,6 km, das Fahrwerk wird danach eingefahren.
+  - Nachts sind Positionslichter und Landescheinwerfer sichtbar.
+  - Fünf Reiseflugzeuge in 9,2 bis 11,6 km Höhe mit Streifen.
+  - Mit Ton: Triebwerksklang aktiv, keine Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_flug.json`):
+  - Desktop: 2/2 Ziele, 1,52 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,4 m, 9/9 Wände, 9,9 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:**
+  - Keine Rollwege, Standplätze und Warteschleifen; Landungen und Starts laufen unabhängig voneinander.
+  - Basel-Mulhouse liegt ausserhalb des Landesauszugs und fehlt.
+  - Kondensstreifen ohne Bezug zum echten Wetter.
+
 ## Livegang 125 (25.12.2026)
 
 - **Stand:** Commit 79339b2 (Strassennamen-Tafeln an Kreuzungen) auf allen vier Zweigen.

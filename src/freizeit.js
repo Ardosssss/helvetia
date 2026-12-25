@@ -55,6 +55,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
   const sq = (A, B, C, D, n, col) => { for (const p of dreh(A, B, C, n) ? [A, C, B, A, D, C] : [A, B, C, A, C, D]) { SP.push(p[0] - c.x0, p[1], p[2] - c.z0); SN.push(n[0], n[1], n[2]); SC.push(col.r, col.g, col.b); } };
   const pfahl = (x, z, y0, y1) => { const r = .1; sq([x - r, y0, z + r], [x + r, y0, z + r], [x + r, y1, z + r], [x - r, y1, z + r], [0, 0, 1], PFAHL); sq([x + r, y0, z - r], [x - r, y0, z - r], [x - r, y1, z - r], [x + r, y1, z - r], [0, 0, -1], PFAHL);
     sq([x + r, y0, z + r], [x + r, y0, z - r], [x + r, y1, z - r], [x + r, y1, z + r], [1, 0, 0], PFAHL); sq([x - r, y0, z - r], [x - r, y0, z + r], [x - r, y1, z + r], [x - r, y1, z - r], [-1, 0, 0], PFAHL); };
+  const BB = { P: [], N: [], C: [], n: 0 };                                                                                                       // Boote an den Stegen
   const PL = [], PC = [], WEISS = new THREE.Color('#eceae4'), GELB = new THREE.Color('#e8c21c');                                                   // Parkfeld-Seitenlinien, 12 cm (genähert)
   const linY = (x, z) => { const h = H(x, z), r = nearRoad(x, z, 9, 12, true); return r && r.d < r.rd.w / 2 + .3 ? h + .21 : h + .05; };   // auf dem Fahrbahnband bzw. dem Gelände
   for (const e of c.e) {
@@ -80,6 +81,7 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
           if (i === 0) sq([D[0], yu, D[2]], [A[0], yu, A[2]], A, D, [-(bx - ax) / l, 0, -(bz - az) / l], col);
           if (i + 2 === P.length) sq([B[0], yu, B[2]], [C[0], yu, C[2]], C, B, [(bx - ax) / l, 0, (bz - az) / l], col);
           if (!e.fl) for (let t = 0; t < l; t += 3) for (const sg of [-1, 1]) { const px = ax + (bx - ax) * t / l + nx * sg * .85, pz = az + (bz - az) * t / l + nz * sg * .85; pfahl(px, pz, fuss(px, pz), yu); } } }
+      fzBoote(e, c, BB);
       continue; }
     if (e.R) { const R = e.R, n = R.length; let y = 0, ymin = 1e9; for (const [x, z] of R) { const h = H(x, z); y += h; ymin = Math.min(ymin, h); } y = y / n + .1;   // Becken: Wasser knapp über dem mittleren Randpunkt (am Hang wie auf einer Terrasse), Plattenrand 0,3 m
       let ar = 0; for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % n]; ar += ax * bz - bx * az; } const sg = ar > 0 ? 1 : -1;   // Umlaufsinn: Rand nach aussen
@@ -114,10 +116,27 @@ function fzZelle(c) { const I = [], W = [], RP = [], RN = [];                   
     const m = new THREE.Mesh(g, fzWasserMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
   if (RP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(RP, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(RN, 3));
     const m = new THREE.Mesh(g, fzRandMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; ms.push(m); }
+  if (BB.P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BB.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(BB.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(BB.C, 3));
+    const m = new THREE.Mesh(g, ZUG_MAT); m.position.set(c.x0, 0, c.z0); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
 const fzRandMat = new THREE.MeshLambertMaterial({ color: 0xd9d5cc, side: THREE.DoubleSide });
 const fzLinieMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Parkfeldlinien
 const fzStegMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });                                                 // Stege: Holz, beidseitig (Unterseite vom Wasser aus sichtbar)                                                  // Beckenrand aus hellen Platten (wie umgPool)
+/* Boote an Stegen (genähert, nicht nach Daten): an Linienstegen je 3,4 m ein Platz quer zum Steg auf beiden Seiten, Bug zum Steg; 60 % besetzt (fester Zufall nach Ort),
+   halb Segelboote (Segel unter der Persenning), halb Motorboote (src/schiffe.js bootModell). Nur wo der ganze Platz im Wasser liegt; nicht an Schiffsstationen (Ende einer Schiffslinie bis 80 m). */
+const BOOT_HAFEN_MAX = coarse ? 90 : 260;
+function fzBoote(e, c, BB) { const P = e.P, hw = e.w / 2;
+  if (SCH.daten && SCH.daten.some(r => [[r.P[0], r.P[1]], [r.P[r.n * 2 - 2], r.P[r.n * 2 - 1]]].some(([qx, qz]) => P.some(([x, z]) => Math.hypot(x - qx, z - qz) < 80)))) return;   // Schiffsstation
+  for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 4) continue; const ux = (bx - ax) / l, uz = (bz - az) / l;
+    for (let t = 2; t < l - 1; t += 3.4) for (const sg of [-1, 1]) { if (BB.n >= BOOT_HAFEN_MAX) return; const px = ax + ux * t, pz = az + uz * t;
+      const h = Math.abs(Math.sin(px * 12.9898 + pz * 78.233 + sg * 3.7) * 43758.5453) % 1; if (h > .6) continue;                                  // fester Zufall nach Ort
+      const art = h < .3 ? 'segel' : 'motor', T = bootTyp(art, (h * 997 | 0) % BOOT_RUMPF.length, true), nx = -uz * sg, nz = ux * sg, m = hw + .5 + T.L / 2 + .3, cx = px + nx * m, cz = pz + nz * m;
+      let ok = true; for (const f of [-T.L / 2 - .3, 0, T.L / 2 + .5]) for (const q of [-T.W / 2, T.W / 2]) if (waterLevel(cx + nx * f + ux * q, cz + nz * f + uz * q) < -1e8) ok = false;
+      if (!ok) continue; const y = schWasserY(cx, cz); if (y < -1e8) continue;
+      const a = Math.atan2(-nx, -nz), cs = Math.cos(a), sn = Math.sin(a), X = cx - c.x0, Z = cz - c.z0, gp = T.k.attributes.position.array, gn = T.k.attributes.normal.array, gc = T.k.attributes.color.array;   // Bug zum Steg
+      for (let k = 0; k < gp.length; k += 3) { const lx = gp[k], lz = gp[k + 2], qx = gn[k], qz = gn[k + 2];
+        BB.P.push(X + lx * cs + lz * sn, y + gp[k + 1], Z - lx * sn + lz * cs); BB.N.push(qx * cs + qz * sn, gn[k + 1], -qx * sn + qz * cs); BB.C.push(gc[k], gc[k + 1], gc[k + 2]); }
+      BB.n++; BOOT.nh = (BOOT.nh || 0) + 1; } } }
 function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); }
 // Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche; Grabstein und bepflanztes Beet;
 // etwa ein Viertel der Plätze leer, 1 m Rand frei, nicht auf Wegen und Strassen, nicht unter Dächern und nicht näher als 1,2 m an Hauswänden. Eigene 50-m-Felder, deren Rand höchstens FZG_SICHT entfernt ist (viele kleine Teile).

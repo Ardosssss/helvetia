@@ -1,0 +1,287 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 69.391,
+  "weg_m": 289,
+  "vmax": 11.43,
+  "abAchseMax": 1.1,
+  "kollisionsproben": 0,
+  "proben": 241,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.5,
+    -44029.8,
+    6.49,
+    0
+   ],
+   [
+    -2314.6,
+    -44031.8,
+    8.99,
+    0
+   ],
+   [
+    -2320.1,
+    -44033.9,
+    8.57,
+    0
+   ],
+   [
+    -2325.6,
+    -44036,
+    8.8,
+    0
+   ],
+   [
+    -2331.6,
+    -44038.3,
+    10.17,
+    0
+   ],
+   [
+    -2338,
+    -44040.8,
+    8.04,
+    0
+   ],
+   [
+    -2347.5,
+    -44044.5,
+    8.75,
+    0
+   ],
+   [
+    -2355.7,
+    -44047.6,
+    8.51,
+    0
+   ],
+   [
+    -2364.4,
+    -44051,
+    8.9,
+    0
+   ],
+   [
+    -2375,
+    -44055.7,
+    3.59,
+    0.55
+   ],
+   [
+    -2387.5,
+    -44060.2,
+    7.87,
+    0.32
+   ],
+   [
+    -2402.4,
+    -44065.8,
+    8.78,
+    0.05
+   ],
+   [
+    -2415.2,
+    -44071,
+    8.2,
+    0.05
+   ],
+   [
+    -2429.9,
+    -44078.4,
+    8.35,
+    0.28
+   ],
+   [
+    -2441.8,
+    -44085.5,
+    8.81,
+    0.14
+   ],
+   [
+    -2455.4,
+    -44094.6,
+    10.73,
+    0.26
+   ],
+   [
+    -2469.9,
+    -44098,
+    8.01,
+    0.76
+   ],
+   [
+    -2484.1,
+    -44096.7,
+    9.18,
+    0.43
+   ],
+   [
+    -2498.3,
+    -44093.2,
+    7.66,
+    0.24
+   ],
+   [
+    -2514.4,
+    -44088,
+    11.06,
+    0.03
+   ],
+   [
+    -2528.7,
+    -44083.3,
+    7.83,
+    0
+   ],
+   [
+    -2544.1,
+    -44078.1,
+    10.46,
+    0.01
+   ],
+   [
+    -2560.2,
+    -44072.9,
+    7.31,
+    0
+   ],
+   [
+    -2576.6,
+    -44067.9,
+    8.48,
+    0.17
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 9.8,
+  "frameMs": {
+   "median": 100,
+   "p95": 150.1
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 175,
+  "dreiecke": 216852,
+  "texturen": 170,
+  "geometrien": 1351
+ },
+ "fehler": []
+}

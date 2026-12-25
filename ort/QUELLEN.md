@@ -1230,6 +1230,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boote an den Stegen (25.12.2026)
+
+- **Neu** (`src/freizeit.js`, `fzBoote`): An den Linienstegen aus OSM (`man_made=pier`) liegen Boote. Sie folgen keinen Daten.
+  - **Plätze:** je 3,4 m einer auf beiden Seiten, quer zum Steg, Bug zum Steg. 60 % sind besetzt, nach einem festen Zufall je Ort; beim Neuaufbau bleibt alles gleich.
+  - **Boote:** halb Segelboote (Segel unter einer blauen Persenning auf dem Baum), halb Motorboote, mit denselben Modellen wie die fahrenden Boote.
+  - **Bedingungen:** nur wo der ganze Platz mit Rand im Wasser liegt; nicht an Schiffsstationen (Steg bis 80 m vom Ende einer Schiffslinie aus `schiffe/faehren.json`).
+  - **Darstellung:** je Zelle ein Netz für alle Boote; höchstens 260 Boote je Zelle (Handy 90). Ohne Schaukeln, ohne Kollision.
+- **Sichtprüfung:** Zürich, Hafen Enge von schräg oben: Boote an allen Stegen des Hafens; in der Umgebung 305 Boote. 0 Fehler.
+- **Grenzen:** keine Boote an Flächenstegen und Hafenmauern, keine Bojenfelder. Wo OSM keinen Steg kennt, liegen keine Boote.
+- **Prüfung** (`pruefung_desktop_hafenboote.json`, `pruefung_handy_hafenboote.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,41 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,10 m, 9,8 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 105 (25.12.2026)
+
+- Beide Live-Branches stehen auf a5b403e. Neu: Segel- und Motorboote auf den Seen.
+- Geändert ist nur der Spielcode (`src/schiffe.js`, `src/klang.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Zürich:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 400 s Spielzeit: 9 Boote (7 Segel-, 2 Motorboote), keines auf Land; dazu 3 Kursschiffe.
+
 ## Segel- und Motorboote auf den Seen (25.12.2026)
 
 - **Neu** (`src/schiffe.js`, Abschnitt Freizeitboote): Auf offenem Seewasser in der Nähe der Figur fahren Freizeitboote. Sie folgen keinen Daten; Ort, Zahl und Kurs sind zufällig.

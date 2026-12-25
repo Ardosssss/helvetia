@@ -4061,14 +4061,14 @@ const ZEBRA = new Map();                                                      //
 function zebraNeu(k, L) { for (const z of ZEBRA.get(k) || []) { const a = z.rd.zebra, i = a ? a.indexOf(z) : -1; if (i >= 0) a.splice(i, 1); } ZEBRA.delete(k); if (!L.length) return;
   ZEBRA.set(k, L); for (const z of L) (z.rd.zebra || (z.rd.zebra = [])).push(z); }
 function warteVor(t, rd, sv, want) { let dist = t.dir > 0 ? sv - t.s : t.s - sv; if (dist <= -1.5 || dist >= 70) return want;   // vor einer Haltelinie warten, hinter Wartenden in einer Kolonne (6,5 m)
-  const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? sv - u.s : u.s - sv; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
+  const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? sv - u.s : u.s - sv; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= u.t.L + 2; }   // Länge des Wartenden plus 2 m
   return Math.min(want, Math.max(0, (dist - .5) * .8)); }
 function pedQuerEnde(p) { if (p.quer) { p.quer.z.quer = Math.max(0, p.quer.z.quer - 1); p.quer = null; } }
 const BUS_HALT = new Map();                                                   // Möbelfeld -> Bushalte [{ rd, s, dir }], an den Strassenstücken als rd.halt
 function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h.rd.halt, i = a ? a.indexOf(h) : -1; if (i >= 0) a.splice(i, 1); } BUS_HALT.delete(k); if (!L.length) return;
   BUS_HALT.set(k, L); for (const h of L) (h.rd.halt || (h.rd.halt = [])).push(h); }
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
-  if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null;
+  if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null;
     if (t.kind === 'bus') { const lv = busLack(h.x, h.z); if (t.lv !== lv) { t.lv = lv; t.m.geometry = vehGeo('bus', lv); } } return; } t.live = false; t.m.visible = false; }
 function updTraffic(dt, px, pz, pv) {
   for (const t of traffic) {
@@ -4083,17 +4083,18 @@ function updTraffic(dt, px, pz, pv) {
     if (t.kind === 'bus' && rd.halt) for (const h of rd.halt) { if (h.dir !== t.dir || h === t.halt) continue; const dist = t.dir > 0 ? h.s - t.s : t.s - h.s; if (dist < -1 || dist > 45) continue;   // Bus hält an der Haltestelle
       if (dist < 1.2) { t.wait = 12 + Math.random() * 10; t.halt = h; want = 0; t.sp = Math.min(t.sp, 1); } else want = Math.min(want, Math.max(.8, (dist - .3) * .7)); }
     if (rd.ampel) for (const e of rd.ampel) { if (e.vor !== t.dir) continue; const st = ampelZustand(e.z); if (st === 2) continue;   // Lichtsignal: bei Rot warten, bei Gelb nur, wenn noch genug Weg zum Anhalten
-      let dist = t.dir > 0 ? e.sv - 1 - t.s : t.s - e.sv - 1; if (dist <= -1.5 || dist >= 70 || (st === 3 && dist < 12)) continue;
-      const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.sv - 1 - u.s : u.s - e.sv - 1; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
-      want = Math.min(want, Math.max(0, (dist - .5) * .8)); }
+      const sv = t.dir > 0 ? e.sv - 1 : e.sv + 1, dist = t.dir > 0 ? sv - t.s : t.s - sv; if (st === 3 && dist < 12) continue; want = warteVor(t, rd, sv, want); }
     if (ZUG.L.length && want > 0 && zugImWeg(t.x, t.z, dirx, dirz, 6 + t.sp * .9)) want = 0;                          // Zug oder Tram voraus: warten
-    if (rd.bue) for (const e of rd.bue) if (e.b.blink) { let dist = t.dir > 0 ? e.s0 - 5.5 - t.s : t.s - e.s1 - 5.5; if (dist <= -2 || dist >= 70) continue;   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
-      const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? e.s0 - 5.5 - u.s : u.s - e.s1 - 5.5; if (du > -2 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
-      want = Math.min(want, Math.max(0, (dist - .5) * .8)); }
+    if (rd.bue) for (const e of rd.bue) if (e.b.blink) want = warteVor(t, rd, t.dir > 0 ? e.s0 - 5.5 : e.s1 + 5.5, want);   // vor dem blinkenden Bahnübergang warten, in einer Kolonne
     if (pv && d < pv.t.rad + t.t.rad && Math.abs(pv.y - t.y) < 3) { const ux = -dx / (d || 1), uz = -dz / (d || 1), vn = pv.vx * ux + pv.vz * uz; pv.x = t.x - ux * (pv.t.rad + t.t.rad); pv.z = t.z - uz * (pv.t.rad + t.t.rad); if (vn > 0) { pv.vx -= vn * ux * 1.3; pv.vz -= vn * uz * 1.3; if (vn > 5) bump(); if (vn > 3) { const st = (vn - 3) / 14, mx = (pv.x + t.x) / 2, mz = (pv.z + t.z) / 2; beschaedige(pv, st, mx, mz, true); beschaedige(t, st, mx, mz, false); } } t.wait = 2; t.sp = 0; }
+    for (const u of traffic) { if (u === t || !u.live || u.rd !== rd || u.dir !== t.dir) continue; const gap = (u.s - t.s) * t.dir; if (gap <= 0 || gap > 12 + t.sp * 1.6) continue;   // Abstand zum Vorderwagen
+      const L = (t.t.L + u.t.L) / 2 + 2.5; want = Math.min(want, gap < L ? 0 : Math.max(0, u.sp) + (gap - L) * .6); }
+    t.bremst = want < t.sp - .6 || (want < .2 && t.sp < 1.5);                                                                                 // Bremslichter (updFzLicht)
     t.sp += clamp(want - t.sp, -22 * dt, 7 * dt); t.s += t.sp * t.dir * dt;
     if (t.s < 0 || t.s > rd.len) { const opts = nodeOpts(t.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls <= 4 && (o.end === 0 || !(o.rd.fl & 2)));
-      if (opts.length) { const o = opts[Math.random() * opts.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
+      let frei = opts.filter(o => !traffic.some(u => u !== t && u.live && u.rd === o.rd && u.dir === (o.end === 0 ? 1 : -1) && (o.end === 0 ? u.s : o.rd.len - u.s) < (t.t.L + u.t.L) / 2 + 2));   // Anfang des nächsten Stücks frei?
+      if (opts.length && !frei.length && (t.endW = (t.endW || 0) + dt) < 4) { t.s = clamp(t.s, 0, rd.len); t.sp = 0; }                         // sonst am Ende warten, höchstens 4 s (kein Verkeilen)
+      else if (opts.length) { if (!frei.length) frei = opts; t.endW = 0; const o = frei[Math.random() * frei.length | 0]; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
     const y = ground(t.x, t.z, t.y + 1), y2 = ground(t.x + dirx * 3, t.z + dirz * 3, y + 1), ta = Math.atan2(dirx, dirz); t.a = isNaN(t.a) ? ta : t.a + angDiff(t.a, ta) * Math.min(1, dt * 7); t.y = y; t.m.position.set(t.x, y, t.z); t.m.rotation.set(-Math.atan2(y2 - y, 3), t.a, 0);
   }
 }
@@ -4129,21 +4130,23 @@ function updPeds(dt, px, pz, pv) {
 /* ============================================================ Fahrzeuglichter bei Nacht: Scheinwerfer, Schlusslichter und Lichtkegel auf der Fahrbahn
    für den Strassenverkehr und die Fahrzeuge bis 250 m um die Figur; sichtbar, sobald es dämmert (Helligkeit wie die übrigen Nachtlichter). Kegel 4,5 m breit, 16 m lang (genähert). */
 let FZL = null; const _flM = new THREE.Matrix4(), _flT = new THREE.Matrix4(), _flK = new THREE.Matrix4().compose(new THREE.Vector3(0, 0, 0), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), new THREE.Vector3(4.5, 16, 1));
-function updFzLicht(px, pz) { const n = nightMats.length ? nightMats[0].emissiveIntensity / .95 : 0;
-  if (!FZL) { if (n < .2) return; const lg = new THREE.BoxGeometry(.4, .14, .03), tex = canvasTex(32, 128, (g, w, h) => { const im = g.createImageData(w, h);
+function updFzLicht(px, pz) { const n = nightMats.length ? nightMats[0].emissiveIntensity / .95 : 0, nacht = n >= .2;
+  if (!FZL) { const lg = new THREE.BoxGeometry(.4, .14, .03), tex = canvasTex(32, 128, (g, w, h) => { const im = g.createImageData(w, h);
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = 1 - y / (h - 1), u = Math.abs(x / (w - 1) - .5) * 2, br = .25 + .75 * v, e = clamp((br - u) / .25, 0, 1), a = Math.pow(1 - v, 1.4) * e * (v < .04 ? v / .04 : 1), o = (y * w + x) * 4;
         im.data[o] = 255; im.data[o + 1] = 244; im.data[o + 2] = 214; im.data[o + 3] = a * 255; } g.putImageData(im, 0, 0); });
     FZL = { w: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#fff6d8' }), 240), r: new THREE.InstancedMesh(lg, new THREE.MeshBasicMaterial({ color: '#ff2414' }), 240),
+      b: new THREE.InstancedMesh(new THREE.BoxGeometry(.44, .17, .03), new THREE.MeshBasicMaterial({ color: '#ff1408' }), 240),
       k: new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).translate(0, -.5, 0), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 120) };
     for (const m of Object.values(FZL)) { m.frustumCulled = false; m.count = 0; scene.add(m); } }
-  if (n < .2) { for (const m of Object.values(FZL)) m.visible = false; return; }
-  let nw = 0, nr = 0, nk = 0; FZL.k.material.opacity = .55 * Math.min(1, n);
-  const setze = (m, kind) => { const L = VL[kind]; if (!L || nk >= 120) return; const [y, z, x] = L;
+  let nw = 0, nr = 0, nk = 0, nb = 0; FZL.k.material.opacity = .55 * Math.min(1, n);
+  const setze = (m, kind, bremst) => { const L = VL[kind]; if (!L || nk >= 120) return; const [y, z, x] = L;
+    if (bremst) for (const sx of [-x, x]) { _flT.makeTranslation(sx, y + .03, -z - .06); FZL.b.setMatrixAt(nb++, _flM.multiplyMatrices(m, _flT)); }   // Bremslichter auch am Tag
+    if (!nacht) return;
     for (const sx of [-x, x]) { _flT.makeTranslation(sx, y, z + .045); FZL.w.setMatrixAt(nw++, _flM.multiplyMatrices(m, _flT)); _flT.makeTranslation(sx, y + .03, -z - .045); FZL.r.setMatrixAt(nr++, _flM.multiplyMatrices(m, _flT)); }
     _flT.makeTranslation(0, .07, z + .3).multiply(_flK); FZL.k.setMatrixAt(nk++, _flM.multiplyMatrices(m, _flT)); };   // Kegel liegt flach und reicht nach vorne
-  for (const t of traffic) { if (!t.live || !t.m.visible || Math.abs(t.x - px) > 250 || Math.abs(t.z - pz) > 250) continue; t.m.updateMatrix(); setze(t.m.matrix, t.kind); }
-  for (const v of vehicles) { if (!v.driver || !v.g.visible || (v.t.heli) || Math.abs(v.x - px) > 250 || Math.abs(v.z - pz) > 250) continue; v.g.updateMatrix(); setze(v.g.matrix, v.kind); }
-  for (const [m, c] of [[FZL.w, nw], [FZL.r, nr], [FZL.k, nk]]) { m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = true; } }
+  for (const t of traffic) { if (!t.live || !t.m.visible || Math.abs(t.x - px) > 250 || Math.abs(t.z - pz) > 250 || (!nacht && !t.bremst)) continue; t.m.updateMatrix(); setze(t.m.matrix, t.kind, t.bremst); }
+  if (nacht) for (const v of vehicles) { if (!v.driver || !v.g.visible || (v.t.heli) || Math.abs(v.x - px) > 250 || Math.abs(v.z - pz) > 250) continue; v.g.updateMatrix(); setze(v.g.matrix, v.kind, false); }
+  for (const [m, c] of [[FZL.w, nw], [FZL.r, nr], [FZL.k, nk], [FZL.b, nb]]) { m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = true; } }
 // A* wie bei Baritone, hier auf den gerichteten Strassenstücken der geladenen Regionen.
 // Start und Ziel liegen oft mitten auf einer Strasse.
 function localRoadRoute(start, goal) {

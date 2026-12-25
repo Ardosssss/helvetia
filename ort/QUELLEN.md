@@ -1230,6 +1230,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Autos halten Abstand, Bremslichter (25.12.2026)
+
+- **Fehler:** Die Autos des Strassenverkehrs fuhren ineinander, wenn ein schnelleres ein langsameres einholte. Neue Autos wurden auch auf wartende Kolonnen gesetzt.
+- **Behoben** (`src/d_ent.js`):
+  - **Abstand:** Jedes Auto hält Abstand zum Vorderwagen auf demselben Strassenstück, gerechnet mit halber Länge beider Fahrzeuge plus 2,5 m. Geprüft wird bis 12 m plus 1,6 s Fahrweg voraus; hinter einem langsamen Fahrzeug passt es sein Tempo an.
+  - **Kolonnen** vor Ampeln, Bahnübergängen und Fussgängerstreifen rechnen mit der Länge jedes Wartenden plus 2 m statt fest 6,5 m. Ein Bus braucht also mehr Platz.
+  - **Wechsel aufs nächste Strassenstück:** Ein Auto wählt nur ein Stück, dessen Anfang frei ist; sonst wartet es am Ende des eigenen, höchstens 4 s, damit sich nichts dauerhaft verkeilt.
+  - **Einsetzen:** Neue Autos werden nicht näher als 14 m an ein anderes Auto auf demselben Stück gesetzt.
+- **Bremslichter:** Bremst ein Auto deutlich oder steht es, leuchten zwei Bremslichter, auch am Tag.
+- **Prüfung beschleunigt** (Luzern, Zentralstrasse, 400 s Spielzeit, 32 Autos): Autos, die sich in derselben Fahrrichtung überlappen, kamen vorher in 8216 Schritten zu 0,05 s vor (46 Paare). Jetzt sind es 0 bis 33 Schritte (0 bis 2 Paare). Rund 6 bis 8 % der Autos bremsen gerade.
+- **Grenzen:** Überholen gibt es nicht. An Knoten achten Autos nicht auf querenden Verkehr (ausser bei Ampeln).
+- **Prüfung** (`pruefung_desktop_autofolge.json`, `…_autofolge2.json`, `…_autofolge3.json`, `pruefung_handy_autofolge.json`, `…_autofolge3.json`):
+  - **Erster Desktop-Lauf nicht bestanden:** Fahrt 1 von 2, Abweichung 4,67 m. Das Testauto blieb rund 30 m vor der Kreuzung Fläcke fast stehen, vermutlich hinter einem Verkehrsauto, das am Ende seines Strassenstücks wartete.
+  - Die Wiederholung (noch ohne Grenze) bestand: 2 von 2, 1,77 m. Danach kam die 4-s-Grenze für das Warten am Strassenende dazu.
+  - **Endgültiger Stand:** Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler. Handy: Fahrt 2 von 2, Abweichung 1,30 m, 9,4 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler. Der erste Handy-Lauf hatte ebenfalls bestanden (1,30 m, 9,2 Bilder/s).
+
 ## Livegang 96 (25.12.2026)
 
 - Beide Live-Branches stehen auf a4ac9ca. Neu: Fussgänger queren an den Fussgängerstreifen, Autos lassen ihnen den Vortritt.

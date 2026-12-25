@@ -329,7 +329,9 @@ function zugImWeg(x, z, dx, dz, weit) { const ex = x + dx * weit, ez = z + dz * 
 //      dem Zug zu ihm und steigen ein; danach kommen neue Wartende, aber nur ausserhalb des Blickfelds oder weiter als 70 m. Anzahl je Bahnsteig nach Länge (1 bis 6). Genähert.
 const ZUG_WMAX = coarse ? 16 : 40, ZUG_WR = coarse ? 110 : 180, ZUG_WV = [['#2f5d8a', '#23262b', '#2a1d14', '#f0c8a8'], ['#8a2f2f', '#3b4a66', '#14110f', '#e6b594'], ['#d9d4c7', '#5a5348', '#6b4a2a', '#c98f6a'], ['#33363b', '#2d3a2f', '#b8925a', '#9a6a48'], ['#c98a2b', '#23262b', '#8d8d8d', '#e6b594']];
 const ZUG_W = { P: [], pl: new Map(), M: null, t: 0, fr: new THREE.Frustum(), pm: new THREE.Matrix4(), kg: new THREE.Sphere(new THREE.Vector3(), 1.2) };
-function zugWartendGeo(v) { const [o, u, hr, sk] = ZUG_WV[v], cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
+function zugWartendGeo(v) { const [o, u, hr, sk] = ZUG_WV[v];                         // stehend, Blender-Figur (src/mensch.js, ferne Stufe), sonst Kapseln wie bisher
+  const MB = menschStatisch({ skin: sk, hair: hr, top: o, sleeve: o, bottom: u, shoes: '#1e1f21', long: v === 1 || v === 4 }, P => { P.armL.rotation.z = .07; P.armR.rotation.z = -.07; P.foreL.rotation.x = P.foreR.rotation.x = -.12; return null; }, '_fern');
+  if (MB) return MB; const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
   return merge([[cap(.075, .62), u, TM(-.1, .45, 0)], [cap(.075, .62), u, TM(.1, .45, 0)], [cap(.17, .42), o, TM(0, 1.15, 0, 1.15, 1, .75)], [cap(.05, .5), o, TM(-.26, 1.12, 0, 1, 1, 1, 0, 0, .08)], [cap(.05, .5), o, TM(.26, 1.12, 0, 1, 1, 1, 0, 0, -.08)],
     [new THREE.SphereGeometry(.11, 10, 8), sk, TM(0, 1.6, 0)], [new THREE.SphereGeometry(.115, 10, 6, 0, TAU, 0, Math.PI * .55), hr, TM(0, 1.63, -.01)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(-.1, .03, .04)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(.1, .03, .04)]]); }
 function zugWartendGleis(x, z) { const cx = Math.floor(x / BAHN_F), cz = Math.floor(z / BAHN_F); let bd = 12, a = null;   // Richtung zum nächsten Gleis (bis 12 m)

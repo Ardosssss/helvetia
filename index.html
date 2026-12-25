@@ -2505,7 +2505,9 @@ function zugImWeg(x, z, dx, dz, weit) { const ex = x + dx * weit, ez = z + dz * 
 //      dem Zug zu ihm und steigen ein; danach kommen neue Wartende, aber nur ausserhalb des Blickfelds oder weiter als 70 m. Anzahl je Bahnsteig nach Länge (1 bis 6). Genähert.
 const ZUG_WMAX = coarse ? 16 : 40, ZUG_WR = coarse ? 110 : 180, ZUG_WV = [['#2f5d8a', '#23262b', '#2a1d14', '#f0c8a8'], ['#8a2f2f', '#3b4a66', '#14110f', '#e6b594'], ['#d9d4c7', '#5a5348', '#6b4a2a', '#c98f6a'], ['#33363b', '#2d3a2f', '#b8925a', '#9a6a48'], ['#c98a2b', '#23262b', '#8d8d8d', '#e6b594']];
 const ZUG_W = { P: [], pl: new Map(), M: null, t: 0, fr: new THREE.Frustum(), pm: new THREE.Matrix4(), kg: new THREE.Sphere(new THREE.Vector3(), 1.2) };
-function zugWartendGeo(v) { const [o, u, hr, sk] = ZUG_WV[v], cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
+function zugWartendGeo(v) { const [o, u, hr, sk] = ZUG_WV[v];                         // stehend, Blender-Figur (src/mensch.js, ferne Stufe), sonst Kapseln wie bisher
+  const MB = menschStatisch({ skin: sk, hair: hr, top: o, sleeve: o, bottom: u, shoes: '#1e1f21', long: v === 1 || v === 4 }, P => { P.armL.rotation.z = .07; P.armR.rotation.z = -.07; P.foreL.rotation.x = P.foreR.rotation.x = -.12; return null; }, '_fern');
+  if (MB) return MB; const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
   return merge([[cap(.075, .62), u, TM(-.1, .45, 0)], [cap(.075, .62), u, TM(.1, .45, 0)], [cap(.17, .42), o, TM(0, 1.15, 0, 1.15, 1, .75)], [cap(.05, .5), o, TM(-.26, 1.12, 0, 1, 1, 1, 0, 0, .08)], [cap(.05, .5), o, TM(.26, 1.12, 0, 1, 1, 1, 0, 0, -.08)],
     [new THREE.SphereGeometry(.11, 10, 8), sk, TM(0, 1.6, 0)], [new THREE.SphereGeometry(.115, 10, 6, 0, TAU, 0, Math.PI * .55), hr, TM(0, 1.63, -.01)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(-.1, .03, .04)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(.1, .03, .04)]]); }
 function zugWartendGleis(x, z) { const cx = Math.floor(x / BAHN_F), cz = Math.floor(z / BAHN_F); let bd = 12, a = null;   // Richtung zum nächsten Gleis (bis 12 m)
@@ -4427,10 +4429,11 @@ const HUND_FELL = [['#7a5230', '#4a3020'], ['#1d1d1f', '#3a3a3c'], ['#d9b27a', '
   K.kiste(-.1, .1, .25, .45, -.28, .25, F); for (const sx of [-.06, .06]) for (const z of [-.22, .18]) K.kiste(sx - .025, sx + .025, 0, .27, z - .025, z + .025, F); K.kiste(-.08, .08, .38, .55, .22, .42, F);   // Rumpf, Beine, Kopf
   K.kiste(-.04, .04, .4, .48, .42, .53, D); K.kiste(-.012, .012, .45, .48, .53, .545, '#111111'); for (const s of [-1, 1]) K.kiste(s * .05, s * .09, .5, .6, .26, .32, D); K.kiste(-.02, .02, .4, .48, -.4, -.27, F);   // Schnauze, Nase, Ohren, Schwanz
   return K.geo(); }), LEINE_GEO = new THREE.CylinderGeometry(.008, .008, 1, 4).translate(0, .5, 0), LEINE_MAT = new THREE.MeshLambertMaterial({ color: '#b3262b' });
+function hundGeo(k) { const F = HUND_FELL[k]; return tierGeo(KUH.H, 'hund', [F[0], F[1], '#111111', '#141210', '#b3262b']) || HUND_GEO[k]; }   // Hund aus Blender (modelle/hund.glb, pipeline/blender/hund.py): Fell, Abzeichen, Nase, Augen, rotes Halsband
 const RUCK_GEO = new THREE.BoxGeometry(.3, .42, .17), RUCK_MAT = ['#b3262b', '#2b5d8a', '#3f6b3a', '#d9822b', '#3a3d42'].map(c => new THREE.MeshLambertMaterial({ color: c }));   // Rucksäcke der Wanderer
 function buildPeds() {
   const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0x5a2d1a], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x4a7a8a], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x2d3a2f, 0x6b6f76];
-  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(HUND_GEO[i % HUND_GEO.length], ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
+  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(hundGeo(i % HUND_GEO.length), ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
     peds.push({ hund, ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
 }
 const _hdV = new THREE.Vector3(), _hdQ = new THREE.Quaternion(), _hdU = new THREE.Vector3(0, 1, 0);
@@ -5410,7 +5413,7 @@ function khSchaf(fell, gras) { const SB = tierGeo(KUH.S, 'schaf_' + (gras ? 'gra
   return K.geo(); }
 /* Kühe aus Blender (modelle/kuh.glb, pipeline/blender/kuh.py, eigene Arbeit): weicher Körper mit Hüfthöckern, Euter, Wamme, Klauen, Hörnern, Riemen und Glocke,
    stehend und grasend; Bereiche je Ecke, hier nach Rasse gefärbt (Holstein mit Flecken und Blesse). Handy: grobe Stufe. Fehlt die Datei, bleiben die Kühe aus Quadern. */
-const KUH = { V: null, S: null, W: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
+const KUH = { V: null, S: null, W: null, H: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
   braun: ['#77675a', '#7d6e61', '#77675a', '#6a5b50', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#3f352e', '#77675a', '#6a5b50'],
   fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2', '#d8a59c', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f0ebe2', '#9a5833', '#f0ebe2'],
   holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f2f2ee', '#f2f2ee', '#f2f2ee'] };
@@ -5421,7 +5424,7 @@ async function tierLaden(datei) {                       // statische Netze mit B
     return Object.keys(V).length ? V : null;
   } catch (e) { console.warn('Tiermodell (' + datei + ') nicht geladen:', e.message); return null; }
 }
-async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js)
+async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); KUH.H = await tierLaden('modelle/hund.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js), Hunde (src/d_ent.js)
 function tierGeo(V0, art, F) { const V = V0 && ((coarse && V0[art + '_grob']) || V0[art] || V0[art + '_grob']); if (!V || !F) return null;   // Geometrie mit Farben je Bereich
   const C = F.map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; }), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(C[V.reg[i]] || C[0], i * 3);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(V.idx); return g; }

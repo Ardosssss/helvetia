@@ -1232,6 +1232,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 141 (25.12.2026)
+
+- **Stand:** Commit bc30ea3 (Menschenfigur aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** `modelle/mensch.glb` und `modelle/mensch_grob.glb` laden (HTTP 200, `model/gltf-binary`), alle sechs Netze vorhanden. Die Spielfigur und alle 66 Menschen bei Beromünster sind Figuren mit Skelett. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Menschenfigur aus Blender (25.12.2026)
 
 - **Was:** Alle Menschen, die das Spiel mit `makeHuman` baut, sind jetzt ein durchgehender, weich verformter Körper mit Skelett statt neun Einzelteilen. Das betrifft die Spielfiguren, Fussgänger, Sitzende auf Bänken, Kinder, Wartende, Gäste auf Terrassen, Fussball und Tennis.

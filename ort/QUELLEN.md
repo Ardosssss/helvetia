@@ -1230,6 +1230,34 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Segel- und Motorboote auf den Seen (25.12.2026)
+
+- **Neu** (`src/schiffe.js`, Abschnitt Freizeitboote): Auf offenem Seewasser in der Nähe der Figur fahren Freizeitboote. Sie folgen keinen Daten; Ort, Zahl und Kurs sind zufällig.
+  - **Anzahl:** höchstens 9 (Handy 4), bis 1,1 km (Handy 0,7 km). Nur tagsüber: voll von 8 bis 20 Uhr, in der Dämmerung weniger, nachts keine.
+  - **Ort:** Neue Boote erscheinen 150 m bis 1 km entfernt, nur wo Punkt und Ringe mit 45 und 130 m Radius im Wasser liegen (also nicht auf Flüssen); näher als 450 m nur ausserhalb des Blickfelds.
+  - **Segelboote** (62 %), 8,5 m: Kajüte, Mast, Grosssegel und Fock. Ein leicht drehender Wind bestimmt den Kurs: nicht näher als etwa 44° an den Wind, am schnellsten mit halbem Wind (2,6 m/s), Segel nach Lee, Krängung bis etwa 11°. Alle 1 bis 3 Minuten ein neuer Kurs.
+  - **Motorboote**, 6,5 m: Windschutzscheibe, Aussenbordmotor, 8 bis 10 m/s mit gehobenem Bug und kleinem Kielwasser (60 m). Ein Drittel liegt still vor Anker.
+  - **Rümpfe** weiss, dunkelblau oder rot; genähert.
+  - **Ausweichen:** Jeder Kurs wird geprüft. Er braucht freie Strecke bis zum Ufer (90 m, Motorboote 135 m) und muss Kursschiffe meiden. Zu anderen Booten braucht er in den nächsten 30 s mindestens 25 m Passierabstand; sonst dreht das Boot rascher ab. Ist kein Kurs frei, nimmt es die offenste Richtung. Ist 6 m vor dem Bug Land, hält es an.
+  - **Klang** (`src/klang.js`, `klBoot`): Aussenbordmotor des nächsten fahrenden Motorboots bis 300 m, Tonhöhe nach Tempo; genähert.
+- **Prüfung beschleunigt** (je 600 s Spielzeit):
+  - Zürich: 9 Boote, 111 Kurswechsel, kein Boot auf Land, kleinster Abstand zwischen Booten 31 m.
+  - Luzern: 9 Boote, 114 Kurswechsel, kein Boot auf Land, kleinster Abstand 39 m.
+  - Vor dem Ausweichen nach Passierabstand kamen sich Boote bis 6 m nahe, und in Luzern liefen Boote auf Land.
+- **Sichtprüfung:** Segelboot mit Krängung (Zürich, Luzern vor dem KKL), Motorboot mit Kielwasser (Zürich). 0 Fehler.
+- **Grenzen:** keine Boote an Stegen oder in Häfen, keine Kollision mit der Figur, keine Ruder- und Pedalboote.
+- **Prüfung** (`pruefung_desktop_boote.json`, `pruefung_handy_boote.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,13 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,94 m, 9,0 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 104 (25.12.2026)
+
+- Beide Live-Branches stehen auf 177f40b. Neu: Seen flach auf dem richtigen Seespiegel; die Figur schwimmt an der sichtbaren Oberfläche.
+- Geändert ist nur der Spielcode (`src/c_zone.js`, `src/d_ent.js`, `src/objekte.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Alle 3 Kursschiffe auf 433,68 m (vorher 434,4 bis 435,6 m); sichtbare Wasserhöhe gleich dem Raster-Seespiegel (433,6 m).
+
 ## Seespiegel flach und auf richtiger Höhe; Schwimmen an der sichtbaren Oberfläche (25.12.2026)
 
 - **Fehler:** Die Ecken der gezeichneten Wasserflächen lagen auf `rawH` an den Umrisspunkten. Das Höhenmodell hat ein 25-m-Gitter, darum mischt `rawH` dort See und Ufer.

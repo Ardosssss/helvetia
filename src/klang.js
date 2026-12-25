@@ -8,7 +8,7 @@
    Kuhherden mit Glocken und Treicheln auf Weiden, Kirchenglocken (Stundenschlag; Morgen-, Mittags- und Abendläuten), vorbeifahrende Autos des Spielverkehrs,
    fahrende Züge (Rollen, Fahrmotor, Bremsen, Signalhorn) und die Glocken der Bahnübergänge.
    Richtung und Entfernung: Stereo-Panorama zur Blickrichtung, Lautstärke nach Abstand, Luftdämpfung der Höhen, etwas Nachhall für Entferntes. */
-const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
+const KL = { an: false, q: [], buf: {}, b: null, sing: [], herden: [], autos: new Map(), zuege: new Map(), bue: new Map(), schiffe: new Map(), boot: null, kirchen: [], laeuten: [], klingend: new Set(), lmK: null, um: null, umT: 0, bt: 0, kt: 0, pt: 0,
   gust: .5, gustZ: .5, gustT: 0, stunde: null, lx: 0, lz: 0, fx: 0, fz: 1, rx: -1, rz: 0 };
 const KL_FREI = /theater|museum|schule|scheune|speicher|haus\b|bahnhof|station|hotel|restaurant|kaplanei|propstei|mission|baptist|viva kirche|egw\b|freikirche|neuapostol|methodist|chrischona|heilsarmee|adventist|pfingst|vineyard|\bicf\b|\bfeg\b|zeugen|evangelische gemeinde|gemeinde für christus|begegnung|mormon|moschee|synagog|tempel der/i;
 const KL_KIRCHE = /kirche|kapelle|chäppeli|chappeli|(^|\s|frau|gross)münster|kathedrale|\bdom\b|basilika|stift|kloster|église|eglise|chapelle|temple|collégiale|abbatiale|chiesa|cappella|oratorio|santuario|abbazia/i;
@@ -352,6 +352,12 @@ function klAutos(dt) {
 /* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,
    Fahrmotor als steigender Umrichterton, Bremsquietschen beim Anhalten; Signalhorn (zwei Töne), wenn die Figur am Gleis vor dem Zug steht.
    Bahnübergänge: Glockenschlag zweimal je Sekunde, solange das Blinklicht an ist. Alles genähert. */
+function klBoot() {                                    // Aussenbordmotor des nächsten fahrenden Motorboots (src/schiffe.js) bis 300 m: Zweitakt-Summen nach Tempo (genähert)
+  const t = ac.currentTime; let best = null, bd = 300; for (const B of BOOT.L) if (B.art === 'motor' && B.v > .5) { const d = Math.hypot(B.x - KL.lx, B.z - KL.lz); if (d < bd) { bd = d; best = B; } }
+  let A = KL.boot; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .3); if (!A.aus) A.aus = t + 1.5; else if (t > A.aus) { A.o.stop(); A.n.stop(); klWeg(A.k); KL.boot = null; } } return; }
+  if (!A) { const k = klKette(best.x, best.z, 1, 18), o = ac.createOscillator(), bp = klFilter('bandpass', 900, 1.4), n = klSchleife(KL.buf.rosa, 1), nb = klFilter('bandpass', 1800, 1), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 120; g.gain.value = 0; o.connect(bp); bp.connect(g); n.connect(nb); nb.connect(g); g.connect(k.inp); o.start(); A = KL.boot = { k, o, n, g, bp, aus: 0 }; }
+  A.aus = 0; const f = clamp(best.v / 10, 0, 1); A.k.x = best.x; A.k.z = best.z; klPos(A.k); A.o.frequency.setTargetAtTime(95 + 75 * f, t, .3); A.bp.frequency.setTargetAtTime(700 + 600 * f, t, .3); A.g.gain.setTargetAtTime(.08 + .12 * f, t, .3); }
 function klSchiffe() {                                 // Kursschiffe (src/schiffe.js): tiefer Dieselmotor, Wasserrauschen am Bug nach Tempo, Typhon beim Ablegen (Tonhöhen genähert)
   const t = ac.currentTime, nah = new Set();
   for (const S of SCH.L) if (Math.hypot(S.x - KL.lx, S.z - KL.lz) < 700) nah.add(S);
@@ -419,5 +425,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot();
 }

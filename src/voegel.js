@@ -1,12 +1,12 @@
 /* ============================================================ Vögel in der Luft (genähert, nicht nach Daten)
-   Tagsüber (6 bis 21 Uhr) in der Nähe der Figur: Krähenschwärme (6 bis 14 Tiere) über offenem Land, Möwenschwärme (5 bis 12) über Seen und Flüssen, einzelne Rotmilane,
+   Tagsüber (6 bis 21 Uhr) in der Nähe der Figur: Krähenschwärme (6 bis 14 Tiere) über offenem Land, über 1700 m Alpendohlen (6 bis 20), Möwenschwärme (5 bis 12) über Seen und Flüssen, einzelne Rotmilane,
    die 50 bis 150 m über Feldern kreisen. Schwärme fliegen locker um einen wandernden Mittelpunkt 15 bis 60 m über Grund; die Flügel schlagen (zwei Stellungen),
    Möwen und Milane gleiten oft. Höchstens 4 Gruppen (Handy 2) bis 450 m. Je Art und Flügelstellung ein InstancedMesh (6 Draw-Calls). */
 const VG = { G: [], t: 0, nT: 0, M: null }, VG_MAX = coarse ? 2 : 4, VG_R = coarse ? 300 : 450, VG_N = 48;
 const VG_ART = { kraehe: { L: .46, S: .95, k: '#1b1c1f', b: '#1b1c1f', sp: '#141517', v: 10, schlag: 5.5, gleit: .15 }, moewe: { L: .42, S: 1.15, k: '#f2f2ee', b: '#a9b0b6', sp: '#1b1c1f', v: 8, schlag: 3.2, gleit: .55 },
-  milan: { L: .62, S: 1.6, k: '#9a4b2a', b: '#3a2a22', sp: '#221a16', v: 9, schlag: 2.2, gleit: .85 } };
+  milan: { L: .62, S: 1.6, k: '#9a4b2a', b: '#3a2a22', sp: '#221a16', v: 9, schlag: 2.2, gleit: .85 }, dohle: { L: .38, S: .8, k: '#141517', b: '#1b1c1f', sp: '#101113', v: 11, schlag: 4.5, gleit: .5 } };
 function vgModell(art, oben) { const A = VG_ART[art], K = zugBauer(), h = A.S / 2, y = oben ? A.S * .22 : -A.S * .04, sp = art === 'milan';                     // Flügel oben (Schlag) oder flach (Gleiten)
-  K.kiste(-.05, .05, -.05, .05, -A.L / 2, A.L / 2, A.k); K.kiste(-.035, .035, -.03, .04, A.L / 2, A.L / 2 + .07, art === 'moewe' ? '#f2f2ee' : A.k);           // Rumpf, Kopf
+  K.kiste(-.05, .05, -.05, .05, -A.L / 2, A.L / 2, A.k); K.kiste(-.035, .035, -.03, .04, A.L / 2, A.L / 2 + .07, art === 'moewe' ? '#f2f2ee' : A.k); if (art === 'dohle') K.kiste(-.015, .015, -.01, .02, A.L / 2 + .07, A.L / 2 + .12, '#e8c21c');   // Alpendohle: gelber Schnabel           // Rumpf, Kopf
   for (const s of [-1, 1]) { K.quad([s * .04, 0, .09], [s * h * .7, y * .7, .05], [s * h * .7, y * .7, -.11], [s * .04, 0, -.12], A.b, [0, -9, 0]); K.quad([s * h * .7, y * .7, .05], [s * h, y, .02], [s * h * 1.02, y, -.1], [s * h * .7, y * .7, -.11], A.sp, [0, -9, 0]); }   // Flügel, Spitzen
   K.quad([-.08, 0, -A.L / 2], [.08, 0, -A.L / 2], [sp ? .12 : .06, 0, -A.L / 2 - (sp ? .26 : .14)], [sp ? -.12 : -.06, 0, -A.L / 2 - (sp ? .26 : .14)], A.b, [0, -9, 0]);   // Schwanz (Milan: gegabelt, breit)
   return K.geo(); }
@@ -15,8 +15,8 @@ function vgNeu(px, pz) {
   for (let v = 0; v < 8; v++) { const w = Math.random() * TAU, d = 120 + Math.random() * (VG_R * .85 - 120), x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
     if (VG.G.some(g => Math.hypot(g.x - x, g.z - z) < 150)) continue; let wasser = 0; for (let k = 0; k < 6; k++) if (waterLevel(x + Math.sin(k) * 60, z + Math.cos(k) * 60) > -1e8) wasser++;
     const ort = PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r), alt = H(x, z); if (alt > 2600) continue;
-    const art = wasser >= 2 ? 'moewe' : !ort && Math.random() < .3 ? 'milan' : !ort || Math.random() < .3 ? 'kraehe' : null; if (!art) continue;
-    const n = art === 'milan' ? 1 : art === 'moewe' ? 5 + Math.random() * 8 | 0 : 6 + Math.random() * 9 | 0, B = [];
+    const art = wasser >= 2 ? 'moewe' : alt > 1700 ? 'dohle' : !ort && alt < 1500 && Math.random() < .3 ? 'milan' : !ort || Math.random() < .3 ? 'kraehe' : null; if (!art) continue;   // über 1700 m Alpendohlen statt Krähen
+    const n = art === 'milan' ? 1 : art === 'moewe' ? 5 + Math.random() * 8 | 0 : art === 'dohle' ? 6 + Math.random() * 15 | 0 : 6 + Math.random() * 9 | 0, B = [];
     for (let k = 0; k < n; k++) B.push({ ox: (Math.random() - .5) * 18, oy: (Math.random() - .5) * 6, oz: (Math.random() - .5) * 18, ph: Math.random() * TAU, gl: 0, x, y: 0, z, a: 0 });
     VG.G.push({ art, x, z, a: Math.random() * TAU, za: 0, hg: art === 'milan' ? 50 + Math.random() * 100 : 15 + Math.random() * 45, r: 40 + Math.random() * 40, w: 0, B, nW: 0 }); return true; }
   return false; }

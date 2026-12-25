@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Alpendohlen und Murmeltiere (25.12.2026)
+
+- **Alpendohlen** (`src/voegel.js`): Über 1700 m fliegen statt Krähen Schwärme von 6 bis 20 Alpendohlen, schwarz mit gelbem Schnabel. Sie rufen mit dem bisherigen hohen Dohlentriller (`klVoegel`). Rotmilane erscheinen nur unter 1500 m.
+- **Murmeltiere** (`src/kuehe.js`):
+  - **Ort:** zwischen 1700 und 2700 m auf Alpweiden (Luftbild grün bis graugrün, nicht steiler als etwa 42°, nicht im Wasser, abseits von Wegen), 40 bis 220 m von der Figur.
+  - **Gruppen:** 2 bis 5 Tiere um einen Bau. Sie sitzen aufrecht als Wache oder fressen auf allen vieren; der Wechsel kommt alle 5 bis 20 s.
+  - **Flucht:** Kommt die Figur näher als 35 m, pfeift eines (die bisherige Murmeltierstimme, jetzt an dieser Stelle), und alle verschwinden für 25 bis 60 s im Bau.
+  - **Anzahl:** höchstens 3 Gruppen (Handy 2), nur wenn die Figur über 1500 m ist, von 7 bis 19.30 Uhr; 2 Draw-Calls. Genähert.
+- **Prüfung** (Trübsee, 1767 m, 60 s Spielzeit):
+  - 3 Dohlenschwärme (13, 13 und 15 Tiere) und 3 Murmeltiergruppen (2, 5 und 5).
+  - Figur 20 m neben eine Gruppe gesetzt: ein Pfiff, die Gruppe bleibt 46 s im Bau.
+  - Bild: Wache und fressendes Murmeltier am Hang über dem Trübsee. 0 Fehler.
+- **Fehler unterwegs:** Zuerst sassen Murmeltiere auf dem Trübsee, weil das türkisgrüne Wasser im Luftbild die Grünprüfung bestand. Jetzt wird die Wassermaske geprüft; danach war kein Tier mehr im Wasser.
+- **Prüfung** (`pruefung_desktop_murmeltiere.json`, `pruefung_handy_murmeltiere.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,36 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,91 m, 10,3 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
+## Livegang 115 (25.12.2026)
+
+- Beide Live-Branches stehen auf dbe71d1. Neu: Schwäne und Enten am Ufer.
+- Geändert ist nur der Spielcode (`src/voegel.js`, `src/e_game.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Nach 150 s Spielzeit: 3 Entengruppen und 1 Schwanengruppe, keiner an Land.
+
 ## Schwäne und Enten am Ufer (25.12.2026)
 
 - **Neu** (`src/voegel.js`, Abschnitt Wasservögel): Auf Seen und Flüssen schwimmen in Ufernähe Gruppen von 2 bis 5 Höckerschwänen oder 4 bis 10 Stockenten. Sie folgen keinen Daten.

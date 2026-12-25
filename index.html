@@ -5026,9 +5026,12 @@ function klAutos(dt) {
    Bahnübergänge: Glockenschlag zweimal je Sekunde, solange das Blinklicht an ist. Alles genähert. */
 function klVoegel() {                                  // Rufe der sichtbaren Vogelgruppen (src/voegel.js) bis 350 m: Krähen krächzen, Möwen rufen «kjau», Milane pfeifen (genähert)
   const t = ac.currentTime;
+  for (const e of MT.pfiff.splice(0)) { if (Math.hypot(e[0] - KL.lx, e[1] - KL.lz) > 300) continue; const k = klKette(e[0], e[1], .5, 35), f = (2700 + Math.random() * 400); let u = t + .05;   // Murmeltier pfeift beim Flüchten (src/kuehe.js)
+    for (let i = 0; i < 2 + Math.random() * 3; i++) { klTon(k.inp, u, [f * 1.08, f], .16, .55); klTon(k.inp, u, [f * 2.1, f * 2], .16, .05); u += .45 + Math.random() * .3; } setTimeout(() => klWeg(k), (u - t + 1) * 1000); }
   for (const g of VG.G) { if (Math.hypot(g.x - KL.lx, g.z - KL.lz) > 350) continue; if (g.kn === undefined) g.kn = t + Math.random() * 4; if (t < g.kn) continue;
     const b = g.B[Math.random() * g.B.length | 0], k = klKette(b.x, b.z, g.hg, g.art === 'milan' ? 45 : 30), p = .92 + Math.random() * .16; let u = t + .05;
-    if (g.art === 'kraehe') { const n = 2 + Math.random() * 3 | 0; for (let i = 0; i < n; i++) { klKrah(k.inp, u, p); u += .42 + Math.random() * .25; } g.kn = u + 3 + Math.random() * 9; }
+    if (g.art === 'dohle') { const n = 1 + Math.random() * 3 | 0; for (let i = 0; i < n; i++) { const f = (3200 + Math.random() * 900) * p, d = .25 + Math.random() * .2; klTriller(k.inp, u, f * .9, f * 1.15, d, 38 + Math.random() * 12, .4, f * .06, 'sine'); u += d + .15 + Math.random() * .3; } g.kn = u + 1.5 + Math.random() * 5; }   // Alpendohle: hoher Triller
+    else if (g.art === 'kraehe') { const n = 2 + Math.random() * 3 | 0; for (let i = 0; i < n; i++) { klKrah(k.inp, u, p); u += .42 + Math.random() * .25; } g.kn = u + 3 + Math.random() * 9; }
     else if (g.art === 'moewe') { const n = 1 + Math.random() * 4 | 0; for (let i = 0; i < n; i++) { const dd = .22 + Math.random() * .12; klTon(k.inp, u, [1500 * p, 2100 * p, 1250 * p], dd, .12, 'sawtooth'); klTon(k.inp, u, [1500 * p, 2100 * p, 1250 * p], dd, .3, 'sine'); u += dd + .1 + Math.random() * .15; } g.kn = u + 2 + Math.random() * 6; }
     else { klTon(k.inp, u, [2700 * p, 3100 * p, 2300 * p], .8, .3, 'sine', [7, 50]); u += .9; for (let i = 0; i < 3; i++) { klTon(k.inp, u, [2900 * p, 2500 * p], .14, .22, 'sine'); u += .2; } g.kn = u + 12 + Math.random() * 25; }
     setTimeout(() => klWeg(k), (u - t + 1.5) * 1000); } }
@@ -5268,6 +5271,32 @@ function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t 
       _khE.set(c.p, c.a, 0); _khQ.setFromEuler(_khE); _khP.set(c.x, c.y, c.z); _khS.setScalar(c.s); _khM.compose(_khP, _khQ, _khS); m.setMatrixAt(n[mi]++, _khM); sx += c.x; sz += c.z; }
     h.mx = sx / h.K.length; h.mz = sz / h.K.length; }
   KH.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
+/* ============================================================ Murmeltiere (genähert, nicht nach Daten)
+   Zwischen 1700 und 2700 m auf Alpweiden (Luftbild grün bis graugrün, nicht zu steil, abseits von Wegen): Gruppen von 2 bis 5 Tieren um einen Bau, 40 bis 220 m von der Figur.
+   Sie sitzen aufrecht (Wache) oder fressen auf allen vieren. Kommt die Figur näher als 35 m, pfeift eines (Klang: src/klang.js klVoegel, MT.pfiff) und alle verschwinden für 25 bis 60 s im Bau.
+   Höchstens 3 Gruppen (Handy 2); 2 Draw-Calls. */
+const MT = { G: [], t: 0, nT: 0, M: null, pfiff: [] }, MT_MAX = coarse ? 2 : 3, MT_N = 20;
+function mtModell(sitz) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), F = '#8a6a48', HELL = '#b39a78', D = '#4a3a2c';
+  if (sitz) { B(-.11, .11, 0, .4, -.1, .1, F); B(-.08, .08, .08, .34, .09, .12, HELL); B(-.07, .07, .4, .52, -.05, .1, F); B(-.04, .04, .42, .48, .1, .14, D); B(-.03, .03, 0, .05, -.2, -.08, D); }   // aufrecht: Körper, Bauch, Kopf, Nase, Schwanz
+  else { B(-.11, .11, 0, .2, -.24, .2, F); B(-.07, .07, .04, .16, .18, .32, F); B(-.04, .04, .06, .11, .32, .35, D); B(-.03, .03, .05, .1, -.4, -.24, D); }                // auf allen vieren
+  return K.geo(); }
+function mtWeide(x, z) { if (waterLevel(x, z) > -1e8) return false; const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3; if (!(G >= R * .94 && G >= Bc * 1.02 && L > 50 && L < 210)) return false;
+  const y = H(x, z); if (y < 1700 || y > 2700 || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > .9) return false; const nr = nearRoad(x, z, 9, 12); return !(nr && nr.d < nr.rd.w / 2 + 8) && !collide(x, z, .5, y + .5); }
+function mtNeu(px, pz) {
+  for (let v = 0; v < 10; v++) { const w = Math.random() * TAU, d = 40 + Math.random() * 180, x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
+    if (MT.G.some(g => Math.hypot(g.x - x, g.z - z) < 120) || !mtWeide(x, z)) continue; const n = 2 + Math.random() * 4 | 0, T = [];
+    for (let k = 0; k < n * 3 && T.length < n; k++) { const tx = x + (Math.random() - .5) * 14, tz = z + (Math.random() - .5) * 14; if (mtWeide(tx, tz)) T.push({ x: tx, z: tz, y: H(tx, tz), a: Math.random() * TAU, sitz: Math.random() < .4, t: Math.random() * 10 }); }
+    if (T.length >= 2) { MT.G.push({ x, z, T, weg: 0 }); return true; } }
+  return false; }
+const _mtM = new THREE.Matrix4(), _mtQ = new THREE.Quaternion(), _mtP = new THREE.Vector3(), _mtS = new THREE.Vector3(1, 1, 1), _mtY = new THREE.Vector3(0, 1, 0);
+function updMurmeltiere(dt, px, pz) { if (!started) return; if (!MT.M) { MT.M = [0, 1].map(s => { const m = new THREE.InstancedMesh(mtModell(s), ZUG_MAT, MT_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
+  MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < MT_MAX && H(px, pz) > 1500) mtNeu(px, pz); }
+  MT.G = MT.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 320); const n = [0, 0];
+  for (const g of MT.G) { const d = Math.hypot(g.x - px, g.z - pz);
+    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
+    for (const b of g.T) { b.t -= dt; if (b.t <= 0) { b.t = 5 + Math.random() * 15; b.sitz = Math.random() < .45; b.a += (Math.random() - .5) * 2; }
+      const s = b.sitz ? 1 : 0; if (n[s] >= MT_N) continue; _mtQ.setFromAxisAngle(_mtY, b.a); _mtP.set(b.x, b.y, b.z); _mtM.compose(_mtP, _mtQ, _mtS); MT.M[s].setMatrixAt(n[s]++, _mtM); } }
+  MT.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
 /* ============================================================ Gleitschirmflieger über den Bergen (genähert, nicht nach Daten)
    Tagsüber (10 bis 17 Uhr) kreisen bis zu 4 Gleitschirme (Handy 2) in der Nähe der Figur über bergigem Gelände (Boden über 900 m und mindestens 25 % Gefälle in der Umgebung):
    Kreise mit 35 bis 70 m Radius in der Thermik, dabei langsam steigend oder sinkend zwischen 150 und 700 m über Grund, Mittelpunkt driftet mit dem Wind.
@@ -5296,14 +5325,14 @@ function updFlieger(dt, px, pz) { if (!started) return; GS.t += dt; const tag = 
     const x = g.cx + Math.sin(g.w) * g.r, z = g.cz + Math.cos(g.w) * g.r, y = H(x, z) * .3 + H(g.cx, g.cz) * .7 + g.hg, a = g.w + Math.sign(g.dw) * Math.PI / 2;
     g.m.position.set(x, y, z); g.m.rotation.set(Math.sin(g.ph * .7) * .03, a, -Math.sign(g.dw) * .32, 'YXZ'); return true; }); }                          // Schräglage nach innen
 /* ============================================================ Vögel in der Luft (genähert, nicht nach Daten)
-   Tagsüber (6 bis 21 Uhr) in der Nähe der Figur: Krähenschwärme (6 bis 14 Tiere) über offenem Land, Möwenschwärme (5 bis 12) über Seen und Flüssen, einzelne Rotmilane,
+   Tagsüber (6 bis 21 Uhr) in der Nähe der Figur: Krähenschwärme (6 bis 14 Tiere) über offenem Land, über 1700 m Alpendohlen (6 bis 20), Möwenschwärme (5 bis 12) über Seen und Flüssen, einzelne Rotmilane,
    die 50 bis 150 m über Feldern kreisen. Schwärme fliegen locker um einen wandernden Mittelpunkt 15 bis 60 m über Grund; die Flügel schlagen (zwei Stellungen),
    Möwen und Milane gleiten oft. Höchstens 4 Gruppen (Handy 2) bis 450 m. Je Art und Flügelstellung ein InstancedMesh (6 Draw-Calls). */
 const VG = { G: [], t: 0, nT: 0, M: null }, VG_MAX = coarse ? 2 : 4, VG_R = coarse ? 300 : 450, VG_N = 48;
 const VG_ART = { kraehe: { L: .46, S: .95, k: '#1b1c1f', b: '#1b1c1f', sp: '#141517', v: 10, schlag: 5.5, gleit: .15 }, moewe: { L: .42, S: 1.15, k: '#f2f2ee', b: '#a9b0b6', sp: '#1b1c1f', v: 8, schlag: 3.2, gleit: .55 },
-  milan: { L: .62, S: 1.6, k: '#9a4b2a', b: '#3a2a22', sp: '#221a16', v: 9, schlag: 2.2, gleit: .85 } };
+  milan: { L: .62, S: 1.6, k: '#9a4b2a', b: '#3a2a22', sp: '#221a16', v: 9, schlag: 2.2, gleit: .85 }, dohle: { L: .38, S: .8, k: '#141517', b: '#1b1c1f', sp: '#101113', v: 11, schlag: 4.5, gleit: .5 } };
 function vgModell(art, oben) { const A = VG_ART[art], K = zugBauer(), h = A.S / 2, y = oben ? A.S * .22 : -A.S * .04, sp = art === 'milan';                     // Flügel oben (Schlag) oder flach (Gleiten)
-  K.kiste(-.05, .05, -.05, .05, -A.L / 2, A.L / 2, A.k); K.kiste(-.035, .035, -.03, .04, A.L / 2, A.L / 2 + .07, art === 'moewe' ? '#f2f2ee' : A.k);           // Rumpf, Kopf
+  K.kiste(-.05, .05, -.05, .05, -A.L / 2, A.L / 2, A.k); K.kiste(-.035, .035, -.03, .04, A.L / 2, A.L / 2 + .07, art === 'moewe' ? '#f2f2ee' : A.k); if (art === 'dohle') K.kiste(-.015, .015, -.01, .02, A.L / 2 + .07, A.L / 2 + .12, '#e8c21c');   // Alpendohle: gelber Schnabel           // Rumpf, Kopf
   for (const s of [-1, 1]) { K.quad([s * .04, 0, .09], [s * h * .7, y * .7, .05], [s * h * .7, y * .7, -.11], [s * .04, 0, -.12], A.b, [0, -9, 0]); K.quad([s * h * .7, y * .7, .05], [s * h, y, .02], [s * h * 1.02, y, -.1], [s * h * .7, y * .7, -.11], A.sp, [0, -9, 0]); }   // Flügel, Spitzen
   K.quad([-.08, 0, -A.L / 2], [.08, 0, -A.L / 2], [sp ? .12 : .06, 0, -A.L / 2 - (sp ? .26 : .14)], [sp ? -.12 : -.06, 0, -A.L / 2 - (sp ? .26 : .14)], A.b, [0, -9, 0]);   // Schwanz (Milan: gegabelt, breit)
   return K.geo(); }
@@ -5312,8 +5341,8 @@ function vgNeu(px, pz) {
   for (let v = 0; v < 8; v++) { const w = Math.random() * TAU, d = 120 + Math.random() * (VG_R * .85 - 120), x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
     if (VG.G.some(g => Math.hypot(g.x - x, g.z - z) < 150)) continue; let wasser = 0; for (let k = 0; k < 6; k++) if (waterLevel(x + Math.sin(k) * 60, z + Math.cos(k) * 60) > -1e8) wasser++;
     const ort = PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r), alt = H(x, z); if (alt > 2600) continue;
-    const art = wasser >= 2 ? 'moewe' : !ort && Math.random() < .3 ? 'milan' : !ort || Math.random() < .3 ? 'kraehe' : null; if (!art) continue;
-    const n = art === 'milan' ? 1 : art === 'moewe' ? 5 + Math.random() * 8 | 0 : 6 + Math.random() * 9 | 0, B = [];
+    const art = wasser >= 2 ? 'moewe' : alt > 1700 ? 'dohle' : !ort && alt < 1500 && Math.random() < .3 ? 'milan' : !ort || Math.random() < .3 ? 'kraehe' : null; if (!art) continue;   // über 1700 m Alpendohlen statt Krähen
+    const n = art === 'milan' ? 1 : art === 'moewe' ? 5 + Math.random() * 8 | 0 : art === 'dohle' ? 6 + Math.random() * 15 | 0 : 6 + Math.random() * 9 | 0, B = [];
     for (let k = 0; k < n; k++) B.push({ ox: (Math.random() - .5) * 18, oy: (Math.random() - .5) * 6, oz: (Math.random() - .5) * 18, ph: Math.random() * TAU, gl: 0, x, y: 0, z, a: 0 });
     VG.G.push({ art, x, z, a: Math.random() * TAU, za: 0, hg: art === 'milan' ? 50 + Math.random() * 100 : 15 + Math.random() * 45, r: 40 + Math.random() * 40, w: 0, B, nW: 0 }); return true; }
   return false; }
@@ -5640,7 +5669,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;
@@ -5694,7 +5723,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, MT, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

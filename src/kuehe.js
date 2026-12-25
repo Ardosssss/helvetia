@@ -63,3 +63,29 @@ function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t 
       _khE.set(c.p, c.a, 0); _khQ.setFromEuler(_khE); _khP.set(c.x, c.y, c.z); _khS.setScalar(c.s); _khM.compose(_khP, _khQ, _khS); m.setMatrixAt(n[mi]++, _khM); sx += c.x; sz += c.z; }
     h.mx = sx / h.K.length; h.mz = sz / h.K.length; }
   KH.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }
+/* ============================================================ Murmeltiere (genähert, nicht nach Daten)
+   Zwischen 1700 und 2700 m auf Alpweiden (Luftbild grün bis graugrün, nicht zu steil, abseits von Wegen): Gruppen von 2 bis 5 Tieren um einen Bau, 40 bis 220 m von der Figur.
+   Sie sitzen aufrecht (Wache) oder fressen auf allen vieren. Kommt die Figur näher als 35 m, pfeift eines (Klang: src/klang.js klVoegel, MT.pfiff) und alle verschwinden für 25 bis 60 s im Bau.
+   Höchstens 3 Gruppen (Handy 2); 2 Draw-Calls. */
+const MT = { G: [], t: 0, nT: 0, M: null, pfiff: [] }, MT_MAX = coarse ? 2 : 3, MT_N = 20;
+function mtModell(sitz) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), F = '#8a6a48', HELL = '#b39a78', D = '#4a3a2c';
+  if (sitz) { B(-.11, .11, 0, .4, -.1, .1, F); B(-.08, .08, .08, .34, .09, .12, HELL); B(-.07, .07, .4, .52, -.05, .1, F); B(-.04, .04, .42, .48, .1, .14, D); B(-.03, .03, 0, .05, -.2, -.08, D); }   // aufrecht: Körper, Bauch, Kopf, Nase, Schwanz
+  else { B(-.11, .11, 0, .2, -.24, .2, F); B(-.07, .07, .04, .16, .18, .32, F); B(-.04, .04, .06, .11, .32, .35, D); B(-.03, .03, .05, .1, -.4, -.24, D); }                // auf allen vieren
+  return K.geo(); }
+function mtWeide(x, z) { if (waterLevel(x, z) > -1e8) return false; const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3; if (!(G >= R * .94 && G >= Bc * 1.02 && L > 50 && L < 210)) return false;
+  const y = H(x, z); if (y < 1700 || y > 2700 || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > .9) return false; const nr = nearRoad(x, z, 9, 12); return !(nr && nr.d < nr.rd.w / 2 + 8) && !collide(x, z, .5, y + .5); }
+function mtNeu(px, pz) {
+  for (let v = 0; v < 10; v++) { const w = Math.random() * TAU, d = 40 + Math.random() * 180, x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
+    if (MT.G.some(g => Math.hypot(g.x - x, g.z - z) < 120) || !mtWeide(x, z)) continue; const n = 2 + Math.random() * 4 | 0, T = [];
+    for (let k = 0; k < n * 3 && T.length < n; k++) { const tx = x + (Math.random() - .5) * 14, tz = z + (Math.random() - .5) * 14; if (mtWeide(tx, tz)) T.push({ x: tx, z: tz, y: H(tx, tz), a: Math.random() * TAU, sitz: Math.random() < .4, t: Math.random() * 10 }); }
+    if (T.length >= 2) { MT.G.push({ x, z, T, weg: 0 }); return true; } }
+  return false; }
+const _mtM = new THREE.Matrix4(), _mtQ = new THREE.Quaternion(), _mtP = new THREE.Vector3(), _mtS = new THREE.Vector3(1, 1, 1), _mtY = new THREE.Vector3(0, 1, 0);
+function updMurmeltiere(dt, px, pz) { if (!started) return; if (!MT.M) { MT.M = [0, 1].map(s => { const m = new THREE.InstancedMesh(mtModell(s), ZUG_MAT, MT_N); m.count = 0; m.frustumCulled = false; scene.add(m); return m; }); }
+  MT.t += dt; const tag = state.time >= 7 && state.time <= 19.5; if (MT.t > MT.nT) { MT.nT = MT.t + 4; if (tag && MT.G.length < MT_MAX && H(px, pz) > 1500) mtNeu(px, pz); }
+  MT.G = MT.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 320); const n = [0, 0];
+  for (const g of MT.G) { const d = Math.hypot(g.x - px, g.z - pz);
+    if (g.weg > 0) { g.weg -= dt; continue; } if (d < 35 || !tag) { g.weg = 25 + Math.random() * 35; if (tag) MT.pfiff.push([g.x, g.z]); continue; }                // zu nahe: pfeifen und in den Bau
+    for (const b of g.T) { b.t -= dt; if (b.t <= 0) { b.t = 5 + Math.random() * 15; b.sitz = Math.random() < .45; b.a += (Math.random() - .5) * 2; }
+      const s = b.sitz ? 1 : 0; if (n[s] >= MT_N) continue; _mtQ.setFromAxisAngle(_mtY, b.a); _mtP.set(b.x, b.y, b.z); _mtM.compose(_mtP, _mtQ, _mtS); MT.M[s].setMatrixAt(n[s]++, _mtM); } }
+  MT.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }

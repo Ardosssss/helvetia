@@ -1230,6 +1230,33 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kielwasser, Lichter und Klang der Schiffe (25.12.2026)
+
+- **Kielwasser** (`src/schiffe.js`, `schKielTex`): ein flaches Netz knapp über der Wasserfläche, vom Bug bis 150 m (Handy 90 m) hinter das Heck. Es schaukelt nicht mit dem Schiff und folgt dem Gefälle der gezeichneten Wasserfläche.
+  - **Keilarme:** im Kelvin-Winkel (halber Öffnungswinkel 19,5°), nur leicht aufgehellt.
+  - **Bugwelle:** weisser Schaum an der Bordwand auf den ersten 16 m.
+  - **Schraubenwasser:** weisser Streifen hinter dem Heck, der breiter wird und auf etwa 50 m ausläuft.
+  - **Stärke:** nach dem Tempo; am Steg ist kein Kielwasser zu sehen.
+  - Schaum aus glattem Rauschen (Flecken um 2 m), alles genähert.
+- **Höhe korrigiert:** Die gezeichnete Seefläche liegt zwischen den Uferpunkten auf der Uferhöhe und damit bis 1,4 m über dem Raster-Seespiegel (`waterLevel`). Bisher lagen die Schiffe so tief, dass der dunkle Rumpf und die rote Linie unter der Wasserfläche verschwanden, und das Kielwasser wäre ganz verdeckt gewesen. Schiff und Kielwasser richten sich jetzt nach der gezeichneten Fläche (`objWasserY`).
+- **Positionslichter:** In Livegang 102 fehlten sie wegen eines Code-Fehlers (das Anbringen stand in einem Kommentar). Jetzt nachts und in der Dämmerung:
+  - Seitenlichter rot backbord und grün steuerbord, je von vorn bis 22,5° hinter querab (112,5°);
+  - Topplicht weiss am Mast (225° nach vorn), neu auch Hecklicht weiss (135° nach hinten).
+  - Jedes Licht hat einen Leuchtschein mit fester Bildgrösse; er erscheint nur im Sichtsektor, auch von weit.
+- **Klang** (`src/klang.js`, `klSchiffe`), bis 700 m:
+  - tiefer Dieselmotor (braunes Rauschen und Grundton 36 bis 50 Hz nach Tempo);
+  - Wasserrauschen am Bug nach Tempo;
+  - beim Ablegen ein langer Typhonton (3 s, zwei Töne 155 und 233 Hz).
+  - Tonhöhen und Lautstärken genähert.
+- **Sichtprüfung** (Luzern, Prüfkamera):
+  - von schräg oben: Schraubenwasser und Keilarme hinter dem fahrenden Kursschiff;
+  - nachts: Kielwasser und Fenster;
+  - von vorn backbord: rotes Seitenlicht und Topplicht.
+  - 0 Fehler.
+- **Prüfung** (`pruefung_desktop_kielwasser.json`, `pruefung_handy_kielwasser.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,38 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,75 m, 9,3 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 102 (25.12.2026)
 
 - Beide Live-Branches stehen auf 92e94be. Neu: Kursschiffe und Autofähren fahren auf den Seen.

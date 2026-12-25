@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fahnenmasten mit Schweizer Fahnen (25.12.2026)
+
+- **Daten:** `pipeline/fahnen.py` liest aus dem lokalen OSM-Auszug alle Punkte mit `man_made=flagpole`. Ergebnis `fahnen/fahnen.json`, 63 kB, 2970 Masten, Lizenz ODbL («© OpenStreetMap-Mitwirkende»). Die Art richtet sich nach `flag:type`, `flag:name` und `country`:
+  - Schweizer Fahne (2541): national, Schweiz oder ohne Angabe.
+  - Werbefahne (222): advertising, commercial, organisation.
+  - Nur Mast (207): regional, municipal, governmental und übrige. Kantons- und Gemeindefahnen zeichnet das Spiel nicht.
+- **Neu** (`src/fahnen.js`): Masten bis 350 m (Handy 220 m; höchstens 120 bzw. 50).
+  - **Mast:** weiss mit goldener Kugel, Höhe aus OSM, sonst 7 m; auf einem Gebäude steht er mit 4 m auf dem Dach.
+  - **Schweizer Fahne:** rot mit weissem Kreuz in den offiziellen Proportionen (Arme ein Sechstel länger als breit).
+  - **Werbefahne:** weiss mit blauem Band, genähert.
+  - **Wehen:** Die Fahnen zeigen mit dem Wind der Segelboote und wehen; die Welle läuft im Vertex-Shader und wächst zum freien Ende.
+  - **Darstellung:** 4 InstancedMeshes (Mast, Kugel, zwei Fahnenarten).
+- **Prüfung:** Genf beim Pont du Mont-Blanc: 120 Masten, 116 Schweizer Fahnen, 3 Werbefahnen; Bild: Schweizer Fahnen an weissen Masten. 0 Fehler.
+- **Grenzen:** keine Kantons- und Gemeindefahnen (dort nur der Mast), keine Kollision mit dem Mast.
+- **Prüfung** (`pruefung_desktop_fahnen.json`, `pruefung_handy_fahnen.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,31 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,87 m, 10,3 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
 ## Livegänge 116 und 117 (25.12.2026)
 
 - **Livegang 116** (2bb4392): Alpendohlen und Murmeltiere. **Livegang 117** (34e7ef4): Wasserfälle mit der neuen Repo-Ebene `wasserfall/faelle.json`. Kein Upload auf R2. Selbst live geschaltet.

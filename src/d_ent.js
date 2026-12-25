@@ -7,6 +7,7 @@ const VT = {
   van:     { name: 'Lieferwagen',  max: 38, acc: 10, brake: 26, turn: 2.2, grip: 7, off: .6,  L: 5.4, rad: 1.6, camD: 10.5, camH: 3.0, reach: 4.4 },
   truck:   { name: 'Lastwagen',    max: 25, acc: 5,  brake: 18, turn: 1.4, grip: 8, off: .4,  L: 10,  rad: 2.4, camD: 17, camH: 5.0, reach: 7.0 },
   velo:    { name: 'Velo',         max: 12, acc: 3,  brake: 8,  turn: 2.6, grip: 9, off: .4,  L: 1.8, rad: .5,  camD: 6,  camH: 2.2, reach: 2.5 },
+  moto:    { name: 'Motorrad',     max: 50, acc: 16, brake: 30, turn: 2.8, grip: 8, off: .4,  L: 2.2, rad: .6,  camD: 6.5, camH: 2.2, reach: 2.6 },
   tractor: { name: 'Traktor',      max: 12, acc: 6,  brake: 20, turn: 2.0, grip: 9, off: 1,   L: 3.6, rad: 1.5, camD: 9.5, camH: 3.2, reach: 4.2 },
   heli:    { name: 'Helikopter',   max: 62, acc: 0,  brake: 0,  turn: 1.7, grip: 0, off: 1,   L: 9,   rad: 2.2, camD: 17, camH: 3.5, reach: 5.5, heli: true }
 };
@@ -38,6 +39,12 @@ function vehGeo(kind, paint, stripe) {
     B(.04, .04, 1.0, 0, .62, 0, paint); B(.04, .5, .04, 0, .58, -.28, paint); B(.04, .05, .5, 0, .86, .22, paint); B(.5, .04, .04, 0, 1.05, .5, R); B(.12, .05, .22, 0, .92, -.3, R);   // Rahmen, Lenker, Sattel
     B(.3, .55, .2, 0, 1.3, -.12, paint); B(.12, .12, .3, 0, 1.52, .08, haut); B(.2, .22, .22, 0, 1.72, -.05, haut); B(.22, .1, .26, 0, 1.84, -.05, 0x2a2d33);   // Oberkörper (vorgeneigt), Arme, Kopf, Helm
     for (const s of [-1, 1]) { B(.11, .42, .12, s * .1, .82, -.12, 0x23262b); B(.1, .4, .1, s * .1, .5, .05, 0x23262b); } }                                        // Beine
+  else if (kind === 'moto') { const R = 0x18191b, J = 0x22252a, HO = 0x1f2126;                                                                                   // Motorrad mit Fahrer (genähert): Räder, Motor, Tank, Sitz, Verkleidung
+    for (const z of [.72, -.68]) P.push([new THREE.CylinderGeometry(.31, .31, .14, 14), 0x121315, TM(0, .31, z, 1, 1, 1, 0, 0, Math.PI / 2)]);
+    B(.36, .34, .55, 0, .48, 0, 0x2b2e33); B(.06, .6, .06, 0, .64, .7, 0x9aa0a6); B(.34, .22, .5, 0, .86, .22, paint); B(.3, .1, .6, 0, .82, -.28, 0x141414); B(.22, .1, .45, 0, .8, -.72, paint);
+    B(.3, .3, .2, 0, 1.0, .82, paint); B(.7, .04, .04, 0, 1.08, .62, R); B(.08, .08, .7, .2, .38, -.35, 0x8d9296); B(.16, .12, .05, 0, 1.0, .93, 0xfff3c4); B(.14, .08, .04, 0, .86, -.95, 0xc81e1e);   // Lenker, Auspuff, Lampen
+    B(.38, .55, .26, 0, 1.28, -.05, J); for (const sx of [-.2, .2]) { B(.1, .1, .45, sx, 1.2, .3, J); B(.13, .13, .45, sx * .85, .9, -.05, HO); B(.12, .42, .12, sx, .6, .12, HO); }   // Fahrer: Oberkörper, Arme, Beine
+    B(.26, .28, .3, 0, 1.68, .08, paint); B(.22, .1, .02, 0, 1.68, .24, 0x111418); VL.moto = [1.0, .97, 0, .97]; }                                                // Helm mit Visier; Nachtlicht vorn und hinten in der Mitte
   else if (kind === 'truck') { B(2.45, 2.45, 2.1, 0, 1.75, 3.85, paint); B(2.3, .95, .08, 0, 2.35, 4.91, gl); B(2.47, .7, 1.2, 0, 2.3, 3.9, gl); B(2.5, .34, 2.14, 0, .62, 3.85, dk);   // Lastwagen: Kabine mit Scheiben,
     B(2.5, 2.8, 7.1, 0, 2.5, -.85, 0xe9e9e5); B(2.52, .12, 7.12, 0, 1.15, -.85, paint); B(2.0, .5, 9.6, 0, .78, -.2, dk); B(2.3, .18, .1, 0, .7, -4.45, 0xc81e1e);   // Kofferaufbau weiss mit Zierstreifen, Fahrgestell
     lights(.95, 4.9, .95); wheels(.52, .34, 1.08, 3.55, -2.6); wheels(.52, .34, 1.08, -3.85, -3.85); }                                                     // (Masse genähert)
@@ -332,12 +339,13 @@ function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h
 // Fahrzeugart beim Einsetzen (nicht für Busse): Lieferwagen überall, Lastwagen auf Autobahn und Hauptstrassen, Traktoren auf Nebenstrassen ausserhalb der Orte (Anteile genähert)
 const TRAKTOR_LACK = [0x2d6a4f, 0x9b1c1c, 0x1f4e8c, 0xd2691e];
 function verkehrArt(rd, x, z) { const q = Math.random(), ort = PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 150);
+  const berg = H(x, z) > 900; if (rd.cls <= 4 && Math.random() < (berg ? .15 : ort ? .05 : .08)) return 'moto';   // Motorräder (genähert): in Orten 5 %, ausserhalb 8 %, über 900 m 15 %
   if (!ort && rd.cls >= 3 && q < .12) return 'tractor'; if (rd.cls >= 3 && q > .12 && q < (ort ? .22 : .17)) return 'velo'; if (rd.cls <= 2 && q > .88) return 'truck'; if (q > .76) return 'van';   // Velos auf Neben- und Quartierstrassen
   const r = Math.random(); return r < .6 ? 'sedan' : r < .86 ? 'suv' : 'sport'; }
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null; t.blink = 0; t.blinkT = 0; t.planRd = null; t.plan = null;
     if (t.kind !== 'bus') { const k = verkehrArt(h.rd, h.x, h.z); if (k !== t.kind) { t.kind = k; t.t = VT[k]; t.paint = k === 'tractor' ? TRAKTOR_LACK[Math.random() * 4 | 0] : PAINT[Math.random() * PAINT.length | 0]; t.m.geometry = vehGeo(k, t.paint);   // Art wechseln (Geometrie aus dem Vorrat)
-      const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : k === 'velo' ? .9 : 3.2, 1, VT[k].L * 1.25); } }
+      const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : k === 'velo' || k === 'moto' ? .9 : 3.2, 1, VT[k].L * 1.25); } }
     if (t.kind === 'bus') { const lv = busLack(h.x, h.z); if (t.lv !== lv) { t.lv = lv; t.m.geometry = vehGeo('bus', lv); } } return; } t.live = false; t.m.visible = false; }
 const _bl1 = {}, _bl2 = {};
 function updTraffic(dt, px, pz, pv) {

@@ -336,8 +336,8 @@ function klAutos(dt) {
       A = { k, s, o, og, bp, sg, lx: c.x, lz: c.z }; KL.autos.set(c, A); }
     const vx = (c.x - A.lx) / Math.max(dt, .016), vz = (c.z - A.lz) / Math.max(dt, .016); A.lx = c.x; A.lz = c.z;
     const dx = KL.lx - c.x, dz = KL.lz - c.z, d = Math.max(1, Math.hypot(dx, dz)), vr = clamp((vx * dx + vz * dz) / d, -40, 40), dop = 343 / (343 - vr), sp = clamp(Math.hypot(vx, vz), 0, 40);
-    A.k.x = c.x; A.k.z = c.z; klPos(A.k); A.sg.gain.setTargetAtTime(.15 + .55 * clamp(sp / 14, 0, 1.2), t, .1); A.bp.frequency.setTargetAtTime((500 + 45 * sp) * dop, t, .1); const di = c.kind === 'truck' || c.kind === 'bus' ? 1 : c.kind === 'tractor' ? 2 : 0;   // Diesel: Lastwagen und Bus tief, Traktor tief und laut (genähert)
-    A.o.frequency.setTargetAtTime((di === 1 ? 24 + sp * 1.5 : di === 2 ? 28 + sp * 4 : 38 + sp * 2.2) * dop, t, .1); A.og.gain.setTargetAtTime(di === 1 ? .11 : di === 2 ? .14 : .05, t, .2); }
+    A.k.x = c.x; A.k.z = c.z; klPos(A.k); A.sg.gain.setTargetAtTime(.15 + .55 * clamp(sp / 14, 0, 1.2), t, .1); A.bp.frequency.setTargetAtTime((500 + 45 * sp) * dop, t, .1); const di = c.kind === 'truck' || c.kind === 'bus' ? 1 : c.kind === 'tractor' ? 2 : c.kind === 'moto' ? 3 : 0;   // Diesel: Lastwagen und Bus tief, Traktor tief und laut (genähert)
+    A.o.frequency.setTargetAtTime((di === 1 ? 24 + sp * 1.5 : di === 2 ? 28 + sp * 4 : di === 3 ? 60 + sp * 4.5 : 38 + sp * 2.2) * dop, t, .1); A.og.gain.setTargetAtTime(di === 1 ? .11 : di === 2 ? .14 : di === 3 ? .1 : .05, t, .2); }   // Motorrad: hoch und rau
 }
 
 /* ---------- Züge (zuege.js): Linienquelle am nächsten Punkt des Zuges. Rollgeräusch (tief, mit dem Tempo lauter und heller), Schienenrauschen,
@@ -350,6 +350,13 @@ function klFall() {                                    // Rauschen des nächsten
   if (!A) { const k = klKette(best.ux, best.uz, 2, 30), a = klSchleife(KL.buf.rosa, 1), ab = klFilter('bandpass', 700, .5), b = klSchleife(KL.buf.braun, 1), bl = klFilter('lowpass', 300, .7), g = ac.createGain();
     g.gain.value = 0; a.connect(ab); ab.connect(g); b.connect(bl); bl.connect(g); g.connect(k.inp); A = KL.fall = { k, a, b, g, aus: 0 }; }
   A.aus = 0; A.k.x = best.ux; A.k.z = best.uz; A.k.ref = 20 + 30 * st; klPos(A.k); A.g.gain.setTargetAtTime(.5 * st, t, .5); }
+function klPosthorn() {                               // Dreiklanghorn der Postautos auf Bergstrassen (über 900 m, bis 600 m von der Figur): cis – e – a, alle 35 bis 90 s je Bus (genähert)
+  const t = ac.currentTime;
+  for (const c of traffic) { if (!c.live || c.kind !== 'bus' || (c.lv > 0 && c.lv !== 0xf4c400)) continue; const d = Math.hypot(c.x - KL.lx, c.z - KL.lz); if (d > 600) continue;
+    if (c.horn === undefined) c.horn = t + 5 + Math.random() * 30; if (t < c.horn) continue; c.horn = t + 35 + Math.random() * 55; if (H(c.x, c.z) < 900) continue;
+    const k = klKette(c.x, c.z, 1.5, 70); let u = t + .05;
+    for (const [f, dd] of [[554.4, .38], [659.3, .38], [440, .75]]) { klTon(k.inp, u, f, dd, .16, 'sawtooth'); klTon(k.inp, u, f * 2, dd, .05, 'square'); klTon(k.inp, u, f / 2, dd, .08, 'triangle'); u += dd + .04; }
+    setTimeout(() => klWeg(k), (u - t + 1.5) * 1000); } }
 function klJet() {                                     // Triebwerke des nächsten Flugzeugs im An- oder Abflug (src/flugzeuge.js) bis 6 km: tiefes Grollen und Rauschen, beim Start lauter (genähert)
   const t = ac.currentTime, yb = H(KL.lx, KL.lz); let best = null, bd = 6000; for (const p of FG.L) if (p.art) { const d = Math.hypot(p.x - KL.lx, p.z - KL.lz, p.y - yb); if (d < bd) { bd = d; best = p; } }
   let A = KL.jet; if (!best) { if (A) { A.g.gain.setTargetAtTime(0, t, .8); if (!A.aus) A.aus = t + 3; else if (t > A.aus) { A.a.stop(); A.b.stop(); klWeg(A.k); KL.jet = null; } } return; }
@@ -443,5 +450,5 @@ function updKlang(dtSpiel, px, pz, py, fz) {
   KL.pt -= dt; if (KL.pt <= 0) { klSaenger(U, Z, .15 - KL.pt); klHerden(U, Z, .15 - KL.pt); klLaeuten(); KL.pt = .15; }
   KL.kt -= dt; if (KL.kt <= 0) { KL.kt = 2; klKirchen(); }
   const st = Math.floor(state.time); if (KL.stunde === null) KL.stunde = st; else if (st !== KL.stunde) { KL.stunde = st; if (KL.kirchen.length) klStunde(st); }
-  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet();
+  klAutos(dtSpiel); klZuege(dt); klSchiffe(); klBoot(); klVoegel(); klFall(); klJet(); klPosthorn();
 }

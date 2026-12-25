@@ -1230,6 +1230,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Motorräder im Verkehr (25.12.2026)
+
+- **Was:** Neue Fahrzeugart Motorrad im Spielverkehr (`src/d_ent.js`), genähert: zwei Räder, Motor, Tank, Sitz, Verkleidung, Auspuff, Scheinwerfer und Rücklicht, dazu ein Fahrer in dunkler Kleidung mit Helm in Wagenfarbe.
+- **Anteil** (genähert, nicht nach Zählungen): auf Strassen der Klassen 1 bis 4 in Orten 5 %, ausserhalb 8 %, über 900 m ü. M. 15 %, weil in den Bergen und auf den Pässen viele Motorräder fahren.
+- **Fahrweise:** auf der normalen Fahrspur, Tempo wie Autos.
+- **Lichter:** nachts vorn und hinten je ein Licht in der Mitte.
+- **Klang** (`src/klang.js`): höherer, rauer Motorton als bei den Autos.
+- **Prüfung:** Andermatt, beim Neuverteilen des Verkehrs: 13 bis 18 Motorräder unter rund 130 Fahrzeugen, Modell im Bild geprüft. In Beromünster seltener. 0 Fehler.
+- **Regression** (zusammen mit dem Postauto-Horn, `ort/test/pruefung_{desktop,handy}_postmoto.json`):
+  - Desktop: 2/2 Ziele, 1,1 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,42 m, 9/9 Wände, 9,5 Bilder/s.
+  - 0 Fehler.
+
+## Dreiklanghorn der Postautos auf Bergstrassen (25.12.2026)
+
+- **Was:** Gelbe Postautos des Spielverkehrs (`src/d_ent.js`) spielen über 900 m ü. M. das bekannte Dreiklanghorn cis – e – a. Die Melodie stammt aus Rossinis Ouvertüre zu «Wilhelm Tell» und ist gemeinfrei.
+- **Wann:** alle 35 bis 90 s je Bus, wenn die Figur bis 600 m entfernt ist (`src/klang.js`, klPosthorn).
+- **Klang** (genähert): drei Töne, 0,38 + 0,38 + 0,75 s, aus Sägezahn, Rechteck eine Oktave höher und Dreieck eine Oktave tiefer, laut und mit Richtung und Entfernung wie die übrigen Quellen.
+- **Grenzen:** In Wirklichkeit wird das Horn vor unübersichtlichen Kurven auf Bergpoststrassen gegeben; hier ertönt es in festen Abständen ohne Bezug zur Kurve. Stadtbusse hupen nicht.
+- **Prüfung:** Andermatt (1436 m), mit Ton: Ein Postauto bläst, und der Abstand bis zum nächsten Mal wird neu gesetzt; keine Fehler.
+
 ## Livegang 131 (25.12.2026)
 
 - **Stand:** Commit 8fccaee (Schwimmer) auf allen vier Zweigen.

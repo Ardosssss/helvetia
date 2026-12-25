@@ -1,0 +1,287 @@
+{
+ "ger": "handy",
+ "html": "index.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 72.078,
+  "weg_m": 290,
+  "vmax": 11.05,
+  "abAchseMax": 1.42,
+  "kollisionsproben": 0,
+  "proben": 246,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.5,
+    -44029.8,
+    6.49,
+    0
+   ],
+   [
+    -2314.6,
+    -44031.8,
+    8.99,
+    0
+   ],
+   [
+    -2320.1,
+    -44033.9,
+    8.57,
+    0
+   ],
+   [
+    -2325.7,
+    -44036.1,
+    8.8,
+    0
+   ],
+   [
+    -2331.3,
+    -44038.2,
+    9.52,
+    0
+   ],
+   [
+    -2338.8,
+    -44041.1,
+    9.18,
+    0
+   ],
+   [
+    -2347.3,
+    -44044.4,
+    8.05,
+    0
+   ],
+   [
+    -2357.1,
+    -44048.2,
+    8.78,
+    0
+   ],
+   [
+    -2366.9,
+    -44051.9,
+    9.68,
+    0
+   ],
+   [
+    -2379.1,
+    -44056.7,
+    9.3,
+    0.01
+   ],
+   [
+    -2393.4,
+    -44062.2,
+    7.04,
+    0
+   ],
+   [
+    -2408.7,
+    -44068.3,
+    9.28,
+    0.1
+   ],
+   [
+    -2422.1,
+    -44074.2,
+    9.51,
+    0.23
+   ],
+   [
+    -2430.8,
+    -44080.2,
+    5.57,
+    1.36
+   ],
+   [
+    -2443.7,
+    -44087,
+    10.19,
+    0.44
+   ],
+   [
+    -2457.2,
+    -44095.6,
+    7.36,
+    0.34
+   ],
+   [
+    -2470.7,
+    -44097.9,
+    9.78,
+    0.8
+   ],
+   [
+    -2484.6,
+    -44096.7,
+    7.74,
+    0.41
+   ],
+   [
+    -2497.6,
+    -44093.5,
+    10.27,
+    0.21
+   ],
+   [
+    -2510.6,
+    -44089.3,
+    7.33,
+    0.04
+   ],
+   [
+    -2525.3,
+    -44084.4,
+    8.34,
+    0.01
+   ],
+   [
+    -2540.9,
+    -44079.2,
+    9.88,
+    0
+   ],
+   [
+    -2555.2,
+    -44074.5,
+    8.08,
+    0.01
+   ],
+   [
+    -2569.9,
+    -44069.7,
+    8.88,
+    0.02
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 9.5,
+  "frameMs": {
+   "median": 100,
+   "p95": 150.1
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 183,
+  "dreiecke": 216828,
+  "texturen": 176,
+  "geometrien": 1392
+ },
+ "fehler": []
+}

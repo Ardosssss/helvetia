@@ -1230,6 +1230,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fussball auf den Sportplätzen (25.12.2026)
+
+- **Grundlage:** genähert, nicht nach Daten. Die Plätze stammen aus OpenStreetMap (`leisure=pitch` mit `sport=soccer` oder `multi`, mindestens 25 × 15 m, `src/freizeit.js`).
+- **Wann und wo** (`src/fussball.js`): Auf dem nächsten Platz bis 150 m von der Figur (Handy 100 m, nicht im Sparbetrieb) spielen von 10 bis 12 und von 14 bis 21 Uhr zwei Mannschaften.
+- **Mannschaften:**
+  - Grosse Plätze ab 85 m: 12 Spieler (Handy 8) mit je einem Torhüter.
+  - Mittlere ab 45 m: 8 (Handy 6). Kleinere: 6 (Handy 4).
+  - Leibchen rot mit weisser Hose bzw. blau mit schwarzer.
+- **Spiel:**
+  - Der Nächste jeder Mannschaft läuft zum Ball. Die übrigen halten ihre Grundposition auf der eigenen Hälfte und verschieben sich mit dem Ball; der Torhüter bleibt vor dem Tor.
+  - Am Ball passt ein Spieler einem Mitspieler weiter vorn zu oder schiesst aufs Tor: im letzten Drittel, ohne freien Mitspieler oder in 20 % der Fälle.
+  - Der Ball rollt mit Reibung. Nach einem Tor oder Toraus kommt er in die Mitte, im Seitenaus an die Linie.
+  - Die Spieler gehen bzw. laufen mit der Laufbewegung der Figuren (`animHuman`).
+- **Prüfung:**
+  - Sportplatz Beromünster (94 × 62 m): 12 Spieler; der Ball kommt in 7,5 s 5,8 m weit.
+  - Zweiter Platz (60 × 31 m): 8 Spieler.
+  - Bild geprüft (Tore an den Enden, Spieler verteilt). 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_fussball.json`):
+  - Desktop: 2/2 Ziele, 1,96 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,88 m, 9/9 Wände, 9,8 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:** Nur ein Spiel zugleich, kein Schiedsrichter, keine Zuschauer, keine Kollision mit der Figur.
+
 ## Livegang 132 (25.12.2026)
 
 - **Stand:** Commit 092f987 (Postauto-Horn, Motorräder) auf allen vier Zweigen.

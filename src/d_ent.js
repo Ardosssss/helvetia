@@ -361,13 +361,15 @@ const SAY = ['Hoi! Pass uf!', 'Gopfridstutz!', 'He, langsam!', 'Attention!', 'Ha
 function updPeds(dt, px, pz, pv) {
   const dense = !!placeAt(px, pz);
   for (const p of peds) {
-    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.quer = null; p.down = 0; p.flieh = 0; p.fallA = undefined; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
+    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.quer = null; p.warte = null; p.down = 0; p.flieh = 0; p.fallA = undefined; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
     if (p.down > 0) { p.down -= dt; p.P.g.rotation.x = lerp(p.P.g.rotation.x, p.down > .6 ? -1.45 : 0, Math.min(1, dt * (p.down > .6 ? 7 : 4))); if (p.fallA !== undefined) p.P.g.rotation.y = p.fallA;   // rückwärts hingefallen (weg vom Schläger), dann aufstehen
       animHuman(p.P, p.ph, 0, false, p.down > .6); continue; }
     const flieht = p.flieh > 0; if (flieht) { p.flieh -= dt; if (!p.fliehDir) { roadPos(p.rd, p.s, _ep); p.dir = _ep.tx * (p.x - px) + _ep.tz * (p.z - pz) >= 0 ? 1 : -1; p.fliehDir = true; } }   // nach einem Schlag: davonrennen
     const rd = p.rd; if (!roadSets.has(rd.set)) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
     if (p.quer) { const q = p.quer, step = 1.35 * dt * q.v; p.off += step; if ((q.v > 0 && p.off >= q.ziel) || (q.v < 0 && p.off <= q.ziel)) { p.off = q.ziel; pedQuerEnde(p); if (Math.random() < .5) p.dir = -p.dir; } }   // über den Streifen
+    else if (p.warte) { const J = p.warte.J; if (flieht || !roadSets.has(rd.set)) p.warte = null; else if (ampelRotRest(J) > (rd.w + 2.2) / 1.35 + .5) { p.quer = { z: p.warte, ziel: -p.off, v: p.off > 0 ? -1 : 1 }; p.warte.quer++; p.warte = null; } }   // an der Fussgängerampel: bei Rot für die Autos hinüber
     else { const s0 = p.s; p.s += (flieht ? 4.3 : p.sp) * p.dir * dt;
+      if (rd.fussampel && rd.cls < 6 && !flieht) for (const f of rd.fussampel) { if ((s0 - f.s) * (p.s - f.s) > 0 || Math.random() > .6) continue; p.s = f.s; p.warte = f; break; }
       if (rd.zebra && rd.cls < 6 && !flieht) for (const z of rd.zebra) { if ((s0 - z.s) * (p.s - z.s) > 0 || Math.random() > .6) continue;   // am Streifen: oft hinüber, wenn kein Auto nahe ist
         let frei = true; for (const t of traffic) if (t.live && t.rd === rd) { const d = t.dir > 0 ? z.s - t.s : t.s - z.s; if (d > -2 && d < 22 + t.sp) { frei = false; break; } }
         if (frei) { p.s = z.s; p.quer = { z, ziel: -p.off, v: p.off > 0 ? -1 : 1 }; z.quer++; break; } } }
@@ -375,7 +377,7 @@ function updPeds(dt, px, pz, pv) {
     roadPos(p.rd, p.s, _ep); p.x = _ep.x - _ep.tz * p.off; p.z = _ep.z + _ep.tx * p.off; p.y = ground(p.x, p.z, p.y + 1);
     const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
     if (pv) { const dx = p.x - pv.x, dz = p.z - pv.z, d = Math.hypot(dx, dz), sp = Math.hypot(pv.vx, pv.vz); if (d < pv.t.rad + .5 && sp > 3 && Math.abs(pv.y - p.y) < 2.5) { p.down = 3.2; toast(SAY[Math.random() * SAY.length | 0]); bump(); } }
-    p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : 4.6 * p.sp); animHuman(p.P, p.ph, 1, flieht, false);
+    const steht = !!p.warte; p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : steht ? 0 : 4.6 * p.sp); animHuman(p.P, p.ph, steht ? 0 : 1, flieht, false);
     p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, p.quer ? Math.atan2(-_ep.tz * p.quer.v, _ep.tx * p.quer.v) : Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
   }
 }

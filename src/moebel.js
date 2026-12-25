@@ -105,7 +105,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
       for (const s of ST) { const lang = s.rd.cum[s.rd.n - 1], o = s.rd.w / 2 + .5;
         for (const vor of [1, -1]) { const sv = s.s - vor * zur; if (sv < 1 || sv > lang - 1 || (vor > 0 ? s.s : lang - s.s) < zur + 3) continue;
           const dx = s.tx * vor, dz = s.tz * vor, bx = s.x - dx * zur, bz = s.z - dz * zur; let [px, pz] = moebRand(bx - dz * o, bz + dx * o, 5, .5); const a = Math.atan2(-dx, -dz), key = Math.round(px / 4) + ',' + Math.round(pz / 4) + ',' + Math.round(a * 2);
-          if (AMP.has(key)) continue; AMP.add(key); const e = ['ampel', px, H(px, pz), pz, a, 1]; I.push(e); J.zu.push({ e, rd: s.rd, sv, vor, dx, dz, bx, bz, w: s.rd.w }); } } continue; }
+          if (AMP.has(key)) continue; AMP.add(key); const e = ['ampel', px, H(px, pz), pz, a, 1]; I.push(e); J.zu.push({ e, rd: s.rd, sv, vor, dx, dz, bx, bz, w: s.rd.w, sn: s.s }); } } continue; }
     if (t === 27) { const s = nearRoad(x, z, 6, 6, true); if (!s || s.d > 2.5 || s.rd.w < 5) continue; const a = Math.atan2(s.tx, s.tz), y = H(s.x, s.z) + .01;   // Verkehrsinsel auf der Achse, Signale an den Enden zum Verkehr
       I.push(['insel', s.x, y, s.z, a, 1]);
       if (v) { const h = (v - 1) * Math.PI / 180, dx = Math.sin(h), dz = Math.cos(h), q = s.tx * dx + s.tz * dz >= 0 ? -1 : 1; I.push(['umfahren', s.x + s.tx * 2.6 * q, y + .36, s.z + s.tz * 2.6 * q, a + (q > 0 ? 0 : Math.PI), 1]); }

@@ -1230,6 +1230,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Tennis auf den Plätzen (25.12.2026)
+
+- **Grundlage:** genähert, nicht nach Daten. Die Plätze stammen aus OpenStreetMap (`leisure=pitch` mit `sport=tennis`); die Netze liegen wie in `src/freizeit.js` im Raster je 18 × 36 m.
+- **Wann und wo** (`src/tennis.js`):
+  - Von 8 bis 21 Uhr spielen bis 120 m von der Figur (Handy 80 m) auf bis zu 2 Plätzen (Handy 1, nicht im Sparbetrieb) je zwei Spieler ein Einzel.
+  - Es ist jeder zweite Platz belegt (fester Zufall je Platz), die nächsten zuerst.
+- **Spiel:**
+  - Der Ball fliegt im Bogen übers Netz (1,1 bis 1,6 s, bis 1,6 m über der Verbindungslinie) in die gegnerische Platzhälfte. Der Rückspieler läuft seitlich zum Treffpunkt und schlägt mit dem rechten Arm.
+  - Nach 3 bis 12 Schlägen geht ein Ball ins Netz. Nach 2 bis 3,5 s Pause schlägt abwechselnd ein Spieler von der Grundlinie auf.
+  - Kleidung weiss oder hell, der Ball gelb (leicht leuchtend, damit er sichtbar bleibt).
+- **Prüfung:** Tennisplätze bei Beromünster (24 × 11 m): ein Platz belegt, der Ball ist nach 4 Schlägen in der Luft, Bild geprüft. 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_tennis.json`):
+  - Desktop: 2/2 Ziele, 1,4 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,99 m, 9/9 Wände, 9,3 Bilder/s.
+  - 0 Fehler.
+- **Fehler vor dem Commit gefunden:** Der erste Name `TN` war in `src/b_world.js` schon vergeben (Gitterteilung der Geländekacheln); die Syntaxprüfung meldete das, umbenannt in `TNS`.
+- **Grenzen:** Kein Doppel, kein Schläger in der Hand, keine Punktezählung.
+
 ## Livegang 133 (25.12.2026)
 
 - **Stand:** Commit a4b886e (Fussball) auf allen vier Zweigen.

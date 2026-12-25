@@ -34,6 +34,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
+| Helle Sterne (Lage, Helligkeit, Farbindex) | HYG Database v4.1 (astronexus), `hygdata_v41.csv` von `raw.githubusercontent.com/astronexus/HYG-Database`; Auszug `sterne/sterne.json` (pipeline/sterne.py) | Abruf 25.12.2026 | CC BY-SA 4.0 (Namensnennung, Weitergabe unter gleichen Bedingungen; gilt auch für `sterne/sterne.json`) |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1229,6 +1230,32 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Sternenhimmel und Mond (25.12.2026)
+
+- **Quelle der Sterne:** HYG Database v4.1 (David Nash, astronexus, https://github.com/astronexus/HYG-Database), Lizenz CC BY-SA 4.0.
+  - `pipeline/sterne.py` übernimmt alle 2072 Sterne bis zur Helligkeit 5,2 (Rektaszension, Deklination J2000, Helligkeit, Farbindex B−V) nach `sterne/sterne.json` (46 kB).
+  - Diese Datei steht unter derselben Lizenz (Namensnennung, Weitergabe unter gleichen Bedingungen).
+- **Stellung** (`src/himmel.js`):
+  - Gerechnet für den Ort der Figur (Breite und Länge) und die Sternzeit des heutigen Datums (Uhr des Geräts) zur Spieluhrzeit in Schweizer Zeit (MEZ, Sommerzeit April bis Oktober genähert).
+  - Der Himmel steht also so, wie er heute zu dieser Stunde über der Schweiz steht.
+  - Farbe nach dem Farbindex (blauweiss bis orange, genähert), Grösse in drei Helligkeitsstufen.
+  - Sichtbar ab der Dämmerung, unter dem Horizont ausgeblendet und nahe am Horizont schwächer. Berge und Wolken verdecken die Sterne.
+- **Mond:**
+  - Lage und Phase nach einer vereinfachten Bahnrechnung: Bahnelemente nach P. Schlyter, ohne Störungen, Fehler bis etwa 1°. Dazu die Sonnenlänge für die Phase.
+  - Die beleuchtete Seite ist zur Sonne gedreht.
+  - Dargestellt 2,5-mal so gross wie die wahren 0,52°, sonst wäre er nur 5 Bildpunkte gross. Nachts mit schwachem Hof, am Tag blass.
+- **Grenzen:**
+  - Die Sonne des Spiels folgt weiter der vereinfachten Tagesbahn aus `src/e_game.js`, nicht der wahren Sonnenbahn des Datums.
+  - Keine Planeten, keine Milchstrasse, kein Mondlicht auf der Landschaft.
+- **Prüfung:**
+  - Bei Beromünster um 23 Uhr steht der Polarstern auf 47,8° Höhe genau im Norden; die Breite dort ist 47,2°, und der Polarstern steht 0,7° neben dem Pol.
+  - Mond am 25.12.2026 um 23 Uhr: zu 95 % beleuchtet, auf 44° Höhe im Ostsüdosten. Das passt zum Vollmond vom 24. Dezember 2026.
+  - Bilder geprüft. 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_himmel.json`):
+  - Desktop: 2/2 Ziele, 1,89 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,3 m, 9/9 Wände, 9,6 Bilder/s.
+  - 0 Fehler.
 
 ## Livegang 134 (25.12.2026)
 

@@ -1230,6 +1230,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fahrende Seilbahnen (25.12.2026)
+
+- **Grundlage:** Seilbahnen aus OpenStreetMap (`leitung/*.json`, `pipeline/leitungen.py`) mit den Aufhängepunkten und dem Durchhang der Seile aus `src/leitung.js`. Bisher standen die Fahrzeuge still in den Seilfeldern; jetzt fahren sie (`src/seilfahrt.js`).
+- **Umlaufbahnen** (Gondel- und Sesselbahnen):
+  - Sie fahren im Kreis: auf dem einen Seil von der ersten zur letzten Station, auf dem anderen zurück; an den Stationen wird gewendet.
+  - Abstand der Fahrzeuge aus OSM (Förderleistung und Plätze), sonst genähert (Gondeln 45 m, Sessel 14 m). Die Grösse richtet sich wie bisher nach der Platzzahl.
+- **Pendelbahnen:** zwei Kabinen, immer gegenüber, mit Anfahren und Bremsen und 60 s Halt in den Stationen.
+- **Tempo** (genähert): Gondelbahn 6 m/s, Sesselbahn ab 4 Plätzen 5 m/s (kuppelbar), sonst 2,3 m/s, Pendelbahn 8 m/s.
+- **Betrieb** 8.30 bis 17 Uhr, sonst stehen die Fahrzeuge still.
+- **Menge:** bis 1600 m von der Figur (Handy 900 m), höchstens 600 Fahrzeuge je Art (Handy 250). 3 Draw-Calls (Gondeln, Sessel, Kabinen); die Gondelfarbe ist je Bahn fest (rot, weiss oder blau).
+- **Prüfung:**
+  - Trübsee: 13 Bahnen mit 110 Gondeln, 517 Sesseln und 3 Pendelbahnkabinen. Die Fahrzeuge bewegen sich; ausserhalb der Betriebszeit stehen sie still.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_seilfahrt.json`):
+  - Desktop: 2/2 Ziele, 1,64 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,0 m, 9/9 Wände, 10,7 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:**
+  - In den Stationen fahren die Fahrzeuge nicht langsamer, und gekuppelte Fahrzeuge werden nicht abgestellt.
+  - Kein Klang.
+
 ## Livegang 129 (25.12.2026)
 
 - **Stand:** Commit 0f45701 (Gartenwirtschaften und Terrassen) auf allen vier Zweigen.

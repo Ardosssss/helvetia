@@ -2,7 +2,7 @@
    Hochspannung: Gittermasten (vier Eckstiele, Kreuzverbände) oder Vollwandmasten, Traversen nach Bauart (Tonnen-, Donau-, Einebenen-, Vierebenenmast; je Leitung
    aus OSM, sonst Tonnenmast), Leiterseile und Erdseil; kleinere Leitungen: Holz-, Beton- oder Stahlmasten (ohne Angabe Holz) mit drei Leitern.
    Unterwerke (power=substation ab 400 m²): Portalreihen, Sammelschienen und Transformatoren, genähert (OSM kennt nur die Fläche).
-   Seilbahnen: Stützen mit Querjoch, zwei Seile; Gondeln, Sessel bzw. die zwei Kabinen einer Pendelbahn genähert. Stationen sind meist Gebäude in swissBUILDINGS3D.
+   Seilbahnen: Stützen mit Querjoch, zwei Seile; die Gondeln, Sessel bzw. die zwei Kabinen einer Pendelbahn fahren (src/seilfahrt.js). Stationen sind meist Gebäude in swissBUILDINGS3D.
    Masthöhe aus OSM (height), sonst übliche Werte nach Spannung bzw. Art; Durchhang genähert (Hochspannung 3 % der Spannweite). Keine Kollision.
    Gebaut je 400-m-Feld: Hochspannung und Seilbahnen bis LEIT_SICHT, kleine Leitungen nur nahe der Figur. */
 const LEIT_SICHT = coarse ? 900 : 1600, LEIT_NAH = coarse ? 250 : 420, LEIT_F = 400;
@@ -104,22 +104,7 @@ function leitZelle(c, px, pz) { const TP = [], TC = [], D = [], ms = [], ox = c.
     const sag = L.art === 1 ? Math.min(18, sp * .03) : L.art === 2 ? Math.min(1.5, sp * .02) : L.art === 32 ? Math.min(60, sp * .05) : Math.min(8, sp * .015), m = sp < 60 ? 4 : 10;
     const auf = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 4 * sag * u * (1 - u), a[2] + (b[2] - a[2]) * u];
     for (let k = 0; k < Math.min(A.length, B.length); k++) for (let j = 0; j < m; j++) { const p0 = auf(A[k], B[k], j / m), p1 = auf(A[k], B[k], (j + 1) / m); D.push(p0[0] - ox, p0[1], p0[2] - oz, p1[0] - ox, p1[1], p1[2] - oz); }
-    if (L.art >= 4 && L.art !== 16 && A.length === 2) {                               // Gondeln, Sessel, Pendelbahnkabinen (genähert)
-      const pl = L.kv, ab = L.art === 32 ? 0 : L.ba > 0 ? L.ba : L.art === 4 ? 45 : 14;                                          // Plätze und Abstand aus OSM (pipeline/leitungen.py), sonst genähert
-      const gr = L.art === 32 ? (pl ? [clamp(2.4 + pl * .012, 2.6, 4.2), 3.2, clamp(2 + pl * .06, 3, 11)] : [3.2, 3.4, 5.5]) : L.art === 4 ? (pl ? [clamp(1.1 + pl * .12, 1.4, 3.2), clamp(1.8 + pl * .03, 1.9, 2.5), clamp(1 + pl * .11, 1.3, 3.4)] : [1.9, 2.1, 1.9]) : [pl ? pl * .55 + .3 : 1.9, .5, .7];
-      const tief = L.art === 32 ? 4.2 : L.art === 4 ? 3 : 2.3;
-      const posn = L.art === 32 ? (i === Math.floor((L.n - 2) / 2) ? [[0, .35], [1, .65]] : []) : []; if (L.art !== 32) for (let s = ab / 2; s < sp; s += ab) { posn.push([0, s / sp]); if (s + ab / 2 < sp) posn.push([1, (s + ab / 2) / sp]); }
-      for (const [k, u] of posn) { const p = auf(A[k], B[k], u), dx = B[k][0] - A[k][0], dz = B[k][2] - A[k][2], dl = Math.hypot(dx, dz) || 1, fx = dx / dl, fz = dz / dl, gx = -fz, gz = fx, col = L.art === 8 ? LIFT : GONDEL[(i + Math.round(u * 7)) % 3];
-        D.push(p[0] - ox, p[1], p[2] - oz, p[0] - ox, p[1] - tief + gr[1] / 2, p[2] - oz);                                                                       // Gehänge
-        const cy = p[1] - tief, hw = gr[0] / 2, hd = gr[2] / 2, hh = gr[1] / 2, V = (a, b, cyy) => [p[0] + gx * a + fx * b, cyy, p[2] + gz * a + fz * b];
-        const kiste = (y0, y1, c, oben, unten) => { if (oben) quad(V(-hw, -hd, y1), V(hw, -hd, y1), V(hw, hd, y1), V(-hw, hd, y1), oben); if (unten) quad(V(-hw, -hd, y0), V(hw, -hd, y0), V(hw, hd, y0), V(-hw, hd, y0), unten);
-          for (const [a0, b0, a1, b1] of [[-hw, -hd, hw, -hd], [hw, -hd, hw, hd], [hw, hd, -hw, hd], [-hw, hd, -hw, -hd]]) quad(V(a0, b0, y0), V(a1, b1, y0), V(a1, b1, y1), V(a0, b0, y1), c); };
-        if (L.art === 8) { const sy = cy - hh;                                                                                       // Sessel: Sitz, Rückenlehne, Bügel
-          kiste(sy, sy + .1, LIFT, LIFT, LIFT);
-          quad(V(-hw, -hd, sy + .1), V(hw, -hd, sy + .1), V(hw, -hd + .12, sy + .75), V(-hw, -hd + .12, sy + .75), SITZ); quad(V(hw, -hd, sy + .1), V(-hw, -hd, sy + .1), V(-hw, -hd + .12, sy + .75), V(hw, -hd + .12, sy + .75), SITZ);
-          D.push(...V(-hw, hd, sy + .55).map((q, k) => q - (k === 0 ? ox : k === 2 ? oz : 0)), ...V(hw, hd, sy + .55).map((q, k) => q - (k === 0 ? ox : k === 2 ? oz : 0))); }
-        else { const yb = cy - hh, yw = cy - hh + gr[1] * .45, yo = cy + hh * .8;                                                     // Kabine: Wagenkasten, Fensterband, Dach
-          kiste(yb, yw, col, null, col); kiste(yw, yo, GLAS, null, null); kiste(yo, cy + hh, col, DACH, null); } } } }
+    }                                                                                 // Gondeln, Sessel und Pendelbahnkabinen fahren: src/seilfahrt.js
   if (TP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(TP, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(TC, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, leitStahlMat); m.position.set(ox, 0, oz); ms.push(m); }
   if (D.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(D, 3)); const m = new THREE.LineSegments(g, leitSeilMat); m.position.set(ox, 0, oz); m.frustumCulled = false; ms.push(m); }

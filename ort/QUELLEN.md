@@ -1231,6 +1231,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Planeten am Himmel (25.12.2026)
+
+- **Was** (`src/himmel.js`): Merkur, Venus, Mars, Jupiter und Saturn als helle Punkte in eigener Farbe und Grösse (Venus am grössten), wie die Sterne gestellt nach Ort und Sternzeit des heutigen Datums zur Spieluhrzeit.
+- **Rechnung:**
+  - Bahnelemente nach P. Schlyter («How to compute planetary positions»), heliozentrisch, mit der Sonnenbahn geozentrisch umgerechnet, dann ekliptikal → äquatorial. Lage alle 20 Bilder neu.
+  - Geprüft in einem Node-Skript an sieben bekannten Ereignissen: Oppositionen von Jupiter (10.1.2026, 3.11.2023), Saturn (4.10.2026, 27.8.2023) und Mars (19.2.2027, 8.12.2022) sowie die untere Konjunktion der Venus (24.10.2026). Die gerechnete Elongation weicht überall weniger als 0,6° ab.
+- **Prüfung im Spiel** am 25.12.2026 bei Beromünster:
+  - Um 23 Uhr stehen Jupiter (19° hoch, Osten) und Mars (9°, Osten) und Saturn (18°, Westsüdwesten) am Himmel; Venus und Merkur sind unter dem Horizont.
+  - Um 6 Uhr steht Venus als Morgenstern 15° hoch im Südosten, Mars 52° hoch im Süden.
+  - Bild Richtung Osten geprüft (Mond, Jupiter, Mars). 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_planeten.json`):
+  - Desktop: 2/2 Ziele, 1,66 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,85 m, 9/9 Wände, 9,4 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:** Helligkeit fest je Planet (nicht nach Abstand und Phase); keine Monde und Ringe; ohne Störungen der Bahnen.
+
 ## Livegang 137 (25.12.2026)
 
 - **Stand:** Commit aec304e (Klang der Ballkontakte und Seilbahnstützen, Ereignislisten begrenzt) auf allen vier Zweigen.

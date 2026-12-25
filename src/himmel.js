@@ -2,7 +2,7 @@
    Sterne: die 2072 Sterne bis zur Helligkeit 5,2 aus dem HYG-Katalog v4.1 (sterne/sterne.json, pipeline/sterne.py; CC BY-SA 4.0), Farbe nach dem Farbindex B−V.
    Stellung nach Ort der Figur (geografische Breite und Länge) und Sternzeit für das heutige Datum (Uhr des Geräts) zur Spieluhrzeit (MEZ, Sommerzeit April bis Oktober),
    also so, wie der Himmel heute über der Schweiz zu dieser Stunde steht. Sichtbar in der Dämmerung und nachts, unter dem Horizont ausgeblendet, nahe am Horizont schwächer;
-   Berge und Wolken verdecken sie. Mond: Lage und Phase nach einer vereinfachten Bahnrechnung (Elemente nach P. Schlyter, ohne Störungen; Fehler bis etwa 1°),
+   Berge und Wolken verdecken sie. Planeten Merkur, Venus, Mars, Jupiter und Saturn nach den Bahnelementen von P. Schlyter (geprüft an 7 Oppositionen und Konjunktionen, unter 1°). Mond: Lage und Phase nach einer vereinfachten Bahnrechnung (Elemente nach P. Schlyter, ohne Störungen; Fehler bis etwa 1°),
    2,5-mal so gross wie die wahren 0,52° (sonst nur wenige Bildpunkte), mit schwachem Hof, die beleuchtete Seite zur Sonne gedreht; am Tag blass. Die Sonne des Spiels folgt weiter der vereinfachten Tagesbahn (src/e_game.js). */
 const HM = { S: null, laden: false, P: null, mond: null, nT: 0, phase: -1 };
 const HM_R = 400000, _hmV = new THREE.Vector3(), _hmW = new THREE.Vector3(), _hmM = new THREE.Matrix4();
@@ -32,6 +32,21 @@ function hmMond(jd) { const d = jd - 2451543.5, N = hmRad(125.1228 - .0529538083
   const Es = Ms + es * Math.sin(Ms) * (1 + es * Math.cos(Ms)), ls = Math.atan2(Math.sqrt(1 - es * es) * Math.sin(Es), Math.cos(Es) - es) + ws, ecl = hmRad(23.4393 - 3.563e-7 * d);
   const aeq = (lo, la) => { const xe = Math.cos(la) * Math.cos(lo), ye = Math.cos(la) * Math.sin(lo) * Math.cos(ecl) - Math.sin(la) * Math.sin(ecl), ze = Math.cos(la) * Math.sin(lo) * Math.sin(ecl) + Math.sin(la) * Math.cos(ecl); return [hmNorm(Math.atan2(ye, xe) * 180 / Math.PI), Math.atan2(ze, Math.hypot(xe, ye)) * 180 / Math.PI]; };
   const el = Math.acos(clamp(Math.cos(lat) * Math.cos(lon - ls), -1, 1)); return { mond: aeq(lon, lat), sonne: aeq(ls, 0), k: (1 - Math.cos(el)) / 2, zu: hmNorm((lon - ls) * 180 / Math.PI) < 180 }; }   // k: beleuchteter Anteil, zu: zunehmend
+// Planeten: Bahnelemente nach P. Schlyter (geprüft an 7 Oppositionen und Konjunktionen 2022–2027, Abweichung unter 1°); [Name, Farbe, Grösse in Bildpunkten], Elemente je [Wert, je Tag]: N, i, w, a, e, M
+const HM_PL = [['merkur', '#d9cfc0', 3, [[48.3313, 3.24587e-5], [7.0047, 5e-8], [29.1241, 1.01444e-5], [.387098, 0], [.205635, 5.59e-10], [168.6562, 4.0923344368]]],
+  ['venus', '#fff6e0', 7, [[76.6799, 2.4659e-5], [3.3946, 2.75e-8], [54.891, 1.38374e-5], [.72333, 0], [.006773, -1.302e-9], [48.0052, 1.6021302244]]],
+  ['mars', '#ffb08a', 4, [[49.5574, 2.11081e-5], [1.8497, -1.78e-8], [286.5016, 2.92961e-5], [1.523688, 0], [.093405, 2.516e-9], [18.6021, .5240207766]]],
+  ['jupiter', '#fff0d8', 6, [[100.4542, 2.76854e-5], [1.303, -1.557e-7], [273.8777, 1.64505e-5], [5.20256, 0], [.048498, 4.469e-9], [19.895, .0830853001]]],
+  ['saturn', '#f4e2b0', 4.5, [[113.6634, 2.3898e-5], [2.4886, -1.081e-7], [339.3939, 2.97661e-5], [9.55475, 0], [.055546, -9.499e-9], [316.967, .0334442282]]]];
+function hmPlanet(el, d) { const [Nk, ik, wk, a, ek, Mk] = el.map(([v, k]) => v + k * d), Nn = hmRad(Nk), i = hmRad(ik), w = hmRad(wk), e = ek, M = hmRad(hmNorm(Mk));
+  let E = M + e * Math.sin(M) * (1 + e * Math.cos(M)); for (let k = 0; k < 5; k++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const xv = a * (Math.cos(E) - e), yv = a * Math.sqrt(1 - e * e) * Math.sin(E), v = Math.atan2(yv, xv), r = Math.hypot(xv, yv);
+  const ws = hmRad(282.9404 + 4.70935e-5 * d), es = .016709, Ms = hmRad(hmNorm(356.047 + .9856002585 * d)), Es = Ms + es * Math.sin(Ms) * (1 + es * Math.cos(Ms)), xs = Math.cos(Es) - es, ys = Math.sqrt(1 - es * es) * Math.sin(Es), ls = Math.atan2(ys, xs) + ws, rs = Math.hypot(xs, ys);
+  const xg = r * (Math.cos(Nn) * Math.cos(v + w) - Math.sin(Nn) * Math.sin(v + w) * Math.cos(i)) + rs * Math.cos(ls), yg = r * (Math.sin(Nn) * Math.cos(v + w) + Math.cos(Nn) * Math.sin(v + w) * Math.cos(i)) + rs * Math.sin(ls), zg = r * Math.sin(v + w) * Math.sin(i);   // geozentrisch, ekliptikal
+  const ecl = hmRad(23.4393 - 3.563e-7 * d), xe = xg, ye = yg * Math.cos(ecl) - zg * Math.sin(ecl), ze = yg * Math.sin(ecl) + zg * Math.cos(ecl); return [hmNorm(Math.atan2(ye, xe) * 180 / Math.PI), Math.atan2(ze, Math.hypot(xe, ye)) * 180 / Math.PI]; }
+function hmPlanetenBauen() { HM.PL = HM_PL.map(([n, f, gr]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(3), 3));
+    const m = new THREE.Points(g, new THREE.PointsMaterial({ size: gr, sizeAttenuation: false, map: SCH_SCHEIN[0].map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+    m.frustumCulled = false; m.renderOrder = 1; bgScene.add(m); return { m, g, c: new THREE.Color(f), rd: null }; }); }
 function hmMondBild(k) { const c = HM.mondTex.image, g = c.getContext('2d'), r = 60; g.clearRect(0, 0, 128, 128); g.save(); g.translate(64, 64);
   g.fillStyle = '#e9e6dc'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); const x = r * (1 - 2 * k); g.ellipse(0, 0, Math.abs(x), r, 0, Math.PI / 2, -Math.PI / 2, x > 0); g.fill();   // beleuchteter Teil rechts (zur Sonne), Terminator als Ellipse
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150,150,145,.35)'; for (const [px, py, pr] of [[-18, -14, 12], [10, -22, 9], [16, 10, 14], [-8, 18, 10], [-28, 6, 7]]) { g.beginPath(); g.arc(px, py, pr, 0, TAU); g.fill(); }   // Maria, genähert
@@ -45,6 +60,9 @@ function updHimmel(px, pz) { if (!started) return; if (!HM.laden) hmLaden(); if 
   for (const o of HM.P) { o.m.matrix.copy(_hmM); o.m.matrixWorldNeedsUpdate = true; o.m.visible = nacht > .01; o.m.material.opacity = nacht;
     if (farben && o.m.visible) { const c = o.g.attributes.color.array, q = o.eq; for (let i = 0; i < c.length; i += 3) { const up = X.y * q[i] + Y.y * q[i + 1] + Z.y * q[i + 2], f = sstep(-.01, .18, up) * (.35 + .65 * sstep(0, .5, up));   // Höhe über dem Horizont
         c[i] = o.basis[i] * f; c[i + 1] = o.basis[i + 1] * f; c[i + 2] = o.basis[i + 2] * f; } o.g.attributes.color.needsUpdate = true; } }
+  if (!HM.PL) hmPlanetenBauen(); if (farben || !HM.PL[0].rd) HM.PL.forEach((o, k) => { o.rd = hmPlanet(HM_PL[k][3], jd - 2451543.5); });                           // Planeten: Lage alle 20 Bilder neu
+  HM.PL.forEach(o => { hmRichtung(o.rd[0], o.rd[1], lst, phi, _hmW); const f = sstep(-.01, .12, _hmW.y) * nacht, p = o.g.attributes.position.array, c = o.g.attributes.color.array;
+    p[0] = cam.x + _hmW.x * HM_R * .97; p[1] = cam.y + _hmW.y * HM_R * .97; p[2] = cam.z + _hmW.z * HM_R * .97; c[0] = o.c.r * f; c[1] = o.c.g * f; c[2] = o.c.b * f; o.g.attributes.position.needsUpdate = o.g.attributes.color.needsUpdate = true; o.m.visible = f > .01; });
   const M = hmMond(jd); hmRichtung(M.mond[0], M.mond[1], lst, phi, _hmV); const up = _hmV.y; HM.mond.position.copy(cam).addScaledVector(_hmV, HM_R * .95); HM.mond.visible = up > -.02;
   HM.mond.material.opacity = clamp(.35 + .65 * nacht, 0, 1) * sstep(-.02, .06, up); if (Math.abs(M.k - HM.phase) > .01) { HM.phase = M.k; hmMondBild(M.k); }
   HM.hof.position.copy(HM.mond.position); HM.hof.visible = HM.mond.visible; HM.hof.material.opacity = .22 * nacht * M.k * sstep(-.02, .06, up);   // Hof nur nachts, nach Phase

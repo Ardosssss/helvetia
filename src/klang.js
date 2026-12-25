@@ -288,13 +288,13 @@ function klSaenger(U, Z, dt) {
 function klHerden(U, Z, dt) {                           // Kuhglocken der sichtbaren Herden (src/kuehe.js): grasende Kühe läuten oft, stehende selten, gehende im Schritt
   const t = ac.currentTime;
   if (KL.buf.kuhG && KL.buf.kuhT) for (const h of KH.H) if (h.mx !== undefined && Math.hypot(h.mx - KL.lx, h.mz - KL.lz) < 650 && !KL.herden.some(q => q.h === h))
-    KL.herden.push({ h, k: klKette(h.mx, h.mz, 1, 22), kuehe: h.K.map(kuh => { const tr = Math.random() < .3; return { kuh, tr, f: tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4), v: klRnd(.5, 1), next: t + klRnd(.2, 4), schritt: klRnd(.55, .75) }; }) });
+    KL.herden.push({ h, k: klKette(h.mx, h.mz, 1, 22), kuehe: h.K.map(kuh => { const tr = Math.random() < .3; const sf = h.art === 'schaf' ? 1.9 : 1; return { kuh, tr, f: (tr ? klRnd(.72, 1.35) : klRnd(.75, 1.4)) * sf, v: klRnd(.5, 1) / sf, next: t + klRnd(.2, 4), schritt: klRnd(.55, .75) / sf }; }) });   // Schafe: kleinere, hellere Glocken
   for (let j = KL.herden.length - 1; j >= 0; j--) { const H0 = KL.herden[j];
     if (!KH.H.includes(H0.h) || Math.hypot(H0.h.mx - KL.lx, H0.h.mz - KL.lz) > 650) { klWeg(H0.k); KL.herden.splice(j, 1); continue; }
     H0.k.x = H0.h.mx; H0.k.z = H0.h.mz; klPos(H0.k);
     for (const c of H0.kuehe) { if (t < c.next - .1) continue; const s = Math.max(t + .05, c.next), buf = c.tr ? KL.buf.kuhT : KL.buf.kuhG, schlag = (u, v) => { const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = buf; q.playbackRate.value = c.f * klRnd(.985, 1.015); g.gain.value = v * c.v; q.connect(g); g.connect(H0.k.inp); q.start(u); };
       if (c.kuh.zust === 'geh') { schlag(s, klRnd(.6, 1)); if (Math.random() < .5) schlag(s + klRnd(.12, .2), klRnd(.3, .6)); c.next = s + c.schritt * klRnd(.92, 1.08); }
-      else { const g = c.kuh.gras; schlag(s, klRnd(g ? .3 : .2, g ? .9 : .6)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(g ? 1 : 3, g ? 5 : 10); } } }
+      else { const g = c.kuh.gras; schlag(s, klRnd(g ? .3 : .2, g ? .9 : .6)); if (Math.random() < .3) schlag(s + klRnd(.15, .35), klRnd(.2, .5)); c.next = s + klRnd(g ? 1 : 3, g ? 5 : 10) * (H0.h.art === 'schaf' ? .7 : 1); } } }
 }
 
 /* ---------- Kirchenglocken: Stundenschlag zur vollen Spielstunde; Morgen-, Mittags- und Abendläuten mit dem ganzen Geläut */

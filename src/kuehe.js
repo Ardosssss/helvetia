@@ -3,9 +3,17 @@
    abseits von Strassen, Gebäuden, Bäumen und Wasser, nicht steiler als etwa 30 Grad, unter 2300 m. Rassen nach Landesteil genähert: im Westen mehr Fleckvieh
    (rotbraun mit weissem Kopf und weissen Beinen), sonst mehr Braunvieh (graubraun), dazu Holstein (schwarz mit weissem Bauch und weissen Beinen).
    Die Kühe grasen (Kopf unten), stehen oder gehen langsam ein paar Meter; jede trägt eine Glocke. Die Glocken (src/klang.js klHerden) folgen den sichtbaren Herden.
-   Darstellung: je Fell und Haltung ein InstancedMesh (6 Draw-Calls für alle Kühe). Keine Kollision mit der Figur. */
-const KH = { H: [], t: 0, nT: 0, M: null }, KH_MAX = coarse ? 3 : 6, KH_R = coarse ? 300 : 450, KH_KMAX = coarse ? 36 : 80, KH_FELL = ['braun', 'fleck', 'holstein'];
-function khModell(fell, gras) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+   Darstellung: je Fell und Haltung ein InstancedMesh (6 Draw-Calls für alle Kühe, 4 für alle Schafe). Keine Kollision mit der Figur. */
+const KH = { H: [], t: 0, nT: 0, M: null }, KH_MAX = coarse ? 3 : 6, KH_R = coarse ? 300 : 450, KH_KMAX = coarse ? 36 : 80, KH_SMAX = coarse ? 40 : 100, KH_FELL = ['braun', 'fleck', 'holstein', 'schaf', 'schafbraun'];
+/* Schafe (gleiche Logik): Herden von 8 bis 24 Tieren, bis 2700 m und bis etwa 40 Grad steil; über 1800 m 60 % der Herden, ab 1200 m 25 %, darunter 8 %. Weisses Alpenschaf (75 %) und
+   schwarzbraunes Bergschaf (25 %), genähert; kleinere, hellere Glocken. */
+function khSchaf(fell, gras) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), weiss = fell === 'schaf', WOLLE = weiss ? '#e7e2d6' : '#4b3b30', KOPF = weiss ? '#ddd6c8' : '#2f241e', BEIN = weiss ? '#cfc8ba' : '#2a201b';
+  B(-.21, .21, .38, .82, -.5, .45, WOLLE); B(-.17, .17, .8, .88, -.42, .38, WOLLE); for (const sx of [-.12, .12]) for (const z of [-.38, .33]) { B(sx - .04, sx + .04, .02, .42, z - .04, z + .04, BEIN); B(sx - .045, sx + .045, 0, .04, z - .045, z + .045, '#2a2420'); }   // Wollkörper, Beine
+  B(-.05, .05, .55, .72, -.56, -.5, WOLLE);                                                                                                               // Schwanz
+  if (!gras) { B(-.1, .1, .62, .86, .42, .72, KOPF); B(-.07, .07, .62, .72, .72, .8, '#2a2420'); for (const q of [-1, 1]) B(q * .1, q * .2, .78, .82, .5, .58, KOPF); B(-.04, .04, .5, .6, .4, .48, '#b8902e'); }   // Kopf, Maul, Ohren, Glocke
+  else { B(-.1, .1, .05, .32, .48, .72, KOPF); B(-.07, .07, .01, .08, .5, .7, '#2a2420'); for (const q of [-1, 1]) B(q * .1, q * .2, .26, .3, .52, .6, KOPF); B(-.04, .04, .3, .4, .44, .52, '#b8902e'); }
+  return K.geo(); }
+function khModell(fell, gras) { if (fell.startsWith('schaf')) return khSchaf(fell, gras); const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
   const F = { braun: ['#77675a', '#77675a', '#77675a', '#6a5b50'], fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2'], holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f'] }[fell], [RUMPF, BAUCH, BEIN, KOPF] = F, KLAUE = '#2a2420';
   B(-.3, .3, .72, 1.32, -.8, .75, RUMPF); if (fell !== 'braun') B(-.305, .305, .72, .88, -.6, .55, BAUCH);                                              // Rumpf, heller Bauch
   for (const sx of [-.19, .19]) for (const z of [-.62, .55]) { B(sx - .07, sx + .07, .08, .5, z - .07, z + .07, BEIN); B(sx - .075, sx + .075, .5, .78, z - .08, z + .08, RUMPF); B(sx - .075, sx + .075, 0, .08, z - .075, z + .075, KLAUE); }   // Beine
@@ -17,24 +25,26 @@ function khModell(fell, gras) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z
     B(-.14, .14, .14, .58, 1.08, 1.38, KOPF); B(-.11, .11, .03, .15, 1.1, 1.36, '#3b302b'); for (const s of [-1, 1]) B(s * .14, s * .27, .5, .56, 1.12, 1.22, KOPF);   // Kopf am Boden
     B(-.07, .07, .4, .54, .98, 1.1, '#b8902e'); }
   return K.geo(); }
-function khInit() { KH.M = []; for (const f of KH_FELL) for (const g of [0, 1]) { const m = new THREE.InstancedMesh(khModell(f, g), ZUG_MAT, KH_KMAX); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); KH.M.push(m); } }
-function khWeide(x, z) { const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
+function khInit() { KH.M = []; for (const f of KH_FELL) for (const g of [0, 1]) { const m = new THREE.InstancedMesh(khModell(f, g), ZUG_MAT, f.startsWith('schaf') ? KH_SMAX : KH_KMAX); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); KH.M.push(m); } }
+function khWeide(x, z, schaf) { const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
   if (!(G >= R * .98 && G >= Bc * 1.06 && L > 52 && L < 200)) return false; if (waterLevel(x, z) > -1e8 || wiDichte(x, z) > 25) return false;
   if (PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 60)) return false; const nr = nearRoad(x, z, 9, 14); if (nr && nr.d < nr.rd.w / 2 + 7) return false;
-  const y = H(x, z); if (y > 2300 || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > .58) return false; return !collide(x, z, 1.4, y + 1); }
+  const y = H(x, z); if (y > (schaf ? 2700 : 2300) || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > (schaf ? .85 : .58)) return false; return !collide(x, z, schaf ? .8 : 1.4, y + 1); }
 function khNeu(px, pz) {
   for (let v = 0; v < 10; v++) { const w = Math.random() * TAU, d = 90 + Math.random() * (KH_R * .9 - 90), x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
-    if (KH.H.some(h => Math.hypot(h.x - x, h.z - z) < 220) || !khWeide(x, z)) continue; let n = 0; for (let k = 0; k < 8; k++) if (khWeide(x + Math.sin(k * TAU / 8) * 25, z + Math.cos(k * TAU / 8) * 25)) n++; if (n < 6) continue;
+    if (KH.H.some(h => Math.hypot(h.x - x, h.z - z) < 220)) continue; const hh = H(x, z), zahl = a => KH.H.filter(h => h.art === a).reduce((s, h) => s + h.K.length, 0);
+    let schaf = Math.random() < (hh > 1800 ? .6 : hh > 1200 ? .25 : .08); if (schaf && zahl('schaf') > KH_SMAX - 25) schaf = false; if (!schaf && zahl('kuh') > KH_KMAX - 14) { if (zahl('schaf') > KH_SMAX - 25) return false; schaf = true; }
+    if (!khWeide(x, z, schaf)) continue; let n = 0; for (let k = 0; k < 8; k++) if (khWeide(x + Math.sin(k * TAU / 8) * 25, z + Math.cos(k * TAU / 8) * 25, schaf)) n++; if (n < 6) continue;
     if (d < 250) { ZUG_W.kg.center.set(x, H(x, z) + 1, z); ZUG_W.kg.radius = 30; const im = ZUG_W.fr.intersectsSphere(ZUG_W.kg); ZUG_W.kg.radius = 1.2; if (im) continue; }   // nicht vor den Augen auftauchen
-    const alp = H(x, z) > 1200, soll = alp ? 6 + Math.random() * 9 | 0 : 3 + Math.random() * 7 | 0, rw = x < -40000 ? .5 : .15, K = [];
+    const alp = hh > 1200, soll = schaf ? 8 + Math.random() * 17 | 0 : alp ? 6 + Math.random() * 9 | 0 : 3 + Math.random() * 7 | 0, rw = x < -40000 ? .5 : .15, K = [], ab = schaf ? 1.5 : 2.6;
     for (let k = 0; k < soll * 3 && K.length < soll; k++) { const r = Math.sqrt(Math.random()) * 26, a = Math.random() * TAU, cx = x + Math.sin(a) * r, cz = z + Math.cos(a) * r;
-      if (!khWeide(cx, cz) || K.some(c => Math.hypot(c.x - cx, c.z - cz) < 2.6)) continue; const q = Math.random();
-      K.push({ x: cx, z: cz, y: H(cx, cz), a: Math.random() * TAU, za: 0, fell: q < rw ? 1 : q < rw + .2 ? 2 : 0, gras: Math.random() < .6, zust: 'gras', t: Math.random() * 20, tx: cx, tz: cz, p: 0, s: .94 + Math.random() * .12, nY: 0 }); }
-    if (K.length < 3) continue; KH.H.push({ x, z, K }); return true; }
+      if (!khWeide(cx, cz, schaf) || K.some(c => Math.hypot(c.x - cx, c.z - cz) < ab)) continue; const q = Math.random();
+      K.push({ x: cx, z: cz, y: H(cx, cz), a: Math.random() * TAU, za: 0, fell: schaf ? (q < .75 ? 3 : 4) : q < rw ? 1 : q < rw + .2 ? 2 : 0, gras: Math.random() < .6, zust: 'gras', t: Math.random() * 20, tx: cx, tz: cz, p: 0, s: .94 + Math.random() * .12, nY: 0 }); }
+    if (K.length < (schaf ? 6 : 3)) continue; KH.H.push({ x, z, K, art: schaf ? 'schaf' : 'kuh' }); return true; }
   return false; }
 const _khM = new THREE.Matrix4(), _khQ = new THREE.Quaternion(), _khE = new THREE.Euler(0, 0, 0, 'YXZ'), _khP = new THREE.Vector3(), _khS = new THREE.Vector3();
 function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t += dt;
-  if (KH.t > KH.nT) { KH.nT = KH.t + 2.5; if (KH.H.length < KH_MAX && KH.H.reduce((s, h) => s + h.K.length, 0) < KH_KMAX - 14) khNeu(px, pz); }
+  if (KH.t > KH.nT) { KH.nT = KH.t + 2.5; if (KH.H.length < KH_MAX) khNeu(px, pz); }
   KH.H = KH.H.filter(h => Math.hypot(h.x - px, h.z - pz) < KH_R + 150);
   const n = KH.M.map(() => 0);
   for (const h of KH.H) { let sx = 0, sz = 0;
@@ -43,13 +53,13 @@ function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t 
         if (q < .55) { c.zust = 'gras'; c.gras = true; c.t = 10 + Math.random() * 30; }
         else if (q < .85) { c.zust = 'steh'; c.gras = false; c.t = 5 + Math.random() * 15; }
         else { const r = Math.sqrt(Math.random()) * 24, a = Math.random() * TAU, tx = h.x + Math.sin(a) * r, tz = h.z + Math.cos(a) * r;
-          if (khWeide(tx, tz)) { c.zust = 'geh'; c.gras = false; c.tx = tx; c.tz = tz; c.t = 25; } else { c.zust = 'steh'; c.t = 4; } } }
+          if (khWeide(tx, tz, h.art === 'schaf')) { c.zust = 'geh'; c.gras = false; c.tx = tx; c.tz = tz; c.t = 25; } else { c.zust = 'steh'; c.t = 4; } } }
       if (c.zust === 'geh') { const dx = c.tx - c.x, dz = c.tz - c.z, d = Math.hypot(dx, dz); c.za = Math.atan2(dx, dz);
-        if (d < .5) { c.zust = 'gras'; c.gras = true; c.t = 10 + Math.random() * 25; } else if (Math.abs(angDiff(c.a, c.za)) < .5) { c.x += dx / d * .6 * dt; c.z += dz / d * .6 * dt; } }
+        if (d < .5) { c.zust = 'gras'; c.gras = true; c.t = 10 + Math.random() * 25; } else if (Math.abs(angDiff(c.a, c.za)) < .5) { const v = h.art === 'schaf' ? .8 : .6; c.x += dx / d * v * dt; c.z += dz / d * v * dt; } }
       else if (c.zust === 'gras' && Math.sin(KH.t * .3 + c.s * 40) > .7) { c.x += Math.sin(c.a) * .06 * dt; c.z += Math.cos(c.a) * .06 * dt; }          // grasend ein paar Schritte weiter
       if (c.zust === 'geh') c.a += clamp(angDiff(c.a, c.za), -.6 * dt, .6 * dt);
       c.nY -= dt; if (c.nY <= 0) { c.nY = .4; c.y = H(c.x, c.z); c.p = Math.atan2(H(c.x - Math.sin(c.a) * .8, c.z - Math.cos(c.a) * .8) - H(c.x + Math.sin(c.a) * .8, c.z + Math.cos(c.a) * .8), 1.6); }   // am Hang geneigt
-      const mi = c.fell * 2 + (c.gras ? 1 : 0), m = KH.M[mi]; if (n[mi] >= KH_KMAX) continue;
+      const mi = c.fell * 2 + (c.gras ? 1 : 0), m = KH.M[mi]; if (n[mi] >= (c.fell >= 3 ? KH_SMAX : KH_KMAX)) continue;
       _khE.set(c.p, c.a, 0); _khQ.setFromEuler(_khE); _khP.set(c.x, c.y, c.z); _khS.setScalar(c.s); _khM.compose(_khP, _khQ, _khS); m.setMatrixAt(n[mi]++, _khM); sx += c.x; sz += c.z; }
     h.mx = sx / h.K.length; h.mz = sz / h.K.length; }
   KH.M.forEach((m, i) => { m.count = n[i]; m.instanceMatrix.needsUpdate = true; }); }

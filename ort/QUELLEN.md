@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schafe auf den Alpweiden (25.12.2026)
+
+- **Neu** (`src/kuehe.js`, gleiche Logik wie die Kühe): Schafherden mit 8 bis 24 Tieren.
+  - **Ort:** Wiese im Luftbild wie bei den Kühen, aber bis 2700 m und bis etwa 40° Hangneigung.
+  - **Anteil an den Herden:** über 1800 m 60 %, ab 1200 m 25 %, darunter 8 %.
+  - **Rassen:** weisses Alpenschaf (75 %) und schwarzbraunes Bergschaf (25 %), genähert. Kleiner als Kühe (0,9 m hoch, mit Kopf 1,3 m lang).
+  - **Verhalten:** grasen, stehen, gehen etwas schneller (0,8 m/s).
+  - **Grenze:** höchstens 100 Schafe (Handy 40), zusätzlich zu den Kühen; 4 weitere Draw-Calls.
+- **Glocken:** kleiner und heller (1,9-fache Tonhöhe, leiser, etwas häufiger) als bei den Kühen.
+- **Prüfung:**
+  - Trübsee (1767 m): 6 Herden, davon 2 Schafherden mit 13 und 23 Tieren (32 weiss, 4 braun) neben 4 Kuhherden.
+  - Engelberg (1363 m): 1 Schafherde mit 10 Tieren neben 3 Kuhherden.
+  - Bild: Schafe am Hang über dem Trübsee. 0 Fehler.
+- **Prüfung** (`pruefung_desktop_schafe.json`, `pruefung_handy_schafe.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,67 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,96 m, 9,5 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 109 (25.12.2026)
+
+- Beide Live-Branches stehen auf 255caa4. Neu: Blinker beim Abbiegen; Rücklichter an der Karosseriekante sichtbar.
+- Geändert ist nur der Spielcode (`src/d_ent.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Sursee:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 300 s Spielzeit: 1679 von 9583 Fahrzeug-Proben blinken (18 %), 827 davon rechts.
+
 ## Blinker beim Abbiegen; Lampen an der Karosseriekante (25.12.2026)
 
 - **Blinker** (`src/d_ent.js`):

@@ -379,11 +379,22 @@ function updTraffic(dt, px, pz, pv) {
 }
 
 /* ============================================================ Fussgaenger */
+const HUND_FELL = [['#7a5230', '#4a3020'], ['#1d1d1f', '#3a3a3c'], ['#d9b27a', '#b08850'], ['#f0ece4', '#c8c0b4'], ['#8a8580', '#5a5550']], HUND_GEO = HUND_FELL.map(([F, D]) => { const K = zugBauer();   // Hunde an der Leine (genähert)
+  K.kiste(-.1, .1, .25, .45, -.28, .25, F); for (const sx of [-.06, .06]) for (const z of [-.22, .18]) K.kiste(sx - .025, sx + .025, 0, .27, z - .025, z + .025, F); K.kiste(-.08, .08, .38, .55, .22, .42, F);   // Rumpf, Beine, Kopf
+  K.kiste(-.04, .04, .4, .48, .42, .53, D); K.kiste(-.012, .012, .45, .48, .53, .545, '#111111'); for (const s of [-1, 1]) K.kiste(s * .05, s * .09, .5, .6, .26, .32, D); K.kiste(-.02, .02, .4, .48, -.4, -.27, F);   // Schnauze, Nase, Ohren, Schwanz
+  return K.geo(); }), LEINE_GEO = new THREE.CylinderGeometry(.008, .008, 1, 4).translate(0, .5, 0), LEINE_MAT = new THREE.MeshLambertMaterial({ color: '#b3262b' });
 const RUCK_GEO = new THREE.BoxGeometry(.3, .42, .17), RUCK_MAT = ['#b3262b', '#2b5d8a', '#3f6b3a', '#d9822b', '#3a3d42'].map(c => new THREE.MeshLambertMaterial({ color: c }));   // Rucksäcke der Wanderer
 function buildPeds() {
   const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0x5a2d1a], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x4a7a8a], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x2d3a2f, 0x6b6f76];
-  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); peds.push({ ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
+  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(HUND_GEO[i % HUND_GEO.length], ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
+    peds.push({ hund, ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
 }
+const _hdV = new THREE.Vector3(), _hdQ = new THREE.Quaternion(), _hdU = new THREE.Vector3(0, 1, 0);
+function updHunde() { for (const p of peds) { const h = p.hund; if (!h) continue; const an = p.live && p.P.g.visible && p.down <= 0 && p.y < 1e8; h.m.visible = h.l.visible = an; if (!an) continue;
+    const g = p.P.g, a = g.rotation.y, fx = Math.sin(a), fz = Math.cos(a), rx = -fz, rz = fx, sc = g.scale.x, hx = p.x + fx * .9 + rx * .55, hz = p.z + fz * .9 + rz * .55, geht = !p.warte;   // Hund vorn rechts
+    h.m.position.set(hx, ground(hx, hz, p.y + 1) + (geht ? Math.abs(Math.sin(p.ph * 2)) * .03 : 0), hz); h.m.rotation.set(0, a, 0); h.m.scale.setScalar(h.s);
+    const ax = p.x + rx * .28 * sc, ay = p.y + .88 * sc, az = p.z + rz * .28 * sc, bx = hx + fx * .3 * h.s, by = h.m.position.y + .38 * h.s, bz = hz + fz * .3 * h.s;   // Leine von der Hand zum Halsband
+    _hdV.set(bx - ax, by - ay, bz - az); const L = _hdV.length(); _hdQ.setFromUnitVectors(_hdU, _hdV.normalize()); h.l.position.set(ax, ay, az); h.l.quaternion.copy(_hdQ); h.l.scale.set(1, L, 1); } }
 const SAY = ['Hoi! Pass uf!', 'Gopfridstutz!', 'He, langsam!', 'Attention!', 'Hallo?! Hier ist Zone 30!'];
 function updPeds(dt, px, pz, pv) {
   const dense = !!placeAt(px, pz);

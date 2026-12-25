@@ -133,7 +133,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
         if (s.d < 6) SV.push({ rd: s.rd, sv: s.s, vor, stop: t === 7 }); }                                                                     // für den Strassenverkehr (d_ent.js)
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); continue; }
     if (t === 5) { [x, z, r] = moebRand(x, z, 5, .7); const y = H(x, z);                                                                       // Haltestelle: Tafel quer zur Strasse, Wartehalle zur Strasse
-      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); if (r && r.d < 16) HB.push({ rd: r.rd, s: r.s, dir: (x - r.x) * -r.tz + (z - r.z) * r.tx >= 0 ? 1 : -1 });   // Bushalt für die Fahrtrichtung auf dieser Seite const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);
+      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); if (r && r.d < 16) HB.push({ rd: r.rd, s: r.s, dir: (x - r.x) * -r.tz + (z - r.z) * r.tx >= 0 ? 1 : -1, x, z, y }); const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);   // Bushalt für die Fahrtrichtung auf dieser Seite; Haltestellenname
       if (v === 1) { const az = zur(x, z, r), bx = x - Math.sin(az) * 1.2, bz = z - Math.cos(az) * 1.2; I.push(['unterstand', bx + Math.cos(az) * 2.2, H(bx, bz), bz - Math.sin(az) * 2.2, az, 1]); }
       continue; }
     [x, z, r] = moebRand(x, z, t === 2 || t === 4 ? 7 : 6, t === 11 ? 1.1 : .5); const y = H(x, z);

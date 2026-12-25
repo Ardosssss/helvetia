@@ -3156,7 +3156,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
         if (s.d < 6) SV.push({ rd: s.rd, sv: s.s, vor, stop: t === 7 }); }                                                                     // für den Strassenverkehr (d_ent.js)
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); continue; }
     if (t === 5) { [x, z, r] = moebRand(x, z, 5, .7); const y = H(x, z);                                                                       // Haltestelle: Tafel quer zur Strasse, Wartehalle zur Strasse
-      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); if (r && r.d < 16) HB.push({ rd: r.rd, s: r.s, dir: (x - r.x) * -r.tz + (z - r.z) * r.tx >= 0 ? 1 : -1 });   // Bushalt für die Fahrtrichtung auf dieser Seite const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);
+      const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); if (r && r.d < 16) HB.push({ rd: r.rd, s: r.s, dir: (x - r.x) * -r.tz + (z - r.z) * r.tx >= 0 ? 1 : -1, x, z, y }); const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);   // Bushalt für die Fahrtrichtung auf dieser Seite; Haltestellenname
       if (v === 1) { const az = zur(x, z, r), bx = x - Math.sin(az) * 1.2, bz = z - Math.cos(az) * 1.2; I.push(['unterstand', bx + Math.cos(az) * 2.2, H(bx, bz), bz - Math.sin(az) * 2.2, az, 1]); }
       continue; }
     [x, z, r] = moebRand(x, z, t === 2 || t === 4 ? 7 : 6, t === 11 ? 1.1 : .5); const y = H(x, z);
@@ -4360,11 +4360,22 @@ function updTraffic(dt, px, pz, pv) {
 }
 
 /* ============================================================ Fussgaenger */
+const HUND_FELL = [['#7a5230', '#4a3020'], ['#1d1d1f', '#3a3a3c'], ['#d9b27a', '#b08850'], ['#f0ece4', '#c8c0b4'], ['#8a8580', '#5a5550']], HUND_GEO = HUND_FELL.map(([F, D]) => { const K = zugBauer();   // Hunde an der Leine (genähert)
+  K.kiste(-.1, .1, .25, .45, -.28, .25, F); for (const sx of [-.06, .06]) for (const z of [-.22, .18]) K.kiste(sx - .025, sx + .025, 0, .27, z - .025, z + .025, F); K.kiste(-.08, .08, .38, .55, .22, .42, F);   // Rumpf, Beine, Kopf
+  K.kiste(-.04, .04, .4, .48, .42, .53, D); K.kiste(-.012, .012, .45, .48, .53, .545, '#111111'); for (const s of [-1, 1]) K.kiste(s * .05, s * .09, .5, .6, .26, .32, D); K.kiste(-.02, .02, .4, .48, -.4, -.27, F);   // Schnauze, Nase, Ohren, Schwanz
+  return K.geo(); }), LEINE_GEO = new THREE.CylinderGeometry(.008, .008, 1, 4).translate(0, .5, 0), LEINE_MAT = new THREE.MeshLambertMaterial({ color: '#b3262b' });
 const RUCK_GEO = new THREE.BoxGeometry(.3, .42, .17), RUCK_MAT = ['#b3262b', '#2b5d8a', '#3f6b3a', '#d9822b', '#3a3d42'].map(c => new THREE.MeshLambertMaterial({ color: c }));   // Rucksäcke der Wanderer
 function buildPeds() {
   const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0x5a2d1a], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x4a7a8a], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x2d3a2f, 0x6b6f76];
-  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); peds.push({ ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
+  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(HUND_GEO[i % HUND_GEO.length], ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
+    peds.push({ hund, ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
 }
+const _hdV = new THREE.Vector3(), _hdQ = new THREE.Quaternion(), _hdU = new THREE.Vector3(0, 1, 0);
+function updHunde() { for (const p of peds) { const h = p.hund; if (!h) continue; const an = p.live && p.P.g.visible && p.down <= 0 && p.y < 1e8; h.m.visible = h.l.visible = an; if (!an) continue;
+    const g = p.P.g, a = g.rotation.y, fx = Math.sin(a), fz = Math.cos(a), rx = -fz, rz = fx, sc = g.scale.x, hx = p.x + fx * .9 + rx * .55, hz = p.z + fz * .9 + rz * .55, geht = !p.warte;   // Hund vorn rechts
+    h.m.position.set(hx, ground(hx, hz, p.y + 1) + (geht ? Math.abs(Math.sin(p.ph * 2)) * .03 : 0), hz); h.m.rotation.set(0, a, 0); h.m.scale.setScalar(h.s);
+    const ax = p.x + rx * .28 * sc, ay = p.y + .88 * sc, az = p.z + rz * .28 * sc, bx = hx + fx * .3 * h.s, by = h.m.position.y + .38 * h.s, bz = hz + fz * .3 * h.s;   // Leine von der Hand zum Halsband
+    _hdV.set(bx - ax, by - ay, bz - az); const L = _hdV.length(); _hdQ.setFromUnitVectors(_hdU, _hdV.normalize()); h.l.position.set(ax, ay, az); h.l.quaternion.copy(_hdQ); h.l.scale.set(1, L, 1); } }
 const SAY = ['Hoi! Pass uf!', 'Gopfridstutz!', 'He, langsam!', 'Attention!', 'Hallo?! Hier ist Zone 30!'];
 function updPeds(dt, px, pz, pv) {
   const dense = !!placeAt(px, pz);
@@ -4454,6 +4465,28 @@ function updKinder(dt, px, pz) { if (!started) return; if (!KIND.P.length) kindI
   const plaetze = []; for (const g of G) { let p = plaetze.find(q => Math.hypot(q.x - g.x, q.z - g.z) < 18); if (!p) plaetze.push(p = { x: g.x, z: g.z, G: [] }); p.G.push(g); }   // Geräte zu Spielplätzen gruppieren
   for (const p of plaetze) { const soll = 1 + (sitzHash(p) * 3 | 0), da = KIND.P.filter(k => k.platz && Math.hypot(k.platz.x - p.x, k.platz.z - p.z) < 18).length;
     for (let i = da; i < soll; i++) { const k = KIND.P.find(q => !q.platz); if (!k) return; const g = p.G[i % p.G.length]; k.platz = p; k.x = k.tx = g.x + (Math.random() - .5) * 4; k.z = k.tz = g.z + (Math.random() - .5) * 4; k.t = 0; k.P.g.visible = true; } } }
+/* ============================================================ Wartende an Bushaltestellen (genähert, nicht nach Daten)
+   Von 6 bis 22 Uhr stehen an den Haltestellen bis 80 m von der Figur 1 bis 3 Personen beim Schild (fester Zufall), höchstens 8 (Handy 4). Hält ein Bus (src/d_ent.js, t.halt),
+   gehen sie zu ihm und steigen ein; danach bleibt die Haltestelle 1 bis 3 Minuten leer. */
+const BW = { P: [], t: 0, nT: 0, leer: new Map() }, BW_N = coarse ? 4 : 8;
+function bwInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x8d6e63], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(55);
+  for (let i = 0; i < BW_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: [0x2a1d14, 0x6b4a2a, 0xb8925a, 0x8d8d8d][r() * 4 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: 0x1a1a1a, long: r() < .45 });
+    P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); BW.P.push({ P, h: null, x: 0, z: 0, a: 0, ziel: null, ph: r() * 6 }); } }
+function updBuswartende(dt, px, pz) { if (!started) return; if (!BW.P.length) bwInit(); BW.t += dt; const tag = state.time >= 6 && state.time <= 22;
+  for (const w of BW.P) { if (!w.h) continue;
+    if (!w.ziel) { const bus = traffic.find(t => t.live && t.kind === 'bus' && t.halt === w.h && t.wait > 0); if (bus) w.ziel = bus; }                        // Bus hält: einsteigen
+    if (w.ziel) { const b = w.ziel, dx = b.x - w.x, dz = b.z - w.z, d = Math.hypot(dx, dz); if (!b.live || d > 25) { w.ziel = null; }
+      else if (d < 1.4) { w.P.g.visible = false; BW.leer.set(w.h, BW.t + 60 + Math.random() * 120); w.h = null; w.ziel = null; continue; }
+      else { w.x += dx / d * 1.3 * dt; w.z += dz / d * 1.3 * dt; w.a = Math.atan2(dx, dz); w.ph += dt * 6; animHuman(w.P, w.ph, 1, false, false); } }
+    else { w.ph += dt; animHuman(w.P, 0, 0, false, false); }
+    w.P.g.position.set(w.x, ground(w.x, w.z, w.h ? w.h.y + 1 : 1e4), w.z); w.P.g.rotation.y = w.a; }
+  if (BW.t < BW.nT) return; BW.nT = BW.t + 1.5;
+  for (const w of BW.P) if (w.h && (!tag || Math.hypot(w.h.x - px, w.h.z - pz) > 100) && !w.ziel) { w.h = null; w.P.g.visible = false; }
+  if (!tag) return; const H0 = []; for (const L of BUS_HALT.values()) for (const h of L) if (h.x !== undefined && Math.hypot(h.x - px, h.z - pz) < 80 && !(BW.leer.get(h) > BW.t)) H0.push([Math.hypot(h.x - px, h.z - pz), h]);
+  H0.sort((a, b) => a[0] - b[0]);
+  for (const [, h] of H0) { const soll = 1 + (sitzHash(h) * 3 | 0), da = BW.P.filter(w => w.h === h).length;
+    for (let i = da; i < soll; i++) { const w = BW.P.find(q => !q.h); if (!w) return; roadPos(h.rd, h.s, _ep); const nx = -_ep.tz * h.dir, nz = _ep.tx * h.dir;   // neben dem Schild, zur Strasse gewandt
+      w.h = h; w.ziel = null; w.x = h.x + _ep.tx * (i - 1) * .9 + nx * .3; w.z = h.z + _ep.tz * (i - 1) * .9 + nz * .3; w.a = Math.atan2(-nx, -nz) + (Math.random() - .5) * .8; w.P.g.visible = true; } } }
 // A* wie bei Baritone, hier auf den gerichteten Strassenstücken der geladenen Regionen.
 // Start und Ziel liegen oft mitten auf einer Strasse.
 function localRoadRoute(start, goal) {
@@ -5824,7 +5857,7 @@ function frame(now) {
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
   updTerrain(false);
-  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updWasserfall(dt, px, pz); updFahnen(dt, px, pz); updWegweiser(dt, px, pz); updSitzende(dt, px, pz); updKinder(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
+  if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updWasserfall(dt, px, pz); updFahnen(dt, px, pz); updWegweiser(dt, px, pz); updSitzende(dt, px, pz); updKinder(dt, px, pz); updBuswartende(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updHunde(); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
   let dist, th;
@@ -5878,7 +5911,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, MT, WF, FA, WW, SITZ, BANK, KIND, SPIEL, get SPAR() { return SPAR; }, spar(v) { SPAR = !!v; }, wasserfallLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasserfall(dt, c.x, c.z); }, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, BOOT, KH, GS, VG, WV, MT, WF, FA, WW, SITZ, BANK, KIND, SPIEL, BW, get SPAR() { return SPAR; }, spar(v) { SPAR = !!v; }, wasserfallLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasserfall(dt, c.x, c.z); }, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

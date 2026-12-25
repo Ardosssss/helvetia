@@ -1230,6 +1230,31 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Hunde an der Leine (25.12.2026)
+
+- **Neu** (`src/d_ent.js`, `updHunde`): Jeder vierte Fussgänger aus dem Vorrat geht mit einem Hund an der Leine, in Orten wie auf Wanderwegen.
+  - **Hund:** vorn rechts des Menschen, schaut in die Gehrichtung, wippt beim Gehen.
+  - **Leine:** rot, von der Hand zum Halsband.
+  - **Aussehen:** fünf Fellfarben (braun, schwarz, hellbraun, weiss, grau), Grösse 0,85- bis 1,25-fach. Genähert.
+  - Fällt der Mensch hin oder verschwindet er, ist auch der Hund weg.
+- **Prüfung:** Beromünster, Fläcke, 11 Uhr: 26 Fussgänger, 7 Hunde sichtbar, je 1,05 m vor ihrem Menschen; Bild: Fussgänger mit schwarzem Hund an roter Leine. 0 Fehler.
+- **Grenzen:** Der Hund geht ohne Beinbewegung und weicht nichts aus; keine Kollision.
+
+## Wartende an Bushaltestellen; Haltestellennamen wieder sichtbar (25.12.2026)
+
+- **Wartende** (`src/sitzende.js`, Abschnitt Bushaltestellen): Von 6 bis 22 Uhr stehen an den Haltestellen bis 80 m von der Figur 1 bis 3 Personen beim Schild (fester Zufall), zur Strasse gewandt; höchstens 8 (Handy 4).
+  - Hält ein Bus an der Haltestelle (`t.halt`), gehen sie zu ihm und steigen ein. Danach bleibt die Haltestelle 1 bis 3 Minuten leer.
+  - Die Haltestellen kennen dafür jetzt auch den Standort des Schilds.
+- **Fehler behoben** (`src/moebel.js`): Seit dem Busschritt (c87c1b6, Livegang 94) stand der Code für die Haltestellennamen auf den Tafeln hinter einem Kommentar mitten in der Zeile und lief nicht. Die Namen fehlten seither; jetzt erscheinen sie wieder. Eine Durchsicht aller Quelldateien fand keine weitere solche Stelle (sieben Treffer waren reine Prosa).
+- **Prüfung:**
+  - Sursee: 2 Haltestellen, 5 Wartende. Ein Bus wurde an eine Haltestelle mit 3 Wartenden gesetzt; alle 3 stiegen ein, danach blieb sie leer.
+  - Luzern: 2 Wartende. Die Person ging zum Bus, kam im Software-Renderer (rund 2 Bilder/s, darum läuft die Spielzeit langsamer) in 12 s aber nur 2 m weit.
+  - 0 Fehler.
+- **Regression** (Hunde, Wartende und Haltestellennamen zusammen, `ort/test/pruefung_{desktop,handy}_hundbus.json`):
+  - Desktop: 2/2 Ziele, grösste Abweichung von der Achse 2,06 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 0,95 m, 9/9 Wände, 10 Bilder/s.
+  - 0 Fehler.
+
 ## Livegang 123 (25.12.2026)
 
 - Beide Live-Branches stehen auf 3bcd7c7. Neu: Kinder auf Spielplätzen.

@@ -1230,6 +1230,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wegweiser für Wanderwege und Velorouten (25.12.2026)
+
+- **Daten:** `pipeline/wegweiser.py` liest aus dem lokalen OSM-Auszug alle Punkte mit `information=guidepost`. Ergebnis je Region (8 km) `wegweiser/{ix}_{iz}.json`, zusammen 665 kB, Lizenz ODbL («© OpenStreetMap-Mitwirkende»):
+  - 42 226 Wegweiser: 37 708 Wandern (`hiking=yes` oder ohne Angabe), 3242 Velo, 1276 beides.
+  - 722 Regionen; für die übrigen Regionen mit Möblierung liegen leere Dateien bereit, damit das Spiel keine 404-Antworten bekommt.
+- **Neu** (`src/wegweiser.js`): Wegweiser bis 220 m (Handy 140 m; höchstens 60 bzw. 25, im Sparbetrieb die Hälfte).
+  - **Aussehen:** grauer Pfosten mit Richtungsschildern mit Pfeilspitze und angedeuteter, nicht lesbarer Schrift: gelb für Wanderwege, rot für Velorouten. Bei beidem ist das unterste Schild rot. Genähert.
+  - **Richtungen:** Die Schilder zeigen entlang der Wege beim Pfosten (bis 10 m). Endet ein Weg dort, zeigt das Schild in seine Richtung, sonst in beide. Höchstens 4 Schilder, mindestens 35° auseinander.
+- **Prüfung:** Beromünster, Fläcke: 4 Pfosten mit 12 gelben Schildern; Bild: Wegweiser mit zwei Schildern entlang der Strasse. Emmental: 4 Pfosten, 9 Schilder. Keine 404-Antworten, 0 Fehler.
+- **Grenzen:** keine echten Ziele und Zeiten auf den Schildern, keine Rhomben-Markierungen an Bäumen und Steinen.
+- **Prüfung** (`pruefung_desktop_wegweiser.json`, `pruefung_handy_wegweiser.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,61 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,02 m, 10,0 Bilder/s, mittleres Bild 83 ms, 9 von 9, 0 Fehler.
+
+## Livegang 120 (25.12.2026)
+
+- Beide Live-Branches stehen auf 643f913. Neu: Velofahrer im Verkehr.
+- Geändert ist nur der Spielcode (`src/d_ent.js`, `src/klang.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Beromünster:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der neun Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 300 s Spielzeit: 654 von 9596 Fahrzeug-Proben sind Velos (7 %), höchstens 5,7 m/s.
+
 ## Velofahrer im Verkehr (25.12.2026)
 
 - **Neu** (`src/d_ent.js`): Velos sind eine eigene Verkehrsart.

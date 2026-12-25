@@ -311,6 +311,9 @@ function warteVor(t, rd, sv, want) { let dist = t.dir > 0 ? sv - t.s : t.s - sv;
   const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? sv - u.s : u.s - sv; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= u.t.L + 2; }   // Länge des Wartenden plus 2 m
   return Math.min(want, Math.max(0, (dist - .5) * .8)); }
 function pedQuerEnde(p) { if (p.quer) { p.quer.z.quer = Math.max(0, p.quer.z.quer - 1); p.quer = null; } }
+const VORTRITT = new Map();                                                   // Möbelfeld -> Stop und Kein Vortritt [{ rd, sv, vor, stop }], an den Strassenstücken als rd.vortritt
+function vortrittNeu(k, L) { for (const e of VORTRITT.get(k) || []) { const a = e.rd.vortritt, i = a ? a.indexOf(e) : -1; if (i >= 0) a.splice(i, 1); } VORTRITT.delete(k); if (!L.length) return;
+  VORTRITT.set(k, L); for (const e of L) (e.rd.vortritt || (e.rd.vortritt = [])).push(e); }
 const BUS_HALT = new Map();                                                   // Möbelfeld -> Bushalte [{ rd, s, dir }], an den Strassenstücken als rd.halt
 function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h.rd.halt, i = a ? a.indexOf(h) : -1; if (i >= 0) a.splice(i, 1); } BUS_HALT.delete(k); if (!L.length) return;
   BUS_HALT.set(k, L); for (const h of L) (h.rd.halt || (h.rd.halt = [])).push(h); }
@@ -326,6 +329,8 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.vortritt) for (const e of rd.vortritt) { if (e.vor !== t.dir || t.stopOk === e) continue; const dist = (e.sv - t.s) * t.dir; if (dist < -1 || dist > 45) continue;   // Stop: ganz anhalten, 1,5 s; Kein Vortritt: auf 3 m/s abbremsen
+      if (e.stop) { if (dist < 2.2 && t.sp < .4) { t.wait = 1.5; t.stopOk = e; } else want = warteVor(t, rd, e.sv - t.dir * 1.2, want); } else { want = Math.min(want, 3 + Math.max(0, dist - 1) * .55); if (dist < .5) t.stopOk = e; } }
     if (rd.zebra) for (const z of rd.zebra) if (z.quer > 0) want = warteVor(t, rd, t.dir > 0 ? z.s - 3.5 : z.s + 3.5, want);   // Fussgänger auf dem Streifen: Vortritt
     if (t.kind === 'bus' && rd.halt) for (const h of rd.halt) { if (h.dir !== t.dir || h === t.halt) continue; const dist = t.dir > 0 ? h.s - t.s : t.s - h.s; if (dist < -1 || dist > 45) continue;   // Bus hält an der Haltestelle
       if (dist < 1.2) { t.wait = 12 + Math.random() * 10; t.halt = h; want = 0; t.sp = Math.min(t.sp, 1); } else want = Math.min(want, Math.max(.8, (dist - .3) * .7)); }

@@ -1230,6 +1230,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Autos halten an Stop-Signalen und bremsen bei Kein Vortritt (25.12.2026)
+
+- **Neu** (`src/d_ent.js`, `src/moebel.js`): Die Signale «Stop» und «Kein Vortritt» aus OSM (Strassenmöblierung, Typ 6 und 7) gelten für den Strassenverkehr in ihrer Fahrtrichtung, an der Stelle des Signalknotens auf der Strasse.
+  - **Stop:** Das Auto hält 1,2 m vor der Linie ganz an, wartet 1,5 s und fährt weiter; Wartende dahinter stellen sich in eine Kolonne.
+  - **Kein Vortritt:** Das Auto bremst bis zur Linie auf 3 m/s ab.
+  - Auf den Querverkehr achten die Autos dabei nicht; es gibt nur das Anhalten bzw. Abbremsen.
+- **Prüfung beschleunigt** (Strassenverkehr, je 400 s Spielzeit):
+  - Kein Vortritt: Luzern 27 und Sursee 68 Überfahrten, mit 1,9 bis 3,7 m/s.
+  - Stop: Zürich, 10 Überfahrten, davon 9 nach vollem Halt. Einmal fuhr ein Auto mit 9,4 m/s durch, vermutlich weil es erst kurz vor der Linie auf das Strassenstück kam.
+  - 0 Fehler.
+- **Prüfung** (`pruefung_desktop_vortritt.json`, `pruefung_handy_vortritt.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 2,29 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,92 m, 8,8 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 98 (25.12.2026)
 
 - Beide Live-Branches stehen auf f828f0a. Neu: Autos fahren nicht mehr auf besetzte Strassenstücke; nach langem Warten werden sie ausser Sicht neu eingesetzt.

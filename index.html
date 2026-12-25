@@ -2913,7 +2913,7 @@ function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true)
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
   return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
-function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], HB = [], ZQ = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
+function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], HB = [], ZQ = [], SV = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
   const A = c.e;
   for (let q = 0; q < A.length; q += 4) { const t = A[q], ox = A[q + 1], oz = A[q + 2], v = A[q + 3]; let x = ox, z = oz, r;
@@ -2948,7 +2948,8 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
     if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
       if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz);
-        if (s.d < 3 && s.rd.w >= 4 && !s.rd.dorf) HL.push([t, s.x, s.z, dx, dz, s.rd.w, !!(s.rd.fl & 2)]); }   // Halte- bzw. Wartelinie quer über den eigenen Fahrstreifen
+        if (s.d < 3 && s.rd.w >= 4 && !s.rd.dorf) HL.push([t, s.x, s.z, dx, dz, s.rd.w, !!(s.rd.fl & 2)]);   // Halte- bzw. Wartelinie quer über den eigenen Fahrstreifen
+        if (s.d < 6) SV.push({ rd: s.rd, sv: s.s, vor, stop: t === 7 }); }                                                                     // für den Strassenverkehr (d_ent.js)
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); continue; }
     if (t === 5) { [x, z, r] = moebRand(x, z, 5, .7); const y = H(x, z);                                                                       // Haltestelle: Tafel quer zur Strasse, Wartehalle zur Strasse
       const a = r ? Math.atan2(r.tx, r.tz) : 0; I.push(['halt', x, y, z, a, 1]); if (r && r.d < 16) HB.push({ rd: r.rd, s: r.s, dir: (x - r.x) * -r.tz + (z - r.z) * r.tx >= 0 ? 1 : -1 });   // Bushalt für die Fahrtrichtung auf dieser Seite const hn = MOEB.HN.get(Math.round(ox * 10) + ',' + Math.round(oz * 10)); if (hn && HS.length < 64) HS.push([x, y, z, a, hn]);
@@ -2977,7 +2978,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
     for (const e of HS) { const d = hb(e[0], e[2]); if (d > 0) e[1] += d; } for (const e of KG) { const d = hb(e[0], e[2]); if (d > 0) e[1] = Math.max(e[1], H(e[0], e[2]) + d + .07); } }
-  ampelNeu(c.k, AK.filter(J => J.zu.length)); busHaltNeu(c.k, HB); zebraNeu(c.k, ZQ);                                                                                              // Lichtsignale schalten (ampeln.js), nach dem Anheben
+  ampelNeu(c.k, AK.filter(J => J.zu.length)); busHaltNeu(c.k, HB); zebraNeu(c.k, ZQ); vortrittNeu(c.k, SV);                                                                                              // Lichtsignale schalten (ampeln.js), nach dem Anheben
   zugBueNeu(c.k, BQ.filter(q => q.arme.length || q.lampen.length).map(q => Object.assign(q, { arme: q.arme.map(([e, l, sd]) => [e[1], e[2] + 1.15, e[3], e[4], l, sd]), lampen: q.lampen.map(e => [e[1], e[2], e[3], e[4]]) })));   // nach dem Anheben auf Trottoirs
   const ms = [...MS0];
   if (LM) { scene.add(LM); ms.push(LM); }
@@ -3210,7 +3211,7 @@ function moebTempo(o, c, ms, POST, OT) { const v = moebTempoVorlage(o.typ, o.wer
   const m = new THREE.Mesh(v.geo, v.mats); m.position.set(x, y, z); m.rotation.y = a; m.userData.geteilt = true; m.castShadow = !coarse; scene.add(m); ms.push(m);
   const px = x - Math.sin(a) * .04, pz = z - Math.cos(a) * .04, top = y + v.Hh * .3, l = top - yb + .3; POST.push([MOEB_PF, '#9aa0a3', TM(px - c.x0, yb - .3 + l / 2, pz - c.z0, 1, l, 1)]); }
 const MOEB_PF = new THREE.CylinderGeometry(.03, .03, 1, 8);
-function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
+function moebFrei(c) { moebTgFrei(c); zugBueFrei(c.k); ampelFrei(c.k); busHaltNeu(c.k, []); zebraNeu(c.k, []); vortrittNeu(c.k, []); if (c.ms) for (const m of c.ms) { scene.remove(m); if (!m.userData.geteilt) m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; MOEB.F.delete(c.k); }
 let _moebT = 0;
 function updMoebel(px, pz) { const now = performance.now(); if (now - _moebT < 350) return; _moebT = now;
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);
@@ -4064,6 +4065,9 @@ function warteVor(t, rd, sv, want) { let dist = t.dir > 0 ? sv - t.s : t.s - sv;
   const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? sv - u.s : u.s - sv; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= u.t.L + 2; }   // Länge des Wartenden plus 2 m
   return Math.min(want, Math.max(0, (dist - .5) * .8)); }
 function pedQuerEnde(p) { if (p.quer) { p.quer.z.quer = Math.max(0, p.quer.z.quer - 1); p.quer = null; } }
+const VORTRITT = new Map();                                                   // Möbelfeld -> Stop und Kein Vortritt [{ rd, sv, vor, stop }], an den Strassenstücken als rd.vortritt
+function vortrittNeu(k, L) { for (const e of VORTRITT.get(k) || []) { const a = e.rd.vortritt, i = a ? a.indexOf(e) : -1; if (i >= 0) a.splice(i, 1); } VORTRITT.delete(k); if (!L.length) return;
+  VORTRITT.set(k, L); for (const e of L) (e.rd.vortritt || (e.rd.vortritt = [])).push(e); }
 const BUS_HALT = new Map();                                                   // Möbelfeld -> Bushalte [{ rd, s, dir }], an den Strassenstücken als rd.halt
 function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h.rd.halt, i = a ? a.indexOf(h) : -1; if (i >= 0) a.splice(i, 1); } BUS_HALT.delete(k); if (!L.length) return;
   BUS_HALT.set(k, L); for (const h of L) (h.rd.halt || (h.rd.halt = [])).push(h); }
@@ -4079,6 +4083,8 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.vortritt) for (const e of rd.vortritt) { if (e.vor !== t.dir || t.stopOk === e) continue; const dist = (e.sv - t.s) * t.dir; if (dist < -1 || dist > 45) continue;   // Stop: ganz anhalten, 1,5 s; Kein Vortritt: auf 3 m/s abbremsen
+      if (e.stop) { if (dist < 2.2 && t.sp < .4) { t.wait = 1.5; t.stopOk = e; } else want = warteVor(t, rd, e.sv - t.dir * 1.2, want); } else { want = Math.min(want, 3 + Math.max(0, dist - 1) * .55); if (dist < .5) t.stopOk = e; } }
     if (rd.zebra) for (const z of rd.zebra) if (z.quer > 0) want = warteVor(t, rd, t.dir > 0 ? z.s - 3.5 : z.s + 3.5, want);   // Fussgänger auf dem Streifen: Vortritt
     if (t.kind === 'bus' && rd.halt) for (const h of rd.halt) { if (h.dir !== t.dir || h === t.halt) continue; const dist = t.dir > 0 ? h.s - t.s : t.s - h.s; if (dist < -1 || dist > 45) continue;   // Bus hält an der Haltestelle
       if (dist < 1.2) { t.wait = 12 + Math.random() * 10; t.halt = h; want = 0; t.sp = Math.min(t.sp, 1); } else want = Math.min(want, Math.max(.8, (dist - .3) * .7)); }
@@ -5251,7 +5257,7 @@ async function boot(hot) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
 window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
-  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
+  tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, zuege: { ZUG, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);
 })();
 </script>

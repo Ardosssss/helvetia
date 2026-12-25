@@ -1230,6 +1230,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 131 (25.12.2026)
+
+- **Stand:** Commit 8fccaee (Schwimmer) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Bern, Marzili um 14 Uhr: 3 grosse Becken, 22 Schwimmer. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Schwimmer in grossen Becken (25.12.2026)
 
 - **Grundlage:** genähert, nicht nach Daten. Die Becken stammen aus OpenStreetMap (`leisure=swimming_pool`, `src/freizeit.js`). Becken ab 250 m² merkt sich `src/freizeit.js` je Feld (`FZ.BK`); so gross sind meist öffentliche Bäder.

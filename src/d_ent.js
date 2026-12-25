@@ -304,6 +304,13 @@ function resetNPC() { for (const t of traffic) { t.live = false; t.m.visible = f
 // Busfarbe nach Ort: Stadtbusse in den grösseren Städten weiss mit Stadtfarbe, sonst Postauto (Farben genähert)
 const BUS_STADT = [[24035, -63163, 7000, 0x1f5aa5], [-48450, -82290, 6000, 0x2f8a3e], [-59900, -15570, 6000, 0xc8202a], [-159000, 67800, 6000, 0xd4462c], [-121470, 32250, 5000, 0xc8202a], [6569, -26573, 4000, 0x1f5aa5]];
 function busLack(x, z) { for (const [cx, cz, r, c] of BUS_STADT) if (Math.hypot(x - cx, z - cz) < r) return c; return 0; }
+const ZEBRA = new Map();                                                      // Möbelfeld -> Fussgängerstreifen [{ rd, s, quer }], an den Strassenstücken als rd.zebra
+function zebraNeu(k, L) { for (const z of ZEBRA.get(k) || []) { const a = z.rd.zebra, i = a ? a.indexOf(z) : -1; if (i >= 0) a.splice(i, 1); } ZEBRA.delete(k); if (!L.length) return;
+  ZEBRA.set(k, L); for (const z of L) (z.rd.zebra || (z.rd.zebra = [])).push(z); }
+function warteVor(t, rd, sv, want) { let dist = t.dir > 0 ? sv - t.s : t.s - sv; if (dist <= -1.5 || dist >= 70) return want;   // vor einer Haltelinie warten, hinter Wartenden in einer Kolonne (6,5 m)
+  const d0 = dist; for (const u of traffic) if (u !== t && u.live && u.rd === rd && u.dir === t.dir) { const du = t.dir > 0 ? sv - u.s : u.s - sv; if (du > -1.5 && (du < d0 - .1 || (du < d0 + .1 && u.id < t.id))) dist -= 6.5; }
+  return Math.min(want, Math.max(0, (dist - .5) * .8)); }
+function pedQuerEnde(p) { if (p.quer) { p.quer.z.quer = Math.max(0, p.quer.z.quer - 1); p.quer = null; } }
 const BUS_HALT = new Map();                                                   // Möbelfeld -> Bushalte [{ rd, s, dir }], an den Strassenstücken als rd.halt
 function busHaltNeu(k, L) { for (const h of BUS_HALT.get(k) || []) { const a = h.rd.halt, i = a ? a.indexOf(h) : -1; if (i >= 0) a.splice(i, 1); } BUS_HALT.delete(k); if (!L.length) return;
   BUS_HALT.set(k, L); for (const h of L) (h.rd.halt || (h.rd.halt = [])).push(h); }
@@ -319,6 +326,7 @@ function updTraffic(dt, px, pz, pv) {
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
+    if (rd.zebra) for (const z of rd.zebra) if (z.quer > 0) want = warteVor(t, rd, t.dir > 0 ? z.s - 3.5 : z.s + 3.5, want);   // Fussgänger auf dem Streifen: Vortritt
     if (t.kind === 'bus' && rd.halt) for (const h of rd.halt) { if (h.dir !== t.dir || h === t.halt) continue; const dist = t.dir > 0 ? h.s - t.s : t.s - h.s; if (dist < -1 || dist > 45) continue;   // Bus hält an der Haltestelle
       if (dist < 1.2) { t.wait = 12 + Math.random() * 10; t.halt = h; want = 0; t.sp = Math.min(t.sp, 1); } else want = Math.min(want, Math.max(.8, (dist - .3) * .7)); }
     if (rd.ampel) for (const e of rd.ampel) { if (e.vor !== t.dir) continue; const st = ampelZustand(e.z); if (st === 2) continue;   // Lichtsignal: bei Rot warten, bei Gelb nur, wenn noch genug Weg zum Anhalten
@@ -346,17 +354,22 @@ const SAY = ['Hoi! Pass uf!', 'Gopfridstutz!', 'He, langsam!', 'Attention!', 'Ha
 function updPeds(dt, px, pz, pv) {
   const dense = !!placeAt(px, pz);
   for (const p of peds) {
-    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.down = 0; p.flieh = 0; p.fallA = undefined; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
+    if (!p.live) { if (Math.random() < (dense ? .2 : .03)) { const a = Math.random() * TAU, d = 20 + Math.random() * 130, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 7, 35, false, 2); if (h && Math.hypot(h.x - px, h.z - pz) > 14 && (dense || placeAt(h.x, h.z))) { p.rd = h.rd; p.s = h.s; p.dir = Math.random() < .5 ? 1 : -1; p.off = h.rd.cls >= 6 ? (Math.random() - .5) * h.rd.w * .6 : (h.rd.w / 2 + 1.1) * (Math.random() < .5 ? 1 : -1); p.live = true; p.quer = null; p.down = 0; p.flieh = 0; p.fallA = undefined; p.y = 1e9; p.P.g.visible = true; p.P.g.rotation.x = 0; } } continue; }
     if (p.down > 0) { p.down -= dt; p.P.g.rotation.x = lerp(p.P.g.rotation.x, p.down > .6 ? -1.45 : 0, Math.min(1, dt * (p.down > .6 ? 7 : 4))); if (p.fallA !== undefined) p.P.g.rotation.y = p.fallA;   // rückwärts hingefallen (weg vom Schläger), dann aufstehen
       animHuman(p.P, p.ph, 0, false, p.down > .6); continue; }
     const flieht = p.flieh > 0; if (flieht) { p.flieh -= dt; if (!p.fliehDir) { roadPos(p.rd, p.s, _ep); p.dir = _ep.tx * (p.x - px) + _ep.tz * (p.z - pz) >= 0 ? 1 : -1; p.fliehDir = true; } }   // nach einem Schlag: davonrennen
-    const rd = p.rd; if (!roadSets.has(rd.set)) { p.live = false; p.P.g.visible = false; continue; } p.s += (flieht ? 4.3 : p.sp) * p.dir * dt;
+    const rd = p.rd; if (!roadSets.has(rd.set)) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
+    if (p.quer) { const q = p.quer, step = 1.35 * dt * q.v; p.off += step; if ((q.v > 0 && p.off >= q.ziel) || (q.v < 0 && p.off <= q.ziel)) { p.off = q.ziel; pedQuerEnde(p); if (Math.random() < .5) p.dir = -p.dir; } }   // über den Streifen
+    else { const s0 = p.s; p.s += (flieht ? 4.3 : p.sp) * p.dir * dt;
+      if (rd.zebra && rd.cls < 6 && !flieht) for (const z of rd.zebra) { if ((s0 - z.s) * (p.s - z.s) > 0 || Math.random() > .6) continue;   // am Streifen: oft hinüber, wenn kein Auto nahe ist
+        let frei = true; for (const t of traffic) if (t.live && t.rd === rd) { const d = t.dir > 0 ? z.s - t.s : t.s - z.s; if (d > -2 && d < 22 + t.sp) { frei = false; break; } }
+        if (frei) { p.s = z.s; p.quer = { z, ziel: -p.off, v: p.off > 0 ? -1 : 1 }; z.quer++; break; } } }
     if (p.s < 0 || p.s > rd.len) { const opts = nodeOpts(p.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls >= 2); if (opts.length) { const o = opts[Math.random() * opts.length | 0]; p.rd = o.rd; p.dir = o.end === 0 ? 1 : -1; p.s = o.end === 0 ? 0 : o.rd.len; if (o.rd.cls >= 6) p.off = clamp(p.off, -o.rd.w * .3, o.rd.w * .3); else p.off = (o.rd.w / 2 + 1.1) * Math.sign(p.off || 1); } else { p.dir = -p.dir; p.s = clamp(p.s, 0, rd.len); } }
     roadPos(p.rd, p.s, _ep); p.x = _ep.x - _ep.tz * p.off; p.z = _ep.z + _ep.tx * p.off; p.y = ground(p.x, p.z, p.y + 1);
-    const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { p.live = false; p.P.g.visible = false; continue; }
+    const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
     if (pv) { const dx = p.x - pv.x, dz = p.z - pv.z, d = Math.hypot(dx, dz), sp = Math.hypot(pv.vx, pv.vz); if (d < pv.t.rad + .5 && sp > 3 && Math.abs(pv.y - p.y) < 2.5) { p.down = 3.2; toast(SAY[Math.random() * SAY.length | 0]); bump(); } }
     p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : 4.6 * p.sp); animHuman(p.P, p.ph, 1, flieht, false);
-    p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
+    p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, p.quer ? Math.atan2(-_ep.tz * p.quer.v, _ep.tx * p.quer.v) : Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
   }
 }
 

@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fussgänger queren an Fussgängerstreifen, Autos lassen sie vor (25.12.2026)
+
+- **Neu** (`src/d_ent.js`, `src/moebel.js`): Die gelben Fussgängerstreifen aus OSM (Strassenmöblierung, Typ 12) werden benutzt.
+  - **Fussgänger:** Wer auf dem Trottoir an einem Streifen vorbeikommt, geht in 6 von 10 Fällen hinüber (1,35 m/s), aber nur, wenn kein Auto näher als 22 m plus 1 s Fahrweg herankommt. Danach geht er auf der anderen Seite in zufälliger Richtung weiter. Auf Fusswegen und in Fussgängerzonen gibt es keine Querungen.
+  - **Autos** halten 3,5 m vor dem Streifen, solange jemand darauf ist (Vortritt wie in der Schweiz), und stellen sich in einer Kolonne auf. Liegt ein umgestossener Fussgänger auf dem Streifen, warten sie, bis er weitergeht.
+- **Prüfung beschleunigt** (Verkehr und Fussgänger zusammen, je 400 s Spielzeit):
+  - Luzern, beim KKL: 17 Streifen, 76 Querungen; Autos warteten zusammen 3 s; kein Auto fuhr mit mehr als 2 m/s näher als 1,6 m an einem querenden Fussgänger vorbei.
+  - Sursee: 11 Streifen, 0 Querungen. Dort kamen im Prüfzeitraum keine Fussgänger an einem Streifen vorbei.
+  - 0 Fehler.
+- **Sichtprüfung:** Luzern, Robert-Zünd-Strasse: Fussgänger auf dem Streifen.
+- **Grenzen:** Fussgänger queren nur an Streifen, nicht an Ampeln. Die Figur und die eigenen Fahrzeuge werden von den Autos nicht beachtet.
+- **Prüfung** (`pruefung_desktop_zebra_quer.json`, `pruefung_handy_zebra_quer.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,93 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 0,93 m, 8,9 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 95 (25.12.2026)
 
 - Beide Live-Branches stehen auf 63e2efe. Neu: Fahrzeuge haben nachts Scheinwerfer, Schlusslichter und einen Lichtkegel auf der Fahrbahn.

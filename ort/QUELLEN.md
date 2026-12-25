@@ -1230,6 +1230,36 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Turmuhren an Kirchtürmen (25.12.2026)
+
+- **Grundlage:** Kirchenpunkte aus `o/` (OpenStreetMap) und das Gebäudemodell swissBUILDINGS3D. Den Turm sucht das Spiel selbst in den Gebäudedaten (`src/turmuhren.js`), ohne neue Daten.
+- **Turm finden:**
+  - Spitze: der höchste Punkt der Bauten bis 30 m um den Kirchenpunkt, mindestens 18 m über Boden.
+  - Schaftkante: In 16 Richtungen von der Spitze aus zeigt die oberste Dachfläche, wo der Turmschaft endet.
+    - Gesucht ist ein senkrechter Sprung nach unten (über 1,2 m auf 12 cm). Ein steiler Helm ist kein Sprung.
+    - Laterne und Kreuz bis 1,5 m von der Spitze zählen nicht.
+    - Der erste Sprung über 4 m gilt als Schaftkante, Stufen im Helm sind kleiner; gibt es keinen, gilt der grösste.
+  - Angenommen wird ein annähernd quadratischer Schaft von 3 bis 16 m Seitenlänge und mindestens 12 m Höhe.
+- **Zifferblatt:**
+  - Auf jeder Schaftseite, die frei über dem Kirchendach liegt, knapp unter der Traufe des Helms.
+  - Es sitzt auf der Grundrisskante, wenn sie bis 0,6 m innerhalb der Traufe liegt (Dachvorsprung), sonst an der Traufe.
+  - Durchmesser 42 % der Turmbreite, 1,2 bis 3,2 m.
+  - Je Kirche fest gewählt: schwarz mit goldenen Strichen und Zeigern, oder weiss mit römischen Ziffern (IIII) und schwarzen Zeigern. Das ist genähert, nicht nach Fotos.
+  - Die Zeiger zeigen die Spielzeit. 3 Draw-Calls für alle Uhren; bis 450 m von der Figur, höchstens ein neuer Turm je Viertelsekunde.
+- **Prüfung:**
+  - Beromünster: Pfarrkirche St. Stephan, 3 von 4 Seiten mit weissem Zifferblatt sichtbar; dazu die Stiftskirche.
+  - Zürich: Grossmünster, St. Peter, Fraumünster.
+  - Luzern: 5 Uhren, darunter die Hofkirche mit beiden Türmen.
+  - Kirchen ohne erkennbaren Schaft bleiben ohne Uhr, etwa Augustiner- und Wasserkirche.
+  - 0 Fehler.
+- **Regression** (`ort/test/pruefung_{desktop,handy}_uhr.json`):
+  - Desktop: 2/2 Ziele, 2,28 m, 9/9 Wände.
+  - Handy: 2/2 Ziele, 1,03 m, 9/9 Wände, 10,9 Bilder/s.
+  - 0 Fehler.
+- **Grenzen:**
+  - Die Uhr von St. Peter in Zürich ist in Wirklichkeit 8,7 m gross; hier ist sie auf 3,2 m begrenzt.
+  - Lage und Grösse sind nicht nach Fotos geprüft.
+
 ## Livegang 127 (25.12.2026)
 
 - **Stand:** Commit 9bd80c3 (Wildtiere) auf allen vier Zweigen.

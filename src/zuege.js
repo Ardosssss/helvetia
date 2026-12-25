@@ -325,3 +325,37 @@ function zugImWeg(x, z, dx, dz, weit) { const ex = x + dx * weit, ez = z + dz * 
       for (let i = 0; i + 3 < p.length; i += 2) { const x1 = p[i], z1 = p[i + 1], sx = p[i + 2] - x1, sz = p[i + 3] - z1, l2 = sx * sx + sz * sz || 1, u = clamp(((qx - x1) * sx + (qz - z1) * sz) / l2, 0, 1);
         if (Math.abs(qx - x1 - sx * u) < 2.1 && Math.abs(qz - z1 - sz * u) < 2.1 && Math.hypot(qx - x1 - sx * u, qz - z1 - sz * u) < 2.1) return true; } } }
   return false; }
+// ---- Wartende auf den Bahnsteigen: stehende Figuren (je Kleidungsfarbe ein InstancedMesh), Blick zum nächsten Gleis. Hält ein Zug, gehen die Wartenden bis 10 m neben
+//      dem Zug zu ihm und steigen ein; danach kommen neue Wartende, aber nur ausserhalb des Blickfelds oder weiter als 70 m. Anzahl je Bahnsteig nach Länge (1 bis 6). Genähert.
+const ZUG_WMAX = coarse ? 16 : 40, ZUG_WR = coarse ? 110 : 180, ZUG_WV = [['#2f5d8a', '#23262b', '#2a1d14', '#f0c8a8'], ['#8a2f2f', '#3b4a66', '#14110f', '#e6b594'], ['#d9d4c7', '#5a5348', '#6b4a2a', '#c98f6a'], ['#33363b', '#2d3a2f', '#b8925a', '#9a6a48'], ['#c98a2b', '#23262b', '#8d8d8d', '#e6b594']];
+const ZUG_W = { P: [], pl: new Map(), M: null, t: 0, fr: new THREE.Frustum(), pm: new THREE.Matrix4(), kg: new THREE.Sphere(new THREE.Vector3(), 1.2) };
+function zugWartendGeo(v) { const [o, u, hr, sk] = ZUG_WV[v], cap = (r, l) => new THREE.CapsuleGeometry(r, l, 3, 8);
+  return merge([[cap(.075, .62), u, TM(-.1, .45, 0)], [cap(.075, .62), u, TM(.1, .45, 0)], [cap(.17, .42), o, TM(0, 1.15, 0, 1.15, 1, .75)], [cap(.05, .5), o, TM(-.26, 1.12, 0, 1, 1, 1, 0, 0, .08)], [cap(.05, .5), o, TM(.26, 1.12, 0, 1, 1, 1, 0, 0, -.08)],
+    [new THREE.SphereGeometry(.11, 10, 8), sk, TM(0, 1.6, 0)], [new THREE.SphereGeometry(.115, 10, 6, 0, TAU, 0, Math.PI * .55), hr, TM(0, 1.63, -.01)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(-.1, .03, .04)], [new THREE.BoxGeometry(.2, .06, .26), '#1e1f21', TM(.1, .03, .04)]]); }
+function zugWartendGleis(x, z) { const cx = Math.floor(x / BAHN_F), cz = Math.floor(z / BAHN_F); let bd = 12, a = null;   // Richtung zum nächsten Gleis (bis 12 m)
+  for (let i = cx - 1; i <= cx + 1; i++) for (let j = cz - 1; j <= cz + 1; j++) { const L = BAHN.Z.get(BAHN_FK(i, j)); if (!L) continue;
+    for (let q = 0; q < L.length; q += 2) { const P = L[q].P, k = L[q + 1], x1 = P[k * 2], z1 = P[k * 2 + 1], dx = P[k * 2 + 2] - x1, dz = P[k * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1), px = x1 + dx * t, pz = z1 + dz * t, d = Math.hypot(px - x, pz - z);
+      if (d < bd) { bd = d; a = Math.atan2(px - x, pz - z); } } }
+  return a; }
+function zugWartendNeu(p, sicht) { for (let v = 0; v < 14; v++) { const x = p.xa + Math.random() * (p.xb - p.xa), z = p.za + Math.random() * (p.zb - p.za); if (!bahnInnen(p, x, z)) continue;
+    if (ZUG_W.P.some(q => Math.abs(q.x - x) < 1 && Math.abs(q.z - z) < 1)) continue; const a = zugWartendGleis(x, z); if (a === null) continue;
+    if (sicht) { ZUG_W.kg.center.set(x, bahnTop(p) + .9, z); if (ZUG_W.fr.intersectsSphere(ZUG_W.kg) && Math.hypot(x - camX, z - camZ) < 70) return false; }   // nicht vor den Augen auftauchen
+    ZUG_W.P.push({ x, z, y: bahnTop(p), a: a + (Math.random() - .5) * .9, v: Math.random() * ZUG_WV.length | 0, p, ziel: null }); return true; }
+  return false; }
+function updWartende(dt, px, pz) { ZUG_W.t += dt;
+  if (!ZUG_W.M) ZUG_W.M = ZUG_WV.map((_, v) => { const m = new THREE.InstancedMesh(zugWartendGeo(v), humanMat, ZUG_WMAX); m.castShadow = !coarse; m.frustumCulled = false; m.count = 0; scene.add(m); return m; });
+  if (ZUG_W.t > (ZUG_W.n || 0)) { ZUG_W.n = ZUG_W.t + .5; ZUG_W.pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); ZUG_W.fr.setFromProjectionMatrix(ZUG_W.pm);
+    for (const [p, st] of ZUG_W.pl) if (Math.hypot((p.xa + p.xb) / 2 - px, (p.za + p.zb) / 2 - pz) > ZUG_WR + 60) { ZUG_W.pl.delete(p); ZUG_W.P = ZUG_W.P.filter(q => q.p !== p); }   // weit weg: abbauen
+    const c0 = Math.floor((px - ZUG_WR) / BAHN_F), c1 = Math.floor((px + ZUG_WR) / BAHN_F), d0 = Math.floor((pz - ZUG_WR) / BAHN_F), d1 = Math.floor((pz + ZUG_WR) / BAHN_F);
+    for (let i = c0; i <= c1; i++) for (let j = d0; j <= d1; j++) for (const p of BAHN.ZB.get(BAHN_FK(i, j)) || []) { if (Math.hypot((p.xa + p.xb) / 2 - px, (p.za + p.zb) / 2 - pz) > ZUG_WR) continue;
+      let st = ZUG_W.pl.get(p); const soll = clamp(Math.round(Math.max(p.xb - p.xa, p.zb - p.za) / 25), 1, 6);
+      if (!st) { ZUG_W.pl.set(p, st = { soll, naechst: 0 }); for (let k = 0; k < soll && ZUG_W.P.length < ZUG_WMAX; k++) zugWartendNeu(p, false); continue; }   // neu in Reichweite: gleich besetzen (meist noch fern)
+      if (ZUG_W.t > st.naechst && ZUG_W.P.length < ZUG_WMAX && ZUG_W.P.filter(q => q.p === p).length < soll) { st.naechst = ZUG_W.t + 15 + Math.random() * 25; zugWartendNeu(p, true); } }   // langsam wieder auffüllen
+    for (const Z of ZUG.L) if (Z.zust === 'steht' && Z.grund === 'halt' && Z.qs && Z.wt > 3) for (const q of ZUG_W.P) { if (q.ziel || !Z.qs.includes(q.p)) continue;   // einsteigen
+      const P = Z.pts; let bd = 10, bx = 0, bz = 0; for (let i = 0; i + 3 < P.length; i += 2) { const x1 = P[i], z1 = P[i + 1], dx = P[i + 2] - x1, dz = P[i + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((q.x - x1) * dx + (q.z - z1) * dz) / l2, 0, 1), x = x1 + dx * t, z = z1 + dz * t, d = Math.hypot(x - q.x, z - q.z); if (d < bd) { bd = d; bx = x; bz = z; } }
+      if (bd < 10) { const ux = (q.x - bx) / (bd || 1), uz = (q.z - bz) / (bd || 1); q.ziel = [bx + ux * 1.6, bz + uz * 1.6]; q.warte = Math.random() * 2.5; } } }
+  const n = ZUG_WV.map(() => 0), M = _zM, Q = _zQ, V = _zV, S = _zS;
+  ZUG_W.P = ZUG_W.P.filter(q => { if (q.ziel) { if ((q.warte -= dt) > 0) return true; const dx = q.ziel[0] - q.x, dz = q.ziel[1] - q.z, d = Math.hypot(dx, dz); if (d < .3) return false; const s = Math.min(d, 1.25 * dt); q.x += dx / d * s; q.z += dz / d * s; q.a = Math.atan2(dx, dz); }
+    if (Math.abs(q.x - px) > ZUG_WR + 40 || Math.abs(q.z - pz) > ZUG_WR + 40 || n[q.v] >= ZUG_WMAX) return true;
+    Q.setFromAxisAngle(_zV.set(0, 1, 0), q.a); M.compose(V.set(q.x, q.y, q.z), Q, S.set(1, 1, 1)); ZUG_W.M[q.v].setMatrixAt(n[q.v]++, M); return true; });
+  ZUG_W.M.forEach((m, v) => { m.count = n[v]; m.visible = n[v] > 0; m.instanceMatrix.needsUpdate = true; }); }

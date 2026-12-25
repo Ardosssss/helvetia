@@ -1230,6 +1230,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wartende auf den Bahnsteigen (25.12.2026)
+
+- **Neu** (`src/zuege.js`): Auf den Bahnsteigen in der Nähe der Figur (Desktop bis 180 m, Handy bis 110 m) stehen Wartende.
+  - **Anzahl:** 1 bis 6 je Bahnsteig, je nach Länge (eine Person je 25 m); insgesamt höchstens 40 (Handy 16).
+  - **Ort:** zufällige Stellen im Bahnsteigumriss, mit Blick ungefähr zum nächsten Gleis.
+  - **Einsteigen:** Hält ein Zug, gehen die Wartenden bis 10 m neben dem Zug nach 0 bis 2,5 s zu ihm (1,25 m/s) und steigen ein.
+  - **Neue Wartende** kommen alle 15 bis 40 s dazu, bis der Bahnsteig wieder voll ist. Sie erscheinen nur ausserhalb des Blickfelds oder weiter als 70 m.
+  - **Darstellung:** stehende Figuren ohne Gehbewegung, in fünf Kleidungsfarben; je Farbe ein InstancedMesh, also 5 Draw-Calls für alle. Genähert.
+- **Prüfung beschleunigt** (Sursee, 400 s Spielzeit): 12 Wartende auf 2 Bahnsteigen; bei 3 Halten gingen 3 Wartende zum Zug. 0 Fehler.
+- **Sichtprüfung:** Sursee: Wartende auf dem Mittelbahnsteig.
+- **Grenzen:** Es steigt niemand aus. Wer zum Zug geht, gleitet ohne Gehbewegung. Die Figur kann durch Wartende hindurchgehen.
+- **Prüfung** (`pruefung_desktop_wartende.json`, `pruefung_handy_wartende.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,42 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,30 m, 9,2 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
 ## Livegang 100 (25.12.2026)
 
 - Beide Live-Branches stehen auf 66f004f. Neu: Fussgänger queren an Fussgängerampeln, wenn die Autos Rot haben.

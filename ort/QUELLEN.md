@@ -1230,6 +1230,30 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schwäne und Enten am Ufer (25.12.2026)
+
+- **Neu** (`src/voegel.js`, Abschnitt Wasservögel): Auf Seen und Flüssen schwimmen in Ufernähe Gruppen von 2 bis 5 Höckerschwänen oder 4 bis 10 Stockenten. Sie folgen keinen Daten.
+  - **Ort:** 6 bis 30 m vom Ufer, 40 bis 260 m von der Figur, von 6 bis 21 Uhr.
+  - **Aussehen:** Schwan weiss mit orangem Schnabel und schwarzem Höcker; Erpel mit grünem Kopf, weissem Halsring und grauem Körper; Weibchen braun. Genähert.
+  - **Verhalten:** schwimmen langsam (0,2 bis 0,5 m/s) um ihren Platz, ruhen zwischendurch und wenden 3 m vor dem Ufer; leichtes Schaukeln auf der gezeichneten Wasserfläche.
+  - **Anzahl:** höchstens 4 Gruppen (Handy 2); 3 Draw-Calls.
+- **Prüfung beschleunigt** (je 150 s Spielzeit):
+  - Luzern: 3 Entengruppen und 1 Schwanengruppe.
+  - Zürich, Hafen Enge: 4 Entengruppen.
+  - In rund 170 000 Proben war kein Vogel an Land.
+  - Bilder: Schwan beim Steg in Luzern, Erpel am Zürcher Quai. 0 Fehler.
+- **Prüfung** (`pruefung_desktop_wasservoegel.json`, `pruefung_handy_wasservoegel.json`):
+  - Desktop: Fahrt 2 von 2, 0 Kollisionen, Abweichung 1,38 m, 9 von 9, 0 Fehler.
+  - Handy: Fahrt 2 von 2, Abweichung 1,41 m, 9,3 Bilder/s, mittleres Bild 100 ms, 9 von 9, 0 Fehler.
+
+## Livegang 114 (25.12.2026)
+
+- Beide Live-Branches stehen auf 2d7487c. Neu: Rufe der sichtbaren Vögel.
+- Geändert ist nur der Spielcode (`src/klang.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test in Luzern mit Ton:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - In 48 s rückten die Rufzeitpunkte aller Gruppen innerhalb 350 m laufend vor.
+
 ## Rufe der sichtbaren Vögel (25.12.2026)
 
 - **Neu** (`src/klang.js`, `klVoegel`): Die sichtbaren Vogelgruppen rufen an ihrer eigenen Position, bis 350 m. Alles genähert.

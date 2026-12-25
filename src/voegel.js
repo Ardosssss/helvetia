@@ -37,3 +37,34 @@ function updVoegel(dt, px, pz) { if (!started) return; if (!VG.M) vgInit(); VG.t
       const oben = b.gl <= 0 && Math.sin(b.ph * TAU / 2) > 0 ? 1 : 0, m = VG.M[g.art][oben], k = n[g.art][oben]; if (k >= VG_N) continue;
       _vgE.set(0, b.a, g.art === 'milan' ? -.35 : 0); _vgQ.setFromEuler(_vgE); _vgP.set(b.x, b.y, b.z); _vgM.compose(_vgP, _vgQ, _vgS); m.setMatrixAt(k, _vgM); n[g.art][oben]++; } }
   for (const a in VG.M) VG.M[a].forEach((m, o) => { m.count = n[a][o]; m.instanceMatrix.needsUpdate = true; }); }
+/* ============================================================ Schwäne und Enten auf dem Wasser in Ufernähe (genähert, nicht nach Daten)
+   Gruppen von 2 bis 5 Höckerschwänen oder 4 bis 10 Stockenten (Erpel mit grünem Kopf, Weibchen braun) 6 bis 30 m vom Ufer, 40 bis 260 m von der Figur, von 6 bis 21 Uhr;
+   sie schwimmen langsam um ihren Platz und wenden vor dem Ufer. Höchstens 4 Gruppen (Handy 2); 3 Draw-Calls. */
+const WV = { G: [], t: 0, nT: 0, M: null }, WV_MAX = coarse ? 2 : 4, WV_N = 40;
+function wvModell(art) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+  if (art === 'schwan') { const W = '#f4f3ee'; B(-.24, .24, -.08, .3, -.5, .4, W); B(-.18, .18, .28, .42, -.42, .1, W); B(-.05, .05, .3, .85, .32, .42, W); B(-.05, .05, .8, .9, .3, .5, W);   // Körper, Flügel, Hals, Kopf
+    B(-.03, .03, .8, .86, .5, .62, '#e07a22'); B(-.035, .035, .84, .9, .48, .52, '#1b1b1b'); }                                                            // Schnabel, Höcker
+  else { const erpel = art === 'erpel', R = erpel ? '#8d8a84' : '#7a5b3c', KO = erpel ? '#1f5a35' : '#6e5136'; B(-.13, .13, -.05, .15, -.26, .2, R); B(-.1, .1, .12, .2, -.24, -.04, erpel ? '#5b4636' : R);   // Körper, Rücken
+    B(-.05, .05, .14, .3, .14, .24, KO); if (erpel) B(-.052, .052, .14, .17, .14, .24, '#f2f2ee'); B(-.06, .06, .26, .36, .16, .28, KO); B(-.025, .025, .27, .31, .28, .35, '#d9a521'); B(-.06, .06, .02, .1, -.3, -.24, erpel ? '#1b1b1b' : R); }   // Hals, Halsring, Kopf, Schnabel, Schwanz
+  return K.geo(); }
+function wvInit() { WV.M = {}; for (const a of ['schwan', 'erpel', 'ente']) { const m = new THREE.InstancedMesh(wvModell(a), ZUG_MAT, WV_N); m.count = 0; m.frustumCulled = false; scene.add(m); WV.M[a] = m; } }
+const wvLand = (x, z, r) => { for (let k = 0; k < 8; k++) if (waterLevel(x + Math.sin(k * TAU / 8) * r, z + Math.cos(k * TAU / 8) * r) < -1e8) return true; return false; };
+function wvNeu(px, pz) {
+  for (let v = 0; v < 12; v++) { const w = Math.random() * TAU, d = 40 + Math.random() * 220, x = px + Math.sin(w) * d, z = pz + Math.cos(w) * d;
+    if (waterLevel(x, z) < -1e8 || wvLand(x, z, 6) || !wvLand(x, z, 30) || WV.G.some(g => Math.hypot(g.x - x, g.z - z) < 80)) continue;                    // im Wasser, 6 bis 30 m vom Ufer
+    const schwan = Math.random() < .4, n = schwan ? 2 + Math.random() * 4 | 0 : 4 + Math.random() * 7 | 0, T = [];
+    for (let k = 0; k < n; k++) { const tx = x + (Math.random() - .5) * 10, tz = z + (Math.random() - .5) * 10; if (waterLevel(tx, tz) < -1e8) continue; T.push({ art: schwan ? 'schwan' : Math.random() < .5 ? 'erpel' : 'ente', x: tx, z: tz, a: Math.random() * TAU, za: 0, v: 0, nW: Math.random() * 5, y: schWasserY(tx, tz), nY: 0, ph: Math.random() * 6 }); }
+    if (T.length) { WV.G.push({ x, z, T }); return true; } }
+  return false; }
+const _wvM = new THREE.Matrix4(), _wvQ = new THREE.Quaternion(), _wvE = new THREE.Euler(0, 0, 0, 'YXZ'), _wvP = new THREE.Vector3(), _wvS = new THREE.Vector3(1, 1, 1);
+function updWasservoegel(dt, px, pz) { if (!started) return; if (!WV.M) wvInit(); WV.t += dt; const tag = state.time >= 6 && state.time <= 21;
+  if (WV.t > WV.nT) { WV.nT = WV.t + 3; if (tag && WV.G.length < WV_MAX) wvNeu(px, pz); }
+  WV.G = WV.G.filter(g => Math.hypot(g.x - px, g.z - pz) < 400 && (tag || Math.hypot(g.x - px, g.z - pz) > 150));
+  const n = { schwan: 0, erpel: 0, ente: 0 };
+  for (const g of WV.G) for (const b of g.T) { b.nW -= dt; b.ph += dt;
+    if (b.nW <= 0) { b.nW = 4 + Math.random() * 8; b.za = Math.hypot(b.x - g.x, b.z - g.z) > 22 ? Math.atan2(g.x - b.x, g.z - b.z) : b.a + (Math.random() - .5) * 2.5; b.v = Math.random() < .3 ? 0 : (b.art === 'schwan' ? .45 : .35) * (.6 + Math.random() * .6); }   // langsam um den Platz
+    const fx = Math.sin(b.a), fz = Math.cos(b.a); if (b.v > 0 && waterLevel(b.x + fx * 3, b.z + fz * 3) < -1e8) { b.za = b.a + Math.PI * (.6 + Math.random() * .4); b.v *= .5; }   // vor dem Ufer wenden
+    b.a += clamp(angDiff(b.a, b.za), -.6 * dt, .6 * dt); b.x += fx * b.v * dt; b.z += fz * b.v * dt; b.nY -= dt; if (b.nY <= 0) { b.nY = .7; const y = schWasserY(b.x, b.z); if (y > -1e8) b.y = y; }
+    const m = WV.M[b.art]; if (n[b.art] >= WV_N) continue; _wvE.set(Math.sin(b.ph * 1.3) * .03, b.a, Math.sin(b.ph) * .03); _wvQ.setFromEuler(_wvE); _wvP.set(b.x, b.y + Math.sin(b.ph * 1.7) * .02, b.z);
+    _wvM.compose(_wvP, _wvQ, _wvS); m.setMatrixAt(n[b.art]++, _wvM); }
+  for (const a in WV.M) { WV.M[a].count = n[a]; WV.M[a].instanceMatrix.needsUpdate = true; } }

@@ -1230,6 +1230,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 108 (25.12.2026)
+
+- Beide Live-Branches stehen auf fee5c8e. Neu: Lieferwagen, Lastwagen und Traktoren im Verkehr; Lieferwagen und Lastwagen in der Garage.
+- Geändert ist nur der Spielcode (`src/d_ent.js`, `src/klang.js`, gebaut in `index.html`). Kein Upload auf R2. Selbst live geschaltet.
+- Live-Test im Emmental:
+  - 0 Seitenfehler, 0 HTTP-Fehler; alle Dateien der sieben Repo-Ebenen kamen mit 200.
+  - Schnelllauf mit 300 s Spielzeit: Traktoren 12 % der Proben, höchstens 7 m/s.
+
+## Bildrate auf dem Handy-Profil an Orten mit den neuen Systemen (25.12.2026)
+
+- Gemessen im Software-Renderer (SwiftShader) mit dem Profil iPhone 13, 15 s je Ort, nach 20 s Wartezeit. Die Werte vergleichen nur Orte untereinander; ein echtes Gerät ist viel schneller.
+
+| Ort | Bilder/s | mittleres Bild | Draw-Calls | Dreiecke | dabei |
+|---|---|---|---|---|---|
+| Zürich, Hafen Enge | 9,7 | 100 ms | 206 | 265 000 | 4 Boote, 173 Hafenboote, 2 Kursschiffe |
+| Alp bei Engelberg | 7,7 | 117 ms | 59 | 55 000 | 33 Kühe |
+| Beromünster, Fläcke | 11,1 | 83 ms | 150 | 185 000 | – |
+
+- Bei Engelberg ohne Kühe: 7,4 statt 6,7 Bilder/s im selben Lauf, das mittlere Bild bleibt bei 133 ms. Die Kühe kosten also wenig; das Berggelände selbst ist im Software-Renderer langsamer.
+
 ## Lieferwagen, Lastwagen und Traktoren im Verkehr (25.12.2026)
 
 - **Neu** (`src/d_ent.js`): Ausser Bussen wählt jedes Verkehrsfahrzeug seine Art beim Einsetzen neu, nach Strasse und Ort (Anteile genähert):

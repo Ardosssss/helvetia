@@ -2,6 +2,7 @@
 
 Röhren mit glatt verlaufenden Ellipsen-Querschnitten und Ellipsoide in Spielachsen (y oben, +z vorn), Voxel-Remesh zu einer geschlossenen Haut,
 Glätten und Reduzieren mit feinerem Netz an Bereichsgrenzen. Spiel (x, y, z) = Blender (x, -z, y) wie beim glTF-Export mit y oben.
+Netz: kantige Teile ohne Remesh (Röhren, Ringe, Scheiben, Quader, Ellipsoide) mit Bereich je Fläche, für Fahrzeuge (zweirad.py, zug.py).
 """
 import bpy, bmesh, math
 from mathutils import Vector
@@ -78,6 +79,87 @@ class Bau:
 
     def objekt(self, name):
         me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
+
+
+class Netz:
+    """bmesh mit Bereich je Fläche; alle Punkte in Spielachsen (x rechts, y oben, z vorn)."""
+    def __init__(self):
+        self.bm = bmesh.new(); self.marke = {}; self.flach = set()
+
+    def _f(self, vs, m, flach=False):
+        f = self.bm.faces.new(vs); self.marke[f] = m
+        if flach: self.flach.add(f)
+        return f
+
+    def _ring(self, c, t, ra, rb, n, quer):
+        t = t.normalized(); s = quer - t * quer.dot(t)
+        if s.length < 1e-6: s = Vector((0, 1, 0)) - t * t.y
+        s.normalize(); u = t.cross(s)
+        return [c + s * (ra * math.cos(2 * math.pi * k / n)) + u * (rb * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+    def rohr(self, ks, m, n=8, quer=(1, 0, 0), zu=(True, True), flach=False):
+        """ks: Punkte (x, y, z, ra[, rb]); ra quer, rb senkrecht dazu. m: Bereich oder Funktion(Spielpunkt) -> Bereich."""
+        C = [Vector(k[:3]) for k in ks]; q = Vector(quer); R = []
+        for i, k in enumerate(ks):
+            t = C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]
+            R.append([self.bm.verts.new(B(*p)) for p in self._ring(C[i], t, k[3], k[4] if len(k) > 4 else k[3], n, q)])
+        mk = (lambda p: m(p)) if callable(m) else (lambda p: m)
+        for i in range(len(R) - 1):
+            for j in range(n):
+                vs = (R[i][j], R[i][(j + 1) % n], R[i + 1][(j + 1) % n], R[i + 1][j]); c = sum((v.co for v in vs), Vector()) / 4
+                self._f(vs, mk((c.x, c.z, -c.y)), flach)
+        for ende, sg in ((0, 1), (len(R) - 1, -1)):
+            if not zu[0 if ende == 0 else 1]: continue
+            vs = R[ende] if sg < 0 else R[ende][::-1]; c = sum((v.co for v in vs), Vector()) / n
+            self._f(vs, mk((c.x, c.z, -c.y)), True)
+
+    def reif(self, c, R, rr, rx, m, ng, nk, von=0.0, bis=2 * math.pi, zu=False):
+        """Ring um die x-Achse (Reifen, Felge, Schutzblech): Mitte c, Ringradius R, Querschnitt radial rr und quer rx; von/bis Winkel ab vorn (z) über oben."""
+        voll = abs(bis - von - 2 * math.pi) < 1e-6; na = ng if voll else ng + 1; ringe = []
+        for i in range(na):
+            a = von + (bis - von) * i / ng; ca, sa = math.cos(a), math.sin(a); rr_ = []
+            for k in range(nk):
+                b = 2 * math.pi * k / nk; d = R + rr * math.cos(b)
+                rr_.append(self.bm.verts.new(B(c[0] + rx * math.sin(b), c[1] + d * sa, c[2] + d * ca)))
+            ringe.append(rr_)
+        for i in range(ng if voll else ng):
+            j = (i + 1) % na
+            for k in range(nk): self._f((ringe[i][k], ringe[i][(k + 1) % nk], ringe[j][(k + 1) % nk], ringe[j][k]), m)
+
+    def scheibe(self, c, R, d, m, n):
+        """Scheibe um die x-Achse (Bremsscheibe, Kettenblatt, Nabe): Mitte c, Radius R, Dicke d."""
+        S = [[self.bm.verts.new(B(c[0] + s * d / 2, c[1] + R * math.sin(2 * math.pi * k / n), c[2] + R * math.cos(2 * math.pi * k / n))) for k in range(n)] for s in (-1, 1)]
+        for k in range(n): self._f((S[0][k], S[0][(k + 1) % n], S[1][(k + 1) % n], S[1][k]), m)
+        self._f(S[0][::-1], m, True); self._f(S[1], m, True)
+
+    def kiste(self, c, h, m, flach=True):
+        """Quader: Mitte c, halbe Kantenlängen h."""
+        V = [[[self.bm.verts.new(B(c[0] + sx * h[0], c[1] + sy * h[1], c[2] + sz * h[2])) for sz in (-1, 1)] for sy in (-1, 1)] for sx in (-1, 1)]
+        for vs in ((V[0][0][0], V[0][0][1], V[0][1][1], V[0][1][0]), (V[1][0][0], V[1][1][0], V[1][1][1], V[1][0][1]), (V[0][0][0], V[1][0][0], V[1][0][1], V[0][0][1]),
+                   (V[0][1][0], V[0][1][1], V[1][1][1], V[1][1][0]), (V[0][0][0], V[0][1][0], V[1][1][0], V[1][0][0]), (V[0][0][1], V[1][0][1], V[1][1][1], V[0][1][1])):
+            self._f(vs, m, flach)
+
+    def kugel(self, c, r, m, n=12, boden=None):
+        """Ellipsoid; boden(z): Punkte darunter (Spiel-y relativ zur Mitte) auf diese Höhe gedrückt (Helmschale, vorn höher als hinten)."""
+        bm2 = bmesh.new(); bmesh.ops.create_uvsphere(bm2, u_segments=n, v_segments=max(4, n // 2), radius=1); mk = (lambda p: m(p)) if callable(m) else (lambda p: m)
+        for v in bm2.verts:
+            x, y, z = v.co.x * r[0], v.co.z * r[1], -v.co.y * r[2]
+            if boden is not None and y < boden(z): y = boden(z)
+            v.co = B(c[0] + x, c[1] + y, c[2] + z)
+        me = bpy.data.meshes.new('t'); bm2.to_mesh(me); bm2.free(); n0 = len(self.bm.faces); self.bm.from_mesh(me); bpy.data.meshes.remove(me); self.bm.faces.ensure_lookup_table()
+        for f in self.bm.faces[n0:]: c2 = f.calc_center_median(); self.marke[f] = mk((c2.x, c2.z, -c2.y))
+
+    def objekt(self, name):
+        self.bm.faces.index_update(); idx = {f.index: m for f, m in self.marke.items()}; fl = {f.index for f in self.flach}
+        me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
+        for p in me.polygons: p.use_smooth = p.index not in fl
+        ca = me.color_attributes.new('bereich', 'FLOAT_COLOR', 'CORNER')
+        for p in me.polygons:
+            m = idx.get(p.index, 0); col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
+            for li in p.loop_indices: ca.data[li].color = col
+        me.color_attributes.active_color = ca
+        o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+        return sum(len(p.vertices) - 2 for p in me.polygons)
 
 
 def rho(p, e):

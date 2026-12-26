@@ -19,8 +19,8 @@ const SPECIAL = [
 ];
 const geoCache = new Map();
 const VL = {};                                                                // Lage der Lampen je Fahrzeugart [Höhe, halbe Länge, seitlich] (aus vehGeo)
-function vehGeo(kind, paint, stripe) {
-  const key = kind + paint + (stripe || ''); if (geoCache.has(key)) return geoCache.get(key);
+function vehGeo(kind, paint, stripe, fern) {             // fern: Velo und Motorrad ab 30 m in der groben Stufe
+  const key = kind + paint + (stripe || '') + (fern ? '|f' : ''); if (geoCache.has(key)) return geoCache.get(key);
   const P = [], gl = 0x1a2733, dk = 0x1c1e21, B = (...a) => P.push(box(...a));
   const wheels = (r, w, x, zf, zr, rr = r) => { for (const sx of [-1, 1]) { P.push([new THREE.CylinderGeometry(r, r, w, 12), 0x121315, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr, rr, w * (rr > r ? 1.5 : 1), 12), 0x121315, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(r * .55, r * .55, w + .02, 8), 0x9aa0a6, TM(sx * x, r, zf, 1, 1, 1, 0, 0, Math.PI / 2)], [new THREE.CylinderGeometry(rr * .55, rr * .55, w * (rr > r ? 1.5 : 1) + .02, 8), 0x9aa0a6, TM(sx * x, rr, zr, 1, 1, 1, 0, 0, Math.PI / 2)]); } };
   let LP = null; const lights = (y, z, x = .62) => { LP = [y, z, x]; };                     // Lampen erst nach der Karosserie setzen (an deren gemessene Vorder- und Hinterkante)
@@ -52,14 +52,48 @@ function vehGeo(kind, paint, stripe) {
   else if (kind === 'heli') { P.push([new THREE.SphereGeometry(1, 14, 10), paint, TM(0, 1.75, .4, 1.15, 1.15, 2.1)], [new THREE.SphereGeometry(1, 12, 8), gl, TM(0, 1.9, 1.35, 1.0, .92, 1.25)]); B(.34, .34, 4.4, 0, 2.05, -3.4, paint); B(.1, 1.3, .7, 0, 2.6, -5.4, 0xf2f2f0); B(1.5, .08, .5, 0, 2.2, -5.2, 0xf2f2f0); B(.5, .5, .5, 0, 2.95, .2, dk); B(.1, .1, 3.4, -1.0, .06, .4, dk); B(.1, .1, 3.4, 1.0, .06, .4, dk); for (const sx of [-1, 1]) for (const z of [-.5, 1.3]) B(.07, .9, .07, sx * .95, .5, z, dk); B(2.34, .22, .5, 0, 1.75, .3, 0xf2f2f0); }
   if (LP) { const [y, z, x] = LP, g0 = merge(P); g0.computeBoundingBox(); const zf = Math.max(z, g0.boundingBox.max.z - .02), zr = Math.max(z, -g0.boundingBox.min.z - .02); g0.dispose();   // sonst stecken sie in der Kantenrundung
     VL[kind] = [y, zf + .04, x, zr + .04]; for (const sx of [-x, x]) { B(.42, .15, .08, sx, y, zf, 0xfff3c4); B(.42, .13, .08, sx, y + .03, -zr, 0xc81e1e); } }
-  const AB = autoBlender(kind, paint, stripe); if (AB) { geoCache.set(key, AB); return AB; }   // Karosserie aus Blender (Lampenlagen VL wie oben aus den alten Massen)
+  const AB = autoBlender(kind, paint, stripe, fern); if (AB) { geoCache.set(key, AB); return AB; }   // Karosserie aus Blender (Lampenlagen VL wie oben aus den alten Massen)
   const g = merge(P); geoCache.set(key, g); return g;
 }
-function autoBlender(kind, paint, stripe) {             // Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
+function autoBlender(kind, paint, stripe, fern) {             // Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
+  if (kind === 'velo' || kind === 'moto') return zweiradBlender(kind, paint, fern);
   if (!KUH.A || !(KUH.A[kind] || KUH.A[kind + '_grob'])) return null;
   if (kind === 'bus') { const post = !(paint > 0) || paint === 0xf4c400, kb = post ? 0xf4c400 : 0xf2f2f0;                     // Postauto gelb mit rotem Band, Stadtbus weiss mit Sockel und Band in der Stadtfarbe
     return tierGeo(KUH.A, 'bus', [kb, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, post ? 0xc62828 : paint, post ? kb : paint, 0xf6f6f2]); }
   return tierGeo(KUH.A, kind, [paint, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, stripe || paint, paint, kind === 'truck' ? 0xe9e9e5 : paint]); }   // Lastwagen: Kofferaufbau weiss
+const ZWEIRAD_SITZ = {                                     // wie SITZ in pipeline/blender/zweirad.py: Sattel (y oben, z Mitte), Pedale bzw. Fussrasten (x, y, z), Griffe (x, y, z), Vorneigung des Rumpfs
+  velo: { sattel: [.94, -.26], fuss: [[.15, .41, -.18], [-.15, .17, .06]], griff: [.27, 1.0, .25], neigung: .4 },
+  moto: { sattel: [.83, -.25], fuss: [[.17, .39, -.14], [-.17, .39, -.14]], griff: [.31, 1.06, .355], neigung: .3 } };
+function zweiradHaltung(P, S) {                           // Fahrer: Hüfte auf den Sattel, Rumpf vorgeneigt, Beine und Arme als zwei Glieder zum Ziel gebeugt (Knie nach vorn, Ellbogen nach unten hinten). Gibt Lage und Neigung des Kopfs zurück
+  const n = S.neigung, hy = S.sattel[0] + .1, hz = S.sattel[1] + .05; P.hips.position.set(0, hy, hz); P.hips.rotation.x = n;
+  const glied = (L1, L2, ry, rz, ty, tz, knie) => { const dy = ty - ry, dz = tz - rz, D = Math.min(Math.hypot(dy, dz), (L1 + L2) * .999), aT = Math.atan2(-dz, -dy),   // Winkel 0 = hängend, positiv = nach hinten
+      al = Math.acos(clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1)), be = Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1)), a1 = aT + (knie ? -al : al);
+    return [a1, a1 + (knie ? 1 : -1) * (Math.PI - be)]; };
+  for (const [fx, fy, fz] of S.fuss) { const s = fx > 0 ? 'L' : 'R'; let a1 = 0, a2 = 0;   // Fussballen auf das Pedal: der Fuss dreht mit dem Unterschenkel, darum dreimal nachgerechnet
+    for (let k = 0; k < 3; k++) { const oy = -.05 * Math.cos(a2) - .08 * Math.sin(a2), oz = -.05 * Math.sin(a2) + .08 * Math.cos(a2); [a1, a2] = glied(.45, .41, hy, hz, fy - oy, fz - oz, true); }
+    P['leg' + s].rotation.set(a1 - n, 0, Math.sign(fx) * Math.atan2(Math.abs(fx) - .095, .7)); P['shin' + s].rotation.x = a2 - a1; }
+  const [gx, gy, gz] = S.griff, sy = hy + .535 * Math.cos(n), sz = hz + .535 * Math.sin(n);   // Schultergelenk .535 über dem Hüftgelenk
+  for (const s of ['L', 'R']) { const [a1, a2] = glied(.30, .345, sy, sz, gy, gz, false); P['arm' + s].rotation.set(a1 - n, 0, (s === 'L' ? 1 : -1) * Math.atan2(gx - .2, .55)); P['fore' + s].rotation.x = a2 - a1; }
+  return new THREE.Matrix4().makeTranslation(0, hy + .808 * Math.cos(n) - .006 * Math.sin(n), hz + .808 * Math.sin(n) + .006 * Math.cos(n)).multiply(new THREE.Matrix4().makeRotationX(n)); }   // Schädelmitte der Figur
+function geoVereinen(T) {                                 // indizierte Geometrien (Lage, Normale, Farbe) zu einer, je Teil mit eigener Matrix
+  let n = 0, ni = 0; for (const [g] of T) { n += g.attributes.position.count; ni += g.index.count; }
+  const po = new Float32Array(n * 3), no = new Float32Array(n * 3), co = new Float32Array(n * 3), ix = new Uint32Array(ni), v = new THREE.Vector3(), nm = new THREE.Matrix3(); let o = 0, oi = 0;
+  for (const [g, m] of T) { const A = g.attributes, I = g.index; if (m) nm.getNormalMatrix(m); for (let i = 0; i < I.count; i++) ix[oi++] = I.getX(i) + o;
+    for (let i = 0; i < A.position.count; i++, o++) { v.fromBufferAttribute(A.position, i); if (m) v.applyMatrix4(m); po[o * 3] = v.x; po[o * 3 + 1] = v.y; po[o * 3 + 2] = v.z;
+      v.fromBufferAttribute(A.normal, i); if (m) v.applyMatrix3(nm).normalize(); no[o * 3] = v.x; no[o * 3 + 1] = v.y; no[o * 3 + 2] = v.z; co[o * 3] = A.color.getX(i); co[o * 3 + 1] = A.color.getY(i); co[o * 3 + 2] = A.color.getZ(i); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(po, 3)); g.setAttribute('normal', new THREE.BufferAttribute(no, 3)); g.setAttribute('color', new THREE.BufferAttribute(co, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); return g; }
+function zweiradBlender(kind, paint, fern) {              // Velo und Motorrad aus Blender (modelle/zweirad.glb, pipeline/blender/zweirad.py) mit Fahrer aus der Menschenfigur und Helm. fern: grobe Stufe
+  const Z = KUH.Z, S = ZWEIRAD_SITZ[kind]; if (!Z || !S || !(Z[kind] || Z[kind + '_grob']) || !MENSCH.V) return null; const sfx = fern && Z[kind + '_grob'] ? '_grob' : '';
+  const velo = kind === 'velo', h = Math.imul(((paint || 0) >>> 0) ^ 0x5bd1e995, 0x9e3779b1) >>> 0, wahl = (L, k) => L[(h >>> (k * 4)) % L.length];   // Kleidung fest je Lackfarbe (genähert, gestreut)
+  const st = velo ? { skin: wahl([0xe0b090, 0xd9a47c, 0xb07a52, 0xf0c8a8], 0), hair: wahl([0x3a2a1e, 0x6b4a2e, 0x1e1a18, 0xb89060], 2), top: wahl([0x2b4a7a, 0xb8352b, 0x3c6e47, 0xe0d8c8, 0x2a2d33, 0xd9a23a], 3),
+      bottom: wahl([0x2e3a52, 0x23262b, 0x5a5048], 4), shoes: wahl([0x1e1f21, 0xe8e8e4, 0x5a3a28], 5), long: (h >>> 24) % 3 === 0 }
+    : { skin: 0x222324, hair: 0x222324, top: wahl([0x1d1f22, 0x3a3f47, 0x4a3426, 0x2b3a55], 2), bottom: wahl([0x2a2e36, 0x1f2124, 0x3b3f45], 4), shoes: 0x161616 };   // Motorrad: Jacke, Hose, Handschuhe (Haut = Handschuhe, der Kopf steckt im Helm)
+  const rad = tierGeo(Z, kind + sfx, velo ? [paint, 0x1b1c1e, 0xb5b9bd, 0x1f2023, 0xfff3c4, 0xc81e1e, 0xf2f2ee, 0x2b2d31] : [paint, 0x121315, 0x9aa0a6, 0x26282c, 0xfff3c4, 0xc81e1e, 0xf2f2ee, paint]);
+  let kopf = null; const fahrer = menschStatisch(st, P => { kopf = zweiradHaltung(P, S); return null; }, coarse || fern ? '_fern' : '_grob');
+  const helm = tierGeo(Z, 'helm_' + kind + sfx, [velo ? wahl([0xf2f2ee, 0x2a2d33, 0xc8302a, 0x2f6fb0, 0x8fc23a], 7) : paint, 0, 0, 0x2a2d33, 0, 0, 0, 0, 0x111418]);
+  if (!rad || !fahrer || !helm) return null;
+  if (!velo) VL.moto = [.92, .59, 0, .945];                // Nachtlichter an Scheinwerfer und Rücklicht des Modells
+  return geoVereinen([[rad], [fahrer], [helm, kopf]]); }
 const vehMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x555555 });
 const shadowTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(.7, 'rgba(0,0,0,.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });
@@ -362,6 +396,7 @@ function updTraffic(dt, px, pz, pv) {
     if (t.kaputt) { if (Math.hypot(px - t.x, pz - t.z) > 620) placeTraffic(t, px, pz, false); continue; }   // Wrack bleibt stehen
     roadPos(rd, t.s, _ep); let want = [28, 15, 14, 12, 8][rd.cls] * (.8 + t.want / 70); if (t.kind === 'tractor') want = Math.min(want, 7); else if (t.kind === 'truck') want = Math.min(want, 22); else if (t.kind === 'velo') want = Math.min(want, 4.5 + (t.id % 5) * .4); const lane = t.kind === 'velo' ? Math.max(0, rd.w / 2 - .75) : rd.fl & 2 ? 0 : Math.min(rd.w / 4, 1.7), dirx = _ep.tx * t.dir, dirz = _ep.tz * t.dir; t.x = _ep.x - dirz * lane; t.z = _ep.z + dirx * lane;   // Traktor 25 km/h, Lastwagen 80 km/h
     const dx = px - t.x, dz = pz - t.z, d = Math.hypot(dx, dz); if (d > 620) { placeTraffic(t, px, pz, false); continue; }
+    if ((t.kind === 'velo' || t.kind === 'moto') && !t.eigen && !coarse) { const g = vehGeo(t.kind, t.paint, undefined, d > 30); if (t.m.geometry !== g) t.m.geometry = g; }   // Velo und Motorrad ab 30 m grob
     const ahead = dx * dirx + dz * dirz, side = Math.abs(-dx * dirz + dz * dirx); if (ahead > 0 && ahead < 9 + t.sp * .8 && side < 3.2) want = 0;
     if (t.wait > 0) { t.wait -= dt; want = 0; }
     if (rd.vortritt) for (const e of rd.vortritt) { if (e.vor !== t.dir || t.stopOk === e) continue; const dist = (e.sv - t.s) * t.dir; if (dist < -1 || dist > 45) continue;   // Stop: ganz anhalten, 1,5 s; Kein Vortritt: auf 3 m/s abbremsen

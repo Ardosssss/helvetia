@@ -43,6 +43,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Autos: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Velo, Motorrad, Velohelm, Motorradhelm (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/zweirad.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zweirad.glb`, `modelle/zweirad_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Fahrer aus der eigenen Menschenfigur. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1238,6 +1239,37 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Velos und Motorräder aus Blender, Fahrer aus der Menschenfigur (26.12.2026)
+
+- **Was:** Velos und Motorräder im Verkehr sind jetzt in Blender gebaut (`pipeline/blender/zweirad.py`, eigene Arbeit, Formen genähert, keine bestimmte Marke). Masse wie bisher (Radstand, Räder, Lenkerhöhe).
+  - Velo: Trekkingvelo mit Diamantrahmen in Lackfarbe, Reifen, Felgen mit 16 Speichen (nur Desktop), Naben, Gabel, nach hinten geschwungener Lenker mit Griffen, Sattel auf Sattelstütze.
+    - Dazu Kurbeln mit Pedalen in fester Stellung, Kettenblatt, Ritzel und Kette rechts, Schutzbleche, Gepäckträger mit Rücklicht, Scheinwerfer an der Gabelkrone.
+  - Motorrad: Naked Bike mit rundem Scheinwerfer, Tank in Lackfarbe, Sitzbank, Heck mit Rücklicht und weissem Kennzeichen, Gabel mit Bremsscheiben, Gussfelgen, Kotflügel vorn.
+    - Dazu Motor mit Zylinder und Kühlrippen, Rahmen, Schwinge, Federbeine, Fussrasten, Lenker mit Spiegeln, Krümmer und Schalldämpfer rechts.
+- **Fahrer aus der Menschenfigur** (statt Klötzen): Die Figur wird einmal je Farbe in eine feste Haltung gebracht und mit dem Fahrzeug zu einem Netz verbunden.
+  - Die Hüfte sitzt auf dem Sattel, der Rumpf ist vorgeneigt (Velo 23°, Motorrad 17°).
+  - Beine und Arme werden als zwei Glieder zum Ziel gebeugt: Fussballen auf Pedal bzw. Fussraste, Hände an den Griffen. Knie zeigen nach vorn, Ellbogen nach unten hinten.
+  - Velofahrer mit Velohelm (Schale über dem Kopf, Rand vorn über der Stirn), Kleidung und Helmfarbe fest je Lackfarbe (genähert).
+  - Motorradfahrer mit Integralhelm in Lackfarbe und dunklem Visier, Jacke und Hose aus dunklen Tönen, Handschuhe.
+  - Nachtlichter des Motorrads an Scheinwerfer und Rücklicht des Modells.
+- **Kopf der Menschenfigur fest an der Hüfte:** Beim Nachmessen sass der Helm 6 cm vor dem Kopf. Grund: Die automatische Gewichtung in Blender gab rund 20 % der Kopfecken Anteile der Armknochen.
+  - Mit gehobenen Armen verzog sich der Kopf darum nach hinten. Beim Gehen wackelte er leicht mit den Armen.
+  - Jetzt hängen Kopf, Hals und lange Haare nur an der Hüfte (`pipeline/blender/mensch.py`, neu gebaut). Die Laufhaltungen sind unverändert, der Kopf bleibt auch mit erhobenen Armen rund. Danach liegen Helm und Kopf deckungsgleich.
+- **Netz:**
+  - Velo 2912 Dreiecke, mit Fahrer (mittlere Stufe der Figur) und Helm 5470; grob 1864, mit Fahrer (ferne Stufe) und Helm 2584.
+  - Motorrad 3442 Dreiecke, mit Fahrer und Helm 6168; grob 2142, mit Fahrer und Helm 2966.
+  - Desktop zeigt Velos und Motorräder im Verkehr ab 30 m in der groben Stufe mit ferner Figur. `modelle/zweirad.glb` enthält darum beide Stufen (356 kB), `modelle/zweirad_grob.glb` nur die grobe (142 kB, Handy).
+- **Prüfung:**
+  - Je zwei Velos und Motorräder nebeneinander: von vorn, von der Seite, von hinten, dazu Köpfe nah. Bilder geprüft. 0 Fehler.
+  - Die Lage von Kopf und Helm wurde im verformten Netz nachgemessen.
+  - Die Menschenfigur mit allen Haltungen wurde erneut geprüft, Bild geprüft.
+- **Leistung:** Der Testrechner war in diesem Abschnitt allgemein langsamer und schwankte stark. Darum lief der Stand davor (Commit b11748b) unter gleichen Bedingungen zum Vergleich.
+  - Erste Regression ohne Detailstufe: Desktop 1,2 statt 1,3 Bilder/s (Median 867 statt 783 ms). Das sah nach 10 % Mehraufwand aus, darum die grobe Stufe ab 30 m.
+  - Danach drei Desktop-Fahrten direkt nacheinander (nur Fahrt): alt 783 ms, neu 750 ms, alt 750 ms Median, je 1,3 Bilder/s. Kein messbarer Unterschied.
+  - Das Handy lief mit gleichem Code einmal mit 6,7 und einmal mit 5,8 Bilder/s, so stark schwankt der Rechner.
+- **Regression** (TAG zweirad2, mit Detailstufe): Desktop 2/2 Ziele, 9/9 Wände, 1,2 Bilder/s (Median 850 ms); Handy 2/2, 9/9, 5,8 Bilder/s. 0 Fehler.
+- **Werkzeug:** Die Hilfsklasse `Netz` (Röhren, Ringe, Scheiben, Quader, Ellipsoide mit Bereich je Fläche) steht jetzt in `pipeline/blender/bau.py`, für weitere Fahrzeuge.
 
 ## Livegang 152 (26.12.2026)
 

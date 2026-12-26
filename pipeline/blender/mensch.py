@@ -124,9 +124,11 @@ def figur(name, lang, ziel, arm):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); arm.select_set(True); bpy.context.view_layer.objects.active = arm
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
     gr = {g.index: g.name for g in o.vertex_groups}
-    for v in me.vertices:                                   # schärfen (w^3), Augen/Brauen und Kopf fest an der Hüfte
-        ws = [(g.group, g.weight) for g in v.groups if g.weight > 0]
-        if not ws: o.vertex_groups['hips'].add([v.index], 1.0, 'REPLACE'); continue
+    for v in me.vertices:                                   # schärfen (w^3); Kopf, Hals und lange Haare fest an der Hüfte (Bone Heat gab ihnen Anteile der Arme, so verzog sich der Kopf bei gehobenen Armen)
+        ws = [(g.group, g.weight) for g in v.groups if g.weight > 0]; x, y, _ = S(v.co)
+        if not ws or y > 1.53 or (y > 1.49 and abs(x) < .09):
+            for g in o.vertex_groups: g.remove([v.index])
+            o.vertex_groups['hips'].add([v.index], 1.0, 'REPLACE'); continue
         q = [(gi, w ** 3) for gi, w in ws]; s = sum(w for _, w in q)
         for gi, w in q: o.vertex_groups[gr[gi]].add([v.index], w / s, 'REPLACE')
     for p in me.polygons:

@@ -9,6 +9,7 @@ Wartehalle mit Glaswänden, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und La
 Strassenlampe: Mast (Höhe 1, im Spiel auf die Masthöhe gestreckt), Mastfuss, Ausleger mit Leuchtengehäuse, Leuchtfläche (leuchtet nachts); Wandleuchte mit Arm und Laterne.
 Spielgeräte (Masse wie umgGeraet in src/umgebung.js): Schaukel, Hangrutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft.
 Lichtsignal: Mast, Gehäuse mit Blende, drei dunkle Lampen mit Schuten (die leuchtende Lampe zeichnet src/ampeln.js davor, bei z 0,235).
+Bahnübergang: Blinklicht mit Andreaskreuz (die blinkende Lampe zeichnet src/zuege.js bei x ±0,22, y 2,2, z 0,105), Schrankenantrieb.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -410,6 +411,36 @@ def ampel(name):
     return N
 
 
+def gedreht_z(N, c, h, m, dreh):
+    """Quader um die z-Achse gedreht: Mitte c, halbe Kantenlängen h."""
+    n0 = len(N.bm.verts); N.kiste((0, 0, 0), h, m); N.bm.verts.ensure_lookup_table(); cd, sd = math.cos(dreh), math.sin(dreh)
+    for v in N.bm.verts[n0:]:
+        x, y, z = v.co.x, v.co.z, -v.co.y
+        v.co = B(c[0] + x * cd - y * sd, c[1] + x * sd + y * cd, c[2] + z)
+
+
+def blinklicht(name):
+    N = Netz()
+    N.kiste((0, .02, 0), (.12, .02, .12), HAUPT)                                                  # Fussplatte
+    N.rohr([(0, .04, 0, .06), (0, 3.0, 0, .055)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, True))   # Mast
+    N.kiste((0, 2.2, .045), (.4, .16, .02), DUNKEL)                                               # Blende
+    for x in (-.22, .22):
+        N.rohr([(x, 2.2, .065, .11), (x, 2.2, .085, .11)], ROT, n=12, quer=(1, 0, 0), zu=(False, True))   # Lampenglas, dunkel
+        schute(N, (x, 2.2), .13, .065, .2, DUNKEL)
+    for dreh in (.55, -.55):                                                                      # Andreaskreuz: rot gerandet, weiss
+        gedreht_z(N, (0, 2.78, .035), (.58, .1, .008), ZWEIT, dreh)
+        gedreht_z(N, (0, 2.78, .046), (.55, .07, .004), HELL, dreh)
+    return N
+
+
+def schranke(name):
+    N = Netz()
+    N.kiste((0, .03, 0), (.18, .03, .18), DUNKEL)                                                 # Sockel
+    N.kiste((0, .58, 0), (.15, .52, .15), HAUPT)                                                  # Antriebskasten
+    N.rohr([(-.15, 1.1, 0, .15, .06), (.15, 1.1, 0, .15, .06)], ZWEIT, n=8, quer=(0, 1, 0))       # gewölbter Deckel, rot
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
@@ -418,7 +449,7 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf),
                  ('sp_schaukel', sp_schaukel), ('sp_rutsche_frei', sp_rutsche_frei), ('sp_sandkasten', sp_sandkasten), ('sp_spielturm', sp_spielturm), ('sp_federtier', sp_federtier),
                  ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft),
-                 ('ampel', ampel)):
+                 ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

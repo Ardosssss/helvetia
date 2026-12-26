@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 181 (26.12.2026)
+
+- **Stand:** Commit 74bb8e3 (Boden mit dem 10-cm-Luftbild, eingebrannte Schlagschatten aufgehellt) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Am Hirschenplatz liegt das Fokusbild Beromünster mit Schattenmaske auf allen vier 800-m-Bodenkacheln darunter. Prüfwand Hirschenplatz, Parkstreifen, Gärten von schräg oben. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Scharfes Luftbild am Boden, eingebrannte Schatten aufgehellt (26.12.2026)
 
 - **Befund:** Die Geländestücke sind 800 m gross, die 10-cm-Fokusbilder 420 m. Ein Fokusbild deckte nie ein ganzes Stück, am Boden lag darum überall die 0,39-m-Kachel (`z/h_*.jpg`), die 10-cm-Bilder erschienen nur auf den Dächern. Zudem sind die Schlagschatten der Befliegung (Morgensonne) ins Luftbild eingebrannt, z. B. war der Boden westlich vom Hotel Hirschen fast schwarz.

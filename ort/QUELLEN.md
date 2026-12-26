@@ -1241,6 +1241,12 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 155 (26.12.2026)
+
+- **Stand:** Commit 8b9ae44 (Modelldateien 29 % kleiner) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Alle 11 Modelldateien laden mit dem neuen Hash (`?v=4aaaadd097`). Züge bei Sursee und Velos/Motorräder mit Fahrern sehen aus wie vorher (5470 bzw. 6168 Dreiecke), Bilder geprüft.
+  - 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Modelldateien verkleinert (26.12.2026)
 
 - **Was:** Alle 14 Modelldateien (`modelle/*.glb`) speichern die Bereichsfarben jetzt als Bytes statt 16-Bit-Zahlen und die Normalen als vorzeichenbehaftete Bytes statt 32-Bit-Gleitkommazahlen (glTF-Erweiterung `KHR_mesh_quantization`, 4 Bytes je Ecke).

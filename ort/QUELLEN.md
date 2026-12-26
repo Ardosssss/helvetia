@@ -49,7 +49,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
-| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang, Bahnsignale, Prellbock, Fahrleitungsmast mit Ausleger, Trog und Stock des Dorfbrunnens (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
+| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang, Bahnsignale, Prellbock, Fahrleitungsmast mit Ausleger, Trog und Stock des Dorfbrunnens, Achteck- und Rundbrunnen mit Säule (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1245,6 +1245,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Achteck- und Rundbrunnen aus Blender (26.12.2026)
+
+- **Was:** Achteck- und Rundbrunnen (`src/objekte.js`, Formen `trog_achteck` und `trog_rund`) haben jetzt Trog und Säule aus Blender (`pipeline/blender/moebel.py`, eigene Arbeit, Formen genähert, keine bestimmte Vorlage). Lage, Radius und Säulenhöhe aus den Daten, Farben (gefasste Säule, Vergoldung), Wasser, Röhren, Strahlen, Ringe und Figur wie bisher.
+  - Trog als Drehkörper: Sockel, Wand, vorstehender Kranz, Innenwand und Boden; harte Kanten im Profil, der Achtecktrog flach schattiert. Im Spiel auf den Radius gestreckt.
+  - Säule aus profiliertem Fuss, leicht verjüngtem Schaft (auf die Höhe gestreckt) und ausladendem Kapitell.
+  - Schalenbrunnen und alle anderen Formen bleiben unverändert; ohne `modelle/moebel.glb` wie bisher.
+- **Netz:** Achtecktrog 128 Dreiecke (bisher 32), Rundtrog 288 (72), Säule 160 (64). `modelle/moebel.glb` jetzt 293 kB.
+- **Prüfung:** Achteckbrunnen in Beromünster nah und von oben, dazu die zwei Dorfbrunnen unverändert. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG br8blender): Desktop 2/2 Ziele, 9/9 Wände, 2,7 Bilder/s (Median 350 ms); Handy 2/2, 9/9, 10,2 Bilder/s. 0 Fehler.
 
 ## Livegang 170 (26.12.2026)
 

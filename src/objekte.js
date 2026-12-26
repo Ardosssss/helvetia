@@ -48,9 +48,11 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
         c3 = objHex(o.c3), c4 = objHex(o.c4);                                  // c3: farbig gefasste Säule, c4: Kapitell/Vergoldung
       if (form === 'schale') Cy(.25, .35, .55, 10, 0, .275, 0, stein);
       if (+o.stufe > 0) Cy(R + .7, R + .75, +o.stufe, seg, 0, +o.stufe / 2 - .02, 0, objHex(o.c5) || stein);     // flache Plattform (Stufe) unter dem Trog
-      Cy(R, R * (form === 'schale' ? .55 : 1), hb, seg, 0, y0 + hb / 2, 0, stein, 0, 0, true); Cy(R - .12, R - .12, .04, seg, 0, y0 + hb - .14, 0, OBJ_WASSER);
-      Cy(R + .04, R + .04, .08, seg, 0, y0 + hb, 0, stein, 0, 0, true);
-      if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2); Cy(.2, .27, hs, 8, 0, hs / 2, 0, c3 || (c2 && form === 'trog_achteck' && !o.fig ? c2 : stein)); Cy(.34, .26, .16, 8, 0, hs + .08, 0, c4 || stein);
+      const R0 = rund ? 1.2 : 1.7, BT = form !== 'schale' && objBlender(rund ? 'brunnenrund' : 'brunnen8', stein, M(0, 0, 0, 0, 0, 0, R / R0, 1, R / R0));   // Trog aus Blender, auf den Radius gestreckt
+      if (BT) T.push(BT); else { Cy(R, R * (form === 'schale' ? .55 : 1), hb, seg, 0, y0 + hb / 2, 0, stein, 0, 0, true); Cy(R + .04, R + .04, .08, seg, 0, y0 + hb, 0, stein, 0, 0, true); }
+      Cy(R - .12, R - .12, .04, seg, 0, y0 + hb - .14, 0, OBJ_WASSER);
+      if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2), sc = c3 || (c2 && form === 'trog_achteck' && !o.fig ? c2 : stein), BS = [objBlender('saeulenfuss', sc, M(0, 0, 0)), objBlender('saeulenschaft', sc, M(0, .2, 0, 0, 0, 0, 1, hs - .2, 1)), objBlender('saeulenkapitell', c4 || stein, M(0, hs, 0))];
+        if (BS.every(Boolean)) T.push(...BS); else { Cy(.2, .27, hs, 8, 0, hs / 2, 0, sc); Cy(.34, .26, .16, 8, 0, hs + .08, 0, c4 || stein); }   // Säule aus Blender: Fuss, gestreckter Schaft, Kapitell
         if (c4) for (const f of [.3, .55, .8]) Cy(.23, .23, .07, 8, 0, hs * f, 0, c4);                      // goldene Ringe an der Säule
         for (const s of [1, -1]) { Cy(.02, .02, .4, 6, s * .38, Math.min(hs, 1.1), 0, '#5b5f63', 0, Math.PI / 2); Cy(.015, .015, Math.min(hs, 1.1) - (hb - .14), 5, s * .6, (Math.min(hs, 1.1) + hb - .14) / 2, 0, OBJ_STRAHL); }
         if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16, k = o.fig ? clamp(hs / 2.6, 1, 1.7) : 1;      // Figur auf dem Stock, bei hohen Säulen lebensgross

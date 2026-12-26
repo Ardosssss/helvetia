@@ -13,6 +13,7 @@ Bahnübergang: Blinklicht mit Andreaskreuz (die blinkende Lampe zeichnet src/zue
 Bahnsignale (Masse wie bahnSigV in src/bahn.js): Hauptsignal mit Bühne und Leiter, Vorsignal, Zwergsignal, Prellbock.
 Fahrleitungsmast: H-Profil der Höhe 1 (im Spiel auf die Masthöhe gestreckt), Ausleger der Länge 1 entlang +z (im Spiel auf den Abstand bis zur Gleismitte gestreckt) mit Tragrohr, Strebe und Isolatoren.
 Dorfbrunnen (objekte.js, klassische Form): Steintrog 3 × 1,3 × 0,8 m mit Sockel und Kranz (im Spiel auf Länge und Breite gestreckt), Brunnenstock aus Fuss, Schaft der Höhe 1 (auf die Stockhöhe gestreckt) und Kapitell.
+Achteck- und Rundbrunnen: Trog als Drehkörper (Radius 1,7 bzw. 1,2 m, im Spiel auf den Radius gestreckt), Säule aus Fuss, Schaft der Höhe 1 und Kapitell.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -551,8 +552,47 @@ def brunnenkapitell(name):
 
 
 
+def drehen(N, profil, n, m, flach=False):
+    """Drehkörper um die y-Achse aus dem geschlossenen Profil [(r, y), ...]; Punkte mit r = 0 liegen auf der Achse. Ecke k bei Winkel 2πk/n ab +z (wie THREE.CylinderGeometry).
+    Jeder Profilabschnitt hat eigene Punkte (harte Kanten im Profil); die Umlaufrichtung des Profils gibt die Flächen nach aussen vor."""
+    ring = lambda r, y: [N.bm.verts.new(B(0, y, 0))] if r == 0 else [N.bm.verts.new(B(r * math.sin(2 * math.pi * k / n), y, r * math.cos(2 * math.pi * k / n))) for k in range(n)]
+    for i in range(len(profil)):
+        p, q = profil[i], profil[(i + 1) % len(profil)]
+        if p[0] == 0 and q[0] == 0: continue
+        a, b = ring(*p), ring(*q)
+        for k in range(n):
+            if len(a) == 1: N._f((a[0], b[(k + 1) % n], b[k]), m, flach)
+            elif len(b) == 1: N._f((a[k], a[(k + 1) % n], b[0]), m, flach)
+            else: N._f((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]), m, flach)
+
+
+def trog_profil(R0):
+    return [(0, 0), (R0 + .06, 0), (R0 + .06, .08), (R0, .08), (R0, .74), (R0 + .04, .74), (R0 + .04, .82), (R0 - .16, .82), (R0 - .16, .2), (0, .2)]
+
+
+def brunnen8(name):
+    N = Netz(); drehen(N, trog_profil(1.7), 8, HAUPT, flach=True); return N
+
+
+def brunnenrund(name):
+    N = Netz(); drehen(N, trog_profil(1.2), 18, HAUPT); return N
+
+
+def saeulenfuss(name):
+    N = Netz(); drehen(N, [(0, 0), (.33, 0), (.33, .09), (.3, .12), (.28, .2), (0, .2)], 8, HAUPT); return N
+
+
+def saeulenschaft(name):
+    N = Netz(); N.rohr([(0, 0, 0, .28), (0, 1, 0, .21)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, False)); return N
+
+
+def saeulenkapitell(name):
+    N = Netz(); drehen(N, [(0, 0), (.24, 0), (.27, .04), (.34, .1), (.36, .12), (.36, .16), (0, .16)], 8, HAUPT); return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
+DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell'}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
                  ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
                  ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
@@ -562,8 +602,11 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke),
                  ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock),
                  ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger), ('brunnentrog', brunnentrog),
-                 ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell)):
-    N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
+                 ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell),
+                 ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell)):
+    N = fn(name)
+    if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
+    zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)
 print('Dreiecke:', zahl, '| Datei', os.path.getsize(ZIEL), 'Bytes')

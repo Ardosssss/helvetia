@@ -99,7 +99,12 @@ function updSchiffe(dt, px, pz) { if (!started) return; schLaden(); if (!SCH.dat
 const BOOT = { L: [], t: 0, nT: 0, G: {} }, BOOT_MAX = coarse ? 4 : 9, BOOT_R = coarse ? 700 : 1100, BOOT_SEGEL = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const BOOT_RUMPF = ['#f3f3ef', '#f3f3ef', '#1f3350', '#9e2a2b'];
 function bootWasser(x, z, r) { if (waterLevel(x, z) < -1e8) return false; let n = 0; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; if (waterLevel(x + Math.sin(a) * r, z + Math.cos(a) * r) > -1e8) n++; } return n === 8; }   // offenes Wasser: Punkt und Ring im Wasser
-function bootModell(art, farbe, hafen) { const K = zugBauer(), S = zugBauer(), J = zugBauer(), segel = art === 'segel', L = segel ? 8.5 : 6.5, W = segel ? 2.7 : 2.4, h = W / 2, zb = L / 2 - (segel ? 2.6 : 2), WEISS = '#f4f4f0';
+function bootBlender(art, farbe, hafen) {                 // Segel- und Motorboote aus Blender (modelle/schiff.glb, pipeline/blender/schiff.py): Rumpf in der Bootsfarbe, Segel gewölbt und drehbar wie bisher
+  const M = KUH.Schiff, n = art === 'segel' ? (hafen ? 'segelboot_hafen' : 'segelboot') : 'motorboot'; if (!M || !(M[n] || M[n + '_grob'])) return null;
+  const F = [farbe, '#f4f4f0', '#e4e4de', '#2a3036', '#c9ccce', '#f2f0e8', '#24456b', '#2b5d8a', '#3a4650', '#c8c2b4', '#202326'];   // Rumpf, Deck, Kajüte, Fenster, Mast, Segel, Persenning, Streifen, Scheibe, Sitz, Motor
+  const k = tierGeo(M, n, F); if (!k) return null; const segel = art === 'segel', L = segel ? 8.5 : 6.5;
+  return { k, s: segel && !hafen ? tierGeo(M, 'grosssegel', F) : null, j: segel && !hafen ? tierGeo(M, 'fock', F) : null, L, W: segel ? 2.7 : 2.4, KL: 60, mast: [0, 0, 1.0], fock: [0, 0, L / 2 - .1] }; }
+function bootModell(art, farbe, hafen) { const B0 = bootBlender(art, farbe, hafen); if (B0) return B0; const K = zugBauer(), S = zugBauer(), J = zugBauer(), segel = art === 'segel', L = segel ? 8.5 : 6.5, W = segel ? 2.7 : 2.4, h = W / 2, zb = L / 2 - (segel ? 2.6 : 2), WEISS = '#f4f4f0';
   K.hexa([[-h * .45, -.45, -L / 2], [h * .45, -.45, -L / 2], [-h * .9, .7, -L / 2], [h * .9, .7, -L / 2], [-h * .5, -.5, zb], [h * .5, -.5, zb], [-h, .75, zb], [h, .75, zb]], fi => fi === 3 ? WEISS : farbe);   // Rumpf, Deck oben
   K.hexa([[-h * .5, -.5, zb], [h * .5, -.5, zb], [-h, .75, zb], [h, .75, zb], [-.05, .1, L / 2], [.05, .1, L / 2], [-.08, .85, L / 2 + .3], [.08, .85, L / 2 + .3]], fi => fi === 3 ? WEISS : farbe);   // Bug
   if (segel) { K.kiste(-.85, .85, .7, 1.25, -1.2, 1.4, '#e4e4de'); K.kiste(-.86, .86, .95, 1.1, -.9, 1.1, '#2a3036'); K.stab([0, .7, 1.0], [0, 11.6, 1.0], .07, '#c9ccce');   // Kajüte mit Fenstern, Mast

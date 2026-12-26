@@ -1,4 +1,4 @@
-"""Kursschiff und Autofähre für die Schweizer Seen -> ../../modelle/schiff.glb (Desktop) und schiff_grob.glb (Handy).
+"""Kursschiff, Autofähre, Segel- und Motorboote für die Schweizer Seen -> ../../modelle/schiff.glb (Desktop) und schiff_grob.glb (Handy).
 Eigene Arbeit, per Skript in Blender gebaut, Formen genähert, kein bestimmtes Schiff.
 
 Masse wie schModell in src/schiffe.js (Kursschiff 48 × 9 m, Fähre 50 × 13 m, Rumpf 1,6 m unter Wasser), damit Lichter, Kielwasser und Anlegestellen passen.
@@ -8,6 +8,8 @@ Rumpf als Loft aus Querschnitten: gerundeter Boden, senkrechte Bordwand, Bug mit
   Fähre: an beiden Enden gleich (Doppelender), Wagendeck mit Seitenwänden und Rampen, Aufbau auf einer Seite mit Fensterband, Brücke oben.
 Je Art zwei Netze: '<art>' (mit Bereichen) und '<art>_glas' (Scheiben vor den Fensterbändern), dazu '<art>_grob' und '<art>_glas_grob'.
 Bereiche je Fläche (Bits wie bei mensch.py): 0 Rumpf, 1 weiss, 2 rote Linie, 3 Fensterband, 4 Deck, 5 Frontscheibe, 6 Kamin, 7 Kaminkopf, 8 Mast, 9 Fahne rot, 10 Fahne weiss, 11 Geländer.
+Boote: Segelboot (Rumpf mit Kiel und Ruder, Kajüte, Mast mit Stagen, im Hafen mit Baum und Persenning) mit gewölbtem Grosssegel samt Baum und Fock als eigene Netze,
+  Motorboot mit Zierstreifen, Cockpit, Steuerstand, Windschutzscheibe und Aussenbordmotor. Eigene Bereiche (siehe unten bei den Booten).
 Aufruf: python3 schiff.py (Python mit dem Modul bpy) oder blender -b -P schiff.py
 """
 import bpy, bmesh, math, os, sys
@@ -133,11 +135,96 @@ def faehre(name, fein):
     return N.objekt(name), G.objekt(name.replace('_grob', '') + '_glas' + ('_grob' if name.endswith('_grob') else ''))
 
 
+# Boote (Masse wie bootModell in src/schiffe.js): Segelboot 8,5 × 2,7 m, Motorboot 6,5 × 2,4 m. Eigene Bereiche: 0 Rumpf (Farbe je Boot), 1 Deck, 2 Kajüte, 3 Fenster, 4 Mast und Baum,
+# 5 Segel, 6 Persenning, 7 Zierstreifen, 8 Windschutzscheibe, 9 Sitzbank, 10 Aussenbordmotor
+B_RUMPF, B_DECK, B_KAJ, B_FEN, B_MAST, B_SEGEL, B_PERS, B_STREIF, B_SCHEIBE, B_SITZ, B_MOTOR = range(11)
+
+
+def bootsrumpf(N, L, W, zb, tief, fein, spiegel=.55):
+    """Bootsrumpf: Loft mit ausgestellten Seiten, Deckssprung (vorn höher), spitzem Bug mit geneigtem Steven und Spiegelheck."""
+    h = W / 2; nb = 8 if fein else 4
+    def schnitt(f, k, d):                                                                        # halber Querschnitt: Kiel, Kimm, Bordwand ausgestellt bis Deck d
+        return [(0, -k), (h * f * .45, -k * .9), (h * f * .85, 0), (h * f, d), (0, d)]
+    S = [(-L / 2, spiegel, tief * .6, .7, 0), (-L / 2 + .8, .85, tief * .8, .7, 0), (0, 1, tief, .72, 0), (zb, 1, tief, .75, 0)]
+    S += [(zb + (L / 2 - zb) * (i / nb), math.sqrt(max(0, 1 - (i / nb) ** 2.2)), tief * (1 - .75 * (i / nb)), .75 + .1 * (i / nb), i / nb) for i in range(1, nb + 1)]
+    R = []
+    for z, f, k, d, sb in S:
+        ring = [(x, y, z + (sb ** 2 * .3 * (y + k) / (d + k) if sb else 0)) for x, y in schnitt(max(f, .03), k, d)]
+        H = ring + [(-x, y, zz) for x, y, zz in reversed(ring[1:-1])]
+        R.append([N.bm.verts.new(B(*q)) for q in H])
+    n = len(R[0])
+    for i in range(len(R) - 1):
+        for j in range(n):
+            vs = (R[i][j], R[i][(j + 1) % n], R[i + 1][(j + 1) % n], R[i + 1][j]); c = sum((v.co for v in vs), B(0, 0, 0)) / 4
+            N._f(vs, B_DECK if c.z > .68 and abs(c.x) < h * .97 else B_RUMPF, flach=c.z > .68)
+    N._f(R[0][::-1], B_RUMPF, True); N._f(R[-1], B_RUMPF, True)
+
+
+def segelflaeche(N, punkte, wolb, nu, nv, m):
+    """Gewölbtes Segel als Dreiecksnetz: punkte = (Hals, Kopf, Schothorn), wolb = Wölbung (m) quer zur Segelebene in x."""
+    A, K, S_ = punkte
+    V = []
+    for i in range(nv + 1):                                                                      # Reihen von unten (Unterliek) nach oben (Kopf)
+        v = i / nv; vorn = [A[j] + (K[j] - A[j]) * v for j in range(3)]; hinten = [S_[j] + (K[j] - S_[j]) * v for j in range(3)]
+        reihe = []
+        for j in range(nu + 1):
+            u = j / nu; q = [vorn[t] + (hinten[t] - vorn[t]) * u for t in range(3)]; q[0] += wolb * math.sin(math.pi * u) * (1 - v * .85)
+            reihe.append(N.bm.verts.new(B(*q)))
+        V.append(reihe)
+    for i in range(nv):
+        for j in range(nu): N._f((V[i][j], V[i][j + 1], V[i + 1][j + 1], V[i + 1][j]), m)
+
+
+def segelboot(name, fein, hafen=False):
+    L, W = 8.5, 2.7; zb = L / 2 - 2.6; N = Netz(); h = W / 2
+    bootsrumpf(N, L, W, zb, .5, fein, spiegel=.6)
+    N.kiste((0, -.95, .2), (.05, .5, .55), B_RUMPF); N.kiste((0, -.55, -L / 2 + .5), (.03, .35, .2), B_RUMPF)   # Kiel und Ruder
+    N.kiste((0, .97, .1), (.85, .26, 1.3), B_KAJ)                                                # Kajüte
+    for s in (-1, 1): N.kiste((s * .855, 1.02, .1), (.01, .07, .9), B_FEN)                       # Kajütfenster
+    N.rohr([(0, .75, 1.0, .07), (0, 11.6, 1.0, .05)], B_MAST, n=6 if fein else 4)                 # Mast
+    N.rohr([(0, 11.0, 1.0, .015), (0, .78, L / 2 - .05, .012)], B_MAST, n=3)                      # Vorstag
+    for s in (-1, 1): N.rohr([(0, 11.0, 1.0, .012), (s * (h - .05), .78, 1.0, .012)], B_MAST, n=3)   # Wanten
+    if fein:
+        for s in (-1, 1): N.rohr([(s * (h - .08), 1.25, -L / 2 + .4, .015), (s * (h - .08), 1.25, zb, .015)], B_MAST, n=3)   # Reling
+    if hafen:
+        N.rohr([(0, 1.45, 1.0, .06), (0, 1.45, -2.7, .06)], B_MAST, n=6)                          # Baum
+        N.rohr([(0, 1.52, .95, .18, .2), (0, 1.5, -1.0, .2, .2), (0, 1.48, -2.7, .12, .14)], B_PERS, n=8 if fein else 5, quer=(1, 0, 0))   # Persenning
+    bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
+    return N.objekt(name)
+
+
+def segel(fein, sfx):
+    """Grosssegel mit Baum (Ursprung am Mast) und Fock (Ursprung am Vorstag-Fuss), gewölbt; im Spiel drehbar."""
+    nu, nv = (6, 8) if fein else (3, 4)
+    G = Netz(); G.rohr([(0, 1.45, 0, .06), (0, 1.45, -3.7, .05)], B_MAST, n=6 if fein else 4)
+    segelflaeche(G, ((0, 1.55, -.05), (0, 11.3, -.05), (0, 1.55, -3.6)), .28, nu, nv, B_SEGEL)
+    F = Netz(); segelflaeche(F, ((0, .9, 0), (0, 9.6, -2.95), (0, .9, -2.7)), .22, nu, nv, B_SEGEL)
+    return {'grosssegel' + sfx: G.objekt('grosssegel' + sfx), 'fock' + sfx: F.objekt('fock' + sfx)}
+
+
+def motorboot(name, fein):
+    L, W = 6.5, 2.4; zb = L / 2 - 2; N = Netz(); h = W / 2
+    bootsrumpf(N, L, W, zb, .4, fein, spiegel=.75)
+    N.kiste((0, .52, -L / 2 + 2.2), (h + .015, .06, 2.0), B_STREIF)                               # Zierstreifen
+    N.kiste((0, .7, -L / 2 + 1.6), (h - .12, .06, 1.3), B_SITZ)                                  # Cockpitboden
+    N.kiste((0, .86, -L / 2 + 1.1), (.7, .14, .5), B_SITZ)                                        # Sitzbank
+    N.kiste((0, .97, zb - 2.3), (.35, .19, .3), B_KAJ)                                            # Steuerstand
+    for d in (0, -.012):                                                                         # Windschutzscheibe, beidseitig (zwei Flächen knapp hintereinander)
+        V = [N.bm.verts.new(B(x, y, z + d)) for x, y, z in ((-.9, .78, zb - 1.6), (.9, .78, zb - 1.6), (.8, 1.3, zb - 2.0), (-.8, 1.3, zb - 2.0))]
+        N._f(V if d == 0 else V[::-1], B_SCHEIBE, True)
+    N.kiste((0, .45, -L / 2 - .2), (.2, .6, .18), B_MOTOR); N.kiste((0, 1.0, -L / 2 - .15), (.24, .18, .3), B_MOTOR)   # Aussenbordmotor
+    bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
+    return N.objekt(name)
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for art, fn in (('motor', kursschiff), ('faehre', faehre)):
     for fein, sfx in ((True, ''), (False, '_grob')):
         zahl[art + sfx], zahl[art + '_glas' + sfx] = fn(art + sfx, fein)
+for fein, sfx in ((True, ''), (False, '_grob')):
+    zahl['segelboot' + sfx] = segelboot('segelboot' + sfx, fein); zahl['segelboot_hafen' + sfx] = segelboot('segelboot_hafen' + sfx, fein, hafen=True)
+    zahl.update(segel(fein, sfx)); zahl['motorboot' + sfx] = motorboot('motorboot' + sfx, fein)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, [n for n in zahl if '_grob' not in n]); statisch_exportieren(ZIEL.replace('.glb', '_grob.glb'), [n for n in zahl if '_grob' in n])   # Desktop und Handy getrennt
 print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

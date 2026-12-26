@@ -4092,8 +4092,11 @@ function vehGeo(kind, paint, stripe) {
   const AB = autoBlender(kind, paint, stripe); if (AB) { geoCache.set(key, AB); return AB; }   // Karosserie aus Blender (Lampenlagen VL wie oben aus den alten Massen)
   const g = merge(P); geoCache.set(key, g); return g;
 }
-function autoBlender(kind, paint, stripe) {             // Limousine, SUV, Sportwagen aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
-  if (!KUH.A || !KUH.A[kind]) return null; return tierGeo(KUH.A, kind, [paint, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, stripe || paint]); }
+function autoBlender(kind, paint, stripe) {             // Limousine, SUV, Sportwagen, Lieferwagen, Bus aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
+  if (!KUH.A || !(KUH.A[kind] || KUH.A[kind + '_grob'])) return null;
+  if (kind === 'bus') { const post = !(paint > 0) || paint === 0xf4c400, kb = post ? 0xf4c400 : 0xf2f2f0;                     // Postauto gelb mit rotem Band, Stadtbus weiss mit Sockel und Band in der Stadtfarbe
+    return tierGeo(KUH.A, 'bus', [kb, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, post ? 0xc62828 : paint, post ? kb : paint, 0xf6f6f2]); }
+  return tierGeo(KUH.A, kind, [paint, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, stripe || paint, paint, paint]); }
 const vehMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x555555 });
 const shadowTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(.7, 'rgba(0,0,0,.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });

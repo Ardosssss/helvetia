@@ -42,7 +42,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Hund (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/hund.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/hund.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
-| Autos: Limousine, SUV, Sportwagen (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Autos: Limousine, SUV, Sportwagen, Lieferwagen, Bus (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1238,6 +1238,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Postautos, Stadtbusse und Lieferwagen aus Blender (26.12.2026)
+
+- **Was:** Die Busse und Lieferwagen sind jetzt ebenfalls in Blender gebaut (`pipeline/blender/auto.py`, gleiche Loft-Karosserie wie die Autos, eigene Arbeit, keine bestimmte Marke).
+  - Bus: 11 m lang, grosses Fensterband mit Fenstersäulen alle 1,45 m, Doppeltüren rechts, Zielanzeige über der Frontscheibe, weisses Dach, Band und Sockel.
+    - Hinten der Motorraum ohne Scheibe, mit Rücklichtern und Kennzeichen.
+    - Farben wie bisher: Postauto gelb mit rotem Band, Stadtbus weiss mit Sockel und Band in der Stadtfarbe.
+  - Lieferwagen: Kastenaufbau ohne Seitenfenster, Fenster nur in der Kabine.
+- **Stirnflächen** aller Fahrzeuge jetzt aus sechs statt drei Ringen, darum klarere Scheinwerfer, Grills und Kennzeichen.
+- **Netz:**
+  - Limousine, SUV, Sportwagen und Lieferwagen je 3032 Dreiecke, grob 2100.
+  - Bus 5720, grob 3348. Busse haben 90 gleichmässige Querschnitte (grob 46), damit die Fenstersäulen sichtbar sind.
+  - `modelle/auto.glb` 492 kB, `modelle/auto_grob.glb` 327 kB.
+- **Prüfung:** Postauto, Stadtbus und Lieferwagen nebeneinander, dazu die drei Autos erneut. Das gezackte Heckfenster des ersten Wurfs ist entfernt. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG busblender): Desktop 2/2 Ziele, 9/9 Wände, 2,5 Bilder/s; Handy 2/2, 9/9, 9,5 Bilder/s. 0 Fehler.
 
 ## Livegang 149 (26.12.2026)
 

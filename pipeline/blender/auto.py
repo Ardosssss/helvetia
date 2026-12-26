@@ -1,11 +1,11 @@
-"""Autos für Helvetia: Limousine, SUV und Sportwagen -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
+"""Autos für Helvetia: Limousine, SUV, Sportwagen, Lieferwagen und Bus -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
 
 Die Karosserie ist ein Loft aus Querschnitten entlang der Wagenlänge, ohne Voxel-Remesh, damit Flächen und Kanten sauber bleiben:
   Unterbau mit gerundeten Kanten und Ecken, Schulterlinie, eingezogenes Fensterband (Tumblehome), Windschutz- und Heckscheibe, Dach.
   Räder als Reifen (Ring) mit Felge, Aussenspiegel. Masse wie die bisherigen Autos in src/d_ent.js (vehGeo), damit Lampen, Schatten und Räder passen.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie: 0 Lack, 1 Glas, 2 dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule),
-  3 Reifen, 4 Felge, 5 Scheinwerfer, 6 Rücklicht, 7 Kennzeichen, 8 Zierstreifen (Lack, wenn das Auto keinen hat).
-Netze: sedan, suv, sport in auto.glb (Desktop) und sedan_grob, suv_grob, sport_grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
+  3 Reifen, 4 Felge, 5 Scheinwerfer, 6 Rücklicht, 7 Kennzeichen, 8 Zierstreifen bzw. Band am Bus (Lack, wenn das Auto keinen hat).
+Dazu Lieferwagen (van) und Bus (bus: 9 Sockel, 10 Dach). Netze: sedan, suv, sport, van, bus in auto.glb (Desktop) und sedan_grob, suv_grob, sport_grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
 Aufruf: python3 auto.py (Python mit dem Modul bpy) oder blender -b -P auto.py
 """
 import bpy, bmesh, math, os, sys
@@ -15,7 +15,7 @@ HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 from bau import B, Bau, statisch_exportieren                                                     # gemeinsame Bauwerkzeuge (bau.py)
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'auto.glb')
-LACK, GLAS, DUNKEL, REIFEN, FELGE, LICHTV, LICHTH, SCHILD, STREIFEN = range(9)
+LACK, GLAS, DUNKEL, REIFEN, FELGE, LICHTV, LICHTH, SCHILD, STREIFEN, SOCKEL, DACH = range(11)
 
 # je Art: Länge (z von, bis), Bodenhöhe, Tabellen über z für Schulter/Haube (yg), Dach (yr), halbe Breite (w), Fensterband-Breite (Anteil), Räder, Lampen, B-Säule
 ART = {
@@ -27,7 +27,11 @@ ART = {
                 yr=[(-2.37, .8), (-2.33, 1.12), (-2.15, 1.25), (-2.06, 1.72), (.66, 1.72), (1.27, 1.2), (2.0, 1.12), (2.3, 1.02), (2.36, .78)]),
     'sport': dict(z=(-2.27, 2.3), yb=.28, w=.95, tg=.84, rad=(.33, .3, .88, 1.4, -1.38), lv=.54, lh=.66, bs=None, sp=.75, streifen=True,
                   yg=[(-2.27, .52), (-2.18, .8), (-1.6, .85), (.95, .8), (1.8, .68), (2.22, .56), (2.3, .44)],
-                  yr=[(-2.27, .52), (-2.18, .8), (-1.6, .85), (-.88, 1.21), (.12, 1.21), (.92, .8), (1.8, .68), (2.22, .56), (2.3, .44)])}
+                  yr=[(-2.27, .52), (-2.18, .8), (-1.6, .85), (-.88, 1.21), (.12, 1.21), (.92, .8), (1.8, .68), (2.22, .56), (2.3, .44)]),
+    'van': dict(z=(-2.65, 2.66), yb=.42, w=1.0, tg=.97, rad=(.38, .28, .9, 1.75, -1.85), lv=.98, lh=1.05, bs=None, sp=1.3, streifen=False, glas_ab=.5,   # Lieferwagen: Fenster nur in der Kabine
+                yg=[(-2.65, 1.45), (1.5, 1.45), (2.2, 1.35), (2.66, 1.1)], yr=[(-2.65, 2.3), (-2.6, 2.35), (1.35, 2.35), (1.6, 1.47), (2.2, 1.36), (2.66, 1.1)]),
+    'bus': dict(z=(-5.5, 5.5), yb=.45, w=1.25, tg=.985, rad=(.5, .34, 1.1, 3.7, -3.4), lv=.95, lh=1.0, bs=None, sp=5.15, streifen=False, bus=True,   # Postauto und Stadtbus
+                yg=[(-5.5, 1.9), (5.2, 1.82), (5.42, 1.0), (5.5, .9)], yr=[(-5.5, 3.0), (-5.4, 3.12), (5.3, 3.12), (5.5, 3.0)])}
 
 
 def tab(T, z):
@@ -57,10 +61,12 @@ def ring(A, z):
 
 
 def karosserie(A, stationen):
-    bm = bmesh.new(); z0, z1 = A['z']; Z = [z0 + (z1 - z0) * (.5 - .5 * math.cos(math.pi * i / (stationen - 1))) for i in range(stationen)]   # dichter an den Enden
+    bm = bmesh.new(); z0, z1 = A['z']
+    if A.get('bus'): Z = [z0 + (z1 - z0) * i / (stationen - 1) for i in range(stationen)]                                                # Bus gleichmässig (Fenstersäulen)
+    else: Z = [z0 + (z1 - z0) * (.5 - .5 * math.cos(math.pi * i / (stationen - 1))) for i in range(stationen)]                          # dichter an den Enden
     pr = [ring(A, z) for z in Z]
     def kappe(R, dz):                                                                                                                     # Stirnfläche aus schrumpfenden Ringen statt eines Fächers
-        cx = sum(p[0] for p in R) / len(R); cy = sum(p[1] for p in R) / len(R); return [[(cx + (x - cx) * f, cy + (y - cy) * f, z + dz * (1 - f)) for (x, y, z) in R] for f in (.8, .55, .3)]
+        cx = sum(p[0] for p in R) / len(R); cy = sum(p[1] for p in R) / len(R); return [[(cx + (x - cx) * f, cy + (y - cy) * f, z + dz * (1 - f)) for (x, y, z) in R] for f in (.86, .72, .58, .44, .3, .16)]
     pr = kappe(pr[0], -.03)[::-1] + pr + kappe(pr[-1], .03)
     ringe = [[bm.verts.new(B(*p)) for p in R] for R in pr]; n = len(ringe[0])
     for i in range(len(ringe) - 1):
@@ -73,6 +79,7 @@ def karosserie(A, stationen):
 
 def bereich_karosserie(A, p, streifen):
     x, y, z = p; z0, z1 = A['z']; yg, yr, w = tab(A['yg'], z), tab(A['yr'], z), breite(A, z); ax = abs(x)
+    if A.get('bus'): return bereich_bus(A, p)
     if y < A['yb'] + .09: return DUNKEL                                                                                                 # Schweller, Stossfänger unten
     r, _, rx, zf, zh = A['rad']
     for zr in (zf, zh):
@@ -86,10 +93,34 @@ def bereich_karosserie(A, p, streifen):
         if ax < .26 and abs(y - (A['yb'] + .2)) < .06: return SCHILD
     if yr - yg > .08 and y > yg + .035:
         if y > yr - .045: return STREIFEN if streifen and ax < .23 else LACK                                                            # Dach
+        if A.get('glas_ab') is not None and z < A['glas_ab']: return LACK                                                              # Kastenaufbau ohne Fenster
         if A['bs'] is not None and abs(z - A['bs']) < .05 and ax > .3: return DUNKEL                                                     # B-Säule
         return GLAS
     if streifen and ax < .23 and y > yg - .02: return STREIFEN                                                                           # Streifen über Haube und Heck
     return LACK
+
+
+def bereich_bus(A, p):
+    """Postauto/Stadtbus: Fensterband mit Säulen, Doppeltüren rechts, Zielanzeige, Band, Sockel, weisses Dach"""
+    x, y, z = p; z0, z1 = A['z']; yg, yr, w = tab(A['yg'], z), tab(A['yr'], z), breite(A, z); ax = abs(x); r, _, rx, zf, zh = A['rad']
+    if y < A['yb'] + .12: return DUNKEL
+    for zr in (zf, zh):
+        if ax > w - .15 and math.hypot(z - zr, y - r) < r + .1: return DUNKEL
+    if z > z1 - .12:                                                                                                                      # Front
+        if y > yr - .3: return DUNKEL                                                                                                     # Zielanzeige
+        if abs(y - A['lv']) < .06 and .55 < ax < w - .08: return LICHTV
+        if ax < .3 and abs(y - (A['yb'] + .25)) < .07: return SCHILD
+        if y > yg + .03: return GLAS
+        return SOCKEL if y < 1.0 else LACK
+    if z < z0 + .12:                                                                                                                      # Heck (Motorraum, ohne Scheibe)
+        if abs(y - A['lh']) < .07 and ax > .7: return LICHTH
+        if ax < .3 and abs(y - (A['yb'] + .3)) < .07: return SCHILD
+        return SOCKEL if y < 1.0 else LACK
+    if y > yr - .045: return DACH
+    if x > 0 and (3.9 < z < 4.9 or -.55 < z < .55) and y > A['yb'] + .15: return GLAS                                                     # Doppeltüren rechts
+    if yg + .03 < y < yr - .2: return LACK if (z + 5.5) % 1.45 < .12 else GLAS                                                            # Fensterband mit Säulen
+    if 1.12 < y < 1.28: return STREIFEN                                                                                                   # Band
+    return SOCKEL if y < 1.0 else LACK
 
 
 def rad(bm, A, sx, zr, seg, marken):
@@ -135,7 +166,8 @@ def auto(name, art, stationen, seg):
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for art in ART:
-    zahl[art] = auto(art, art, 34, 14); zahl[art + '_grob'] = auto(art + '_grob', art, 20, 9)
+    fein, grob = (90, 46) if ART[art].get('bus') else (34, 20)
+    zahl[art] = auto(art, art, fein, 14); zahl[art + '_grob'] = auto(art + '_grob', art, grob, 9)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, [n for n in zahl if not n.endswith('_grob')]); statisch_exportieren(ZIEL.replace('.glb', '_grob.glb'), [n for n in zahl if n.endswith('_grob')])   # Desktop und Handy getrennt
 print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

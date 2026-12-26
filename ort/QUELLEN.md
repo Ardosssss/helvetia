@@ -1246,6 +1246,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Statuen mit der Blender-Menschenfigur (26.12.2026)
+
+- **Was:** Stehende Statuen (`src/objekte.js`, Typ `statue`, nicht Büsten) zeigen jetzt die Menschenfigur aus Blender (`modelle/mensch.glb`, siehe «Blender-Pilot») in fester Haltung statt einer Figur aus Zylindern: Standbein links, rechter Arm angewinkelt nach vorn. Einfarbig in der Farbe der Statue, auf die Figurhöhe aus den Daten gestreckt. Sockel, Lage, Ausrichtung und Büsten wie bisher.
+  - Desktop mit der mittleren Stufe der Figur (2198 Dreiecke), Handy mit der fernen (600); bisher etwa 260.
+  - Solange die Figur nicht geladen ist, wie bisher die Figur aus Zylindern.
+- **Prüfung:** Luzerner Altstadt: Statue «Hirte mit Schafen» an der Reuss nah und von weiter weg. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG statuen): Desktop 2/2 Ziele, 9/9 Wände, 2,7 Bilder/s (Median 350 ms); Handy 2/2, 9/9, 9,3 Bilder/s. 0 Fehler. Danach nur ein Kommentar umformuliert.
+
 ## Livegang 173 (26.12.2026)
 
 - **Stand:** Commit 8f1a99b (Schalen- und Trinkbrunnen aus Blender) auf allen vier Zweigen.

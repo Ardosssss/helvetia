@@ -3693,6 +3693,11 @@ function brunnenForm(o) {
   if (f === 'jet_water') return 'fontaene';               // Wasserstrahl: height ist die Strahlhöhe, nicht die eines Brunnenstocks
   return 'trog_rechteck';
 }
+// Statue: Menschenfigur aus Blender (mensch.glb) in fester Haltung, einfarbig (Farbe setzt merge), null, solange die Figur nicht geladen ist
+let _objStatue = null;
+function objStatue() { if (_objStatue) return _objStatue; const f = 0x808080;
+  return _objStatue = menschStatisch({ skin: f, hair: f, top: f, sleeve: f, oberarm: f, bottom: f, beine: f, shoes: f, collar: f, long: false }, P => {   // Standbein links, rechter Arm angewinkelt nach vorn
+    P.armR.rotation.x = -.55; P.foreR.rotation.x = -1.25; P.armL.rotation.z = .08; P.legR.rotation.x = -.08; P.shinR.rotation.x = .12; return null; }, coarse ? '_fern' : '_grob'); }
 // Netz aus modelle/moebel.glb als Teil [Geometrie, Farbe, Matrix] (null, solange das Modell nicht geladen ist)
 const _objBl = new Map();
 function objBlender(n, c, m) { const V = KUH.Moeb && KUH.Moeb[n]; if (!V) return null; let g = _objBl.get(n);
@@ -3748,6 +3753,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
       buste = o.fig === 'buste' || /bust/i.test(String(o.artwork_type || '') + String(o.memorial || ''));
     B(.95, ph, .95, 0, ph / 2, 0, so); B(1.1, .12, 1.1, 0, ph - .06, 0, so); B(.8, .06, .8, 0, ph + .03, 0, so);            // Sockel mit Gesims und Plinthe
     if (buste) { const s = Math.min(1.2, fh / 1.0); Cy(.2 * s, .27 * s, .45 * s, 10, 0, y0 + .22 * s, 0, c); B(.56 * s, .2 * s, .3 * s, 0, y0 + .52 * s, 0, c); Cy(.05 * s, .06 * s, .12 * s, 6, 0, y0 + .66 * s, 0, c); Sp(.15 * s, 0, y0 + .82 * s, 0, c); }
+    else if (objStatue()) T.push([objStatue(), c, M(0, y0, 0, 0, 0, 0, fh / 1.75, fh / 1.75, fh / 1.75)]);   // stehende Figur aus der Blender-Menschenfigur (feste Haltung), auf die Figurhöhe gestreckt
     else { const s = fh / 1.75;                    // stehende Figur: Beine, Mantel, Schultern, ein hängender und ein angewinkelter Arm, Kopf
       Cy(.075 * s, .085 * s, .8 * s, 7, -.1 * s, y0 + .4 * s, 0, c); Cy(.075 * s, .085 * s, .8 * s, 7, .1 * s, y0 + .4 * s, .03 * s, c);
       Cy(.17 * s, .26 * s, .66 * s, 10, 0, y0 + 1.03 * s, 0, c); B(.46 * s, .12 * s, .22 * s, 0, y0 + 1.36 * s, 0, c);

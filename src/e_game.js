@@ -308,7 +308,7 @@ async function boot(hot) {
     const [index, places, nat0, , ortsbilder] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
     const im0 = addImg(MAP0.x0, MAP0.z0, MAP0.x0 + MAP0.w, MAP0.z0 + MAP0.h, DATA + 'w/ortho.jpg', 4, 0, .5); imgReady(im0, nat0);
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
-    for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16);
+    for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16).hoch = true;   // hoch: Boden, darüber die Fokusbilder (ovlUpd)
     for (const [i, j] of index.lu) addImg(i * 25600, j * 25600, (i + 1) * 25600, (j + 1) * 25600, DATA + 'w/l_' + i + '_' + j + '.jpg', 1, 2, .4);
     for (const [i, j] of index.fein || []) addImg(i * 6400, j * 6400, (i + 1) * 6400, (j + 1) * 6400, DATA + 'lb/f_' + i + '_' + j + '.jpg', 1, 2, .4).fein = true;   // Landschaft 1,56 m (pipeline/landbild_fein.py): gleiche Stufe wie w/l_, kleiner, also bevorzugt
     initPlaces(places, ortsbilder);

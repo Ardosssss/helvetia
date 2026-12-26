@@ -1,0 +1,111 @@
+{
+ "v": 1,
+ "bilder": {
+  "chappelhof": {
+   "gain": [
+    5.681,
+    6.225,
+    4.635
+   ],
+   "schwellen": [
+    0.02464,
+    0.05694,
+    0.15789,
+    0.40059
+   ],
+   "az": 106,
+   "h": 40,
+   "korrelation": 0.576,
+   "l_schatten": 38.8,
+   "l_hell": 106.2,
+   "schwelle": 64.2,
+   "felder": 1406,
+   "anteil": 0.1696
+  },
+  "beromuenster": {
+   "gain": [
+    5.498,
+    5.745,
+    4.667
+   ],
+   "schwellen": [
+    0.02782,
+    0.06243,
+    0.16807,
+    0.44866
+   ],
+   "az": 102,
+   "h": 40,
+   "korrelation": 0.608,
+   "l_schatten": 41.8,
+   "l_hell": 110.3,
+   "schwelle": 67.9,
+   "felder": 1448,
+   "anteil": 0.2077
+  },
+  "gunzwil": {
+   "gain": [
+    4.994,
+    5.316,
+    4.619
+   ],
+   "schwellen": [
+    0.03193,
+    0.06812,
+    0.1744,
+    0.41374
+   ],
+   "az": 100,
+   "h": 39,
+   "korrelation": 0.621,
+   "l_schatten": 44.4,
+   "l_hell": 112.2,
+   "schwelle": 70.6,
+   "felder": 1611,
+   "anteil": 0.2075
+  },
+  "neudorf": {
+   "gain": [
+    6.552,
+    6.669,
+    5.548
+   ],
+   "schwellen": [
+    0.02834,
+    0.06482,
+    0.1779,
+    0.461
+   ],
+   "az": 114,
+   "h": 47,
+   "korrelation": 0.546,
+   "l_schatten": 41.8,
+   "l_hell": 112.4,
+   "schwelle": 68.5,
+   "felder": 1383,
+   "anteil": 0.1471
+  },
+  "schwarzenbach": {
+   "gain": [
+    5.79,
+    5.091,
+    4.905
+   ],
+   "schwellen": [
+    0.04956,
+    0.08414,
+    0.1714,
+    0.47561
+   ],
+   "az": 144,
+   "h": 53,
+   "korrelation": 0.444,
+   "l_schatten": 54.4,
+   "l_hell": 110.9,
+   "schwelle": 77.7,
+   "felder": 885,
+   "anteil": 0.092
+  }
+ },
+ "quelle": "Schattenmaske je Fokusbild (pipeline/schatten.py): Schatten des Höhenmodells aus swissSURFACE3D 2026 © swisstopo, Sonnenstand der Befliegung aus dem Luftbild SWISSIMAGE © swisstopo geschätzt; Aufhellung je Farbkanal an den Schattenkanten gemessen"
+}

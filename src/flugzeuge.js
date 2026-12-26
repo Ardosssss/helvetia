@@ -12,7 +12,11 @@
 const FG = { L: [], t: 0, daten: null, laden: false, tag: -1, prev: 0, feucht: 90, wx: 25, wz: 0, nT: 0, P: new Map(), spur: null, lichter: null };
 const FG_TAN3 = Math.tan(3 * Math.PI / 180), FG_HUB = 3.3, FG_FARBEN = [[.93, .94, .95], [.78, .1, .1], [.1, .18, .42], [.25, .55, .8], [.93, .94, .95]];
 const _fgV = new THREE.Vector3(), FG_MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), FG_GEO = new Map();
+function fgBlender(f, rad) {                              // Verkehrsflugzeug aus Blender (modelle/flugzeug.glb, pipeline/blender/flugzeug.py): Rumpf, Bauch, dunkel, Triebwerk, Leitwerk in der Farbe der Gesellschaft, Flügel
+  const M = KUH.Flug, n = rad ? 'flugzeug_rad' : 'flugzeug'; if (!M || !(M[n] || M[n + '_grob'])) return null; const c = a => new THREE.Color(a[0], a[1], a[2]).getHex();
+  return tierGeo(M, n, [c([.93, .94, .95]), c([.66, .68, .7]), c([.16, .17, .18]), c([.8, .81, .83]), c(FG_FARBEN[f]), c([.86, .87, .89])]); }
 function fgGeo(f, rad) { const k = f + '_' + rad; if (FG_GEO.has(k)) return FG_GEO.get(k);
+  const BG = fgBlender(f, rad); if (BG) { BG.computeBoundingSphere(); FG_GEO.set(k, BG); return BG; }
   const P = [], C = [], N = [], W = [.93, .94, .95], B = [.66, .68, .7], D = [.16, .17, .18], E = [.8, .81, .83], L = FG_FARBEN[f];
   const tri = (a, b, c, col) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1;
     for (const p of [a, b, c]) { P.push(p[0], p[1], p[2]); N.push(nx / l, ny / l, nz / l); C.push(col[0], col[1], col[2]); } };

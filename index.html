@@ -3682,6 +3682,10 @@ function brunnenForm(o) {
   if (f === 'jet_water') return 'fontaene';               // Wasserstrahl: height ist die Strahlhöhe, nicht die eines Brunnenstocks
   return 'trog_rechteck';
 }
+// Netz aus modelle/moebel.glb als Teil [Geometrie, Farbe, Matrix] (null, solange das Modell nicht geladen ist)
+const _objBl = new Map();
+function objBlender(n, c, m) { const V = KUH.Moeb && KUH.Moeb[n]; if (!V) return null; let g = _objBl.get(n);
+  if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setIndex(V.idx); _objBl.set(n, g); } return [g, c, m]; }
 // Teile eines Objekts in seinem eigenen Koordinatensystem (Ursprung am Boden in der Mitte, +x = Längsachse, +z = Vorderseite)
 function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter einem offenen Dach (Perrondach, Flugdach)
   const T = [], M = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => TM(x, y, z, sx, sy, sz, rx, ry, rz);
@@ -3716,9 +3720,11 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
     } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
     else {                                              // klassischer Schweizer Dorfbrunnen: rechteckiger Trog, Brunnenstock mit Röhre an der Schmalseite
       const L = +o.l || 3.0, W = +o.b || 1.3, Ht = .8, d = holz ? .12 : .17, tc = holz ? objFarbe(o, '#6f5238') : stein, sc = c2 || (holz ? '#6f5238' : stein), hs = h || 1.75;
-      B(L, Ht, d, 0, Ht / 2, W / 2 - d / 2, tc); B(L, Ht, d, 0, Ht / 2, -W / 2 + d / 2, tc); B(d, Ht, W - 2 * d, L / 2 - d / 2, Ht / 2, 0, tc); B(d, Ht, W - 2 * d, -L / 2 + d / 2, Ht / 2, 0, tc);
-      B(L - 2 * d, .2, W - 2 * d, 0, .1, 0, tc); B(L - 2 * d, .03, W - 2 * d, 0, Ht - .13, 0, OBJ_WASSER);
-      const sx = -L / 2 - .19; B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc);
+      const BT = objBlender('brunnentrog', tc, M(0, 0, 0, 0, 0, 0, L / 3, 1, W / 1.3));                       // Trog aus Blender (modelle/moebel.glb), auf Länge und Breite gestreckt
+      if (BT) T.push(BT); else { B(L, Ht, d, 0, Ht / 2, W / 2 - d / 2, tc); B(L, Ht, d, 0, Ht / 2, -W / 2 + d / 2, tc); B(d, Ht, W - 2 * d, L / 2 - d / 2, Ht / 2, 0, tc); B(d, Ht, W - 2 * d, -L / 2 + d / 2, Ht / 2, 0, tc); B(L - 2 * d, .2, W - 2 * d, 0, .1, 0, tc); }
+      B(L - 2 * d, .03, W - 2 * d, 0, Ht - .13, 0, OBJ_WASSER);
+      const sx = -L / 2 - .19, BS = [objBlender('brunnenfuss', sc, M(sx, 0, 0)), objBlender('brunnenschaft', sc, M(sx, .26, 0, 0, 0, 0, 1, hs - .26, 1)), objBlender('brunnenkapitell', sc, M(sx, hs - .03, 0))];   // Stock: Fuss, gestreckter Schaft, Kapitell
+      if (BS.every(Boolean)) T.push(...BS); else { B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc); }
       if (o.fig) { const fc = c2 || '#c9a35a'; Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }
       const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
       box = [sx - .2, L / 2, -W / 2, W / 2];
@@ -4024,7 +4030,7 @@ function objVisible(px, pz) { for (const R of regions.values()) if (R.state === 
    Detailstufen nach Abstand: fein (4000 Dreiecke, mit Gesicht) bis 15 m, grob (1900) bis 45 m, fern (600, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
-const MODELL_V = '296abb790b';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
+const MODELL_V = 'c2a58c19c7';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
 const MENSCH_STUFEN = [15, 45];
 const MENSCH = { V: null, K: null, alle: [], mat: new THREE.MeshLambertMaterial({ vertexColors: true }), tiefe: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), kugel: new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4) };   // Kugel für die Sichtprüfung: deckt jede Haltung (auch liegend und mit erhobenen Armen)
 function glbLesen(buf) {                                // glb (glTF 2.0, binär): JSON- und BIN-Block, Zugriff auf eng gepackte Accessoren

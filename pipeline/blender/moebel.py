@@ -12,6 +12,7 @@ Lichtsignal: Mast, Gehäuse mit Blende, drei dunkle Lampen mit Schuten (die leuc
 Bahnübergang: Blinklicht mit Andreaskreuz (die blinkende Lampe zeichnet src/zuege.js bei x ±0,22, y 2,2, z 0,105), Schrankenantrieb.
 Bahnsignale (Masse wie bahnSigV in src/bahn.js): Hauptsignal mit Bühne und Leiter, Vorsignal, Zwergsignal, Prellbock.
 Fahrleitungsmast: H-Profil der Höhe 1 (im Spiel auf die Masthöhe gestreckt), Ausleger der Länge 1 entlang +z (im Spiel auf den Abstand bis zur Gleismitte gestreckt) mit Tragrohr, Strebe und Isolatoren.
+Dorfbrunnen (objekte.js, klassische Form): Steintrog 3 × 1,3 × 0,8 m mit Sockel und Kranz (im Spiel auf Länge und Breite gestreckt), Brunnenstock aus Fuss, Schaft der Höhe 1 (auf die Stockhöhe gestreckt) und Kapitell.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -519,6 +520,37 @@ def fl_ausleger(name):
     return N
 
 
+def brunnentrog(name):
+    N = Netz()
+    L, W, H, d = 3.0, 1.3, .8, .17
+    N.kiste((0, .05, 0), (L / 2 + .04, .05, W / 2 + .04), HAUPT)                                  # Sockel
+    for z in (W / 2 - d / 2, -W / 2 + d / 2): N.kiste((0, .43, z), (L / 2, .33, d / 2), HAUPT)     # Längswände
+    for x in (L / 2 - d / 2, -L / 2 + d / 2): N.kiste((x, .43, 0), (d / 2, .33, W / 2 - d), HAUPT)   # Stirnwände
+    N.kiste((0, .2, 0), (L / 2 - d, .1, W / 2 - d), HAUPT)                                        # Boden
+    for z in (W / 2 - d / 2 + .02, -W / 2 + d / 2 - .02): N.kiste((0, .79, z), (L / 2 + .03, .03, d / 2 + .03), HAUPT)   # Kranz, etwas vorstehend
+    for x in (L / 2 - d / 2 + .02, -L / 2 + d / 2 - .02): N.kiste((x, .79, 0), (d / 2 + .03, .03, W / 2 - d + .005), HAUPT)
+    return N
+
+
+def brunnenfuss(name):
+    N = Netz()
+    N.kiste((0, .1, 0), (.23, .1, .23), HAUPT); N.kiste((0, .23, 0), (.2, .03, .2), HAUPT)
+    return N
+
+
+def brunnenschaft(name):
+    N = Netz()
+    N.rohr([(0, 0, 0, .255), (0, 1, 0, .23)], HAUPT, n=4, quer=(1, 0, 1), zu=(False, False))       # Schaft der Höhe 1, leicht verjüngt
+    return N
+
+
+def brunnenkapitell(name):
+    N = Netz()
+    N.kiste((0, .03, 0), (.2, .03, .2), HAUPT); N.kiste((0, .09, 0), (.25, .06, .25), HAUPT)
+    return N
+
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
@@ -529,7 +561,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft),
                  ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke),
                  ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock),
-                 ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger)):
+                 ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger), ('brunnentrog', brunnentrog),
+                 ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

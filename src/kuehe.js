@@ -21,7 +21,7 @@ function khSchaf(fell, gras) { const SB = tierGeo(KUH.S, 'schaf_' + (gras ? 'gra
   return K.geo(); }
 /* Kühe aus Blender (modelle/kuh.glb, pipeline/blender/kuh.py, eigene Arbeit): weicher Körper mit Hüfthöckern, Euter, Wamme, Klauen, Hörnern, Riemen und Glocke,
    stehend und grasend; Bereiche je Ecke, hier nach Rasse gefärbt (Holstein mit Flecken und Blesse). Handy: grobe Stufe. Fehlt die Datei, bleiben die Kühe aus Quadern. */
-const KUH = { V: null, S: null, W: null, H: null, F: null, M: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
+const KUH = { V: null, S: null, W: null, H: null, F: null, M: null, A: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
   braun: ['#77675a', '#7d6e61', '#77675a', '#6a5b50', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#3f352e', '#77675a', '#6a5b50'],
   fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2', '#d8a59c', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f0ebe2', '#9a5833', '#f0ebe2'],
   holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f2f2ee', '#f2f2ee', '#f2f2ee'] };
@@ -32,7 +32,7 @@ async function tierLaden(datei) {                       // statische Netze mit B
     return Object.keys(V).length ? V : null;
   } catch (e) { console.warn('Tiermodell (' + datei + ') nicht geladen:', e.message); return null; }
 }
-async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); KUH.H = await tierLaden('modelle/hund.glb'); KUH.F = await tierLaden('modelle/wasservoegel.glb'); KUH.M = await tierLaden('modelle/murmeltier.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js), Hunde (src/d_ent.js), Schwäne und Enten (src/voegel.js), Murmeltiere
+async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); KUH.H = await tierLaden('modelle/hund.glb'); KUH.F = await tierLaden('modelle/wasservoegel.glb'); KUH.M = await tierLaden('modelle/murmeltier.glb'); KUH.A = await tierLaden(coarse ? 'modelle/auto_grob.glb' : 'modelle/auto.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js), Hunde (src/d_ent.js), Schwäne und Enten (src/voegel.js), Murmeltiere, Autos (src/d_ent.js)
 function tierGeo(V0, art, F) { const V = V0 && ((coarse && V0[art + '_grob']) || V0[art] || V0[art + '_grob']); if (!V || !F) return null;   // Geometrie mit Farben je Bereich
   const C = F.map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; }), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(C[V.reg[i]] || C[0], i * 3);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(V.idx); return g; }

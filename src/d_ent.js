@@ -52,8 +52,11 @@ function vehGeo(kind, paint, stripe) {
   else if (kind === 'heli') { P.push([new THREE.SphereGeometry(1, 14, 10), paint, TM(0, 1.75, .4, 1.15, 1.15, 2.1)], [new THREE.SphereGeometry(1, 12, 8), gl, TM(0, 1.9, 1.35, 1.0, .92, 1.25)]); B(.34, .34, 4.4, 0, 2.05, -3.4, paint); B(.1, 1.3, .7, 0, 2.6, -5.4, 0xf2f2f0); B(1.5, .08, .5, 0, 2.2, -5.2, 0xf2f2f0); B(.5, .5, .5, 0, 2.95, .2, dk); B(.1, .1, 3.4, -1.0, .06, .4, dk); B(.1, .1, 3.4, 1.0, .06, .4, dk); for (const sx of [-1, 1]) for (const z of [-.5, 1.3]) B(.07, .9, .07, sx * .95, .5, z, dk); B(2.34, .22, .5, 0, 1.75, .3, 0xf2f2f0); }
   if (LP) { const [y, z, x] = LP, g0 = merge(P); g0.computeBoundingBox(); const zf = Math.max(z, g0.boundingBox.max.z - .02), zr = Math.max(z, -g0.boundingBox.min.z - .02); g0.dispose();   // sonst stecken sie in der Kantenrundung
     VL[kind] = [y, zf + .04, x, zr + .04]; for (const sx of [-x, x]) { B(.42, .15, .08, sx, y, zf, 0xfff3c4); B(.42, .13, .08, sx, y + .03, -zr, 0xc81e1e); } }
+  const AB = autoBlender(kind, paint, stripe); if (AB) { geoCache.set(key, AB); return AB; }   // Karosserie aus Blender (Lampenlagen VL wie oben aus den alten Massen)
   const g = merge(P); geoCache.set(key, g); return g;
 }
+function autoBlender(kind, paint, stripe) {             // Limousine, SUV, Sportwagen aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
+  if (!KUH.A || !KUH.A[kind]) return null; return tierGeo(KUH.A, kind, [paint, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, stripe || paint]); }
 const vehMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x555555 });
 const shadowTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(.7, 'rgba(0,0,0,.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });

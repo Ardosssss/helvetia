@@ -42,6 +42,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Hund (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/hund.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/hund.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Autos: Limousine, SUV, Sportwagen (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1237,6 +1238,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Autos aus Blender (26.12.2026)
+
+- **Was:** Limousinen, SUV und Sportwagen (Verkehr, eigene Fahrzeuge, parkierte Autos) sind jetzt in Blender gebaut (`pipeline/blender/auto.py`, eigene Arbeit, Formen genähert, keine bestimmte Marke).
+- **Karosserie als Loft:** Querschnitte entlang der Wagenlänge, dichter an den Enden. Kein Voxel-Remesh, damit Flächen und Kanten sauber bleiben.
+  - Unterbau mit gerundeten Kanten und Ecken, Schulterlinie, eingezogenes Fensterband, Windschutz- und Heckscheibe, Dach.
+  - Stirnflächen vorn und hinten aus schrumpfenden Ringen.
+- **Teile:** Räder als Reifen mit silberner Felge, Aussenspiegel.
+- **Bereiche:** Lack, Glas, dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule), Reifen, Felge, zwei Scheinwerfer, Rücklichter, Kennzeichen, Zierstreifen (z. B. Polizei; sonst Lack).
+- **Masse:** wie die bisherigen Autos (Länge, Breite, Räder, Lampen), die Nachtlichter sitzen an den gleichen Stellen.
+- **Netz:** je Art 1440 Dreiecke (Desktop, `modelle/auto.glb` 231 kB), grob 960 (Handy, `modelle/auto_grob.glb` 157 kB). Lieferwagen, Busse, Lastwagen, Traktoren und Velos bleiben vorerst wie bisher.
+- **Prüfung:**
+  - Je ein Auto jeder Art nebeneinander, von vorn und von der Seite.
+  - Im ersten Wurf waren die Felgen unsichtbar (neue Flächen ohne gültige Nummer, darum falsch eingefärbt). Die Scheinwerfer bildeten ein breites Band (lange Fächerdreiecke der Stirnfläche).
+  - Bildvergleich geprüft. 0 Fehler.
+- **Regression** (TAG autoblender): Desktop 2/2 Ziele, 9/9 Wände, 2,6 Bilder/s; Handy 2/2, 9/9, 10,0 Bilder/s. 0 Fehler.
+
+## Livegang 148 (26.12.2026)
+
+- **Stand:** Commit 913e433 (Murmeltiere aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Murmeltier-Modell geladen, ein Tier aufrecht und eines auf allen vieren. Alle acht Modelldateien laden mit HTTP 200. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
 
 ## Murmeltiere aus Blender (26.12.2026)
 

@@ -7,7 +7,8 @@ Abfalleimer: Pfosten mit rundem Behälter und Deckelring. Briefkasten: Pfosten m
 Velobügel als gebogenes Rohr. Robidog: Pfosten, Beutelspender, Behälter.
 Wartehalle mit Glaswänden, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz.
 Strassenlampe: Mast (Höhe 1, im Spiel auf die Masthöhe gestreckt), Mastfuss, Ausleger mit Leuchtengehäuse, Leuchtfläche (leuchtet nachts); Wandleuchte mit Arm und Laterne.
-Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas.
+Spielgeräte (Masse wie umgGeraet in src/umgebung.js): Schaukel, Hangrutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft.
+Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
 import bpy, bmesh, math, os, sys
@@ -17,7 +18,7 @@ from bau import B, Netz, statisch_exportieren
 from mathutils import Vector                                                    # gemeinsame Bauwerkzeuge (bau.py)
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'moebel.glb')
-HAUPT, ZWEIT, DUNKEL, HELL, GLAS = range(5)
+HAUPT, ZWEIT, DUNKEL, HELL, GLAS, HOLZ, BODEN, SAND, BRETT = range(9)
 
 
 def senkrecht(N, x, y0, y1, z, r, m, n=8, zu=(True, True)):
@@ -267,12 +268,130 @@ def wandkopf(name):
     return N
 
 
+def fallschutz(N):
+    N.rohr([(0, 0, 0, 1.6), (0, .03, 0, 1.6)], BODEN, n=12, quer=(1, 0, 0), zu=(False, True))    # Holzschnitzel unter dem Gerät
+
+
+def rutschbahn(N, c, L, kipp):
+    """Rutschbahn mit Seitenwänden, Mitte c, Länge L, um die x-Achse gekippt (vorn unten)."""
+    schraeg(N, c, (.275, .03, L / 2), HAUPT, kipp)
+    for s in (-1, 1): schraeg(N, (s * .3, c[1] + .1, c[2]), (.025, .13, L / 2), HAUPT, kipp)
+
+
+def sp_schaukel(name):
+    N = Netz(); fallschutz(N)
+    for s in (-1, 1):
+        for v in (-1, 1): N.rohr([(s * 1.6, 0, v * .85, .05), (s * 1.6, 2.42, v * .06, .045)], HAUPT, n=6)   # A-Gestell
+    N.rohr([(-1.75, 2.45, 0, .055), (1.75, 2.45, 0, .055)], HAUPT, n=6)                           # Querbalken
+    for s in (-.65, .65):
+        for d in (-.2, .2): N.rohr([(s + d, 2.4, 0, .008), (s + d * .9, .5, 0, .008)], DUNKEL, n=4, zu=(False, False))   # Ketten
+        N.kiste((s, .48, 0), (.24, .02, .09), ZWEIT)                                              # Sitz
+    return N
+
+
+def sp_rutsche_frei(name):
+    N = Netz(); fallschutz(N)
+    rutschbahn(N, (0, .8, 0), 3.2, .5)
+    N.kiste((0, .06, 1.62), (.275, .03, .22), HAUPT)                                              # Auslauf
+    N.kiste((0, .75, -1.5), (.35, .75, .05), HOLZ)                                                # Wand am Hang
+    return N
+
+
+def sp_sandkasten(name):
+    N = Netz()
+    for x, z, w, d in ((0, 1.3, 1.4, .06), (0, -1.3, 1.4, .06), (1.3, 0, .06, 1.25), (-1.3, 0, .06, 1.25)): N.kiste((x, .15, z), (w, .15, d), HOLZ)   # Holzrahmen
+    for x, z, w, d in ((0, 1.3, 1.45, .14), (0, -1.3, 1.45, .14), (1.3, 0, .14, 1.16), (-1.3, 0, .14, 1.16)): N.kiste((x, .315, z), (w, .015, d), HOLZ)   # Sitzbretter
+    N.kiste((0, .1, 0), (1.24, .05, 1.24), SAND)
+    N.kugel((.5, .15, -.4), (.35, .08, .28), SAND, n=8)                                           # Sandhaufen
+    return N
+
+
+def sp_spielturm(name):
+    N = Netz(); fallschutz(N)
+    for x, z in ((-.6, -.6), (.6, -.6), (-.6, .6), (.6, .6)): N.kiste((x, 1.43, z), (.06, 1.43, .06), HOLZ)   # Pfosten
+    N.kiste((0, 1.3, 0), (.65, .04, .65), BRETT)                                                  # Boden
+    for s in (-1, 1):
+        for y in (1.5, 1.78): N.kiste((0, y, s * .63), (.6, .09, .02), HOLZ)                      # Brüstung
+        N.kiste((s * .63, 1.64, -.3), (.02, .23, .3), HOLZ)
+    N.rohr([(0, 2.85, 0, 1.05), (0, 3.75, 0, .02)], ZWEIT, n=4, quer=(1, 0, 1), zu=(True, True))  # Pyramidendach
+    rutschbahn(N, (0, .7, 1.85), 2.6, .5)
+    for s in (-.25, .25): N.kiste((s, .65, -.82), (.03, .65, .03), HOLZ)                          # Leiter
+    for k in range(4): N.kiste((0, .25 + k * .3, -.82), (.25, .02, .03), HOLZ)
+    return N
+
+
+def sp_federtier(name):
+    N = Netz()
+    N.kiste((0, .02, 0), (.13, .02, .13), DUNKEL)                                                 # Bodenplatte
+    P = [(.07 * math.cos(k * math.pi / 3), .05 + k * .02, .07 * math.sin(k * math.pi / 3), .014) for k in range(19)]
+    N.rohr(P, DUNKEL, n=4)                                                                        # Feder
+    N.kiste((0, .44, 0), (.1, .02, .1), DUNKEL)
+    N.kugel((0, .64, 0), (.14, .15, .34), ZWEIT, n=8)                                             # Körper
+    N.rohr([(0, .7, .22, .08), (0, .86, .32, .07)], ZWEIT, n=6)                                   # Hals
+    N.kugel((0, .92, .36), (.1, .11, .14), ZWEIT, n=8)                                            # Kopf
+    for s in (-1, 1): N.kiste((s * .06, 1.04, .3), (.02, .04, .015), ZWEIT)                       # Ohren
+    N.rohr([(-.13, .94, .28, .014), (.13, .94, .28, .014)], DUNKEL, n=4)                          # Griff
+    N.rohr([(-.17, .5, .1, .014), (.17, .5, .1, .014)], DUNKEL, n=4)                              # Fussraste
+    return N
+
+
+def sp_wippe(name):
+    N = Netz(); fallschutz(N)
+    for s in (-1, 1): schraeg(N, (s * .12, .28, 0), (.03, .3, .14), HOLZ, 0)                      # Lagerbock
+    N.rohr([(-.16, .55, 0, .04), (.16, .55, 0, .04)], DUNKEL, n=6)                                # Achse
+    k = .12; ck, sk = math.cos(k), math.sin(k)
+    welt = lambda y, z: (.55 + y * ck - z * sk, y * sk + z * ck)
+    schraeg(N, (0, .55, 0), (.125, .035, 1.6), ZWEIT, k)                                          # Balken
+    for zl in (-1.4, 1.4):
+        y, z = welt(.06, zl); schraeg(N, (0, y, z), (.16, .025, .14), DUNKEL, k)                  # Sitzpolster
+        y0, z0 = welt(.035, zl - math.copysign(.22, zl)); N.rohr([(-.12, y0, z0, .015), (-.12, y0 + .28, z0, .015), (.12, y0 + .28, z0, .015), (.12, y0, z0, .015)], DUNKEL, n=4)   # Griff
+    return N
+
+
+def sp_klettergeruest(name):
+    N = Netz(); fallschutz(N)
+    b, h = 1.2, 2.1
+    for x, z in ((-b, -b), (b, -b), (-b, b), (b, b)): N.rohr([(x, 0, z, .04), (x, h, z, .04)], HAUPT, n=6)   # Pfosten
+    for y in (.7, 1.4, h):
+        for s in (-1, 1):
+            N.rohr([(-b, y, s * b, .025), (b, y, s * b, .025)], HAUPT, n=5, zu=(False, False))
+            N.rohr([(s * b, y, -b, .025), (s * b, y, b, .025)], HAUPT, n=5, zu=(False, False))
+    N.kiste((0, 1.43, 0), (b, .02, b), BRETT)                                                     # Plattform
+    return N
+
+
+def sp_karussell(name):
+    N = Netz(); fallschutz(N)
+    N.rohr([(0, .26, 0, 1.1), (0, .34, 0, 1.1)], HAUPT, n=16, quer=(1, 0, 0))                     # Drehscheibe
+    N.rohr([(0, .34, 0, .06), (0, 1.02, 0, .05)], DUNKEL, n=6)                                    # Mittelsäule
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4; ca, sa = math.cos(a), math.sin(a)
+        N.rohr([(r * ca, y, r * sa, .02) for r, y in ((0, 1.0), (.45, .97), (.8, .82), (.95, .36))], DUNKEL, n=5)   # Haltebügel
+    return N
+
+
+def sp_kletterlandschaft(name):
+    N = Netz(); fallschutz(N)
+    S = [(-1.8, -1, 2.2), (0, -1.2, 2.8), (1.8, -.8, 2.0), (-1.2, 1.2, 1.6), (1.4, 1.2, 2.4)]
+    for x, z, h in S: N.rohr([(x, 0, z, .1), (x, h, z, .08)], HOLZ, n=6)                         # Stämme
+    for x0, z0, x1, z1, y in ((-1.8, -1, 0, -1.2, 1.8), (0, -1.2, 1.8, -.8, 1.6), (-1.2, 1.2, 1.4, 1.2, 1.3), (-1.8, -1, -1.2, 1.2, 1.1), (1.8, -.8, 1.4, 1.2, 1.4)):
+        N.rohr([(x0, y, z0, .06), (x1, y, z1, .06)], HOLZ, n=6)                                   # Balken
+    N.kiste((-.6, 1.2, 0), (.8, .02, .6), BRETT); N.kiste((.9, 1.5, .2), (.7, .02, .5), BRETT)    # Plattformen
+    for k in range(4):                                                                            # Kletternetz zwischen zwei Stämmen
+        t = (k + .5) / 4; x, z = -1.8 + .6 * t, -1 + 2.2 * t
+        N.rohr([(x, .15, z, .012), (x, 1.05, z, .012)], DUNKEL, n=4, zu=(False, False))
+    for y in (.4, .7, 1.0): N.rohr([(-1.8, y, -1, .012), (-1.2, y, 1.2, .012)], DUNKEL, n=4, zu=(False, False))
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
                  ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
                  ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
-                 ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf)):
+                 ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf),
+                 ('sp_schaukel', sp_schaukel), ('sp_rutsche_frei', sp_rutsche_frei), ('sp_sandkasten', sp_sandkasten), ('sp_spielturm', sp_spielturm), ('sp_federtier', sp_federtier),
+                 ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

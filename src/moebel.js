@@ -21,7 +21,10 @@ function moebBlender() {                                  // Strassenmöbel aus 
     mast: [lampe, lampe, dunkel, hell], mastfuss: [lampe, lampe, '#5c6064', hell], arm: [lampe, '#7d8287', dunkel, hell], kopf: [hell, hell, hell, '#dcdedf'], wandarm: ['#5c6064', '#5c6064', dunkel, hell], wandkopf: [hell, hell, hell, '#efe9dc'] };   // Lampen: nur die Leuchtfläche (kopf, wandkopf) leuchtet nachts
   for (const k in T) { const w = flach(k, T[k]); if (w) MOEB_V[k] = w; }
   ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; });
-  ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => { const w = flach('container', [f, '#222222', '#5c6064', hell]); if (w) MOEB_V['container' + i] = w; }); }   // Sammelcontainer in sechs Farben wie bisher
+  ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => { const w = flach('container', [f, '#222222', '#5c6064', hell]); if (w) MOEB_V['container' + i] = w; });   // Sammelcontainer in sechs Farben wie bisher
+  const metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'];   // Spielgeräte: Farben je Variante wie umgGeraet (src/umgebung.js), Bereiche 5 bis 8 Holz, Fallschutz, Sand, dunkles Holz
+  for (const n of ['schaukel', 'rutsche_frei', 'sandkasten', 'spielturm', 'federtier', 'wippe', 'klettergeruest', 'karussell', 'kletterlandschaft']) for (const sd of [1, 2]) {
+    const w = flach('sp_' + n, [metall[sd % 4], sitz[sd % 3], '#3a3a3a', '#c9ccce', '#a9bcc6', '#8a6a48', '#b59a6a', '#dcc895', '#6b4d34']); if (w) MOEB_V['sp_' + n + sd] = w; } }
 const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };   // Vorlagen, Vorderseite +z
   const grau = '#8e9398', dunkel = '#4a4d50', holz = '#8b6a46';
   mk('mast', [MC(.07, 1, 0, .5, 0, grau), MC(.1, .08, 0, .04, 0, '#7d8287')]);                                                             // Lampenmast, Höhe 1 (skaliert)

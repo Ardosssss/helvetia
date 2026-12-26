@@ -21,7 +21,7 @@ function khSchaf(fell, gras) { const SB = tierGeo(KUH.S, 'schaf_' + (gras ? 'gra
   return K.geo(); }
 /* Kühe aus Blender (modelle/kuh.glb, pipeline/blender/kuh.py, eigene Arbeit): weicher Körper mit Hüfthöckern, Euter, Wamme, Klauen, Hörnern, Riemen und Glocke,
    stehend und grasend; Bereiche je Ecke, hier nach Rasse gefärbt (Holstein mit Flecken und Blesse). Handy: grobe Stufe. Fehlt die Datei, bleiben die Kühe aus Quadern. */
-const KUH = { V: null, S: null, W: null, H: null, F: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
+const KUH = { V: null, S: null, W: null, H: null, F: null, M: null }, KUH_FARBE = {   // Fell, Bauch, Unterbein, Kopf, Maul, Klauen, Hörner, Euter, Augen, Glocke, Riemen, Quaste, Fleck, Blesse
   braun: ['#77675a', '#7d6e61', '#77675a', '#6a5b50', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#3f352e', '#77675a', '#6a5b50'],
   fleck: ['#9a5833', '#f0ebe2', '#f0ebe2', '#f0ebe2', '#d8a59c', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f0ebe2', '#9a5833', '#f0ebe2'],
   holstein: ['#1f1f1f', '#f2f2ee', '#f2f2ee', '#1f1f1f', '#3b302b', '#2a2420', '#e6dcc2', '#d8a59c', '#141210', '#b8902e', '#3a2a1e', '#f2f2ee', '#f2f2ee', '#f2f2ee'] };
@@ -32,7 +32,7 @@ async function tierLaden(datei) {                       // statische Netze mit B
     return Object.keys(V).length ? V : null;
   } catch (e) { console.warn('Tiermodell (' + datei + ') nicht geladen:', e.message); return null; }
 }
-async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); KUH.H = await tierLaden('modelle/hund.glb'); KUH.F = await tierLaden('modelle/wasservoegel.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js), Hunde (src/d_ent.js), Schwäne und Enten (src/voegel.js)
+async function kuhLaden() { KUH.V = await tierLaden('modelle/kuh.glb'); KUH.S = await tierLaden('modelle/schaf.glb'); KUH.W = await tierLaden('modelle/wild.glb'); KUH.H = await tierLaden('modelle/hund.glb'); KUH.F = await tierLaden('modelle/wasservoegel.glb'); KUH.M = await tierLaden('modelle/murmeltier.glb'); }   // Kühe, Schafe, Wildtiere (src/wild.js), Hunde (src/d_ent.js), Schwäne und Enten (src/voegel.js), Murmeltiere
 function tierGeo(V0, art, F) { const V = V0 && ((coarse && V0[art + '_grob']) || V0[art] || V0[art + '_grob']); if (!V || !F) return null;   // Geometrie mit Farben je Bereich
   const C = F.map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; }), col = new Float32Array(V.reg.length * 3); for (let i = 0; i < V.reg.length; i++) col.set(C[V.reg[i]] || C[0], i * 3);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(V.idx); return g; }
@@ -92,7 +92,8 @@ function updKuehe(dt, px, pz) { if (!started) return; if (!KH.M) khInit(); KH.t 
    Sie sitzen aufrecht (Wache) oder fressen auf allen vieren. Kommt die Figur näher als 35 m, pfeift eines (Klang: src/klang.js klVoegel, MT.pfiff) und alle verschwinden für 25 bis 60 s im Bau.
    Höchstens 3 Gruppen (Handy 2); 2 Draw-Calls. */
 const MT = { G: [], t: 0, nT: 0, M: null, pfiff: [] }, MT_MAX = coarse ? 2 : 3, MT_N = 20;
-function mtModell(sitz) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), F = '#8a6a48', HELL = '#b39a78', D = '#4a3a2c';
+function mtModell(sitz) { const MB = tierGeo(KUH.M, sitz ? 'mt_sitz' : 'mt_lauf', ['#8a6a48', '#b39a78', '#4a3a2c', '#141210', '#4a3a2c']); if (MB) return MB;   // aus Blender (modelle/murmeltier.glb): Fell, Bauch, Schnauze, Augen, Schwanzspitze und Pfoten
+  const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c), F = '#8a6a48', HELL = '#b39a78', D = '#4a3a2c';
   if (sitz) { B(-.11, .11, 0, .4, -.1, .1, F); B(-.08, .08, .08, .34, .09, .12, HELL); B(-.07, .07, .4, .52, -.05, .1, F); B(-.04, .04, .42, .48, .1, .14, D); B(-.03, .03, 0, .05, -.2, -.08, D); }   // aufrecht: Körper, Bauch, Kopf, Nase, Schwanz
   else { B(-.11, .11, 0, .2, -.24, .2, F); B(-.07, .07, .04, .16, .18, .32, F); B(-.04, .04, .06, .11, .32, .35, D); B(-.03, .03, .05, .1, -.4, -.24, D); }                // auf allen vieren
   return K.geo(); }

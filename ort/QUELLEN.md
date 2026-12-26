@@ -41,6 +41,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Reh, Gämse, Steinbock (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/wild.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wild.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Hund (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/hund.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/hund.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1236,6 +1237,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Murmeltiere aus Blender (26.12.2026)
+
+- **Was:** Die Murmeltiere auf den Alpweiden (`src/kuehe.js`) sind jetzt in Blender gebaut (`pipeline/blender/murmeltier.py`, eigene Arbeit) statt aus Quadern.
+  - Birnenförmiger Körper mit hellem Bauch, runder Kopf mit kleinen Ohren und dunkler Schnauze.
+  - Kurze dunkle Pfoten, buschiger Schwanz mit dunkler Spitze, Augen.
+  - Zwei Haltungen: aufrecht (Männchen machend, Vorderpfoten vor der Brust) und auf allen vieren.
+- **Netz:** fein 560 Dreiecke, grob 300 (Handy). Datei `modelle/murmeltier.glb` 58 kB. Farben wie bisher.
+- **Prüfung:** ein Tier aufrecht und eines auf allen vieren, Bildvergleich mit den Quadertieren. 0 Fehler.
+- **Regression** (TAG mtblender): Desktop 2/2 Ziele, 9/9 Wände, 2,8 Bilder/s; Handy 2/2, 9/9, 10,3 Bilder/s. 0 Fehler.
+
+## Livegang 147 (26.12.2026)
+
+- **Stand:** Commit a8c2f37 (Schwäne und Enten aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Am Lido Luzern schwimmt eine Gruppe mit dem Blender-Modell. Alle sieben Modelldateien laden mit HTTP 200. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
 
 ## Schwäne und Enten aus Blender (25.12.2026)
 

@@ -1239,6 +1239,12 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 149 (26.12.2026)
+
+- **Stand:** Commit 07637ca (Autos aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** `modelle/auto.glb` lädt mit Limousine, SUV und Sportwagen. Bei Beromünster fahren 17 Autos dieser Arten mit dem Blender-Modell (2744 Dreiecke, siehe Korrektur unten). Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+  - Korrektur: Blender meldete Flächen statt Dreiecke. Die Karosserie besteht aus Vierecken, die Zahlen unten sind entsprechend berichtigt.
+
 ## Autos aus Blender (26.12.2026)
 
 - **Was:** Limousinen, SUV und Sportwagen (Verkehr, eigene Fahrzeuge, parkierte Autos) sind jetzt in Blender gebaut (`pipeline/blender/auto.py`, eigene Arbeit, Formen genähert, keine bestimmte Marke).
@@ -1248,7 +1254,7 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 - **Teile:** Räder als Reifen mit silberner Felge, Aussenspiegel.
 - **Bereiche:** Lack, Glas, dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule), Reifen, Felge, zwei Scheinwerfer, Rücklichter, Kennzeichen, Zierstreifen (z. B. Polizei; sonst Lack).
 - **Masse:** wie die bisherigen Autos (Länge, Breite, Räder, Lampen), die Nachtlichter sitzen an den gleichen Stellen.
-- **Netz:** je Art 1440 Dreiecke (Desktop, `modelle/auto.glb` 231 kB), grob 960 (Handy, `modelle/auto_grob.glb` 157 kB). Lieferwagen, Busse, Lastwagen, Traktoren und Velos bleiben vorerst wie bisher.
+- **Netz:** je Art 1440 Flächen, meist Vierecke, also 2744 Dreiecke (Desktop, `modelle/auto.glb` 231 kB). Grob 964 Flächen bzw. 1812 Dreiecke (Handy, `modelle/auto_grob.glb` 157 kB). Lieferwagen, Busse, Lastwagen, Traktoren und Velos bleiben vorerst wie bisher.
 - **Prüfung:**
   - Je ein Auto jeder Art nebeneinander, von vorn und von der Seite.
   - Im ersten Wurf waren die Felgen unsichtbar (neue Flächen ohne gültige Nummer, darum falsch eingefärbt). Die Scheinwerfer bildeten ein breites Band (lange Fächerdreiecke der Stirnfläche).

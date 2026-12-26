@@ -6,6 +6,7 @@ Bank: Sitz aus Holzlatten, Lehne aus Latten leicht geneigt, gusseiserne Seitente
 Abfalleimer: Pfosten mit rundem Behälter und Deckelring. Briefkasten: Pfosten mit gelbem Kasten, gewölbtem Deckel und Einwurf. Poller mit weissem Rückstrahlband.
 Velobügel als gebogenes Rohr. Robidog: Pfosten, Beutelspender, Behälter.
 Wartehalle mit Glaswänden, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz.
+Strassenlampe: Mast (Höhe 1, im Spiel auf die Masthöhe gestreckt), Mastfuss, Ausleger mit Leuchtengehäuse, Leuchtfläche (leuchtet nachts); Wandleuchte mit Arm und Laterne.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -225,11 +226,53 @@ def sammelcontainer(name):
     return N
 
 
+def mast(name):
+    N = Netz()
+    N.rohr([(0, 0, 0, .07), (0, 1, 0, .048)], HAUPT, n=6, quer=(1, 0, 0), zu=(False, True))      # konisch, Höhe 1
+    return N
+
+
+def mastfuss(name):
+    N = Netz()
+    senkrecht(N, 0, 0, .05, 0, .12, DUNKEL, 6)                                                    # Fussplatte
+    N.rohr([(0, .05, 0, .095), (0, .75, 0, .09), (0, .8, 0, .072)], HAUPT, n=6, quer=(1, 0, 0), zu=(False, False))   # verstärkter Fuss
+    N.kiste((0, .42, .088), (.04, .13, .012), DUNKEL)                                             # Klappe
+    return N
+
+
+def arm(name):
+    N = Netz()
+    N.rohr([(0, -.3, 0, .045), (0, -.02, .02, .042), (0, .07, .14, .036), (0, .09, .36, .032), (0, .03, .7, .03)], HAUPT, n=6, quer=(1, 0, 0))   # gebogener Ausleger
+    N.rohr([(0, -.1, .66, .05, .03), (0, -.1, .7, .125, .05), (0, -.1, 1.26, .13, .05), (0, -.1, 1.31, .08, .03)], ZWEIT, n=6, quer=(1, 0, 0))   # flaches Leuchtengehäuse
+    return N
+
+
+def kopf(name):
+    N = Netz()
+    N.kiste((0, -.152, .98), (.1, .004, .26), HELL)                                               # Leuchtfläche unter dem Gehäuse
+    return N
+
+
+def wandarm(name):
+    N = Netz()
+    N.kiste((0, 0, .012), (.06, .11, .012), HAUPT)                                                # Wandplatte
+    N.rohr([(0, -.05, .02, .02), (0, .05, .2, .02), (0, .07, .45, .018), (0, .06, .62, .018)], HAUPT, n=5, quer=(1, 0, 0))   # geschwungener Arm
+    N.rohr([(0, -.03, .62, .17), (0, .02, .62, .1), (0, .07, .62, .03)], HAUPT, n=6, quer=(1, 0, 0), zu=(True, True))   # Laternendach
+    return N
+
+
+def wandkopf(name):
+    N = Netz()
+    N.rohr([(0, -.18, .62, .07), (0, -.04, .62, .12)], HELL, n=6, quer=(1, 0, 0))                  # Laterne
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
                  ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
-                 ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer)):
+                 ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
+                 ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 182 (26.12.2026)
+
+- **Stand:** Commit aa9795c (Traufstreifen vor den Fassaden mit gespiegeltem Boden) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Maske Beromünster (WebP) geladen, Überlagerung auf allen vier Bodenkacheln darunter. Prüfwand Hirschenplatz: Boden bis zur Wand ohne Dachstreifen, aus 1,7 m Höhe leicht verschmiert (10-cm-Bild, gespiegelt). Parkstreifen und Gärten. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Traufstreifen vor den Fassaden (26.12.2026)
 
 - **Befund:** Im Orthofoto liegt das Dach samt Vorsprung an der wahren Stelle, der Boden unter der Traufe ist nicht zu sehen. Im Spiel steht die Wand auf dem gemessenen Grundriss, davor lag am Boden ein dunkler Streifen Dach (am Hotel Hirschen fast 2 m breit).

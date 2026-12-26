@@ -6,6 +6,7 @@
    Detailstufen nach Abstand: fein (4000 Dreiecke, mit Gesicht) bis 15 m, grob (1900) bis 45 m, fern (600, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
+const MODELL_V = '@@MODELLE@@';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
 const MENSCH_STUFEN = [15, 45];
 const MENSCH = { V: null, K: null, alle: [], mat: new THREE.MeshLambertMaterial({ vertexColors: true }), tiefe: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), kugel: new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4) };   // Kugel für die Sichtprüfung: deckt jede Haltung (auch liegend und mit erhobenen Armen)
 function glbLesen(buf) {                                // glb (glTF 2.0, binär): JSON- und BIN-Block, Zugriff auf eng gepackte Accessoren
@@ -22,7 +23,7 @@ function glbBereich(f) {                              // Bereich je Ecke aus COL
   return reg; }
 async function menschLaden() {                         // Desktop: fein (nah) aus mensch.glb, grob und fern aus mensch_grob.glb, Handy nur mensch_grob.glb
   for (const datei of coarse ? ['modelle/mensch_grob.glb'] : ['modelle/mensch.glb', 'modelle/mensch_grob.glb'])
-    try { const r = await fetch(datei); if (!r.ok) continue; const { js, acc } = glbLesen(await r.arrayBuffer()), sk = js.skins[0], m = new THREE.Matrix4(), welt = {}, eltern = {};
+    try { const r = await fetch(datei + '?v=' + MODELL_V); if (!r.ok) continue; const { js, acc } = glbLesen(await r.arrayBuffer()), sk = js.skins[0], m = new THREE.Matrix4(), welt = {}, eltern = {};
       const ibm = acc(sk.inverseBindMatrices).a, namen = sk.joints.map(i => js.nodes[i].name);
       sk.joints.forEach((ni, k) => { m.fromArray(ibm, k * 16).invert(); welt[namen[k]] = new THREE.Vector3().setFromMatrixPosition(m); });    // Gelenklage im Ruhezustand
       js.nodes.forEach(nd => (nd.children || []).forEach(c => { eltern[js.nodes[c].name] = nd.name; }));

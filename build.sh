@@ -3,11 +3,12 @@
 #   ./build.sh            -> index.html (eigenstaendige Seite, z. B. fuer GitHub Pages)
 #   ./build.sh artifact   -> dist/artifact.html (Fragment fuer ein Claude-Artifact)
 cd "$(dirname "$0")"
+MV=$(cat modelle/*.glb | sha1sum | cut -c1-10)   # Inhalts-Hash der Modelle für src/mensch.js MODELL_V
 body() {
   cat src/head.html
   echo '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>'
   echo '<script>'; echo '(() => {'
-  cat src/a_core.js src/b_world.js src/stil.js src/c_zone.js src/strassen.js src/pilot.js src/ort.js src/umgebung.js src/bahn.js src/zuege.js src/ampeln.js src/schiffe.js src/leitung.js src/reben.js src/mauern.js src/moebel.js src/freizeit.js src/objekte.js src/mensch.js src/d_ent.js src/sitzende.js src/navigation.js src/ortsfotos.js src/klang.js src/wiese.js src/kuehe.js src/flieger.js src/voegel.js src/wasserfall.js src/fahnen.js src/wegweiser.js src/strassennamen.js src/flugzeuge.js src/wild.js src/turmuhren.js src/terrassen.js src/seilfahrt.js src/schwimmer.js src/fussball.js src/tennis.js src/himmel.js src/strand.js src/helikopter.js src/e_game.js
+  cat src/a_core.js src/b_world.js src/stil.js src/c_zone.js src/strassen.js src/pilot.js src/ort.js src/umgebung.js src/bahn.js src/zuege.js src/ampeln.js src/schiffe.js src/leitung.js src/reben.js src/mauern.js src/moebel.js src/freizeit.js src/objekte.js src/mensch.js src/d_ent.js src/sitzende.js src/navigation.js src/ortsfotos.js src/klang.js src/wiese.js src/kuehe.js src/flieger.js src/voegel.js src/wasserfall.js src/fahnen.js src/wegweiser.js src/strassennamen.js src/flugzeuge.js src/wild.js src/turmuhren.js src/terrassen.js src/seilfahrt.js src/schwimmer.js src/fussball.js src/tennis.js src/himmel.js src/strand.js src/helikopter.js src/e_game.js | sed "s/@@MODELLE@@/$MV/"
   echo '})();'; echo '</script>'
 }
 if [ "$1" = "artifact" ]; then

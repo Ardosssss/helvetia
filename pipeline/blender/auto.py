@@ -50,7 +50,8 @@ def breite(A, z):
 def querschnitt(A, z):
     yb, yg, yr, w = A['yb'], tab(A['yg'], z), tab(A['yr'], z), breite(A, z); wg = w * A['tg']; dach = yr - yg > .08
     yrr = yr if dach else yg + .015
-    rechts = [(0, yb), (w * .55, yb - .005), (w - .07, yb + .005), (w, yb + .08), (w + .005, (yb + yg) / 2), (w, yg - .07), (w - .035, yg - .01), (wg + .04, yg + .01),
+    seite = [(w, yb + (yg - yb) * f) for f in (.387, .489, .606, .803)] if A.get('bus') else [(w + .005, (yb + yg) / 2)]   # Bus: Punkte an Sockelkante und Band
+    rechts = [(0, yb), (w * .55, yb - .005), (w - .07, yb + .005), (w, yb + .08)] + seite + [(w, yg - .07), (w - .035, yg - .01), (wg + .04, yg + .01),
               (wg + (wg * .02), yg + .25 * (yrr - yg)), (wg - .02, yg + .7 * (yrr - yg)), (wg - .07, yrr - .02), (wg * .55, yrr), (0, yrr + .005)]
     return rechts
 

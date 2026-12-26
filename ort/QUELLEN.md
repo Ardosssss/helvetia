@@ -1239,6 +1239,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Busband und Modell-Hash gegen veraltete Dateien (26.12.2026)
+
+- **Busband:** Der Busquerschnitt hat an der Seite jetzt Punkte genau an Sockelkante und Band (anteilig zur Fensterunterkante, an der Front niedriger). Das rote Band des Postautos und der Sockel des Stadtbusses sind sichtbar. Bus 3546 Dreiecke, grob 2086.
+- **Modell-Hash:** `build.sh` berechnet einen Hash über `modelle/*.glb` und setzt ihn in `src/mensch.js` (`MODELL_V`) ein. Alle Modelle werden als `modelle/….glb?v=<Hash>` geladen.
+  - Nach einem Livegang mit geänderten Modellen holt das Spiel so sofort die neuen Dateien, statt bis zu 10 Minuten die alten aus dem Zwischenspeicher von GitHub Pages zu bekommen (siehe Livegang 150).
+- **Prüfung:** Postauto mit rotem Band und Stadtbus mit blauem Sockel im Bild. Der Hash steht in `index.html`. 0 Fehler.
+- **Regression** (TAG busband): Desktop 2/2 Ziele, 9/9 Wände, 1,8 Bilder/s (wieder der langsame Zustand des Testrechners mit genau 550 ms je Bild, siehe Menschenfigur); Handy 2/2, 9/9, 9,1 Bilder/s. 0 Fehler.
+
 ## Livegang 150 (26.12.2026)
 
 - **Stand:** Commit eaac1ba (Postautos, Stadtbusse und Lieferwagen aus Blender) auf allen vier Zweigen.

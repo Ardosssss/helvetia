@@ -1239,6 +1239,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 152 (26.12.2026)
+
+- **Stand:** Commit b11748b (Lastwagen und Traktoren aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Alle 9 Modelladressen mit dem neuen Hash (`?v=145fe318e7`). `modelle/auto.glb` enthält Lastwagen und Traktor.
+  - Im Verkehr bei Beromünster fuhr gerade kein Lastwagen. Darum zwei Lastwagen und ein Traktor abgesetzt: 3770 und 2938 Dreiecke (Modell plus Schattenfläche). Bild geprüft.
+  - 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Lastwagen und Traktoren aus Blender (26.12.2026)
 
 - **Was:** Lastwagen und Traktoren sind jetzt ebenfalls in Blender gebaut (`pipeline/blender/auto.py`, eigene Arbeit, keine bestimmte Marke, Masse wie bisher genähert).

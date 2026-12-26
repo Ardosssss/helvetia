@@ -667,6 +667,17 @@ def schelle(N, y, z=.0):
     N.kiste((0, y, -.04), (.02, .02, .012), DUNKEL)                                                # Mutter hinter dem Pfosten
 
 
+def schrift(N, text, groesse, y0, z0, m, breite=None):
+    """Schrift als flaches Netz in der Ebene z = z0 (Blender-Grundschrift), mittig um (0, y0); breite: auf diese Breite gestaucht."""
+    cu = bpy.data.curves.new('schrift', 'FONT'); cu.body = text; cu.size = groesse; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    ob = bpy.data.objects.new('schrift', cu); bpy.context.collection.objects.link(ob)
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    xs = [v.co.x for v in me.vertices]; k = min(1.0, breite / (max(xs) - min(xs))) if breite and xs else 1.0
+    V = [N.bm.verts.new(B(v.co.x * k, y0 + v.co.y, z0)) for v in me.vertices]
+    for p in me.polygons: N._f([V[i] for i in p.vertices], m, True)
+    bpy.data.objects.remove(ob); bpy.data.curves.remove(cu); bpy.data.meshes.remove(me)
+
+
 def vortritt(name):
     N = Netz(); pfosten(N, 2.42); r = .52
     E = [(r * math.sin(a), -r * math.cos(a)) for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)]     # Spitze unten
@@ -679,6 +690,7 @@ def stop(name):
     N = Netz(); pfosten(N, 2.42); r = .34
     E = [(r * math.cos(math.pi / 8 + k * math.pi / 4), r * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]
     platte(N, E, 2.2, .03, .012, ZWEIT, HELL, .09)
+    schrift(N, 'STOP', .19, 2.2, .0455, HELL, breite=.44)                                          # weisse Schrift
     for y in (2.05, 2.35): schelle(N, y)
     return N
 
@@ -694,7 +706,7 @@ def halt(name):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
-DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
+DREHKOERPER = {'stop', 'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
                  ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
                  ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
@@ -710,7 +722,7 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('steinkreuz_sockel', steinkreuz_sockel), ('steinkreuz_schaft', steinkreuz_schaft), ('steinkreuz_balken', steinkreuz_balken),
                  ('vortritt', vortritt), ('stop', stop), ('halt', halt)):
     N = fn(name)
-    if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
+    if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper und Schrift: Richtung aus dem Aufbau (offene oder flache Teile)
     zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

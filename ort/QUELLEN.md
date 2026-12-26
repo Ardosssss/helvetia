@@ -1246,6 +1246,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Stop-Schrift aus Blender (26.12.2026)
+
+- **Was:** Das Stop-Signal trägt jetzt die weisse Schrift «STOP» als flache Geometrie im Modell (`schrift()` in `pipeline/blender/moebel.py`: Blender-Standardschrift als Kurve, in Flächen umgewandelt, auf 0,44 m Breite gestaucht, 0,19 m hoch). Schriftart genähert (die Signalisationsverordnung schreibt eine eigene Schrift vor, die nicht eingebaut ist). Lage, Grösse und Farben des Signals wie bisher.
+- **Netz:** Stop 478 Dreiecke (bisher 200). `modelle/moebel.glb` jetzt 353 kB.
+- **Prüfung:** Signal nah, schräg und im Überblick neben «Kein Vortritt» und Haltestelle. Schrift lesbar, nicht gespiegelt, nur auf der Vorderseite. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG stopschrift): Desktop 2/2 Ziele, 9/9 Wände, 2,4 Bilder/s (Median 400 ms); Handy 2/2, 9/9, 8,9 Bilder/s. 0 Fehler.
+
 ## Livegang 179 (26.12.2026)
 
 - **Stand:** Commit f76528d (Verkehrsschilder aus Blender) auf allen vier Zweigen.

@@ -15,6 +15,7 @@ Fahrleitungsmast: H-Profil der Höhe 1 (im Spiel auf die Masthöhe gestreckt), A
 Dorfbrunnen (objekte.js, klassische Form): Steintrog 3 × 1,3 × 0,8 m mit Sockel und Kranz (im Spiel auf Länge und Breite gestreckt), Brunnenstock aus Fuss, Schaft der Höhe 1 (auf die Stockhöhe gestreckt) und Kapitell.
 Achteck- und Rundbrunnen: Trog als Drehkörper (Radius 1,7 bzw. 1,2 m, im Spiel auf den Radius gestreckt), Säule aus Fuss, Schaft der Höhe 1 und Kapitell.
 Schalenbrunnen (Schale Radius 1,2 m auf Sockel) und Trinkbrunnen (Säule mit Becken), beide als Drehkörper.
+Wegkreuz aus Holz (Steinsockel, Pfosten und Querbalken mit gefasten Kanten, Dächlein aus Brettern) und Bildstock (Pfeiler mit Sockel, Gesims, Nische mit Bild, Satteldach).
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -603,6 +604,30 @@ def trinkbrunnen(name):
     N = Netz(); drehen(N, [(0, 0), (.2, 0), (.2, .06), (.16, .08), (.13, .82), (.15, .84), (.24, .9), (.25, .96), (.2, .96), (.17, .92), (0, .92)], 10, HAUPT); return N
 
 
+def wegkreuz(name):
+    N = Netz()
+    N.kiste((0, .15, 0), (.25, .15, .2), ZWEIT)                                                   # Steinsockel
+    N.rohr([(0, .3, 0, .075, .065), (0, 3.02, 0, .075, .065)], HAUPT, n=8, quer=(1, 0, 0))       # Pfosten, Kanten gefast (Achteck)
+    N.rohr([(-.55, 2.25, 0, .065, .065), (.55, 2.25, 0, .065, .065)], HAUPT, n=8, quer=(0, 1, 0))   # Querbalken
+    for s in (-1, 1):                                                                             # Dächlein aus zwei Brettern, Firstbrett
+        schraeg(N, (0, 2.95, s * .17), (.4, .015, .22), DUNKEL, s * .62)
+    N.kiste((0, 3.08, 0), (.41, .02, .025), DUNKEL)
+    N.kiste((0, 1.55, .075), (.11, .07, .01), HELL)                                               # Täfelchen
+    return N
+
+
+def bildstock(name):
+    N = Netz()
+    N.kiste((0, .1, 0), (.36, .1, .3), HAUPT)                                                     # Sockel
+    N.kiste((0, .82, 0), (.31, .62, .26), HAUPT)                                                  # Pfeiler
+    N.kiste((0, 1.47, 0), (.35, .04, .3), HAUPT)                                                  # Gesims
+    N.kiste((0, 1.18, .25), (.19, .22, .02), DUNKEL)                                              # Nische
+    N.kiste((0, 1.18, .268), (.1, .13, .006), ZWEIT)                                              # Bild
+    for s in (-1, 1): schraeg(N, (0, 1.66, s * .16), (.42, .02, .24), HELL, s * .6)               # Satteldach
+    N.kiste((0, 1.53, 0), (.3, .04, .25), HAUPT)                                                  # Giebelfuss
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
@@ -617,7 +642,7 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger), ('brunnentrog', brunnentrog),
                  ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell),
                  ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell),
-                 ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen)):
+                 ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen), ('wegkreuz', wegkreuz), ('bildstock', bildstock)):
     N = fn(name)
     if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
     zahl[name] = N.objekt(name)

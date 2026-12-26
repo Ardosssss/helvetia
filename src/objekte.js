@@ -22,6 +22,16 @@ function brunnenForm(o) {
   if (f === 'jet_water') return 'fontaene';               // Wasserstrahl: height ist die Strahlhöhe, nicht die eines Brunnenstocks
   return 'trog_rechteck';
 }
+// Netz aus modelle/moebel.glb nach Bereichen getrennt, je Bereich eine Farbe aus F (Teile für merge), null ohne Modell
+const _objBlR = new Map();
+function objBlenderTeile(n, F, m = null) { const V = KUH.Moeb && KUH.Moeb[n]; if (!V) return null; let L = _objBlR.get(n);
+  if (!L) { const I = V.idx.array, J = new Map(); for (let i = 0; i < I.length; i += 3) { const r = V.reg[I[i]]; let a = J.get(r); if (!a) J.set(r, a = []); a.push(I[i], I[i + 1], I[i + 2]); }
+    L = [...J].map(([r, a]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setIndex(a); return [g, r]; }); _objBlR.set(n, L); }
+  return L.map(([g, r]) => [g, F[r] || F[0], m]); }
+// Korpus am Wegkreuz: Menschenfigur aus Blender mit ausgebreiteten Armen, einfarbig
+let _objKorpus = null;
+function objKorpus() { if (_objKorpus) return _objKorpus; const f = 0x808080;
+  return _objKorpus = menschStatisch({ skin: f, hair: f, top: f, sleeve: f, oberarm: f, bottom: f, beine: f, shoes: f, collar: f, long: false }, P => { P.armL.rotation.z = 1.4; P.armR.rotation.z = -1.4; return null; }, '_fern'); }
 // Statue: Menschenfigur aus Blender (mensch.glb) in fester Haltung, einfarbig (Farbe setzt merge), null, solange die Figur nicht geladen ist
 let _objStatue = null;
 function objStatue() { if (_objStatue) return _objStatue; const f = 0x808080;
@@ -96,13 +106,14 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
   else if (t === 'wegkreuz') { const m = objMaterial(o), w = objFarbe(o, OBJ_STEIN.test(m) ? '#a7a398' : '#5f4430');
     if (OBJ_STEIN.test(m)) { const hh = h || 2.4, sh = hh - .5; B(.7, .5, .5, 0, .25, 0, w); B(.18, sh, .16, 0, .5 + sh / 2, 0, w); B(Math.min(1.1, .34 * hh), .16, .16, 0, .5 + sh * .78, 0, w); hoehe = hh; }
     else if (OBJ_METALL.test(m)) { B(.6, .5, .5, 0, .25, 0, '#9c9890'); B(.06, 2.0, .06, 0, 1.5, 0, w === '#5f4430' ? '#3c3e40' : w); B(.7, .06, .06, 0, 2.1, 0, w === '#5f4430' ? '#3c3e40' : w); hoehe = 2.5; }
-    else { B(.5, .3, .4, 0, .15, 0, '#9c9890'); B(.15, 2.9, .13, 0, 1.45, 0, w); B(1.1, .13, .13, 0, 2.25, 0, w);
-      for (const s of [1, -1]) B(.78, .03, .44, 0, 3.0 - .06, s * .18, '#4e3526', 0, s * .62);          // Dächlein
-      Cy(.055, .045, .55, 6, 0, 2.02, .1, '#c9b48a'); B(.52, .045, .045, 0, 2.24, .1, '#c9b48a'); hoehe = 3.1; }
+    else { const WK = objBlenderTeile('wegkreuz', [w, '#9c9890', '#4e3526', '#e8e2d0']), KO = objKorpus();   // aus Blender: Sockel, gefaste Balken, Dächlein, dazu der Korpus aus der Menschenfigur
+      if (WK) T.push(...WK); else { B(.5, .3, .4, 0, .15, 0, '#9c9890'); B(.15, 2.9, .13, 0, 1.45, 0, w); B(1.1, .13, .13, 0, 2.25, 0, w); for (const s of [1, -1]) B(.78, .03, .44, 0, 3.0 - .06, s * .18, '#4e3526', 0, s * .62); }   // Dächlein
+      if (KO) T.push([KO, '#c9b48a', M(0, 1.78, .1, 0, 0, 0, .32, .32, .32)]); else { Cy(.055, .045, .55, 6, 0, 2.02, .1, '#c9b48a'); B(.52, .045, .045, 0, 2.24, .1, '#c9b48a'); } hoehe = 3.1; }
     fuss = .25; }
   else if (t === 'kreuz') { const hh = h || 5, m = objMaterial(o), c = objFarbe(o, OBJ_METALL.test(m) ? '#3c3e40' : OBJ_STEIN.test(m) ? '#a7a398' : '#5f4430'); B(.2, hh, .18, 0, hh / 2, 0, c); B(hh * .38, .18, .18, 0, hh * .74, 0, c); hoehe = hh; fuss = .12; }
-  else if (t === 'bildstock') { const c = objFarbe(o, '#ece8df'); B(.62, 1.55, .52, 0, .775, 0, c); B(.38, .44, .05, 0, 1.18, .25, '#3a332e'); B(.2, .26, .02, 0, 1.18, .28, '#a87a4a');
-    for (const s of [1, -1]) B(.82, .04, .44, 0, 1.72, s * .15, '#8a4a35', 0, s * .6); hoehe = 1.9; fuss = .35; }
+  else if (t === 'bildstock') { const c = objFarbe(o, '#ece8df'), BS = objBlenderTeile('bildstock', [c, '#a87a4a', '#3a332e', '#8a4a35']);   // aus Blender: Sockel, Pfeiler, Gesims, Nische mit Bild, Satteldach
+    if (BS) T.push(...BS); else { B(.62, 1.55, .52, 0, .775, 0, c); B(.38, .44, .05, 0, 1.18, .25, '#3a332e'); B(.2, .26, .02, 0, 1.18, .28, '#a87a4a'); for (const s of [1, -1]) B(.82, .04, .44, 0, 1.72, s * .15, '#8a4a35', 0, s * .6); }
+    hoehe = 1.9; fuss = .35; }
   else if (t === 'grenzstein') { B(.26, .55, .2, 0, .27, 0, objFarbe(o, '#aaa59a')); hoehe = .55; }
   else if (t === 'meilenstein') { const c = objFarbe(o, '#b2ad9f'); B(.46, .85, .3, 0, .425, 0, c); Cy(.23, .23, .3, 10, 0, .85, 0, c, Math.PI / 2); hoehe = 1.1; fuss = .25; }
   else if (t === 'fahnenmast') { const hh = h || 9; Cy(.055, .08, hh, 8, 0, hh / 2, 0, '#e9e9e5'); Sp(.09, 0, hh + .07, 0, '#c9a35a');

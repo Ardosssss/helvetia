@@ -10,6 +10,7 @@ Strassenlampe: Mast (Höhe 1, im Spiel auf die Masthöhe gestreckt), Mastfuss, A
 Spielgeräte (Masse wie umgGeraet in src/umgebung.js): Schaukel, Hangrutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft.
 Lichtsignal: Mast, Gehäuse mit Blende, drei dunkle Lampen mit Schuten (die leuchtende Lampe zeichnet src/ampeln.js davor, bei z 0,235).
 Bahnübergang: Blinklicht mit Andreaskreuz (die blinkende Lampe zeichnet src/zuege.js bei x ±0,22, y 2,2, z 0,105), Schrankenantrieb.
+Bahnsignale (Masse wie bahnSigV in src/bahn.js): Hauptsignal mit Bühne und Leiter, Vorsignal, Zwergsignal, Prellbock.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -22,6 +23,7 @@ from mathutils import Vector                                                    
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'moebel.glb')
 HAUPT, ZWEIT, DUNKEL, HELL, GLAS, HOLZ, BODEN, SAND, BRETT = range(9)
 ROT, GELB, GRUEN = HOLZ, BODEN, SAND                                                             # Lampengläser des Lichtsignals (eigene Palette)
+AN, AUS, WEISS = HOLZ, BODEN, SAND                                                               # Lampen der Bahnsignale: grün an, dunkel, weiss
 
 
 def senkrecht(N, x, y0, y1, z, r, m, n=8, zu=(True, True)):
@@ -441,6 +443,56 @@ def schranke(name):
     return N
 
 
+def signallampe(N, x, y, m, r=.085, z0=.05, schirm=.13):
+    N.rohr([(x, y, z0, r), (x, y, z0 + .018, r)], m, n=10, quer=(1, 0, 0), zu=(False, True))
+    schute(N, (x, y), r + .02, z0, z0 + schirm, DUNKEL, n=5)
+
+
+def haupt(name):
+    N = Netz()
+    N.kiste((0, .03, -.1), (.2, .03, .2), DUNKEL)                                                 # Fundament
+    N.rohr([(0, .06, -.1, .08), (0, 5.1, -.1, .07)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, True))   # Mast
+    N.kiste((0, 4.45, 0), (.35, .725, .05), ZWEIT)                                                # Signalschirm
+    for y, m in ((4.95, AN), (4.6, AUS), (4.25, AUS), (3.9, AUS)): signallampe(N, 0, y, m)
+    N.kiste((0, 3.6, -.1), (.45, .025, .25), HAUPT)                                               # Bühne
+    for x in (-.43, .43):
+        N.rohr([(x, 3.62, .13, .015), (x, 4.6, .13, .015), (x, 4.6, -.33, .015), (x, 3.62, -.33, .015)], HAUPT, n=4)   # Geländer
+    N.rohr([(-.43, 4.6, -.33, .015), (.43, 4.6, -.33, .015)], HAUPT, n=4, zu=(False, False))
+    for x in (-.18, .18): N.rohr([(x, 0, -.3, .02), (x, 3.6, -.3, .02)], HAUPT, n=4)               # Leiter
+    for k in range(11): N.rohr([(-.18, .3 + k * .3, -.3, .012), (.18, .3 + k * .3, -.3, .012)], HAUPT, n=4, zu=(False, False))
+    return N
+
+
+def vor(name):
+    N = Netz()
+    N.kiste((0, .03, -.1), (.16, .03, .16), DUNKEL)
+    N.rohr([(0, .06, -.1, .07), (0, 3.55, -.1, .06)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, True))
+    N.kiste((0, 3.15, 0), (.35, .35, .05), ZWEIT)                                                 # Schirm
+    signallampe(N, -.17, 3.3, AN); signallampe(N, .17, 3.0, AUS)
+    N.kiste((0, 2.6, .06), (.3, .05, .015), HELL)                                                 # weisse Tafel
+    return N
+
+
+def zwerg(name):
+    N = Netz()
+    N.kiste((0, .03, 0), (.25, .03, .17), DUNKEL)                                                 # Sockel
+    N.kiste((0, .34, 0), (.22, .28, .15), ZWEIT)                                                  # Gehäuse
+    N.rohr([(-.22, .62, 0, .15, .05), (.22, .62, 0, .15, .05)], ZWEIT, n=8, quer=(0, 1, 0))       # gewölbtes Dach
+    for x, y, m in ((-.12, .52, WEISS), (.12, .52, WEISS), (0, .3, AUS)): signallampe(N, x, y, m, r=.06, z0=.15, schirm=.07)
+    return N
+
+
+def prellbock(name):
+    N = Netz()
+    for x in (-.75, .75):
+        N.kiste((x, .55, -.4), (.09, .55, .09), DUNKEL)                                           # Stützen
+        schraeg(N, (x, .5, -.95), (.06, .06, .62), DUNKEL, -.75)                                  # Streben nach hinten
+        N.rohr([(x, .8, .07, .09), (x, .8, .3, .09)], DUNKEL, n=8, quer=(1, 0, 0), zu=(False, False))   # Puffer
+        N.rohr([(x, .8, .3, .19), (x, .8, .34, .19)], DUNKEL, n=10, quer=(1, 0, 0))               # Pufferteller
+    for k in range(6): N.kiste((-1 + k * .4, .8, 0), (.2, .16, .07), ZWEIT if k % 2 == 0 else HELL)   # rot-weisser Balken
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
@@ -449,7 +501,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf),
                  ('sp_schaukel', sp_schaukel), ('sp_rutsche_frei', sp_rutsche_frei), ('sp_sandkasten', sp_sandkasten), ('sp_spielturm', sp_spielturm), ('sp_federtier', sp_federtier),
                  ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft),
-                 ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke)):
+                 ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke),
+                 ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

@@ -49,7 +49,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
-| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
+| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang, Bahnsignale, Prellbock (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1245,6 +1245,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Bahnsignale aus Blender (26.12.2026)
+
+- **Was:** Die Bahnsignale und Prellböcke aus OSM (siehe «Bahnsignale und Prellböcke») sind jetzt in Blender gebaut (`pipeline/blender/moebel.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Lage, Höhe, Ausrichtung zum Zug und Lichtbild (oberes Licht grün) wie bisher. `src/bahn.js` nimmt die Vorlagen aus Blender, sobald `modelle/moebel.glb` geladen ist, sonst wie bisher die Kisten.
+  - Hauptsignal: runder Mast auf Fundament, schwarzer Schirm mit vier Lampen und Blendschuten, Bühne mit Geländer, Leiter am Mast.
+  - Vorsignal: Mast, Schirm mit zwei Lampen und Schuten, weisse Tafel darunter. Zwergsignal: Gehäuse mit gewölbtem Dach, zwei weisse und eine dunkle Lampe mit kurzen Schuten.
+  - Prellbock: zwei Stützen mit Streben nach hinten, rot-weisser Balken, zwei Puffer mit Tellern.
+- **Netz:** Hauptsignal 522 Dreiecke (bisher 196), Vorsignal 202 (116), Zwergsignal 268 (132), Prellbock 224 (120). `modelle/moebel.glb` jetzt 255 kB.
+- **Prüfung:** Prellbock, Haupt- und Vorsignal in Luzern an ihren Gleisen, dazu alle vier Vorlagen nah in einer Reihe. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG sigblender): Desktop 2/2 Ziele, 9/9 Wände, 1,8 Bilder/s (Median 550 ms); Handy 2/2, 9/9, 9,7 Bilder/s. 0 Fehler. Der Testrechner lief nach einem Neustart schneller als bei den Läufen zuvor.
 
 ## Livegang 167 (26.12.2026)
 

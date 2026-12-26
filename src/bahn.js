@@ -26,6 +26,7 @@ function bahnSigV() { if (_bahnSigV) return _bahnSigV; const V = {}, B = (w, h, 
   mk('zwerg', [B(.45, .65, .3, 0, .33, 0, schwarz), L(-.12, .52, '#e8e8e4'), L(.12, .52, '#e8e8e4'), L(0, .3, aus)]);   // Zwergsignal
   const sb = []; for (let k = 0; k < 6; k++) sb.push(B(.4, .32, .14, -1 + k * .4, .8, 0, k % 2 ? '#f4f4f2' : '#c4232b'));
   mk('prellbock', [B(.18, 1.0, .18, -.75, .5, -.4, '#4a4d50'), B(.18, 1.0, .18, .75, .5, -.4, '#4a4d50'), B(.12, .12, 1.2, -.75, .3, -.9, '#4a4d50'), B(.12, .12, 1.2, .75, .3, -.9, '#4a4d50'), ...sb]);   // Prellbock: Stahlrahmen, rot-weisser Balken
+  for (const k of ['haupt', 'vor', 'zwerg', 'prellbock']) if (MOEB_V['bahn_' + k]) V[k] = MOEB_V['bahn_' + k];   // aus Blender (moebel.js, moebBlender), sonst die Kisten oben
   return _bahnSigV = V; }
 function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();

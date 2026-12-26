@@ -20,8 +20,10 @@ function moebBlender() {                                  // Strassenmöbel aus 
     infotafel: ['#6d5c49', '#5c4a36', dunkel, '#e6e2d6'], hochsitz: ['#6d5c49', '#7d6446', '#5c4a36', '#8a7556'], sammelcontainer: ['#3a3e42', '#2b2d2f', '#5c6064', '#9a9ea2'],
     mast: [lampe, lampe, dunkel, hell], mastfuss: [lampe, lampe, '#5c6064', hell], arm: [lampe, '#7d8287', dunkel, hell], kopf: [hell, hell, hell, '#dcdedf'], wandarm: ['#5c6064', '#5c6064', dunkel, hell], wandkopf: [hell, hell, hell, '#efe9dc'],   // Lampen: nur die Leuchtfläche (kopf, wandkopf) leuchtet nachts
     ampel: ['#55595d', '#1d1f21', '#1d1f21', hell, '#a9bcc6', '#5a1712', '#5a4a12', '#1d3a26'],
-    blinklicht: ['#8e9398', '#c4232b', '#1d1f21', '#f4f4f2', '#a9bcc6', '#b3261e'], schranke: ['#e8e8e4', '#c4232b', '#5c6064', hell] };   // Bahnübergang: die blinkende Lampe und den Baum zeichnet zuege.js   // Lichtsignal: Gläser rot, gelb, grün dunkel als Bereiche 5 bis 7, die leuchtende Lampe zeichnet ampeln.js
-  for (const k in T) { const w = flach(k, T[k]); if (w) MOEB_V[k] = w; }
+    blinklicht: ['#8e9398', '#c4232b', '#1d1f21', '#f4f4f2', '#a9bcc6', '#b3261e'], schranke: ['#e8e8e4', '#c4232b', '#5c6064', hell] };   // Bahnübergang: die blinkende Lampe und den Baum zeichnet zuege.js
+  const sig = ['#7d8287', '#1d1f21', '#1d1f21', '#f2f2ee', '#a9bcc6', '#3ce070', '#3a3a3a', '#e8e8e4'];   // Bahnsignale (bahn.js): Lampen grün an, dunkel, weiss als Bereiche 5 bis 7
+  Object.assign(T, { bahn_haupt: sig, bahn_vor: sig, bahn_zwerg: sig, bahn_prellbock: ['#4a4d50', '#c4232b', '#4a4d50', '#f4f4f2'] });   // Lichtsignal: Gläser rot, gelb, grün dunkel als Bereiche 5 bis 7, die leuchtende Lampe zeichnet ampeln.js
+  for (const k in T) { const w = flach(k.replace(/^bahn_/, ''), T[k]); if (w) MOEB_V[k] = w; } _bahnSigV = null;   // Bahnsignale neu aus den Blender-Vorlagen
   ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; });
   ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => { const w = flach('container', [f, '#222222', '#5c6064', hell]); if (w) MOEB_V['container' + i] = w; });   // Sammelcontainer in sechs Farben wie bisher
   const metall = ['#3f6f9e', '#b8452e', '#2f8a4e', '#d9a326'], sitz = ['#c8372d', '#e0a82e', '#2a6fb0'];   // Spielgeräte: Farben je Variante wie umgGeraet (src/umgebung.js), Bereiche 5 bis 8 Holz, Fallschutz, Sand, dunkles Holz

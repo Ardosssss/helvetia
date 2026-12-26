@@ -1,11 +1,11 @@
-"""Autos für Helvetia: Limousine, SUV, Sportwagen, Lieferwagen und Bus -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
+"""Fahrzeuge für Helvetia: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen und Traktor -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
 
 Die Karosserie ist ein Loft aus Querschnitten entlang der Wagenlänge, ohne Voxel-Remesh, damit Flächen und Kanten sauber bleiben:
   Unterbau mit gerundeten Kanten und Ecken, Schulterlinie, eingezogenes Fensterband (Tumblehome), Windschutz- und Heckscheibe, Dach.
   Räder als Reifen (Ring) mit Felge, Aussenspiegel. Masse wie die bisherigen Autos in src/d_ent.js (vehGeo), damit Lampen, Schatten und Räder passen.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie: 0 Lack, 1 Glas, 2 dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule),
   3 Reifen, 4 Felge, 5 Scheinwerfer, 6 Rücklicht, 7 Kennzeichen, 8 Zierstreifen bzw. Band am Bus (Lack, wenn das Auto keinen hat).
-Dazu Lieferwagen (van) und Bus (bus: 9 Sockel, 10 Dach). Netze: sedan, suv, sport, van, bus in auto.glb (Desktop) und sedan_grob, suv_grob, sport_grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
+Dazu Lieferwagen (van), Bus (bus: 9 Sockel, 10 Dach), Lastwagen (truck: 10 Kofferaufbau weiss, 8 Zierstreifen) und Traktor (tractor), die beiden letzten aus mehreren Lofts. Netze: sedan, suv, sport, van, bus, truck, tractor in auto.glb (Desktop) und dieselben mit _grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
 Aufruf: python3 auto.py (Python mit dem Modul bpy) oder blender -b -P auto.py
 """
 import bpy, bmesh, math, os, sys
@@ -67,7 +67,7 @@ def karosserie(A, stationen):
     else: Z = [z0 + (z1 - z0) * (.5 - .5 * math.cos(math.pi * i / (stationen - 1))) for i in range(stationen)]                          # dichter an den Enden
     pr = [ring(A, z) for z in Z]
     def kappe(R, dz):                                                                                                                     # Stirnfläche aus schrumpfenden Ringen statt eines Fächers
-        cx = sum(p[0] for p in R) / len(R); cy = sum(p[1] for p in R) / len(R); return [[(cx + (x - cx) * f, cy + (y - cy) * f, z + dz * (1 - f)) for (x, y, z) in R] for f in (.86, .72, .58, .44, .3, .16)]
+        cx = sum(p[0] for p in R) / len(R); cy = sum(p[1] for p in R) / len(R); return [[(cx + (x - cx) * f, cy + (y - cy) * f, z + dz * (1 - f)) for (x, y, z) in R] for f in A.get('kappen', (.86, .72, .58, .44, .3, .16))]
     pr = kappe(pr[0], -.03)[::-1] + pr + kappe(pr[-1], .03)
     ringe = [[bm.verts.new(B(*p)) for p in R] for R in pr]; n = len(ringe[0])
     for i in range(len(ringe) - 1):
@@ -164,11 +164,85 @@ def auto(name, art, stationen, seg):
     return len(me.polygons)
 
 
+def rad_frei(bm, r, wbr, x, zr, seg, sx):
+    """Rad mit Reifen und Felge an beliebiger Stelle (Lastwagen, Traktor)."""
+    return rad(bm, {'rad': (r, wbr, abs(x), zr, zr)}, sx, zr, seg, None)
+
+
+def mehrteilig(name, teile, raeder, seg):
+    """teile: (A, Querschnitte, Bereichsfunktion(A, Spielpunkt)); raeder: (r, Breite, x, z). Gibt die Zahl der Flächen zurück."""
+    bm = bmesh.new(); marken = {}; flach = set()
+    for A, st, fn in teile:
+        b2 = karosserie(A, st); m2 = bpy.data.meshes.new('t'); b2.to_mesh(m2); b2.free(); n0 = len(bm.faces); bm.from_mesh(m2); bpy.data.meshes.remove(m2)
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces[n0:]:
+            c = f.calc_center_median(); marken[f] = fn(A, (c.x, c.z, -c.y))
+            if A.get('flach'): flach.add(f)                                                                                         # kantige Teile flach schattiert
+    for (r, wbr, x, zr) in raeder:
+        for sx in (-1, 1):
+            for f, m in rad_frei(bm, r, wbr, x, zr, seg, sx): marken[f] = m
+    bm.faces.index_update(); idx = {f.index: m for f, m in marken.items()}; fl = {f.index for f in flach}
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = idx.get(p.index) != FELGE and p.index not in fl
+    ca = me.color_attributes.new('bereich', 'FLOAT_COLOR', 'CORNER')
+    for p in me.polygons:
+        m = idx.get(p.index, LACK); col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
+        for li in p.loop_indices: ca.data[li].color = col
+    me.color_attributes.active_color = ca
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    return len(me.polygons)
+
+
+def lastwagen(name, st, seg):
+    """Lastwagen: Frontlenker-Kabine in Wagenfarbe, weisser Kofferaufbau mit Zierstreifen, dunkles Fahrgestell, drei Achsen (Masse wie vehGeo 'truck')."""
+    kab = dict(z=(2.8, 4.92), yb=.52, w=1.225, tg=.97, yg=[(2.8, 1.92), (4.92, 1.92)], yr=[(2.8, 2.98), (4.8, 2.98), (4.92, 2.9)])
+    kof = dict(flach=True, kappen=(.6, .25), z=(-4.4, 2.72), yb=1.1, w=1.25, tg=.995, yg=[(-4.4, 3.8), (2.72, 3.8)], yr=[(-4.4, 3.8), (2.72, 3.8)])
+    fg = dict(kappen=(.75, .45, .2), z=(-4.6, 4.7), yb=.53, w=1.0, tg=.99, yg=[(-4.6, 1.03), (4.7, 1.03)], yr=[(-4.6, 1.03), (4.7, 1.03)])
+    def b_kab(A, p):
+        x, y, z = p; ax = abs(x)
+        if y < .9: return DUNKEL                                                                                                          # Stossfänger
+        if z > 4.82:
+            if abs(y - .95) < .07 and ax > .75: return LICHTV
+            if 1.92 < y < 2.8 and ax < 1.1: return GLAS                                                                                   # Frontscheibe
+        if ax > 1.15 and 1.95 < y < 2.65 and 3.3 < z < 4.5: return GLAS                                                                   # Seitenfenster
+        return LACK
+    def b_kof(A, p):
+        x, y, z = p
+        return STREIFEN if y < 1.22 else DACH
+    def b_fg(A, p):
+        x, y, z = p; ax = abs(x)
+        if z < -4.5 and abs(y - .72) < .09 and ax > .45: return LICHTH
+        if z < -4.5 and ax < .26 and abs(y - .88) < .06: return SCHILD
+        return DUNKEL
+    return mehrteilig(name, [(kab, st, b_kab), (kof, st, b_kof), (fg, max(4, st // 3), b_fg)], [(.52, .34, 1.08, 3.55), (.52, .34, 1.08, -2.6), (.52, .34, 1.08, -3.85)], seg)
+
+
+def traktor(name, st, seg):
+    """Traktor: Motorhaube in Wagenfarbe, rundum verglaste Kabine mit Dach, Auspuff, kleine Vorder- und grosse Hinterräder (Masse wie vehGeo 'tractor')."""
+    haube = dict(kappen=(.8, .55, .3), z=(-.4, 1.92), yb=.85, w=.5, tg=.9, yg=[(-.4, 1.55), (1.7, 1.55), (1.92, 1.35)], yr=[(-.4, 1.55), (1.92, 1.35)])
+    kab = dict(kappen=(.6, .25), z=(-1.45, -.05), yb=.75, w=.67, tg=.94, yg=[(-1.45, 1.3), (-.05, 1.3)], yr=[(-1.45, 2.52), (-.05, 2.52)])
+    dach = dict(kappen=(.5,), z=(-1.4, .0), yb=2.5, w=.62, tg=.97, yg=[(-1.4, 2.6), (.0, 2.6)], yr=[(-1.4, 2.6), (.0, 2.6)])
+    rohr = dict(kappen=(.5,), z=(1.25, 1.37), yb=1.5, w=.06, tg=.9, yg=[(1.25, 2.55), (1.37, 2.55)], yr=[(1.25, 2.55), (1.37, 2.55)])
+    def b_haube(A, p):
+        x, y, z = p; ax = abs(x)
+        if z > 1.85 and abs(y - 1.2) < .08 and ax > .15: return LICHTV
+        if z > 1.85 and ax < .3 and y < 1.45: return DUNKEL                                                                               # Kühlergrill
+        return DUNKEL if y < .95 else LACK
+    def b_kab(A, p):
+        x, y, z = p
+        if y > 1.38 and y < 2.45: return GLAS
+        return LACK
+    return mehrteilig(name, [(haube, st, b_haube), (kab, st, b_kab), (dach, max(4, st // 3), lambda A, p: LACK), (rohr, 4, lambda A, p: DUNKEL)],
+                      [(.48, .3, .72, 1.35), (.85, .45, .85, -.75)], seg)
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for art in ART:
     fein, grob = (90, 46) if ART[art].get('bus') else (34, 20)
     zahl[art] = auto(art, art, fein, 14); zahl[art + '_grob'] = auto(art + '_grob', art, grob, 9)
+zahl['truck'] = lastwagen('truck', 16, 12); zahl['truck_grob'] = lastwagen('truck_grob', 8, 8)
+zahl['tractor'] = traktor('tractor', 12, 14); zahl['tractor_grob'] = traktor('tractor_grob', 6, 9)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, [n for n in zahl if not n.endswith('_grob')]); statisch_exportieren(ZIEL.replace('.glb', '_grob.glb'), [n for n in zahl if n.endswith('_grob')])   # Desktop und Handy getrennt
 print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

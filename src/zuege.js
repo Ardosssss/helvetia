@@ -151,20 +151,26 @@ function zugGueterwagen(art) { const K = zugBauer(), L = { contA: 19.7, contB: 1
   if (art === 'schiebe') { K.kiste(-1.42, 1.42, .95, 1.25, -L / 2, L / 2, R); K.kiste(-1.42, 1.42, 1.25, 4.02, -L / 2 + .35, L / 2 - .35, '#a6aaad'); K.dach(2.84, 4.02, .26, -L / 2 + .35, L / 2 - .35, '#9a9ea1');
     for (const z of [-L / 4, 0, L / 4]) for (const s of [-1, 1]) K.kiste(s > 0 ? 1.42 : -1.445, s > 0 ? 1.445 : -1.42, 1.3, 3.98, z - .07, z + .07, '#6c7175'); }
   return { k: K.geo(), g: null, L, b, kab: [], lu: 1.05, lo: null, W: 2.85, hoch: art === 'kessel' ? 4.32 : art === 'schiebe' ? 4.28 : 3.86 }; }
-const ZUG_TYP = {
-  regioK: () => zugPersonenwagen({ W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 5.2], tb: 1.3, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, yW: 1.95, yS: 3.15 }),
-  regioM: () => zugPersonenwagen({ W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 7], tb: 1.3, farbe: ZUG_WEISS, pant: [-3] }),
-  dostoK: () => zugPersonenwagen({ W: 2.8, L: 26.8, b: 9.6, y0: 1.1, y1: 4.2, dh: .42, baender: [[1.05, 1.85], [2.7, 3.6]], tueren: [-11.2, 8.6], tb: 1.3, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, tief: .5, yW: 2.25, yS: 3.5 }),
-  dostoM: () => zugPersonenwagen({ W: 2.8, L: 26.8, b: 9.6, y0: 1.1, y1: 4.2, dh: .42, baender: [[1.05, 1.85], [2.7, 3.6]], tueren: [-11.2, 11.2], tb: 1.3, farbe: ZUG_WEISS, tief: .5, pant: [0] }),
-  schmalK: () => zugPersonenwagen({ W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-5.8, 3.6], tb: 1.2, kab: [1], farbe: '#b3222a', stirn: '#b3222a', tuer: '#8a1a21', yW: 1.8, yS: 2.85 }),
-  schmalM: () => zugPersonenwagen({ W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-6, 6], tb: 1.2, farbe: '#b3222a', tuer: '#8a1a21', pant: [-2.5] }),
-  schmalWK: () => zugPersonenwagen({ W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-5.8, 3.6], tb: 1.2, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, yW: 1.8, yS: 2.85 }),
-  schmalWM: () => zugPersonenwagen({ W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-6, 6], tb: 1.2, farbe: ZUG_WEISS, pant: [-2.5] }),
-  lok: () => zugPersonenwagen({ W: 2.95, L: 18.6, b: 5.7, y0: 1.15, y1: 3.75, dh: .32, kab: [-1, 1], farbe: ZUG_ROT, stirn: ZUG_ROT, pant: [-4.2, 4.2], ohneBalg: true, yW: 2.2, yS: 3.25,
-    baender: [[2.4, 3.3]], tueren: [] }),
+const ZUG_O = {                                            // Masse und Farben der Personenwagen, Loks und Trams (pipeline/blender/zug.py baut mit denselben Massen)
+  regioK: { W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 5.2], tb: 1.3, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, yW: 1.95, yS: 3.15 },
+  regioM: { W: 2.9, L: 25, b: 8.6, y0: 1, y1: 3.55, dh: .45, baender: [[1.9, 2.8]], tueren: [-7, 7], tb: 1.3, farbe: ZUG_WEISS, pant: [-3] },
+  dostoK: { W: 2.8, L: 26.8, b: 9.6, y0: 1.1, y1: 4.2, dh: .42, baender: [[1.05, 1.85], [2.7, 3.6]], tueren: [-11.2, 8.6], tb: 1.3, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, tief: .5, yW: 2.25, yS: 3.5 },
+  dostoM: { W: 2.8, L: 26.8, b: 9.6, y0: 1.1, y1: 4.2, dh: .42, baender: [[1.05, 1.85], [2.7, 3.6]], tueren: [-11.2, 11.2], tb: 1.3, farbe: ZUG_WEISS, tief: .5, pant: [0] },
+  schmalK: { W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-5.8, 3.6], tb: 1.2, kab: [1], farbe: '#b3222a', stirn: '#b3222a', tuer: '#8a1a21', yW: 1.8, yS: 2.85 },
+  schmalM: { W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-6, 6], tb: 1.2, farbe: '#b3222a', tuer: '#8a1a21', pant: [-2.5] },
+  schmalWK: { W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-5.8, 3.6], tb: 1.2, kab: [1], farbe: ZUG_WEISS, stirn: ZUG_ROT, yW: 1.8, yS: 2.85 },
+  schmalWM: { W: 2.65, L: 18, b: 6.2, y0: .95, y1: 3.2, dh: .38, baender: [[1.75, 2.6]], tueren: [-6, 6], tb: 1.2, farbe: ZUG_WEISS, pant: [-2.5] },
+  lok: { W: 2.95, L: 18.6, b: 5.7, y0: 1.15, y1: 3.75, dh: .32, kab: [-1, 1], farbe: ZUG_ROT, stirn: ZUG_ROT, pant: [-4.2, 4.2], ohneBalg: true, yW: 2.2, yS: 3.25,
+    baender: [[2.4, 3.3]], tueren: [] },
   ...Object.fromEntries(['b', 'g', 'r', 'o'].flatMap(k => { const c = { b: '#1f5aa5', g: '#2f8a3e', r: '#c8202a', o: '#d4462c' }[k], T = { W: 2.4, y0: .32, y1: 3.2, dh: .26, baender: [[.98, 2.5]], tb: 1.3, farbe: ZUG_WEISS, yW: 1.0, yS: 2.6, fd: 5.78, sockel: [.92, c] };
-    return [['tramK' + k, () => zugPersonenwagen(Object.assign({}, T, { L: 9.6, b: 3.0, tueren: [-2.6], kab: [1], stirn: c }))], ['tramM' + k, () => zugPersonenwagen(Object.assign({}, T, { L: 7.6, b: 2.3, tueren: [0], pant: [0] }))]]; })),   // Tram: Niederflur, Sockel und Front in der Stadtfarbe (genähert)
+    return [['tramK' + k, Object.assign({}, T, { L: 9.6, b: 3.0, tueren: [-2.6], kab: [1], stirn: c })], ['tramM' + k, Object.assign({}, T, { L: 7.6, b: 2.3, tueren: [0], pant: [0] })]]; })) };   // Tram: Niederflur, Sockel und Front in der Stadtfarbe (genähert)
+const ZUG_TYP = { ...Object.fromEntries(Object.keys(ZUG_O).map(n => [n, () => zugBlender(n, ZUG_O[n]) || zugPersonenwagen(ZUG_O[n])])),   // Blender-Modell, sonst wie bisher aus Kisten
   contA: () => zugGueterwagen('contA'), contB: () => zugGueterwagen('contB'), kessel: () => zugGueterwagen('kessel'), schiebe: () => zugGueterwagen('schiebe') };
+function zugBlender(n, o) {                                // Personenwagen, Lok und Tram aus Blender (modelle/zug.glb, pipeline/blender/zug.py): Farben je Typ wie bisher, Lampenlagen aus denselben Massen
+  const art = n.replace(/^schmalW/, 'schmal').replace(/^(tram[KM])[bgro]$/, '$1'), M = KUH.Zug; if (!M || !(M[art] || M[art + '_grob'])) return null;
+  const k = tierGeo(M, art, [o.farbe, o.stirn || o.farbe, ZUG_BAND, o.tuer || ZUG_TUER, ZUG_DACH, ZUG_UNTER, ZUG_DREH, ZUG_SCHEIBE, ZUG_BALG, o.sockel ? o.sockel[1] : o.farbe, '#4b4f53']);
+  if (!k) return null; const g = tierGeo(M, art + '_glas', ['#ffffff']), yS = o.yS || o.y1 - .3, yT = o.y1 + o.dh * .75;
+  return { k, g, L: o.L, b: o.b, kab: o.kab || [], W: o.W, hoch: o.y1 + o.dh, lu: o.y0 + .42, lo: [(yS + yT) / 2, 1.22] }; }   // obere Lampe auf der stärker geneigten Stirn
 function zugTyp(n) { let G = ZUG.G[n]; if (G) return G; const V = ZUG_TYP[n](); G = ZUG.G[n] = Object.assign(V, { n: 0 }); ABM['zug_' + n] = [V.L / 2, V.W / 2 + .03, V.hoch];   // Kastenmasse für die Kollision (d_ent.js)
   G.mk = new THREE.InstancedMesh(V.k, ZUG_MAT, ZUG_CAP); G.mk.castShadow = !coarse; G.mk.receiveShadow = true; G.mk.frustumCulled = false; G.mk.count = 0; scene.add(G.mk);
   if (V.g) { G.mg = new THREE.InstancedMesh(V.g, n === 'lok' ? ZUG_GITTER : ZUG_GLAS, ZUG_CAP); G.mg.frustumCulled = false; G.mg.count = 0; scene.add(G.mg); }   // Lok: Lüftergitter statt Fenster, unbeleuchtet

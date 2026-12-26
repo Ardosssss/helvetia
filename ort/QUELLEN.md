@@ -44,6 +44,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Autos: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Velo, Motorrad, Velohelm, Motorradhelm (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/zweirad.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zweirad.glb`, `modelle/zweirad_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Fahrer aus der eigenen Menschenfigur. |
+| Züge: Regionalzug, Doppelstockzug, Schmalspurzug, Lok, Tram (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/zug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zug.glb`, `modelle/zug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie die bisherigen Wagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1239,6 +1240,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Züge aus Blender (26.12.2026)
+
+- **Was:** Personenwagen, Steuerwagen, Loks und Trams sind jetzt in Blender gebaut (`pipeline/blender/zug.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Güterwagen bleiben vorerst wie bisher.
+  - Typen: Regionalzug (Steuer- und Mittelwagen), Doppelstockzug, Schmalspurzug (rot und weiss), Lok, Tram (Steuer- und Mittelwagen in vier Stadtfarben).
+  - Masse wie bisher (`ZUG_O` in `src/zuege.js`, dieselben Zahlen in `zug.py`): Länge, Breite, Boden, Dachansatz, Fensterbänder, Türen, Drehgestelle. Lampen, Kollision und Bahnsteige passen so weiter.
+- **Kasten als Loft** aus Querschnitten entlang des Wagens: gerundete Unterkante, senkrechte Seitenwand, Dach mit enger Rundung an der Traufe und flacher Mitte.
+  - Führerstand: unten senkrecht, dann stark geneigte Frontscheibe, dann Dach. Im Grundriss zur Spitze hin eingezogen, darum gerundet. Seitenfenster, Schürze, Kupplung.
+  - Doppelstock mit tiefem Boden zwischen den Drehgestellen.
+- **Teile:** Drehgestelle mit Rahmen, Rädern und Achslagern (Normalspur, Schmalspur und Tram mit kleineren Rädern), Unterflurkästen, Faltenbalg, Einholm-Stromabnehmer mit Isolatoren und Schleifleisten, Dachgerät, Puffer an der Lok.
+- **Bereiche:** Kasten, Stirn, Fensterband, Türen, Dach, Unterbau, Drehgestell, Frontscheibe, Faltenbalg, Sockel (Tram), Metall. Die Farben je Typ sind wie bisher.
+  - Die Scheiben (bei der Lok die Lüftergitter) sind ein eigenes Netz und leuchten nachts wie bisher.
+- **Lampen:** Die obere Lampe sitzt wegen der stärker geneigten Stirn 1,22 m hinter der Spitze statt 0,94 m.
+- **Netz:**
+  - Je Wagen 1300 bis 2900 Dreiecke (bisher 240), grob 880 bis 1830.
+  - `modelle/zug.glb` 802 kB, `modelle/zug_grob.glb` 551 kB (Handy).
+- **Prüfung:**
+  - Alle Typen nebeneinander: schräg von vorn, längs, Stirn nah, Drehgestell nah, Dach von oben. Bilder geprüft, Vergleich mit den bisherigen Wagen.
+  - Fahrende Züge bei Sursee am Tag und in der Nacht (Fensterlicht), Bilder geprüft. 0 Fehler.
+  - Im ersten Wurf wirkte die Stirn wie ein Lastwagen. Darum ist die Frontscheibe stärker geneigt und die Stirn im Grundriss gerundet.
+- **Leistung mit Zügen im Bild** (Sursee, drei bis vier Züge eingesetzt, feste Kamera über den Gleisen, 25 s): alt 617 ms, neu 583 ms, alt 583 ms je Bild (Median). Kein messbarer Unterschied.
+- **Regression** (TAG zugblender, Strecke ohne Bahn): Desktop 2/2 Ziele, 9/9 Wände, 1,3 Bilder/s (Median 767 ms); Handy 2/2, 9/9, 6,4 Bilder/s. 0 Fehler.
 
 ## Livegang 153 (26.12.2026)
 

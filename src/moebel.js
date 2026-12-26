@@ -9,6 +9,14 @@ const MOEB = { R: new Map(), Z: new Map(), F: new Map(), O: new Map(), HN: new M
 const moebMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const MB = (w, h, d, x, y, z, c, rx = 0, ry = 0, rz = 0) => [new THREE.BoxGeometry(w, h, d), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
 const MC = (r, h, x, y, z, c, n = 6, rx = 0, ry = 0, rz = 0) => [new THREE.CylinderGeometry(r, r, h, n), c, TM(x, y, z, 1, 1, 1, rx, ry, rz)];
+function moebBlender() {                                  // Strassenmöbel aus Blender (modelle/moebel.glb, pipeline/blender/moebel.py) ersetzen die Vorlagen aus Kisten: Hauptfarbe, zweite Farbe, dunkel, hell
+  const M = KUH.Moeb; if (!M) return; const holz = '#8b6a46', dunkel = '#4a4d50', grau = '#6e7377', hell = '#cfd2d4', v = new THREE.Vector3();
+  const flach = (n, F) => { const g = tierGeo(M, n, F); if (!g) return null; const I = g.index, A = g.attributes, k = I.count, P = new Float32Array(k * 3), N = new Float32Array(k * 3), C = new Float32Array(k * 3);   // ohne Index, Normalen als Gleitkomma wie MOEB_V
+    for (let i = 0; i < k; i++) { const j = I.getX(i); v.fromBufferAttribute(A.position, j).toArray(P, i * 3); v.fromBufferAttribute(A.normal, j).toArray(N, i * 3); v.fromBufferAttribute(A.color, j).toArray(C, i * 3); } return [P, N, C]; };
+  const T = { bank: [holz, holz, dunkel, hell], bank0: [holz, holz, dunkel, hell], abfall: ['#4e5a52', grau, '#2f3336', hell], post: ['#f0c000', grau, '#222222', '#f2f2ee'], poller: ['#5a5e62', grau, '#2f3336', '#e8e8e4'],
+    velobuegel: ['#8e9398', '#8e9398', dunkel, hell], robidog: ['#2f6b3a', '#2f6b3a', '#1f2a22', '#f2f2ee'] };
+  for (const k in T) { const w = flach(k, T[k]); if (w) MOEB_V[k] = w; }
+  ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; }); }
 const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };   // Vorlagen, Vorderseite +z
   const grau = '#8e9398', dunkel = '#4a4d50', holz = '#8b6a46';
   mk('mast', [MC(.07, 1, 0, .5, 0, grau), MC(.1, .08, 0, .04, 0, '#7d8287')]);                                                             // Lampenmast, Höhe 1 (skaliert)

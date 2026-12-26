@@ -49,6 +49,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
+| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1244,6 +1245,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Strassenmöbel aus Blender (26.12.2026)
+
+- **Was:** Die häufigsten Strassenmöbel aus OSM sind jetzt in Blender gebaut (`pipeline/blender/moebel.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Lage, Drehung, Masse, Anheben auf Trottoirs und Farben wie bisher.
+  - Sitzbank mit und ohne Lehne: Holzlatten auf dunklen Seitenteilen, Lehne leicht nach hinten geneigt, Armlehnen.
+  - Hydrant: runde Säule mit Flansch, Kappe und zwei seitlichen Abgängen auf einem Sockel. Die fünf Farben wie bisher.
+  - Abfalleimer rund am Pfosten, Briefkasten gelb mit gewölbtem Deckel und Einwurf, Poller mit weissem Rückstrahlband, Velobügel als gebogenes Rohr, Robidog mit Beutelspender und Behälter.
+- **Netz:** Bank 284 Dreiecke (bisher 72), Bank ohne Lehne 152 (36), Hydrant 232 (144), Abfalleimer 110 (56), Briefkasten 84 (36), Poller 102 (64), Velobügel 116 (36), Robidog 108 (48). Eine Datei `modelle/moebel.glb` (43 kB) für Desktop und Handy.
+- **Prüfung:** Alle Vorlagen in einer Reihe in Beromünster, schräg und nah. Bilder geprüft. Am Paradeplatz in Zürich (feste Kamera über der Strasse, 25 s) steigen die Möbel-Dreiecke in Sicht von etwa 21 000 auf 46 000 (gesamt rund 1,1 Mio.). Die Bildzeit liegt im Rauschen des Testrechners: neu 600, 617 und 600 ms, bisher 583, 567 und 650 ms (Median). 0 Fehler.
+- **Regression** (TAG moebelblender): Desktop 2/2 Ziele, 9/9 Wände, 1,2 Bilder/s (Median 817 ms); Handy 2/2, 9/9, 6,1 Bilder/s. 0 Fehler.
 
 ## Livegang 161 (26.12.2026)
 

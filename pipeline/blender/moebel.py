@@ -17,6 +17,7 @@ Achteck- und Rundbrunnen: Trog als Drehkörper (Radius 1,7 bzw. 1,2 m, im Spiel 
 Schalenbrunnen (Schale Radius 1,2 m auf Sockel) und Trinkbrunnen (Säule mit Becken), beide als Drehkörper.
 Wegkreuz aus Holz (Steinsockel, Pfosten und Querbalken mit gefasten Kanten, Dächlein aus Brettern) und Bildstock (Pfeiler mit Sockel, Gesims, Nische mit Bild, Satteldach).
 Steinkreuz: Sockel mit abgeschrägter Oberkante, Schaft der Höhe 1 und Balken der Länge 1 (im Spiel auf die Masse gestreckt), Kanten gefast.
+Schilder (Masse wie MOEB_V): Kein Vortritt (Dreieck, Spitze unten), Stop (Achteck), Bushaltestelle mit Namensschild; Pfosten mit Kappe und Schellen, Schild mit Rand und grauer Rückseite.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -29,6 +30,7 @@ from mathutils import Vector                                                    
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'moebel.glb')
 HAUPT, ZWEIT, DUNKEL, HELL, GLAS, HOLZ, BODEN, SAND, BRETT = range(9)
 ROT, GELB, GRUEN = HOLZ, BODEN, SAND                                                             # Lampengläser des Lichtsignals (eigene Palette)
+HELL2 = GLAS                                                                                     # zweite helle Fläche (Namensschild der Haltestelle)
 AN, AUS, WEISS = HOLZ, BODEN, SAND                                                               # Lampen der Bahnsignale: grün an, dunkel, weiss
 
 
@@ -644,6 +646,52 @@ def steinkreuz_balken(name):
     N = Netz(); N.rohr([(-.5, 0, 0, .085, .085), (.5, 0, 0, .085, .085)], HAUPT, n=8, quer=(0, 1, 0)); return N   # Länge 1 entlang x
 
 
+def pfosten(N, h, r=.03):
+    N.rohr([(0, 0, 0, r), (0, h, 0, r)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, False))
+    N.kugel((0, h, 0), (r * 1.05, r * .8, r * 1.05), HAUPT, n=8)                                  # Kappe
+
+
+def platte(N, ecken, y, z, d, m_vorn, m_rand=None, rand=0.0):
+    """Ebene Schildplatte in x-y (Mittelpunkt y, Vorderseite bei z + d), Rückseite DUNKEL; mit Rand: innere Fläche m_vorn, Rand m_rand."""
+    def prisma(E, z0, z1, mv, mh):
+        V0 = [N.bm.verts.new(B(x, y + yy, z0)) for x, yy in E]; V1 = [N.bm.verts.new(B(x, y + yy, z1)) for x, yy in E]; n = len(E)
+        N._f(V1, mv, True); N._f(V0[::-1], mh, True)
+        for k in range(n): N._f((V0[k], V0[(k + 1) % n], V1[(k + 1) % n], V1[k]), mh, True)
+    if m_rand is None: prisma(ecken, z, z + d, m_vorn, DUNKEL); return
+    prisma(ecken, z, z + d, m_rand, DUNKEL)
+    innen = [(x * (1 - rand), yy * (1 - rand)) for x, yy in ecken]; prisma(innen, z + d, z + d + .003, m_vorn, m_vorn)
+
+
+def schelle(N, y, z=.0):
+    N.rohr([(0, y - .02, 0, .036), (0, y + .02, 0, .036)], DUNKEL, n=8, quer=(1, 0, 0))
+    N.kiste((0, y, -.04), (.02, .02, .012), DUNKEL)                                                # Mutter hinter dem Pfosten
+
+
+def vortritt(name):
+    N = Netz(); pfosten(N, 2.42); r = .52
+    E = [(r * math.sin(a), -r * math.cos(a)) for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)]     # Spitze unten
+    platte(N, E, 2.1, .03, .012, HELL, ZWEIT, .3)
+    for y in (1.95, 2.25): schelle(N, y)
+    return N
+
+
+def stop(name):
+    N = Netz(); pfosten(N, 2.42); r = .34
+    E = [(r * math.cos(math.pi / 8 + k * math.pi / 4), r * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]
+    platte(N, E, 2.2, .03, .012, ZWEIT, HELL, .09)
+    for y in (2.05, 2.35): schelle(N, y)
+    return N
+
+
+def halt(name):
+    N = Netz(); pfosten(N, 2.72, .04)
+    q = [(-.25, -.25), (.25, -.25), (.25, .25), (-.25, .25)]
+    platte(N, q, 2.4, .035, .012, ZWEIT, HELL, .16)                                               # gelbes Schild mit grünem Feld
+    platte(N, [(-.25, -.1), (.25, -.1), (.25, .1), (-.25, .1)], 2.0, .035, .03, HELL2)             # weisses Namensschild, 3 cm dick wie bisher (Name zeichnet moebel.js beidseitig davor)
+    for y in (2.3, 2.5, 2.0): schelle(N, y)
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
@@ -659,7 +707,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell),
                  ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell),
                  ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen), ('wegkreuz', wegkreuz), ('bildstock', bildstock),
-                 ('steinkreuz_sockel', steinkreuz_sockel), ('steinkreuz_schaft', steinkreuz_schaft), ('steinkreuz_balken', steinkreuz_balken)):
+                 ('steinkreuz_sockel', steinkreuz_sockel), ('steinkreuz_schaft', steinkreuz_schaft), ('steinkreuz_balken', steinkreuz_balken),
+                 ('vortritt', vortritt), ('stop', stop), ('halt', halt)):
     N = fn(name)
     if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
     zahl[name] = N.objekt(name)

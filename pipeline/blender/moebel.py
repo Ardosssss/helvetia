@@ -8,6 +8,7 @@ Velobügel als gebogenes Rohr. Robidog: Pfosten, Beutelspender, Behälter.
 Wartehalle mit Glaswänden, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz.
 Strassenlampe: Mast (Höhe 1, im Spiel auf die Masthöhe gestreckt), Mastfuss, Ausleger mit Leuchtengehäuse, Leuchtfläche (leuchtet nachts); Wandleuchte mit Arm und Laterne.
 Spielgeräte (Masse wie umgGeraet in src/umgebung.js): Schaukel, Hangrutsche, Sandkasten, Spielturm, Federtier, Wippe, Klettergerüst, Karussell, Kletterlandschaft.
+Lichtsignal: Mast, Gehäuse mit Blende, drei dunkle Lampen mit Schuten (die leuchtende Lampe zeichnet src/ampeln.js davor, bei z 0,235).
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -19,6 +20,7 @@ from mathutils import Vector                                                    
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'moebel.glb')
 HAUPT, ZWEIT, DUNKEL, HELL, GLAS, HOLZ, BODEN, SAND, BRETT = range(9)
+ROT, GELB, GRUEN = HOLZ, BODEN, SAND                                                             # Lampengläser des Lichtsignals (eigene Palette)
 
 
 def senkrecht(N, x, y0, y1, z, r, m, n=8, zu=(True, True)):
@@ -384,6 +386,30 @@ def sp_kletterlandschaft(name):
     return N
 
 
+def schute(N, c, r, z0, z1, m, n=6, d=.008):
+    """Halbrunde Blendschute über einer Lampe (Achse z), als geschlossene dünne Schale."""
+    V = [[[N.bm.verts.new(B(c[0] + rr * math.cos(math.pi * k / n), c[1] + rr * math.sin(math.pi * k / n), z)) for z in (z0, z1)] for rr in (r, r - d)] for k in range(n + 1)]
+    for k in range(n):
+        a, b = V[k], V[k + 1]
+        N._f((a[0][0], b[0][0], b[0][1], a[0][1]), m); N._f((a[1][1], b[1][1], b[1][0], a[1][0]), m)   # aussen, innen
+        N._f((a[0][1], b[0][1], b[1][1], a[1][1]), m); N._f((a[1][0], b[1][0], b[0][0], a[0][0]), m)   # Rand vorn, hinten
+    for k, sg in ((0, 1), (n, -1)):
+        q = (V[k][0][0], V[k][0][1], V[k][1][1], V[k][1][0]); N._f(q if sg > 0 else q[::-1], m)       # Enden
+
+
+def ampel(name):
+    N = Netz()
+    N.kiste((0, .02, 0), (.12, .02, .12), HAUPT)                                                  # Fussplatte
+    N.rohr([(0, .04, 0, .06), (0, 3.28, 0, .055)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, True))  # Mast
+    for y in (2.45, 3.05): N.kiste((0, y, .02), (.05, .03, .05), HAUPT)                          # Halter
+    N.kiste((0, 2.75, -.005), (.22, .54, .008), DUNKEL)                                           # Blende
+    N.kiste((0, 2.75, .1), (.15, .47, .1), ZWEIT)                                                 # Gehäuse
+    for y, m in ((3.05, ROT), (2.75, GELB), (2.45, GRUEN)):
+        N.rohr([(0, y, .2, .1), (0, y, .216, .1)], m, n=12, quer=(1, 0, 0), zu=(False, True))     # Lampenglas, dunkel
+        schute(N, (0, y), .125, .2, .34, DUNKEL)
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
@@ -391,7 +417,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
                  ('mast', mast), ('mastfuss', mastfuss), ('arm', arm), ('kopf', kopf), ('wandarm', wandarm), ('wandkopf', wandkopf),
                  ('sp_schaukel', sp_schaukel), ('sp_rutsche_frei', sp_rutsche_frei), ('sp_sandkasten', sp_sandkasten), ('sp_spielturm', sp_spielturm), ('sp_federtier', sp_federtier),
-                 ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft)):
+                 ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft),
+                 ('ampel', ampel)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

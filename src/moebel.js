@@ -18,7 +18,8 @@ function moebBlender() {                                  // Strassenmöbel aus 
     unterstand: [grau, '#5c6064', dunkel, '#f2f2ee', '#a9bcc6'], parkuhr: ['#7d8287', '#5c6064', '#1d1f21', '#d9dbdc'], billett: ['#d7d9db', '#2f4f7a', '#1d1f21', '#8e9398'],   // Wartehalle: Glas als fünfter Bereich
     automat: ['#b8352b', '#d9a326', '#1d1f21', '#e8e6e0'], lade: ['#ececea', '#3f9a4e', '#2b2d2f', '#1d1f21'], picknick: [holz, dunkel, dunkel, hell],
     infotafel: ['#6d5c49', '#5c4a36', dunkel, '#e6e2d6'], hochsitz: ['#6d5c49', '#7d6446', '#5c4a36', '#8a7556'], sammelcontainer: ['#3a3e42', '#2b2d2f', '#5c6064', '#9a9ea2'],
-    mast: [lampe, lampe, dunkel, hell], mastfuss: [lampe, lampe, '#5c6064', hell], arm: [lampe, '#7d8287', dunkel, hell], kopf: [hell, hell, hell, '#dcdedf'], wandarm: ['#5c6064', '#5c6064', dunkel, hell], wandkopf: [hell, hell, hell, '#efe9dc'] };   // Lampen: nur die Leuchtfläche (kopf, wandkopf) leuchtet nachts
+    mast: [lampe, lampe, dunkel, hell], mastfuss: [lampe, lampe, '#5c6064', hell], arm: [lampe, '#7d8287', dunkel, hell], kopf: [hell, hell, hell, '#dcdedf'], wandarm: ['#5c6064', '#5c6064', dunkel, hell], wandkopf: [hell, hell, hell, '#efe9dc'],   // Lampen: nur die Leuchtfläche (kopf, wandkopf) leuchtet nachts
+    ampel: ['#55595d', '#1d1f21', '#1d1f21', hell, '#a9bcc6', '#5a1712', '#5a4a12', '#1d3a26'] };   // Lichtsignal: Gläser rot, gelb, grün dunkel als Bereiche 5 bis 7, die leuchtende Lampe zeichnet ampeln.js
   for (const k in T) { const w = flach(k, T[k]); if (w) MOEB_V[k] = w; }
   ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; });
   ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => { const w = flach('container', [f, '#222222', '#5c6064', hell]); if (w) MOEB_V['container' + i] = w; });   // Sammelcontainer in sechs Farben wie bisher

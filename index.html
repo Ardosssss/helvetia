@@ -1844,10 +1844,15 @@ const umgBuschGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = 
     p.setXYZ(i, x * n, Math.max(-.35, y) * n * .5 + .5, z * n); nr.setXYZ(i, x * .8, y * .8 + .45, z * .8); }       // Normalen nach aussen und oben: Volumen statt Facetten
   const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.62 + y * .42) * (.88 + h2(Math.round(p.getX(i) * 20) + 5, Math.round(p.getZ(i) * 20) + Math.round(y * 20) * 41) * .24); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }   // unten dunkler, oben heller; Flecken nach Lage (gleiche Ecke, gleiche Farbe)
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); nr.needsUpdate = true; return g; })();
-const umgHeckeGeo = (() => { const g = new THREE.BoxGeometry(1, 1, 1, 4, 3, 2), p = g.attributes.position, uv = g.attributes.uv;   // geschnittene Hecke: Block, Oberkante gerundet, Seiten leicht uneben, Länge entlang x
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + .5, z = p.getZ(i), n = 1 + (h2(Math.round(x * 13) + 3, Math.round(z * 13) + Math.round(y * 13) * 7) - .5) * .12, oben = y > .99 ? .8 : 1;
-    p.setXYZ(i, x, y * (y > .99 ? 1 : n * .98 + .02), z * n * oben); uv.setXY(i, uv.getX(i) * 2, uv.getY(i)); }
-  g.computeVertexNormals(); const nr = g.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setY(i, nr.getY(i) * .8 + .3);
+const umgHeckeGeo = (() => {                       // geschnittene Hecke: gerundeter Querschnitt, Enden verjüngt (benachbarte Stücke gehen ineinander über), Seiten leicht uneben, Länge entlang x
+  const Q = [[-.5, 0], [-.53, .5], [-.46, .86], [-.25, .99], [0, 1.01], [.25, .99], [.46, .86], [.53, .5], [.5, 0]], X = [[-.5, .8], [-.42, .95], [-.15, 1], [.15, 1], [.42, .95], [.5, .8]], P = [], U = [], I = [], nq = Q.length;
+  for (const [x, f] of X) for (const [q, y] of Q) { const n = 1 + (h2(Math.round(x * 13) + 3, Math.round(q * 13) + Math.round(y * 13) * 7) - .5) * .1; P.push(x, y * (.75 + .25 * f), q * f * n); U.push(x * 2, y + Math.abs(q)); }
+  for (let j = 0; j + 1 < X.length; j++) for (let k = 0; k + 1 < nq; k++) { const A = j * nq + k, B = A + nq; I.push(A, B, B + 1, A, B + 1, A + 1); }   // Umlauf wie die OSM-Hecken (mauern.js): Flächen nach aussen
+  for (const [j, sg] of [[0, -1], [X.length - 1, 1]]) { const m = P.length / 3; P.push(X[j][0], .45, 0); U.push(.5, .45);   // Stirnseiten als Fächer mit eigenen Punkten (Laub flach abgebildet)
+    for (let k = 0; k < nq; k++) { const o = (j * nq + k) * 3; P.push(P[o], P[o + 1], P[o + 2]); U.push(P[o + 2] + .5, P[o + 1]); }
+    for (let k = 0; k + 1 < nq; k++) { const A = m + 1 + k; if (sg > 0) I.push(m, A, A + 1); else I.push(m, A + 1, A); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+  g.computeVertexNormals(); const nr = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < nr.count; i++) nr.setY(i, nr.getY(i) * .8 + .3);
   const col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const y = p.getY(i), f = (.6 + y * .4) * (.9 + h2(Math.round(p.getX(i) * 20) + 9, Math.round(p.getZ(i) * 20) + Math.round(y * 20) * 37) * .18); col[i * 3] = f * .95; col[i * 3 + 1] = f; col[i * 3 + 2] = f * .9; }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g; })();
 const umgBlumeGeo = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, col = new Float32Array(p.count * 3);   // Blühstaude: unten Laub, oben Blüten (Farbe je Fleck aus dem Luftbild)
@@ -1946,10 +1951,11 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
   if (hecke.length) { const im = new THREE.InstancedMesh(umgHeckeGeo, umgBuschMat, hecke.length), G = new Map(), gk = (x, z) => Math.floor(x / 4) + ',' + Math.floor(z / 4);   // Hecken: geschnittene Blöcke entlang der Heckenlinie
     for (const b of hecke) { const k = gk(b[0], b[1]); let a = G.get(k); if (!a) G.set(k, a = []); a.push(b); }
-    hecke.forEach(([x, z, h, art], i) => { let sxx = 0, sxz = 0, szz = 0, n = 0;                // Richtung: Hauptachse der Nachbarpunkte im Umkreis von 3,2 m
-      for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const q of G.get((Math.floor(x / 4) + u) + ',' + (Math.floor(z / 4) + v)) || []) { const dx = q[0] - x, dz = q[1] - z; if (dx * dx + dz * dz > 10.24) continue; sxx += dx * dx; sxz += dx * dz; szz += dz * dz; n++; }
-      const s = h2(Math.round(x * 7), Math.round(z * 7)), a = n > 1 ? .5 * Math.atan2(2 * sxz, sxx - szz) : s * TAU, L = n > 1 ? 2.3 : 1.5, hh = Math.max(.6, art === 2 ? 1.3 : h);
-      im.setMatrixAt(i, TM(x - c.x, H(x, z) - .08, z - c.z, L, hh, art === 2 ? .85 : 1.05, 0, -a, 0)); im.setColorAt(i, UMG_GRUEN[(s * 60 | 0) % UMG_GRUEN.length]);
+    hecke.forEach(([x, z, h, art], i) => { let sxx = 0, sxz = 0, szz = 0, n = 0, sh = 0;        // Richtung: Hauptachse der Nachbarpunkte im Umkreis von 3,2 m, Höhe: Mittel der Nachbarn (keine Stufen)
+      for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const q of G.get((Math.floor(x / 4) + u) + ',' + (Math.floor(z / 4) + v)) || []) { const dx = q[0] - x, dz = q[1] - z; if (dx * dx + dz * dz > 10.24) continue; sxx += dx * dx; sxz += dx * dz; szz += dz * dz; sh += q[3] === 2 ? 1.3 : q[2]; n++; }
+      const s = h2(Math.round(x * 7), Math.round(z * 7)), a = n > 1 ? .5 * Math.atan2(2 * sxz, sxx - szz) : s * TAU, L = n > 1 ? 2.6 : 1.5, hh = Math.max(.6, n > 1 ? sh / n : art === 2 ? 1.3 : h);
+      const sf = h2(Math.floor(x / 12) + 17, Math.floor(z / 12) + 5);                                // Farbe je Heckenstück (12-m-Feld) statt je Block
+      im.setMatrixAt(i, TM(x - c.x, H(x, z) - .08, z - c.z, L, hh, art === 2 ? .85 : 1.05, 0, -a, 0)); im.setColorAt(i, UMG_GRUEN[(sf * 60 | 0) % UMG_GRUEN.length]);
       if (kante) kante.push([x, z, a, L / 2, (art === 2 ? .85 : 1.05) / 2, H(x, z) - .08 + hh, 0]); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.castShadow = true; im.receiveShadow = true; ms.push(im); }
   if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);

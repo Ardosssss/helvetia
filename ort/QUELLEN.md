@@ -45,6 +45,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Autos: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Velo, Motorrad, Velohelm, Motorradhelm (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/zweirad.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zweirad.glb`, `modelle/zweirad_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Fahrer aus der eigenen Menschenfigur. |
 | Züge: Regionalzug, Doppelstockzug, Schmalspurzug, Lok, Tram, Güterwagen (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/zug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zug.glb`, `modelle/zug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie die bisherigen Wagen. |
+| Kursschiff, Autofähre (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Schiff: `pipeline/blender/schiff.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schiff.glb`, `modelle/schiff_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1240,6 +1241,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Kursschiffe und Autofähren aus Blender (26.12.2026)
+
+- **Was:** Kursschiffe und Autofähren auf den Seen sind jetzt in Blender gebaut (`pipeline/blender/schiff.py`, eigene Arbeit, Formen genähert, kein bestimmtes Schiff). Masse wie bisher (48 × 9 m bzw. 50 × 13 m, 1,6 m Tiefgang).
+- **Rumpf als Loft:** gerundeter Boden, senkrechte Bordwand, dunkler Rumpf mit roter Linie, weisses Schanzkleid.
+  - Kursschiff: Bug mit nach vorn geneigtem Steven, Heck leicht eingezogen.
+  - Fähre: an beiden Enden gleich und stumpf (Doppelender), Wagendeck mit Fahrspuren, Seitenwänden und Rampen.
+- **Aufbauten:** Kursschiff mit Hauptdeck und Oberdeck (Fensterbänder, im Grundriss gerundete Enden), Sonnendeck und Oberdeck mit Geländer, Steuerhaus mit Front- und Seitenscheiben, ovaler Kamin mit dunklem Kopf, Mast mit Rah, Flaggenstock mit Schweizer Fahne.
+  - Fähre: Aufbau auf einer Seite mit Fensterband und Geländer, Brücke mit Frontscheiben, Mast, Abgasrohr.
+  - Scheiben als eigenes Netz wie bisher (nachts beleuchtet). Die Lichter sitzen an denselben Stellen, bei der Fähre das Topplicht am neuen Mast.
+- **Netz:** Kursschiff 1792 Dreiecke (grob 730), Fähre 1500 (grob 712). `modelle/schiff.glb` 128 kB, `modelle/schiff_grob.glb` 57 kB.
+- **Prüfung:** Kursschiffe bei Zürich-Enge und Horgen in Fahrt, Fähre und Kursschiff nebeneinander auf dem Zürichsee. Bilder geprüft. 0 Fehler.
+  - Im ersten Wurf hatte die Fähre spitze Enden wie ein Kursschiff. Jetzt sind sie stumpf.
+- **Regression** (TAG schiffblender): Desktop 2/2 Ziele, 9/9 Wände, 1,3 Bilder/s (Median 767 ms); Handy 2/2, 9/9, 6,8 Bilder/s. 0 Fehler.
 
 ## Livegang 156 (26.12.2026)
 

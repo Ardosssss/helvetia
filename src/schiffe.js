@@ -6,7 +6,12 @@
    Tempo (Kursschiff 24 km/h, Fähre 18 km/h) genähert. Kein Fahrplan; höchstens 3 Schiffe (Handy 2), bis 2 km sichtbar. */
 const SCH = { daten: null, laden: false, L: [], G: {}, t: 0, nT: 0 };
 const SCH_MAX = coarse ? 2 : 3, SCH_R = coarse ? 1300 : 2000;
-function schModell(art) { const K = zugBauer(), G = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+function schBlender(art) {                                // Kursschiff und Fähre aus Blender (modelle/schiff.glb, pipeline/blender/schiff.py), Lichterlagen wie unten
+  const M = KUH.Schiff, n = art === 'faehre' ? 'faehre' : 'motor'; if (!M || !(M[n] || M[n + '_grob'])) return null;
+  const k = tierGeo(M, n, ['#1f2d3f', '#f1f1ec', '#b3262b', '#2d3439', '#8b9096', '#1a1f23', '#e8e8e2', '#1e2a3a', '#d9d9d4', '#d52b1e', '#ffffff', '#e4e6e6']); if (!k) return null;   // Rumpf, weiss, Linie, Fensterband, Deck, Scheibe, Kamin, Kaminkopf, Mast, Fahne, Kreuz, Geländer
+  const fahre = n === 'faehre', L = fahre ? 50 : 48, W = fahre ? 13 : 9, h = W / 2, zb = L / 2 - (fahre ? 6 : 9);
+  return { k, g: tierGeo(M, n + '_glas', ['#ffffff']), L, W, mast: [fahre ? h - 1.8 : 0, fahre ? 12.6 : 12.1, fahre ? 0 : zb - 12.93], seite: [h, 2.1, zb - 3] }; }
+function schModell(art) { const B0 = schBlender(art); if (B0) return B0; const K = zugBauer(), G = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
   const fahre = art === 'faehre', L = fahre ? 50 : 48, W = fahre ? 13 : 9, h = W / 2, zb = L / 2 - (fahre ? 6 : 9), RUMPF = '#1f2d3f', WEISS = '#f1f1ec';
   K.hexa([[-h * .8, -1.6, -L / 2], [h * .8, -1.6, -L / 2], [-h, .8, -L / 2], [h, .8, -L / 2], [-h * .8, -1.6, zb], [h * .8, -1.6, zb], [-h, .8, zb], [h, .8, zb]], RUMPF);   // Rumpf bis 1,6 m unter Wasser
   K.hexa([[-h * .8, -1.6, zb], [h * .8, -1.6, zb], [-h, .8, zb], [h, .8, zb], [-.2, -1.2, L / 2], [.2, -1.2, L / 2], [-.25, .9, L / 2 + 1.2], [.25, .9, L / 2 + 1.2]], RUMPF);   // Bug

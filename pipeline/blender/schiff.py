@@ -1,0 +1,143 @@
+"""Kursschiff und Autofähre für die Schweizer Seen -> ../../modelle/schiff.glb (Desktop) und schiff_grob.glb (Handy).
+Eigene Arbeit, per Skript in Blender gebaut, Formen genähert, kein bestimmtes Schiff.
+
+Masse wie schModell in src/schiffe.js (Kursschiff 48 × 9 m, Fähre 50 × 13 m, Rumpf 1,6 m unter Wasser), damit Lichter, Kielwasser und Anlegestellen passen.
+Rumpf als Loft aus Querschnitten: gerundeter Boden, senkrechte Bordwand, Bug mit nach vorn geneigtem Steven, Heck leicht eingezogen.
+  Kursschiff: dunkler Rumpf mit roter Linie, weisses Schanzkleid, Hauptdeck und Oberdeck mit Fensterbändern und gerundeter Front, Sonnendeck mit Geländer,
+  Steuerhaus mit Frontscheiben, Kamin mit dunklem Kopf, Mast, Flaggenstock mit Schweizer Fahne.
+  Fähre: an beiden Enden gleich (Doppelender), Wagendeck mit Seitenwänden und Rampen, Aufbau auf einer Seite mit Fensterband, Brücke oben.
+Je Art zwei Netze: '<art>' (mit Bereichen) und '<art>_glas' (Scheiben vor den Fensterbändern), dazu '<art>_grob' und '<art>_glas_grob'.
+Bereiche je Fläche (Bits wie bei mensch.py): 0 Rumpf, 1 weiss, 2 rote Linie, 3 Fensterband, 4 Deck, 5 Frontscheibe, 6 Kamin, 7 Kaminkopf, 8 Mast, 9 Fahne rot, 10 Fahne weiss, 11 Geländer.
+Aufruf: python3 schiff.py (Python mit dem Modul bpy) oder blender -b -P schiff.py
+"""
+import bpy, bmesh, math, os, sys
+
+HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
+from bau import B, Netz, statisch_exportieren                                                    # gemeinsame Bauwerkzeuge (bau.py)
+
+ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'schiff.glb')
+RUMPF, WEISS, LINIE, BAND, DECK, SCHEIBE, KAMIN, KAMINKOPF, MAST, ROT, FAHNE, GELAENDER = range(12)
+
+
+def rumpf(N, L, W, oben, zb, fein, doppel=False):
+    """Rumpf von Heck (-L/2) bis Bug: Querschnitt mit Boden 1,6 m unter Wasser; Bug ab zb verjüngt, Steven nach vorn geneigt. doppel: beide Enden als Bug (Fähre)."""
+    h, kd = W / 2, 1.6
+    def schnitt(hw, k):                                                                          # halber Querschnitt (x, y) von Kiel bis Oberkante
+        return [(0, -k), (hw * .6, -k), (hw * .9, -k * .6), (hw, -k * .15), (hw, .78), (hw, .92), (hw, oben), (0, oben)]
+    nb = 10 if fein else 5; S = []
+    def bug(e):                                                                                  # Stationen im Bug: (z, Breitenfaktor, Kieltiefe, Anteil s); Fähre mit stumpfen Enden ohne Stevenneigung
+        zs = L / 2
+        if doppel: return [(e * (zb + (zs - zb) * (i / nb)), .6 + .4 * math.sqrt(max(0, 1 - (i / nb) ** 2.4)), kd * (1 - .6 * (i / nb) ** 2), 0) for i in range(1, nb + 1)]
+        return [(e * (zb + (zs - zb) * (i / nb)), math.sqrt(max(0, 1 - (i / nb) ** 2.4)), kd * (1 - .7 * (i / nb) ** 2), i / nb) for i in range(1, nb + 1)]
+    if doppel: S += [(z, f, k, s) for z, f, k, s in reversed(bug(-1))]
+    else: S += [(-L / 2 + d, 1 - .1 * ((3 - d) / 3) ** 2, kd * (.65 + .35 * d / 3), 0) for d in (0, 1, 2, 3)]   # Heck leicht eingezogen, Kiel steigt an
+    S += [(-zb if doppel else -L / 2 + 6, 1, kd, 0), (0, 1, kd, 0), (zb, 1, kd, 0)]
+    S += bug(1)
+    R = []
+    for z, f, k, s in S:
+        e = 1 if z > 0 else -1; ring = []
+        for x, y in schnitt(max(h * f, .06), k):
+            zz = z + e * s ** 3 * 1.2 * (y + kd) / (oben + kd) if s else z                      # Steven: oben weiter vorn
+            ring.append((x, y, zz))
+        H = ring + [(-x, y, z_) for x, y, z_ in reversed(ring[1:-1])]
+        R.append([N.bm.verts.new(B(*p)) for p in H])
+    n = len(R[0])
+    for i in range(len(R) - 1):
+        for j in range(n):
+            vs = (R[i][j], R[i][(j + 1) % n], R[i + 1][(j + 1) % n], R[i + 1][j]); c = sum((v.co for v in vs), B(0, 0, 0)) / 4; y = c.z
+            m = DECK if y > oben - .01 else WEISS if y > .92 else LINIE if y > .78 else RUMPF
+            N._f(vs, m, flach=y > oben - .01 or abs(y - .85) < .08)
+    N._f(R[0][::-1], WEISS if not doppel else RUMPF, True); N._f(R[-1], RUMPF, True)
+
+
+def aufbau(N, G, x0, x1, y0, y1, z0, z1, band, rund_vorn=0.0, rund_hinten=0.0, dach=WEISS, fein=True, scheiben=True):
+    """Deckhaus als Quader mit im Grundriss gerundeten Enden, Fensterband (ya, yb) an den Seiten, Scheiben im Glasnetz."""
+    ya, yb = band; xm, hw = (x0 + x1) / 2, (x1 - x0) / 2
+    nr = 4 if fein else 2
+    def kontur(z, f):                                                                            # Querschnitt (x, y) im Umlauf, Breite f * hw
+        P = [(xm - hw * f, y) for y in (y0, ya, yb, y1)] + [(xm + hw * f, y) for y in (y1, yb, ya, y0)]
+        return P
+    Z = []                                                                                       # Querschnitte (z, Breitenfaktor), Enden als Viertelellipse
+    if rund_hinten: Z += [(z0 + rund_hinten * (1 - math.sin(i / nr * math.pi / 2)), .45 + .55 * math.cos(i / nr * math.pi / 2)) for i in range(nr, -1, -1)]
+    else: Z.append((z0, 1))
+    if rund_vorn: Z += [(z1 - rund_vorn * (1 - math.sin(i / nr * math.pi / 2)), .45 + .55 * math.cos(i / nr * math.pi / 2)) for i in range(nr + 1)]
+    else: Z.append((z1, 1))
+    R = [[N.bm.verts.new(B(x, y, z)) for x, y in kontur(z, f)] for z, f in Z]; n = len(R[0])
+    for i in range(len(R) - 1):
+        for j in range(n):
+            vs = (R[i][j], R[i][(j + 1) % n], R[i + 1][(j + 1) % n], R[i + 1][j]); c = sum((v.co for v in vs), B(0, 0, 0)) / 4; y = c.z
+            m = dach if y > y1 - .01 else BAND if ya < y < yb else WEISS
+            N._f(vs, m, True)
+    N._f(R[0][::-1], WEISS, True); N._f(R[-1], WEISS, True)
+    if scheiben:                                                                                 # Scheiben an beiden Seiten zwischen den geraden Enden
+        za = z0 + rund_hinten + .4 if rund_hinten else z0 + .5; ze = z1 - rund_vorn - .4 if rund_vorn else z1 - .5
+        for s, x in ((-1, x0 - .02), (1, x1 + .02)):
+            z = za
+            while z + 1.2 < ze:
+                V = [G.bm.verts.new(B(x, y, zz)) for y, zz in ((ya + .1, z), (yb - .1, z), (yb - .1, z + 1.2), (ya + .1, z + 1.2))]
+                G._f(V if s > 0 else V[::-1], 0, True); z += 1.6
+
+
+def gelaender(N, x0, x1, z0, z1, y, fein):
+    """Geländer: Pfosten und Handlauf um ein Rechteck (Sonnendeck)."""
+    if not fein: return
+    for (xa, za), (xb, zb_) in (((x0, z0), (x0, z1)), ((x1, z0), (x1, z1)), ((x0, z0), (x1, z0))):
+        N.rohr([(xa, y + 1.0, za, .03), (xb, y + 1.0, zb_, .03)], GELAENDER, n=4)
+        N.rohr([(xa, y + .5, za, .015), (xb, y + .5, zb_, .015)], GELAENDER, n=3)
+        l = math.hypot(xb - xa, zb_ - za); k = max(1, int(l / 1.5))
+        for i in range(k + 1):
+            t = i / k; N.kiste((xa + (xb - xa) * t, y + .5, za + (zb_ - za) * t), (.02, .5, .02), GELAENDER)
+
+
+def fahne(N, z0, y0):
+    """Flaggenstock am Heck mit Schweizer Fahne."""
+    N.kiste((0, 3.05, z0 + .53), (.03, 1.15, .03), MAST)
+    N.kiste((0, 3.75, z0 + 1.18), (.02, .45, .62), ROT)
+    N.kiste((0, 3.75, z0 + 1.18), (.025, .07, .28), FAHNE); N.kiste((0, 3.75, z0 + 1.18), (.025, .28, .07), FAHNE)
+
+
+def kursschiff(name, fein):
+    L, W = 48, 9; h = W / 2; zb = L / 2 - 9; N, G = Netz(), Netz()
+    rumpf(N, L, W, 1.9, zb, fein)
+    aufbau(N, G, -h + .6, h - .6, 1.9, 4.4, -L / 2 + 3, zb - 2, (2.6, 3.8), rund_vorn=2.2, rund_hinten=1.2, dach=DECK, fein=fein)   # Hauptdeck
+    aufbau(N, G, -h + 1.2, h - 1.2, 4.4, 6.6, -L / 2 + 8, zb - 8, (5.0, 6.0), rund_vorn=1.8, rund_hinten=1.0, dach=DECK, fein=fein)  # Oberdeck
+    aufbau(N, G, -2.2, 2.2, 6.6, 8.4, zb - 12, zb - 8, (7.3, 8.1), rund_vorn=.8, fein=fein, scheiben=False)                          # Steuerhaus
+    N.kiste((0, 7.7, zb - 7.98), (1.9, .38, .03), SCHEIBE)                                                                             # Frontscheiben
+    for s in (-1, 1): N.kiste((s * 2.21, 7.7, zb - 10), (.02, .36, 1.4), SCHEIBE)                                                      # Seitenfenster Steuerhaus
+    gelaender(N, -h + .7, h - .7, -L / 2 + 3.1, -L / 2 + 7.8, 4.4, fein)                                                               # Sonnendeck hinten
+    gelaender(N, -h + 1.3, h - 1.3, -L / 2 + 8.1, zb - 8.2, 6.6, fein)                                                                 # Oberdeck
+    n = 14 if fein else 8
+    N.rohr([(0, 6.6, -3.1, .85, .5), (0, 9.6, -3.2, .8, .48)], KAMIN, n=n, quer=(1, 0, 0), zu=(False, False))                         # Kamin, oval
+    N.rohr([(0, 9.6, -3.2, .8, .48), (0, 10.5, -3.25, .78, .47)], KAMINKOPF, n=n, quer=(1, 0, 0), zu=(False, True))
+    N.rohr([(0, 8.4, zb - 12.93, .07), (0, 12.1, zb - 12.93, .05)], MAST, n=6)                                                        # Mast
+    N.rohr([(-.9, 11.2, zb - 12.93, .03), (.9, 11.2, zb - 12.93, .03)], MAST, n=4)                                                    # Rah
+    fahne(N, -L / 2, 1.9)
+    bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
+    return N.objekt(name), G.objekt(name.replace('_grob', '') + '_glas' + ('_grob' if name.endswith('_grob') else ''))
+
+
+def faehre(name, fein):
+    L, W = 50, 13; h = W / 2; zb = L / 2 - 6; N, G = Netz(), Netz()
+    rumpf(N, L, W, 1.0, zb, fein, doppel=True)
+    for s in (-1, 1): N.kiste((s * (h - .2), 1.8, 0), (.2, .8, zb), WEISS)                                                             # Seitenwände des Wagendecks
+    for e in (-1, 1): N.kiste((0, 1.08, e * (L / 2 - .2)), (h - 1.6, .06, 1.6), DECK)                                                  # Rampen
+    for x in (-2.2, 0, 2.2): N.kiste((x, 1.005, 0), (.06, .005, zb - 1), FAHNE)                                                       # Fahrspuren
+    aufbau(N, G, h - 3.2, h - .4, 2.6, 7.2, -8, 8, (5.6, 6.6), rund_vorn=1.0, rund_hinten=1.0, dach=DECK, fein=fein)                 # Aufbau seitlich
+    aufbau(N, G, h - 3.0, h - .6, 7.2, 8.8, -3, 3, (7.8, 8.6), rund_vorn=.6, rund_hinten=.6, fein=fein, scheiben=False)              # Brücke
+    for e in (-1, 1): N.kiste((h - 1.8, 8.2, e * 3.01), (1.0, .32, .02), SCHEIBE)
+    gelaender(N, h - 3.1, h - .5, -7.8, 7.8, 7.2, fein)
+    N.rohr([(h - 1.8, 8.8, 0, .07), (h - 1.8, 12.5, 0, .05)], MAST, n=6)
+    N.rohr([(h - 2.6, 7.2, -5.5, .35), (h - 2.6, 9.4, -5.5, .32)], KAMIN, n=10 if fein else 6)                                         # Abgasrohr
+    N.rohr([(h - 2.6, 9.4, -5.5, .32), (h - 2.6, 9.8, -5.5, .31)], KAMINKOPF, n=10 if fein else 6)
+    bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
+    return N.objekt(name), G.objekt(name.replace('_grob', '') + '_glas' + ('_grob' if name.endswith('_grob') else ''))
+
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+zahl = {}
+for art, fn in (('motor', kursschiff), ('faehre', faehre)):
+    for fein, sfx in ((True, ''), (False, '_grob')):
+        zahl[art + sfx], zahl[art + '_glas' + sfx] = fn(art + sfx, fein)
+os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
+statisch_exportieren(ZIEL, [n for n in zahl if '_grob' not in n]); statisch_exportieren(ZIEL.replace('.glb', '_grob.glb'), [n for n in zahl if '_grob' in n])   # Desktop und Handy getrennt
+print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

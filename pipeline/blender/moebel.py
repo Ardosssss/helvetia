@@ -16,6 +16,7 @@ Dorfbrunnen (objekte.js, klassische Form): Steintrog 3 × 1,3 × 0,8 m mit Socke
 Achteck- und Rundbrunnen: Trog als Drehkörper (Radius 1,7 bzw. 1,2 m, im Spiel auf den Radius gestreckt), Säule aus Fuss, Schaft der Höhe 1 und Kapitell.
 Schalenbrunnen (Schale Radius 1,2 m auf Sockel) und Trinkbrunnen (Säule mit Becken), beide als Drehkörper.
 Wegkreuz aus Holz (Steinsockel, Pfosten und Querbalken mit gefasten Kanten, Dächlein aus Brettern) und Bildstock (Pfeiler mit Sockel, Gesims, Nische mit Bild, Satteldach).
+Steinkreuz: Sockel mit abgeschrägter Oberkante, Schaft der Höhe 1 und Balken der Länge 1 (im Spiel auf die Masse gestreckt), Kanten gefast.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -628,6 +629,21 @@ def bildstock(name):
     return N
 
 
+def steinkreuz_sockel(name):
+    N = Netz()
+    N.kiste((0, .2, 0), (.35, .2, .25), HAUPT)
+    N.rohr([(0, .4, 0, .35 * 1.41, .25 * 1.41), (0, .5, 0, .14, .11)], HAUPT, n=4, quer=(1, 0, 1), zu=(False, True))   # abgeschrägte Oberkante
+    return N
+
+
+def steinkreuz_schaft(name):
+    N = Netz(); N.rohr([(0, 0, 0, .1, .09), (0, 1, 0, .09, .08)], HAUPT, n=8, quer=(1, 0, 0), zu=(False, True)); return N   # Höhe 1, Kanten gefast (Achteck)
+
+
+def steinkreuz_balken(name):
+    N = Netz(); N.rohr([(-.5, 0, 0, .085, .085), (.5, 0, 0, .085, .085)], HAUPT, n=8, quer=(0, 1, 0)); return N   # Länge 1 entlang x
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
@@ -642,7 +658,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger), ('brunnentrog', brunnentrog),
                  ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell),
                  ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell),
-                 ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen), ('wegkreuz', wegkreuz), ('bildstock', bildstock)):
+                 ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen), ('wegkreuz', wegkreuz), ('bildstock', bildstock),
+                 ('steinkreuz_sockel', steinkreuz_sockel), ('steinkreuz_schaft', steinkreuz_schaft), ('steinkreuz_balken', steinkreuz_balken)):
     N = fn(name)
     if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
     zahl[name] = N.objekt(name)

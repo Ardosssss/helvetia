@@ -63,7 +63,7 @@ function bahnBoden(x, z, y) { const a = BAHN.B.get(GK(Math.floor(x / 40), Math.f
   for (const p of a) { if (x < p.xa || x > p.xb || z < p.za || z > p.zb || !bahnInnen(p, x, z)) continue; const t = bahnTop(p); if (y >= t - 2.6 && t - .1 > g) g = t - .1; }
   return g; }
 bodenHook = bahnBoden;
-function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [], ox = c.x0, oz = c.z0;
+function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [], ox = c.x0, oz = c.z0, FP = { P: [], N: [], C: [] };   // FP: Fahrleitungsmasten aus Blender
   const tri = (A, B, C, col) => { TP.push(A[0] - ox, A[1], A[2] - oz, B[0] - ox, B[1], B[2] - oz, C[0] - ox, C[1], C[2] - oz); for (let k = 0; k < 3; k++) TC.push(col.r, col.g, col.b); };
   const quad = (A, B, C, D4, col) => { tri(A, B, C, col); tri(A, C, D4, col); };
   const squad = (A, B, C, D4, ua, ub, va, vb) => { for (const [p, u, v] of [[A, ua, va], [B, ub, va], [C, ub, vb], [A, ua, va], [C, ub, vb], [D4, ua, vb]]) { SP.push(p[0] - ox, p[1], p[2] - oz); SU.push(u, v); } };
@@ -117,8 +117,9 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         const yb = Math.min(H(mx, mz), w.fl & 1 ? yg - 1.2 : H(mx, mz)) - .1, yt = yg + (w.fl & 4 ? 6.0 : 7.0);
         const m0 = [mx - tx * .11 - nx * .11, 0, mz - tz * .11 - nz * .11], e = (p, dx, dz, y) => [p[0] + dx, y, p[2] + dz];
         const A = e(m0, 0, 0, yb), B = e(m0, tx * .22, tz * .22, yb), C = e(m0, tx * .22 + nx * .22, tz * .22 + nz * .22, yb), D4 = e(m0, nx * .22, nz * .22, yb), up = p => [p[0], yt, p[2]];
+        const ya = yt - .9, cx0 = mx - nx * mo2, cz0 = mz - nz * mo2, FM = MOEB_V.bahn_fl_mast, FA = MOEB_V.bahn_fl_ausleger;                // Ausleger bis über die Gleismitte
+        if (FM && FA) { bahnVorlage(FP, FM, mx - ox, yb, mz - oz, -nx, -nz, yt - yb, 1); bahnVorlage(FP, FA, mx - ox, ya, mz - oz, -nx, -nz, 1, mo2); continue; }   // aus Blender: Mast auf die Höhe, Ausleger auf die Länge gestreckt
         quad(A, B, up(B), up(A), MAST); quad(B, C, up(C), up(B), MAST); quad(C, D4, up(D4), up(C), MAST); quad(D4, A, up(A), up(D4), MAST);   // Mast (Vierkant, verzinkt)
-        const ya = yt - .9, cx0 = mx - nx * mo2, cz0 = mz - nz * mo2;                                                                  // Ausleger bis über die Gleismitte
         quad([mx, ya, mz], [cx0, ya, cz0], [cx0, ya - .08, cz0], [mx, ya - .08, mz], MAST); quad([mx, ya + .5, mz], [cx0, ya - .05, cz0], [cx0, ya - .12, cz0], [mx, ya + .43, mz], MAST); } } }
   const BETON = new THREE.Color('#7c7e80'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#e9e7e0');   // Belag asphaltgrau (genähert), Randsteine hell
   for (const p of c.bst || []) { const t = bahnTop(p), V = []; let fl = 0; for (let i = 0; i < p.n; i++) { V.push(new THREE.Vector2(p.R[i * 2], p.R[i * 2 + 1])); const j = (i + 1) % p.n; fl += p.R[i * 2] * p.R[j * 2 + 1] - p.R[j * 2] * p.R[i * 2 + 1]; }
@@ -135,8 +136,14 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
     const m = new THREE.Mesh(g, bahnSchotterMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }
   if (TP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(TP, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(TC, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnStahlMat); m.position.set(ox, 0, oz); m.castShadow = true; m.receiveShadow = true; ms.push(m); }
+  if (FP.P.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(FP.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(FP.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(FP.C, 3));
+    const m = new THREE.Mesh(g, bahnSigMat); m.position.set(ox, 0, oz); m.castShadow = !coarse; m.receiveShadow = true; ms.push(m); }
   if (D.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(D, 3)); const m = new THREE.LineSegments(g, bahnDrahtMat); m.position.set(ox, 0, oz); m.frustumCulled = false; ms.push(m); }
   for (const m of ms) scene.add(m); c.ms = ms; }
+// Vorlage [P, N, C] einsetzen: Ursprung (x, y, z), lokale z-Achse waagrecht nach (wx, wz), y um sy und z um sz gestreckt (Normalen entsprechend)
+function bahnVorlage(F, V, x, y, z, wx, wz, sy, sz) { const [vp, vn, vc] = V, ux = wz, uz = -wx;   // lokale x-Achse so, dass das System rechtshändig bleibt
+  for (let i = 0; i < vp.length; i += 3) { const px = vp[i], py = vp[i + 1], pz = vp[i + 2] * sz; F.P.push(x + px * ux + pz * wx, y + py * sy, z + px * uz + pz * wz);
+    const nx = vn[i], ny = vn[i + 1] / sy, nz = vn[i + 2] / sz, l = Math.hypot(nx, ny, nz) || 1; F.N.push((nx * ux + nz * wx) / l, ny / l, (nx * uz + nz * wz) / l); F.C.push(vc[i], vc[i + 1], vc[i + 2]); } }
 // Gleis näher als r an (x, z)? (Gleisachsen der Bahn-Felder ringsum)
 const BAHN_SICHER = new THREE.Color('#f2f2ee');
 function bahnGleisNah(x, z, r) { const cx = Math.floor(x / BAHN_F), cz = Math.floor(z / BAHN_F);

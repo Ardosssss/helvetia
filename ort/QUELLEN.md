@@ -49,7 +49,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
-| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang, Bahnsignale, Prellbock (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
+| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz, Strassenlampe, Wandleuchte, Spielgeräte, Lichtsignal, Blinklicht und Schrankenantrieb am Bahnübergang, Bahnsignale, Prellbock, Fahrleitungsmast mit Ausleger (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1245,6 +1245,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Fahrleitungsmasten aus Blender (26.12.2026)
+
+- **Was:** Die Fahrleitungsmasten an Gleisen mit Fahrleitung sind jetzt in Blender gebaut (`pipeline/blender/moebel.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Standort, Abstand, Masthöhe und Länge des Auslegers bis über die Gleismitte wie bisher.
+  - Mast als verzinktes H-Profil, im Spiel auf die Masthöhe gestreckt.
+  - Ausleger mit Halterungen am Mast, Tragrohr und schräger Strebe, je mit einem braunen Isolator aus zwei Schirmen; im Spiel auf den Abstand bis zur Gleismitte gestreckt (`bahnVorlage` in `src/bahn.js`, Normalen passend zur Streckung).
+  - Ohne `modelle/moebel.glb` wie bisher der Vierkantmast mit zwei flachen Auslegern.
+- **Netz:** Mast 36, Ausleger 116 Dreiecke (bisher zusammen 12). `modelle/moebel.glb` jetzt 262 kB.
+- **Prüfung:** Gleisfeld Luzern: Blick entlang der Gleise und ein Mast nah von zwei Seiten. Bilder geprüft. Im Gleisfeld Luzern (feste Kamera über den Gleisen, 25 s, rund 540 Masten in Sicht) kommen etwa 76 000 Dreiecke dazu (gesamt rund 0,85 Mio.); die Bildzeit bleibt gleich (neu 400 und 383 ms, bisher 400 und 367 ms, Median). 0 Fehler.
+- **Regression** (TAG flblender): Desktop 2/2 Ziele, 9/9 Wände, 1,8 Bilder/s (Median 550 ms); Handy 2/2, 9/9, 9,5 Bilder/s. 0 Fehler.
 
 ## Livegang 168 (26.12.2026)
 

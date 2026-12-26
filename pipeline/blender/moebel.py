@@ -11,6 +11,7 @@ Spielgeräte (Masse wie umgGeraet in src/umgebung.js): Schaukel, Hangrutsche, Sa
 Lichtsignal: Mast, Gehäuse mit Blende, drei dunkle Lampen mit Schuten (die leuchtende Lampe zeichnet src/ampeln.js davor, bei z 0,235).
 Bahnübergang: Blinklicht mit Andreaskreuz (die blinkende Lampe zeichnet src/zuege.js bei x ±0,22, y 2,2, z 0,105), Schrankenantrieb.
 Bahnsignale (Masse wie bahnSigV in src/bahn.js): Hauptsignal mit Bühne und Leiter, Vorsignal, Zwergsignal, Prellbock.
+Fahrleitungsmast: H-Profil der Höhe 1 (im Spiel auf die Masthöhe gestreckt), Ausleger der Länge 1 entlang +z (im Spiel auf den Abstand bis zur Gleismitte gestreckt) mit Tragrohr, Strebe und Isolatoren.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -493,6 +494,31 @@ def prellbock(name):
     return N
 
 
+def fl_mast(name):
+    N = Netz()
+    for z in (-.09, .09): N.kiste((0, .5, z), (.11, .5, .012), HAUPT)                              # Flansche des H-Profils
+    N.kiste((0, .5, 0), (.008, .5, .085), HAUPT)                                                  # Steg
+    return N
+
+
+def isolator(N, y, z0, z1, kipp=0.0):
+    for k in range(2):                                                                            # zwei Schirme aus Porzellan
+        z = z0 + (z1 - z0) * (k + .5) / 2; dy = (z - z0) * math.tan(kipp)
+        N.rohr([(0, y + dy, z - .008, .05), (0, y + dy, z + .008, .05)], ZWEIT, n=6, quer=(1, 0, 0), zu=(False, False))
+    N.rohr([(0, y, z0, .025), (0, y + (z1 - z0) * math.tan(kipp), z1, .025)], ZWEIT, n=6, quer=(1, 0, 0), zu=(False, False))
+
+
+def fl_ausleger(name):
+    N = Netz()
+    N.kiste((0, -.04, .02), (.06, .1, .02), DUNKEL)                                               # Halter am Mast
+    N.kiste((0, .47, .02), (.06, .06, .02), DUNKEL)
+    isolator(N, -.04, .04, .12)                                                                   # Isolator am Tragrohr
+    N.rohr([(0, -.04, .12, .03), (0, -.04, 1.0, .03)], HAUPT, n=5, quer=(1, 0, 0), zu=(False, False))   # Tragrohr bis über die Gleismitte
+    k = math.atan2(-.5, .85); isolator(N, .47, .04, .12, k)                                        # Isolator an der Strebe
+    N.rohr([(0, .47 + .08 * math.tan(k), .12, .025), (0, -.06, .9, .025)], HAUPT, n=5, quer=(1, 0, 0), zu=(False, False))   # Strebe
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
@@ -502,7 +528,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('sp_schaukel', sp_schaukel), ('sp_rutsche_frei', sp_rutsche_frei), ('sp_sandkasten', sp_sandkasten), ('sp_spielturm', sp_spielturm), ('sp_federtier', sp_federtier),
                  ('sp_wippe', sp_wippe), ('sp_klettergeruest', sp_klettergeruest), ('sp_karussell', sp_karussell), ('sp_kletterlandschaft', sp_kletterlandschaft),
                  ('ampel', ampel), ('blinklicht', blinklicht), ('schranke', schranke),
-                 ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock)):
+                 ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock),
+                 ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

@@ -1246,6 +1246,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Hecken gerundet (26.12.2026)
+
+- **Was:** Die Hecken aus OSM in `src/mauern.js` sind nicht mehr kantige Kisten (die Hecken aus dem Luftbild in Beromünster, `src/umgebung.js`, bleiben wie bisher). Lage, Höhe, Breite und Farben wie bisher.
+  - Querschnitt gerundet: Seiten leicht bauchig, Schultern und Krone rund, weiche Normalen.
+  - Krone und Breite leicht wellig (fest nach Lage, höchstens etwa ±8 % bzw. ±5 %), damit lange Hecken nicht wie gezogen wirken.
+  - Stirnseiten an Heckenenden als Fächer mit eigener Texturabbildung.
+- **Netz:** 32 Dreiecke je 4-m-Stück (bisher 6). Kollision wie bisher.
+- **Prüfung:** Drei Heckenstellen in Sursee (an einer Strasse mit Heckenende, um eine Verkehrsinsel), nah und von oben. Bilder geprüft. In Sursee (feste Kamera über dem Quartier, 25 s) kommen rund 24 000 Dreiecke dazu (gesamt 0,41 statt 0,39 Mio.); die Bildzeit bleibt gleich (neu 283 und 283 ms, bisher 300 und 283 ms, Median). 0 Fehler.
+- **Regression** (TAG hecken): Desktop 2/2 Ziele, 9/9 Wände, 1,8 Bilder/s (Median 550 ms); Handy 2/2, 9/9, 9,2 Bilder/s. 0 Fehler.
+
 ## Livegang 171 (26.12.2026)
 
 - **Stand:** Commit ae37da6 (Achteck- und Rundbrunnen aus Blender) auf allen vier Zweigen.

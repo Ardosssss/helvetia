@@ -1239,6 +1239,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 150 (26.12.2026)
+
+- **Stand:** Commit eaac1ba (Postautos, Stadtbusse und Lieferwagen aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Bei Beromünster fahren 5 Busse mit dem neuen Modell (5720 Dreiecke), alle fünf Fahrzeugarten im Modell. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+  - Der erste Lauf erhielt noch die alte `auto.glb`: GitHub Pages hält Dateien bis 10 Minuten im Zwischenspeicher (`max-age=600`). Das Spiel fiel für Bus und Lieferwagen auf die alten Modelle zurück, ohne Fehler.
+  - Befund: Das rote Band des Postautos fehlt, weil der Querschnitt an der Busseite zu wenige Punkte hat. Behoben im nächsten Schritt.
+
 ## Postautos, Stadtbusse und Lieferwagen aus Blender (26.12.2026)
 
 - **Was:** Die Busse und Lieferwagen sind jetzt ebenfalls in Blender gebaut (`pipeline/blender/auto.py`, gleiche Loft-Karosserie wie die Autos, eigene Arbeit, keine bestimmte Marke).

@@ -48,6 +48,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Kursschiff, Autofähre, Segelboot, Motorboot (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Schiff: `pipeline/blender/schiff.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schiff.glb`, `modelle/schiff_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
+| Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1243,6 +1244,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Seilbahnkabinen aus Blender (26.12.2026)
+
+- **Was:** Gondeln, Sessel und Pendelbahnkabinen sind jetzt in Blender gebaut (`pipeline/blender/seilbahn.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Masse, Abstände und Farben je Bahn wie bisher.
+  - Gondel und Pendelbahnkabine: Grundriss mit gerundeten Ecken, unten Wand, rundum Fensterband, gewölbtes Dach, Gehänge mit Klemme bzw. Laufwerk mit Rollen. Gondel mit Türfenstern.
+  - Sessel: Sitz und Lehne gepolstert, Seitenteile, Querrohr, Bügel mit Fussraste, Gehänge.
+- **Netz:** Gondel 368, Sessel 196, Pendelbahnkabine 424 Dreiecke (bisher je etwa 40 bis 60). `modelle/seilbahn.glb` 30 kB, `modelle/seilbahn_grob.glb` 24 kB.
+- **Prüfung:** Am Trübsee (100 Gondeln, 600 Sessel, 2 Kabinen in Sicht) je ein Fahrzeug auf freier Strecke nah. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG seilblender): Desktop 2/2 Ziele, 9/9 Wände, 1,2 Bilder/s (Median 817 ms); Handy 2/2, 9/9, 5,9 Bilder/s. 0 Fehler. Auf der Teststrecke fährt keine Seilbahn, die Werte schwanken mit dem Testrechner.
 
 ## Livegang 160 (26.12.2026)
 

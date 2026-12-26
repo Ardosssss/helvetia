@@ -5,7 +5,9 @@
    sonst 2,3 m/s; Pendelbahn 8 m/s mit Anfahren und Bremsen und 60 s Halt in den Stationen, die zweite Kabine immer gegenüber.
    Betrieb 8.30 bis 17 Uhr, sonst stehen die Fahrzeuge still. Bis 1600 m von der Figur (Handy 900 m), höchstens 600 Fahrzeuge (Handy 250). 3 Draw-Calls. */
 const SB = { M: null, n: 0, t: 0, nT: 0, L: [] }, SB_MAX = coarse ? 250 : 600, SB_FARBEN = ['#c8372d', '#e8e6e0', '#2f6fa8'].map(c => new THREE.Color(c)), SB_GRAU = new THREE.Color('#ffffff');
-function sbModelle() { const G = zugBauer(), S = zugBauer(), K = zugBauer(), W = '#ffffff', GL = '#2b3842', DA = '#c9cbcc', LI = '#6f777d', SI = '#3b4248';
+function sbBlender() {                                    // Gondel, Sessel und Pendelbahnkabine aus Blender (modelle/seilbahn.glb, pipeline/blender/seilbahn.py): Wand, Glas, Dach, Metall, Sitz
+  const M = KUH.Seil; if (!M || !(M.gondel || M.gondel_grob)) return null; const F = ['#ffffff', '#2b3842', '#c9cbcc', '#6f777d', '#3b4248'], G = ['gondel', 'sessel', 'kabine'].map(n => tierGeo(M, n, F)); return G.every(Boolean) ? G : null; }
+function sbModelle() { const B0 = sbBlender(); if (B0) return B0; const G = zugBauer(), S = zugBauer(), K = zugBauer(), W = '#ffffff', GL = '#2b3842', DA = '#c9cbcc', LI = '#6f777d', SI = '#3b4248';
   G.stab([0, 0, 0], [0, -1.95, 0], .04, LI); G.kiste(-.95, .95, -4.05, -3.1, -.95, .95, W); G.kiste(-.95, .95, -3.1, -2.2, -.95, .95, GL); G.kiste(-.97, .97, -2.2, -1.95, -.97, .97, DA);   // Gondel 1,9 × 2,1 × 1,9 m, 3 m unter dem Seil
   S.stab([0, 0, 0], [0, -2.35, 0], .035, LI); S.kiste(-.5, .5, -2.45, -2.35, -.3, .3, LI); S.kiste(-.5, .5, -2.35, -1.75, -.36, -.26, SI); S.kiste(-.5, .5, -1.85, -1.81, .28, .32, LI);   // Sessel: Sitz 1 m breit, Lehne, Bügel
   K.stab([0, 0, 0], [0, -2.3, 0], .08, LI); K.kiste(-1.6, 1.6, -5.9, -4.6, -2.75, 2.75, W); K.kiste(-1.6, 1.6, -4.6, -2.8, -2.75, 2.75, GL); K.kiste(-1.62, 1.62, -2.8, -2.5, -2.77, 2.77, DA);   // Pendelbahnkabine 3,2 × 3,4 × 5,5 m

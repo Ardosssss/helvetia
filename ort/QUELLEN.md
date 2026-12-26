@@ -40,6 +40,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Schaf (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/schaf.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schaf.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Reh, Gämse, Steinbock (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/wild.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wild.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Hund (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/hund.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/hund.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1235,6 +1236,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Schwäne und Enten aus Blender (25.12.2026)
+
+- **Was:** Die Schwäne und Stockenten auf Seen und Flüssen (`src/voegel.js`) sind jetzt in Blender gebaut (`pipeline/blender/wasservoegel.py`, eigene Arbeit) statt aus Quadern.
+  - Höckerschwan: langer Körper mit leicht angehobenen Flügeln, S-förmiger Hals, Kopf mit orangem Schnabel und schwarzem Höcker.
+  - Stockente: rundlicher Körper mit angehobenem Schwanz, kurzer Hals, runder Kopf, flacher Schnabel.
+    - Erpel grau mit grünem Kopf, weissem Halsring, brauner Brust und gelbem Schnabel.
+    - Weibchen braun mit orangebraunem Schnabel (Farben wie bisher, genähert).
+  - Ursprung an der Wasserfläche, der Körper liegt etwas im Wasser.
+- **Netz:** Schwan fein 860 Dreiecke, grob 440; Ente 580 bzw. 320. Datei `modelle/wasservoegel.glb` 66 kB. Weiterhin ein InstancedMesh je Art (3 Zeichenaufrufe).
+- **Prüfung:**
+  - Lido Luzern: ein Schwan, ein Erpel und ein Weibchen nebeneinander.
+  - Die Schwanenflügel wirkten im ersten Wurf wie ein Kissen, jetzt sind sie flacher und enger anliegend.
+  - Bildvergleich mit den Quadervögeln geprüft. 0 Fehler.
+- **Regression** (TAG wvblender): Desktop 2/2 Ziele, 9/9 Wände, 2,6 Bilder/s; Handy 2/2, 9/9, 9,9 Bilder/s. 0 Fehler.
+
+## Livegang 146 (25.12.2026)
+
+- **Stand:** Commit 533b02c (Wartende am Bahnsteig und Hunde aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Beromünster: 7 Hunde an der Leine, Blender-Modell. Bahnhof Luzern: 19 Wartende (600 Dreiecke je Figur). Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
 
 ## Wartende am Bahnsteig und Hunde aus Blender (25.12.2026)
 

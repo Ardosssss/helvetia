@@ -39,9 +39,12 @@ function updVoegel(dt, px, pz) { if (!started) return; if (!VG.M) vgInit(); VG.t
   for (const a in VG.M) VG.M[a].forEach((m, o) => { m.count = n[a][o]; m.instanceMatrix.needsUpdate = true; }); }
 /* ============================================================ Schwäne und Enten auf dem Wasser in Ufernähe (genähert, nicht nach Daten)
    Gruppen von 2 bis 5 Höckerschwänen oder 4 bis 10 Stockenten (Erpel mit grünem Kopf, Weibchen braun) 6 bis 30 m vom Ufer, 40 bis 260 m von der Figur, von 6 bis 21 Uhr;
-   sie schwimmen langsam um ihren Platz und wenden vor dem Ufer. Höchstens 4 Gruppen (Handy 2); 3 Draw-Calls. */
+   sie schwimmen langsam um ihren Platz und wenden vor dem Ufer. Höchstens 4 Gruppen (Handy 2); 3 Draw-Calls. Modelle aus Blender (wvModell), sonst aus Quadern. */
 const WV = { G: [], t: 0, nT: 0, M: null }, WV_MAX = coarse ? 2 : 4, WV_N = 40;
-function wvModell(art) { const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
+const WV_FARBE = {   // aus Blender (modelle/wasservoegel.glb, pipeline/blender/wasservoegel.py): Schwan Gefieder, Schnabel, Höcker, Augen, Ente Körper, Brust, Rücken, Kopf, Halsring, Schnabel, Schwanz, Augen
+  schwan: ['#f4f3ee', '#e07a22', '#1b1b1b', '#141210'], erpel: ['#8d8a84', '#6b4a36', '#5b4636', '#1f5a35', '#f2f2ee', '#d9a521', '#1b1b1b', '#141210'],
+  ente: ['#7a5b3c', '#82633f', '#6a4b30', '#6e5136', '#6e5136', '#b8762a', '#7a5b3c', '#141210'] };
+function wvModell(art) { const VB = tierGeo(KUH.F, art === 'schwan' ? 'schwan' : 'ente', WV_FARBE[art]); if (VB) return VB; const K = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
   if (art === 'schwan') { const W = '#f4f3ee'; B(-.24, .24, -.08, .3, -.5, .4, W); B(-.18, .18, .28, .42, -.42, .1, W); B(-.05, .05, .3, .85, .32, .42, W); B(-.05, .05, .8, .9, .3, .5, W);   // Körper, Flügel, Hals, Kopf
     B(-.03, .03, .8, .86, .5, .62, '#e07a22'); B(-.035, .035, .84, .9, .48, .52, '#1b1b1b'); }                                                            // Schnabel, Höcker
   else { const erpel = art === 'erpel', R = erpel ? '#8d8a84' : '#7a5b3c', KO = erpel ? '#1f5a35' : '#6e5136'; B(-.13, .13, -.05, .15, -.26, .2, R); B(-.1, .1, .12, .2, -.24, -.04, erpel ? '#5b4636' : R);   // Körper, Rücken

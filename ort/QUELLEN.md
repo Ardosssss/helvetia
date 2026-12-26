@@ -46,6 +46,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Velo, Motorrad, Velohelm, Motorradhelm (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/zweirad.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zweirad.glb`, `modelle/zweirad_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Fahrer aus der eigenen Menschenfigur. |
 | Züge: Regionalzug, Doppelstockzug, Schmalspurzug, Lok, Tram, Güterwagen (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/zug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zug.glb`, `modelle/zug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie die bisherigen Wagen. |
 | Kursschiff, Autofähre, Segelboot, Motorboot (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Schiff: `pipeline/blender/schiff.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schiff.glb`, `modelle/schiff_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
+| Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1241,6 +1242,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Helikopter aus Blender (26.12.2026)
+
+- **Was:** Der Helikopter (Flüge zwischen den Landeplätzen, Garage) ist jetzt in Blender gebaut (`pipeline/blender/heli.py`, eigene Arbeit, Formen genähert, kein bestimmtes Muster). Masse wie bisher, Farbe je Helikopter wie bisher.
+  - Rumpf als Röhre mit elliptischen Querschnitten: Kabine, Übergang, schlanker Heckausleger. Kanzel und Seitenfenster als Glas, weisser Zierstreifen.
+  - Triebwerksverkleidung mit Abgas, Rotormast, Kufen mit Querrohren, Seitenleitwerk, Höhenleitwerk mit Endscheiben, Heckrotor.
+  - Hauptrotor als eigenes Netz wie bisher (dreht im Spiel): vier Blätter, 5,2 m lang, leicht hängend und verwunden, statt zwei Balken.
+- **Netz:** Rumpf 1092 Dreiecke, Rotor 236 (grob 708 und 124). `modelle/heli.glb` 35 kB, `modelle/heli_grob.glb` 24 kB.
+- **Prüfung:** Zwei Helikopter abgesetzt, von schräg vorn und von der Seite. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG heliblender): Desktop 2/2 Ziele, 9/9 Wände, 1,3 Bilder/s (Median 767 ms); Handy 2/2, 9/9, 7,0 Bilder/s. 0 Fehler.
 
 ## Livegang 158 (26.12.2026)
 

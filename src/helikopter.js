@@ -12,7 +12,7 @@ function hkLandeY(x, z) { const g = hkBoden(x, z); if (g === null) return null; 
 function hkNeu(px, pz) { const nah = HK.P.filter(p => Math.hypot(p.x - px, p.z - pz) < 6000); if (!nah.length) return; const ziel = nah[Math.random() * nah.length | 0];
   const L = HK.P.filter(p => { const d = Math.hypot(p.x - ziel.x, p.z - ziel.z); return d > 8000 && d < 25000; }); if (!L.length) return;
   const B = ziel.art === 1 ? L.filter(p => p.art !== 3) : L, start = (B.length ? B : L)[Math.random() * (B.length ? B : L).length | 0], gy = hkBoden(start.x, start.z), a = Math.atan2(ziel.x - start.x, ziel.z - start.z);
-  if (!HK.M) { HK.M = new THREE.Group(); HK.M.add(new THREE.Mesh(vehGeo('heli', 0xc8202a), vehMat)); HK.rotor = new THREE.Mesh(rotorGeo, vehMat); HK.rotor.position.set(0, 3.25, .2); HK.M.add(HK.rotor);
+  if (!HK.M) { HK.M = new THREE.Group(); HK.M.add(new THREE.Mesh(vehGeo('heli', 0xc8202a), vehMat)); HK.rotor = new THREE.Mesh(rotorGeoAkt(), vehMat); HK.rotor.position.set(0, 3.25, .2); HK.M.add(HK.rotor);
     HK.blitz = []; for (const [f, x, y, z] of [[0, 1.1, 1.6, .6], [1, -1.1, 1.6, .6], [2, 0, 2.6, -5.2], [0, 0, .6, .4]]) { const sp = new THREE.Sprite(SCH_SCHEIN[f]); sp.position.set(x, y, z); sp.scale.setScalar(.012); HK.M.add(sp); if (f === 2 || y < 1) HK.blitz.push(sp); }   // Positionslichter, Blitz am Heck, rotes Drehlicht unten
     scene.add(HK.M); }
   const yz = hkBoden(ziel.x, ziel.z); HK.H = { x: start.x, z: start.z, y: (gy !== null ? gy : yz !== null ? yz : 500) + 250, a, v: 55, ziel, phase: 'flug', warte: 0, ab: false }; HK.M.visible = true; }   // Start schon in der Luft (weit weg)

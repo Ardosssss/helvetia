@@ -57,6 +57,7 @@ function vehGeo(kind, paint, stripe, fern) {             // fern: Velo und Motor
 }
 function autoBlender(kind, paint, stripe, fern) {             // Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor aus Blender (modelle/auto.glb, pipeline/blender/auto.py): Lack, Glas, dunkle Teile, Reifen, Felge, Scheinwerfer, Rücklicht, Kennzeichen, Streifen
   if (kind === 'velo' || kind === 'moto') return zweiradBlender(kind, paint, fern);
+  if (kind === 'heli') return KUH.Heli ? tierGeo(KUH.Heli, 'heli', [paint, 0x1a2733, 0x1c1e21, 0xf2f2f0, 0x9aa0a6, 0x202225]) : null;   // Helikopter aus Blender (modelle/heli.glb, pipeline/blender/heli.py): Lack, Glas, dunkel, weiss, Kufen, Rotor
   if (!KUH.A || !(KUH.A[kind] || KUH.A[kind + '_grob'])) return null;
   if (kind === 'bus') { const post = !(paint > 0) || paint === 0xf4c400, kb = post ? 0xf4c400 : 0xf2f2f0;                     // Postauto gelb mit rotem Band, Stadtbus weiss mit Sockel und Band in der Stadtfarbe
     return tierGeo(KUH.A, 'bus', [kb, 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee, post ? 0xc62828 : paint, post ? kb : paint, 0xf6f6f2]); }
@@ -99,12 +100,13 @@ const shadowTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32,
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });
 const shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const rotorGeo = merge([box(10.4, .06, .4, 0, 0, 0, 0x202225), box(.4, .06, 10.4, 0, 0, 0, 0x202225)]);
+let ROTOR_B = null; function rotorGeoAkt() { if (!ROTOR_B && KUH.Heli) ROTOR_B = tierGeo(KUH.Heli, 'heli_rotor', [0x202225, 0, 0x2a2d30, 0, 0, 0x202225]); return ROTOR_B || rotorGeo; }   // Hauptrotor aus Blender, sonst zwei Balken
 const vehicles = [], blobs = [];
 function spawnVehicle(kind, x, z, a, paint, opt) {
   opt = opt || {}; const t = opt.t || VT[kind], g = new THREE.Group(), body = new THREE.Mesh(vehGeo(kind, paint, opt.stripe), vehMat); body.castShadow = true; g.add(body);
   const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, t.L * 1.25); sh.position.y = .07; g.add(sh); blobs.push(sh);
   const v = { kind, t, g, x, z, y: 0, a, vx: 0, vz: 0, vy: 0, driver: null, grounded: true, awake: true, q: new THREE.Quaternion(), rotor: null, rs: 0, sh, tilt: 0, roll: 0, keep: !!opt.keep, sid: opt.sid || null, reg: opt.reg || null };
-  if (t.heli) { v.rotor = new THREE.Mesh(rotorGeo, vehMat); v.rotor.position.set(0, 3.25, .2); g.add(v.rotor); }
+  if (t.heli) { v.rotor = new THREE.Mesh(rotorGeoAkt(), vehMat); v.rotor.position.set(0, 3.25, .2); g.add(v.rotor); }
   v.q.setFromAxisAngle(_v.set(0, 1, 0), a); g.quaternion.copy(v.q); v.y = ground(x, z, 1e9); g.position.set(x, v.y, z); scene.add(g); vehicles.push(v); return v;
 }
 function removeVehicle(v) { const i = vehicles.indexOf(v); if (i >= 0) vehicles.splice(i, 1); scene.remove(v.g); if (v.eigen) v.g.children[0].geometry.dispose(); const b = blobs.indexOf(v.sh); if (b >= 0) blobs.splice(b, 1); }

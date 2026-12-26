@@ -61,7 +61,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
         if (c4) for (const f of [.3, .55, .8]) Cy(.23, .23, .07, 8, 0, hs * f, 0, c4);                      // goldene Ringe an der Säule
         for (const s of [1, -1]) { Cy(.02, .02, .4, 6, s * .38, Math.min(hs, 1.1), 0, '#5b5f63', 0, Math.PI / 2); Cy(.015, .015, Math.min(hs, 1.1) - (hb - .14), 5, s * .6, (Math.min(hs, 1.1) + hb - .14) / 2, 0, OBJ_STRAHL); }
         if (o.fig || form === 'trog_achteck') { const fc = c2 || '#b8a27c', y = hs + .16, k = o.fig ? clamp(hs / 2.6, 1, 1.7) : 1;      // Figur auf dem Stock, bei hohen Säulen lebensgross
-          Cy(.13 * k, .19 * k, .75 * k, 8, 0, y + .375 * k, 0, fc); B(.42 * k, .1 * k, .16 * k, 0, y + .7 * k, 0, fc); Sp(.11 * k, 0, y + .86 * k, 0, objHex(o.c6) || fc); hoehe = y + k; } else hoehe = hs + .2; }
+          if (objStatue()) T.push([objStatue(), fc, M(0, y, 0, 0, 0, 0, k / 1.75, k / 1.75, k / 1.75)]); else { Cy(.13 * k, .19 * k, .75 * k, 8, 0, y + .375 * k, 0, fc); B(.42 * k, .1 * k, .16 * k, 0, y + .7 * k, 0, fc); Sp(.11 * k, 0, y + .86 * k, 0, objHex(o.c6) || fc); } hoehe = y + k; } else hoehe = hs + .2; }   // Figur aus der Blender-Menschenfigur
       else hoehe = y0 + hb;
       kreis = R + (+o.stufe > 0 ? .7 : 0);
     } else if (form === 'modern') { const L = +o.l || 2.6, W = +o.b || 2.6; B(L, .35, W, 0, .175, 0, stein); B(L - .3, .03, W - .3, 0, .34, 0, OBJ_WASSER); hoehe = .4; fuss = Math.max(L, W) / 2; }
@@ -72,7 +72,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
       B(L - 2 * d, .03, W - 2 * d, 0, Ht - .13, 0, OBJ_WASSER);
       const sx = -L / 2 - .19, BS = [objBlender('brunnenfuss', sc, M(sx, 0, 0)), objBlender('brunnenschaft', sc, M(sx, .26, 0, 0, 0, 0, 1, hs - .26, 1)), objBlender('brunnenkapitell', sc, M(sx, hs - .03, 0))];   // Stock: Fuss, gestreckter Schaft, Kapitell
       if (BS.every(Boolean)) T.push(...BS); else { B(.36, hs, .36, sx, hs / 2, 0, sc); B(.48, .12, .48, sx, hs + .06, 0, sc); }
-      if (o.fig) { const fc = c2 || '#c9a35a'; Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }
+      if (o.fig) { const fc = c2 || '#c9a35a'; if (objStatue()) T.push([objStatue(), fc, M(sx, hs + .12, 0, 0, 0, 0, .42, .42, .42)]); else { Cy(.11, .15, .55, 8, sx, hs + .4, 0, fc); Sp(.09, sx, hs + .75, 0, fc); } hoehe = hs + .85; } else { Sp(.12, sx, hs + .2, 0, sc); hoehe = hs + .3; }   // Figur auf dem Stock aus der Blender-Menschenfigur
       const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
       box = [sx - .2, L / 2, -W / 2, W / 2];
     }

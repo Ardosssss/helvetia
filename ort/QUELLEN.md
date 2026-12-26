@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 174 (26.12.2026)
+
+- **Stand:** Commit 289f062 (Statuen mit der Blender-Menschenfigur) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** In der Luzerner Altstadt steht die Statue «Hirte mit Schafen» als Bronzefigur aus der Blender-Menschenfigur auf ihrem Sockel. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Statuen mit der Blender-Menschenfigur (26.12.2026)
 
 - **Was:** Stehende Statuen (`src/objekte.js`, Typ `statue`, nicht Büsten) zeigen jetzt die Menschenfigur aus Blender (`modelle/mensch.glb`, siehe «Blender-Pilot») in fester Haltung statt einer Figur aus Zylindern: Standbein links, rechter Arm angewinkelt nach vorn. Einfarbig in der Farbe der Statue, auf die Figurhöhe aus den Daten gestreckt. Sockel, Lage, Ausrichtung und Büsten wie bisher.

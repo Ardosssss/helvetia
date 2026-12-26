@@ -12,11 +12,15 @@ const MENSCH = { V: null, K: null, alle: [], mat: new THREE.MeshLambertMaterial(
 function glbLesen(buf) {                                // glb (glTF 2.0, binär): JSON- und BIN-Block, Zugriff auf eng gepackte Accessoren
   const dv = new DataView(buf); if (dv.getUint32(0, true) !== 0x46546C67) throw new Error('kein glb'); let o = 12, js = null, bin = null;
   while (o + 8 <= dv.byteLength) { const n = dv.getUint32(o, true), t = dv.getUint32(o + 4, true); if (t === 0x4E4F534A) js = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, o + 8, n))); else if (t === 0x004E4942) bin = buf.slice(o + 8, o + 8 + n); o += 8 + n; }
-  const T = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, N = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
-  const acc = i => { const a = js.accessors[i], v = js.bufferViews[a.bufferView], C = T[a.componentType], k = N[a.type]; if (!C || (v.byteStride && v.byteStride !== k * C.BYTES_PER_ELEMENT)) throw new Error('Accessor nicht unterstützt');
-    return { a: new C(bin, (v.byteOffset || 0) + (a.byteOffset || 0), a.count * k), k, norm: a.normalized ? (C === Uint8Array ? 255 : C === Uint16Array ? 65535 : 1) : 0 }; };
+  const T = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, N = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }, NM = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
+  const acc = i => { const a = js.accessors[i], v = js.bufferViews[a.bufferView], C = T[a.componentType], k = N[a.type], o = (v.byteOffset || 0) + (a.byteOffset || 0), s = v.byteStride, e = k * (C ? C.BYTES_PER_ELEMENT : 1);
+    if (!C || (s && s % C.BYTES_PER_ELEMENT)) throw new Error('Accessor nicht unterstützt'); let arr;
+    if (s && s !== e) { const q = s / C.BYTES_PER_ELEMENT, roh = new C(bin, o, (a.count - 1) * q + k); arr = new C(a.count * k); for (let n = 0; n < a.count; n++) for (let j = 0; j < k; j++) arr[n * k + j] = roh[n * q + j]; }   // Ecken mit Abstand (z. B. Normalen als Bytes, 4 Bytes je Ecke) eng packen
+    else arr = new C(bin, o, a.count * k);
+    return { a: arr, k, norm: a.normalized ? NM[a.componentType] || 1 : 0 }; };
   return { js, acc };
 }
+function glbAttr(f, k) { return new THREE.BufferAttribute(f.a, k, !!f.norm); }   // Attribut, bei Bytes normiert (Normalen aus pipeline/blender/glb_klein.py)
 function glbBereich(f) {                              // Bereich je Ecke aus COLOR_0: Bits in R, G, B (je 0/1), Bit 3 als Alpha 0 (pipeline/blender/bau.py)
   const n = f.a.length / f.k, reg = new Uint8Array(n), h = (f.norm || 1) / 2;
   for (let i = 0; i < n; i++) reg[i] = (f.a[i * f.k] > h) + 2 * (f.a[i * f.k + 1] > h) + 4 * (f.a[i * f.k + 2] > h) + (f.k > 3 && f.a[i * f.k + 3] < h ? 8 : 0);
@@ -33,7 +37,7 @@ async function menschLaden() {                         // Desktop: fein (nah) au
       if (!K.some(k => k.n === 'hips')) continue; const V = MENSCH.V || {};
       for (const nd of js.nodes) { if (nd.mesh === undefined) continue; const pr = js.meshes[nd.mesh].primitives[0], A = pr.attributes, j = acc(A.JOINTS_0), w = acc(A.WEIGHTS_0), reg = glbBereich(acc(A.COLOR_0));
         const sw = w.norm ? Float32Array.from(w.a, x => x / w.norm) : w.a, ix = acc(pr.indices).a;
-        V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: new THREE.BufferAttribute(acc(A.NORMAL).a, 3), si: new THREE.Uint16BufferAttribute(Uint16Array.from(j.a), 4),
+        V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: glbAttr(acc(A.NORMAL), 3), si: new THREE.Uint16BufferAttribute(Uint16Array.from(j.a), 4),
           sw: new THREE.BufferAttribute(sw, 4), idx: new THREE.BufferAttribute(ix instanceof Uint8Array ? Uint16Array.from(ix) : ix, 1), reg, dr: ix.length / 3 }; }
       MENSCH.K = MENSCH.K || K; MENSCH.V = V;
     } catch (e) { console.warn('Menschenfigur (' + datei + ') nicht geladen:', e.message); }

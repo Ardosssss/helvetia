@@ -28,7 +28,7 @@ const KUH = { V: null, S: null, W: null, H: null, F: null, M: null, A: null, Z: 
 async function tierLaden(datei) {                       // statische Netze mit Bereichen aus einer glb-Datei, oder null
   try { const r = await fetch(datei + '?v=' + MODELL_V); if (!r.ok) return null; const { js, acc } = glbLesen(await r.arrayBuffer()), V = {};
     for (const nd of js.nodes) { if (nd.mesh === undefined) continue; const pr = js.meshes[nd.mesh].primitives[0], A = pr.attributes, ix = acc(pr.indices).a;
-      V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: new THREE.BufferAttribute(acc(A.NORMAL).a, 3), idx: new THREE.BufferAttribute(ix instanceof Uint8Array ? Uint16Array.from(ix) : ix, 1), reg: glbBereich(acc(A.COLOR_0)) }; }
+      V[nd.name] = { pos: new THREE.BufferAttribute(acc(A.POSITION).a, 3), nor: glbAttr(acc(A.NORMAL), 3), idx: new THREE.BufferAttribute(ix instanceof Uint8Array ? Uint16Array.from(ix) : ix, 1), reg: glbBereich(acc(A.COLOR_0)) }; }
     return Object.keys(V).length ? V : null;
   } catch (e) { console.warn('Tiermodell (' + datei + ') nicht geladen:', e.message); return null; }
 }

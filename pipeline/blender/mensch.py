@@ -23,6 +23,7 @@ from mathutils.bvhtree import BVHTree
 
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 from bau import B, S, Bau, rho, remesh                                 # gemeinsame Bauwerkzeuge (bau.py)
+from glb_klein import verkleinern
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'mensch.glb')
 FEIN, GROB, FERN = 3600, 1500, 600                        # Zieldreiecke des Körpers (nah, mittel, fern)
 HAUT, HAARE, OBEN, AERMEL, HOSE, SCHUHE, AUGEN, KRAGEN, WEISS, LIPPEN, OARM, BEINE = range(12)   # Bereiche (Bits in R, G, B; Bit 3 als Alpha 0)
@@ -159,4 +160,5 @@ for datei, teil in ((ZIEL, lambda n: not n.endswith(('_grob', '_fern'))), (ZIEL.
         if teil(n): bpy.data.objects[n].select_set(True)
     bpy.ops.export_scene.gltf(filepath=datei, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_skins=True, export_animations=False, export_normals=True,
                               export_tangents=False, export_materials='NONE', export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True)
+    verkleinern(datei)                                                                          # Farben und Normalen als Bytes (glb_klein.py)
 print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

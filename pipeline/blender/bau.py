@@ -6,6 +6,7 @@ Netz: kantige Teile ohne Remesh (Röhren, Ringe, Scheiben, Quader, Ellipsoide) m
 """
 import bpy, bmesh, math
 from mathutils import Vector
+from glb_klein import verkleinern
 
 
 def B(x, y, z): return Vector((x, -z, y))                  # Spiel -> Blender
@@ -225,8 +226,9 @@ def bereiche_setzen(me, marke, zusatz):
 
 
 def statisch_exportieren(ziel, namen):
-    """Netze ohne Skelett als glb exportieren."""
+    """Netze ohne Skelett als glb exportieren und verkleinern."""
     bpy.ops.object.select_all(action='DESELECT')
     for n in namen: bpy.data.objects[n].select_set(True)
     bpy.ops.export_scene.gltf(filepath=ziel, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_skins=False, export_animations=False, export_normals=True,
                               export_tangents=False, export_materials='NONE', export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True)
+    verkleinern(ziel)                                                                           # Farben und Normalen als Bytes (glb_klein.py)

@@ -1241,6 +1241,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Modelldateien verkleinert (26.12.2026)
+
+- **Was:** Alle 14 Modelldateien (`modelle/*.glb`) speichern die Bereichsfarben jetzt als Bytes statt 16-Bit-Zahlen und die Normalen als vorzeichenbehaftete Bytes statt 32-Bit-Gleitkommazahlen (glTF-Erweiterung `KHR_mesh_quantization`, 4 Bytes je Ecke).
+  - Werkzeug: `pipeline/blender/glb_klein.py` (ohne Blender lauffähig). `bau.statisch_exportieren` und `mensch.py` rufen es nach jedem Export auf.
+  - Das Spiel liest beides: `glbLesen` kennt jetzt vorzeichenbehaftete Bytes und Ecken mit Abstand, Normalen werden als normierte Attribute angelegt (`glbAttr` in `src/mensch.js`).
+- **Ergebnis:** zusammen 4,47 MB → 3,20 MB (−29 %). Beispiele: `auto.glb` 729 → 516 kB, `zug.glb` 802 → 545 kB, `zug_grob.glb` 551 → 376 kB (Handy), `mensch.glb` 378 → 304 kB.
+- **Prüfung:** Jede Datei vor und nach der Umwandlung mit dem Leser des Spiels verglichen: Bereiche, Lagen, Indizes, Gelenke und Gewichte gleich, Normalen auf 0,004 genau (unter 0,3°).
+  - Menschenfigur, Zweiräder, Züge und Kühe erneut im Spiel geprüft, Bilder geprüft.
+- **Regression** (TAG glbklein): Desktop 2/2 Ziele, 9/9 Wände, 1,3 Bilder/s (Median 750 ms); Handy 2/2, 9/9, 6,2 Bilder/s. 0 Fehler.
+
 ## Livegang 154 (26.12.2026)
 
 - **Stand:** Commit d1d18d4 (Züge aus Blender) auf allen vier Zweigen.

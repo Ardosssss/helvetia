@@ -5,16 +5,18 @@ Masse und Ausrichtung wie MOEB_V in src/moebel.js (Ursprung am Boden, Vorderseit
 Bank: Sitz aus Holzlatten, Lehne aus Latten leicht geneigt, gusseiserne Seitenteile mit Armlehnen. Hydrant: Säule mit Flansch, Kappe, zwei seitliche Abgänge, Sockel.
 Abfalleimer: Pfosten mit rundem Behälter und Deckelring. Briefkasten: Pfosten mit gelbem Kasten, gewölbtem Deckel und Einwurf. Poller mit weissem Rückstrahlband.
 Velobügel als gebogenes Rohr. Robidog: Pfosten, Beutelspender, Behälter.
-Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell.
+Wartehalle mit Glaswänden, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz.
+Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
 import bpy, bmesh, math, os, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
-from bau import B, Netz, statisch_exportieren                                                    # gemeinsame Bauwerkzeuge (bau.py)
+from bau import B, Netz, statisch_exportieren
+from mathutils import Vector                                                    # gemeinsame Bauwerkzeuge (bau.py)
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'moebel.glb')
-HAUPT, ZWEIT, DUNKEL, HELL = range(4)
+HAUPT, ZWEIT, DUNKEL, HELL, GLAS = range(5)
 
 
 def senkrecht(N, x, y0, y1, z, r, m, n=8, zu=(True, True)):
@@ -95,9 +97,139 @@ def robidog(name):
     return N
 
 
+def schraeg(N, c, h, m, kipp):
+    """Quader um die x-Achse gekippt (wie rotation.x im Spiel): Mitte c, halbe Kantenlängen h."""
+    n0 = len(N.bm.verts); N.kiste((0, 0, 0), h, m); N.bm.verts.ensure_lookup_table(); ck, sk = math.cos(kipp), math.sin(kipp)
+    for v in N.bm.verts[n0:]:
+        x, y, z = v.co.x, v.co.z, -v.co.y
+        v.co = B(c[0] + x, c[1] + y * ck - z * sk, c[2] + y * sk + z * ck)
+
+
+def unterstand(name):
+    N = Netz()
+    for x, z in ((-1.55, -.75), (1.55, -.75), (0, -.75), (-1.55, .72), (1.55, .72)): N.kiste((x, 1.2, z), (.035, 1.2, .035), DUNKEL)   # Stützen
+    for x0, x1 in ((-1.515, -.035), (.035, 1.515)):                                              # Rückwand: zwei Glasfelder mit Rahmen
+        N.kiste(((x0 + x1) / 2, 1.2, -.75), ((x1 - x0) / 2, 1.08, .006), GLAS)
+    for s in (-1, 1): N.kiste((s * 1.55, 1.2, -.18), (.006, 1.08, .53), GLAS)                     # Seitenwände, vorn offen
+    for y in (.1, 2.3): N.kiste((0, y, -.75), (1.55, .025, .02), DUNKEL)                          # Rahmen unten und oben
+    for s in (-1, 1):
+        for y in (.1, 2.3): N.kiste((s * 1.55, y, -.03), (.02, .025, .72), DUNKEL)
+    N.kiste((0, 2.42, -.01), (1.65, .055, .82), HAUPT)                                            # Dach
+    N.kiste((0, 2.35, .8), (1.65, .02, .015), DUNKEL)                                             # Dachkante vorn
+    N.kiste((0, .46, -.55), (1.1, .025, .16), ZWEIT)                                              # Sitzbank an der Rückwand
+    for x in (-.9, .9): N.kiste((x, .3, -.65), (.025, .15, .07), DUNKEL)
+    N.kiste((-1.0, 1.45, -.735), (.32, .42, .012), HELL)                                          # Fahrplankasten
+    return N
+
+
+def container(name):
+    N = Netz()
+    N.kiste((0, .04, 0), (.64, .04, .69), DUNKEL)                                                 # Sockel
+    N.kiste((0, .8, 0), (.7, .72, .75), HAUPT)                                                    # Behälter
+    N.kiste((0, 1.56, 0), (.715, .045, .765), DUNKEL)                                             # Deckel
+    for x in (-.34, .34): N.rohr([(x, 1.22, .75, .1), (x, 1.22, .765, .1)], ZWEIT, n=10, quer=(1, 0, 0), zu=(False, True))   # Einwurföffnungen
+    senkrecht(N, 0, 1.6, 1.74, 0, .035, DUNKEL, 6); N.kugel((0, 1.76, 0), (.07, .035, .07), DUNKEL, n=6)   # Kranpilz
+    return N
+
+
+def parkuhr(name):
+    N = Netz()
+    senkrecht(N, 0, 0, 1.03, 0, .04, ZWEIT, 8)                                                    # Pfosten
+    N.kiste((0, 1.24, 0), (.11, .22, .1), HAUPT)                                                  # Gehäuse
+    N.rohr([(-.11, 1.46, 0, .1, .05), (.11, 1.46, 0, .1, .05)], HAUPT, n=8, quer=(0, 1, 0))       # gewölbte Haube
+    N.kiste((0, 1.33, .101), (.075, .05, .005), DUNKEL)                                           # Anzeige
+    N.kiste((0, 1.17, .101), (.06, .05, .005), HELL)                                              # Tasten und Münzeinwurf
+    return N
+
+
+def billett(name):
+    N = Netz()
+    N.kiste((0, .05, -.02), (.36, .05, .2), DUNKEL)                                               # Sockel
+    N.kiste((0, .94, -.03), (.375, .84, .195), HAUPT)                                             # Gehäuse
+    N.kiste((0, 1.3, .175), (.3, .28, .012), ZWEIT)                                               # Bedienfeld
+    N.kiste((0, 1.42, .19), (.16, .12, .006), DUNKEL)                                             # Bildschirm
+    N.kiste((.2, 1.12, .19), (.05, .07, .006), HELL)                                              # Karten und Münzen
+    N.kiste((0, .74, .17), (.2, .08, .006), DUNKEL)                                               # Ausgabe
+    N.kiste((0, 1.81, 0), (.4, .035, .25), HELL)                                                  # Dach
+    return N
+
+
+def automat(name):
+    N = Netz()
+    N.kiste((0, .02, 0), (.43, .02, .38), DUNKEL)                                                 # Füsse
+    N.kiste((0, .945, 0), (.45, .905, .4), HAUPT)                                                 # Gehäuse
+    N.kiste((-.08, 1.12, .402), (.3, .55, .004), HELL)                                            # Fenster
+    for k in range(5): N.kiste((-.08, .7 + k * .21, .407), (.28, .03, .004), ZWEIT)               # Fächer mit Waren
+    N.kiste((.33, 1.2, .403), (.06, .15, .005), DUNKEL)                                           # Bedienung
+    N.kiste((-.08, .3, .403), (.25, .07, .005), DUNKEL)                                           # Ausgabeklappe
+    return N
+
+
+def lade(name):
+    N = Netz()
+    N.kiste((0, .04, 0), (.24, .04, .17), DUNKEL)                                                 # Sockel
+    N.rohr([(0, .08, 0, .21, .14), (0, 1.33, 0, .21, .14), (0, 1.37, 0, .19, .125), (0, 1.39, 0, .15, .1)], HAUPT, n=10, quer=(1, 0, 0), zu=(False, True))   # Säule mit gerundetem Kopf
+    N.rohr([(0, .95, 0, .214, .144), (0, 1.05, 0, .214, .144)], ZWEIT, n=10, quer=(1, 0, 0), zu=(False, False))   # Leuchtband
+    N.kiste((0, 1.2, .135), (.08, .06, .012), HELL)                                               # Anzeige
+    N.kiste((.2, .82, .06), (.035, .07, .035), DUNKEL)                                            # Steckerhalter
+    N.rohr([(.2, .75, .07, .013), (.25, .55, .12, .013), (.24, .32, .14, .013), (.17, .26, .12, .013), (.12, .4, .1, .013)], DUNKEL, n=5)   # Kabel
+    return N
+
+
+def picknick(name):
+    N = Netz()
+    for z in (-.3, -.1, .1, .3): N.kiste((0, .755, z), (.9, .025, .095), HAUPT)                  # Tischlatten
+    for s in (-1, 1):
+        for dz in (-.075, .075): N.kiste((0, .44, s * .75 + dz), (.9, .022, .07), HAUPT)          # Sitzlatten
+    for x in (-.7, .7):
+        N.kiste((x, .71, 0), (.035, .02, .38), ZWEIT)                                             # Querträger unter dem Tisch
+        N.kiste((x, .4, 0), (.035, .02, .85), ZWEIT)                                              # Träger der Bänke
+        for s in (-1, 1): schraeg(N, (x, .37, s * .27), (.035, .39, .035), ZWEIT, -s * .45)        # schräge Beine
+    return N
+
+
+def infotafel(name):
+    N = Netz()
+    for x in (-.6, .6): N.kiste((x, 1.0, 0), (.05, 1.0, .05), HAUPT)                              # Pfosten
+    N.kiste((0, 1.35, .02), (.625, .425, .03), ZWEIT)                                             # Tafel
+    N.kiste((0, 1.35, .052), (.55, .35, .004), HELL)                                              # Plakat
+    for s in (-1, 1): schraeg(N, (0, 2.06, s * .1), (.75, .02, .13), ZWEIT, s * .35)             # Satteldach
+    return N
+
+
+def hochsitz(name):
+    N = Netz()
+    for x in (-.6, .6):
+        N.rohr([(x, 0, -.6, .07), (x, 4.62, -.6, .06)], HAUPT, n=6)                               # hintere Stämme
+        N.rohr([(x, 0, 1.29, .07), (x, 3.42, .68, .06), (x, 4.62, .47, .055)], HAUPT, n=6)       # vordere Stämme, schräg
+    for x in (-.36, .36): N.rohr([(x, 0, 1.08, .03), (x, 3.45, .47, .03)], HAUPT, n=5)            # Leiterholme
+    for k in range(7):
+        y = .45 + k * .45; N.rohr([(-.36, y, 1.0 - k * .08, .022), (.36, y, 1.0 - k * .08, .022)], HAUPT, n=5)   # Sprossen
+    N.kiste((0, 3.4, -.3), (.75, .04, .75), ZWEIT)                                                # Boden der Kanzel
+    for y in (3.55, 3.7, 3.85): N.kiste((0, y, -1.05), (.75, .065, .02), ZWEIT)                   # Bretterwände bis Brusthöhe
+    for y in (3.55, 3.7, 3.85):
+        for s in (-1, 1): N.kiste((s * .75, y, -.3), (.02, .065, .75), ZWEIT)
+    for y in (3.55, 3.7): N.kiste((0, y, .45), (.75, .065, .02), ZWEIT)
+    N.kiste((0, 3.95, .45), (.75, .03, .04), ZWEIT)                                               # Auflage vorn
+    schraeg(N, (0, 4.68, -.3), (.9, .03, .95), DUNKEL, .12)                                       # Pultdach
+    return N
+
+
+def sammelcontainer(name):
+    N = Netz()
+    N.kiste((0, .04, 0), (.7, .04, .56), DUNKEL)                                                  # Füsse
+    N.kiste((0, .68, 0), (.75, .6, .6), HAUPT)                                                    # Behälter
+    N.kiste((0, 1.32, 0), (.775, .04, .625), ZWEIT)                                               # Deckel
+    N.kiste((0, 1.0, .603), (.25, .15, .006), DUNKEL)                                             # Einwurfklappe
+    N.kiste((0, .86, .61), (.08, .015, .012), HELL)                                               # Griff
+    return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
-for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog)):
+for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
+                 ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
+                 ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer)):
     N = fn(name); bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces)); zahl[name] = N.objekt(name)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, list(zahl))                                                           # eine Datei für Desktop und Handy (kleine Netze)

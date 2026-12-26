@@ -49,7 +49,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Helikopter mit Hauptrotor (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster: `pipeline/blender/heli.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/heli.glb`, `modelle/heli_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Verkehrsflugzeug (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Muster, keine Bemalung einer Gesellschaft: `pipeline/blender/flugzeug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/flugzeug.glb`, `modelle/flugzeug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
 | Gondel, Sessel, Pendelbahnkabine (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/seilbahn.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/seilbahn.glb`, `modelle/seilbahn_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
-| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
+| Sitzbank, Hydrant, Abfalleimer, Briefkasten, Poller, Velobügel, Robidog, Wartehalle, Sammelcontainer, Parkuhr, Billett-, Verkaufs- und Ladeautomat, Picknicktisch, Infotafel, Hochsitz (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/moebel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/moebel.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse, Lage und Farben wie bisher. |
 
 Es gibt keine kostenpflichtige API, keine Anmeldung und kein Umgehen von Sperren. Bei jedem Lauf gilt:
 
@@ -1245,6 +1245,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Weitere Strassenmöbel aus Blender (26.12.2026)
+
+- **Was:** Zehn weitere Vorlagen der Strassenmöblierung sind jetzt in Blender gebaut (`pipeline/blender/moebel.py`, eigene Arbeit, Formen genähert, keine bestimmte Bauart). Lage, Drehung, Masse und Farben wie bisher.
+  - Wartehalle: Stützen, Rückwand aus zwei Glasfeldern, Seitenwände vorn offen, Rahmen, Dach mit Kante, Sitzbank an der Rückwand, Fahrplankasten. Glas als eigener Bereich (deckend, Farbe wie bisher).
+  - Sammelcontainer (sechs Farben wie bisher): Sockel, Deckel, zwei runde Einwürfe, Kranpilz. Zweiter Container (dunkel): Einwurfklappe und Griff.
+  - Parkuhr auf rundem Pfosten mit gewölbter Haube und Anzeige. Billettautomat mit Sockel, Bedienfeld, Bildschirm, Ausgabe und Dach. Verkaufsautomat mit Fenster und Warenfächern. Ladesäule mit gerundetem Kopf, Leuchtband, Anzeige und Kabel.
+  - Picknicktisch aus Latten mit schrägen Beinen und Querträgern. Infotafel mit Satteldach. Hochsitz aus Rundholz: Leiter mit Holmen und Sprossen, Kanzel mit Bretterwänden bis Brusthöhe, Pultdach.
+- **Netz:** Wartehalle 252 Dreiecke (bisher 84), Sammelcontainer 148 (36), Parkuhr 92 (36), Billettautomat 84 (48), Verkaufsautomat 120 (36), Ladesäule 170 (48), Picknicktisch 192 (84), Infotafel 72 (60), Hochsitz 416 (204), dunkler Container 60 (36). `modelle/moebel.glb` jetzt 114 kB für Desktop und Handy.
+- **Prüfung:** Alle zehn Vorlagen in einer Reihe in Beromünster, im Überblick und nah. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG moebel2blender): Desktop 2/2 Ziele, 9/9 Wände, 1,2 Bilder/s (Median 817 ms); Handy 2/2, 9/9, 6,2 Bilder/s. 0 Fehler.
 
 ## Livegang 162 (26.12.2026)
 

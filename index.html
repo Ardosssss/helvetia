@@ -3045,9 +3045,13 @@ function moebBlender() {                                  // Strassenmöbel aus 
   const flach = (n, F) => { const g = tierGeo(M, n, F); if (!g) return null; const I = g.index, A = g.attributes, k = I.count, P = new Float32Array(k * 3), N = new Float32Array(k * 3), C = new Float32Array(k * 3);   // ohne Index, Normalen als Gleitkomma wie MOEB_V
     for (let i = 0; i < k; i++) { const j = I.getX(i); v.fromBufferAttribute(A.position, j).toArray(P, i * 3); v.fromBufferAttribute(A.normal, j).toArray(N, i * 3); v.fromBufferAttribute(A.color, j).toArray(C, i * 3); } return [P, N, C]; };
   const T = { bank: [holz, holz, dunkel, hell], bank0: [holz, holz, dunkel, hell], abfall: ['#4e5a52', grau, '#2f3336', hell], post: ['#f0c000', grau, '#222222', '#f2f2ee'], poller: ['#5a5e62', grau, '#2f3336', '#e8e8e4'],
-    velobuegel: ['#8e9398', '#8e9398', dunkel, hell], robidog: ['#2f6b3a', '#2f6b3a', '#1f2a22', '#f2f2ee'] };
+    velobuegel: ['#8e9398', '#8e9398', dunkel, hell], robidog: ['#2f6b3a', '#2f6b3a', '#1f2a22', '#f2f2ee'],
+    unterstand: [grau, '#5c6064', dunkel, '#f2f2ee', '#a9bcc6'], parkuhr: ['#7d8287', '#5c6064', '#1d1f21', '#d9dbdc'], billett: ['#d7d9db', '#2f4f7a', '#1d1f21', '#8e9398'],   // Wartehalle: Glas als fünfter Bereich
+    automat: ['#b8352b', '#d9a326', '#1d1f21', '#e8e6e0'], lade: ['#ececea', '#3f9a4e', '#2b2d2f', '#1d1f21'], picknick: [holz, dunkel, dunkel, hell],
+    infotafel: ['#6d5c49', '#5c4a36', dunkel, '#e6e2d6'], hochsitz: ['#6d5c49', '#7d6446', '#5c4a36', '#8a7556'], sammelcontainer: ['#3a3e42', '#2b2d2f', '#5c6064', '#9a9ea2'] };
   for (const k in T) { const w = flach(k, T[k]); if (w) MOEB_V[k] = w; }
-  ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; }); }
+  ['#b5302a', '#e0b81e', '#3f7d3a', '#2f5fa8', '#9a9ea2'].forEach((f, i) => { const w = flach('hydrant', [f, f, '#7a7d80', hell]); if (w) MOEB_V['hydrant' + i] = w; });
+  ['#2f7d3a', '#6b4a2b', '#e6e6e0', '#8e9398', '#3c6fa8', '#c9a227'].forEach((f, i) => { const w = flach('container', [f, '#222222', '#5c6064', hell]); if (w) MOEB_V['container' + i] = w; }); }   // Sammelcontainer in sechs Farben wie bisher
 const MOEB_V = (() => { const V = {}, mk = (k, parts) => { const g = merge(parts); V[k] = [g.attributes.position.array, g.attributes.normal.array, g.attributes.color.array]; };   // Vorlagen, Vorderseite +z
   const grau = '#8e9398', dunkel = '#4a4d50', holz = '#8b6a46';
   mk('mast', [MC(.07, 1, 0, .5, 0, grau), MC(.1, .08, 0, .04, 0, '#7d8287')]);                                                             // Lampenmast, Höhe 1 (skaliert)
@@ -4004,7 +4008,7 @@ function objVisible(px, pz) { for (const R of regions.values()) if (R.state === 
    Detailstufen nach Abstand: fein (4000 Dreiecke, mit Gesicht) bis 15 m, grob (1900) bis 45 m, fern (600, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
-const MODELL_V = '7201ea9117';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
+const MODELL_V = 'c391ddb2b2';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
 const MENSCH_STUFEN = [15, 45];
 const MENSCH = { V: null, K: null, alle: [], mat: new THREE.MeshLambertMaterial({ vertexColors: true }), tiefe: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), kugel: new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4) };   // Kugel für die Sichtprüfung: deckt jede Haltung (auch liegend und mit erhobenen Armen)
 function glbLesen(buf) {                                // glb (glTF 2.0, binär): JSON- und BIN-Block, Zugriff auf eng gepackte Accessoren

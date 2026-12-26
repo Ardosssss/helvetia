@@ -1246,6 +1246,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Traufstreifen vor den Fassaden (26.12.2026)
+
+- **Befund:** Im Orthofoto liegt das Dach samt Vorsprung an der wahren Stelle, der Boden unter der Traufe ist nicht zu sehen. Im Spiel steht die Wand auf dem gemessenen Grundriss, davor lag am Boden ein dunkler Streifen Dach (am Hotel Hirschen fast 2 m breit).
+- **Lösung:** `pipeline/schatten.py` (versatz): Pixel, die in der Punktwolke Gebäude sind, aber ausserhalb der Spielwände liegen (gemessene Grundrisse aus `ort/beromuenster.json`, höchstens 3 m davor), holen ihre Farbe vom über die Dachkante gespiegelten Boden (wie `orthofoto.py` für verdeckten Boden); die Schattenzone kommt vom Quellpixel. Der Versatz steht in Grün und Blau der Maske (Bildpixel + 128), der Bodenshader verschiebt die Bildkoordinate. Betroffen 2,7 bis 5,8 % der Fokusbilder. Häuser ohne gemessenen Grundriss bleiben wie bisher.
+- **Masken:** jetzt `ort/schatten/<name>.webp` (verlustfrei, 150 bis 300 kB) statt PNG.
+- **Prüfung:** Prüfwände Hirschenplatz, Gärbigass, Fläcke, Badgass, Stift, Bahnhofstrasse auf Augenhöhe, Hirschenplatz von oben, Vorschau im Bild (Dachkante endet an der Wand, keine Doppelungen an der Fläcke). Bilder geprüft. 0 Fehler.
+- **Regression** (TAG traufe): Desktop 2/2 Ziele, 9/9 Wände, 1,9 Bilder/s (Median 533 ms), Wiederholung (TAG traufe2) 2/2, 9/9, 2,6 Bilder/s (Median 350 ms; der erste Desktop-Lauf nach einem neuen Stand war schon bei bodenschatten langsamer); Handy 2/2, 9/9, 10,1 Bilder/s. 0 Fehler.
+
 ## Livegang 181 (26.12.2026)
 
 - **Stand:** Commit 74bb8e3 (Boden mit dem 10-cm-Luftbild, eingebrannte Schlagschatten aufgehellt) auf allen vier Zweigen.

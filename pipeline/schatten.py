@@ -18,7 +18,10 @@ Verfahren je Fokusbild (Orthofoto z/f_<name>_o.jpg, 420 m):
   4. Aufhellung je Farbkanal (linear): Verhältnis hell zu dunkel beidseits der Schattenkante, Median über
      8-m-Felder. Schatten sind nur vom Himmel beleuchtet und darum bläulich; Blau wird weniger angehoben.
      Das Gewicht wird so begrenzt, dass nichts heller wird als 95 % des Lichts neben den Schatten.
-Ausgabe: ort/schatten/<name>.png (Zone: Kern 255, Saum 128; 2048 px), ort/schatten.json {bilder: {name: {gain, schwellen, az, h, ...}}}.
+  5. Traufe: Pixel, die in der Punktwolke Gebäude sind, aber ausserhalb der Spielwände (gemessene Grundrisse) liegen, holen ihre Farbe vom
+     über die Dachkante gespiegelten Boden (versatz()).
+Ausgabe: ort/schatten/<name>.webp (verlustfrei, 2048 px; Rot: Zone, Kern 255, Saum 128; Grün/Blau: Versatz in Pixeln + 128),
+ort/schatten.json {bilder: {name: {gain, schwellen, az, h, ...}}}.
 Schwellen (lineare Leuchtdichte): Saum voll darunter, Kern voll darunter, Licht (Gewicht 0), Obergrenze nach dem Aufhellen.
 Das Spiel (withDetail in src/a_core.js) legt das Fokusbild über die 800-m-Bodenkachel, rechnet das Gewicht je Pixel (gewicht() hier)
 und multipliziert mit mix(1, gain, Gewicht).
@@ -131,6 +134,33 @@ def gewicht(Z, I, gain, sY):
     return np.minimum(w, np.clip((sY[3] / np.maximum(Y, 1e-4) - 1) / max(gm - 1, 1e-3), 0, 1))
 
 
+def grundrisse(fo):
+    """Wände der Spielhäuser (gemessene Grundrisse aus ort/beromuenster.json) als Raster wie das Bild"""
+    d = json.load(open(os.path.join(ROOT, 'ort', 'beromuenster.json'))); g = (fo['x1'] - fo['x0']) / N; M = np.zeros((N, N), np.uint8)
+    for k, L in d['haeuser'].items():
+        ix, iz = map(int, k.split('_'))
+        for h in L:
+            if len(h) < 16 or not h[15]: continue
+            for ring in h[15]:
+                P = np.array(ring, float).reshape(-1, 3); x = (h[1] + P[:, 0]) / 10 + ix * 8000; z = (h[2] + P[:, 2]) / 10 + iz * 8000
+                if x.max() < fo['x0'] or x.min() > fo['x1'] or z.max() < fo['z0'] or z.min() > fo['z1']: continue
+                cv2.fillPoly(M, [np.stack([(x - fo['x0']) / g, (z - fo['z0']) / g], 1).round().astype(np.int32)], 1)
+    return M.astype(bool)
+
+
+def versatz(Hg, Z, g, fo, breit=3.0):
+    """Traufe: Im Orthofoto liegt das Dach samt Vorsprung an der wahren Stelle, der Boden darunter ist nicht zu sehen. Im Spiel steht die
+    Wand auf dem gemessenen Grundriss, davor lag ein Streifen Dach auf dem Boden. Pixel, die in der Punktwolke Gebäude sind, aber ausserhalb
+    der Spielwände liegen (höchstens breit m davor), holen ihre Farbe vom über die Dachkante gespiegelten Boden (wie orthofoto.py für
+    verdeckten Boden). Versatz in Bildpixeln (Spalte, Zeile), Zone vom Quellpixel."""
+    geb = ndimage.binary_opening(Hg >= .5, iterations=1); W = grundrisse(fo)
+    dw = ndimage.distance_transform_edt(~W) * g; r = geb & ~W & (dw <= breit)
+    d, (iy, ix) = ndimage.distance_transform_edt(geb, return_indices=True); r &= d * g <= breit
+    yy, xx = np.mgrid[:N, :N]; sy = np.clip(2 * iy - yy + np.sign(iy - yy), 0, N - 1); sx = np.clip(2 * ix - xx + np.sign(ix - xx), 0, N - 1)
+    dx = np.where(r, sx - xx, 0).clip(-120, 120); dz = np.where(r, sy - yy, 0).clip(-120, 120)
+    return dx, dz, np.where(r, Z[sy, sx], Z), float(r.mean())
+
+
 def main():
     L = json.load(open(os.path.join(ROOT, 'ort', 'fokus.json'))); namen = sys.argv[1:] or [b['name'] for b in L['bilder'] if b.get('art') != 'gemeinde']
     jf = os.path.join(ROOT, 'ort', 'schatten.json'); J = json.load(open(jf)) if os.path.exists(jf) else {'v': 1, 'bilder': {}}
@@ -141,7 +171,10 @@ def main():
         t0 = time.time(); I = bild(fo); H, Hg, g = hoehe(fo); Lum = I @ np.array([.3, .59, .11], np.float32)
         az, el, r = sonne(H, Lum, g)
         Z, gain, sY, info = maske(H, Hg, I, g, az, el)
-        Image.fromarray((Z * 255 + .5).astype(np.uint8)).save(os.path.join(AUS, fo['name'] + '.png'), optimize=True)   # drei Stufen, weich durch den Texturfilter
+        dx, dz, Z, info['traufe'] = versatz(Hg, Z, g, fo)
+        Image.fromarray(np.stack([(Z * 255 + .5).astype(np.uint8), (128 + dx).astype(np.uint8), (128 + dz).astype(np.uint8)], 2)).save(
+            os.path.join(AUS, fo['name'] + '.webp'), lossless=True, method=6)          # Zone in drei Stufen (weich durch den Texturfilter), Versatz in Pixeln
+        if os.path.exists(os.path.join(AUS, fo['name'] + '.png')): os.remove(os.path.join(AUS, fo['name'] + '.png'))
         J['bilder'][fo['name']] = dict(gain=[round(float(v), 3) for v in gain], schwellen=sY, az=az, h=el, korrelation=round(r, 3), **info)
         print(fo['name'], J['bilder'][fo['name']], f'{time.time() - t0:.0f} s', flush=True)
         json.dump(J, open(jf, 'w'), ensure_ascii=False, indent=1)

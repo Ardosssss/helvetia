@@ -4,11 +4,11 @@ const PHOTO = new THREE.Color(.74, .74, .74);
 const IMGS = []; let nightMats = [], imgLoading = 0, camX = 0, camZ = 0;
 function addImg(x0, z0, x1, z1, url, maxL, pr, amp) { const im = { x0, z0, x1, z1, url, maxL, pr, amp, state: 'none', tex: null, mat: null, el: null, roofMat: null, t: 0 }; IMGS.push(im); return im; }
 function imgReady(im, el, P) { im.el = P ? P.mini : el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(P ? P.px : el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } if (P && P.px) P.px.close(); im.tex = P ? bmTexture(P.tex) : imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); if (im.schatten) schattenAn(im); if (im.ovl || im.hoch) ovlUpd(); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
-// Schattenmaske eines Fokusbilds (pipeline/schatten.py): Handy 1024 px, sonst 2048 px, einkanalig, Zeile 0 = Süden wie das gespiegelte Luftbild
+// Schattenmaske eines Fokusbilds (pipeline/schatten.py): Handy 1024 px, sonst 2048 px, Rot Zone, Grün/Blau Versatz, Zeile 0 = Süden wie das gespiegelte Luftbild
 function schattenAn(im) { if (im.sTex || im.sLaden) return; im.sLaden = true;
   loadImage(im.schatten.url).then(el => { const S = coarse ? 1024 : 2048, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, S, S);
-    const p = g.getImageData(0, 0, S, S).data, a = new Uint8Array(S * S); for (let y = 0; y < S; y++) { const o = (S - 1 - y) * S, q = y * S * 4; for (let x = 0; x < S; x++) a[o + x] = p[q + x * 4]; }
-    const t = new THREE.DataTexture(a, S, S, renderer.capabilities.isWebGL2 ? THREE.RedFormat : THREE.LuminanceFormat); t.unpackAlignment = 1; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+    const p = g.getImageData(0, 0, S, S).data, a = new Uint8Array(S * S * 4); for (let y = 0; y < S; y++) a.set(p.subarray(y * S * 4, (y + 1) * S * 4), (S - 1 - y) * S * 4);
+    const t = new THREE.DataTexture(a, S, S); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
     im.sTex = t; ovlUpd(); }).catch(() => {}).then(() => { im.sLaden = false; }); }
 // Überlagerung: je 800-m-Kachel (Stufe 4, nicht Fokus) die zwei der Kamera nächsten geladenen Fokusbilder, die sie schneiden. Nach jedem Laden und Freigeben neu,
 // damit kein Material auf eine freigegebene Textur zeigt. Schattenmaske erst, wenn sie geladen ist.

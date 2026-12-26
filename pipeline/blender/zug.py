@@ -1,4 +1,4 @@
-"""Züge für Helvetia: Regionalzug (Steuer- und Mittelwagen), Doppelstockzug, Schmalspurzug, Lok und Tram -> ../../modelle/zug.glb (Desktop) und zug_grob.glb (Handy).
+"""Züge für Helvetia: Regionalzug (Steuer- und Mittelwagen), Doppelstockzug, Schmalspurzug, Lok, Tram und Güterwagen -> ../../modelle/zug.glb (Desktop) und zug_grob.glb (Handy).
 Eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Bauart.
 
 Masse wie ZUG_O in src/zuege.js (Länge, Breite, Boden, Dachansatz, Fensterbänder, Türen, Drehgestelle, Führerstand), damit Lampen, Kollision und Bahnsteige passen.
@@ -7,6 +7,8 @@ Führerstand: Stirn nach hinten geneigt (unten senkrecht, dann Frontscheibe, dan
 Drehgestelle mit Rahmen, Rädern und Achslagern; Unterflurkästen; Faltenbalg an den Wagenenden ohne Führerstand; Einholm-Stromabnehmer mit Isolatoren; Puffer an der Lok.
 Je Typ zwei Netze: '<typ>' (Kasten mit Bereichen) und '<typ>_glas' (Scheiben vor dem Fensterband und in den Türen, bei der Lok Lüftergitter), dazu '<typ>_grob' und '<typ>_glas_grob'.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Typ: 0 Kasten, 1 Stirn, 2 Fensterband, 3 Türen, 4 Dach, 5 Unterbau, 6 Drehgestell, 7 Frontscheibe, 8 Faltenbalg, 9 Sockel, 10 Metall (Räder, Stromabnehmer).
+Güterwagen (contA, contB, kessel, schiebe): Containertragwagen mit zwei bzw. drei Containern (Sicken, Eckpfosten, Türverschlüsse), Kesselwagen mit gewölbten Böden, Dom, Laufsteg und Leitern,
+  Schiebewandwagen mit Wandstössen und Laufschienen, alle mit Untergestell, Drehgestellen und Puffern. Eigene Bereiche: 0-3 je Art, 4 Dach, 5 Unterbau, 6 Drehgestell, 8 Puffer, 10 Metall.
 Aufruf: python3 zug.py (Python mit dem Modul bpy) oder blender -b -P zug.py
 """
 import bpy, bmesh, math, os, sys
@@ -180,11 +182,73 @@ def wagen(name, T, fein, sfx):
     return zahl, zg
 
 
+GUETER = {'contA': 19.7, 'contB': 19.7, 'kessel': 16.2, 'schiebe': 23}                          # Längen wie zugGueterwagen in src/zuege.js
+# Bereiche der Güterwagen (eigene Farbtabelle je Art im Spiel): 0-3 je Art (Rahmen bzw. Kasten, Behälter), 4 Dach, 5 Unterbau, 6 Drehgestell, 8 Puffer, 10 Metall
+G0, G1, G2, G3 = range(4)
+
+
+def puffer(N, L, fein):
+    """Puffer und Pufferbohle an beiden Enden."""
+    for e in (-1, 1):
+        N.kiste((0, 1.05, e * (L / 2 - .08)), (1.35, .18, .08), UNTER)
+        for sx in (-1, 1):
+            N.rohr([(sx * .88, 1.05, e * (L / 2 - .02), .1), (sx * .88, 1.05, e * (L / 2 + .3), .1)], BALG, n=8 if fein else 5, quer=(1, 0, 0))
+            N.rohr([(sx * .88, 1.05, e * (L / 2 + .3), .19), (sx * .88, 1.05, e * (L / 2 + .36), .19)], METALL, n=10 if fein else 6, quer=(1, 0, 0))
+
+
+def container(N, z0, z1, m, fein):
+    """Container mit Sicken an den Seiten, Eckpfosten und Türverschlüssen an einer Stirn."""
+    zc, hz = (z0 + z1) / 2, (z1 - z0) / 2
+    N.kiste((0, 2.565, zc), (1.22, 1.295, hz), m)
+    sp = .45 if fein else 1.1
+    z = z0 + .25
+    while z < z1 - .2:
+        for s in (-1, 1): N.kiste((s * 1.232, 2.565, z), (.012, 1.2, .055), m)                  # Sicken
+        z += sp
+    for sx in (-1, 1):
+        for sz in (-1, 1): N.kiste((sx * 1.2, 2.565, zc + sz * (hz - .05)), (.05, 1.3, .06), m)   # Eckpfosten
+    for x in (-.6, -.25, .25, .6): N.rohr([(x, 1.35, z1 + .015, .015), (x, 3.78, z1 + .015, .015)], METALL, n=4)   # Türverschlüsse
+
+
+def gueterwagen(name, art, fein):
+    L = GUETER[art]; b = L * .36; N = Netz(); T = dict(spur=1.435, y0=1.0)
+    for s in (-1, 1): drehgestell(N, T, s * b, fein)
+    puffer(N, L, fein)
+    if art in ('contA', 'contB'):
+        N.kiste((0, 1.1, 0), (1.4, .15, L / 2), G0); N.kiste((0, .79, 0), (1.15, .16, L / 2 - 2.4), G0)   # Untergestell mit Mittellangträger
+        for z in range(-8, 9, 2): N.kiste((0, .86, z), (1.3, .08, .06), G0)                      # Querträger
+        if art == 'contA': container(N, -9.4, 2.79, G1, fein); container(N, 3.05, 9.11, G2, fein)
+        else: container(N, -9.4, -3.34, G1, fein); container(N, -3.08, 2.98, G2, fein); container(N, 3.24, 9.3, G3, fein)
+    elif art == 'kessel':
+        N.kiste((0, 1.1, 0), (1.4, .15, L / 2), G0); N.kiste((0, .8, 0), (1.1, .15, L / 2 - 2.4), G0)
+        n = 24 if fein else 12
+        N.rohr([(0, 2.72, -6.3, 1.4), (0, 2.72, 6.3, 1.4)], G1, n=n, zu=(False, False))          # Kessel
+        for e in (-1, 1): N.kugel((0, 2.72, e * 6.3), (1.4, 1.4, .5), G1, n=n)                    # gewölbte Böden
+        N.rohr([(0, 3.95, 0, .42), (0, 4.32, 0, .42)], G2, n=12 if fein else 8)                   # Dom
+        N.kiste((0, 4.14, 0), (.35, .02, 6.2), G3)                                                # Laufsteg
+        for z in (-4.5, 0, 4.5):
+            N.kiste((0, 1.55, z), (1.2, .3, .25), G0)                                             # Sättel
+        for s in (-1, 1):
+            for dz in (-.25, .25): N.rohr([(s * 1.45, 1.3, dz, .018), (s * 1.0, 3.9, dz, .018)], METALL, n=4)   # Leiter
+    else:                                                                                        # Schiebewandwagen
+        TS = dict(W=2.84, L=L - .7, y0=1.25, y1=3.76, dh=.26, baender=[], tueren=[], tb=1.0)
+        kasten(N, TS, fein, -(L - .7) / 2, (L - .7) / 2)
+        N.kiste((0, 1.1, 0), (1.42, .15, L / 2), UNTER); N.kiste((0, .8, 0), (1.1, .15, L / 2 - 2.6), UNTER)
+        for z in [-L / 2 + .5 + k * (L - 1) / 8 for k in range(9)]:
+            for s in (-1, 1): N.kiste((s * 1.432, 2.62, z), (.012, 1.36, .07), BAND)               # Wandstösse der Schiebewände
+        for s in (-1, 1):
+            for y in (1.32, 3.9): N.kiste((s * 1.44, y, 0), (.02, .04, L / 2 - .4), BAND)          # Laufschienen unten und oben
+    bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
+    return N.objekt(name)
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for typ, T in TYP.items():
     for fein, sfx in ((True, ''), (False, '_grob')):
         zahl[typ + sfx], zahl[typ + '_glas' + sfx] = wagen(typ + sfx, T, fein, sfx)
+for art in GUETER:
+    for fein, sfx in ((True, ''), (False, '_grob')): zahl[art + sfx] = gueterwagen(art + sfx, art, fein)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 statisch_exportieren(ZIEL, [n for n in zahl if '_grob' not in n]); statisch_exportieren(ZIEL.replace('.glb', '_grob.glb'), [n for n in zahl if '_grob' in n])   # Desktop und Handy getrennt
 print('Dreiecke:', zahl, '| Dateien', os.path.getsize(ZIEL), 'und', os.path.getsize(ZIEL.replace('.glb', '_grob.glb')), 'Bytes')

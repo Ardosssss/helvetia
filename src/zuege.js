@@ -140,7 +140,12 @@ function zugPersonenwagen(o) { const K = zugBauer(), G = zugBauer(), W = o.W, L 
   for (const zp of o.pant || []) zugStromabnehmer(K, o.y1 + o.dh, zp, o.fd);
   if (o.sockel) for (const s of [-1, 1]) K.kiste(s > 0 ? h : -h - .008, s > 0 ? h + .008 : -h, o.y0, o.sockel[0], zA, zB, o.sockel[1]);   // farbiger Sockel (Tram)
   return { k: K.geo(), g: G.geo(), L, b: o.b, kab, W, hoch: o.y1 + o.dh, lu: o.y0 + .42, lo: [(yS + yT) / 2, .94] }; }
-function zugGueterwagen(art) { const K = zugBauer(), L = { contA: 19.7, contB: 19.7, kessel: 16.2, schiebe: 23 }[art], b = L * .36, R = '#3a3c3e';
+function zugGueterBlender(art) {                          // Güterwagen aus Blender (modelle/zug.glb, pipeline/blender/zug.py): Farben wie bisher, 0-3 je Art, 4 Dach, 5 Unterbau, 6 Drehgestell, 8 Puffer, 10 Metall
+  const M = KUH.Zug; if (!M || !(M[art] || M[art + '_grob'])) return null; const R = '#3a3c3e', L = { contA: 19.7, contB: 19.7, kessel: 16.2, schiebe: 23 }[art];
+  const P = { contA: [R, '#9a3c30', '#2e5e8e', R], contB: [R, '#d5d1c3', '#3d6a4a', '#85898c'], kessel: [R, '#cfd1d2', '#b9bbbc', '#8e9194'], schiebe: ['#a6aaad', R, '#6c7175', R] }[art];
+  const k = tierGeo(M, art, [...P, '#9a9ea1', R, ZUG_DREH, R, '#2a2b2d', R, '#4b4f53']); if (!k) return null;
+  return { k, g: null, L, b: L * .36, kab: [], lu: 1.05, lo: null, W: 2.85, hoch: art === 'kessel' ? 4.32 : art === 'schiebe' ? 4.28 : 3.86 }; }
+function zugGueterwagen(art) { const B = zugGueterBlender(art); if (B) return B; const K = zugBauer(), L = { contA: 19.7, contB: 19.7, kessel: 16.2, schiebe: 23 }[art], b = L * .36, R = '#3a3c3e';
   if (art !== 'schiebe') { K.kiste(-1.4, 1.4, .95, 1.25, -L / 2, L / 2, R); K.kiste(-1.2, 1.2, .62, .95, -L / 2 + 2.4, L / 2 - 2.4, ZUG_UNTER); }
   zugDrehgestelle(K, L, b);
   for (const e of [-1, 1]) for (const s of [-1, 1]) K.kiste(s * .88 - .17, s * .88 + .17, .88, 1.2, e > 0 ? L / 2 : -L / 2 - .45, e > 0 ? L / 2 + .45 : -L / 2, '#2a2b2d');   // Puffer

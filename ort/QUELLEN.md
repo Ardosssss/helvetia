@@ -1242,6 +1242,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 158 (26.12.2026)
+
+- **Stand:** Commit 05d176a (Segel- und Motorboote aus Blender) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Bei Zürich-Enge ein Segel- und ein Motorboot in Fahrt mit den Blender-Modellen (308 bzw. 264 Dreiecke), dazu zwei Motorboote und ein Hafen-Segelboot fest abgesetzt. Bilder geprüft.
+  - Im ersten Lauf fuhr innert 60 s kein Boot vorbei. Im zweiten Lauf waren zwei Boote da, die festen Boote stehen auf einer gesuchten Wasserstelle.
+  - 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Segel- und Motorboote aus Blender (26.12.2026)
 
 - **Was:** Die Segel- und Motorboote auf den Seen und in den Häfen sind jetzt in Blender gebaut (`pipeline/blender/schiff.py`, eigene Arbeit, Formen genähert, kein bestimmtes Boot). Masse und Farben wie bisher (8,5 × 2,7 m bzw. 6,5 × 2,4 m).

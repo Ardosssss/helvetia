@@ -14,6 +14,7 @@ Bahnsignale (Masse wie bahnSigV in src/bahn.js): Hauptsignal mit Bühne und Leit
 Fahrleitungsmast: H-Profil der Höhe 1 (im Spiel auf die Masthöhe gestreckt), Ausleger der Länge 1 entlang +z (im Spiel auf den Abstand bis zur Gleismitte gestreckt) mit Tragrohr, Strebe und Isolatoren.
 Dorfbrunnen (objekte.js, klassische Form): Steintrog 3 × 1,3 × 0,8 m mit Sockel und Kranz (im Spiel auf Länge und Breite gestreckt), Brunnenstock aus Fuss, Schaft der Höhe 1 (auf die Stockhöhe gestreckt) und Kapitell.
 Achteck- und Rundbrunnen: Trog als Drehkörper (Radius 1,7 bzw. 1,2 m, im Spiel auf den Radius gestreckt), Säule aus Fuss, Schaft der Höhe 1 und Kapitell.
+Schalenbrunnen (Schale Radius 1,2 m auf Sockel) und Trinkbrunnen (Säule mit Becken), beide als Drehkörper.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie je Möbel: 0 Hauptfarbe, 1 zweite Farbe, 2 dunkel, 3 hell, 4 Glas, 5 Holz, 6 Fallschutz, 7 Sand, 8 dunkles Holz.
 Aufruf: python3 moebel.py (Python mit dem Modul bpy) oder blender -b -P moebel.py
 """
@@ -590,9 +591,21 @@ def saeulenkapitell(name):
     N = Netz(); drehen(N, [(0, 0), (.24, 0), (.27, .04), (.34, .1), (.36, .12), (.36, .16), (0, .16)], 8, HAUPT); return N
 
 
+def schale(name):
+    N = Netz(); drehen(N, [(0, .55), (.66, .55), (1.12, .85), (1.2, 1.01), (1.24, 1.01), (1.24, 1.09), (1.06, 1.09), (1.06, .85), (0, .85)], 18, HAUPT); return N
+
+
+def schalensockel(name):
+    N = Netz(); drehen(N, [(0, 0), (.4, 0), (.4, .06), (.33, .1), (.27, .45), (.32, .5), (.32, .56), (0, .56)], 12, HAUPT); return N
+
+
+def trinkbrunnen(name):
+    N = Netz(); drehen(N, [(0, 0), (.2, 0), (.2, .06), (.16, .08), (.13, .82), (.15, .84), (.24, .9), (.25, .96), (.2, .96), (.17, .92), (0, .92)], 10, HAUPT); return N
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
-DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell'}
+DREHKOERPER = {'brunnen8', 'brunnenrund', 'saeulenfuss', 'saeulenkapitell', 'schale', 'schalensockel', 'trinkbrunnen'}
 for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, False)), ('hydrant', hydrant), ('abfall', abfall), ('post', post), ('poller', poller), ('velobuegel', velobuegel), ('robidog', robidog),
                  ('unterstand', unterstand), ('container', container), ('parkuhr', parkuhr), ('billett', billett), ('automat', automat), ('lade', lade),
                  ('picknick', picknick), ('infotafel', infotafel), ('hochsitz', hochsitz), ('sammelcontainer', sammelcontainer),
@@ -603,7 +616,8 @@ for name, fn in (('bank', lambda n: bank(n, True)), ('bank0', lambda n: bank(n, 
                  ('haupt', haupt), ('vor', vor), ('zwerg', zwerg), ('prellbock', prellbock),
                  ('fl_mast', fl_mast), ('fl_ausleger', fl_ausleger), ('brunnentrog', brunnentrog),
                  ('brunnenfuss', brunnenfuss), ('brunnenschaft', brunnenschaft), ('brunnenkapitell', brunnenkapitell),
-                 ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell)):
+                 ('brunnen8', brunnen8), ('brunnenrund', brunnenrund), ('saeulenfuss', saeulenfuss), ('saeulenschaft', saeulenschaft), ('saeulenkapitell', saeulenkapitell),
+                 ('schale', schale), ('schalensockel', schalensockel), ('trinkbrunnen', trinkbrunnen)):
     N = fn(name)
     if name not in DREHKOERPER: bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))     # Drehkörper: Richtung aus dem Profil (offene Abschnitte)
     zahl[name] = N.objekt(name)

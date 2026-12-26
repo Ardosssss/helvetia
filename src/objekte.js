@@ -37,7 +37,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
   let hoehe = 1, fuss = 0, box = null, kreis = 0, strahl = 0;  // Höhe (für Kollision); strahl: Höhe eines Wasserstrahls (eigenes, durchscheinendes Netz); Grundfläche: fuss = halbe Seite eines Quadrats, box = [u0, u1, v0, v1], kreis = Radius (Achteck); 0 = keine Kollision
   if (t === 'brunnen') {
     const form = brunnenForm(o), c2 = objHex(o.c2), holz = objMaterial(o) === 'wood' || objMaterial(o) === 'holz';
-    if (form === 'trinkbrunnen') { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
+    if (form === 'trinkbrunnen') { const TB = objBlender('trinkbrunnen', stein, M(0, 0, 0)); if (TB) T.push(TB); else { Cy(.13, .16, .95, 8, 0, .475, 0, stein); Cy(.24, .14, .12, 8, 0, .9, 0, stein); } Cy(.02, .02, .18, 6, .12, .82, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }   // Säule mit Becken aus Blender
     else if (form === 'stein_block') { const L = +o.l || 1.1, W = +o.b || .8; B(L, .7, W, 0, .35, 0, stein); B(.3, 1.25, .3, -L / 2 + .15, .62, 0, stein); B(L - .3, .03, W - .2, .12, .66, 0, OBJ_WASSER); Cy(.025, .025, .3, 6, -L / 2 + .42, .95, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1.25; fuss = Math.max(L, W) / 2; }
     else if (form === 'fontaene') {                  // rundes Becken, darin ein Wasserstrahl (objFontaene); Strahlhöhe nach OSM height (höchstens 12 m), sonst 2.5 m genähert. Im See: nur der Strahl
       const R = (+o.b || 3) / 2, hb = .5, hj = clamp(h || 2.5, .5, 12);
@@ -46,9 +46,9 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
     else if (form === 'trog_achteck' || form === 'trog_rund' || form === 'schale') {
       const rund = form !== 'trog_achteck', seg = rund ? 18 : 8, R = (+o.b || (rund ? 2.4 : 3.4)) / 2, hb = form === 'schale' ? .5 : .78, y0 = form === 'schale' ? .55 : 0,
         c3 = objHex(o.c3), c4 = objHex(o.c4);                                  // c3: farbig gefasste Säule, c4: Kapitell/Vergoldung
-      if (form === 'schale') Cy(.25, .35, .55, 10, 0, .275, 0, stein);
+      if (form === 'schale') { const SS = objBlender('schalensockel', stein, M(0, 0, 0)); if (SS) T.push(SS); else Cy(.25, .35, .55, 10, 0, .275, 0, stein); }
       if (+o.stufe > 0) Cy(R + .7, R + .75, +o.stufe, seg, 0, +o.stufe / 2 - .02, 0, objHex(o.c5) || stein);     // flache Plattform (Stufe) unter dem Trog
-      const R0 = rund ? 1.2 : 1.7, BT = form !== 'schale' && objBlender(rund ? 'brunnenrund' : 'brunnen8', stein, M(0, 0, 0, 0, 0, 0, R / R0, 1, R / R0));   // Trog aus Blender, auf den Radius gestreckt
+      const R0 = rund ? 1.2 : 1.7, BT = objBlender(form === 'schale' ? 'schale' : rund ? 'brunnenrund' : 'brunnen8', stein, M(0, 0, 0, 0, 0, 0, R / R0, 1, R / R0));   // Trog bzw. Schale aus Blender, auf den Radius gestreckt
       if (BT) T.push(BT); else { Cy(R, R * (form === 'schale' ? .55 : 1), hb, seg, 0, y0 + hb / 2, 0, stein, 0, 0, true); Cy(R + .04, R + .04, .08, seg, 0, y0 + hb, 0, stein, 0, 0, true); }
       Cy(R - .12, R - .12, .04, seg, 0, y0 + hb - .14, 0, OBJ_WASSER);
       if (form !== 'schale') { const hs = h || (rund ? 1.4 : 3.2), sc = c3 || (c2 && form === 'trog_achteck' && !o.fig ? c2 : stein), BS = [objBlender('saeulenfuss', sc, M(0, 0, 0)), objBlender('saeulenschaft', sc, M(0, .2, 0, 0, 0, 0, 1, hs - .2, 1)), objBlender('saeulenkapitell', c4 || stein, M(0, hs, 0))];
@@ -71,7 +71,7 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
       const ry = Math.min(hs - .35, 1.25); Cy(.025, .025, .5, 6, sx + .38, ry, 0, '#5b5f63', 0, Math.PI / 2); Cy(.016, .016, ry - (Ht - .13), 5, sx + .62, (ry + Ht - .13) / 2, 0, OBJ_STRAHL);
       box = [sx - .2, L / 2, -W / 2, W / 2];
     }
-  } else if (t === 'trinkbrunnen') { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
+  } else if (t === 'trinkbrunnen') { const TB = objBlender('trinkbrunnen', stein, M(0, 0, 0)); if (TB) T.push(TB); else { Cy(.12, .15, .95, 8, 0, .475, 0, stein); Cy(.23, .14, .12, 8, 0, .9, 0, stein); } Cy(.02, .02, .16, 6, .1, .84, 0, '#5b5f63', 0, Math.PI / 2); hoehe = 1; fuss = .2; }
   else if (t === 'skulptur') { const hh = h || 2.2, c = objFarbe(o, '#7c7064'); B(.9, .45, .9, 0, .225, 0, '#9c9890'); B(.5, hh * .45, .34, 0, .45 + hh * .225, 0, c, .35); B(.42, hh * .35, .3, .1, .45 + hh * .62, 0, c, 1.1, 0, .18); Ic(.28, 0, .45 + hh * .9, 0, c, 1, 1.2, 1, rnd() * 3); hoehe = .45 + hh; fuss = .45; }
   else if (t === 'statue') { const tot = h || 2.7, ph = Math.min(1.25, tot * .42), fh = tot - ph, c = objFarbe(o, '#5e5136'), so = objHex(o.c2) || '#a7a398', y0 = ph + .06,
       buste = o.fig === 'buste' || /bust/i.test(String(o.artwork_type || '') + String(o.memorial || ''));

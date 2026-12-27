@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 189 (27.12.2026)
+
+- **Stand:** Commit 93f1eee (Schattenaufhellung auf den Gemeindekacheln und je 6,6-m-Feld) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Waldrand g_-2_-102 von oben (120 m): der Schattenstreifen auf der Wiese aufgehellt, ohne Umrisslinie. Beromünster: Parkstreifen am Hirschenplatz und Draufsicht wie getestet. Maske und Karte geladen (Gemeindekacheln 1024 px, Fokusbild 2048 px, Karte 64 × 128). Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Schattenaufhellung auf den Gemeindekacheln und je 6,6-m-Feld (27.12.2026)
 
 - **Was:** Die eingebrannten Schlagschatten der Befliegung werden jetzt auch auf den Gemeindekacheln (Orthofoto 20 cm, 420 m) aufgehellt, nicht mehr nur auf den fünf Fokusbildern. Verfahren wie dort (`pipeline/schatten.py --gemeinde`): Schatten des Höhenmodells aus swissSURFACE3D 2026, Sonnenstand je Kachel aus dem Bild geschätzt, Aufhellung je Farbkanal an den Schattenkanten gemessen. Neu für alle Bilder: Aufhellung und Helligkeit je Feld von 6,6 m statt einer Zahl je Bild.

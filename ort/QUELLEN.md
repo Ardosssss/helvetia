@@ -1246,6 +1246,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Haufenwolken aus Bauschen statt flacher Scheiben (27.12.2026)
+
+- **Befund:** Die Wolken waren 110 abgeplattete, gleichmässig weisse Kugeln in Gruppen zu 3 bis 5. Vom Boden aus sahen sie aus wie flache weisse Scheiben, ohne helle Kuppe und ohne graue Unterseite.
+- **Neu** (`buildClouds` in `src/b_world.js`, genähert):
+  - **Form:** 30 Haufenwolken mit je 16 bis 30 weichen, zur Kamera gedrehten Bauschen (lückige Rundform aus 14 weichen Kreisen). Sie sitzen über einer flachen Unterseite (Basis 2400 bis 3300 m ü. M.), sind 700 bis 1600 m breit und zu 35 bis 60 % der Breite gewölbt.
+  - **Licht:** Die Unterseite ist grau (Himmelslicht). Kuppe und Sonnenseite sind hell nach Sonnenrichtung und Sonnenfarbe, abends also warm. Nachts sind die Wolken dunkel (nach der Helligkeit des Horizonts). Ab 9 km verblassen sie in der Horizontfarbe, ab 30 km zu drei Vierteln.
+  - **Bewegung:** Wie bisher mit 9 m/s nach Osten, wiederholt in 60 km um die Kamera.
+  - **Zeichnen:** Ein einziger Zeichenaufruf, von oben nach unten; vom Boden aus liegen die unteren Bauschen näher.
+- **Prüfung:** Ansichten über dem Sempachersee aus 70 m, am Thunersee, auf der Fläcke um 13 Uhr und um 20:30: bauschige Haufenwolken mit weicher Kontur und grauer Unterseite statt flacher Scheiben.
+- **Regression** (TAG wolken): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler.
+
 ## Livegang 202 (27.12.2026)
 
 - **Stand:** Commit 22681ae (Nadelbäume dunkel olivgrün statt blaugrau) auf allen vier Zweigen.

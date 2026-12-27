@@ -201,13 +201,38 @@ function updTerrain(force) {
 }
 
 /* ============================================================ Wolken und Ortsschilder in der Ferne */
+/* Haufenwolken (genähert): je Wolke 16 bis 30 weiche, zur Kamera gedrehte Bauschen über einer flachen Unterseite (Basis 2400 bis 3300 m ü. M.), gewölbt bis 35 bis 60 %
+   der Breite (700 bis 1600 m). Licht: Unterseite grau (Himmelslicht), Kuppe und Sonnenseite hell nach Sonnenrichtung und -farbe; nachts dunkel, in der Ferne im Dunst
+   (Horizontfarbe). Sie ziehen wie bisher mit 9 m/s nach Osten und wiederholen sich in 60 km um die Kamera. Gezeichnet von oben nach unten (vom Boden aus liegen die
+   unteren Bauschen näher). 30 Wolken, ein Zeichenaufruf */
 const clouds = [];
 function buildClouds() {
-  const n = 110, im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x8a96a3, transparent: true, opacity: .93 }), n), r = rng32(5);
-  for (let i = 0; i < n;) { const cx = (r() - .5) * 60000, cz = (r() - .5) * 60000, cy = 2700 + r() * 1500, k = 3 + (r() * 3 | 0); for (let q = 0; q < k && i < n; q++, i++) clouds.push({ x: cx + (r() - .5) * 1400, y: cy + (r() - .5) * 120, z: cz + (r() - .5) * 900, sx: 500 + r() * 600, sy: 110 + r() * 90, sz: 380 + r() * 420 }); }
-  im.frustumCulled = false; bgScene.add(im); clouds.mesh = im;
+  const r = rng32(5), P = [];
+  for (let w = 0; w < 30; w++) { const cx = (r() - .5) * 60000, cz = (r() - .5) * 60000, base = 2400 + r() * 900, W = 700 + r() * 900, D = W * (.6 + r() * .3), Hc = W * (.35 + r() * .25), n = 16 + Math.round(W / 1600 * 14);
+    for (let i = 0; i < n; i++) { const a = r() * TAU, q = Math.sqrt(r()), px = Math.cos(a) * q * W / 2, pz = Math.sin(a) * q * D / 2, f = (1 - q * q) * (.45 + .55 * r()), y = base + Hc * (.12 + .88 * f) * (i < 4 ? .25 : 1);
+      const s = (.26 + .2 * r()) * W * (.7 + .3 * (1 - q)), dx = px, dy = y - (base + Hc * .3), dz = pz, l = Math.hypot(dx, dy, dz) || 1;
+      P.push([cx + px, y, cz + pz, s, dx / l, dy / l, dz / l, clamp((y - base) / Hc, 0, 1)]); } }
+  P.sort((p, q) => q[1] - p[1]);                                                                                   // oben zuerst
+  const n = P.length, g = new THREE.InstancedBufferGeometry(), pl = new THREE.PlaneGeometry(1, 1); g.index = pl.index; g.setAttribute('position', pl.attributes.position); g.setAttribute('uv', pl.attributes.uv);
+  const iP = new Float32Array(n * 3), iS = new Float32Array(n), iD = new Float32Array(n * 3), iH = new Float32Array(n);
+  P.forEach((p, i) => { iP.set(p.slice(0, 3), i * 3); iS[i] = p[3]; iD.set(p.slice(4, 7), i * 3); iH[i] = p[7]; });
+  g.setAttribute('iP', new THREE.InstancedBufferAttribute(iP, 3)); g.setAttribute('iS', new THREE.InstancedBufferAttribute(iS, 1)); g.setAttribute('iD', new THREE.InstancedBufferAttribute(iD, 3)); g.setAttribute('iH', new THREE.InstancedBufferAttribute(iH, 1)); g.instanceCount = n;
+  const tex = canvasTex(128, 128, (c, w, h) => { const rr = rng32(77); for (let k = 0; k < 14; k++) { const x = 64 + (rr() - .5) * 56, y = 64 + (rr() - .5) * 44, rad = 18 + rr() * 22, gr = c.createRadialGradient(x, y, 0, x, y, rad);
+      gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.6, 'rgba(255,255,255,.3)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); } });
+  const mat = new THREE.ShaderMaterial({ uniforms: { map: { value: tex }, wind: { value: 0 }, sunDir: skyU.sunDir, sunCol: skyU.sunCol, hor: skyU.hor }, transparent: true, depthWrite: false, fog: false,
+    vertexShader: `attribute vec3 iP, iD; attribute float iS, iH; uniform float wind; varying vec2 vUv; varying float vH, vDist; varying vec3 vD;
+      void main() { vec3 p = iP; p.x += wind; vec2 d = mod(p.xz - cameraPosition.xz + 30000.0, 60000.0) - 30000.0; vec4 mv = viewMatrix * vec4(cameraPosition.x + d.x, p.y, cameraPosition.z + d.y, 1.0);
+        mv.xy += position.xy * iS; vUv = uv; vH = iH; vD = iD; vDist = length(d); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform sampler2D map; uniform vec3 sunDir, sunCol, hor; varying vec2 vUv; varying float vH, vDist; varying vec3 vD;
+      void main() { vec4 t = texture2D(map, vUv); if (t.a < .02) discard; float day = clamp(dot(hor, vec3(.2126, .7152, .0722)) / .62, .06, 1.0), sl = max(dot(normalize(vD), normalize(sunDir)), 0.0);
+        vec3 col = vec3(.58, .62, .70) * mix(.72, 1.0, vH) * day * .9 + sunCol * (.18 + .62 * sl) * mix(.55, 1.0, vH);
+        col = mix(col, hor, smoothstep(9000.0, 30000.0, vDist) * .75); gl_FragColor = vec4(col, t.a * .95);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = -5; bgScene.add(m); clouds.mesh = m; clouds.mat = mat;
 }
-function updClouds(dt) { const im = clouds.mesh; for (let i = 0; i < clouds.length; i++) { const c = clouds[i]; c.x += dt * 9; let dx = c.x - camX, dz = c.z - camZ; dx = ((dx + 30000) % 60000 + 60000) % 60000 - 30000; dz = ((dz + 30000) % 60000 + 60000) % 60000 - 30000; _mat.compose(_v.set(camX + dx, c.y, camZ + dz), _q.identity(), _s.set(c.sx, c.sy, c.sz)); im.setMatrixAt(i, _mat); } im.instanceMatrix.needsUpdate = true; }
+function updClouds(dt) { if (clouds.mat) clouds.mat.uniforms.wind.value = (clouds.mat.uniforms.wind.value + dt * 9) % 60000; }
 const labels = []; let labelT = 0;
 // Ortsnamen: Häuser, Bäume und Hügel davor verdecken sie (sonst schweben ferne Orte auf Strassenhöhe vor den Fassaden)
 function buildLabels() { for (let i = 0; i < 10; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: true, depthWrite: false, transparent: true, fog: false })); s.visible = false; s.renderOrder = 50; scene.add(s); labels.push(s); } }

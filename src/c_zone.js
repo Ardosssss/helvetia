@@ -445,7 +445,7 @@ function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520, t0 = per
 const regTR = new Set();
 function trInit(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x31455254) return; const nC = h[1], dir = new Uint32Array(buf, 8, nC * 4), U = new Uint16Array(buf, 8 + nC * 16), ch = []; R.trCells = new Set();
   for (let i = 0; i < nC; i++) { const ci = dir[i * 4] & 255, cj = dir[i * 4] >> 8; R.trCells.add(ci + ',' + cj); ch.push({ x0: ci * 400, z0: cj * 400, x: (ci + .5) * 400 + R.x0, z: (cj + .5) * 400 + R.z0, n: dir[i * 4 + 1], off: dir[i * 4 + 2], ms: null, lod: 0, seg: false }); } R.tr = { U, ch }; }
-function trFree(R, C) { if (!C.ms) return; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
+function trFree(R, C) { if (!C.ms) return; if (C.lod === 2) WALD.dirty = true; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
 function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 5, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.55, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder fünfte, Kronen breiter (Waldfläche zeigt das Luftbild)
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
   const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
@@ -454,7 +454,7 @@ function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1
     const bf = umgBaumFarbe(R, p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * wide * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone
     const tm = TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0); ms[t].setMatrixAt(k[t], tm); if (st[t]) { st[t].setMatrixAt(k[t], tm); st[t].setColorAt(k[t], treeTint[(U[p] * 3 + U[p + 1]) & 3]); } ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : t ? (bf ? _firC.copy(firTint[(U[p] + U[p + 1]) & 3]).multiply(bf.c) : firTint[(U[p] + U[p + 1]) & 3]) : bf ? bf.c : treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
     if (!C.seg && lod === 2 && h > 5) regSeg(R, X, Z, X, Z, y + 5); }
-  if (lod === 2) C.seg = true; C.ms = []; C.lod = lod;
+  if (lod === 2) C.seg = true; if (lod === 2 || C.lod === 2) WALD.dirty = true; C.ms = []; C.lod = lod;
   for (const m of [...ms, ...st]) if (m) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.castShadow = lod === 2 && !st.includes(m);   // Stammschatten wirft schon die Bildfläche (gemalter Stamm); eigener Schatten kostete im Dorf 7 % Bildrate
     m.userData.c = C; R.g.add(m); R.far.push(m); C.ms.push(m); }
   if (old) { for (const m of old) { R.g.remove(m); m.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); } }
@@ -464,8 +464,27 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
     for (const C of R.tr.ch) { const d = Math.hypot(C.x - px, C.z - pz), want = d < rb ? (d < rn ? 2 : d < rm ? 1 : 3) : 0;
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
-  if (!_trq.length) return; _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
-  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } }
+  if (_trq.length) { _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
+  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); }
+/* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
+   der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
+   (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald. */
+const WALD = { N: 256, Z: 2, x0: -1e9, z0: -1e9, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), d: new Float32Array(256 * 256), px: new Uint8Array(256 * 256), dirty: true, t: 0 };
+WALD.tex = new THREE.DataTexture(WALD.px, 256, 256, THREE.RedFormat); WALD.tex.magFilter = WALD.tex.minFilter = THREE.LinearFilter; WALD.tex.needsUpdate = true;
+WALD.uTex = { value: WALD.tex }; WALD.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
+function waldDichte(x, z) { const k = Math.floor((x - WALD.x0) / WALD.Z), j = Math.floor((z - WALD.z0) / WALD.Z); return k < 0 || j < 0 || k >= WALD.N || j >= WALD.N ? 0 : WALD.d[j * WALD.N + k]; }
+function waldUpd(px, pz) { const N = WALD.N, Z = WALD.Z, S = N * Z, now = performance.now(), cx = Math.round(px / 64) * 64 - S / 2, cz = Math.round(pz / 64) * 64 - S / 2;
+  if (!(Math.abs(cx - WALD.x0) > 96 || Math.abs(cz - WALD.z0) > 96 || (WALD.dirty && now - WALD.t > 2000))) return; WALD.dirty = false; WALD.t = now; WALD.x0 = cx; WALD.z0 = cz;
+  const A = WALD.a, B = WALD.b; A.fill(0);
+  for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.tr.U;
+    for (const C of R.tr.ch) { if (C.lod !== 2) continue;
+      for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, v = U[p + 2]; if ((v & 255) < 16) continue;   // unter 4 m: Busch, kein Wald
+        const gx = (R.x0 + C.x0 + U[p] / 4 - cx) / Z, gz = (R.z0 + C.z0 + U[p + 1] / 4 - cz) / Z, gr = Math.max(1.5, (v >> 8 & 63) / 4) / Z; if (gx < -gr || gz < -gr || gx > N + gr || gz > N + gr) continue;
+        for (let j = Math.max(0, Math.floor(gz - gr)), j1 = Math.min(N - 1, Math.ceil(gz + gr)); j <= j1; j++) for (let k = Math.max(0, Math.floor(gx - gr)), k1 = Math.min(N - 1, Math.ceil(gx + gr)); k <= k1; k++) if ((k + .5 - gx) ** 2 + (j + .5 - gz) ** 2 < gr * gr) A[j * N + k] = 1; } } }
+  const box = (I, O) => { for (let j = 0; j < N; j++) { let s = 0; for (let k = -2; k < N + 2; k++) { if (k + 2 < N) s += I[j * N + k + 2]; if (k - 3 >= 0) s -= I[j * N + k - 3]; if (k >= 0 && k < N) O[j * N + k] = s / 5; } }
+    for (let k = 0; k < N; k++) { let s = 0; for (let j = -2; j < N + 2; j++) { if (j + 2 < N) s += O[(j + 2) * N + k]; if (j - 3 >= 0) s -= O[(j - 3) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 5; } } };   // waagrecht nach O, senkrecht zurück nach I
+  box(A, B); box(A, B); const D = WALD.d, P = WALD.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .6) / .3, 0, 1); D[i] = A[i]; P[i] = t * t * (3 - 2 * t) * 255; }
+  WALD.tex.needsUpdate = true; WALD.uRect.value.set(cx, cz, 1 / S); }
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

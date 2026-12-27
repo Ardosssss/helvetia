@@ -1246,6 +1246,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Waldboden: Laubstreu und Moos unter dichtem Wald (27.12.2026)
+
+- **Befund:** Im Wald zeigt das Luftbild am Boden das Kronendach von oben. Auf Augenhöhe war der Waldboden darum fast schwarz, mit Wiesenbüscheln dazwischen.
+- **Neu:**
+  - Karte der Kronendeckung aus den echten Bäumen (swissSURFACE3D, `r/*.trz`) der nahen Kacheln (Stufe 2, jeder Baum über 4 m): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), neu bei 96 m Weg oder höchstens alle 2 s nach geänderten Bäumen (`waldUpd` in `src/c_zone.js`).
+  - Der Boden (`withDetail` in `src/a_core.js`) nimmt ab 60 % Deckung, voll ab 90 %, Laubstreu (genähert, linear 0,19 / 0,12 / 0,06) mit Moosflecken (0,09 / 0,115 / 0,04) und Rauschen der Detailtextur statt des Luftbilds, zu 85 %. Nur bis 90 m voll, bis 220 m auslaufend: In der Ferne bleibt das Kronendach, Wälder sind von weitem weiter grün.
+  - Keine Wiesenbüschel ab 60 % Deckung (`src/wiese.js`).
+- **Prüfung:** Spielbilder: Wald g_-2_-102 auf Augenhöhe mit brauner Streu, Moosflecken und Sonnenflecken statt fast schwarzem Boden mit Wiesenbüscheln (erste Farbe zu dunkel, aufgehellt). Dorf Beromünster (Wilhelmshöchi) und Wiese am Waldrand unverändert. Kein Fehler in der Konsole.
+- **Regression** (TAG waldboden): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,4 fps; Handy 2/2, 9/9, 0 Fehler, 6,7 fps.
+
 ## Livegang 192 (27.12.2026)
 
 - **Stand:** Commit c129aa6 (Stämme naher Bäume als Körper mit Rinde) auf allen vier Zweigen.

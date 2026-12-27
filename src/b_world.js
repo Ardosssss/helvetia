@@ -4,20 +4,23 @@ const PHOTO = new THREE.Color(.74, .74, .74);
 const IMGS = []; let nightMats = [], imgLoading = 0, camX = 0, camZ = 0;
 function addImg(x0, z0, x1, z1, url, maxL, pr, amp) { const im = { x0, z0, x1, z1, url, maxL, pr, amp, state: 'none', tex: null, mat: null, el: null, roofMat: null, t: 0 }; IMGS.push(im); return im; }
 function imgReady(im, el, P) { im.el = P ? P.mini : el; if (im.pr <= 2) { const c = document.createElement('canvas'); c.width = c.height = im.pr ? 1024 : 2048; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(P ? P.px : el, 0, 0, c.width, c.height); im.px = g.getImageData(0, 0, c.width, c.height).data; im.pw = c.width; } if (P && P.px) P.px.close(); im.tex = P ? bmTexture(P.tex) : imgTexture(el); im.mat = withDetail(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO }), (im.x1 - im.x0) / 2.5, (im.z1 - im.z0) / 2.5, im.amp); if (im.schatten) schattenAn(im); if (im.ovl || im.hoch) ovlUpd(); im.state = 'ready'; if (im.pr === 4 && typeof b3Dirty === 'function') b3Dirty(im); if (im.roofMat) { im.roofMat.map = im.tex; im.roofMat.color.copy(PHOTO); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); }
-// Schattenmaske eines Fokusbilds (pipeline/schatten.py): Handy 1024 px, sonst 2048 px, Rot Zone, Grün/Blau Versatz, Zeile 0 = Süden wie das gespiegelte Luftbild
+// Bytes eines Bilds als Textur, Zeile 0 = Süden (wie die Bodenbilder)
+function datTex(el, w, h, mip) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, w, h);
+  const p = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h * 4); for (let y = 0; y < h; y++) a.set(p.subarray(y * w * 4, (y + 1) * w * 4), (h - 1 - y) * w * 4);
+  const t = new THREE.DataTexture(a, w, h); t.magFilter = THREE.LinearFilter; t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.generateMipmaps = mip; t.needsUpdate = true; return t; }
+// Schattenmaske eines Fokus- oder Gemeindebilds (pipeline/schatten.py): Handy 1024 px, sonst wie geliefert (Fokusbild 2048, Gemeindekachel 1024), Rot Zone, Grün/Blau Versatz;
+// dazu die Karte je 6,6-m-Feld (64 × 128, Aufhellung und Helligkeit). Erst beide zusammen
 function schattenAn(im) { if (im.sTex || im.sLaden) return; im.sLaden = true;
-  loadImage(im.schatten.url).then(el => { const S = coarse ? 1024 : 2048, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(el, 0, 0, S, S);
-    const p = g.getImageData(0, 0, S, S).data, a = new Uint8Array(S * S * 4); for (let y = 0; y < S; y++) a.set(p.subarray(y * S * 4, (y + 1) * S * 4), (S - 1 - y) * S * 4);
-    const t = new THREE.DataTexture(a, S, S); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
-    im.sTex = t; ovlUpd(); }).catch(() => {}).then(() => { im.sLaden = false; }); }
+  Promise.all([loadImage(im.schatten.url), loadImage(im.schatten.karte)]).then(([el, ek]) => { const S = Math.min(coarse ? 1024 : 2048, el.width);
+    im.kTex = datTex(ek, ek.width, ek.height, false); im.sTex = datTex(el, S, S, true); ovlUpd(); }).catch(() => {}).then(() => { im.sLaden = false; }); }
 // Überlagerung: je 800-m-Kachel (Stufe 4, nicht Fokus) die zwei der Kamera nächsten geladenen Fokusbilder, die sie schneiden. Nach jedem Laden und Freigeben neu,
 // damit kein Material auf eine freigegebene Textur zeigt. Schattenmaske erst, wenn sie geladen ist.
 function ovlUpd() { const O = IMGS.filter(o => o.ovl && o.state === 'ready' && o.tex), d = o => Math.hypot(clamp(camX, o.x0, o.x1) - camX, clamp(camZ, o.z0, o.z1) - camZ) - (o.ovlM < .15 ? 100 : 0);
   for (const im of IMGS) { if (!im.hoch || !im.mat) continue; const U = im.mat.userData.sU, L = O.filter(o => o.x0 < im.x1 && o.x1 > im.x0 && o.z0 < im.z1 && o.z1 > im.z0).sort((a, b) => d(a) - d(b)).slice(0, 2);
     if (L.length === 2 && L[1].ovlM < L[0].ovlM) L.reverse();     // Platz 1 zuerst, Platz 0 darüber: das schärfere Bild gewinnt, wo beide liegen
-    for (const k of [0, 1]) { const o = L[k]; if (!o) { U['fRect' + k].value.set(0, 0, 0, 0); U['fTex' + k].value = U['sTex' + k].value = SCH_LEER; continue; }
-      U['fTex' + k].value = o.tex; U['fRect' + k].value.set(o.x0, o.z0, 1 / (o.x1 - o.x0), 1 / (o.z1 - o.z0)); U['sTex' + k].value = o.sTex || SCH_LEER; U['sGain' + k].value.fromArray(o.sTex ? o.schatten.gain : [1, 1, 1]); U['sY' + k].value.fromArray(o.schatten ? o.schatten.sY : [0, 0, 0, 0]);
-      const p = L[1 - k], gl = (u, v) => Math.abs(u - v) < .5, nb = p && !o.schatten && !p.schatten && gl(o.x1 - o.x0, p.x1 - p.x0);   // Nachbarkachel gleicher Grösse ohne Schattenmaske: dort harte Kante, sonst 15 m Übergang
+    for (const k of [0, 1]) { const o = L[k]; if (!o) { U['fRect' + k].value.set(0, 0, 0, 0); U['fTex' + k].value = U['sTex' + k].value = U['kTex' + k].value = SCH_LEER; continue; }
+      U['fTex' + k].value = o.tex; U['fRect' + k].value.set(o.x0, o.z0, 1 / (o.x1 - o.x0), 1 / (o.z1 - o.z0)); U['sTex' + k].value = o.sTex || SCH_LEER; U['kTex' + k].value = o.kTex || SCH_LEER;
+      const p = L[1 - k], gl = (u, v) => Math.abs(u - v) < .5, nb = p && o.ovlM >= .15 && p.ovlM >= .15 && gl(o.x1 - o.x0, p.x1 - p.x0);   // zwei Gemeindekacheln (20 cm, kein Fokusbild) gleicher Grösse: dort harte Kante, sonst 15 m Übergang
       U['fFe' + k].value.set(nb && gl(o.x0, p.x1) && gl(o.z0, p.z0) ? .001 : 15, nb && gl(o.x1, p.x0) && gl(o.z0, p.z0) ? .001 : 15, nb && gl(o.z0, p.z1) && gl(o.x0, p.x0) ? .001 : 15, nb && gl(o.z1, p.z0) && gl(o.x0, p.x0) ? .001 : 15); } } }
 /* Besonders scharfe 800-m-Kacheln (pr 4): nur rund um die Kamera geladen, weiter weg wieder freigegeben */
 const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400, HI_MAX = coarse ? 4 : 9;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht; höchstens HI_MAX Bilder zugleich (die nächsten)
@@ -25,7 +28,7 @@ const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) im.sTex.dispose(); ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];

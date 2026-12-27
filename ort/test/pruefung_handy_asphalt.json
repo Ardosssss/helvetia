@@ -1,0 +1,317 @@
+{
+ "ger": "handy",
+ "html": "idx_asph_test.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 97.658,
+  "weg_m": 290,
+  "vmax": 11.36,
+  "abAchseMax": 0.92,
+  "kollisionsproben": 0,
+  "proben": 298,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.5,
+    -44029.8,
+    6.49,
+    0
+   ],
+   [
+    -2314.6,
+    -44031.8,
+    8.99,
+    0
+   ],
+   [
+    -2320,
+    -44033.9,
+    9.35,
+    0
+   ],
+   [
+    -2324.6,
+    -44035.6,
+    8.38,
+    0
+   ],
+   [
+    -2329.6,
+    -44037.6,
+    8.38,
+    0
+   ],
+   [
+    -2335.3,
+    -44039.8,
+    9.09,
+    0
+   ],
+   [
+    -2340.8,
+    -44041.9,
+    9.84,
+    0
+   ],
+   [
+    -2344.9,
+    -44043.5,
+    8.07,
+    0
+   ],
+   [
+    -2350.7,
+    -44045.7,
+    8.74,
+    0
+   ],
+   [
+    -2356.4,
+    -44047.9,
+    9.55,
+    0
+   ],
+   [
+    -2361.2,
+    -44049.7,
+    8.28,
+    0
+   ],
+   [
+    -2366.5,
+    -44051.8,
+    8.75,
+    0
+   ],
+   [
+    -2373.9,
+    -44054.6,
+    9.65,
+    0
+   ],
+   [
+    -2386,
+    -44059.3,
+    8.57,
+    0
+   ],
+   [
+    -2398.9,
+    -44064.3,
+    8.26,
+    0
+   ],
+   [
+    -2410.8,
+    -44069.2,
+    9.68,
+    0.07
+   ],
+   [
+    -2421.9,
+    -44074.1,
+    6.91,
+    0.22
+   ],
+   [
+    -2433.5,
+    -44080.4,
+    9.3,
+    0.31
+   ],
+   [
+    -2444.3,
+    -44087.1,
+    6.98,
+    0.18
+   ],
+   [
+    -2454.6,
+    -44094.1,
+    8.01,
+    0.19
+   ],
+   [
+    -2467.5,
+    -44097.9,
+    7.55,
+    0.83
+   ],
+   [
+    -2480.8,
+    -44097.3,
+    9.18,
+    0.53
+   ],
+   [
+    -2494.4,
+    -44094.3,
+    8.4,
+    0.34
+   ],
+   [
+    -2506.4,
+    -44090.6,
+    8.31,
+    0.08
+   ],
+   [
+    -2518.9,
+    -44086.5,
+    8.64,
+    0.02
+   ],
+   [
+    -2531.2,
+    -44082.4,
+    7.54,
+    0
+   ],
+   [
+    -2543.5,
+    -44078.3,
+    8.48,
+    0.01
+   ],
+   [
+    -2556.4,
+    -44074.1,
+    7.37,
+    0.01
+   ],
+   [
+    -2569,
+    -44070,
+    9.83,
+    0.01
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 7,
+  "frameMs": {
+   "median": 133.3,
+   "p95": 200.1
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 2.65,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 155,
+  "dreiecke": 521204,
+  "texturen": 204,
+  "geometrien": 1248
+ },
+ "fehler": []
+}

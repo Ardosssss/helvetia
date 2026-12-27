@@ -1036,7 +1036,9 @@ function latticeTower(x, y, z, hh) {
 
 /* ============================================================ Strassennetze (Region oder Landesstrassen-Zelle) */
 const roadSets = new Set(), GK = (cx, cz) => (cx + 8192) * 16384 + cz + 8192;
-const RC = [C3(0x50545a), C3(0x50545a), C3(0x53575c), C3(0x565a5f), C3(0x5b5f63), C3(0x65686b), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x62615e), WHITE = C3(0xf2f2ec);
+// Asphalt neutral grau wie die Fahrbahnen im Orthofoto (Beromünster 10 cm, 1674 besonnte Punkte: sRGB 147/149/147); bisher bläulich (Blau 10 über Rot, im Spiel Blau 15 über Rot),
+// Helligkeit je Klasse wie bisher
+const RC = [C3(0x535453), C3(0x535453), C3(0x565756), C3(0x595a59), C3(0x5e5f5e), C3(0x676867), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x62615e), WHITE = C3(0xf2f2ec);
 function roadPos(rd, s, out) { const c = rd.cum; let lo = 0, hi = rd.n - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (c[m] <= s) lo = m; else hi = m - 1; } const P = rd.pts, t = clamp((s - c[lo]) / ((c[lo + 1] - c[lo]) || 1), 0, 1); out.x = P[lo * 2] + (P[lo * 2 + 2] - P[lo * 2]) * t; out.z = P[lo * 2 + 1] + (P[lo * 2 + 3] - P[lo * 2 + 1]) * t; out.tx = P[lo * 2 + 2] - P[lo * 2]; out.tz = P[lo * 2 + 3] - P[lo * 2 + 1]; const l = Math.hypot(out.tx, out.tz) || 1; out.tx /= l; out.tz /= l; return out; }
 function makeRoadSet(list, names, ox, oz, urbanAt, dorf, eigen) {        // eigen: Strassen einer Region – Fahrbahnpunkte ausserhalb ihres Quadrats werden nachgeführt (strassenNachfuehren)                // dorf: Merkmale der Dorfstrassen je Stück (src/strassen.js), sonst null
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);
@@ -1450,8 +1452,8 @@ let DORF = null;
 const dorfBereit = (typeof fetch === 'function' ? fetch('strassen/dorf.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { DORF = d && d.v === 1 ? d : null;
   if (DORF) { DORF.zgrid = new Map(); DORF.zebra.forEach((zb, j) => { const k = GK(Math.floor(zb[0] / 40), Math.floor(zb[1] / 40)); let l = DORF.zgrid.get(k); if (!l) DORF.zgrid.set(k, l = []); l.push(j); }); }   // Fussgängerstreifen nach 40-m-Zellen
   return DORF; });
-// Trottoir: 6 % heller als die Fahrbahn (Klasse 4, 0x5b5f63) und neutral grau, gemessen im 10-cm-Orthofoto Beromünster (586 besonnte Trottoir-, 1674 Fahrbahnpunkte)
-const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x62615e), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x63676c);
+// Trottoir: 6 % heller als die Fahrbahn (Klasse 4, 0x5e5f5e) und neutral grau, gemessen im 10-cm-Orthofoto Beromünster (586 besonnte Trottoir-, 1674 Fahrbahnpunkte)
+const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x62615e), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x666766);
 // Gelände: Gitterpunkte (global i, j) um dh anheben/absenken, bevor R.hc entsteht; Randpunkte gehören zwei Regionen und werden in beiden gesetzt
 function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
   for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }

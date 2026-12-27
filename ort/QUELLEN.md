@@ -1246,6 +1246,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Asphalt neutral grau statt bläulich (27.12.2026)
+
+- **Befund:** Die Fahrbahnen wirkten überall blaustichig. Im Spiel lag Blau rund 15 Stufen über Rot (Fläcke 80 / 87 / 95, Luzern 66 / 72 / 80, Landstrasse 63 / 70 / 78).
+- **Messung:**
+  - Fahrbahnen im 10-cm-Orthofoto Beromünster (1674 besonnte Punkte) sind neutral grau: sRGB 147 / 149 / 147.
+  - Die Fahrbahnfarben `RC` (`0x50545a` bis `0x65686b`) hatten Blau rund 10 über Rot.
+  - Das Licht des Spiels verschiebt den Farbton nur wenig: Eine Wiese im Spiel hat Blau/Rot 0,833 gegen 0,811 im Luftbild, rund 3 %. Ein Weissabgleich des ganzen Bildes ist darum nicht nötig.
+- **Neu:**
+  - Asphaltfarben neutral grau bei gleicher Helligkeit je Klasse, mit dem leichten Grünanteil wie im Orthofoto: `0x535453`, `0x565756`, `0x595a59`, `0x5e5f5e`, `0x676867` (`src/c_zone.js`).
+  - Ebenso der befestigte Strassenraum der Fläcke (`DORF_PLATZ` `0x666766`, `src/strassen.js`).
+  - Kies und Feldwege bleiben.
+  - Das Verhältnis Trottoir zu Fahrbahn (6 % heller, Livegang 196) bleibt, weil die Helligkeit gleich ist.
+- **Ergebnis:** Im Spiel liegt Blau jetzt nur noch 4 bis 5 über Rot, der Rest ist Himmelslicht: Fläcke 83 / 87 / 88, Luzern 76 / 79 / 80.
+- **Prüfung:** Fläcke Beromünster, Winkelriedstrasse Luzern und Landstrasse H363.1 vorher und nachher, Fahrbahnfarbe in den Bildern gemessen (siehe Ergebnis). Asphalt neutral grau, Trottoir und Randstein wie vorher.
+- **Regression** (TAG asphalt): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,0 (Median 133 ms), 0 Fehler.
+
 ## Livegang 203 (27.12.2026)
 
 - **Stand:** Commit ad64f0f (Haufenwolken aus Bauschen statt flacher Scheiben) auf allen vier Zweigen.

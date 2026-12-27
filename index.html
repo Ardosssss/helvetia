@@ -917,6 +917,10 @@ const treeAtlas = canvasTex(128, 96, g => {
   g.fillStyle = '#365942'; g.beginPath(); g.moveTo(96, 1); g.lineTo(119, 52); g.lineTo(73, 52); g.fill();
 });
 const treeMat = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 });
+// Nahe Laubbäume (Stufe 2, mit Stamm und Ästen als Körper): im Seitenbild gemalten Stamm und Äste weglassen. Braun (Rot über Grün und über 1,23 × Blau, linear)
+// sind dort 14 270 Bildpunkte, fast nur in der unteren Hälfte; Laub ist grün (77 902, Grün ≥ Rot). Den Schatten wirft weiter die ganze Bildfläche
+const treeMatNah = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 });
+treeMatNah.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\n if (vMapUv.x < .5 && vMapUv.y > .3334 && sampledDiffuseColor.r > sampledDiffuseColor.g && sampledDiffuseColor.r > sampledDiffuseColor.b * 1.23) discard;\n#endif'); };
 function baumAtlas(image) { const W = image.width, Hh = image.height, D = W / 4, c = document.createElement('canvas'); c.width = W; c.height = Hh * 1.5; const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(image, 0, 0); const src = g.getImageData(0, 0, W / 2, Hh).data, out = g.createImageData(D, D), o = out.data, sw = W / 2;
   for (let j = 0; j < D; j++) for (let i = 0; i < D; i++) { const dx = (i + .5) / D * 2 - 1, dy = (j + .5) / D * 2 - 1, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
@@ -925,7 +929,7 @@ function baumAtlas(image) { const W = image.width, Hh = image.height, D = W / 4,
     o[k] = Math.min(255, src[q] * f); o[k + 1] = Math.min(255, src[q + 1] * f); o[k + 2] = Math.min(255, src[q + 2] * f); o[k + 3] = src[q + 3]; }
   g.putImageData(out, 0, Hh); return c; }
 loadImage('media/baeume.webp').then(image => {
-  treeMat.map = imgTexture(baumAtlas(image));
+  treeMat.map = treeMatNah.map = imgTexture(baumAtlas(image));
   treeAtlas.dispose();
 }).catch(() => {});
 
@@ -950,7 +954,15 @@ const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true), zLeafGeo2 = treeCr
 // Stämme naher Bäume als Körper mit Rinde: Im Baumbild (media/baeume.webp) ist der Stamm flach gemalt, aus der Nähe ein brauner Streifen. Laubbaum: im Bild
 // 0,27 m breit, 0,15 m neben der Achse, bis 2,7 m (Verzweigung), am Fuss 0,46 m; der Zylinder (Radius 0,28 m, am Fuss 0,36 m) verdeckt ihn von jeder Seite.
 // Nadelbaum: nur der unterste halbe Meter sichtbar, Zylinder bis 1,2 m. Sechsseitig (12 Dreiecke), Wald hat tausende. Masse in Baumeinheiten (Bild 8,2 bzw. 9,2 m hoch), mit der Krone skaliert.
-function treeTrunk(pine) { const g = pine ? new THREE.CylinderGeometry(.24, .32, 1.2, 6, 1, true) : new THREE.CylinderGeometry(.26, .36, 2.9, 6, 1, true); g.translate(0, pine ? .6 : 1.45, 0); return g; }   // 12 Dreiecke je Stamm
+// Fichte: Stamm bis 1,2 von 9,2 (darüber verdecken die Äste im Bild). Laubbaum: Stamm bis zur Astgabel (3,4 von 8,2, wie im Bild bei 41 %), dazu vier Äste
+// (Leittrieb und drei Seitenäste, 4-kantig) bis in die Krone, Richtungen genähert; zusammen 44 Dreiecke
+function treeTrunk(pine) { if (pine) { const g = new THREE.CylinderGeometry(.24, .32, 1.2, 6, 1, true); g.translate(0, .6, 0); return g; }
+  const parts = [], up = new THREE.Vector3(0, 1, 0), st = new THREE.CylinderGeometry(.2, .36, 3.4, 6, 1, true); st.translate(0, 1.7, 0); parts.push(st);
+  for (const [a, b, r0, r1] of [[[0, 3.2, 0], [1.5, 5.4, .3], .14, .06], [[0, 3.3, 0], [-1.2, 5.7, .9], .13, .06], [[0, 3.4, 0], [.2, 5.9, -1.5], .13, .06], [[0, 3.3, 0], [0, 6.3, .1], .15, .07]]) {
+    const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), L = d.length(), g = new THREE.CylinderGeometry(r1, r0, L, 4, 1, true); g.translate(0, L / 2, 0);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d.normalize())); g.translate(A.x, A.y, A.z); parts.push(g); }
+  const pos = [], nor = [], uv = [], idx = []; for (const g of parts) { const o = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); uv.push(...g.attributes.uv.array); for (const i of g.index.array) idx.push(i + o); g.dispose(); }
+  return geo({ position: pos, normal: nor, uv }, idx); }
 function barkTex(pine) { return canvasTex(64, 256, (g, w, h) => {   // Rinde genähert: Farbe wie der gemalte Stamm im Baumbild (Laub 91/74/61, sRGB), Fichte rötlicher;
   const im = g.createImageData(w, h), D = im.data, [r0, g0, b0] = pine ? [96, 76, 63] : [98, 84, 71];   // glattes Rauschen, längs gestreckt, kachelbar; Längsrisse als dunkle Linien
   const vn = (x, y, sx, sy) => { const nx = w / sx, ny = h / sy, X = x / sx, Y = y / sy, i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, q = (a, b) => h2(((a % nx) + nx) % nx + 17 * sx, ((b % ny) + ny) % ny + 31 * sy),
@@ -1306,7 +1318,7 @@ function trInit(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x3
 function trFree(R, C) { if (!C.ms) return; if (C.lod === 2) WALD.dirty = true; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
 function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 5, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.55, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder fünfte, Kronen breiter (Waldfläche zeigt das Luftbild)
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
-  const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, treeMat, cnt[t]) : null);
+  const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, lod === 2 && !t ? treeMatNah : treeMat, cnt[t]) : null);   // nah: Laubbaum ohne gemalten Stamm
   const st = lod === 2 ? [0, 1].map(t => cnt[t] ? new THREE.InstancedMesh(zTrunkGeo[t], zBarkMat[t], cnt[t]) : null) : [null, null];   // nah: Stämme mit Rinde
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
     const bf = umgBaumFarbe(R, p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * wide * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone

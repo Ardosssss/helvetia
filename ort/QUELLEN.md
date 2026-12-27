@@ -1246,6 +1246,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Nahe Laubbäume: Stamm und Äste als Körper statt gemalt (27.12.2026)
+
+- **Befund:**
+  - Seit Livegang 192 haben nahe Bäume einen Stamm mit Rinde, beim Laubbaum aber nur bis 35 % der Höhe.
+  - Darüber standen Stamm und Äste flach gemalt auf den drei gekreuzten Bildflächen. Im Wald wirkten nahe Bäume dadurch wie breite braune Laken mit einem Fächer aus flachen Ästen.
+- **Messung** im Laubbaumbild (`media/baeume.webp`, linke Hälfte):
+  - 14 270 deckende Bildpunkte sind braun (Rot über Grün und über 1,1 × Blau, sRGB), fast alle in der unteren Bildhälfte (in den obersten 20 % nur 44).
+  - 77 902 sind Laub (Grün ≥ Rot).
+  - Nur 1501 liegen knapp dazwischen; sie sind olivbraun (90 / 87 / 58), also Ast.
+  - Die Astgabel liegt bei rund 41 % der Höhe.
+- **Neu** (`src/c_zone.js`):
+  - **Nahe Laubbäume** (Stufe 2) zeichnen das Seitenbild ohne Stamm und Äste (`treeMatNah`). Braune Bildpunkte fallen weg, linear Rot über Grün und über 1,23 × Blau (entspricht 1,1 in sRGB).
+  - **Stamm mit Rinde** bis zur Astgabel (3,4 von 8,2 Einheiten, also 41 %). Dazu vier Äste mit Rinde (Leittrieb und drei Seitenäste, 4-kantig, Radius 0,15 bis 0,06 Einheiten vor der Skalierung je Baum), die bis in die Krone reichen. Richtungen genähert; zusammen 44 Dreiecke je Baum.
+  - **Schatten:** Den Schatten wirft weiter die ganze Bildfläche mit gemaltem Stamm, wie bisher.
+  - **Unverändert:** Fernere Bäume (Stufen 1 und 3) und Nadelbäume.
+- **Prüfung:** Wald bei g_-2_-102 auf Augenhöhe vorher und nachher: statt brauner Laken runde Stämme mit Astgabeln. Winkelriedstrasse Luzern: Strassenbaum mit Stamm und Ästen.
+- **Regression** (TAG aeste): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,3 (Median 150 ms, bisher 6,2 bis 7,3), 0 Fehler.
+
 ## Livegang 198 (27.12.2026)
 
 - **Stand:** Commit 6fce1db (Laubbäume von oben: Kronendeckel statt Stern) auf allen vier Zweigen.

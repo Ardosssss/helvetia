@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 191 (27.12.2026)
+
+- **Stand:** Commit e094687 (kein Blau- und Lila-Stich im aufgehellten Schatten) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Hirschenplatz, Parkstreifen vor der Fassade ohne Lila-Stich; Waldrand g_-2_-102 von oben wie getestet. Maske und Karte geladen. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Kein Blau- und Lila-Stich im aufgehellten Schatten (27.12.2026)
 
 - **Befund:** Auf Augenhöhe war der Boden vor schattigen Fassaden bläulich bis lila verschmiert (Regressionsbilder Stift, Gärbigass, Hauptstrasse Gunzwil), der Parkstreifen am Hirschenplatz lila. Im Schatten ist der Boden nur vom Himmel beleuchtet und darum blau. Die Aufhellung je Kanal rechnet das nicht ganz heraus, wo im selben Feld Wiese und Asphalt gemischt gemessen werden; das JPEG-Farbrauschen im tiefen Schatten kommt dazu.

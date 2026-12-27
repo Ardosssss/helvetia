@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 193 (27.12.2026)
+
+- **Stand:** Commit 2dcc113 (Waldboden: Laubstreu und Moos unter dichtem Wald) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Wald g_-2_-102 auf Augenhöhe: brauner Waldboden mit Stämmen wie getestet. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Waldboden: Laubstreu und Moos unter dichtem Wald (27.12.2026)
 
 - **Befund:** Im Wald zeigt das Luftbild am Boden das Kronendach von oben. Auf Augenhöhe war der Waldboden darum fast schwarz, mit Wiesenbüscheln dazwischen.

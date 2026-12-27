@@ -465,7 +465,7 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
   if (_trq.length) { _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
-  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); }
+  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); }
 /* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
    der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
    (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald. */
@@ -485,6 +485,25 @@ function waldUpd(px, pz) { const N = WALD.N, Z = WALD.Z, S = N * Z, now = perfor
     for (let k = 0; k < N; k++) { let s = 0; for (let j = -2; j < N + 2; j++) { if (j + 2 < N) s += O[(j + 2) * N + k]; if (j - 3 >= 0) s -= O[(j - 3) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 5; } } };   // waagrecht nach O, senkrecht zurück nach I
   box(A, B); box(A, B); const D = WALD.d, P = WALD.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .6) / .3, 0, 1); D[i] = A[i]; P[i] = t * t * (3 - 2 * t) * 255; }
   WALD.tex.needsUpdate = true; WALD.uRect.value.set(cx, cz, 1 / S); }
+/* Siedlungskarte für die Aufhellung eingebrannter Schatten in Bodenbildern ohne Maske (withDetail in a_core.js): Anteil Gebäudefläche (umschliessende Rechtecke
+   der Gebäude aus den Regionsdaten) im 4-m-Raster, 1024 m um die Kamera, zweimal 7 × 7 geglättet (rund ± 24 m). Ab 12 % Anteil beginnt, ab 35 % gilt die Aufhellung voll:
+   Altstadt und Strassenzüge ja, Wald, Wiesen und Bergflanken (oft ebenso dunkel und farblos wie Schatten) nein. Neu nach 96 m Weg oder alle 5 s */
+const SIEDL = { N: 256, Z: 4, x0: -1e9, z0: -1e9, t: 0, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), px: new Uint8Array(256 * 256) };
+SIEDL.tex = new THREE.DataTexture(SIEDL.px, 256, 256, THREE.RedFormat); SIEDL.tex.magFilter = SIEDL.tex.minFilter = THREE.LinearFilter; SIEDL.tex.needsUpdate = true;
+SIEDL.uTex = { value: SIEDL.tex }; SIEDL.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 1024) };
+function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = performance.now(), cx = Math.round(px / 64) * 64 - S / 2, cz = Math.round(pz / 64) * 64 - S / 2;
+  if (!(Math.abs(cx - SIEDL.x0) > 96 || Math.abs(cz - SIEDL.z0) > 96 || now - SIEDL.t > 5000)) return; SIEDL.t = now; SIEDL.x0 = cx; SIEDL.z0 = cz;
+  const A = SIEDL.a, B = SIEDL.b; A.fill(0);
+  for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;
+    for (const C of R.b3.ch) { let p = C.off;
+      for (let bi = 0; bi < C.n; bi++) { const nV = U[p + 2], v0 = p + 12, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 + R.x0 - cx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 + R.z0 - cz; p = v0 + nV * 3 + U[p + 3] * 3 + U[p + 4] * 2 + U[p + 5] * 2;
+        if (bx < -80 || bz < -80 || bx > S + 80 || bz > S + 80) continue; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
+        for (let i = 0; i < nV; i++) { const x = bx + U[v0 + i * 3] / 10, z = bz + U[v0 + i * 3 + 2] / 10; if (x < xa) xa = x; if (x > xb) xb = x; if (z < za) za = z; if (z > zb) zb = z; }
+        for (let j = Math.max(0, Math.floor(za / Z)), j1 = Math.min(N - 1, Math.floor(zb / Z)); j <= j1; j++) for (let k = Math.max(0, Math.floor(xa / Z)), k1 = Math.min(N - 1, Math.floor(xb / Z)); k <= k1; k++) A[j * N + k] = 1; } } }
+  const box = (I, O) => { for (let j = 0; j < N; j++) { let s = 0; for (let k = -3; k < N + 3; k++) { if (k + 3 < N) s += I[j * N + k + 3]; if (k - 4 >= 0) s -= I[j * N + k - 4]; if (k >= 0 && k < N) O[j * N + k] = s / 7; } }
+    for (let k = 0; k < N; k++) { let s = 0; for (let j = -3; j < N + 3; j++) { if (j + 3 < N) s += O[(j + 3) * N + k]; if (j - 4 >= 0) s -= O[(j - 4) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 7; } } };
+  box(A, B); box(A, B); const P = SIEDL.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .12) / .23, 0, 1); P[i] = t * t * (3 - 2 * t) * 255; }
+  SIEDL.tex.needsUpdate = true; SIEDL.uRect.value.set(cx, cz, 1 / S); }
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

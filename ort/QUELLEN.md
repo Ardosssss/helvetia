@@ -1246,6 +1246,27 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Eingebrannte Schatten in Städten aufhellen (Bodenbilder ohne Maske, nur in Siedlungen) (27.12.2026)
+
+- **Befund:**
+  - Schattenmasken (`pipeline/schatten.py`) gibt es nur für 152 Bilder um Beromünster. Überall sonst sind die Schlagschatten der Häuser im Luftbild eingebrannt.
+  - Beispiele: In der Berner Kramgasse war die halbe Gasse unter den Lauben fast schwarz, in Luzern ein schwarzer Streifen vor den Fassaden. Dazu kommt der Schatten, den das Spiel selbst nach dem Sonnenstand zeichnet.
+- **Messung** in der Kachel `z/h_-75_-20.jpg` (Berner Altstadt, SWISSIMAGE):
+  - Schattenpixel: Median sRGB 35 / 30 / 32, linear 0,0096, Sättigung 0,18, Blau etwa gleich Rot und Grün.
+  - Besonnte Flächen: linear 0,24.
+  - Dunkle Vegetation: Sättigung 0,45.
+  - Im Bild `lb/f_-3_3.jpg` (Grindelwald) sind Nadelwald und Bergflanken aber ebenso dunkel und farblos (Sättigung 0,22, Grün minus Blau im Median +4). Nach der Farbe allein lassen sie sich von Schatten nicht trennen. Ein erster Versuch ohne Ortsbezug machte den Wald in Grindelwald grau und wurde verworfen.
+- **Neu:**
+  - **Farbregel im Boden-Shader** (`withDetail`, `src/a_core.js`), nur auf dem Grundbild; Bilder mit Maske überdecken es wie bisher. Ein Pixel gilt als Schatten, wenn er:
+    - dunkel ist (linear unter 0,02 voll, bis 0,045 auslaufend),
+    - fast farblos ist (Sättigung unter 0,25, bis 0,38 auslaufend),
+    - nicht grün ist.
+  - **Aufhellung:** auf linear 0,11 (mittlerer Asphalt, genähert), höchstens 8-fach. Geglättet aus der nächsten Mip-Stufe (JPEG-Blöcke), zu 60 % entsättigt, ohne Blau- und Lilastich.
+  - **Siedlungskarte** (`SIEDL`, `src/c_zone.js`): Anteil Gebäudefläche (umschliessende Rechtecke der Gebäude aus den Regionsdaten) im 4-m-Raster, 1024 m um die Kamera, zweimal 7 × 7 geglättet (rund ± 24 m). Aufgehellt wird ab 12 % Anteil, voll ab 35 %. Altstädte und Strassenzüge ja; Wald, Wiesen und Bergflanken nein. Die Karte wird nach 96 m Weg oder alle 5 s neu berechnet.
+  - Weiter als 512 m von der Kamera bleibt das Luftbild wie bisher.
+- **Prüfung:** Ansichten vorher und nachher: Kramgasse Bern und Winkelriedstrasse Luzern vom Fahrbahnrand: Die schwarzen Streifen sind dunkelgrau, den Schatten zeichnet das Spiel. Luzernerstrasse Beromünster (mit Maske): unverändert. Thunersee, Sempachersee aus 70 m und Grindelwald aus 40 m: unverändert, der Wald bleibt dunkelgrün.
+- **Regression** (TAG stadtschatten): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
+
 ## Livegang 196 (27.12.2026)
 
 - **Stand:** Commit cb875e6 (Trottoirs: Asphalt im Ton der Fahrbahn, heller Randstein oben) auf allen vier Zweigen.

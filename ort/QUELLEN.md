@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 188 (27.12.2026)
+
+- **Stand:** Commit 5195904 (geparkte Autos und Trampoline im Fokusbild Schwarzenbach) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Parkplatz bei der Kapelle auf Augenhöhe (zwei Reihen Autos als Modelle), Trampolin mit gemessenem blauem Polster im Garten über seinem Luftbild. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Geparkte Autos und Trampoline im Fokusbild Schwarzenbach (27.12.2026)
 
 - **Was:** Das 10-cm-Fokusbild Schwarzenbach ist wie Neudorf von Auge erfasst (36 Ausschnitte zu 70 m mit 5-m-Raster, Kontrolle mit Rechtecken in 16 Ausschnitten zu 105 m): 52 geparkte Autos, davon 4 Lieferwagen, Pick-ups oder Wohnmobile, und 4 Trampoline. Damit sind alle fünf Fokusbilder erfasst (zusammen 538 Autos). Farben aus dem Luftbild gemessen, Automodell genähert.

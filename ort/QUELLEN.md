@@ -1246,6 +1246,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Stämme naher Bäume als Körper mit Rinde (27.12.2026)
+
+- **Befund:** Rundgang auf Augenhöhe: Im Wald standen flache braune Streifen mit hellen Längsstreifen. Die Bäume sind gekreuzte Bildflächen (`media/baeume.webp`), der Stamm ist darin flach gemalt und wirkt aus der Nähe wie ein Comic.
+- **Neu (`src/c_zone.js`, `trBuild`):** Bäume in nahen Kacheln (Stufe 2: Desktop bis 350 m, Handy bis 220 m) bekommen einen Stamm als siebenseitigen Kegelstumpf mit Rinde, je Baum mit der Krone skaliert und gedreht.
+  - Masse aus dem Baumbild gemessen. Laubbaum: Der Stamm ist dort 0,27 m breit, 0,15 m neben der Achse gemalt und reicht bis 2,7 m, wo er sich verzweigt; am Fuss ist er 0,46 m breit (bei 8,2 m Baumhöhe). Der Körper ist darum 0,28 m dick, am Fuss 0,36 m, und 2,9 m hoch; so verdeckt er den gemalten Stamm von jeder Seite. Nadelbaum: Sichtbar ist nur der unterste halbe Meter, der Körper reicht bis 1,2 m (bei 9,2 m).
+  - Die Körper werfen keinen eigenen Schatten: Den Stammschatten wirft schon die Bildfläche mit dem gemalten Stamm; mit eigenem Schatten sank die Bildrate im Dorf von 1,28 auf 1,19 (Messung je 30 s), ohne lag sie bei 1,29. Sechsseitig, 12 Dreiecke je Stamm.
+  - Rinde als Leinwand-Textur: glattes, kachelbares Rauschen, längs gestreckt, feine Längsrisse. Farbe wie der gemalte Stamm im Bild (Laub 91/74/61, sRGB) und eine Spur grauer: Laubbaum 98/84/71, Fichte rötlicher 96/76/63, Fichte mit Schuppen (genähert). Helligkeit je Baum leicht verschieden.
+- **Prüfung:** Spielbilder im Wald g_-2_-102 auf Augenhöhe: vorher flache braune Streifen, jetzt runde, schattierte Stämme mit streifiger Rinde in der Farbe des gemalten Astwerks; der Übergang zum gemalten Astwerk oben bleibt sichtbar. Erste Rinde mit groben Blöcken und zweite mit Wellenlinien verworfen. Kein Fehler in der Konsole.
+- **Regression** (TAG stamm): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,3 fps (783 ms je Bild; derselbe Lauf ohne Stämme gleich danach 750 ms, die Messmaschine war an diesem Tag langsamer); Handy 2/2, 9/9, 0 Fehler, 6,6 fps.
+
 ## Livegang 191 (27.12.2026)
 
 - **Stand:** Commit e094687 (kein Blau- und Lila-Stich im aufgehellten Schatten) auf allen vier Zweigen.

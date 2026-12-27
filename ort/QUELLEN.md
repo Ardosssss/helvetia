@@ -1246,6 +1246,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Laubbäume von oben: Kronendeckel statt Stern (27.12.2026)
+
+- **Befund:** Laubbäume bestehen aus drei gekreuzten senkrechten Bildflächen. Von oben, etwa aus dem Helikopter oder von einem Hang, waren das Sterne mit sichtbaren Lücken, nicht runde Kronen.
+- **Neu** (`treeCrown` und `baumAtlas` in `src/c_zone.js`):
+  - Der Baumatlas ist um ein Drittel höher. Oben steht wie bisher das Baumbild (`media/baeume.webp`), unten links die Krone des Laubbaums von oben.
+  - Diese Draufsicht entsteht beim Laden aus dem Laubwerk des Seitenbilds, aus dem oberen Kronenteil; Lücken bleiben Lücken. Der Rand ist lückig, die Krone zur Mitte heller (gewölbt). Form und Helligkeitsverlauf sind genähert.
+  - Jeder Laubbaum hat auf 72 % der Höhe einen waagrechten Deckel mit 80 % der Kronenbreite und dieser Draufsicht. Das gilt nah und fern, also 2 zusätzliche Dreiecke je Baum.
+  - Der Deckel ist nur von oben sichtbar. Auf Augenhöhe und von unten bleibt der Baum wie bisher.
+  - Nadelbäume bleiben unverändert.
+- **Prüfung:** Wald bei g_-2_-102 aus 120 m fast senkrecht vorher und nachher: vorher Sterne mit Lücken, nachher runde belaubte Kronen. Aus 30 m schräg: geschlossenes Kronendach. Auf Augenhöhe (Waldinneres, Wilhelmshöchi): unverändert.
+- **Regression** (TAG kronendeckel): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,5 (Median 133 ms), 0 Fehler.
+
 ## Livegang 197 (27.12.2026)
 
 - **Stand:** Commit 2965df3 (Eingebrannte Schatten in Städten aufhellen) auf allen vier Zweigen.

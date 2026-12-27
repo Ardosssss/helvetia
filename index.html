@@ -909,30 +909,41 @@ const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE
 const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
 const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
 const firTint = [[.9, 1.25, .95], [.84, 1.17, .9], [.95, 1.3, 1], [.8, 1.12, .88]].map(v => new THREE.Color(...v)), _firC = new THREE.Color();   // Nadelbäume: Bild ist fast neutral grau (49/49/47) -> dunkles Fichtengrün (≈ 44/61/45, genähert)
-const treeAtlas = canvasTex(128, 64, g => {
+// Baumatlas: oben (2/3) das Baumbild (media/baeume.webp, Laub- und Nadelbaum von der Seite), unten links (1/4 × 1/3) die Krone des Laubbaums von oben,
+// erzeugt aus dem Laubwerk des Seitenbilds (oberer Kronenteil, Lücken bleiben Lücken), lückiger Rand, zur Mitte heller (gewölbte Krone, genähert)
+const treeAtlas = canvasTex(128, 96, g => {
   for (const x of [32, 96]) { g.fillStyle = '#594b36'; g.fillRect(x - 2, 23, 4, 40); }
-  g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill();
+  g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(16, 80, 15, 15, 0, 0, TAU); g.fill();
   g.fillStyle = '#365942'; g.beginPath(); g.moveTo(96, 1); g.lineTo(119, 52); g.lineTo(73, 52); g.fill();
 });
 const treeMat = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 });
+function baumAtlas(image) { const W = image.width, Hh = image.height, D = W / 4, c = document.createElement('canvas'); c.width = W; c.height = Hh * 1.5; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(image, 0, 0); const src = g.getImageData(0, 0, W / 2, Hh).data, out = g.createImageData(D, D), o = out.data, sw = W / 2;
+  for (let j = 0; j < D; j++) for (let i = 0; i < D; i++) { const dx = (i + .5) / D * 2 - 1, dy = (j + .5) / D * 2 - 1, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+    const R = .9 + .06 * Math.sin(a * 5 + 1.3) + .04 * Math.sin(a * 11 + .4); if (r > R) continue;
+    const sx = clamp(Math.round(sw * (.5 + dx * .4)), 0, sw - 1), sy = clamp(Math.round(Hh * (.22 + dy * .17)), 0, Hh - 1), q = (sy * sw + sx) * 4, f = 1.08 - .38 * r * r, k = (j * D + i) * 4;
+    o[k] = Math.min(255, src[q] * f); o[k + 1] = Math.min(255, src[q + 1] * f); o[k + 2] = Math.min(255, src[q + 2] * f); o[k + 3] = src[q + 3]; }
+  g.putImageData(out, 0, Hh); return c; }
 loadImage('media/baeume.webp').then(image => {
-  treeMat.map = imgTexture(image);
+  treeMat.map = imgTexture(baumAtlas(image));
   treeAtlas.dispose();
 }).catch(() => {});
 
 function treeCrown(pine, planes = 3) {   // planes: gekreuzte Flächen je Baum (nah 3, mittel/fern 2: weniger Überzeichnung im dichten Wald)
   const pos = [], normal = [], uv = [], idx = [], height = pine ? 9.2 : 8.2;
-  const u = pine ? .5 : 0;
+  const u = pine ? .5 : 0, v0 = 1 / 3;    // Atlas: Seitenbild in v 1/3 bis 1, Kronen von oben darunter
   for (let i = 0; i < planes; i++) {
     const angle = i * Math.PI / planes, dx = Math.cos(angle), dz = Math.sin(angle);
     const radius = height / 2, base = pos.length / 3;
     pos.push(-radius*dx,0,-radius*dz, radius*dx,0,radius*dz,
              radius*dx,height,radius*dz, -radius*dx,height,-radius*dz);
-    uv.push(u,0, u+.5,0, u+.5,1, u,1);
+    uv.push(u,v0, u+.5,v0, u+.5,1, u,1);
     // Nach oben und aussen gerichtete Normalen beleuchten die Krone als Volumen.
     normal.push(-.6*dx,.8,-.6*dz, .6*dx,.8,.6*dz, .6*dx,.8,.6*dz, -.6*dx,.8,-.6*dz);
     for (const j of [0,1,2, 0,2,3, 2,1,0, 3,2,0]) idx.push(base + j);
   }
+  // Laubbaum: waagrechter Deckel auf 72 % der Höhe mit der Krone von oben (nur nach oben sichtbar): von oben sonst ein Stern aus den gekreuzten Flächen
+  if (!pine) { const r = height * .4, y = height * .72, b = pos.length / 3; pos.push(-r,y,-r, r,y,-r, r,y,r, -r,y,r); uv.push(0,0, .25,0, .25,v0, 0,v0); normal.push(0,1,0, 0,1,0, 0,1,0, 0,1,0); idx.push(b, b+2, b+1, b, b+3, b+2); }
   return geo({position: pos, normal, uv}, idx);
 }
 const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true), zLeafGeo2 = treeCrown(false, 2), zFirGeo2 = treeCrown(true, 2);

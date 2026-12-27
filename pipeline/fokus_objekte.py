@@ -34,8 +34,8 @@ bunt = ((mx - mn) > 35) & (b_ >= g_ - 10) & (b_ > r_ + 20)                      
 rahmen_ganz = (bunt | ((br > 85) & ~((g_ > r_ + 6) & (g_ >= b_)))).astype(np.float32)   # Rahmen: blau/türkis oder hell und nicht grün
 def scheibe(r0, r1):                                                            # Ringfilter (normiert) zwischen r0 und r1 Metern
     k = int(r1 * PX) + 1; yy, xx = np.mgrid[-k:k + 1, -k:k + 1]; d = np.hypot(yy, xx) / PX; m = ((d >= r0) & (d < r1)).astype(np.float32); return m / m.sum()
-for x, z in G['trampoline']:
-    px, py = pix(x, z); w = int(6.5 * PX); i0, j0 = max(0, int(py) - w), max(0, int(px) - w); sub = dunkel[i0:int(py) + w, j0:int(px) + w]
+for t in G['trampoline']:
+    x, z = t[:2]; px, py = pix(x, z); w = int(6.5 * PX); i0, j0 = max(0, int(py) - w), max(0, int(px) - w); sub = dunkel[i0:int(py) + w, j0:int(px) + w]
     yy, xx = np.mgrid[:sub.shape[0], :sub.shape[1]]; nah = np.hypot(yy + i0 - py, xx + j0 - px) < 1.5 * PX    # Mitte höchstens 1,5 m von der erfassten Stelle
     rahmen = rahmen_ganz[i0:int(py) + w, j0:int(px) + w]; best = (-9, 0, 0, 1.6)
     for R in np.arange(1.0, 2.45, .1):                                          # Kreissuche: innen dunkle Matte, am Rand heller oder blauer Rahmen, aussen kein Schatten
@@ -45,6 +45,7 @@ for x, z in G['trampoline']:
         if s[i, j] > best[0]: best = (s[i, j], i + i0, j + j0, R)
     sc, cy, cx, R = best
     if sc < .9: cy, cx, R = py, px, 1.6                                         # nicht sicher eingepasst: erfasste Mitte, mittlere Grösse
+    if len(t) > 2: sc, cy, cx, R = 1.0, py, px, t[2]                            # Mitte und Radius von Auge (Einpassung zog zum Schatten)
     yy, xx = np.mgrid[-int(3 * PX):int(3 * PX) + 1, -int(3 * PX):int(3 * PX) + 1]; d = np.hypot(yy, xx) / PX
     ring = (d > R) & (d < R + .45); ii, jj = (yy + int(cy))[ring], (xx + int(cx))[ring]; ok = (ii >= 0) & (ii < N) & (jj >= 0) & (jj < N); ii, jj = ii[ok], jj[ok]
     bl = bunt[ii, jj]; pol = hexf(np.median(a[ii[bl], jj[bl]], 0)) if bl.mean() > .12 else ''   # Polsterfarbe gemessen; sonst grauer Rahmen (Spiel: genähert)

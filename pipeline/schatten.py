@@ -158,13 +158,17 @@ KG, KY = math.log(32), math.log(1000)                                           
 def karte(J, Y, aus, ein, q, y_s, y_h):
     """Aufhellung und Helligkeit je Feld statt einer Zahl je Bild: Wiese, Asphalt und Kies liegen im selben Bild verschieden hell, und der Schatten
     braucht je nach Ort eine andere Anhebung bis zum Licht daneben. Je Feld mit Kantenpaaren: Licht (Band aussen) durch Schatten (Band innen) je
-    Farbkanal, mittlere Leuchtdichte beider Bänder. Leere Felder aus den Nachbarn (Gauss 1,5 Felder, gewichtet nach Pixelzahl), weit weg von
+    Farbkanal, mittlere Leuchtdichte beider Bänder, je nur die hellere Hälfte der Lichtseite und die dunklere der Schattenseite (am Rand liegt bei
+    20 cm noch Halbschatten: Licht sonst z. B. 0,16 statt 0,30, das Innere blieb zu dunkel). Eine Trennung nach Belag (warm: Wiese, Erde; neutral:
+    Asphalt, Beton) machte Asphalt neben Wiese neutral, färbte aber Höfe und Gärten im tiefen Schatten lila (dort ist Wiese fast so blau wie
+    Asphalt); darum nicht übernommen. Leere Felder aus den Nachbarn (Gauss 1,5 Felder, gewichtet nach Pixelzahl), weit weg von
     jeder Messung die Werte des ganzen Bilds. Ausgabe 64 × 128 (oben Aufhellung, unten Licht- und Schattenhelligkeit) als Bytes."""
     B = N // KF; lg = np.zeros((KF, KF, 3), np.float32); lh = np.zeros((KF, KF), np.float32); ls = lh.copy(); W = lh.copy()
     for fy in range(KF):
         for fx in range(KF):
             sl = np.s_[fy * B:(fy + 1) * B, fx * B:(fx + 1) * B]; a, e = aus[sl], ein[sl]
             if a.sum() < 20 or e.sum() < 20: continue
+            Yf = Y[sl]; a = a & (Yf >= np.median(Yf[a])); e = e & (Yf <= np.median(Yf[e]))   # hellere Hälfte Licht, dunklere Schatten (Halbschatten am Rand)
             ja, je = J[sl][a].mean(0), J[sl][e].mean(0); lg[fy, fx] = np.log(np.clip(ja / np.maximum(je, 1e-4), 1, 32))
             lh[fy, fx] = math.log(max(float(Y[sl][a].mean()), 1e-3)); ls[fy, fx] = math.log(max(float(Y[sl][e].mean()), 1e-3)); W[fy, fx] = math.sqrt(min(a.sum(), e.sum()))
     den = ndimage.gaussian_filter(W, 1.5); f = lambda v: ndimage.gaussian_filter(v * W, 1.5) / np.maximum(den, 1e-6)

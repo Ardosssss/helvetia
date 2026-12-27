@@ -1246,6 +1246,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schattenaufhellung: Lichtseite ohne Halbschatten, Farbton ohne helle Nachbarn (27.12.2026)
+
+- **Befund nach Livegang 189:**
+  - Die Karte je Feld mass die Lichtseite in einem Band 0,6 bis 2 m neben dem Schatten. Bei 20 cm liegt dort noch Halbschatten. Hausschatten auf einem Parkplatz in g_-8_-105: Lichtseite gemessen 0,16 (Median im Feld), besonnter Asphalt daneben 0,30 (lineare Leuchtdichte). Die Obergrenze lag darum zu tief, das Innere grosser Schatten blieb dunkler als das Licht daneben.
+  - Der Farbton im Schatten kam aus einer 8-fach geglätteten Bildstufe. Am Schattenrand enthält sie besonnte Nachbarn, die zehnmal heller sind und den Farbton bestimmen. Daraus wurden gelbliche Säume (Parkplatz g_-8_-105, Hausschatten 0,20 / 0,20 / 0,17 statt neutral).
+- **Korrektur:**
+  - Je Feld nur die hellere Hälfte der Lichtseite und die dunklere Hälfte der Schattenseite (`karte()` in `pipeline/schatten.py`).
+  - Farbton aus der geglätteten Stufe nur, wo diese höchstens 2,5-mal so hell ist wie die Stelle selbst (bis 1 voll, darüber auslaufend); sonst der Farbton der Stelle.
+- **Versucht und verworfen: Trennung nach Belag.** Karte je Feld für warmen (Wiese, Erde, Garten) und neutralen Belag (Asphalt, Beton, Kies), Einteilung nach (R + G − 2 B) / Summe, der Schatten mit der Aufhellung grauer Felder abgeglichen, dazu der Anteil warmer Lichtseite im Feld als Vorrang. Graue Beläge brauchen tatsächlich mehr Rot und Blau (Dorf g_-8_-105: grau 12,6 / 13,1 / 9,8, Wiese 7,6 / 10,0 / 5,2), und der Parkplatz wurde neutral grau. Aber tiefer Schatten auf Wiese und Gärten ist fast so blau wie auf Asphalt: Höfe und Gärten wurden lila-grau, auf Wiesen entstanden fahle Flecken. Mit Grünanteil (2 G − R − B) statt warm/neutral wurde am Waldrand ein Stück Wiese fahl. Eine Wiese, die als Asphalt gilt, fällt stärker auf als umgekehrt, darum nicht übernommen. Aufgehellter Asphalt neben Wiese bleibt leicht grünlich.
+- **Prüfung:** Aufgehelltes Inneres (Zone ab 0,75) geteilt durch das Licht in einem Ring 2 bis 5 m daneben, Nachbildung des Shaders, ideal 1: Waldrand g_-2_-102 0,67 → 0,99, Obstwiese 0,75 → 0,98, Parkplatz g_-8_-105 0,63 → 0,79, Dorf g_-8_-105 zwei Stellen 0,97 → 1,18 und 0,99 → 1,26 (dort jetzt etwas zu hell). Mittlerer Fehler (Betrag des Logarithmus) 0,24 → 0,13. Spielbilder: Waldrand von oben heller und gelblicher wie die besonnte Wiese, Dorf von oben und aus 8 m ohne lila Flecken, Beromünster (Hirschenplatz, Parkstreifen, Draufsicht, Gärten) gleich wie Livegang 189 oder etwas heller. Kein Fehler in der Konsole.
+- **Daten:** Neu gerechnet für alle 152 Bilder (Masken unverändert bis auf Rundung), Karten 1,1 MB statt 0,8 MB, zusammen 6,4 MB.
+- **Regression** (TAG lichtseite): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,4 fps; Handy 2/2, 9/9, 0 Fehler, 7,0 fps.
+
 ## Livegang 189 (27.12.2026)
 
 - **Stand:** Commit 93f1eee (Schattenaufhellung auf den Gemeindekacheln und je 6,6-m-Feld) auf allen vier Zweigen.

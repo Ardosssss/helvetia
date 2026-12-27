@@ -12,10 +12,13 @@ function schattenAn(im) { if (im.sTex || im.sLaden) return; im.sLaden = true;
     im.sTex = t; ovlUpd(); }).catch(() => {}).then(() => { im.sLaden = false; }); }
 // Überlagerung: je 800-m-Kachel (Stufe 4, nicht Fokus) die zwei der Kamera nächsten geladenen Fokusbilder, die sie schneiden. Nach jedem Laden und Freigeben neu,
 // damit kein Material auf eine freigegebene Textur zeigt. Schattenmaske erst, wenn sie geladen ist.
-function ovlUpd() { const O = IMGS.filter(o => o.ovl && o.state === 'ready' && o.tex), d = o => Math.hypot(clamp(camX, o.x0, o.x1) - camX, clamp(camZ, o.z0, o.z1) - camZ);
-  for (const im of IMGS) { if (!im.hoch || !im.mat) continue; const U = im.mat.userData.sU, L = O.filter(o => o.x0 < im.x1 && o.x1 > im.x0 && o.z0 < im.z1 && o.z1 > im.z0).sort((a, b) => d(a) - d(b));
+function ovlUpd() { const O = IMGS.filter(o => o.ovl && o.state === 'ready' && o.tex), d = o => Math.hypot(clamp(camX, o.x0, o.x1) - camX, clamp(camZ, o.z0, o.z1) - camZ) - (o.ovlM < .15 ? 100 : 0);
+  for (const im of IMGS) { if (!im.hoch || !im.mat) continue; const U = im.mat.userData.sU, L = O.filter(o => o.x0 < im.x1 && o.x1 > im.x0 && o.z0 < im.z1 && o.z1 > im.z0).sort((a, b) => d(a) - d(b)).slice(0, 2);
+    if (L.length === 2 && L[1].ovlM < L[0].ovlM) L.reverse();     // Platz 1 zuerst, Platz 0 darüber: das schärfere Bild gewinnt, wo beide liegen
     for (const k of [0, 1]) { const o = L[k]; if (!o) { U['fRect' + k].value.set(0, 0, 0, 0); U['fTex' + k].value = U['sTex' + k].value = SCH_LEER; continue; }
-      U['fTex' + k].value = o.tex; U['fRect' + k].value.set(o.x0, o.z0, 1 / (o.x1 - o.x0), 1 / (o.z1 - o.z0)); U['sTex' + k].value = o.sTex || SCH_LEER; U['sGain' + k].value.fromArray(o.sTex ? o.schatten.gain : [1, 1, 1]); U['sY' + k].value.fromArray(o.schatten ? o.schatten.sY : [0, 0, 0, 0]); } } }
+      U['fTex' + k].value = o.tex; U['fRect' + k].value.set(o.x0, o.z0, 1 / (o.x1 - o.x0), 1 / (o.z1 - o.z0)); U['sTex' + k].value = o.sTex || SCH_LEER; U['sGain' + k].value.fromArray(o.sTex ? o.schatten.gain : [1, 1, 1]); U['sY' + k].value.fromArray(o.schatten ? o.schatten.sY : [0, 0, 0, 0]);
+      const p = L[1 - k], gl = (u, v) => Math.abs(u - v) < .5, nb = p && !o.schatten && !p.schatten && gl(o.x1 - o.x0, p.x1 - p.x0);   // Nachbarkachel gleicher Grösse ohne Schattenmaske: dort harte Kante, sonst 15 m Übergang
+      U['fFe' + k].value.set(nb && gl(o.x0, p.x1) && gl(o.z0, p.z0) ? .001 : 15, nb && gl(o.x1, p.x0) && gl(o.z0, p.z0) ? .001 : 15, nb && gl(o.z0, p.z1) && gl(o.x0, p.x0) ? .001 : 15, nb && gl(o.z1, p.z0) && gl(o.x0, p.x0) ? .001 : 15); } } }
 /* Besonders scharfe 800-m-Kacheln (pr 4): nur rund um die Kamera geladen, weiter weg wieder freigegeben */
 const HI_IN = coarse ? 380 : 900, HI_OUT = coarse ? 650 : 1400, HI_MAX = coarse ? 4 : 9;     // Handy: kleinerer Kreis, damit der Grafikspeicher reicht; höchstens HI_MAX Bilder zugleich (die nächsten)
 const _hi = [];

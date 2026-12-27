@@ -1246,6 +1246,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gemeindekacheln 20 cm als Bodenbild (27.12.2026)
+
+- **Was:** Die 150 Gemeindekacheln mit Orthofoto (20 cm, 420 m) liegen jetzt wie die Fokusbilder über den 800-m-Bodenkacheln (0,39 m). Bisher trugen sie nur die Dächer, weil kein Geländestück unter 800 m in eine 420-m-Kachel passt. Die 16 Kacheln ohne Orthofoto bleiben weg (gekippte Dächer lägen sonst auf der Strasse).
+- **Auswahl:** je Bodenkachel weiterhin zwei Bilder, die der Kamera nächsten. 10-cm-Fokusbilder haben 100 m Vorsprung, und das schärfere Bild liegt oben. Zwischen zwei benachbarten Gemeindekacheln gibt es keinen Übergang (harte Kante, beide Bilder sind dasselbe Luftbild). Gegen die 800-m-Kachel und am Rand der Fokusbilder bleibt der Übergang von 15 m.
+- **Kosten:** keine zusätzlichen Downloads, die Kacheln sind rund um die Kamera schon für die Dächer geladen (höchstens 9, Handy 4). Der Shader liest weiter zwei Bilder.
+- **Traufstreifen, nicht übernommen:** Den Versatz vom nächsten Maskenpunkt lesen ergab 20-cm-Blöcke statt der Wellen. Ein geglättetes Versatzfeld (Kantenpunkte über 0,6 m gemittelt) sah von oben kaum anders aus. Es bleibt beim bisherigen Stand.
+- **Prüfung:** Gunzwil von oben (Gartenbeete, Schafe, Wiese schärfer), schräg aus 20 bis 25 m, Augenhöhe an der Strasse, gemeinsame Kante zweier Kacheln und Ecke von drei Kacheln aus 50 und 140 m (keine Naht), Westrand des Fokusbilds Beromünster (Stiftsgarten statt Brei), Prüfwand Hirschenplatz unverändert. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG gemboden): Desktop 2/2 Ziele, 9/9 Wände, 1,6 Bilder/s (Median 617 ms); Gegenprobe nur Fahrt: alter Stand 1,8 Bilder/s (567 ms), neuer Stand 1,8 (550 ms), der Schritt kostet nichts Messbares. Handy 2/2, 9/9, 8,7 Bilder/s. 0 Fehler.
+
 ## Livegang 184 (27.12.2026)
 
 - **Stand:** Commit a61b897 (geparkte Autos im ganzen Fokusbild Beromünster, 179) auf allen vier Zweigen.

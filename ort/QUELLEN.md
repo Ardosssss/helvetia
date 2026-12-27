@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 183 (27.12.2026)
+
+- **Stand:** Commit 50a2190 (geparkte Autos aus dem 10-cm-Luftbild in Beromünster, Fokus-Autos repariert) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Grosser Parkplatz Nord auf Augenhöhe und von oben, Parkstreifen am Hirschenplatz: die Autos stehen als Blender-Modelle in den gemessenen Farben dort, wo das Luftbild sie zeigt. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Geparkte Autos aus dem 10-cm-Luftbild in Beromünster, Fehler bei den Fokus-Autos behoben (26.12.2026)
 
 - **Befund:** Seit dem scharfen Luftbild am Boden lagen die Autos des Bildes in Beromünster deutlich sichtbar flach auf Parkplätzen und Vorplätzen. Ausserdem zeichnete das Spiel die geparkten Autos der Fokusgebiete (Chappelhof, 95 Autos) seit den Blender-Autos als schwarze Strichfetzen: `umgVerbinde` hängte die Rohdaten der Modelle aneinander und übersah, dass diese einen Index und Normalen als Bytes haben.

@@ -143,7 +143,7 @@ const umgFokus = Promise.all([umgJson('ort/fokus.json'), umgJson('ort/neigung.js
       for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
   dazu(); const B = (d && d.bilder) || [];
   // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos
-  UMG_FOKUS = B.filter(b => b.objekte).map(b => [b.x0 - 5, b.z0 - 5, b.x1 + 5, b.z1 + 5]);
+  UMG_FOKUS = B.filter(b => b.objekte).map(b => { const r = b.objekte.bereich || [b.x0, b.z0, b.x1, b.z1]; return [r[0] - 5, r[1] - 5, r[2] + 5, r[3] + 5]; });   // bereich: nur dort erfasst (Beromünster: Kerngebiet)
   for (const v of vehicles.slice()) if (v.reg && !v.keep && !v.driver && umgImFokus(v.x, v.z)) removeVehicle(v);
   umgBereit.then(U => { if (!U) return;
     for (const b of B) { const o = b.objekte; if (!o) continue;
@@ -294,9 +294,11 @@ function umgZelle(c) { const out = [], wasser = [], ms = [];
   if (c.blume.length) { const im = new THREE.InstancedMesh(umgBlumeGeo, umgBlumeMat, c.blume.length);
     c.blume.forEach(([x, z, r, f], i) => { const rr = Math.max(.3, Math.min(1.3, r)), s = h2(Math.round(x * 9), Math.round(z * 9)); im.setMatrixAt(i, TM(x - c.x, H(x, z) - .05, z - c.z, rr, .55 + s * .35, rr, 0, s * TAU, 0)); im.setColorAt(i, new THREE.Color(umgFarbe(f, '#c8503c'))); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(c.x, 0, c.z); im.receiveShadow = true; ms.push(im); }
-  if (c.auto.length) { const T = [];                                                      // geparkte Autos (Fokusgebiet): Lage, Richtung und Farbe aus dem 10-cm-Luftbild, Modell genähert
-    for (const q of c.auto) { const y = H(q.x, q.z), g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); T.push(g); umgAutoKante(q, y); }
-    const m = new THREE.Mesh(umgVerbinde(T), vehMat); for (const g of T) g.dispose(); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; ms.push(m); }
+  if (c.auto.length) { const P = [];                                                      // geparkte Autos (Fokusgebiet): Lage, Richtung und Farbe aus dem 10-cm-Luftbild, Modell genähert
+    for (const q of c.auto) { const y = q.y = H(q.x, q.z), f = umgFarbe(q.f, '#8e9aa3'), M = TM(q.x - c.x, y, q.z - c.z, 1, 1, 1, 0, q.a, 0); umgAutoKante(q, y);
+      const v = q.k === 'van', L = v ? 5.3 : 4.4, W = v ? 2 : 1.8;                          // ferne Stufe: Unterbau in Wagenfarbe, Aufbau mit Fenstern dunkel
+      for (const [b, col] of [[new THREE.BoxGeometry(W, v ? 1.15 : .62, L).translate(0, v ? .9 : .65, 0), f], [new THREE.BoxGeometry(W * .9, v ? .55 : .45, L * (v ? .82 : .52)).translate(0, v ? 1.75 : 1.18, v ? -.3 : -.25), '#2a323b']]) { _col.set(col); const n = b.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([_col.r, _col.g, _col.b], i * 3); b.setAttribute('color', new THREE.BufferAttribute(a, 3)); b.applyMatrix4(M); P.push(b); } }
+    const mf = new THREE.Mesh(umgVerbinde(P), vehMat); for (const g of P) g.dispose(); mf.position.set(c.x, 0, c.z); mf.receiveShadow = true; mf.userData.auto = true; mf.visible = false; c.autoLod = [null, mf]; ms.push(mf); }   // volle Stufe baut updUmgebung, sobald die Zelle nah ist
   if (c.bach) umgBachBau(c, ms);
   if (kante) c.kante = umgBuschKante(kante);
   for (const m of ms) scene.add(m); c.ms = ms; }
@@ -314,15 +316,33 @@ function umgImBusch(x, z, y) { const R = regions.get(RK(Math.floor(x / REG), Mat
   for (const [bx, bz, a, l, w, top, rund] of q) { if (y > top) continue; const dx = x - bx, dz = z - bz; if (rund) { if (dx * dx + dz * dz < (l + .3) * (l + .3)) return true; continue; }
     const ux = Math.cos(a), uz = Math.sin(a); if (Math.abs(dx * ux + dz * uz) < l + .3 && Math.abs(-dx * uz + dz * ux) < w + .3) return true; }
   return false; }
-function umgVerbinde(gs) { let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
-  for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
-  return out; }
+function umgVerbinde(gs) { gs = gs.map(g => g.index ? g.toNonIndexed() : g); let n = 0; for (const g of gs) n += g.attributes.position.count; const out = new THREE.BufferGeometry();     // Geometrien mit eigenen Vertexfarben aneinanderhängen
+  for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let i = 0; for (const g of gs) { const A = g.attributes[k]; for (let j = 0; j < A.count; j++, i += 3) { a[i] = A.getX(j); a[i + 1] = A.getY(j); a[i + 2] = A.getZ(j); } } out.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
+  return out; }   // Blender-Modelle (Autos): mit Index und Normalen als Bytes, darum aufgelöst und über getX gelesen
+// Volle Stufe der geparkten Autos einer Zelle (Blender-Modell): Grundform je Modell einmal ohne Index vorbereitet, je Auto gedreht, verschoben und
+// gefärbt (Bereiche wie autoBlender). Fehlt das Modell noch, der bisherige Weg über vehGeo.
+const UMG_AB = new Map();
+function umgAutoBasis(kind) { if (UMG_AB.has(kind)) return UMG_AB.get(kind); const A = KUH.A, V = A && ((coarse && A[kind + '_grob']) || A[kind] || A[kind + '_grob']); if (!V) return null;
+  const n = V.idx.count, P = new Float32Array(n * 3), N = new Float32Array(n * 3), G = new Uint8Array(n);
+  for (let i = 0; i < n; i++) { const v = V.idx.getX(i); P[i * 3] = V.pos.getX(v); P[i * 3 + 1] = V.pos.getY(v); P[i * 3 + 2] = V.pos.getZ(v); N[i * 3] = V.nor.getX(v); N[i * 3 + 1] = V.nor.getY(v); N[i * 3 + 2] = V.nor.getZ(v); G[i] = V.reg[v]; }
+  const B = { n, P, N, G }; UMG_AB.set(kind, B); return B; }
+function umgAutoNah(c) { const B = c.auto.map(q => umgAutoBasis(q.k === 'van' ? 'van' : 'sedan')); let geo;
+  if (B.every(Boolean)) { let n = 0; for (const b of B) n += b.n; const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0;
+    c.auto.forEach((q, j) => { const b = B[j], s = Math.sin(q.a), co = Math.cos(q.a), X = q.x - c.x, Z = q.z - c.z;
+      const F = [parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16), 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee].map(h => { _col.set(h); return [_col.r, _col.g, _col.b]; });
+      for (let i = 0; i < b.n; i++, o += 3) { const x = b.P[i * 3], z = b.P[i * 3 + 2], nx = b.N[i * 3], nz = b.N[i * 3 + 2], f = F[b.G[i]] || F[0];
+        P[o] = X + co * x + s * z; P[o + 1] = q.y + b.P[i * 3 + 1]; P[o + 2] = Z - s * x + co * z; N[o] = co * nx + s * nz; N[o + 1] = b.N[i * 3 + 1]; N[o + 2] = -s * nx + co * nz; C[o] = f[0]; C[o + 1] = f[1]; C[o + 2] = f[2]; } });
+    geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.BufferAttribute(C, 3)); }
+  else { const T = c.auto.map(q => { const g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, q.y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); return g; }); geo = umgVerbinde(T); for (const g of T) g.dispose(); }
+  const m = new THREE.Mesh(geo, vehMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; m.userData.auto = true; scene.add(m); c.ms.push(m); return m; }
 function umgAutoKante(q, y) { const R = regions.get(RK(Math.floor(q.x / REG), Math.floor(q.z / REG))); if (!R || !R.segs || q.R === R) return; q.R = R;     // Umriss als Kollisionskante (1,5 m hoch), je Region einmal
   const L = q.k === 'van' ? 2.75 : 2.3, W = q.k === 'van' ? 1.05 : .95, fx = Math.sin(q.a), fz = Math.cos(q.a), P = [[L, W], [L, -W], [-L, -W], [-L, W]].map(([l, w]) => [q.x + fx * l + fz * w, q.z + fz * l - fx * w]);
   for (let i = 0; i < 4; i++) regSeg(R, P[i][0], P[i][1], P[(i + 1) % 4][0], P[(i + 1) % 4][1], y + 1.5); }
-function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgHeckeGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = null; }
+function umgFrei(c) { if (!c.ms) return; for (const m of c.ms) { scene.remove(m); m.geometry !== umgBuschGeo && m.geometry !== umgHeckeGeo && m.geometry !== umgBlumeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); if (m.userData.frei) m.userData.frei(); } c.ms = c.autoLod = null; }
 let _umgT = 0;
 function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); if (now - _umgT < 400) return; _umgT = now; let neu = 0;
   for (const c of UMG.F.values()) { const d = Math.hypot(c.x - px, c.z - pz);
     if (d > UMG_SICHT + 180) { if (c.ms) umgFrei(c); continue; }
-    if (d < UMG_SICHT && !c.ms && neu < 3) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || R.state !== 'ready') continue; umgZelle(c); neu++; } } }
+    if (d < UMG_SICHT && !c.ms && neu < 3) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || R.state !== 'ready') continue; umgZelle(c); neu++; }
+    if (c.autoLod) { const nah = Math.hypot(clamp(px, c.x - UMG_F / 2, c.x + UMG_F / 2) - px, clamp(pz, c.z - UMG_F / 2, c.z + UMG_F / 2) - pz) < 90; if (nah && !c.autoLod[0] && neu < 3) { c.autoLod[0] = umgAutoNah(c); neu++; }
+      if (c.autoLod[0]) c.autoLod[0].visible = nah; c.autoLod[1].visible = !(nah && c.autoLod[0]); } } }   // geparkte Autos: Blender-Modell bis 90 m vom Zellrand, dahinter Quader

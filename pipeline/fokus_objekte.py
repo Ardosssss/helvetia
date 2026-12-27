@@ -54,6 +54,6 @@ PO = G.get('pools', {}); pools_neu = []
 for x, z, d in PO.get('neu', []):                                               # übersehene Pools: Farbe = Median im inneren Kreis
     px, py = pix(x, z); r = d / 2 * .6 * PX; yy, xx = np.mgrid[-int(r):int(r) + 1, -int(r):int(r) + 1]; m = np.hypot(yy, xx) <= r
     pools_neu.append({'q': 'luftbild10', 'x': x, 'z': z, 'l': d, 'b': d, 'a': 0, 'rund': True, 'p': None, 'f': hexf(np.median(a[(yy + int(py))[m], (xx + int(px))[m]], 0))})
-B['objekte'] = {'autos': autos, 'trampoline': tramp, 'spielplaetze': spiel, 'pools': pools_neu, 'pools_rund': PO.get('rund', []), 'quelle': 'Von Auge im Luftbild SWISSIMAGE 10 cm (2024, © swisstopo) erfasst und geprüft (pipeline/fokus_geprueft.json); Farben, Trampolin-Mitte und -Radius gemessen (pipeline/fokus_objekte.py). Automodell genähert.'}
+B['objekte'] = {'autos': autos, 'trampoline': tramp, 'spielplaetze': spiel, 'pools': pools_neu, 'pools_rund': PO.get('rund', []), **({'bereich': G['bereich']} if 'bereich' in G else {}), 'quelle': 'Von Auge im Luftbild SWISSIMAGE 10 cm (2024, © swisstopo) erfasst und geprüft (pipeline/fokus_geprueft.json); Farben, Trampolin-Mitte und -Radius gemessen (pipeline/fokus_objekte.py). Automodell genähert.'}
 json.dump(L, open(FP, 'w'), ensure_ascii=False, indent=1)
 print(name, 'Autos', len(autos), '| Trampoline', len(tramp), '| Spielplätze', len(spiel), 'mit', sum(len(q['geraete']) for q in spiel), 'Geräten')

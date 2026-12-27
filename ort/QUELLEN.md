@@ -1246,6 +1246,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kein Blau- und Lila-Stich im aufgehellten Schatten (27.12.2026)
+
+- **Befund:** Auf Augenhöhe war der Boden vor schattigen Fassaden bläulich bis lila verschmiert (Regressionsbilder Stift, Gärbigass, Hauptstrasse Gunzwil), der Parkstreifen am Hirschenplatz lila. Im Schatten ist der Boden nur vom Himmel beleuchtet und darum blau. Die Aufhellung je Kanal rechnet das nicht ganz heraus, wo im selben Feld Wiese und Asphalt gemischt gemessen werden; das JPEG-Farbrauschen im tiefen Schatten kommt dazu.
+- **Korrektur (Shader, `withDetail` in `src/a_core.js`):** Nach dem Aufhellen wird Blau über Rot und Grün und gemeinsames Rot und Blau über Grün (Lila) abgezogen, im Mass des Aufhellungsgewichts. Böden sind kaum blau oder lila: Grün (Wiese), Braun (Erde, Holz) und Grau (Asphalt, Beton) bleiben unverändert. Keine neue Berechnung der Masken und Karten.
+- **Prüfung:** Nachbildung des Shaders: Parkstreifen am Hirschenplatz von lila zu neutral grau, bläuliche Plätze in Beromünster grau, Obstwiese und Wiese unverändert grün. Spielbilder: Hirschenplatz auf Augenhöhe und Parkstreifen ohne Lila-Stich; Regressionsbilder vor den Fassaden (Gärbigass, Hauptstrasse Gunzwil, Badgass) mit schwächeren lila Schlieren. Der bläuliche Grundton dort bleibt: Die Stellen liegen im Spielschatten der Häuser, das Himmelslicht des Spiels ist blau. Kein Fehler in der Konsole.
+- **Regression** (TAG blaustich): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,4 fps; Handy 2/2, 9/9, 0 Fehler, 6,2 fps, wiederholt 6,6 fps (Messmaschine schwankt zwischen 6,2 und 7,3).
+
 ## Livegang 190 (27.12.2026)
 
 - **Stand:** Commit ea9bc1c (Schattenaufhellung: Lichtseite ohne Halbschatten, Farbton ohne helle Nachbarn) auf allen vier Zweigen.

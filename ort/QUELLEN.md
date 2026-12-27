@@ -1246,6 +1246,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Seespiegelung: Ufer, Hügel und Berge spiegeln sich im See, Wellen ohne Streifen (27.12.2026)
+
+- **Befund:** Die Seen spiegelten nur den Himmel. Unter dem Ufer fehlte das dunkle Spiegelbild von Wald, Hügeln und Bergen, und das Wasser wirkte bis an den Horizont hell. Die vier gleichmässigen Wellenzüge erzeugten aus 10 m Höhe ab etwa 50 m regelmässige Querstreifen (Moiré).
+- **Neu** (`lakeMaterial` und `spiegelUpd` in `src/b_world.js`, für alle Seen und Flüsse):
+  - **Horizonttabelle ab der Kamera:** 64 Richtungen × 32 Abstände (4 m bis 20 km, logarithmisch). Gelände aus dem gezeichneten Höhenmodell `H`, Erdkrümmung mit Refraktion (k = 0,13), Land mit 6 m Bewuchs und Häusern (genähert). Je Richtung und Startpunkt hält sie fest:
+    - den steilsten Winkel, unter dem Gelände hinter dem Startpunkt über den Wasserspiegel ragt,
+    - den Abstand dieses Punkts,
+    - den Wasserspiegel (erstes Wasser in dieser Richtung),
+    - die Farbe dort aus dem feinsten geladenen Luftbild (3 × 3 Bildpunkte),
+    - die Beleuchtung des Hangs: Lambert mit 35 % Himmelslicht, bezogen auf ebenes Land.
+  - Die Tabelle wird neu berechnet nach 40 m Weg, 8 m Höhe oder 10 s, höchstens alle 0,4 s.
+  - **Shader:** Bleibt der Spiegelstrahl eines Wasserpunkts unter diesem Winkel, spiegelt der See Gelände statt Himmel:
+    - Licht aus Sonnen- und Horizontfarbe (Anteile 0,5 und 0,35, genähert, so hell wie das Land daneben).
+    - Dunst wie der Nebel der Szene.
+    - Für den Spiegeltest zählt die halbe Wellenneigung; das Spiegelbild ist so nur leicht zerrissen.
+  - **Wellen:**
+    - Sechs statt vier Wellenzüge, zwei davon kurz (1,8 und 2,3 m).
+    - Jeder Zug wird ausgeblendet, sobald ein Bildpunkt mehr als etwa ein Viertel seiner Wellenlänge deckt. Das ersetzt das feste Ausblenden zwischen 60 und 700 m.
+    - Windböen als grossflächiges Rauschen (rund 140 m), das langsam zieht, mit ruhigeren und stärker gekräuselten Stellen.
+    - Nicht mehr aufgelöste Wellen machen das Spiegelbild unschärfer.
+- **Prüfung:** Ansichten auf Augenhöhe vorher und nachher: Sempachersee aus 12 m und aus 1 m über dem Wasser, Vierwaldstättersee vor Luzern, Thunersee bei Spiez. Danach liegt unter dem fernen Ufer das dunkle Spiegelbild von Wald und Hügeln; am Thunersee ist der bewaldete Hang dunkel und sind ferne Berge im Dunst hell. Die Querstreifen der Wellen sind weg. Die Tabelle wurde im Spiel ausgelesen: Am Thunersee liegen die Winkel zu den Bergen bei 0,02 bis 0,27 (1 bis 15°). Eine Ansicht des Sempachersees mit der Kamera unter dem Wasserspiegel (grüne Fläche) war ein Fehler des Prüfskripts, nicht des Spiels.
+- **Regression** (TAG spiegel): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
+
 ## Livegang 193 (27.12.2026)
 
 - **Stand:** Commit 2dcc113 (Waldboden: Laubstreu und Moos unter dichtem Wald) auf allen vier Zweigen.

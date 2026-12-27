@@ -920,7 +920,14 @@ const treeMat = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 }
 // Nahe Laubbäume (Stufe 2, mit Stamm und Ästen als Körper): im Seitenbild gemalten Stamm und Äste weglassen. Braun (Rot über Grün und über 1,23 × Blau, linear)
 // sind dort 14 270 Bildpunkte, fast nur in der unteren Hälfte; Laub ist grün (77 902, Grün ≥ Rot). Den Schatten wirft weiter die ganze Bildfläche
 const treeMatNah = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 });
-treeMatNah.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\n if (vMapUv.x < .5 && vMapUv.y > .3334 && sampledDiffuseColor.r > sampledDiffuseColor.g && sampledDiffuseColor.r > sampledDiffuseColor.b * 1.23) discard;\n#endif'); };
+// Laubfarbe: das Laub im Baumbild (Median sRGB 65/86/31, Sättigung 0,64) ist viel gelbgrüner als Laubwald im Luftbild (g_-2_-102: 66/79/60, Sättigung 0,24).
+// Linear 57 % zur Helligkeit hin entsättigt und mal 0,90 trifft das Luftbild in allen drei Kanälen (Rot 0,85 statt 0,77, Grün 1,08 statt 1,10, Blau 0,64 der Helligkeit):
+// nahe Bäume passen so zum Wald, der in der Ferne aus dem Luftbild gezeichnet wird. Das Luftbild ist aus grosser Höhe durch Dunst aufgenommen: bis 30 m nur 30 %, ab 200 m
+// die vollen 57 %. Nur Laub (grüne Bildpunkte des Laubbaums, Kronendeckel); gemalte Stämme und Nadelbäume wie bisher
+// eigener Programmschlüssel je Material: gleicher Quelltext von onBeforeCompile, sonst teilen beide ein Programm (und der nahe Baum verlöre das Weglassen des Stamms)
+for (const [m, ohneStamm] of [[treeMat, false], [treeMatNah, true]]) { m.customProgramCacheKey = () => ohneStamm ? 'baumNah1' : 'baum1'; m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\n' +
+  (ohneStamm ? ' if (vMapUv.x < .5 && vMapUv.y > .3334 && sampledDiffuseColor.r > sampledDiffuseColor.g && sampledDiffuseColor.r > sampledDiffuseColor.b * 1.23) discard;\n' : '') +
+  ' if (vMapUv.x < .5 && sampledDiffuseColor.g >= sampledDiffuseColor.r) diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722))), diffuseColor.rgb, 1.0 - mix(.3, .57, smoothstep(30.0, 200.0, length(vViewPosition)))) * .9;\n#endif'); }; }
 function baumAtlas(image) { const W = image.width, Hh = image.height, D = W / 4, c = document.createElement('canvas'); c.width = W; c.height = Hh * 1.5; const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(image, 0, 0); const src = g.getImageData(0, 0, W / 2, Hh).data, out = g.createImageData(D, D), o = out.data, sw = W / 2;
   for (let j = 0; j < D; j++) for (let i = 0; i < D; i++) { const dx = (i + .5) / D * 2 - 1, dy = (j + .5) / D * 2 - 1, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);

@@ -1246,6 +1246,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Laubfarbe der Bäume nach dem Luftbild (27.12.2026)
+
+- **Befund:** Die 3D-Laubbäume leuchteten hellgrün. Der Wald, der in der Ferne aus dem Luftbild gezeichnet wird, ist viel gedeckter; am Übergang war das ein sichtbarer Farbsprung.
+- **Messung:**
+  - Laub im Baumbild (`media/baeume.webp`, Grün ≥ Rot): Median sRGB 65 / 86 / 31, Sättigung 0,64.
+  - Laubwald im 20-cm-Luftbild `g_-2_-102` (grüne Bildpunkte im Wald westlich von (−600, −42 700)): 66 / 79 / 60, Sättigung 0,24.
+  - Die Helligkeit ist fast gleich (linear 0,079 zu 0,071), das Baumbild ist aber viel gelbgrüner.
+  - Linear 57 % zur Helligkeit hin entsättigt und mal 0,90 trifft das Luftbild in allen drei Kanälen (relativ zur Helligkeit: Rot 0,85 statt 0,77, Grün 1,08 statt 1,10, Blau 0,64 statt 0,64).
+- **Neu** (Baummaterialien in `src/c_zone.js`):
+  - Grüne Bildpunkte des Laubbaums und der Kronendeckel werden entsättigt und mit 0,90 multipliziert.
+  - Das Luftbild ist aus grosser Höhe durch Dunst aufgenommen. Darum gilt bis 30 m nur 30 % Entsättigung, steigend bis zu den vollen 57 % ab 200 m (Verlauf genähert).
+  - Gemalte Stämme und Nadelbäume bleiben unverändert.
+  - Jedes der beiden Baummaterialien hat einen eigenen Programmschlüssel. Bei gleichem Quelltext teilte three.js sonst beiden dasselbe Programm zu, und nahe Bäume zeigten wieder den gemalten Stamm. Das fiel bei der Prüfung auf und ist behoben.
+- **Prüfung:** Wald bei g_-2_-102 aus 120 m, aus 30 m und auf Augenhöhe vorher und nachher: gedecktes Grün statt Hellgrün, kein Farbsprung zum fernen Wald. Im Waldinneren weiter Stämme mit Gabeln ohne gemalte Äste. Wilhelmshöchi und Winkelriedstrasse: Strassenbäume natürlich grün.
+- **Regression** (TAG laubfarbe): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler.
+
 ## Livegang 199 (27.12.2026)
 
 - **Stand:** Commit 64b47b2 (Nahe Laubbäume: Stamm und Äste als Körper statt gemalt) auf allen vier Zweigen.

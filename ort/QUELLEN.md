@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 194 (27.12.2026)
+
+- **Stand:** Commit 7ae887c (Seespiegelung: Ufer, Hügel und Berge spiegeln sich im See, Wellen ohne Streifen) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Thunersee bei Spiez aus 3 m über dem Wasser: dunkles Spiegelbild des bewaldeten Hangs, ferne Berge im Dunst hell, Wellen ohne Streifen, wie getestet. Bild geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Seespiegelung: Ufer, Hügel und Berge spiegeln sich im See, Wellen ohne Streifen (27.12.2026)
 
 - **Befund:** Die Seen spiegelten nur den Himmel. Unter dem Ufer fehlte das dunkle Spiegelbild von Wald, Hügeln und Bergen, und das Wasser wirkte bis an den Horizont hell. Die vier gleichmässigen Wellenzüge erzeugten aus 10 m Höhe ab etwa 50 m regelmässige Querstreifen (Moiré).

@@ -124,7 +124,7 @@ function latticeTower(x, y, z, hh) {
 
 /* ============================================================ Strassennetze (Region oder Landesstrassen-Zelle) */
 const roadSets = new Set(), GK = (cx, cz) => (cx + 8192) * 16384 + cz + 8192;
-const RC = [C3(0x50545a), C3(0x50545a), C3(0x53575c), C3(0x565a5f), C3(0x5b5f63), C3(0x65686b), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x98968f), WHITE = C3(0xf2f2ec);
+const RC = [C3(0x50545a), C3(0x50545a), C3(0x53575c), C3(0x565a5f), C3(0x5b5f63), C3(0x65686b), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x62615e), WHITE = C3(0xf2f2ec);
 function roadPos(rd, s, out) { const c = rd.cum; let lo = 0, hi = rd.n - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (c[m] <= s) lo = m; else hi = m - 1; } const P = rd.pts, t = clamp((s - c[lo]) / ((c[lo + 1] - c[lo]) || 1), 0, 1); out.x = P[lo * 2] + (P[lo * 2 + 2] - P[lo * 2]) * t; out.z = P[lo * 2 + 1] + (P[lo * 2 + 3] - P[lo * 2 + 1]) * t; out.tx = P[lo * 2 + 2] - P[lo * 2]; out.tz = P[lo * 2 + 3] - P[lo * 2 + 1]; const l = Math.hypot(out.tx, out.tz) || 1; out.tx /= l; out.tz /= l; return out; }
 function makeRoadSet(list, names, ox, oz, urbanAt, dorf, eigen) {        // eigen: Strassen einer Region – Fahrbahnpunkte ausserhalb ihres Quadrats werden nachgeführt (strassenNachfuehren)                // dorf: Merkmale der Dorfstrassen je Stück (src/strassen.js), sonst null
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);

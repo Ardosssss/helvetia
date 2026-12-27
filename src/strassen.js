@@ -7,7 +7,8 @@ let DORF = null;
 const dorfBereit = (typeof fetch === 'function' ? fetch('strassen/dorf.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { DORF = d && d.v === 1 ? d : null;
   if (DORF) { DORF.zgrid = new Map(); DORF.zebra.forEach((zb, j) => { const k = GK(Math.floor(zb[0] / 40), Math.floor(zb[1] / 40)); let l = DORF.zgrid.get(k); if (!l) DORF.zgrid.set(k, l = []); l.push(j); }); }   // Fussgängerstreifen nach 40-m-Zellen
   return DORF; });
-const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x9c9a94), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x63676c);
+// Trottoir: 6 % heller als die Fahrbahn (Klasse 4, 0x5b5f63) und neutral grau, gemessen im 10-cm-Orthofoto Beromünster (586 besonnte Trottoir-, 1674 Fahrbahnpunkte)
+const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x62615e), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x63676c);
 // Gelände: Gitterpunkte (global i, j) um dh anheben/absenken, bevor R.hc entsteht; Randpunkte gehören zwei Regionen und werden in beiden gesetzt
 function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
   for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }
@@ -77,7 +78,8 @@ function dorfStriche(o, rd, q, d, g, b, c, s0, s1, ox, oz, t, Z) { for (let s = 
 // alles, was ein Dorfstrassenstück zusätzlich zur Fahrbahn zeichnet (Lc: Schichten der Region: 0 Trottoir/Platz, 1 Fahrbahn, 2 Markierung)
 function dorfZeichnen(rd, Lc, ox, oz) { const t = {}, w = rd.w, hw = w / 2, lift = .17 - rd.cls * .004, L = rd.len, Z = dorfZebras(rd), cS0 = rd.cS0 || [0, 0], cS1 = rd.cS1 || [0, 0], cK0 = rd.cK0 || [0, 0], cK1 = rd.cK1 || [0, 0], cM0 = rd.cM0 || 0, cM1 = rd.cM1 || 0, top = lift + DORF_KERB;
   for (const [i, sg] of [[0, -1], [1, 1]]) { const sw = rd.sw[i], a = cS0[i], b = L - cS1[i]; if (!(sw > 0) || rd.fl & 1 || b - a < .3) continue;   // Trottoir (links = negative Querabstände), Randstein zur Fahrbahn, Aussenkante und Enden bis zum Boden
-    dorfBand(Lc[0], rd, sg > 0 ? hw : -hw - sw, sg > 0 ? hw + sw : -hw, top, DORF_TROTT, a, b, ox, oz, t); dorfKante(Lc[0], rd, sg * hw, lift - .05, top, DORF_STEIN, a, b, ox, oz, t); dorfKante(Lc[0], rd, sg * (hw + sw), -.05, top, DORF_STEIN, a, b, ox, oz, t);
+    dorfBand(Lc[0], rd, sg > 0 ? hw : -hw - sw, sg > 0 ? hw + sw : -hw, top, DORF_TROTT, a, b, ox, oz, t); dorfBand(Lc[0], rd, sg > 0 ? hw : -hw - .15, sg > 0 ? hw + .15 : -hw, top + .004, DORF_STEIN, a, b, ox, oz, t);   // Randstein oben, 15 cm (genähert)
+    dorfKante(Lc[0], rd, sg * hw, lift - .05, top, DORF_STEIN, a, b, ox, oz, t); dorfKante(Lc[0], rd, sg * (hw + sw), -.05, top, DORF_STEIN, a, b, ox, oz, t);
     dorfStirn(Lc[0], rd, a, sg * hw, sg * (hw + sw), -.05, top, DORF_STEIN, ox, oz, t); dorfStirn(Lc[0], rd, b, sg * hw, sg * (hw + sw), -.05, top, DORF_STEIN, ox, oz, t); }
   if (rd.mitte && !(rd.fl & 2) && !(rd.fl & 1)) dorfStriche(Lc[2], rd, 0, 3, 6, .12, WHITE, cM0 + 1.5, L - cM1 - 1.5, ox, oz, t, Z);   // Leitlinie 3 m / 6 m (Orthofoto)
   if (rd.rand) for (const [i, sg] of [[0, -1], [1, 1]]) for (const [a, b] of dorfFrei(cK0[i], L - cK1[i], Z, 2.3)) dorfBand(Lc[2], rd, sg * (hw - .3) - .06, sg * (hw - .3) + .06, lift + .045, WHITE, a, b, ox, oz, t);   // Randlinien ausserorts

@@ -232,8 +232,9 @@ function moebOrtstafel(o, ms) { const g = _moebMess || (_moebMess = document.cre
   const pm = new THREE.Mesh(merge(P), moebMat); pg.dispose(); pm.position.set(x, y0, z); pm.castShadow = !coarse; scene.add(pm); ms.push(pm); }
 // Trottoirs an Strassen mit sidewalk-Angabe: 1,8 m breit am Rand der Spielfahrbahn, Oberfläche 12 cm über der Fahrbahn, Randstein zur Fahrbahn, Aussenkante bis
 // unter das Gelände. Alle 3 m (Handy 4 m) die nächste Spielfahrbahn (ohne Brücken, nicht die Dorfstrassen von Beromünster); unterbrochen, wo die Trottoirmitte auf einer
-// anderen Fahrbahn liegt (Kreuzungen, Einmündungen). Farben und Masse genähert; begehbar (moebTwBoden)
-const moebTwMat = new THREE.MeshLambertMaterial({ vertexColors: true }), MOEB_TW_OBEN = new THREE.Color('#5f6266'), MOEB_TW_RAND = new THREE.Color('#b9b7b0');
+// anderen Fahrbahn liegt (Kreuzungen, Einmündungen). Belag, Farbe und Randstein wie bei den Dorfstrassen (src/strassen.js): Asphalt mit der Belagtextur der Strassen
+// (zRoadMat), oben an der Fahrbahnkante 15 cm Randstein. Farben und Masse genähert; begehbar (moebTwBoden)
+const MOEB_TW_OBEN = { r: DORF_TROTT[0], g: DORF_TROTT[1], b: DORF_TROTT[2] }, MOEB_TW_RAND = { r: DORF_STEIN[0], g: DORF_STEIN[1], b: DORF_STEIN[2] }, MOEB_TW_KANTE = .15;
 // Richtungspfeile je Fahrspur (turn:lanes) 15 m vor dem Wegende: weiss, 5 m lang, als Geometrie (Schaft, Spitze; links/rechts als Abzweig, leicht links/rechts schräg).
 // Spurbreite aus der Spielfahrbahn: Einbahn über die ganze Breite, sonst rechte Hälfte. Form und Masse genähert
 function moebPfeile(c, PFs, ms) { const P = [];
@@ -260,24 +261,25 @@ function moebTwBoden(x, z, y) { const a = MOEB.TG.get(MOEB_TG(Math.floor(x / 20)
   for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + .29; return y >= t - 2.6 ? t - .1 : -1e9; }
   return -1e9; }
 { const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = moebTwBoden(x, z, y); return b > a ? b : a; }; }
-function moebTrottoir(c, TS, ms) { const P = [], C = [], BR = 1.8, HB = .12;
+function moebTrottoir(c, TS, ms) { const P = [], C = [], UV = [], BR = 1.8, HB = .12;
   const quad = (A, B, Cc, D, col, nx, ny, nz) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
     const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0;
-    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(col.r, col.g, col.b); } };
+    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(col.r, col.g, col.b); UV.push(p[0] / 4, (p[2] + p[1]) / 4); } };
   for (const [ax, az, bx, bz, b] of TS) { const L = Math.hypot(bx - ax, bz - az); if (L < .5) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, n = Math.max(1, Math.round(L / (coarse ? 4 : 3))), S = [];   // alle 3 m (Handy 4 m)
     const r0 = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r0 || r0.rd.dorf) continue;                          // Fahrbahn des Stücks (Mitte): andere Fahrbahnen an den Enden zählen nicht
     for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n, r = nearRoad(x, z, 6, 6, true);
       if (!r || r.d > 4 || r.rd !== r0.rd) { S.push(null); continue; } const sg = r.tx * dx + r.tz * dz >= 0 ? 1 : -1; S.push({ r, tx: r.tx * sg, tz: r.tz * sg }); }
     for (const [bit, sd] of [[1, 1], [2, -1]]) { if (!(b & bit)) continue; const E = S.map(q => { if (!q) return null; const { r } = q, nx = -q.tz * sd, nz = q.tx * sd, w2 = r.rd.w / 2;
         const mx = r.x + nx * (w2 + BR / 2), mz = r.z + nz * (w2 + BR / 2), o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== r.rd && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
-        const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR); return { ix, iz, ox, oz, nx, nz, hi: H(ix, iz), ho: H(ox, oz) }; });
-      for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + HB, ye = e.hi + .17 + HB, yo = a.ho + .17 + HB, yp = e.ho + .17 + HB;
-        quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche
+        const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR), kx = ix + nx * MOEB_TW_KANTE, kz = iz + nz * MOEB_TW_KANTE; return { ix, iz, ox, oz, kx, kz, nx, nz, hi: H(ix, iz), ho: H(ox, oz), hk: H(kx, kz) }; });
+      for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + HB, ye = e.hi + .17 + HB, yo = a.ho + .17 + HB, yp = e.ho + .17 + HB, yk = a.hk + .17 + HB, yl = e.hk + .17 + HB;
+        quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.kx, yl, e.kz], [a.kx, yk, a.kz], MOEB_TW_RAND, 0, 1, 0);                                                      // Randstein oben (15 cm)
+        quad([a.kx, yk, a.kz], [e.kx, yl, e.kz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche (Asphalt)
         moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz]);
         quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
         quad([a.ox, yo, a.oz], [e.ox, yp, e.oz], [e.ox, e.ho - .1, e.oz], [a.ox, a.ho - .1, a.oz], MOEB_TW_RAND, a.nx, 0, a.nz); } } }                       // Aussenkante
-  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, moebTwMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Markierungen zu den Signalen «Stop» (durchgezogene Haltelinie 0,5 m, davor «STOP» auf der Fahrbahn) und «Kein Vortritt» (Wartelinie aus 0,5-m-Strichen, 0,3 m breit)
 // am Signalknoten quer über den eigenen Fahrstreifen (Einbahn: ganze Breite). Masse genähert
 const moebWeissMat = new THREE.MeshLambertMaterial({ color: 0xf0f0ec, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });

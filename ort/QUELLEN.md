@@ -1246,6 +1246,23 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trottoirs: Asphalt im Ton der Fahrbahn, heller Randstein oben (27.12.2026)
+
+- **Befund:**
+  - Die Trottoirs waren viel zu hell oder glatt. An den Dorfstrassen (`DORF_TROTT`) und als Streifen in Orten (`SWC`) waren sie linear 3,2-mal so hell wie die Fahrbahn, fast wie Beton.
+  - Die Trottoirs aus OSM in der ganzen Schweiz (`src/moebel.js`) waren eine glatte, bläulich graue Fläche ohne Belag.
+  - Einen Randstein gab es nur als senkrechte Kante.
+- **Messung:** Im 10-cm-Orthofoto Beromünster (SWISSIMAGE 2024), nur an besonnten Punkten (ausserhalb der Schattenmaske), je 3 × 3 Bildpunkte als Median.
+  - 586 Trottoirpunkte (Mitte der erfassten Trottoirs der Dorfstrassen): sRGB 152 / 152 / 149.
+  - 1674 Fahrbahnpunkte: 147 / 149 / 147.
+  - Das Trottoir ist nur 6 % heller (lineare Helligkeit 0,321 zu 0,304) und neutral grau.
+- **Neu:**
+  - Trottoirfarbe überall `0x62615e`: 6 % heller als die Fahrbahn der Klasse 4 (`0x5b5f63`), neutral grau. Das gilt für Dorfstrassen, getrennte Trottoirs, den Ortsstreifen und die Trottoirs aus OSM.
+  - Die Trottoirs aus OSM tragen jetzt die Belagtextur der Strassen (`zRoadMat`), wie die Dorfstrassen.
+  - Oben an der Fahrbahnkante liegt ein 15 cm breiter heller Randstein (`DORF_STEIN`, genähert), an den Dorfstrassen und an den Trottoirs aus OSM. Die Breite des Randsteins ist im Orthofoto nicht auflösbar und darum genähert.
+- **Prüfung:** Ansichten vorher und nachher vom Fahrbahnrand: Winkelried- und Bürgenstrasse in Luzern (Trottoirs aus OSM) sowie Luzernerstrasse in Beromünster (Dorfstrasse). Danach Asphalt fast im Ton der Fahrbahn mit hellem Randstein an der Kante; beide Trottoirarten sehen gleich aus.
+- **Regression** (TAG trottoir): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler.
+
 ## Livegang 195 (27.12.2026)
 
 - **Stand:** Commit f289f61 (Dorfstrassen wieder mit ihren Merkmalen: Zuordnung über die Endknoten) auf allen vier Zweigen.

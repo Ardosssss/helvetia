@@ -1246,6 +1246,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Geparkte Autos und Trampoline im Fokusbild Neudorf (27.12.2026)
+
+- **Was:** Das 10-cm-Fokusbild Neudorf ist wie Gunzwil von Auge erfasst (36 Ausschnitte zu 70 m mit 5-m-Raster, Kontrolle mit Rechtecken in 16 Ausschnitten zu 105 m): 81 geparkte Autos, davon 12 Lieferwagen, Kleinbusse, Wohnmobile oder Wohnwagen, und 15 Trampoline. Bisher standen dort zufällige Parkautos. Farben aus dem Luftbild gemessen, Automodell genähert.
+- **Weggelassen:** Autos auf der Fahrbahn und auf Randstreifen, die zur Strassenfläche gehören, eines am Bildrand, unsichere im Schatten.
+- **Trampoline:** Bei drei zog die Einpassung zu Schatten oder Nachbarflächen. Dort stehen Mitte und Radius von Auge in `pipeline/fokus_geprueft.json`. Alle 15 am Ausschnitt geprüft.
+- **Prüfung:** Parkplatz bei der Kirche und Strasse auf Augenhöhe, von oben aus 40 m, Trampolin im Garten. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG neudorfautos): Desktop 2/2 Ziele, 9/9 Wände, 1,5 Bilder/s (Median 667 ms); Handy 2/2, 9/9, 7,8 Bilder/s (117 ms). 0 Fehler. Gleich wie die Gegenprobe zuletzt (1,4 und 7,0), die Prüffahrt liegt über 3 km von Neudorf entfernt.
+
 ## Livegang 186 (27.12.2026)
 
 - **Stand:** Commit c161d2c (geparkte Autos und Trampoline im Fokusbild Gunzwil) auf allen vier Zweigen.

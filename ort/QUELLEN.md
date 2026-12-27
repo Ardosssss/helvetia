@@ -1246,6 +1246,13 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Geparkte Autos im ganzen Fokusbild Beromünster (27.12.2026)
+
+- **Was:** Die Erfassung von Auge (wie im Kerngebiet: 5-m-Raster, je Ausschnitt mit Rechtecken kontrolliert) deckt jetzt das ganze 10-cm-Fokusbild Beromünster ab, alle 49 Ausschnitte zu 60 m: 179 Autos statt 115 (Oststreifen mit Luzernerstrasse und Wilhelmshöchi, Süden mit Baustelle und Wohnquartieren). Das Feld `bereich` entfällt, im ganzen Bild gibt es keine zufälligen Parkautos mehr.
+- **Weggelassen:** zwei Autos auf einem Parkdeck (Garagendach) an der Luzernerstrasse (im Spiel stünden sie unter dem Dach; dort bleiben sie als Bild), unsichere im Schatten, Autos auf Fahrbahnen.
+- **Prüfung:** Parkplatz Wilhelmshöchi, Spielstart an der Luzernerstrasse, Parkplatz im Süden auf Augenhöhe. Bilder geprüft. 0 Fehler.
+- **Regression** (TAG autosganz): Desktop 2/2 Ziele, 9/9 Wände, 1,7 Bilder/s (Median 583 ms, wie die Gegenprobe ohne Autos zuletzt); Handy 2/2, 9/9, 8,8 Bilder/s. 0 Fehler.
+
 ## Livegang 183 (27.12.2026)
 
 - **Stand:** Commit 50a2190 (geparkte Autos aus dem 10-cm-Luftbild in Beromünster, Fokus-Autos repariert) auf allen vier Zweigen.

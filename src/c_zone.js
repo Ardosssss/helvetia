@@ -61,7 +61,10 @@ const zWaterMat = Object.assign(lakeMaterial(), { polygonOffset: true, polygonOf
 const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
 const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
-const firTint = [[.9, 1.25, .95], [.84, 1.17, .9], [.95, 1.3, 1], [.8, 1.12, .88]].map(v => new THREE.Color(...v)), _firC = new THREE.Color();   // Nadelbäume: Bild ist fast neutral grau (49/49/47) -> dunkles Fichtengrün (≈ 44/61/45, genähert)
+// Nadelbäume: das Bild ist fast neutral grau (49/49/47); eingefärbt nach dem Nadelwald im Luftbild (dunkle grüne Bildpunkte: Grindelwald f_-3_3 sRGB 40/45/34,
+// g_-2_-102 31/33/25: Blau deutlich unter Rot). Mit der alten Tönung (Blau/Grün 0,76) war die Krone im Spiel blaugrau (52/60/59, Blau/Grün 0,98, das Himmelslicht hebt Blau):
+// Blau/Grün jetzt 0,435, Rot/Grün 0,757 (linear gerechnet auf Blau/Grün 0,76 und Rot/Grün 0,89 in sRGB wie im Luftbild); Grün und Helligkeitsstufen wie bisher
+const firTint = [[.95, 1.25, .54], [.89, 1.17, .51], [.98, 1.3, .57], [.85, 1.12, .49]].map(v => new THREE.Color(...v)), _firC = new THREE.Color();
 // Baumatlas: oben (2/3) das Baumbild (media/baeume.webp, Laub- und Nadelbaum von der Seite), unten links (1/4 × 1/3) die Krone des Laubbaums von oben,
 // erzeugt aus dem Laubwerk des Seitenbilds (oberer Kronenteil, Lücken bleiben Lücken), lückiger Rand, zur Mitte heller (gewölbte Krone, genähert)
 const treeAtlas = canvasTex(128, 96, g => {

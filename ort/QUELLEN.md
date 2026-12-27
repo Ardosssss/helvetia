@@ -1246,6 +1246,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Nadelbäume dunkel olivgrün statt blaugrau (27.12.2026)
+
+- **Befund:** Fichten und Tannen wirkten blaugrau. Nach der neuen Laubfarbe (Livegang 200) fiel das noch mehr auf, vor allem in Hangwäldern wie bei Grindelwald.
+- **Messung:**
+  - Im Spiel, Draufsicht aus 120 m über g_-2_-102: Nadelkronen sRGB 52 / 60 / 59 (Blau/Grün 0,98). Laubkronen dagegen 77 / 90 / 70, wie der helle Laubwald im Luftbild (70 / 83 / 61).
+  - Nadelwald im Luftbild: dunkle grüne Bildpunkte in Grindelwald (`lb/f_-3_3.jpg`) 40 / 45 / 34 und in g_-2_-102 31 / 33 / 25. Blau liegt deutlich unter Rot (Blau/Grün 0,76, Rot/Grün 0,89).
+  - Das Fichtenbild selbst ist fast neutral grau. Die alte Tönung hatte Blau/Grün 0,76, und das bläuliche Himmelslicht hebt Blau zusätzlich.
+- **Neu** (`firTint` in `src/c_zone.js`): Tönung linear umgerechnet auf die Verhältnisse im Luftbild. Blau/Grün ist jetzt 0,435 statt 0,76, Rot/Grün 0,757 statt 0,72; Grün und die vier Helligkeitsstufen bleiben. Die gemessene Kronenfarbe je Baum aus dem Luftbild (`umgBaumFarbe`) wirkt wie bisher als Faktor.
+- **Ergebnis:** In der Draufsicht haben die dunklen Kronen jetzt 46 / 54 / 33.
+- **Prüfung:** Draufsicht aus 120 m und Ansicht aus 30 m über g_-2_-102, Grindelwald aus 40 m und Waldinneres vorher und nachher: Nadelbäume dunkel olivgrün statt blaugrau, Hangwälder bei Grindelwald grün.
+- **Regression** (TAG nadelfarbe): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
+
 ## Livegang 201 (27.12.2026)
 
 - **Stand:** Commit 68f3827 (Sonnenlauf eines Sommertags statt fester 12-Stunden-Bahn) auf allen vier Zweigen.

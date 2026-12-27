@@ -12,8 +12,9 @@ const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x9c9a94), DORF
 function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
   for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }
   return n; }
-// Merkmale der Strassenstücke einer Region: Stück q -> [q, k0, k1, Breite, Trottoir l, r, Mitte, Rand, Velo l, r, Fläcke]
-function dorfStrassen(R) { const L = DORF && DORF.roads[R.ix + '_' + R.iz]; return L ? new Map(L.map(a => [a[0], a])) : null; }
+// Merkmale der Strassenstücke einer Region: [q, k0, k1, Breite, Trottoir l, r, Mitte, Rand, Velo l, r, Fläcke], gesucht über die Endknoten k0|k1
+// (die Stücknummer q gilt nur für den Stand der Regionsdaten beim Erfassen; neu erzeugte Daten zählen die Stücke anders)
+function dorfStrassen(R) { const L = DORF && DORF.roads[R.ix + '_' + R.iz]; return L ? new Map(L.map(a => [a[1] + '|' + a[2], a])) : null; }
 function dorfMerkmale(rd, a) { if (!a || a[1] !== rd.k0 || a[2] !== rd.k1) return;                     // nur wenn das Stück noch dasselbe ist
   rd.w = a[3]; rd.sw = [a[4], a[5]]; rd.mitte = a[6]; rd.rand = a[7]; rd.velo = [a[8], a[9]]; rd.flaecke = a[10]; rd.dorf = true; }
 // Kreuzungen: Trottoir, Randstein, Rand- und Velolinien enden je Seite dort, wo die andere Strasse (mit Trottoir und 1 m Rundung) beginnt – schrittweise geprüft, also auch bei spitzen Winkeln.

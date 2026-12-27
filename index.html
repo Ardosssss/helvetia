@@ -972,7 +972,7 @@ function makeRoadSet(list, names, ox, oz, urbanAt, dorf, eigen) {        // eige
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);
   for (let qa = 0; qa < list.length; qa++) { const a = list[qa], n = (a.length - 6) / 2; if (n < 2) continue; const pts = new Float64Array(n * 2), cum = new Float32Array(n);
     for (let i = 0; i < n; i++) { const x = pts[i * 2] = ox + a[6 + i * 2] / 10, z = pts[i * 2 + 1] = oz + a[7 + i * 2] / 10; cum[i] = i ? cum[i - 1] + Math.hypot(x - pts[i * 2 - 2], z - pts[i * 2 - 1]) : 0; if (x < S.x0) S.x0 = x; if (x > S.x1) S.x1 = x; if (z < S.z0) S.z0 = z; if (z > S.z1) S.z1 = z; }
-    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; if (dorf) dorfMerkmale(rd, dorf.get(qa)); S.roads.push(rd);
+    const rd = { ix: S.roads.length, cls: a[0], fl: a[1], name: names[a[2]] || '', w: a[3] / 10, y0: a[4] / 10, y1: a[5] / 10, pts, n, cum, len: cum[n - 1], k0: (ox * 10 + a[6]) + ',' + (oz * 10 + a[7]), k1: (ox * 10 + a[a.length - 2]) + ',' + (oz * 10 + a[a.length - 1]), set: S }; if (rd.len < .3) continue; if (dorf) dorfMerkmale(rd, dorf.get(rd.k0 + '|' + rd.k1)); S.roads.push(rd);
     for (const [k, end] of [[rd.k0, 0], [rd.k1, 1]]) { let l = S.nodes.get(k); if (!l) S.nodes.set(k, l = []); l.push({ rd, end }); }
     for (let i = 0; i < n - 1; i++) { const a0 = Math.floor(Math.min(pts[i * 2], pts[i * 2 + 2]) / 40), a1 = Math.floor(Math.max(pts[i * 2], pts[i * 2 + 2]) / 40), b0 = Math.floor(Math.min(pts[i * 2 + 1], pts[i * 2 + 3]) / 40), b1 = Math.floor(Math.max(pts[i * 2 + 1], pts[i * 2 + 3]) / 40); for (let x = a0; x <= a1; x++) for (let z = b0; z <= b1; z++) { const k = GK(x, z); let l = S.rgrid.get(k); if (!l) S.rgrid.set(k, l = []); l.push(rd.ix, i); if (rd.fl & 1) { let q = S.bgrid.get(k); if (!q) S.bgrid.set(k, q = []); q.push(rd.ix, i); } } } }
   if (dorf) dorfSchnitte(S);
@@ -1366,8 +1366,9 @@ const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x9c9a94), DORF
 function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
   for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }
   return n; }
-// Merkmale der Strassenstücke einer Region: Stück q -> [q, k0, k1, Breite, Trottoir l, r, Mitte, Rand, Velo l, r, Fläcke]
-function dorfStrassen(R) { const L = DORF && DORF.roads[R.ix + '_' + R.iz]; return L ? new Map(L.map(a => [a[0], a])) : null; }
+// Merkmale der Strassenstücke einer Region: [q, k0, k1, Breite, Trottoir l, r, Mitte, Rand, Velo l, r, Fläcke], gesucht über die Endknoten k0|k1
+// (die Stücknummer q gilt nur für den Stand der Regionsdaten beim Erfassen; neu erzeugte Daten zählen die Stücke anders)
+function dorfStrassen(R) { const L = DORF && DORF.roads[R.ix + '_' + R.iz]; return L ? new Map(L.map(a => [a[1] + '|' + a[2], a])) : null; }
 function dorfMerkmale(rd, a) { if (!a || a[1] !== rd.k0 || a[2] !== rd.k1) return;                     // nur wenn das Stück noch dasselbe ist
   rd.w = a[3]; rd.sw = [a[4], a[5]]; rd.mitte = a[6]; rd.rand = a[7]; rd.velo = [a[8], a[9]]; rd.flaecke = a[10]; rd.dorf = true; }
 // Kreuzungen: Trottoir, Randstein, Rand- und Velolinien enden je Seite dort, wo die andere Strasse (mit Trottoir und 1 m Rundung) beginnt – schrittweise geprüft, also auch bei spitzen Winkeln.

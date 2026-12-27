@@ -1246,6 +1246,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dorfstrassen wieder mit ihren Merkmalen: Zuordnung über die Endknoten (27.12.2026)
+
+- **Befund:**
+  - Die erfassten Merkmale der Dorfstrassen in Beromünster, Gunzwil, Neudorf und Hildisrieden griffen nirgends mehr. Dazu gehören die belegten Breiten, Trottoirs mit Randstein, Mittel-, Rand- und Velostreifen sowie der befestigte Strassenraum der Fläcke (`strassen/dorf.json`, 7.12.2026).
+  - `dorf.json` ordnet jedem Strassenstück seine Merkmale über die Stücknummer in den Regionsdaten zu. Seit dem Neubau der Regionen (14.12.2026) sind die Stücke anders gezählt. Die Prüfung im Code (gleiche Endknoten) verwarf darum jedes Stück, unbemerkt.
+  - Statt der Dorfstrassen zeichnete `src/moebel.js` die allgemeinen OSM-Trottoirs. Auf der Fläcke lag so ein glatter hellgrauer Streifen mitten im Strassenraum.
+- **Neu:** `dorfStrassen` (`src/strassen.js`) sucht die Merkmale über die beiden Endknoten des Stücks (k0|k1). Diese sind unabhängig von der Zählung. Im Spiel geprüft: 1035 von 1038 erfassten Stücken bekommen ihre Merkmale wieder (Regionen −1/−6: 767 von 770, −1/−5: 110 von 110, 0/−5: 158 von 158). Bei den 3 übrigen gibt es das Stück so nicht mehr; sie bleiben wie bisher.
+- **Prüfung:** Ansichten vorher und nachher auf der Fläcke, an der Luzernerstrasse und auf der Testfahrt. Der hellgraue Streifen auf der Fläcke ist weg; dort liegen jetzt der befestigte Strassenraum und die unterbrochenen Fahrbahnränder aus dem Orthofoto. An der Luzernerstrasse hat das Trottoir den Belag mit Randstein statt der glatten Fläche.
+- **Regression** (TAG dorfkey): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
+
 ## Livegang 194 (27.12.2026)
 
 - **Stand:** Commit 7ae887c (Seespiegelung: Ufer, Hügel und Berge spiegeln sich im See, Wellen ohne Streifen) auf allen vier Zweigen.

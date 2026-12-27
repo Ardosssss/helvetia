@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 186 (27.12.2026)
+
+- **Stand:** Commit c161d2c (geparkte Autos und Trampoline im Fokusbild Gunzwil) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Kolonne an der Werkstatt-Fassade auf Augenhöhe (Lieferwagen und drei Autos als Modelle), Trampolin im Garten über seinem Luftbild. Bilder geprüft. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Geparkte Autos und Trampoline im Fokusbild Gunzwil (27.12.2026)
 
 - **Was:** Das 10-cm-Fokusbild Gunzwil ist wie Beromünster von Auge erfasst (36 Ausschnitte zu 70 m mit 5-m-Raster, Kontrolle mit eingezeichneten Rechtecken in 16 Ausschnitten zu 105 m): 131 geparkte Autos, davon 15 Lieferwagen, Kleinbusse oder Wohnmobile, und 10 Trampoline. Bisher standen dort zufällige Parkautos. Farben aus dem Luftbild gemessen (`pipeline/fokus_objekte.py`), Automodell genähert.

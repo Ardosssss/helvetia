@@ -73,7 +73,7 @@ function fgFlug(p, dt) {
   if (p.rad && p.y - S.ele > 120) { p.rad = false; p.m.geometry = fgGeo(p.f, false); }                                                                              // Fahrwerk eingefahren
   const weg = Math.hypot(p.x - e.x, p.z - e.z); if (weg > 6000) { const soll = p.a0 + p.kurve, da = clamp(angDiff(p.a, soll), -.026 * dt, .026 * dt); p.a += da; p.roll = clamp(p.roll + (da / dt * 9 - p.roll) * Math.min(1, dt), -.4, .4); }
   p.x += Math.sin(p.a) * p.v * dt; p.z += Math.cos(p.a) * p.v * dt; p.y += p.vy * dt; return weg < 28000 && p.y - S.ele < 4500; }
-function fgTag() { const el = Math.sin((state.time - 6) / 12 * Math.PI); return { day: sstep(-.1, .28, el), dusk: (1 - sstep(.05, .55, Math.abs(el))) * sstep(-.3, -.05, el) }; }
+function fgTag() { const el = sonnenStand(state.time, _sonneV); return { day: sstep(-.1, .28, el), dusk: (1 - sstep(.03, .3, Math.abs(el))) * sstep(-.3, -.05, el) }; }
 function updFlugzeuge(dt, px, pz) { if (!started) return; FG.t += dt; if (!FG.laden) fgLaden();
   if (FG.tag < 0 || state.time < FG.prev - 12) { FG.tag++; const r = Math.random(); FG.feucht = r < .2 ? 6 : r < .5 ? 30 : r < .8 ? 90 : 240; const wa = -Math.PI / 2 + (Math.random() - .5) * 1.4, wv = 15 + Math.random() * 30; FG.wx = -Math.sin(wa) * wv; FG.wz = -Math.cos(wa) * wv; }   // Wind aus Westen: weht nach +x
   FG.prev = state.time; const cam = camera.position;

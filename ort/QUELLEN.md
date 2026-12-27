@@ -1246,6 +1246,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Sonnenlauf eines Sommertags statt fester 12-Stunden-Bahn (27.12.2026)
+
+- **Befund:**
+  - Die Sonne ging jeden Tag um 6 Uhr auf und um 18 Uhr unter, mit Mittag um 12 Uhr, wie an der Tagundnachtgleiche.
+  - Die Spielwelt ist aber sommerlich: grüne Luftbilder, Badegäste, Schwimmer. Um 19:15 war es schon tiefe Nacht mit Sternen; im Schweizer Sommer steht die Sonne dann noch rund 20° hoch.
+  - Die Höhe am Mittag (rund 66°) passte schon zum Sommer, Tageslänge und Azimut aber nicht.
+- **Neu** (`sonnenStand` in `src/a_core.js`; verwendet in `updEnv` in `src/e_game.js`, für die Sterne in `src/himmel.js` und für die Kondensstreifen in `src/flugzeuge.js`):
+  - Sonnenstand eines Sommertags (1. Juli, wie die sommerlichen Luftbilder) aus der Sonnengeometrie. Grundlagen: Deklination +23,1°, Breite 46,8° N, Länge 8,2° O, Zeitgleichung −4 min, Spieluhr in Sommerzeit (MESZ).
+  - Ergebnis: Mittag um 13:31 mit 66° Höhe im Süden, Aufgang um 5:43 im Nordosten (Azimut 55°), Untergang um 21:19 im Nordwesten (Azimut 305°). Das sind die Zeiten für den Sonnenmittelpunkt ohne Refraktion; mit Refraktion und Sonnenrand rund 4 min früher bzw. später.
+  - Um 9 Uhr steht die Sonne bei 32° im Osten. Das passt zur Aufnahmezeit, die `pipeline/schatten.py` aus den Schatten der Luftbilder gemessen hat (Azimut 102° bis 118°, Höhe 40° bis 50°).
+  - Die Dämmerungsfarben von Himmel und Sonnenlicht setzen erst in den letzten rund 10° vor dem Horizont ein (auslaufend bis 17°, genähert), bisher schon unter 33°.
+  - Sterne, Mond und Planeten bleiben beim heutigen Datum (Gerätedatum), wie bisher.
+- **Prüfung:** Rechnung geprüft: Höhe −1,8° um 5:30, 0,0° um 5:43, 31,6° um 9:00, 66,3° um 13:31, 19,8° um 19:12, 0,2° um 21:18, −9,0° um 22:30. Ansichten der Fläcke um 9, 13, 19:15, 20:45, 21:30 und 22:30 sowie Thunersee um 20:45: Morgenlicht von Osten; um 19:15 noch blauer Himmel mit Abendsonne; um 20:45 Abendrot, auch im See; um 21:30 Dämmerung mit Licht in den Fenstern; um 22:30 späte Dämmerung mit ersten Sternen.
+- **Regression** (TAG sommersonne): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
+
 ## Livegang 200 (27.12.2026)
 
 - **Stand:** Commit 3270017 (Laubfarbe der Bäume nach dem Luftbild) auf allen vier Zweigen.

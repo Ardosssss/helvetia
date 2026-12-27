@@ -3,7 +3,7 @@
    Stellung nach Ort der Figur (geografische Breite und Länge) und Sternzeit für das heutige Datum (Uhr des Geräts) zur Spieluhrzeit (MEZ, Sommerzeit April bis Oktober),
    also so, wie der Himmel heute über der Schweiz zu dieser Stunde steht. Sichtbar in der Dämmerung und nachts, unter dem Horizont ausgeblendet, nahe am Horizont schwächer;
    Berge und Wolken verdecken sie. Planeten Merkur, Venus, Mars, Jupiter und Saturn nach den Bahnelementen von P. Schlyter (geprüft an 7 Oppositionen und Konjunktionen, unter 1°). Mond: Lage und Phase nach einer vereinfachten Bahnrechnung (Elemente nach P. Schlyter, ohne Störungen; Fehler bis etwa 1°),
-   2,5-mal so gross wie die wahren 0,52° (sonst nur wenige Bildpunkte), mit schwachem Hof, die beleuchtete Seite zur Sonne gedreht; am Tag blass. Die Sonne des Spiels folgt weiter der vereinfachten Tagesbahn (src/e_game.js); nachts kommt das Licht vom Mond (Richtung, Phase, Höhe; src/e_game.js updEnv). */
+   2,5-mal so gross wie die wahren 0,52° (sonst nur wenige Bildpunkte), mit schwachem Hof, die beleuchtete Seite zur Sonne gedreht; am Tag blass. Die Sonne des Spiels folgt dem Lauf eines Sommertags (1. Juli, sonnenStand in src/a_core.js), passend zu den sommerlichen Luftbildern; nachts kommt das Licht vom Mond (Richtung, Phase, Höhe; src/e_game.js updEnv). */
 const HM = { S: null, laden: false, P: null, mond: null, nT: 0, phase: -1, mondDir: null, mondK: 0 };                       // mondDir/mondK: Richtung und beleuchteter Anteil für das Nachtlicht (src/e_game.js updEnv)
 const HM_R = 400000, _hmV = new THREE.Vector3(), _hmW = new THREE.Vector3(), _hmM = new THREE.Matrix4();
 function hmLaden() { HM.laden = true; (typeof fetch === 'function' ? fetch('sterne/sterne.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { HM.S = d && d.s ? d.s : []; if (HM.S.length) hmBauen(); }); }
@@ -52,7 +52,7 @@ function hmMondBild(k) { const c = HM.mondTex.image, g = c.getContext('2d'), r =
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150,150,145,.35)'; for (const [px, py, pr] of [[-18, -14, 12], [10, -22, 9], [16, 10, 14], [-8, 18, 10], [-28, 6, 7]]) { g.beginPath(); g.arc(px, py, pr, 0, TAU); g.fill(); }   // Maria, genähert
   g.restore(); HM.mondTex.needsUpdate = true; }
 function updHimmel(px, pz) { if (!started) return; if (!HM.laden) hmLaden(); if (!HM.P) return; const cam = camera.position;
-  const el = Math.sin((state.time - 6) / 12 * Math.PI), nacht = 1 - sstep(-.25, .05, el);                                                                        // Sterne ab der Dämmerung
+  const el = sonnenStand(state.time, _sonneV), nacht = 1 - sstep(-.25, .05, el);                                                                        // Sterne ab der Dämmerung
   const jd = hmJD(), lon = LON_C + px / KXM, phi = LAT_C - pz / KZM, lst = hmNorm(280.46061837 + 360.98564736629 * (jd - 2451545) + lon);                        // Sternzeit (Grad)
   hmRichtung(0, 0, lst, phi, _hmV); const X = _hmV.clone(); hmRichtung(90, 0, lst, phi, _hmV); const Y = _hmV.clone(); hmRichtung(0, 90, lst, phi, _hmV); const Z = _hmV.clone();   // äquatoriale Achsen in der Welt
   _hmM.set(X.x * HM_R, Y.x * HM_R, Z.x * HM_R, cam.x, X.y * HM_R, Y.y * HM_R, Z.y * HM_R, cam.y, X.z * HM_R, Y.z * HM_R, Z.z * HM_R, cam.z, 0, 0, 0, 1);

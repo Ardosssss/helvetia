@@ -1247,6 +1247,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fast Weisses am Boden im Ort dämpfen (28.12.2026)
+
+- **Befund:** Am Bahnhofplatz Chur lag neben der Gartenwirtschaft ein grosser weisser Fleck am Boden. Es sind die Sonnenschirme der Gartenwirtschaft, flach im Luftbild abgebildet (linear 0,72, sRGB 222 / 220 / 226). Die Schirme stehen im Spiel schon als 3D-Schirme (Livegang Gartenwirtschaften). Der Platzbelag daneben hat linear 0,39 (sRGB 165 / 167 / 172).
+- **Neu** (`withDetail` in `src/a_core.js`, Programmschlüssel `det12`):
+  - Gilt nach allen Bildern, auch nach den Fokusbildern, und nur im Ort (Siedlungskarte).
+  - Fast weisse Bildpunkte (linear über 0,5, voll ab 0,7, Sättigung unter 0,12 bis 0,25) werden auf hellen Belag 0,36 gedämpft und zu 60 % entsättigt, weil Himmelslicht Weisses im Bild bläulich färbt.
+  - Gemeint sind Sonnenschirme, helle Planen und helle Dächer, die im Bild flach am Boden liegen.
+  - Heller Platzbelag liegt unter der Schwelle und bleibt.
+- **Prüfung** (Spielkamera, vorher und nachher):
+  - Chur: Der Fleck ist neutral hellgrau wie der Belag, Median sRGB 211 / 211 / 216 vorher, 175 / 176 / 180 nachher. Der bläuliche Saum (Schatten der Schirme) bleibt.
+  - Bundesplatz Bern, Beromünster und Ouchy sind gleich. Am Bundesplatz zeigte ein erster Lauf das Solardach des Bundeshauses am Boden. Die Wiederholung war vorher und nachher gleich: Die Dachboden-Karte war im ersten Lauf beim Bild noch nicht aufgebaut, das hängt nicht mit dieser Änderung zusammen.
+  - 0 Seitenfehler.
+- **Regression** (TAG weiss): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,9 (Median 133 ms), 0 Fehler.
+
 ## Livegang 217 (28.12.2026)
 
 - **Stand:** Commit 8491119 (Dunkle Kronen und Baumschatten am Boden ausserhalb der Siedlungen aufhellen) auf allen vier Zweigen.

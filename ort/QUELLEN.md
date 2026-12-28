@@ -32,6 +32,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
 | Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Bäume ohne Messung in swissSURFACE3D (Lage, Höhe, Nadel/Laub, Krone) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `natural=tree` (Knoten), abgeglichen mit den Bäumen aus `r/*.trz` (`pipeline/baeume_osm.py`, Ergebnis `baeume/`) | Auszug vom 21.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Grenzseen und Wasser im Grenzgebiet (Umriss) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen, nicht im Repo), Wasserflächen, die im Schweizer Auszug keine Fläche ergeben (`pipeline/grenzseen.py`, Ergebnis `wasser/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1246,6 +1247,25 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Grenzseen als Wasserfläche (28.12.2026)
+
+- **Befund:**
+  - Gegen die Abendsonne über den Genfersee geschaut, war der See bei Ouchy gleichmässig dunkelblau, ohne Spiegelung. Selbst mit der rohen Spiegelfarbe im Wasser-Shader änderte sich nichts.
+  - `waterLevel` meldete vor Ouchy kein Wasser: Das Gelände lag flach auf Seehöhe mit dem Luftbild darauf. Mittags stand die Figur auf dem See, und dort wuchs Gras.
+  - Ursache: In den Regionsdaten fehlen der Genfersee, der Bodensee, der Lago Maggiore und der Lago di Lugano. Im Schweizer OSM-Auszug (`data/ch.osm.pbf`) fehlen bei Multipolygonen über die Landesgrenze die Uferwege ausserhalb der Schweiz, und osmium baut daraus keine Fläche. Nur der Obersee wurde gebaut.
+- **Neu:**
+  - `pipeline/grenzseen.py` baut die Wasserflächen nach denselben Regeln wie `regions.py` aus dem Auszug mit Randzone (planet.osm.ch). Es nimmt nur die, die im Schweizer Auszug keine Fläche ergeben: 4781 Flächen.
+  - Die grössten: Genfersee 575 km², Bodensee 540 km², Lago Maggiore 210 km², Lago di Lugano 48 km², dazu Stauseen und Seen im Grenzgebiet (Reschensee, Lago di Livigno, Lago di Lei, Lünersee, Silvretta-Stausee).
+  - Zugeschnitten je Spielregion, vereinigt und auf 1 m vereinfacht: 226 Regionen, 1,4 MB in `wasser/`.
+  - Das Spiel hängt sie beim Bau der Region an die Wasserflächen der Region an (`buildRegion` in `src/c_zone.js`). Wasserspiegel, Schwimmen, Wellen, Spiegelung, Seefarbe und Ufer gelten wie bei den anderen Seen.
+- **Prüfung** (Spielkamera, vorher und nachher):
+  - Raster um Ouchy (250 m): vorher 1 Wasserpunkt, nachher der ganze See.
+  - Ouchy um 21:06 gegen die Sonne: Der See spiegelt den Abendhimmel, mit Glitzerbahn der Sonne.
+  - Ouchy und Lugano mittags: Die Figur schwimmt statt auf dem See zu stehen, Wellen und Spiegelung der Berge.
+  - Romanshorn (Hafenbecken war schon Wasser) und Locarno (Figur im Wald) sind gleich.
+  - 0 Seitenfehler.
+- **Regression** (TAG seen): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,3 (Median 150 ms), 0 Fehler.
 
 ## Livegang 220 (28.12.2026)
 

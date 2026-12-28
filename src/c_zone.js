@@ -279,7 +279,8 @@ function wasserEcke(R, lx, lz, x0, z0) {   // Fluss oder See mit Fluss in einer 
   const i0 = Math.floor(lx / LATT), j0 = Math.floor(lz / LATT), Hs = [], h = rawH(R, lx + x0, lz + z0);
   for (let j = j0 - 1; j <= j0 + 2; j++) for (let i = i0 - 1; i <= i0 + 2; i++) if (i >= 0 && j >= 0 && i < NL && j < NL && regWater(R, x0 + i * LATT, z0 + j * LATT)) Hs.push(R.dem[j * NL + i]);
   if (!Hs.length) return h; Hs.sort((a, b) => a - b); return Math.min(h, Hs[Math.floor(Hs.length * .3)]); }
-async function buildRegion(R, d, b3, tr, ob, bo) {
+async function buildRegion(R, d, b3, tr, ob, bo, wz) {
+  if (wz && wz.water && wz.water.length) d.water = (d.water || []).concat(wz.water);   // Grenzseen und Wasser im Grenzgebiet (wasser/, pipeline/grenzseen.py): im Schweizer OSM-Auszug ohne Fläche
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
   R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr || bo) trInit(R, tr, bo);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
@@ -490,7 +491,7 @@ function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520, t0 = per
   for (const q of _b3q) { const C = q[2]; C._g = b3Gen(q[1], C, q[3]); C._R = q[1]; _b3run.add(C); n++; if (!b3Drive(C, t0, bud) || (bud && performance.now() - t0 > bud)) break; }
   return _b3q.length - n; }
 /* ---------- echte Baeume (swisstopo swissSURFACE3D): Standort, Hoehe und Krone jedes Baums; Chunks wie bei den Gebaeuden erst in der Naehe */
-const regTR = new Set(), regBO = new Set();   // regBO: Regionen mit Bäumen aus OSM (baeume/index.json)
+const regTR = new Set(), regBO = new Set(), regWZ = new Set();   // regWZ: Regionen mit zusätzlichem Wasser (wasser/index.json)   // regBO: Regionen mit Bäumen aus OSM (baeume/index.json)
 // Bäume aus OSM (baeume/{ix}_{iz}.json, pipeline/baeume_osm.py, ODbL): wo swissSURFACE3D keinen Baum erkannt hat (Alleen, Stadtbäume); je 400-m-Teil hinter die
 // gemessenen Bäume gelegt, Bit 15 markiert sie (keine Kronenfarbe aus dem Luftbild). Höhe aus OSM oder genähert, Krone aus diameter_crown, sonst 30 % der Höhe
 // (Nadelbaum 20 %, genähert). R.tr.I: ursprüngliche Nummer der gemessenen Bäume für umgBaumFarbe.
@@ -615,7 +616,7 @@ let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;
   const R = { ix, iz, x0: ix * REG, z0: iz * REG, state: 'loading', g: new THREE.Group(), hc: null, dem: null, wm: null, set: null, far: [], parked: [], spawned: false }; regions.set(k, R); regBusy++;
   const bin = (set, ext) => set.has(k) && typeof DecompressionStream === 'function' ? fetch(DATA + 'r/' + ix + '_' + iz + ext).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && inflate(b)).catch(e => { console.error(e); return null; }) : null;
-  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null), regBO.has(k) ? getJSON('baeume/' + ix + '_' + iz + '.json').catch(() => null) : null]).then(q => buildRegion(R, q[0], q[1], q[2], q[3], q[4])).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
+  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null), regBO.has(k) ? getJSON('baeume/' + ix + '_' + iz + '.json').catch(() => null) : null, regWZ.has(k) ? getJSON('wasser/' + ix + '_' + iz + '.json').catch(() => null) : null]).then(q => buildRegion(R, q[0], q[1], q[2], q[3], q[4], q[5])).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
   return R; }
 function updRegions(px, pz) { const near = 3200, far = 6500;
   for (let ix = Math.floor((px - near) / REG); ix <= Math.floor((px + near) / REG); ix++) for (let iz = Math.floor((pz - near) / REG); iz <= Math.floor((pz + near) / REG); iz++) if (regBusy < 2) loadRegion(ix, iz);

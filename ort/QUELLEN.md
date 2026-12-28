@@ -1250,6 +1250,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 225 (28.12.2026)
+
+- **Stand:** Commit 7ee86b6 (Bäume und Strassenmöblierung jenseits der Grenze) auf allen vier Zweigen. Die Live-Seite liefert `baeume/index.json` mit 654 Regionen aus.
+- **Prüfung auf der Live-Seite:** Spielkamera in der Scheffelstrasse Konstanz: Das Trottoir mit Randstein liegt wie getestet, 3804 OSM-Bäume in den geladenen Regionen. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Bäume und Strassenmöblierung jenseits der Grenze (28.12.2026)
 
 - **Befund:** In den Grenzorten (Livegang 221 bis 224) fehlten noch die Strassenbäume aus OSM (Livegang 216) und die Strassenmöblierung: Lampen, Bänke, Ampeln, Läden und Trottoirs. Beides wird aus dem Schweizer Auszug erzeugt.

@@ -123,17 +123,25 @@ function fensterMaske(sh, raster) { sh.uniforms.fAnteil = FENSTER;
 function sonnenStand(t, out) { const Hw = (t + SONNE_DT - 12) * 15 * Math.PI / 180, se = Math.sin(SONNE_PHI) * Math.sin(SONNE_DEK) + Math.cos(SONNE_PHI) * Math.cos(SONNE_DEK) * Math.cos(Hw), ce = Math.sqrt(Math.max(0, 1 - se * se));
   const As = Math.atan2(Math.sin(Hw), Math.cos(Hw) * Math.sin(SONNE_PHI) - Math.tan(SONNE_DEK) * Math.cos(SONNE_PHI));   // Azimut ab Süden, nach Westen positiv
   out.set(-Math.sin(As) * ce, se, Math.cos(As) * ce); return se; }
-const skyU = { top: { value: new THREE.Color(0x3b78c9) }, hor: { value: new THREE.Color(0xbcd7ea) }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0xfff0d0) } };
+const skyU = { top: { value: new THREE.Color(0x3b78c9) }, hor: { value: new THREE.Color(0xbcd7ea) }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0xfff0d0) },
+  // Dämmerung nach Richtung (Farben genähert): Sonnenseite orange, Gegenseite Erdschatten blaugrau, darüber der rosa Gegendämmerungsbogen (Gürtel der Venus, rund 4° bis 30° hoch, am stärksten 12° bis 17°)
+  duskK: { value: 0 }, duskSun: { value: new THREE.Color(0xffa783) }, duskAnti: { value: new THREE.Color(0x7484a6) }, duskBelt: { value: new THREE.Color(0xd6a0b4) } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
   vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `
-    uniform vec3 top, hor, sunDir, sunCol;
+    uniform vec3 top, hor, sunDir, sunCol, duskSun, duskAnti, duskBelt; uniform float duskK;
     varying vec3 vDir;
     void main() {
       vec3 d = normalize(vDir);
       float height = max(d.y, 0.0);
       float facing = clamp(dot(d, sunDir), 0.0, 1.0);
-      vec3 color = mix(hor, top, pow(height, 0.55));
+      vec3 hz = hor;
+      if (duskK > 0.0) {   // Horizont nach Richtung zur Sonne; direkt am Horizont bleibt hor (= Nebelfarbe), damit fernes Gelände ohne Kante übergeht
+        float az = dot(normalize(d.xz + 1e-5), normalize(sunDir.xz + 1e-5)), bs = smoothstep(.06, .2, height) * (1.0 - smoothstep(.3, .55, height));
+        vec3 hd = mix(mix(duskAnti, duskBelt, bs), duskSun, smoothstep(-.3, .95, az));
+        hz = mix(hor, hd, duskK * smoothstep(0.0, .03, height));
+      }
+      vec3 color = mix(hz, top, pow(height, 0.55));
       float sunset = 1.0 - smoothstep(0.07, 0.50, abs(sunDir.y));
       color += sunCol * (0.3 + 1.15 * sunset) * pow(facing, 5.0) * exp(-height * 5.5);
       color += sunCol * (0.32 * pow(facing, 45.0) + 5.0 * smoothstep(0.99968, 0.99988, facing));

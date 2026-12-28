@@ -1246,6 +1246,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dämmerung nach Himmelsrichtung: Sonnenseite orange, Gegenseite Erdschatten und rosa Band, Zenit blau (28.12.2026)
+
+- **Befund:** In der Dämmerung färbte sich der ganze Himmel gleichmässig rosa-violett, auch im Zenit und auf der Seite gegenüber der Sonne. Der Horizont wurde rundum lachsfarben (`0xffa783`), der Zenit violett (`0x7767a9`). In Wirklichkeit glüht nur die Sonnenseite orange. Gegenüber liegt tief der blaugraue Erdschatten, darüber das rosa Band der Gegendämmerung (Gürtel der Venus), und der Zenit bleibt blau.
+- **Neu** (Himmelsshader und `skyU.duskK`, `duskSun`, `duskAnti`, `duskBelt` in `src/a_core.js`; `SKY` und `updEnv` in `src/e_game.js`; alle Farben genähert):
+  - Horizontfarbe nach Richtung zur Sonne: Sonnenseite orange `0xffa783` (wie bisher rundum), Gegenseite Erdschatten blaugrau `0x7484a6`, dazwischen gemischt.
+  - Auf der Gegenseite darüber das rosa Band `0xd6a0b4`, von rund 4° bis 30° Höhe, am stärksten 12° bis 17°.
+  - Zenit in der Dämmerung blau `0x4f6aa8` statt violett. Der Horizont seitlich und der Nebel werden rosagrau `0xc9a3ab` statt lachsfarben.
+  - Direkt am Horizont bleibt die Nebelfarbe, damit fernes Gelände ohne Kante in den Himmel übergeht. Stärke wie bisher die Dämmerung (`dusk`, Sonnenhöhe rund +17° bis −17°), × 0,9.
+- **Prüfung:** Thunersee bei Hilterfingen aus 20 m Höhe um 21:32 Richtung Sonnenuntergang (Nordwest), Gegenrichtung (Südost) und Süden, vorher und nachher; dazu 20:52 und 22:13 Richtung Südost.
+  - Oberer Bildrand, Mittel (sRGB): Südost 177 / 133 / 169 vorher, 96 / 120 / 175 nachher; Süden 195 / 146 / 166 vorher, 154 / 140 / 178 nachher; Nordwest fast gleich (191 / 144 / 168 zu 184 / 148 / 170).
+  - Richtung Sonne weiter orange über den Bergen. Gegenüber blauer Himmel, tief ein rosa Band über dem blaugrauen Erdschatten. Um 20:52 ist das Band schon da, um 22:13 verblasst es in Dunkelblau.
+- **Regression** (TAG daemmerung): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,8 (Median 133 ms), 0 Fehler.
+
 ## Livegang 208 (28.12.2026)
 
 - **Stand:** Commit 11f30d5 (Nachtfenster auch auf den Foto-Fassaden Wohnblock und Büro) auf allen vier Zweigen.

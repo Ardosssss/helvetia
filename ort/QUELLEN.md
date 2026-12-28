@@ -36,6 +36,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Gebäude jenseits der Grenze (Umriss, Höhe, Art) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen), Gebäude, die im Schweizer Auszug fehlen (`pipeline/grenzbauten.py`, Ergebnis `grenzbauten/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Strassen jenseits der Grenze (Lage, Klasse, Breite, Name, Brücken) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen), Strassen, die im Schweizer Auszug fehlen (`pipeline/grenzstrassen.py`, Ergebnis `grenzstrassen/`); Brückenhöhen aus dem Geländegitter der Regionen (`r/*.json`, lesend) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Mauern, Zäune, Hecken, Stromleitungen, Seilbahnen, Sportplätze, Becken, Stege, Parkfelder und Friedhöfe jenseits der Grenze | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen): `pipeline/mauern_ch.py`, `pipeline/leitungen.py`, `pipeline/freizeit.py` lesen den Auszug wahlweise als Argument (Ergebnis `mauern/`, `leitung/`, `freizeit/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Rebberge, Strände und Gartenwirtschaften jenseits der Grenze | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen): `pipeline/reben.py`, `pipeline/strand.py`, `pipeline/terrassen.py` lesen den Auszug wahlweise als Argument (Ergebnis `reben/`, `strand/strand.json`, `terrassen/terrassen.json`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1250,6 +1251,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Reben, Strände und Gartenwirtschaften jenseits der Grenze (28.12.2026)
+
+- **Befund:** Am deutschen Bodenseeufer (Hagnau, Meersburg), am Genfersee und am Lago di Lugano fehlten die Rebberge, die Strände mit Badegästen und die Gartenwirtschaften mit Tischen und Schirmen. `reben.py`, `strand.py` und `terrassen.py` lasen fest den Schweizer Auszug.
+- **Neu:**
+  - Die drei Pipelines lesen den Auszug wahlweise als Argument und wurden mit dem Auszug samt Randzone (planet.osm.ch) neu gerechnet. Regeln und Format sind unverändert.
+  - Rebberge: 9267 → 9930 Einträge in den Regionsdateien. 740 davon sind neu oder geändert, zusammen 16,8 km² (Flächen über eine Regionsgrenze zählen in jeder Region). 53 Regionsdateien haben sich geändert, 26 neue Dateien ausserhalb der Spielregionen sind gelöscht.
+  - Strände, Strandbäder und Badeflächen: 738 → 948 (Strände 471 → 636, Strandbäder 126 → 144, Badeflächen 141 → 168).
+  - Gartenwirtschaften: 5838 → 6914 (Restaurants 3886 → 4548, Cafés 1184 → 1403, Bars 656 → 787, Biergärten 112 → 176).
+  - In `strand.json` und `terrassen.json` bleiben nur Einträge in den Spielregionen (sonst 1197 bzw. 7593).
+  - Je 5 alte Einträge sind in OSM inzwischen verschoben (bis 30 m) oder entfernt, weil der Auszug mit Randzone eine Woche neuer ist.
+  - Kein geänderter Spielcode.
+- **Prüfung** (von oben, vorher mit den alten Daten): Bei Hagnau stehen jetzt Rebzeilen auf den Parzellen, mit Wegen dazwischen. Vorher lag dort nur das Luftbild. 0 Seitenfehler.
+- **Regression** (TAG grenzreben, mit den neuen Daten): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms), 0 Fehler.
 
 ## Livegang 226 (28.12.2026)
 

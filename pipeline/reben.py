@@ -1,15 +1,16 @@
 """Rebberge aus OpenStreetMap (ODbL) -> ../reben/{ix}_{iz}.json, je Region (8 km) die Rebflaechen, die sie beruehren.
 landuse=vineyard als Flaechen und Multipolygone (mit Loechern), Umriss auf 0,5 m vereinfacht.
 Eintrag: [[x0, z0, x1, z1, ...], [Loch ...], ...] in Dezimetern relativ zur Region (ix*8000, iz*8000)."""
-import os, json, math, collections
+import os, sys, json, math, collections
 import osmium
 from shapely.geometry import Polygon
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'reben'); os.makedirs(OUT, exist_ok=True)
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 reg = collections.defaultdict(list); st = collections.Counter()
-fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('landuse'))
+fp = osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('landuse'))
 for o in fp:
     if not o.is_area() or o.tags.get('landuse') != 'vineyard': continue
     for r in o.outer_rings():

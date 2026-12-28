@@ -8,7 +8,8 @@ Aufruf: python3 strand.py
 import json, math, os, osmium
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-PBF = os.path.join(HIER, '..', 'data', 'ch.osm.pbf')
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, '..', 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 ZIEL = os.path.join(HIER, '..', 'strand', 'strand.json')
 
 def xy(lon, lat): return ((lon - 8.225) * 76300, -(lat - 46.81) * 111200)

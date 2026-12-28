@@ -9,7 +9,8 @@ Aufruf: python3 terrassen.py
 import json, os, osmium
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-PBF = os.path.join(HIER, '..', 'data', 'ch.osm.pbf')
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, '..', 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 ZIEL = os.path.join(HIER, '..', 'terrassen', 'terrassen.json')
 ART = {'restaurant': 1, 'cafe': 2, 'ice_cream': 2, 'bar': 3, 'pub': 3, 'biergarten': 4}
 

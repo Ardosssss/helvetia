@@ -1250,6 +1250,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bäume und Strassenmöblierung jenseits der Grenze (28.12.2026)
+
+- **Befund:** In den Grenzorten (Livegang 221 bis 224) fehlten noch die Strassenbäume aus OSM (Livegang 216) und die Strassenmöblierung: Lampen, Bänke, Ampeln, Läden und Trottoirs. Beides wird aus dem Schweizer Auszug erzeugt.
+- **Neu:**
+  - **Bäume:** `pipeline/baeume_grenze.py` hängt die `natural=tree` aus dem Auszug mit Randzone, die im Schweizer Auszug fehlen, an `baeume/` an. Die Regeln sind dieselben wie in `baeume_osm.py` (gemeinsam in `pipeline/baeume_osm_regeln.py`), auch der Abgleich mit den gemessenen Bäumen in `r/*.trz`.
+  - Ergebnis: 76 094 Bäume jenseits der Grenze in 181 Regionen. Davon kommen 67 539 dazu, 8531 fallen als derselbe Baum weg, 24 als dichter Bestand. `baeume/index.json` zählt jetzt 654 Regionen.
+  - **Möblierung:** `pipeline/moebel_ch.py` liest den Auszug wahlweise als Argument und wurde mit dem Auszug samt Randzone neu gerechnet. Regeln und Format sind unverändert.
+  - Möbel 576 253 vorher, 680 032 nachher; Läden 83 941 → 98 634; Trottoirs 75 910 → 92 093; Haltestellennamen 37 602 → 43 221; Velostreifen 35 704 → 39 519.
+  - 380 Regionsdateien haben sich geändert, 157 Dateien ausserhalb der Spielregionen sind gelöscht.
+  - Kein geänderter Spielcode.
+- **Prüfung:** In Konstanz hat die Scheffelstrasse am Tag ein Trottoir mit Randstein, nachts leuchten die Fenster. 0 Seitenfehler.
+- **Regression** (TAG grenzmoeb, mit den neuen Daten): Desktop 2/2 Ziele, 9/9 Wände, fps 1,2 (Median 800 ms; bisher 1,3 bis 1,5), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms), 0 Fehler.
+
 ## Livegang 224 (28.12.2026)
 
 - **Stand:** Commit 504fc7c (Gleise jenseits der Grenze) auf allen vier Zweigen. Die Live-Seite liefert `bahn/9_-12.json` mit 137 Gleisen aus (vorher 85).

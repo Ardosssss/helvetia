@@ -23,35 +23,13 @@ from geo import wx, wz, REG
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 TRZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'r')
 OUT = os.path.join(ROOT, 'baeume'); os.makedirs(OUT, exist_ok=True)
-NADEL = {'abies', 'picea', 'pinus', 'larix', 'taxus', 'cedrus', 'thuja', 'pseudotsuga', 'juniperus', 'sequoiadendron', 'sequoia',
-         'tsuga', 'chamaecyparis', 'cupressus', 'metasequoia', 'taxodium', 'cryptomeria', 'araucaria', 'ginkgo_no'}
-
-
-def zahl(s, lo, hi):
-    if not s: return 0
-    m = re.match(r'\s*([0-9]+(?:[.,][0-9]+)?)\s*(m|cm)?\s*$', s)
-    if not m: return 0
-    v = float(m.group(1).replace(',', '.')) / (100 if m.group(2) == 'cm' else 1)
-    return v if lo <= v <= hi else 0
-
-
-def nadel(t):
-    if t.get('leaf_type') == 'needleleaved': return 1
-    if t.get('leaf_type') == 'broadleaved': return 0
-    for k in ('genus', 'species', 'genus:la', 'species:la'):
-        v = (t.get(k) or '').strip().lower().split(' ')[0]
-        if v in NADEL: return 1
-    return 0
+from baeume_osm_regeln import NADEL, zahl, nadel, hoehe
 
 
 # 1. OSM-Bäume je Region
 osm = defaultdict(list)
 for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.TagFilter(('natural', 'tree'))):
-    t = {k: v for k, v in o.tags}; x, z = wx(o.location.lon), wz(o.location.lat); n = nadel(t)
-    h = zahl(t.get('height'), 2, 40)
-    if not h:
-        d = t.get('denotation', ''); h = 20 if d in ('natural_monument', 'landmark') else 14 if d == 'park' else 12 if d in ('avenue', 'urban') else 11
-        h = (h + 3 * n) * (.85 + .3 * ((o.id * 2654435761) % 1000) / 999)
+    t = {k: v for k, v in o.tags}; x, z = wx(o.location.lon), wz(o.location.lat); n = nadel(t); h = hoehe(t, n, o.id)
     r = zahl(t.get('diameter_crown'), 2, 24) / 2
     osm[(math.floor(x / REG), math.floor(z / REG))].append((x, z, h, n, r))
 print('OSM-Bäume', sum(len(v) for v in osm.values()), 'in', len(osm), 'Regionen', flush=True)

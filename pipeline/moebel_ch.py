@@ -44,11 +44,14 @@ Feld o: Ortstafeln (traffic_sign=city_limit mit name) [x, z, fahrtrichtung_mrad,
      (traffic_sign:direction bzw. direction forward/backward, sonst zum gleichnamigen place-Knoten bis 6 km, sonst zum naechsten Ort bis 2,5 km);
      blau = Hauptstrasse (trunk, primary oder secondary mit Nummer), sonst weiss (genaehert). Zweite Zeile: Gemeindezusatz (Gde ..., Commune de ...) oder Zusatz in Klammern.
 Weggelassen im Gebiet der Strassenmoeblierung Beromuenster (ort/moebel.json, Ausdehnung plus 200 m) die Typen 1, 3, 5-9 und im Umgebungsfeld
-(8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke."""
+(8.14-8.24 / 47.16-47.25, ort/umgebung.json) die Baenke.
+Aufruf: python3 moebel_ch.py [auszug.osm.pbf]; mit dem Auszug mit Randzone (planet.osm.ch switzerland-padded.osm.pbf) auch jenseits der Grenze."""
 import os, re, json, math, collections
 import osmium
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'moebel'); os.makedirs(OUT, exist_ok=True)
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 _m = json.load(open(os.path.join(ROOT, 'ort', 'moebel.json')))
@@ -106,7 +109,7 @@ def typ(t):
         return 11, max(1, min(6, sum(1 for k, v in t if k.startswith('recycling:') and v == 'yes')))
     return None
 reg = collections.defaultdict(list); ort = collections.defaultdict(list); hname = collections.defaultdict(list); st = collections.Counter()
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE):
     t = o.tags
     if not t: continue
     r = typ(t)
@@ -117,7 +120,7 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
     e = [k, round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), a]; reg[(ix, iz)].append(e); st[k] += 1
     if k == 5 and t.get('name'): hname[(ix, iz)].append([e[1], e[2], t.get('name').strip()]); st['Haltestellenname'] += 1
 GER = {'swing': 1, 'basketswing': 1, 'slide': 2, 'sandpit': 3, 'structure': 4, 'playhouse': 4, 'springy': 5, 'seesaw': 6, 'climbingframe': 7, 'roundabout': 8, 'basketrotator': 8, 'climbingwall': 9}
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('playground')):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('playground')):
     g = GER.get(o.tags.get('playground'))
     if not g: continue
     if o.is_node(): x, z, ang = wx(o.location.lon), wz(o.location.lat), 0
@@ -145,7 +148,7 @@ ORT, PLACE, PL = collections.defaultdict(list), collections.defaultdict(list), [
 KALM = {}                                         # Verkehrsberuhigung auf der Fahrbahn: Knoten -> [typ, x, z, einbahn-richtung]
 KTYP = {'island': 27, 'table': 28, 'choked_table': 28, 'hump': 29, 'bump': 30, 'cushion': 31, 'mini_bumps': 30}
 BTYP = {'cattle_grid': 32, 'lift_gate': 33}             # Viehrost, Schlagbaum: Knoten eines Wegs, a = Wegrichtung in Grad + 1
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place', 'traffic_calming', 'barrier')):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE).with_filter(osmium.filter.KeyFilter('traffic_sign', 'place', 'traffic_calming', 'barrier')):
     t = o.tags; x, z = wx(o.location.lon), wz(o.location.lat)
     kt = KTYP.get(t.get('traffic_calming')) or BTYP.get(t.get('barrier'))
     if kt: KALM[o.id] = [kt, x, z, None]
@@ -159,7 +162,7 @@ for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.o
         PLACE[t.get('name').strip()].append((x, z))
         if p in ('city', 'town', 'village', 'hamlet'): PL.append((x, z))
 KNOTEN = set()                                    # Tafeln, die Knoten eines Wegs sind (Rest: neben der Strasse)
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.WAY).with_filter(osmium.filter.KeyFilter('highway')):
+for o in osmium.FileProcessor(PBF, osmium.osm.WAY).with_filter(osmium.filter.KeyFilter('highway')):
     for n in o.nodes:
         if n.ref in ORT: KNOTEN.add(n.ref)
 FREI_Z = collections.defaultdict(list)
@@ -240,7 +243,7 @@ def velo(o):                                      # Velostreifen (cycleway[:both
         for x, z in P: e += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)]
         VELO[(ix, iz)].append(e); nm = 'Busspur' if art & 8 else 'Velostreifen'; st[nm] += 1; st[nm + ' km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(P, P[1:])) / 1000
 FAHR = {'motorway': 0, 'trunk': 1, 'primary': 2, 'secondary': 3, 'tertiary': 4, 'unclassified': 5, 'residential': 6, 'living_street': 7, 'service': 8}
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not o.is_way(): continue
     hw = o.tags.get('highway'); k = FAHR.get(hw)
     velo(o); trottoir(o); pfeile(o)
@@ -345,7 +348,7 @@ for kt, x, z, ri in KALM.values():                # nur Knoten auf einer Fahrbah
 # Laeden und Gaststaetten mit Namen (Schild an der naechsten Hauswand im Spiel): [x, z, art, name]
 LART = {'restaurant': 2, 'cafe': 2, 'bar': 2, 'pub': 2, 'fast_food': 2, 'ice_cream': 2, 'pharmacy': 3, 'bank': 4, 'post_office': 5}
 laden = collections.defaultdict(list)
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('shop', 'amenity', 'tourism')):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('shop', 'amenity', 'tourism')):
     t = o.tags; nm = (t.get('name') or '').strip()
     if not nm or t.get('level') not in (None, '0', '0;1') or t.get('location') in ('underground', 'indoor'): continue
     art = LART.get(t.get('amenity')) or (3 if t.get('healthcare') == 'pharmacy' and t.get('amenity') == 'pharmacy' else None) or (6 if t.get('tourism') == 'hotel' else None) or (1 if t.get('shop') and t.get('shop') != 'vacant' else None)

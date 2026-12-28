@@ -1247,6 +1247,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Augenanpassung bei tiefer Sonne (28.12.2026)
+
+- **Befund:** Um 21:10 Uhr (1. Juli, Sonne 1,9° hoch, 18 Minuten vor Sonnenuntergang) war der Boden in Ouchy fast schwarz. Draussen ist es da noch hell, mit warmem Streiflicht.
+  - Die Belichtung ist fest (1,08). Bei tiefer Sonne fällt die Beleuchtung waagrechter Flächen im Spiel auf ein Fünftel des Mittags: Himmelslicht 0,84 statt 1,77, Sonne auf waagrechtem Boden fast 0.
+  - Das Auge gleicht einen grossen Teil davon aus.
+- **Neu** (`updEnv` in `src/e_game.js`):
+  - Sonne und Himmelslicht werden mit (Mittag / jetzt)^0,6 verstärkt, höchstens 2,5-fach. Mittag heisst Sonne 65° hoch.
+  - Die Verstärkung gilt voll ab Sonnenaufgang und läuft bis 6° unter dem Horizont aus. Die Nacht bleibt dunkel.
+  - Himmel, Dunst, Spiegelungen und Leuchtflächen (Fenster, Lampen) bleiben unverändert, weil nur die Lichtstärken wachsen und nicht die Belichtung. Ein erster Versuch über die Belichtung machte auch den Abendhimmel blass.
+  - Verstärkung (genähert): 6 und 21 Uhr 2,5; 7 und 20 Uhr 1,5; 8 und 19 Uhr 1,3; 10 und 17 Uhr 1,1; 13 Uhr 1,0; 5 und 22 Uhr 1,0.
+- **Prüfung** (Spielkamera, vorher und nachher):
+  - Ouchy 21:06: Der Rasen ist grün statt schwarz, der Himmel unverändert.
+  - Kramgasse Bern und Beromünster um 20:30 und 6:20: Die besonnten Fassaden sind warm und hell, der Boden ist erkennbar, nichts ist überstrahlt.
+  - Mittags und nachts unverändert. 0 Seitenfehler.
+- **Regression** (TAG auge): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,5 (Median 133 ms), 0 Fehler.
+
 ## Livegang 219 (28.12.2026)
 
 - **Stand:** Commit 1c00824 (Dachboden-Karte nach Reisen neu bauen) auf allen vier Zweigen.

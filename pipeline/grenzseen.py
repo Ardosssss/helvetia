@@ -6,6 +6,9 @@ keine Fläche, und den Regionsdaten (regions.py) fehlen so der Genfersee, der Bo
 baut dieselben Wasserflächen (Regeln wie regions.py: natural=water, waterway=riverbank/dock, landuse=reservoir/basin; ohne Schwimmbecken, Brunnen,
 Klärbecken, Tunnel, gedeckt) aus dem Auszug mit Randzone (planet.osm.ch switzerland-padded.osm.pbf) und nimmt nur die, die im Schweizer Auszug
 fehlen. Zuschnitt je Spielregion (8 km, nur Regionen aus w/index.json), vereinigt, auf 1 m vereinfacht, Teile ab 150 m², Löcher ab 60 m².
+Gewässer, die auch über den Auszug mit Randzone hinausreichen (Comersee, Rhône unterhalb von Genf, Dranse ...), ergeben dort ebenfalls keine Fläche. Ihre
+Uferlinien enden am Rand des Auszugs. offene() setzt die vorhandenen Uferstücke zu Ketten zusammen und verbindet je die zwei nächsten offenen Enden (linkes und
+rechtes Ufer an der Schnittstelle). Liegt eine solche Verbindung über 300 m lang in einer Spielregion (falsches gerades Ufer), bleibt das Gewässer weg.
 Eintrag wie water in r/*.json: {"o": [x, z, ...], "h": [[...], ...]} in Dezimetern relativ zur Region (ix*8000, iz*8000). Das Spiel hängt sie beim
 Bau der Region an d.water an (src/c_zone.js).
   cd pipeline && python3 grenzseen.py <switzerland-padded.osm.pbf> <w/index.json>"""
@@ -58,8 +61,75 @@ print('Flächen: Schweizer Auszug', len(ch), 'mit Randzone in Spielregionen', le
 for k, (name, pgs) in sorted(fehlt.items(), key=lambda kv: -sum(p.area for p, _ in kv[1][1]))[:25]:
     print('  ', k, name, round(sum(p.area for p, _ in pgs) / 1e6, 3), 'km²', flush=True)
 
+
+def offene(pbf, schon):                                    # Gewässer mit fehlenden Uferwegen oder -punkten: (Name, [(Fläche, Regionen)])
+    rel, wegT = {}, {}
+    for o in osmium.FileProcessor(pbf, osmium.osm.RELATION):
+        t = dict(o.tags)
+        if t.get('type') == 'multipolygon' and istwasser(t): rel[o.id] = (t.get('name', ''), [(m.ref, m.role) for m in o.members if m.type == 'w'])
+    need = {w for _, L in rel.values() for w, _ in L}; W = {}
+    for o in osmium.FileProcessor(pbf, osmium.osm.NODE | osmium.osm.WAY).with_locations():
+        if not o.is_way(): continue
+        eigen = o.id not in need and len(o.nodes) > 3 and o.nodes[0].ref == o.nodes[-1].ref and istwasser(dict(o.tags))
+        if o.id not in need and not eigen: continue
+        N = [(n.ref, (wx(n.lon), wz(n.lat)) if n.location.valid() else None) for n in o.nodes]
+        if o.id in need: W[o.id] = N
+        elif any(q is None for _, q in N): wegT[o.id] = (dict(o.tags).get('name', ''), N)
+    ork = lambda q: (math.floor(q[0] / REG), math.floor(q[1] / REG))
+    faelle = [('r%d' % i, n, [W.get(w) for w, ro in L if ro != 'inner'], [W[w] for w, ro in L if ro == 'inner' and w in W]) for i, (n, L) in rel.items()]
+    faelle += [('w%d' % i, n, [N], []) for i, (n, N) in wegT.items()]
+    out = []
+    for i, name, aussen, innen in faelle:
+        if all(N and all(q for _, q in N) for N in aussen): continue                                      # vollständig: hat schon eine Fläche
+        K = []                                                                                            # Ketten: [(Punktnummer, (x, z)), ...]
+        for N in aussen:
+            k = []
+            for ref, q in (N or []) + [(0, None)]:
+                if q is None:
+                    if len(k) > 1: K.append(k)
+                    k = []
+                else: k.append((ref, q))
+        if not any(ork(q) in REGS for k in K for _, q in k): continue
+        z = True
+        while z:                                                                                          # gleiche Endpunkte zusammenhängen
+            z = False
+            for a in range(len(K)):
+                if K[a][0][0] == K[a][-1][0]: continue
+                for b in range(len(K)):
+                    if a == b or K[b][0][0] == K[b][-1][0]: continue
+                    A, B = K[a], K[b]
+                    if A[-1][0] == B[0][0]: neu = A + B[1:]
+                    elif A[-1][0] == B[-1][0]: neu = A + B[-2::-1]
+                    elif A[0][0] == B[0][0]: neu = A[::-1] + B[1:]
+                    else: continue
+                    K = [k for j, k in enumerate(K) if j not in (a, b)] + [neu]; z = True; break
+                if z: break
+        zu = [k for k in K if k[0][0] == k[-1][0]]; auf = [k for k in K if k[0][0] != k[-1][0]]; naht = []
+        while auf:                                                                                        # die zwei nächsten offenen Enden verbinden
+            E = [(j, e, k[e][1]) for j, k in enumerate(auf) for e in (0, -1)]
+            d, u, v = min(((math.hypot(p[2][0] - q[2][0], p[2][1] - q[2][1]), p, q) for a, p in enumerate(E) for q in E[a + 1:]), key=lambda m: m[0])
+            naht.append((d, u[2], v[2]))
+            if u[0] == v[0]: zu.append(auf[u[0]]); auf = [k for j, k in enumerate(auf) if j != u[0]]; continue
+            A, B = auf[u[0]], auf[v[0]]
+            if u[1] == 0: A = A[::-1]
+            if v[1] == -1: B = B[::-1]
+            auf = [k for j, k in enumerate(auf) if j not in (u[0], v[0])] + [A + B]
+        ring = [Polygon([q for _, q in k]) for k in zu if len(k) > 3]
+        ring = [g if g.is_valid else make_valid(g) for g in ring]
+        if not ring: continue
+        g = unary_union(ring)
+        loch = [Polygon([q for _, q in N if q]) for N in innen if len(N) > 3 and N[0][0] == N[-1][0] and all(q for _, q in N)]
+        if loch: g = g.difference(unary_union([h if h.is_valid else make_valid(h) for h in loch]))
+        x0, z0, x1, z1 = g.bounds
+        ks = [k for k in REGS if k[0] * REG < x1 and (k[0] + 1) * REG > x0 and k[1] * REG < z1 and (k[1] + 1) * REG > z0]
+        inR = [round(d) for d, p, q in naht if ork(p) in REGS or ork(q) in REGS or ork(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) in REGS]
+        print('  offen', i, name, 'Ketten', len(K), 'Nähte m', [round(d) for d, _, _ in naht][:8], 'davon in Spielregionen', inR, round(g.area / 1e6, 3), 'km²', '-> weggelassen' if max(inR, default=0) > 300 else '', flush=True)
+        if max(inR, default=0) <= 300: out.append((name, [(g, ks)]))                                     # längere Naht im Spiel: gerades, falsches Ufer
+    return out
+
+
 proR = {}
-for name, pgs in fehlt.values():
+for name, pgs in list(fehlt.values()) + offene(PAD, fehlt):
     for pg, ks in pgs:
         for k in ks:
             try: q = pg.intersection(box(k[0] * REG, k[1] * REG, (k[0] + 1) * REG, (k[1] + 1) * REG))

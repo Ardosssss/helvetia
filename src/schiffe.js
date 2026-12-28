@@ -1,16 +1,16 @@
 /* ============================================================ Kursschiffe und Fähren auf den Seen (schiffe/faehren.json, erzeugt von pipeline/faehren.py aus OSM route=ferry, ODbL)
    Schiffe fahren auf den Schiffslinien in der Nähe der Figur hin und her: vor den Enden (Landestege) langsamer, dort 40 bis 90 s Halt, dann zurück.
    Höhe: Seespiegel des Spiels; über Land (Steg, ungenaue Linie) die letzte Wasserhöhe. Kursschiff 48 m lang mit zwei Decks, Autofähre 50 m mit offenem
-   Wagendeck; weiss mit dunkelblauem Rumpf, Schweizer Fahne am Heck, Fenster nachts beleuchtet, Positionslichter (rot links, grün rechts, weiss am Mast),
+   Wagendeck; weiss mit dunkelblauem Rumpf, wehende Fahne nach dem Land der Linie (schFahne), Fenster nachts beleuchtet, Positionslichter (rot links, grün rechts, weiss am Mast),
    Kielwasser nach Tempo (schKielTex), Typhon beim Ablegen (S.horn, src/klang.js). Masse, Farben,
    Tempo (Kursschiff 24 km/h, Fähre 18 km/h) genähert. Kein Fahrplan; höchstens 3 Schiffe (Handy 2), bis 2 km sichtbar. */
 const SCH = { daten: null, laden: false, L: [], G: {}, t: 0, nT: 0 };
 const SCH_MAX = coarse ? 2 : 3, SCH_R = coarse ? 1300 : 2000;
 function schBlender(art) {                                // Kursschiff und Fähre aus Blender (modelle/schiff.glb, pipeline/blender/schiff.py), Lichterlagen wie unten
   const M = KUH.Schiff, n = art === 'faehre' ? 'faehre' : 'motor'; if (!M || !(M[n] || M[n + '_grob'])) return null;
-  const k = tierGeo(M, n, ['#1f2d3f', '#f1f1ec', '#b3262b', '#2d3439', '#8b9096', '#1a1f23', '#e8e8e2', '#1e2a3a', '#d9d9d4', '#d52b1e', '#ffffff', '#e4e6e6']); if (!k) return null;   // Rumpf, weiss, Linie, Fensterband, Deck, Scheibe, Kamin, Kaminkopf, Mast, Fahne, Kreuz, Geländer
+  const k = tierGeo(M, n, ['#1f2d3f', '#f1f1ec', '#b3262b', '#2d3439', '#8b9096', '#1a1f23', '#e8e8e2', '#1e2a3a', '#d9d9d4', '#d52b1e', '#ffffff', '#e4e6e6']); if (!k) return null;   // Rumpf, weiss, Linie, Fensterband, Deck, Scheibe, Kamin, Kaminkopf, Mast, frei, Fahrspuren, Geländer
   const fahre = n === 'faehre', L = fahre ? 50 : 48, W = fahre ? 13 : 9, h = W / 2, zb = L / 2 - (fahre ? 6 : 9);
-  return { k, g: tierGeo(M, n + '_glas', ['#ffffff']), L, W, mast: [fahre ? h - 1.8 : 0, fahre ? 12.6 : 12.1, fahre ? 0 : zb - 12.93], seite: [h, 2.1, zb - 3] }; }
+  return { k, g: tierGeo(M, n + '_glas', ['#ffffff']), L, W, mast: [fahre ? h - 1.8 : 0, fahre ? 12.6 : 12.1, fahre ? 0 : zb - 12.93], seite: [h, 2.1, zb - 3], fahne: fahre ? [h - 1.8, 11.1, -2.89] : [0, 4.4, -L / 2 + .21] }; }
 function schModell(art) { const B0 = schBlender(art); if (B0) return B0; const K = zugBauer(), G = zugBauer(), B = (x0, x1, y0, y1, z0, z1, c) => K.kiste(x0, x1, y0, y1, z0, z1, c);
   const fahre = art === 'faehre', L = fahre ? 50 : 48, W = fahre ? 13 : 9, h = W / 2, zb = L / 2 - (fahre ? 6 : 9), RUMPF = '#1f2d3f', WEISS = '#f1f1ec';
   K.hexa([[-h * .8, -1.6, -L / 2], [h * .8, -1.6, -L / 2], [-h, .8, -L / 2], [h, .8, -L / 2], [-h * .8, -1.6, zb], [h * .8, -1.6, zb], [-h, .8, zb], [h, .8, zb]], RUMPF);   // Rumpf bis 1,6 m unter Wasser
@@ -26,9 +26,12 @@ function schModell(art) { const B0 = schBlender(art); if (B0) return B0; const K
     B(h - 3.2, h - .4, 2.6, 7.2, -8, 8, WEISS); B(h - 3.22, h - .38, 5.6, 6.6, -7.5, 7.5, '#2d3439'); pane(h - .37, 5.7, 6.5, -7, 7); pane(h - 3.23, 5.7, 6.5, -7, 7);   // Aufbau seitlich
     B(h - 3, h - .6, 7.2, 8.8, -3, 3, WEISS); B(h - 3.02, h - .58, 7.9, 8.5, 2.98, 3.02, '#1a1f23'); }
   B(-.07, .07, fahre ? 8.8 : 8.4, fahre ? 12.5 : 12, zb - 13, zb - 12.86, '#d9d9d4');                                                             // Mast
-  B(-.03, .03, 1.9, 4.2, -L / 2 + .5, -L / 2 + .56, '#d9d9d4'); B(-.02, .02, 3.3, 4.2, -L / 2 + .56, -L / 2 + 1.8, '#d52b1e');                     // Flaggenstock, Schweizer Fahne
-  B(-.025, .025, 3.68, 3.82, -L / 2 + .9, -L / 2 + 1.46, '#ffffff'); B(-.025, .025, 3.47, 4.03, -L / 2 + 1.11, -L / 2 + 1.25, '#ffffff');
-  return { k: K.geo(), g: G.geo(), L, W, mast: [0, fahre ? 12.6 : 12.1, zb - 12.93], seite: [h, 2.1, zb - 3] }; }
+  if (fahre) B(h - 1.83, h - 1.77, 8.8, 11.1, -2.92, -2.86, '#d9d9d4'); else B(-.03, .03, 1.9, 4.45, -L / 2 + .18, -L / 2 + .24, '#d9d9d4');       // Flaggenstock
+  return { k: K.geo(), g: G.geo(), L, W, mast: [0, fahre ? 12.6 : 12.1, zb - 12.93], seite: [h, 2.1, zb - 3], fahne: fahre ? [h - 1.8, 11.1, -2.89] : [0, 4.4, -L / 2 + .21] }; }
+/* Fahne am Flaggenstock (Kursschiff am Heck, Fähre hinten auf der Brücke): Land der Linie (Bits 1 bis 3, pipeline/faehren.py: 0 Schweiz, 1 Deutschland, 2 Frankreich, 3 Italien, 4 Österreich),
+   Tuch aus src/fahnen.js im Format 3:2. Sie zeigt mit dem scheinbaren Wind: Wind (bootWind, 3 m/s genähert) minus Fahrt des Schiffs. */
+const SCH_FM = {};
+function schFahne(T, land) { const art = [1, 4, 5, 6, 7][land] || 1, f = new THREE.Mesh(faTuch(), SCH_FM[art] || (SCH_FM[art] = faMat(art, true))); f.scale.set(1.35, .9, 1); f.position.set(T.fahne[0], T.fahne[1], T.fahne[2]); f.castShadow = !coarse; return f; }
 function schTyp(art) { let T = SCH.G[art]; if (T) return T; const V = schModell(art);
   V.kw = schKielGeo(V.L, V.W); V.kt = schKielTex(V.L, V.W); T = SCH.G[art] = V; return T; }
 /* Kielwasser je Schiffsart: Keilarme im Kelvin-Winkel (halber Öffnungswinkel 19,5°) mit Querwellen, Bugwelle entlang der Bordwand, Schraubenwasser hinter dem Heck.
@@ -56,7 +59,7 @@ function schLaden() { if (SCH.laden) return; SCH.laden = true;
     for (const e of d.w) { const n = (e.length - 2) / 2; if (n < 2) continue; const P = new Float64Array(n * 2), cum = new Float64Array(n);
       for (let i = 0; i < n; i++) { P[i * 2] = e[2 + i * 2] / 10; P[i * 2 + 1] = e[3 + i * 2] / 10; if (i) cum[i] = cum[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); }
       if (cum[n - 1] < 300) continue; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < n; i++) { xa = Math.min(xa, P[i * 2]); xb = Math.max(xb, P[i * 2]); za = Math.min(za, P[i * 2 + 1]); zb = Math.max(zb, P[i * 2 + 1]); }
-      SCH.daten.push({ art: e[0] ? 'faehre' : 'kurs', name: e[1], P, cum, n, len: cum[n - 1], xa, xb, za, zb }); } }); }
+      SCH.daten.push({ art: e[0] & 1 ? 'faehre' : 'kurs', land: e[0] >> 1, name: e[1], P, cum, n, len: cum[n - 1], xa, xb, za, zb }); } }); }
 function schWasserY(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))), wy = R ? objWasserY(R, x, z) : null; return wy !== null ? wy : waterLevel(x, z); }   // gezeichnete Wasserfläche (c_zone.js: Uferpunkte auf rawH + .08, dazwischen linear), sonst Seespiegel
 function schKielLage(S, T) { T = T || SCH.G[S.r.art]; const fx = Math.sin(S.a), fz = Math.cos(S.a), lx = fz, lz = -fx, KL = T.KL || SCH_KL, b = T.L / 2 + KL * .8, q = KL * .3;   // Kielwasser nach dem Gefälle der Wasserfläche neigen
   const y0 = S.y, ye = schWasserY(S.x - fx * b, S.z - fz * b), yl = schWasserY(S.x - fx * b + lx * q, S.z - fz * b + lz * q), yr = schWasserY(S.x - fx * b - lx * q, S.z - fz * b - lz * q);
@@ -67,11 +70,11 @@ function schOrt(r, s, o) { s = clamp(s, 0, r.len); let lo = 0, hi = r.n - 1; whi
 function schNeu(px, pz) { const K = SCH.daten.filter(r => r.xa < px + SCH_R && r.xb > px - SCH_R && r.za < pz + SCH_R && r.zb > pz - SCH_R && !SCH.L.some(s => s.r === r)); if (!K.length) return false;
   for (let v = 0; v < 10; v++) { const r = K[Math.random() * K.length | 0], s = Math.random() * r.len, o = schOrt(r, s, {}), d = Math.hypot(o.x - px, o.z - pz); if (d > SCH_R * .9 || d < 250) continue;
     if (waterLevel(o.x, o.z) < -1e8 || SCH.L.some(q => Math.hypot(q.x - o.x, q.z - o.z) < 300)) continue;
-    const T = schTyp(r.art), m = new THREE.Mesh(T.k, ZUG_MAT), g = new THREE.Mesh(T.g, ZUG_GLAS), grp = new THREE.Group(); grp.add(m, g); m.castShadow = !coarse; m.receiveShadow = true; scene.add(grp);
+    const T = schTyp(r.art), m = new THREE.Mesh(T.k, ZUG_MAT), g = new THREE.Mesh(T.g, ZUG_GLAS), grp = new THREE.Group(); grp.add(m, g); const fl = schFahne(T, r.land); grp.add(fl); m.castShadow = !coarse; m.receiveShadow = true; scene.add(grp);
     const licht = [[0, T.seite[0] + .05, T.seite[1], T.seite[2], -5, 112.5], [1, -T.seite[0] - .05, T.seite[1], T.seite[2], -112.5, 5], [2, ...T.mast, -112.5, 112.5], [2, 0, 2.2, -T.L / 2 - .05, 112.5, 247.5]].map(([f, x, y, z, b0, b1]) => {   // Seitenlichter rot Backbord (links, +x) und grün Steuerbord je 112,5°, Topplicht 225°, Hecklicht 135°
       const k = new THREE.Mesh(SCH_LAMPE, SCH_LMAT[f]), sp = new THREE.Sprite(SCH_SCHEIN[f]); k.position.set(x, y, z); sp.position.set(x, y, z); sp.scale.setScalar(.014); grp.add(k, sp); return { k, sp, b0, b1 }; });
     const kw = new THREE.Mesh(T.kw, new THREE.MeshLambertMaterial({ color: '#f2f6f6', map: T.kt, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); kw.renderOrder = 2; scene.add(kw);   // Kielwasser: eigenes Netz, schaukelt nicht mit
-    const wl = schWasserY(o.x, o.z); SCH.L.push({ r, s, d: Math.random() < .5 ? 1 : -1, v: r.art === 'faehre' ? 5 : 6.7, vmax: r.art === 'faehre' ? 5 : 6.7, grp, kw, licht, x: o.x, z: o.z, y: wl, a: Math.atan2(o.tx, o.tz), halt: 0, ph: Math.random() * 6, horn: 0, wt: 0, kx: 0, kz: 0 }); return true; }
+    const wl = schWasserY(o.x, o.z); SCH.L.push({ r, s, d: Math.random() < .5 ? 1 : -1, v: r.art === 'faehre' ? 5 : 6.7, vmax: r.art === 'faehre' ? 5 : 6.7, grp, kw, licht, x: o.x, z: o.z, y: wl, a: Math.atan2(o.tx, o.tz), halt: 0, ph: Math.random() * 6, horn: 0, wt: 0, kx: 0, kz: 0, fl }); return true; }
   return false; }
 const SCH_LAMPE = new THREE.BoxGeometry(.3, .3, .3), SCH_LMAT = ['#ff2010', '#20ff40', '#fffbe8'].map(c => new THREE.MeshBasicMaterial({ color: c }));
 const SCH_SCHEIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);   // Leuchtschein: feste Bildgrösse (sizeAttenuation aus), auch von weit sichtbar
@@ -88,6 +91,7 @@ function updSchiffe(dt, px, pz) { if (!started) return; schLaden(); if (!SCH.dat
     if (S.wt <= 0) { S.wt = .5; const wl = schWasserY(o.x, o.z); if (wl > -1e8) S.y = wl; schKielLage(S); }                                       // Höhe der gezeichneten Wasserfläche, zweimal je Sekunde
     const az = Math.atan2(o.tx * S.d, o.tz * S.d); S.a += angDiff(S.a, az) * Math.min(1, dt * .6);
     S.grp.position.set(S.x, S.y + Math.sin(S.ph * .9) * .05, S.z); S.grp.rotation.set(Math.sin(S.ph * .7) * .006, S.a, Math.sin(S.ph * .53) * .01);
+    const bw = bootWind(); S.fl.rotation.y = Math.atan2(Math.sin(bw) * 3 - Math.sin(S.a) * S.v, Math.cos(bw) * 3 - Math.cos(S.a) * S.v) - Math.PI / 2 - S.a;   // Fahne im scheinbaren Wind
     const ks = .8 * clamp(S.v / S.vmax, 0, 1); S.kw.visible = ks > .02; S.kw.material.opacity = ks; S.kw.position.set(S.x, S.y + .1, S.z); S.kw.rotation.set(S.kx, S.a, S.kz, 'YXZ');   // Kielwasser nach Tempo
     const cx = camera.position.x - S.x, cz = camera.position.z - S.z, ca = Math.cos(S.a), sa = Math.sin(S.a), pk = Math.atan2(cx * ca - cz * sa, cx * sa + cz * ca) * 180 / Math.PI;   // Peilung der Kamera vom Bug aus, + = Backbord
     for (const l of S.licht) { const b = l.b1 > 180 && pk < 0 ? pk + 360 : pk, an = dunkel && b >= l.b0 && b <= l.b1; l.k.visible = dunkel; l.sp.visible = an; }   // Lichter in der Dämmerung und nachts; Schein nur im Sichtsektor

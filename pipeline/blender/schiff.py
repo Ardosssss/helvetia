@@ -4,10 +4,10 @@ Eigene Arbeit, per Skript in Blender gebaut, Formen genähert, kein bestimmtes S
 Masse wie schModell in src/schiffe.js (Kursschiff 48 × 9 m, Fähre 50 × 13 m, Rumpf 1,6 m unter Wasser), damit Lichter, Kielwasser und Anlegestellen passen.
 Rumpf als Loft aus Querschnitten: gerundeter Boden, senkrechte Bordwand, Bug mit nach vorn geneigtem Steven, Heck leicht eingezogen.
   Kursschiff: dunkler Rumpf mit roter Linie, weisses Schanzkleid, Hauptdeck und Oberdeck mit Fensterbändern und gerundeter Front, Sonnendeck mit Geländer,
-  Steuerhaus mit Frontscheiben, Kamin mit dunklem Kopf, Mast, Flaggenstock mit Schweizer Fahne.
+  Steuerhaus mit Frontscheiben, Kamin mit dunklem Kopf, Mast, Flaggenstock (das Tuch zeichnet das Spiel).
   Fähre: an beiden Enden gleich (Doppelender), Wagendeck mit Seitenwänden und Rampen, Aufbau auf einer Seite mit Fensterband, Brücke oben.
 Je Art zwei Netze: '<art>' (mit Bereichen) und '<art>_glas' (Scheiben vor den Fensterbändern), dazu '<art>_grob' und '<art>_glas_grob'.
-Bereiche je Fläche (Bits wie bei mensch.py): 0 Rumpf, 1 weiss, 2 rote Linie, 3 Fensterband, 4 Deck, 5 Frontscheibe, 6 Kamin, 7 Kaminkopf, 8 Mast, 9 Fahne rot, 10 Fahne weiss, 11 Geländer.
+Bereiche je Fläche (Bits wie bei mensch.py): 0 Rumpf, 1 weiss, 2 rote Linie, 3 Fensterband, 4 Deck, 5 Frontscheibe, 6 Kamin, 7 Kaminkopf, 8 Mast, 9 frei, 10 weisse Fahrspuren, 11 Geländer.
 Boote: Segelboot (Rumpf mit Kiel und Ruder, Kajüte, Mast mit Stagen, im Hafen mit Baum und Persenning) mit gewölbtem Grosssegel samt Baum und Fock als eigene Netze,
   Motorboot mit Zierstreifen, Cockpit, Steuerstand, Windschutzscheibe und Aussenbordmotor. Eigene Bereiche (siehe unten bei den Booten).
 Aufruf: python3 schiff.py (Python mit dem Modul bpy) oder blender -b -P schiff.py
@@ -91,11 +91,10 @@ def gelaender(N, x0, x1, z0, z1, y, fein):
             t = i / k; N.kiste((xa + (xb - xa) * t, y + .5, za + (zb_ - za) * t), (.02, .5, .02), GELAENDER)
 
 
-def fahne(N, z0, y0):
-    """Flaggenstock am Heck mit Schweizer Fahne."""
-    N.kiste((0, 3.05, z0 + .53), (.03, 1.15, .03), MAST)
-    N.kiste((0, 3.75, z0 + 1.18), (.02, .45, .62), ROT)
-    N.kiste((0, 3.75, z0 + 1.18), (.025, .07, .28), FAHNE); N.kiste((0, 3.75, z0 + 1.18), (.025, .28, .07), FAHNE)
+def flaggenstock(N, x, y, z, h, neigung):
+    """Flaggenstock, nach hinten geneigt, mit Knauf. Das Tuch zeichnet das Spiel (src/schiffe.js: Landesflagge, weht nach dem scheinbaren Wind)."""
+    N.rohr([(x, y, z, .035), (x, y + h, z - neigung, .022)], MAST, n=6)
+    N.kiste((x, y + h + .03, z - neigung), (.045, .045, .045), MAST)
 
 
 def kursschiff(name, fein):
@@ -113,7 +112,7 @@ def kursschiff(name, fein):
     N.rohr([(0, 9.6, -3.2, .8, .48), (0, 10.5, -3.25, .78, .47)], KAMINKOPF, n=n, quer=(1, 0, 0), zu=(False, True))
     N.rohr([(0, 8.4, zb - 12.93, .07), (0, 12.1, zb - 12.93, .05)], MAST, n=6)                                                        # Mast
     N.rohr([(-.9, 11.2, zb - 12.93, .03), (.9, 11.2, zb - 12.93, .03)], MAST, n=4)                                                    # Rah
-    fahne(N, -L / 2, 1.9)
+    flaggenstock(N, 0, 1.85, -L / 2 + .55, 2.6, .35)                                                                                    # am Heck
     bmesh.ops.recalc_face_normals(N.bm, faces=list(N.bm.faces))
     return N.objekt(name), G.objekt(name.replace('_grob', '') + '_glas' + ('_grob' if name.endswith('_grob') else ''))
 
@@ -127,6 +126,7 @@ def faehre(name, fein):
     aufbau(N, G, h - 3.2, h - .4, 2.6, 7.2, -8, 8, (5.6, 6.6), rund_vorn=1.0, rund_hinten=1.0, dach=DECK, fein=fein)                 # Aufbau seitlich
     aufbau(N, G, h - 3.0, h - .6, 7.2, 8.8, -3, 3, (7.8, 8.6), rund_vorn=.6, rund_hinten=.6, fein=fein, scheiben=False)              # Brücke
     for e in (-1, 1): N.kiste((h - 1.8, 8.2, e * 3.01), (1.0, .32, .02), SCHEIBE)
+    flaggenstock(N, h - 1.8, 8.75, -2.6, 2.4, .3)                                                                                       # hinten auf der Brücke
     gelaender(N, h - 3.1, h - .5, -7.8, 7.8, 7.2, fein)
     N.rohr([(h - 1.8, 8.8, 0, .07), (h - 1.8, 12.5, 0, .05)], MAST, n=6)
     N.rohr([(h - 2.6, 7.2, -5.5, .35), (h - 2.6, 9.4, -5.5, .32)], KAMIN, n=10 if fein else 6)                                         # Abgasrohr

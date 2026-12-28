@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 207 (28.12.2026)
+
+- **Stand:** Commit 6eb5bc9 (Nachtfenster zufällig je Fenster und nach Uhrzeit statt im Schachbrett) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Luzern bei der Zentral- und Hochschulbibliothek aus 30 m Höhe um 23:30: Fenster zufällig verteilt, ganz an oder ganz aus, kein Schachbrett; helle Bildpunkte auf den Fassaden 2,2 % (Test 2,3 %). 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Nachtfenster zufällig je Fenster und nach Uhrzeit statt im Schachbrett (28.12.2026)
 
 - **Befund:** Nachts leuchteten bei den gezeichneten Fassaden immer genau zwei von vier Fenstern jeder Kachel (2 Achsen × 2 Geschosse), diagonal versetzt. Über ganze Strassenzüge ergab das ein gleichmässiges Schachbrett. Der Anteil war zu jeder Nachtstunde gleich, um 3 Uhr also so hell wie um 21 Uhr. Schaufenster im Erdgeschoss leuchteten immer alle.

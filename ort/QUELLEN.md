@@ -1250,6 +1250,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gleise jenseits der Grenze (28.12.2026)
+
+- **Befund:** Wie Seen, Häuser und Strassen (Livegang 221 bis 223) endeten auch die Gleise der Repo-Ebene `bahn/` an der Landesgrenze, weil `pipeline/bahn.py` den Schweizer OSM-Auszug liest. Bei Konstanz lagen jenseits der Grenze keine Gleise.
+- **Neu:**
+  - `pipeline/bahn.py` liest den Auszug wahlweise als Argument, bisher fest `data/ch.osm.pbf`.
+  - Neu erzeugt aus dem Auszug mit Randzone (planet.osm.ch). Regeln und Format sind unverändert: Gleise, Bahnsteige mit Stationsnamen, Signale und Prellböcke.
+  - Gleise in Regionsdateien: 51 474 vorher, 54 371 nachher. 101 Regionsdateien haben sich geändert, die übrigen sind gleich geblieben. 54 neue Dateien lagen ausserhalb der Spielregionen und sind gelöscht.
+  - Kein geänderter Spielcode. Züge, Fahrleitung, Bahnsteige und Signale gelten wie in der Schweiz.
+- **Prüfung** (von oben, vorher mit den alten Daten): Bei Konstanz liegt jenseits der Grenze die Doppelspur mit Fahrleitungsmasten, vorher war dort nichts. 0 Seitenfehler.
+- **Regression** (TAG grenzbahn, mit den neuen Daten): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 5,9 (Median 150 ms), 0 Fehler.
+
 ## Livegang 223 (28.12.2026)
 
 - **Stand:** Commit 0e47072 (Strassen jenseits der Grenze aus OSM) auf allen vier Zweigen, `grenzstrassen/` wird ausgeliefert.

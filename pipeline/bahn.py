@@ -11,11 +11,14 @@ Feld 's': Signale und Prellboecke [typ, x, z, fahrtrichtung_mrad, seite] (Dezime
 Fahrtrichtung: Richtung des Gleises am Knoten, bei railway:signal:direction=backward umgekehrt; seite -1 links, 1 rechts (railway:signal:position,
 ohne Angabe links: in OSM die haeufigere Angabe). Signale ohne Signalart, mit direction=both und reine Geschwindigkeitstafeln fehlen.
 Feld 'bn': je Eintrag in 'b' der Name der naechsten Station (railway=station/halt mit name) bis 500 m vom Mittelpunkt des Bahnsteigs, sonst ''.
-Spurweite: erste Zahl aus gauge, sonst 1435 (Normalspur) bzw. 1000 (narrow_gauge, Tram; die Schweizer Trams fahren auf Meterspur)."""
+Spurweite: erste Zahl aus gauge, sonst 1435 (Normalspur) bzw. 1000 (narrow_gauge, Tram; die Schweizer Trams fahren auf Meterspur).
+Aufruf: python3 bahn.py [auszug.osm.pbf]; mit dem Auszug mit Randzone (planet.osm.ch switzerland-padded.osm.pbf) auch die Gleise jenseits der Grenze."""
 import os, re, json, math, collections
 import osmium
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'bahn'); os.makedirs(OUT, exist_ok=True)
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch die Gleise jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 ARTEN = {'rail', 'narrow_gauge', 'light_rail', 'tram', 'funicular'}
@@ -30,7 +33,7 @@ def sigtyp(t):
     if t.get('railway:signal:distant'): return 2, dr, sd
     if t.get('railway:signal:minor'): return 3, dr, sd
     return None
-fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('railway'))
+fp = osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('railway'))
 for o in fp:
     if o.is_node():
         q = sigtyp(o.tags)
@@ -82,7 +85,7 @@ def ablegen(ring, h):
     if len(ring) < 3: return
     PLAT.append((ring, h)); st['Bahnsteige'] += 1
 bnam = collections.defaultdict(list)
-fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('railway'))
+fp = osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations().with_areas().with_filter(osmium.filter.KeyFilter('railway'))
 for o in fp:
     t = o.tags
     if o.is_node() and t.get('railway') in ('station', 'halt') and t.get('name') and not unten(t): STAT.append((wx(o.location.lon), wz(o.location.lat), t.get('name').strip())); continue

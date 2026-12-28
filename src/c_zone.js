@@ -158,8 +158,10 @@ function latticeTower(x, y, z, hh) {
 /* ============================================================ Strassennetze (Region oder Landesstrassen-Zelle) */
 const roadSets = new Set(), GK = (cx, cz) => (cx + 8192) * 16384 + cz + 8192;
 // Asphalt neutral grau wie die Fahrbahnen im Orthofoto (Beromünster 10 cm, 1674 besonnte Punkte: sRGB 147/149/147); bisher bläulich (Blau 10 über Rot, im Spiel Blau 15 über Rot),
-// Helligkeit je Klasse wie bisher
-const RC = [C3(0x535453), C3(0x535453), C3(0x565756), C3(0x595a59), C3(0x5e5f5e), C3(0x676867), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x62615e), WHITE = C3(0xf2f2ec);
+// Helligkeit: Im Orthofoto ist Asphalt rund doppelt so hell wie Wiese (Beromünster: linear 0,30 zu 0,15; im Spiel neben der A2 gerendert 0,40 zu 0,20), die Fahrbahn des Spiels
+// war viermal dunkler als die Wiese (0,050, wie frischer schwarzer Belag). Jetzt linear 2,5-mal so hell wie bisher: auf Augenhöhe etwa so hell wie die Wiese daneben;
+// rauer Asphalt wirkt unter flachem Blick dunkler als senkrecht von oben (genähert). Trottoirs im selben Verhältnis (6 % heller als Klasse 4)
+const RC = [C3(0x7e7f7e), C3(0x7e7f7e), C3(0x828482), C3(0x878887), C3(0x8f908f), C3(0x9c9e9c), C3(0xb1ab9d), C3(0x8a6a48)], SWC = C3(0x95938f), WHITE = C3(0xf2f2ec);
 function roadPos(rd, s, out) { const c = rd.cum; let lo = 0, hi = rd.n - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (c[m] <= s) lo = m; else hi = m - 1; } const P = rd.pts, t = clamp((s - c[lo]) / ((c[lo + 1] - c[lo]) || 1), 0, 1); out.x = P[lo * 2] + (P[lo * 2 + 2] - P[lo * 2]) * t; out.z = P[lo * 2 + 1] + (P[lo * 2 + 3] - P[lo * 2 + 1]) * t; out.tx = P[lo * 2 + 2] - P[lo * 2]; out.tz = P[lo * 2 + 3] - P[lo * 2 + 1]; const l = Math.hypot(out.tx, out.tz) || 1; out.tx /= l; out.tz /= l; return out; }
 function makeRoadSet(list, names, ox, oz, urbanAt, dorf, eigen) {        // eigen: Strassen einer Region – Fahrbahnpunkte ausserhalb ihres Quadrats werden nachgeführt (strassenNachfuehren)                // dorf: Merkmale der Dorfstrassen je Stück (src/strassen.js), sonst null
   const S = { roads: [], nodes: new Map(), rgrid: new Map(), bgrid: new Map(), g: new THREE.Group(), far: [], x0: 1e18, z0: 1e18, x1: -1e18, z1: -1e18 }; S.g.position.set(ox, 0, oz);

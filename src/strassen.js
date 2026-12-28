@@ -7,8 +7,8 @@ let DORF = null;
 const dorfBereit = (typeof fetch === 'function' ? fetch('strassen/dorf.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { DORF = d && d.v === 1 ? d : null;
   if (DORF) { DORF.zgrid = new Map(); DORF.zebra.forEach((zb, j) => { const k = GK(Math.floor(zb[0] / 40), Math.floor(zb[1] / 40)); let l = DORF.zgrid.get(k); if (!l) DORF.zgrid.set(k, l = []); l.push(j); }); }   // Fussgängerstreifen nach 40-m-Zellen
   return DORF; });
-// Trottoir: 6 % heller als die Fahrbahn (Klasse 4, 0x5e5f5e) und neutral grau, gemessen im 10-cm-Orthofoto Beromünster (586 besonnte Trottoir-, 1674 Fahrbahnpunkte)
-const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x62615e), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x666766);
+// Trottoir: 6 % heller als die Fahrbahn (Klasse 4, 0x8f908f) und neutral grau, gemessen im 10-cm-Orthofoto Beromünster (586 besonnte Trottoir-, 1674 Fahrbahnpunkte)
+const DORF_KERB = .11, DORF_GELB = C3(0xf0c419), DORF_TROTT = C3(0x95938f), DORF_STEIN = C3(0xb5b2aa), DORF_PLATZ = C3(0x9b9c9b);
 // Gelände: Gitterpunkte (global i, j) um dh anheben/absenken, bevor R.hc entsteht; Randpunkte gehören zwei Regionen und werden in beiden gesetzt
 function dorfGelaende(R) { if (!DORF) return 0; const bx = R.ix * 320, bz = R.iz * 320; let n = 0;
   for (const [i, j, dh] of DORF.gelaende) { const li = i - bx, lj = j - bz; if (li < 0 || lj < 0 || li > 320 || lj > 320) continue; R.dem[lj * NL + li] += dh; n++; }

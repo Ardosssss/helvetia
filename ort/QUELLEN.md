@@ -1246,6 +1246,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Asphalt so hell wie im Sonnenlicht statt fast schwarz (28.12.2026)
+
+- **Befund:** Die Fahrbahnen waren viel dunkler als die Wiesen daneben, wie frischer schwarzer Belag. Neben Hauptstrassen lag ein heller grauer Streifen: Wo die echte Fahrbahn im Luftbild breiter ist als das Strassennetz des Spiels, zeigte sich der Rest der Fahrbahn aus dem Luftbild.
+- **Messung:**
+  - Im Spiel neben der Surseestrasse bei Sempach: Fahrbahn linear 0,050, Fahrbahnrest aus dem Luftbild 0,40, Wiese 0,20.
+  - Im 10-cm-Orthofoto Beromünster ist Asphalt rund doppelt so hell wie Wiese (linear 0,30 zu 0,15). Das passt zu gealtertem Asphalt (Albedo etwa 0,15 bis 0,2), der im sichtbaren Licht heller ist als Gras.
+  - Fahrbahnfarbe mal Belagtextur (im Mittel 0,593) ergab eine Albedo von nur 0,066.
+- **Neu** (`RC` in `src/c_zone.js`; `DORF_TROTT`, `DORF_PLATZ` in `src/strassen.js`):
+  - Asphalt aller Klassen linear 2,5-mal so hell wie bisher, neutral grau, Klasse 4 jetzt `0x8f908f`.
+  - Auf Augenhöhe ist die Fahrbahn damit etwa so hell wie die Wiese daneben. Das Luftbild ist senkrecht von oben aufgenommen; rauer Asphalt wirkt unter flachem Blick dunkler, weil die Körnung Schatten wirft. Der Faktor liegt darum zwischen bisher und Luftbild (genähert). Ein Versuch mit 3,3 (Albedo wie im Luftbild) liess die Fläcke wie Beton wirken.
+  - Trottoirs und Strassenraum der Fläcke im selben Verhältnis; das Trottoir bleibt 6 % heller als die Fahrbahn.
+  - Kies und Feldwege bleiben.
+- **Ergebnis:** Fahrbahn im Spiel jetzt linear 0,195 (Wiese 0,204); sRGB 118 / 122 / 124 statt 63 / 66 / 67.
+- **Prüfung:** Surseestrasse bei Sempach, Winkelriedstrasse Luzern und Fläcke Beromünster mit 2,5 und zum Vergleich 3,3; Helligkeit in den Bildern gemessen (siehe Ergebnis). Der helle Fahrbahnrest neben der Surseestrasse fällt deutlich weniger auf.
+- **Regression** (TAG asphalthell): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 683 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 133 ms), 0 Fehler.
+
 ## Livegang 204 (27.12.2026)
 
 - **Stand:** Commit 83d29df (Asphalt neutral grau statt bläulich) auf allen vier Zweigen.

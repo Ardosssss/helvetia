@@ -1546,11 +1546,11 @@ function lichtglockeUpd(px, pz, now) {
    und unter Dachvorsprüngen aber nicht. Karte 512 × 512 Felder zu 1 m um die Kamera: alle Dachdreiecke der Gebäude im Grundriss. Dort zeigt der Boden einen neutralen
    Belag (Farbe der Fahrbahn im 10-cm-Orthofoto Beromünster, sRGB 147 / 149 / 147; welcher Belag dort liegt, ist nicht belegt). Neu nach 64 m Weg oder wenn eine Region
    dazukommt oder wegfällt. */
-const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: -1, px: new Uint8Array(512 * 512) };
+const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: '-', px: new Uint8Array(512 * 512) };
 DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RedFormat); DACHB.tex.magFilter = DACHB.tex.minFilter = THREE.LinearFilter; DACHB.tex.needsUpdate = true;
 DACHB.uTex = { value: DACHB.tex }; DACHB.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
 function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(), cx = Math.round(px / 32) * 32 - S / 2, cz = Math.round(pz / 32) * 32 - S / 2;
-  let nb = 0; for (const R of regions.values()) if (R.b3) nb++;
+  let nb = ''; for (const R of regions.values()) if (R.b3) nb += R.ix + '_' + R.iz + ';';   // welche Regionen, nicht bloss wie viele: nach einer Reise sind es oft gleich viele andere
   if (!(Math.abs(cx - DACHB.x0) > 64 || Math.abs(cz - DACHB.z0) > 64 || nb !== DACHB.nb)) return; if (nb !== DACHB.nb) DACHB.ver = (DACHB.ver || 0) + 1; DACHB.t = now; DACHB.x0 = cx; DACHB.z0 = cz; DACHB.nb = nb;   // ver: neue Dächer (Region dazu oder weg), nicht bloss verschobene Karte
   const P = DACHB.px; P.fill(0);
   for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;

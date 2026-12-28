@@ -1,0 +1,318 @@
+{
+ "ger": "handy",
+ "html": "idx_dachb.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 106.8,
+  "weg_m": 289,
+  "vmax": 11.19,
+  "abAchseMax": 1.4,
+  "kollisionsproben": 0,
+  "proben": 298,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2309.5,
+    -44029.8,
+    6.49,
+    0
+   ],
+   [
+    -2314.7,
+    -44031.8,
+    8.07,
+    0
+   ],
+   [
+    -2320.9,
+    -44034.2,
+    8.93,
+    0
+   ],
+   [
+    -2326.5,
+    -44036.4,
+    10.08,
+    0
+   ],
+   [
+    -2331.3,
+    -44038.2,
+    8.79,
+    0
+   ],
+   [
+    -2336.8,
+    -44040.3,
+    9.37,
+    0
+   ],
+   [
+    -2341.4,
+    -44042.1,
+    8.07,
+    0
+   ],
+   [
+    -2346.5,
+    -44044.1,
+    8.27,
+    0
+   ],
+   [
+    -2352.6,
+    -44046.4,
+    8.86,
+    0
+   ],
+   [
+    -2358.5,
+    -44048.7,
+    9.45,
+    0
+   ],
+   [
+    -2363.2,
+    -44050.5,
+    7.49,
+    0
+   ],
+   [
+    -2368.3,
+    -44052.5,
+    8.81,
+    0
+   ],
+   [
+    -2376.7,
+    -44055.7,
+    8.09,
+    0
+   ],
+   [
+    -2390,
+    -44060.9,
+    9.96,
+    0
+   ],
+   [
+    -2402.9,
+    -44065.9,
+    9.59,
+    0
+   ],
+   [
+    -2415.9,
+    -44071.3,
+    9.11,
+    0.03
+   ],
+   [
+    -2427.1,
+    -44076.9,
+    8.86,
+    0.22
+   ],
+   [
+    -2439.3,
+    -44083.9,
+    9.42,
+    0.16
+   ],
+   [
+    -2450,
+    -44091.1,
+    10.15,
+    0.11
+   ],
+   [
+    -2461.8,
+    -44097,
+    7.84,
+    0.83
+   ],
+   [
+    -2475.6,
+    -44097.9,
+    9.02,
+    0.39
+   ],
+   [
+    -2483.4,
+    -44097.9,
+    2.29,
+    0.52
+   ],
+   [
+    -2492.8,
+    -44095.6,
+    7.97,
+    0.53
+   ],
+   [
+    -2504.9,
+    -44091.3,
+    8.38,
+    0.07
+   ],
+   [
+    -2517.4,
+    -44087.1,
+    10.06,
+    0.01
+   ],
+   [
+    -2530.1,
+    -44082.8,
+    7.92,
+    0
+   ],
+   [
+    -2542.7,
+    -44078.6,
+    9.47,
+    0.01
+   ],
+   [
+    -2555.2,
+    -44074.5,
+    7.8,
+    0.01
+   ],
+   [
+    -2568,
+    -44070.3,
+    10.25,
+    0
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Under Brugg",
+   "Fläcke"
+  ],
+  "fps": 6.5,
+  "frameMs": {
+   "median": 133.4,
+   "p95": 233.3
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 2.65,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 152,
+  "dreiecke": 524790,
+  "texturen": 207,
+  "geometrien": 957
+ },
+ "fehler": []
+}

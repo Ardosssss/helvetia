@@ -552,6 +552,17 @@ function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = per
     for (let k = 0; k < N; k++) { let s = 0; for (let j = -3; j < N + 3; j++) { if (j + 3 < N) s += O[(j + 3) * N + k]; if (j - 4 >= 0) s -= O[(j - 4) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 7; } } };
   box(A, B); box(A, B); const P = SIEDL.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .12) / .23, 0, 1); P[i] = t * t * (3 - 2 * t) * 255; }
   SIEDL.tex.needsUpdate = true; SIEDL.uRect.value.set(cx, cz, 1 / S); }
+/* Lichtglocke bei Nacht: Licht der Siedlungen streut im Dunst über ihnen (Gesetz von Walker: Himmelshelligkeit ~ Lichtmenge × Abstand^-2,5). Lichtmenge genähert
+   aus der Zahl der Gebäude je 400-m-Feld der geladenen Regionen (bis 8 km), Gewicht (1 km / Abstand)^2,5, im ersten Kilometer 1 (sonst bestimmt das
+   eigene Quartier alles). Je 45°-Richtung aufsummiert, Stärke 1 − exp(−Summe / 6000). Neu nach 200 m Weg oder 3 s. Farbe und Stärke genähert. */
+const GLOCKE = { x: 1e9, z: 1e9, t: -1e9, b: new Float32Array(8) };
+function lichtglockeUpd(px, pz, now) {
+  if (Math.hypot(px - GLOCKE.x, pz - GLOCKE.z) < 200 && now - GLOCKE.t < 3) return; GLOCKE.x = px; GLOCKE.z = pz; GLOCKE.t = now; const B = GLOCKE.b; B.fill(0);
+  for (const R of regions.values()) { if (!R.b3 || R.x0 > px + 8000 || R.x0 + REG < px - 8000 || R.z0 > pz + 8000 || R.z0 + REG < pz - 8000) continue;
+    for (const C of R.b3.ch) { const dx = C.x - px, dz = C.z - pz, d = Math.hypot(dx, dz); if (d > 8000 || !C.n) continue; const w = C.n * Math.pow(1000 / Math.max(d, 1000), 2.5);
+      if (d < 400) { for (let k = 0; k < 8; k++) B[k] += w; continue; }   // eigenes Feld: rundum
+      const f = (Math.atan2(dz, dx) / TAU + .5) * 8, k0 = Math.floor(f), t = f - k0; B[(k0 + 8) % 8] += w * 8 * (1 - t); B[(k0 + 9) % 8] += w * 8 * t; } }
+  let m = 0, S = 0; const G = skyU.glow.value; for (let k = 0; k < 8; k++) { G[k] = 1 - Math.exp(-B[k] / 6000); m += G[k] / 8; S += B[k] / 8; } GLOCKE.m = m; GLOCKE.S = S; }
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

@@ -1246,6 +1246,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Lichtglocke über Siedlungen bei Nacht, weniger Sterne über Städten (28.12.2026)
+
+- **Befund:** Der Nachthimmel war überall gleich dunkelblau, über Zürich wie auf der Alp. Über dem Mittelland streut das Licht der Siedlungen im Dunst, der Horizont glüht warmgrau, und auch der Zenit ist aufgehellt.
+- **Neu** (`GLOCKE`, `lichtglockeUpd` in `src/c_zone.js`; Himmelsshader und `skyU.glow`, `glowM`, `glowCol` in `src/a_core.js`; `SKY.glocke` und `updEnv` in `src/e_game.js`):
+  - Lichtmenge genähert aus der Zahl der Gebäude je 400-m-Feld der geladenen Regionen bis 8 km. Gewicht nach dem Gesetz von Walker (1 km / Abstand)^2,5, im ersten Kilometer 1. Ein erster Versuch mit 400 m Mindestabstand gab Dörfern fast so viel Glocke wie Städten, weil das eigene Quartier alles bestimmte.
+  - Je 45°-Richtung aufsummiert, Stärke 1 − exp(−Summe / 6000). Neu nach 200 m Weg oder 3 s.
+  - Gemessen im Spiel: Zürich HB 0,79, Luzern bei der Zentral- und Hochschulbibliothek 0,59, Grindelwald 0,31, Beromünster 0,23; ohne Gebäude in der Nähe 0.
+  - Farbe der Glocke warmgrau `0x5a4637` (genähert), nur nachts (× 1 − Tag). Das Mittel der Richtungen kommt in Horizont und Nebel, 15 % davon in den Zenit. Im Himmelsshader dazu die Abweichung je Richtung: Richtung Stadt heller, nach oben rasch schwächer; direkt am Horizont bleibt die Nebelfarbe.
+- **Prüfung:** Nachtbilder um 23:30 in Luzern, Zürich HB, Beromünster und Grindelwald, Luzern vorher und nachher.
+  - Himmel oben / am Horizont (sRGB, Mittel): Luzern vorher 4 / 9 / 27 und 7 / 15 / 36, nachher 36 / 30 / 40 und 53 / 44 / 53; Zürich HB 42 / 34 / 41 und 62 / 50 / 56; Beromünster 18 / 18 / 32 und 31 / 29 / 44.
+- **Sterne unter der Lichtglocke** (`updHimmel` in `src/himmel.js`): Grenzgrösse 6 − 2,8 × Stärke der Glocke (genähert nach der Bortle-Skala: Stadt rund 4, Vorort 5, Land 6). Schwächere Sterne blenden über eine Grössenklasse aus. Sichtbar bleiben von den 2072 Katalogsternen: Zürich HB rund 420 (Grenze 3,8), Luzern rund 790 (4,4), Grindelwald rund 1810 (5,2), Beromünster rund 1990 (5,4), ohne Glocke alle.
+- **Prüfung Sterne:** Blick nach oben über Zürich HB um 23:30, vorher und nachher: nachher deutlich weniger Sterne, die hellen bleiben.
+- **Regression** (TAG lichtglocke): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 683 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,5 (Median 117 ms), 0 Fehler.
+
 ## Livegang 209 (28.12.2026)
 
 - **Stand:** Commit c8d7352 (Dämmerung nach Himmelsrichtung) auf allen vier Zweigen.

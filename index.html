@@ -377,11 +377,13 @@ function sonnenStand(t, out) { const Hw = (t + SONNE_DT - 12) * 15 * Math.PI / 1
   out.set(-Math.sin(As) * ce, se, Math.cos(As) * ce); return se; }
 const skyU = { top: { value: new THREE.Color(0x3b78c9) }, hor: { value: new THREE.Color(0xbcd7ea) }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0xfff0d0) },
   // Dämmerung nach Richtung (Farben genähert): Sonnenseite orange, Gegenseite Erdschatten blaugrau, darüber der rosa Gegendämmerungsbogen (Gürtel der Venus, rund 4° bis 30° hoch, am stärksten 12° bis 17°)
-  duskK: { value: 0 }, duskSun: { value: new THREE.Color(0xffa783) }, duskAnti: { value: new THREE.Color(0x7484a6) }, duskBelt: { value: new THREE.Color(0xd6a0b4) } };
+  duskK: { value: 0 }, duskSun: { value: new THREE.Color(0xffa783) }, duskAnti: { value: new THREE.Color(0x7484a6) }, duskBelt: { value: new THREE.Color(0xd6a0b4) },
+  // Lichtglocke über Siedlungen bei Nacht (lichtglockeUpd in c_zone.js): Stärke je 45°-Richtung, Mittel davon steckt schon in hor und top
+  glow: { value: [0, 0, 0, 0, 0, 0, 0, 0] }, glowM: { value: 0 }, glowCol: { value: new THREE.Color() } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
   vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `
-    uniform vec3 top, hor, sunDir, sunCol, duskSun, duskAnti, duskBelt; uniform float duskK;
+    uniform vec3 top, hor, sunDir, sunCol, duskSun, duskAnti, duskBelt, glowCol; uniform float duskK, glow[8], glowM;
     varying vec3 vDir;
     void main() {
       vec3 d = normalize(vDir);
@@ -392,6 +394,10 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), new THREE.Sha
         float az = dot(normalize(d.xz + 1e-5), normalize(sunDir.xz + 1e-5)), bs = smoothstep(.06, .2, height) * (1.0 - smoothstep(.3, .55, height));
         vec3 hd = mix(mix(duskAnti, duskBelt, bs), duskSun, smoothstep(-.3, .95, az));
         hz = mix(hor, hd, duskK * smoothstep(0.0, .03, height));
+      }
+      if (glowM > 0.0) {   // Richtung zu den hellen Siedlungen: heller, nach oben rasch schwächer; am Horizont selbst das Mittel (= Nebel)
+        float gf = (atan(d.z, d.x) / 6.2831853 + .5) * 8.0, g0 = floor(gf); int k0 = int(mod(g0, 8.0)), k1 = int(mod(g0 + 1.0, 8.0));
+        hz += glowCol * (mix(glow[k0], glow[k1], gf - g0) - glowM) * smoothstep(0.0, .03, height) * exp(-height * 4.0);
       }
       vec3 color = mix(hz, top, pow(height, 0.55));
       float sunset = 1.0 - smoothstep(0.07, 0.50, abs(sunDir.y));
@@ -1487,6 +1493,17 @@ function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = per
     for (let k = 0; k < N; k++) { let s = 0; for (let j = -3; j < N + 3; j++) { if (j + 3 < N) s += O[(j + 3) * N + k]; if (j - 4 >= 0) s -= O[(j - 4) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 7; } } };
   box(A, B); box(A, B); const P = SIEDL.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .12) / .23, 0, 1); P[i] = t * t * (3 - 2 * t) * 255; }
   SIEDL.tex.needsUpdate = true; SIEDL.uRect.value.set(cx, cz, 1 / S); }
+/* Lichtglocke bei Nacht: Licht der Siedlungen streut im Dunst über ihnen (Gesetz von Walker: Himmelshelligkeit ~ Lichtmenge × Abstand^-2,5). Lichtmenge genähert
+   aus der Zahl der Gebäude je 400-m-Feld der geladenen Regionen (bis 8 km), Gewicht (1 km / Abstand)^2,5, im ersten Kilometer 1 (sonst bestimmt das
+   eigene Quartier alles). Je 45°-Richtung aufsummiert, Stärke 1 − exp(−Summe / 6000). Neu nach 200 m Weg oder 3 s. Farbe und Stärke genähert. */
+const GLOCKE = { x: 1e9, z: 1e9, t: -1e9, b: new Float32Array(8) };
+function lichtglockeUpd(px, pz, now) {
+  if (Math.hypot(px - GLOCKE.x, pz - GLOCKE.z) < 200 && now - GLOCKE.t < 3) return; GLOCKE.x = px; GLOCKE.z = pz; GLOCKE.t = now; const B = GLOCKE.b; B.fill(0);
+  for (const R of regions.values()) { if (!R.b3 || R.x0 > px + 8000 || R.x0 + REG < px - 8000 || R.z0 > pz + 8000 || R.z0 + REG < pz - 8000) continue;
+    for (const C of R.b3.ch) { const dx = C.x - px, dz = C.z - pz, d = Math.hypot(dx, dz); if (d > 8000 || !C.n) continue; const w = C.n * Math.pow(1000 / Math.max(d, 1000), 2.5);
+      if (d < 400) { for (let k = 0; k < 8; k++) B[k] += w; continue; }   // eigenes Feld: rundum
+      const f = (Math.atan2(dz, dx) / TAU + .5) * 8, k0 = Math.floor(f), t = f - k0; B[(k0 + 8) % 8] += w * 8 * (1 - t); B[(k0 + 9) % 8] += w * 8 * t; } }
+  let m = 0, S = 0; const G = skyU.glow.value; for (let k = 0; k < 8; k++) { G[k] = 1 - Math.exp(-B[k] / 6000); m += G[k] / 8; S += B[k] / 8; } GLOCKE.m = m; GLOCKE.S = S; }
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;
@@ -6689,12 +6706,12 @@ const HM_R = 400000, _hmV = new THREE.Vector3(), _hmW = new THREE.Vector3(), _hm
 function hmLaden() { HM.laden = true; (typeof fetch === 'function' ? fetch('sterne/sterne.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { HM.S = d && d.s ? d.s : []; if (HM.S.length) hmBauen(); }); }
 function hmFarbe(ci) { const t = clamp((ci + .3) / 2.0, 0, 1); return [lerp(.75, 1, t * 1.6 > 1 ? 1 : t * 1.6), lerp(.85, .78, t), lerp(1, .55, t)]; }      // blauweiss (B−V −0,3) bis orange (B−V 1,7), genähert
 function hmBauen() { const stufen = [[-2, 1.5, 4.2], [1.5, 3.5, 2.6], [3.5, 9, 1.7]]; HM.P = stufen.map(([a, b, gr]) => { const L = HM.S.filter(s => s[2] / 100 >= a && s[2] / 100 < b), n = L.length;
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), basis = new Float32Array(n * 3);
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), basis = new Float32Array(n * 3), mag = new Float32Array(n);
     L.forEach((s, i) => { const ra = s[0] / 1e4 * 15 * Math.PI / 180, de = s[1] / 1e3 * Math.PI / 180, cd = Math.cos(de); pos[i * 3] = cd * Math.cos(ra); pos[i * 3 + 1] = cd * Math.sin(ra); pos[i * 3 + 2] = Math.sin(de);   // äquatorial, Einheitsvektor
-      const h = clamp(Math.pow(2.512, (a + (b - a) * .3) - s[2] / 100), .25, 1.6), [r, g, bl] = hmFarbe(s[3] / 100); basis[i * 3] = r * h; basis[i * 3 + 1] = g * h; basis[i * 3 + 2] = bl * h; });   // Helligkeit innerhalb der Stufe
+      const h = clamp(Math.pow(2.512, (a + (b - a) * .3) - s[2] / 100), .25, 1.6), [r, g, bl] = hmFarbe(s[3] / 100); basis[i * 3] = r * h; basis[i * 3 + 1] = g * h; basis[i * 3 + 2] = bl * h; mag[i] = s[2] / 100; });   // Helligkeit innerhalb der Stufe
     col.set(basis); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
     const m = new THREE.Points(g, new THREE.PointsMaterial({ size: gr, sizeAttenuation: false, map: SCH_SCHEIN[0].map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-    m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; bgScene.add(m); return { m, g, basis, eq: pos.slice() }; });
+    m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; bgScene.add(m); return { m, g, basis, mag, eq: pos.slice() }; });
   const tex = canvasTex(128, 128, () => {}), gr = HM_R * .95 * Math.tan(.26 * Math.PI / 180) * 2 * 2.5;                                                        // Mond 2,5-mal so gross wie die wahren 0,52°, sonst nur wenige Bildpunkte
   HM.mond = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); HM.mond.scale.setScalar(gr); HM.mond.renderOrder = 2; bgScene.add(HM.mond); HM.mondTex = tex;
   HM.hof = new THREE.Sprite(new THREE.SpriteMaterial({ map: SCH_SCHEIN[0].map, color: 0xc8d0dc, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); HM.hof.scale.setScalar(gr * 5); HM.hof.renderOrder = 1; bgScene.add(HM.hof); }   // Hof um den Mond
@@ -6737,9 +6754,11 @@ function updHimmel(px, pz) { if (!started) return; if (!HM.laden) hmLaden(); if 
   hmRichtung(0, 0, lst, phi, _hmV); const X = _hmV.clone(); hmRichtung(90, 0, lst, phi, _hmV); const Y = _hmV.clone(); hmRichtung(0, 90, lst, phi, _hmV); const Z = _hmV.clone();   // äquatoriale Achsen in der Welt
   _hmM.set(X.x * HM_R, Y.x * HM_R, Z.x * HM_R, cam.x, X.y * HM_R, Y.y * HM_R, Z.y * HM_R, cam.y, X.z * HM_R, Y.z * HM_R, Z.z * HM_R, cam.z, 0, 0, 0, 1);
   HM.nT -= 1; const farben = HM.nT <= 0; if (farben) HM.nT = 20;
+  // Grenzgrösse unter der Lichtglocke (GLOCKE in c_zone.js, genähert): dunkel 6 (Katalog bis 5,2: alle), Dorf rund 5, Luzern rund 4,3, Zürich rund 3,8; schwächere Sterne blenden über 1 Grössenklasse aus
+  const lim = 6 - 2.8 * (GLOCKE.m || 0);
   for (const o of HM.P) { o.m.matrix.copy(_hmM); o.m.matrixWorldNeedsUpdate = true; o.m.visible = nacht > .01; o.m.material.opacity = nacht;
     if (farben && o.m.visible) { const c = o.g.attributes.color.array, q = o.eq; for (let i = 0; i < c.length; i += 3) { const up = X.y * q[i] + Y.y * q[i + 1] + Z.y * q[i + 2], f = sstep(-.01, .18, up) * (.35 + .65 * sstep(0, .5, up));   // Höhe über dem Horizont
-        c[i] = o.basis[i] * f; c[i + 1] = o.basis[i + 1] * f; c[i + 2] = o.basis[i + 2] * f; } o.g.attributes.color.needsUpdate = true; } }
+        const fg = f * sstep(lim + .5, lim - .5, o.mag[i / 3]); c[i] = o.basis[i] * fg; c[i + 1] = o.basis[i + 1] * fg; c[i + 2] = o.basis[i + 2] * fg; } o.g.attributes.color.needsUpdate = true; } }
   if (!HM.PL) hmPlanetenBauen(); if (farben || !HM.PL[0].rd) HM.PL.forEach((o, k) => { o.rd = hmPlanet(HM_PL[k][3], jd - 2451543.5); });                           // Planeten: Lage alle 20 Bilder neu
   HM.PL.forEach(o => { hmRichtung(o.rd[0], o.rd[1], lst, phi, _hmW); const f = sstep(-.01, .12, _hmW.y) * nacht, p = o.g.attributes.position.array, c = o.g.attributes.color.array;
     p[0] = cam.x + _hmW.x * HM_R * .97; p[1] = cam.y + _hmW.y * HM_R * .97; p[2] = cam.z + _hmW.z * HM_R * .97; c[0] = o.c.r * f; c[1] = o.c.g * f; c[2] = o.c.b * f; o.g.attributes.position.needsUpdate = o.g.attributes.color.needsUpdate = true; o.m.visible = f > .01; });
@@ -7056,11 +7075,12 @@ function updHud() {
 }
 
 /* ============================================================ Tageszeit und Licht */
-const cA = new THREE.Color(), SKY = { twilight: new THREE.Color(0x4f6aa8), topD: new THREE.Color(0x4486b9), topN: new THREE.Color(0x071022), horD: new THREE.Color(0xbfd9ea), horN: new THREE.Color(0x18243a), dusk: new THREE.Color(0xc9a3ab) };   // Dämmerung: Zenit blau, Horizont seitlich rosagrau (Nebel); Sonnen- und Gegenseite im Himmelsshader (skyU.dusk*, a_core.js), genähert
+const cA = new THREE.Color(), SKY = { twilight: new THREE.Color(0x4f6aa8), topD: new THREE.Color(0x4486b9), topN: new THREE.Color(0x071022), horD: new THREE.Color(0xbfd9ea), horN: new THREE.Color(0x18243a), dusk: new THREE.Color(0xc9a3ab), glocke: new THREE.Color(0x5a4637) };   // Dämmerung: Zenit blau, Horizont seitlich rosagrau (Nebel); Sonnen- und Gegenseite im Himmelsshader (skyU.dusk*, a_core.js), genähert
 function updEnv(target) {
   const sd = skyU.sunDir.value, el = sonnenStand(state.time, sd), day = sstep(-.1, .28, el), dusk = (1 - sstep(.03, .3, Math.abs(el))) * sstep(-.3, -.05, el);   // Sommertag (a_core.js); Dämmerungsfarben erst in den letzten rund 10° vor dem Horizont (bis Sonnenhöhe 17° auslaufend)
   sd.y = Math.max(sd.y, -.15); sd.normalize();
-  skyU.top.value.copy(SKY.topN).lerp(SKY.topD, day).lerp(SKY.twilight, dusk * .82); cA.copy(SKY.horN).lerp(SKY.horD, day).lerp(SKY.dusk, dusk * .9); skyU.hor.value.copy(cA); scene.fog.color.copy(cA); bgScene.fog.color.copy(cA);
+  // Lichtglocke über Siedlungen (lichtglockeUpd, c_zone.js): nur nachts, Mittel in Horizont, Nebel und etwas im Zenit, Richtung im Himmelsshader
+  skyU.top.value.copy(SKY.topN).lerp(SKY.topD, day).lerp(SKY.twilight, dusk * .82); cA.copy(SKY.horN).lerp(SKY.horD, day).lerp(SKY.dusk, dusk * .9); const gl = skyU.glowCol.value.copy(SKY.glocke).multiplyScalar(1 - day), gm = GLOCKE.m || 0; skyU.glowM.value = gm; const tp = skyU.top.value; tp.r += gl.r * gm * .15; tp.g += gl.g * gm * .15; tp.b += gl.b * gm * .15; cA.r += gl.r * gm; cA.g += gl.g * gm; cA.b += gl.b * gm; skyU.hor.value.copy(cA); scene.fog.color.copy(cA); bgScene.fog.color.copy(cA);
   skyU.sunCol.value.setRGB(1, .92 - .42 * dusk, .76 - .56 * dusk).multiplyScalar(sstep(-.10, .04, el)); skyU.duskK.value = dusk * .9;
   if (el > -.05) { _v.set(sd.x, Math.max(sd.y, .14), sd.z).normalize(); sun.color.setRGB(1, lerp(.72, .96, day), lerp(.5, .88, day)); sun.color.g *= 1 - .28 * dusk; sun.color.b *= 1 - .48 * dusk; sun.intensity = .25 + 2.7 * day; } else { const md = HM.mondDir, mh = md ? sstep(-.02, .35, md.y) : 0; if (mh > 0) _v.set(md.x, Math.max(md.y, .14), md.z).normalize(); else _v.set(-.3, .8, .4).normalize(); sun.color.setRGB(.55, .65, 1); sun.intensity = md ? .25 + .5 * HM.mondK * mh : .55; }   // Nachtlicht vom Mond (src/himmel.js): Richtung, nach Phase und Höhe; ohne Mond schwach
   sun.position.copy(target).addScaledVector(_v, 520); sun.target.position.copy(target); sun2.position.copy(_v); sun2.color.copy(sun.color); sun2.intensity = sun.intensity;
@@ -7121,7 +7141,7 @@ function frame(now) {
   const cx = camT.x + sx * dist, cz = camT.z + sz * dist; let cy = camT.y + sy * dist;
   cy = Math.max(cy, Math.max(H(cx, cz), wasserSicht(cx, cz) + .08) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
-  updEnv(camT); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
+  updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
   if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } }
   updHimmel(px, pz); updMenschStufen();
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }

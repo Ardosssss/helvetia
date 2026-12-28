@@ -9,12 +9,12 @@ const HM_R = 400000, _hmV = new THREE.Vector3(), _hmW = new THREE.Vector3(), _hm
 function hmLaden() { HM.laden = true; (typeof fetch === 'function' ? fetch('sterne/sterne.json').then(r => r.ok ? r.json() : null) : Promise.resolve(null)).catch(() => null).then(d => { HM.S = d && d.s ? d.s : []; if (HM.S.length) hmBauen(); }); }
 function hmFarbe(ci) { const t = clamp((ci + .3) / 2.0, 0, 1); return [lerp(.75, 1, t * 1.6 > 1 ? 1 : t * 1.6), lerp(.85, .78, t), lerp(1, .55, t)]; }      // blauweiss (B−V −0,3) bis orange (B−V 1,7), genähert
 function hmBauen() { const stufen = [[-2, 1.5, 4.2], [1.5, 3.5, 2.6], [3.5, 9, 1.7]]; HM.P = stufen.map(([a, b, gr]) => { const L = HM.S.filter(s => s[2] / 100 >= a && s[2] / 100 < b), n = L.length;
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), basis = new Float32Array(n * 3);
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), basis = new Float32Array(n * 3), mag = new Float32Array(n);
     L.forEach((s, i) => { const ra = s[0] / 1e4 * 15 * Math.PI / 180, de = s[1] / 1e3 * Math.PI / 180, cd = Math.cos(de); pos[i * 3] = cd * Math.cos(ra); pos[i * 3 + 1] = cd * Math.sin(ra); pos[i * 3 + 2] = Math.sin(de);   // äquatorial, Einheitsvektor
-      const h = clamp(Math.pow(2.512, (a + (b - a) * .3) - s[2] / 100), .25, 1.6), [r, g, bl] = hmFarbe(s[3] / 100); basis[i * 3] = r * h; basis[i * 3 + 1] = g * h; basis[i * 3 + 2] = bl * h; });   // Helligkeit innerhalb der Stufe
+      const h = clamp(Math.pow(2.512, (a + (b - a) * .3) - s[2] / 100), .25, 1.6), [r, g, bl] = hmFarbe(s[3] / 100); basis[i * 3] = r * h; basis[i * 3 + 1] = g * h; basis[i * 3 + 2] = bl * h; mag[i] = s[2] / 100; });   // Helligkeit innerhalb der Stufe
     col.set(basis); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
     const m = new THREE.Points(g, new THREE.PointsMaterial({ size: gr, sizeAttenuation: false, map: SCH_SCHEIN[0].map, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-    m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; bgScene.add(m); return { m, g, basis, eq: pos.slice() }; });
+    m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; bgScene.add(m); return { m, g, basis, mag, eq: pos.slice() }; });
   const tex = canvasTex(128, 128, () => {}), gr = HM_R * .95 * Math.tan(.26 * Math.PI / 180) * 2 * 2.5;                                                        // Mond 2,5-mal so gross wie die wahren 0,52°, sonst nur wenige Bildpunkte
   HM.mond = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); HM.mond.scale.setScalar(gr); HM.mond.renderOrder = 2; bgScene.add(HM.mond); HM.mondTex = tex;
   HM.hof = new THREE.Sprite(new THREE.SpriteMaterial({ map: SCH_SCHEIN[0].map, color: 0xc8d0dc, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); HM.hof.scale.setScalar(gr * 5); HM.hof.renderOrder = 1; bgScene.add(HM.hof); }   // Hof um den Mond
@@ -57,9 +57,11 @@ function updHimmel(px, pz) { if (!started) return; if (!HM.laden) hmLaden(); if 
   hmRichtung(0, 0, lst, phi, _hmV); const X = _hmV.clone(); hmRichtung(90, 0, lst, phi, _hmV); const Y = _hmV.clone(); hmRichtung(0, 90, lst, phi, _hmV); const Z = _hmV.clone();   // äquatoriale Achsen in der Welt
   _hmM.set(X.x * HM_R, Y.x * HM_R, Z.x * HM_R, cam.x, X.y * HM_R, Y.y * HM_R, Z.y * HM_R, cam.y, X.z * HM_R, Y.z * HM_R, Z.z * HM_R, cam.z, 0, 0, 0, 1);
   HM.nT -= 1; const farben = HM.nT <= 0; if (farben) HM.nT = 20;
+  // Grenzgrösse unter der Lichtglocke (GLOCKE in c_zone.js, genähert): dunkel 6 (Katalog bis 5,2: alle), Dorf rund 5, Luzern rund 4,3, Zürich rund 3,8; schwächere Sterne blenden über 1 Grössenklasse aus
+  const lim = 6 - 2.8 * (GLOCKE.m || 0);
   for (const o of HM.P) { o.m.matrix.copy(_hmM); o.m.matrixWorldNeedsUpdate = true; o.m.visible = nacht > .01; o.m.material.opacity = nacht;
     if (farben && o.m.visible) { const c = o.g.attributes.color.array, q = o.eq; for (let i = 0; i < c.length; i += 3) { const up = X.y * q[i] + Y.y * q[i + 1] + Z.y * q[i + 2], f = sstep(-.01, .18, up) * (.35 + .65 * sstep(0, .5, up));   // Höhe über dem Horizont
-        c[i] = o.basis[i] * f; c[i + 1] = o.basis[i + 1] * f; c[i + 2] = o.basis[i + 2] * f; } o.g.attributes.color.needsUpdate = true; } }
+        const fg = f * sstep(lim + .5, lim - .5, o.mag[i / 3]); c[i] = o.basis[i] * fg; c[i + 1] = o.basis[i + 1] * fg; c[i + 2] = o.basis[i + 2] * fg; } o.g.attributes.color.needsUpdate = true; } }
   if (!HM.PL) hmPlanetenBauen(); if (farben || !HM.PL[0].rd) HM.PL.forEach((o, k) => { o.rd = hmPlanet(HM_PL[k][3], jd - 2451543.5); });                           // Planeten: Lage alle 20 Bilder neu
   HM.PL.forEach(o => { hmRichtung(o.rd[0], o.rd[1], lst, phi, _hmW); const f = sstep(-.01, .12, _hmW.y) * nacht, p = o.g.attributes.position.array, c = o.g.attributes.color.array;
     p[0] = cam.x + _hmW.x * HM_R * .97; p[1] = cam.y + _hmW.y * HM_R * .97; p[2] = cam.z + _hmW.z * HM_R * .97; c[0] = o.c.r * f; c[1] = o.c.g * f; c[2] = o.c.b * f; o.g.attributes.position.needsUpdate = o.g.attributes.color.needsUpdate = true; o.m.visible = f > .01; });

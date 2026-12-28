@@ -125,11 +125,13 @@ function sonnenStand(t, out) { const Hw = (t + SONNE_DT - 12) * 15 * Math.PI / 1
   out.set(-Math.sin(As) * ce, se, Math.cos(As) * ce); return se; }
 const skyU = { top: { value: new THREE.Color(0x3b78c9) }, hor: { value: new THREE.Color(0xbcd7ea) }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(0xfff0d0) },
   // Dämmerung nach Richtung (Farben genähert): Sonnenseite orange, Gegenseite Erdschatten blaugrau, darüber der rosa Gegendämmerungsbogen (Gürtel der Venus, rund 4° bis 30° hoch, am stärksten 12° bis 17°)
-  duskK: { value: 0 }, duskSun: { value: new THREE.Color(0xffa783) }, duskAnti: { value: new THREE.Color(0x7484a6) }, duskBelt: { value: new THREE.Color(0xd6a0b4) } };
+  duskK: { value: 0 }, duskSun: { value: new THREE.Color(0xffa783) }, duskAnti: { value: new THREE.Color(0x7484a6) }, duskBelt: { value: new THREE.Color(0xd6a0b4) },
+  // Lichtglocke über Siedlungen bei Nacht (lichtglockeUpd in c_zone.js): Stärke je 45°-Richtung, Mittel davon steckt schon in hor und top
+  glow: { value: [0, 0, 0, 0, 0, 0, 0, 0] }, glowM: { value: 0 }, glowCol: { value: new THREE.Color() } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
   vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `
-    uniform vec3 top, hor, sunDir, sunCol, duskSun, duskAnti, duskBelt; uniform float duskK;
+    uniform vec3 top, hor, sunDir, sunCol, duskSun, duskAnti, duskBelt, glowCol; uniform float duskK, glow[8], glowM;
     varying vec3 vDir;
     void main() {
       vec3 d = normalize(vDir);
@@ -140,6 +142,10 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 24, 12), new THREE.Sha
         float az = dot(normalize(d.xz + 1e-5), normalize(sunDir.xz + 1e-5)), bs = smoothstep(.06, .2, height) * (1.0 - smoothstep(.3, .55, height));
         vec3 hd = mix(mix(duskAnti, duskBelt, bs), duskSun, smoothstep(-.3, .95, az));
         hz = mix(hor, hd, duskK * smoothstep(0.0, .03, height));
+      }
+      if (glowM > 0.0) {   // Richtung zu den hellen Siedlungen: heller, nach oben rasch schwächer; am Horizont selbst das Mittel (= Nebel)
+        float gf = (atan(d.z, d.x) / 6.2831853 + .5) * 8.0, g0 = floor(gf); int k0 = int(mod(g0, 8.0)), k1 = int(mod(g0 + 1.0, 8.0));
+        hz += glowCol * (mix(glow[k0], glow[k1], gf - g0) - glowM) * smoothstep(0.0, .03, height) * exp(-height * 4.0);
       }
       vec3 color = mix(hz, top, pow(height, 0.55));
       float sunset = 1.0 - smoothstep(0.07, 0.50, abs(sunDir.y));

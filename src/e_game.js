@@ -221,11 +221,12 @@ function updHud() {
 }
 
 /* ============================================================ Tageszeit und Licht */
-const cA = new THREE.Color(), SKY = { twilight: new THREE.Color(0x4f6aa8), topD: new THREE.Color(0x4486b9), topN: new THREE.Color(0x071022), horD: new THREE.Color(0xbfd9ea), horN: new THREE.Color(0x18243a), dusk: new THREE.Color(0xc9a3ab) };   // Dämmerung: Zenit blau, Horizont seitlich rosagrau (Nebel); Sonnen- und Gegenseite im Himmelsshader (skyU.dusk*, a_core.js), genähert
+const cA = new THREE.Color(), SKY = { twilight: new THREE.Color(0x4f6aa8), topD: new THREE.Color(0x4486b9), topN: new THREE.Color(0x071022), horD: new THREE.Color(0xbfd9ea), horN: new THREE.Color(0x18243a), dusk: new THREE.Color(0xc9a3ab), glocke: new THREE.Color(0x5a4637) };   // Dämmerung: Zenit blau, Horizont seitlich rosagrau (Nebel); Sonnen- und Gegenseite im Himmelsshader (skyU.dusk*, a_core.js), genähert
 function updEnv(target) {
   const sd = skyU.sunDir.value, el = sonnenStand(state.time, sd), day = sstep(-.1, .28, el), dusk = (1 - sstep(.03, .3, Math.abs(el))) * sstep(-.3, -.05, el);   // Sommertag (a_core.js); Dämmerungsfarben erst in den letzten rund 10° vor dem Horizont (bis Sonnenhöhe 17° auslaufend)
   sd.y = Math.max(sd.y, -.15); sd.normalize();
-  skyU.top.value.copy(SKY.topN).lerp(SKY.topD, day).lerp(SKY.twilight, dusk * .82); cA.copy(SKY.horN).lerp(SKY.horD, day).lerp(SKY.dusk, dusk * .9); skyU.hor.value.copy(cA); scene.fog.color.copy(cA); bgScene.fog.color.copy(cA);
+  // Lichtglocke über Siedlungen (lichtglockeUpd, c_zone.js): nur nachts, Mittel in Horizont, Nebel und etwas im Zenit, Richtung im Himmelsshader
+  skyU.top.value.copy(SKY.topN).lerp(SKY.topD, day).lerp(SKY.twilight, dusk * .82); cA.copy(SKY.horN).lerp(SKY.horD, day).lerp(SKY.dusk, dusk * .9); const gl = skyU.glowCol.value.copy(SKY.glocke).multiplyScalar(1 - day), gm = GLOCKE.m || 0; skyU.glowM.value = gm; const tp = skyU.top.value; tp.r += gl.r * gm * .15; tp.g += gl.g * gm * .15; tp.b += gl.b * gm * .15; cA.r += gl.r * gm; cA.g += gl.g * gm; cA.b += gl.b * gm; skyU.hor.value.copy(cA); scene.fog.color.copy(cA); bgScene.fog.color.copy(cA);
   skyU.sunCol.value.setRGB(1, .92 - .42 * dusk, .76 - .56 * dusk).multiplyScalar(sstep(-.10, .04, el)); skyU.duskK.value = dusk * .9;
   if (el > -.05) { _v.set(sd.x, Math.max(sd.y, .14), sd.z).normalize(); sun.color.setRGB(1, lerp(.72, .96, day), lerp(.5, .88, day)); sun.color.g *= 1 - .28 * dusk; sun.color.b *= 1 - .48 * dusk; sun.intensity = .25 + 2.7 * day; } else { const md = HM.mondDir, mh = md ? sstep(-.02, .35, md.y) : 0; if (mh > 0) _v.set(md.x, Math.max(md.y, .14), md.z).normalize(); else _v.set(-.3, .8, .4).normalize(); sun.color.setRGB(.55, .65, 1); sun.intensity = md ? .25 + .5 * HM.mondK * mh : .55; }   // Nachtlicht vom Mond (src/himmel.js): Richtung, nach Phase und Höhe; ohne Mond schwach
   sun.position.copy(target).addScaledVector(_v, 520); sun.target.position.copy(target); sun2.position.copy(_v); sun2.color.copy(sun.color); sun2.intensity = sun.intensity;
@@ -286,7 +287,7 @@ function frame(now) {
   const cx = camT.x + sx * dist, cz = camT.z + sz * dist; let cy = camT.y + sy * dist;
   cy = Math.max(cy, Math.max(H(cx, cz), wasserSicht(cx, cz) + .08) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
-  updEnv(camT); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
+  updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
   if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } }
   updHimmel(px, pz); updMenschStufen();
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }

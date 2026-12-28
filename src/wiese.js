@@ -44,6 +44,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
+    if (dachUnter(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
     if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
@@ -52,7 +53,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     G.push(x, y - .02, z, r() * TAU, sx, hh, sat(R), sat(Gc), sat(Bc) * .9);
     if (hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, c[0], c[1], c[2]); } }
-  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2) }; }
+  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2), dv: DACHB.ver || 0 }; }
 function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); return !R ? 'keine' : R.state; }   // 'ready' = Höhen, Strassen, Bäume geladen
 function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
     if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
@@ -86,6 +87,7 @@ function updWiese(px, pz, py, fz) {
     for (const [im] of WI.smp) if (im.state !== 'ready' || !im.el) WI.smp.delete(im);   // Auszüge freigegebener Luftbilder nicht festhalten
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number);
       if (Z.reg !== 'ready' && wiRegion(i * C + C / 2, j * C + C / 2) === 'ready') { WI.zellen.delete(k); WI.cx = 1e9; continue; }   // inzwischen ist die Region da: genauer neu bauen
+      if (Z.dv !== (DACHB.ver || 0)) { WI.zellen.delete(k); WI.cx = 1e9; continue; }   // Dachkarte hat neue Dächer: kein Gras darunter
       if (Z.pr >= 4) continue; const q = Math.floor(i * C / 800) + ',' + Math.floor(j * C / 800);
       if (!bild.has(q)) bild.set(q, imgAt(i * C + C / 2, j * C + C / 2)); const b = bild.get(q); if (b && b.pr > Z.pr) { WI.zellen.delete(k); WI.cx = 1e9; } } }
   if ((neu || Math.hypot(px - WI.cx, pz - WI.cz) > (fz ? 7 : 3)) && jetzt - (WI.ft || 0) > 120) { WI.cx = px; WI.cz = pz; WI.ft = jetzt; const L = [];

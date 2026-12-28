@@ -573,7 +573,7 @@ DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RedFormat); DACHB.te
 DACHB.uTex = { value: DACHB.tex }; DACHB.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
 function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(), cx = Math.round(px / 32) * 32 - S / 2, cz = Math.round(pz / 32) * 32 - S / 2;
   let nb = 0; for (const R of regions.values()) if (R.b3) nb++;
-  if (!(Math.abs(cx - DACHB.x0) > 64 || Math.abs(cz - DACHB.z0) > 64 || nb !== DACHB.nb)) return; DACHB.t = now; DACHB.x0 = cx; DACHB.z0 = cz; DACHB.nb = nb;
+  if (!(Math.abs(cx - DACHB.x0) > 64 || Math.abs(cz - DACHB.z0) > 64 || nb !== DACHB.nb)) return; if (nb !== DACHB.nb) DACHB.ver = (DACHB.ver || 0) + 1; DACHB.t = now; DACHB.x0 = cx; DACHB.z0 = cz; DACHB.nb = nb;   // ver: neue Dächer (Region dazu oder weg), nicht bloss verschobene Karte
   const P = DACHB.px; P.fill(0);
   for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;
     for (const C of R.b3.ch) { if (Math.abs(C.x - cx - S / 2) > S / 2 + 400 || Math.abs(C.z - cz - S / 2) > S / 2 + 400) continue; let p = C.off;
@@ -586,6 +586,7 @@ function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(
           const k0 = Math.max(0, Math.floor(Math.min(ax, ax + qx, ax + rx))), k1 = Math.min(N - 1, Math.ceil(Math.max(ax, ax + qx, ax + rx))), j0 = Math.max(0, Math.floor(Math.min(az, az + qz, az + rz))), j1 = Math.min(N - 1, Math.ceil(Math.max(az, az + qz, az + rz)));
           for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const ex = k + .5 - ax, ez = j + .5 - az, l1 = (ex * rz - rx * ez) / det, l2 = (qx * ez - ex * qz) / det; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) P[j * N + k] = 255; } } } } }
   DACHB.tex.needsUpdate = true; DACHB.uRect.value.set(cx, cz, 1 / S); }
+function dachUnter(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); return k >= 0 && j >= 0 && k < D.N && j < D.N && D.px[j * D.N + k] > 0; }   // liegt (x, z) unter einem Dach (Karte oben)?
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

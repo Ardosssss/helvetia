@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 209 (28.12.2026)
+
+- **Stand:** Commit c8d7352 (Dämmerung nach Himmelsrichtung) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Thunersee bei Hilterfingen um 21:32 Richtung Südost (Gegenseite der Sonne): Zenit blau, tief ein rosa Band über blaugrauem Dunst; oberer Bildrand 96 / 120 / 175, wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Dämmerung nach Himmelsrichtung: Sonnenseite orange, Gegenseite Erdschatten und rosa Band, Zenit blau (28.12.2026)
 
 - **Befund:** In der Dämmerung färbte sich der ganze Himmel gleichmässig rosa-violett, auch im Zenit und auf der Seite gegenüber der Sonne. Der Horizont wurde rundum lachsfarben (`0xffa783`), der Zenit violett (`0x7767a9`). In Wirklichkeit glüht nur die Sonnenseite orange. Gegenüber liegt tief der blaugraue Erdschatten, darüber das rosa Band der Gegendämmerung (Gürtel der Venus), und der Zenit bleibt blau.

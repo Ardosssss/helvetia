@@ -17,6 +17,8 @@ import osmium
 from shapely.geometry import Polygon
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'freizeit'); os.makedirs(OUT, exist_ok=True)
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 UMG = (wx(8.14), wx(8.24), wz(47.25), wz(47.16))
@@ -62,9 +64,9 @@ class Hd(osmium.SimpleHandler):
                 S = P.simplify(.15); C = list(S.exterior.coords)[:-1]
                 if len(C) < 3: continue
                 reg[(ix, iz)]['b'].append([v for x, z in C for v in (round((x - x0) * 10), round((z - z0) * 10))]); st['Becken'] += 1
-Hd().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
+Hd().apply_file(PBF, locations=True)
 from shapely.geometry import LineString
-for o in osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('man_made')):
+for o in osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('man_made')):
     if not o.is_way(): continue
     t = o.tags
     if t.get('man_made') != 'pier' or t.get('location') in ('underground', 'indoor'): continue

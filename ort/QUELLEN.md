@@ -35,6 +35,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Grenzseen und Wasser im Grenzgebiet (Umriss) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen, nicht im Repo), Wasserflächen, die im Schweizer Auszug keine Fläche ergeben (`pipeline/grenzseen.py`, Ergebnis `wasser/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Gebäude jenseits der Grenze (Umriss, Höhe, Art) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen), Gebäude, die im Schweizer Auszug fehlen (`pipeline/grenzbauten.py`, Ergebnis `grenzbauten/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Strassen jenseits der Grenze (Lage, Klasse, Breite, Name, Brücken) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen), Strassen, die im Schweizer Auszug fehlen (`pipeline/grenzstrassen.py`, Ergebnis `grenzstrassen/`); Brückenhöhen aus dem Geländegitter der Regionen (`r/*.json`, lesend) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Mauern, Zäune, Hecken, Stromleitungen, Seilbahnen, Sportplätze, Becken, Stege, Parkfelder und Friedhöfe jenseits der Grenze | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen): `pipeline/mauern_ch.py`, `pipeline/leitungen.py`, `pipeline/freizeit.py` lesen den Auszug wahlweise als Argument (Ergebnis `mauern/`, `leitung/`, `freizeit/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1249,6 +1250,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Mauern, Stromleitungen und Sportanlagen jenseits der Grenze (28.12.2026)
+
+- **Befund:** Wie Gleise, Bäume und Möbel (Livegang 224, 225) endeten auch Mauern, Zäune, Hecken, Leitplanken, Stromleitungen, Seilbahnen, Sportplätze, Schwimmbecken, Stege, Parkfelder und Friedhöfe an der Landesgrenze. Die drei Pipelines lasen fest den Schweizer Auszug. Eine 110-kV-Leitung bei Laufenburg brach an der Grenze ab.
+- **Neu:**
+  - `pipeline/mauern_ch.py`, `pipeline/leitungen.py` und `pipeline/freizeit.py` lesen den Auszug wahlweise als Argument, bisher fest `data/ch.osm.pbf`. Neu gerechnet mit dem Auszug samt Randzone (planet.osm.ch). Regeln und Format sind unverändert.
+  - Mauern, Zäune, Hecken, Leitplanken: 197 252 vorher, 234 412 nachher (671 Regionsdateien geändert).
+  - Leitungen 14 199 → 17 186, Masten und Stützen 5185 → 6006, Unterwerke 389 → 486 (204 Regionsdateien geändert).
+  - Sportplätze 13 715 → 16 138, Schwimmbecken 48 734 → 58 793, Stege 6118 → 7416, Friedhöfe 3216 → 3849, Parkfelder 42 416 → 62 734 (172 Regionsdateien geändert).
+  - Dateien ausserhalb der Spielregionen sind gelöscht (Mauern 145, Leitungen 124, Freizeit 124). Die drei `index.json` sind gleich geblieben.
+  - Kein geänderter Spielcode.
+- **Prüfung** (von oben, vorher mit den alten Daten): Bei Laufenburg läuft die Leitung mit Gittermasten und Seilen jenseits der Grenze weiter, vorher endete sie an der Grenze. 0 Seitenfehler.
+- **Regression** (TAG grenzmauer, mit den neuen Daten): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 783 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,2 (Median 150 ms), 0 Fehler.
 
 ## Livegang 225 (28.12.2026)
 

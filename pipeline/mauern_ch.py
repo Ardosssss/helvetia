@@ -20,7 +20,8 @@ import os, re, json, math, collections, statistics
 import osmium
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'mauern'); os.makedirs(OUT, exist_ok=True)
-PBF = os.path.join(ROOT, 'data', 'ch.osm.pbf')
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 BERO = (8.14, 8.24, 47.16, 47.25)

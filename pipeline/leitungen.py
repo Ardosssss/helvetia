@@ -21,6 +21,8 @@ import os, re, json, math, collections
 import osmium
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'leitung'); os.makedirs(OUT, exist_ok=True)
+import sys
+PBF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'ch.osm.pbf')   # Auszug; mit Randzone (planet.osm.ch switzerland-padded) auch jenseits der Grenze
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
 SEIL = {'cable_car': 32, 'gondola': 4, 'mixed_lift': 4, 'chair_lift': 8, 'drag_lift': 16, 't-bar': 16, 'j-bar': 16, 'platter': 16, 'rope_tow': 16}
@@ -95,7 +97,7 @@ class Kn(osmium.SimpleHandler):
         if typ:
             x, z = wx(n.location.lon), wz(n.location.lat); ix, iz = math.floor(x / 8000), math.floor(z / 8000)
             punkte[(ix, iz)].append([typ, round(h * 10), round(r * 10), round((x - ix * 8000) * 10), round((z - iz * 8000) * 10)])
-Kn().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
+Kn().apply_file(PBF, locations=True)
 # 1b) Unterwerke
 uw = collections.defaultdict(list)
 from shapely.geometry import Polygon
@@ -114,11 +116,11 @@ class Uw(osmium.SimpleHandler):
             l1, l2 = math.hypot(*e1), math.hypot(*e2); e, L, W = (e1, l1, l2) if l1 >= l2 else (e2, l2, l1)
             c = P.centroid; ix, iz = math.floor(c.x / 8000), math.floor(c.y / 8000); typ = 1 if 'transmission' in (t.get('substation') or '') else 2
             uw[(ix, iz)].append([typ, round((c.x - ix * 8000) * 10), round((c.y - iz * 8000) * 10), round(math.atan2(e[1], e[0]) * 1000), round(L * 10), round(W * 10)])
-Uw().apply_file(os.path.join(ROOT, 'data', 'ch.osm.pbf'), locations=True)
+Uw().apply_file(PBF, locations=True)
 print('Unterwerke', sum(len(v) for v in uw.values()))
 # 2) Linien
 reg = collections.defaultdict(list); st = collections.Counter(); ab_seil = 0
-fp = osmium.FileProcessor(os.path.join(ROOT, 'data', 'ch.osm.pbf'), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
+fp = osmium.FileProcessor(PBF, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('power', 'aerialway'))
 for o in fp:
     if not o.is_way(): continue
     t = o.tags; pw = t.get('power'); aw = t.get('aerialway')

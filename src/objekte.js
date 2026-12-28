@@ -27,7 +27,7 @@ const _objBlR = new Map();
 function objBlenderTeile(n, F, m = null) { const V = KUH.Moeb && KUH.Moeb[n]; if (!V) return null; let L = _objBlR.get(n);
   if (!L) { const I = V.idx.array, J = new Map(); for (let i = 0; i < I.length; i += 3) { const r = V.reg[I[i]]; let a = J.get(r); if (!a) J.set(r, a = []); a.push(I[i], I[i + 1], I[i + 2]); }
     L = [...J].map(([r, a]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setIndex(a); return [g, r]; }); _objBlR.set(n, L); }
-  return L.map(([g, r]) => [g, F[r] || F[0], m]); }
+  return L.map(([g, r]) => [g, F[r] || F[0], m || new THREE.Matrix4()]); }   // ohne Matrix: am Ursprung des Objekts (sonst bricht buildObjekte für die ganze Region ab)
 // Büste: Oberkörper der Menschenfigur mit hängenden Armen (oberhalb 1,25 m, unter der Schulter ohne Arme), unten offen, steht auf einem Fuss
 let _objBueste = null;
 function objBueste() { if (_objBueste) return _objBueste; const f = 0x808080, S = menschStatisch({ skin: f, hair: f, top: f, sleeve: f, oberarm: f, bottom: f, beine: f, shoes: f, collar: f, long: false }, () => null, coarse ? '_fern' : '_grob'); if (!S) return null; const P = S.attributes.position, I = S.index.array, J = [];

@@ -97,6 +97,35 @@ function spFarbe(L, x, z, o) {     // Luftbildfarbe (sRGB-Bytes, 3 × 3 Bildpunk
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = ((v + j) * pw + u + i) * 4; r += im.px[q]; g += im.px[q + 1]; b += im.px[q + 2]; } SPG.cd[o] = r / 9; SPG.cd[o + 1] = g / 9; SPG.cd[o + 2] = b / 9; return; }
   SPG.cd[o] = 95; SPG.cd[o + 1] = 115; SPG.cd[o + 2] = 75; }
 SPG.D = []; for (let d = 4; d < 25000; d *= 1.04) SPG.D.push(d); SPG.Hr = new Float32Array(SPG.D.length);
+/* Wasserfarbe aus dem Luftbild: jeder See und Fluss in der Farbe, die das Luftbild dort zeigt (Sempachersee grün, Thunersee blau, Brienzersee türkis, Zürichsee
+   fast schwarz), statt einem Türkis für alle. Karte 128 × 128 Felder zu 64 m (8,2 km) um die Kamera: je Feld bis 9 Punkte auf dem Wasser, Farbe des feinsten
+   geladenen Luftbilds dort (Median je Kanal, gegen Boote und Glanzstellen), über Wasserfelder 3 × 3 geglättet. Landfelder am Ufer erhalten die Farbe der
+   Wasser-Nachbarn, alle übrigen und alles ausserhalb der Karte das Mittel der Wasserfelder. Neu nach 512 m Weg, wenn ein Luftbild oder eine Region fertig wird,
+   sonst alle 15 s. Der Shader nimmt die Farbe wie das Gelände das Luftbild (× PHOTO): senkrecht von oben sehen See und Luftbild gleich aus. */
+const SEEF = { N: 128, Z: 64, x0: -1e9, z0: -1e9, t: -1e9, nb: -1, px: new Uint8Array(128 * 128 * 4), c: new Float32Array(128 * 128 * 3), d: new Float32Array(128 * 128 * 3), w: new Uint8Array(128 * 128), w2: new Uint8Array(128 * 128) };
+SEEF.tex = new THREE.DataTexture(SEEF.px, 128, 128); SEEF.tex.magFilter = SEEF.tex.minFilter = THREE.LinearFilter; SEEF.tex.needsUpdate = true;
+SEEF.u = { value: SEEF.tex }; SEEF.rect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 8192) }; SEEF.mit = { value: new THREE.Vector3(28 / 255, 76 / 255, 87 / 255) };
+function seeFarbUpd(px, pz, now) {
+  const N = SEEF.N, Z = SEEF.Z, S = N * Z, cx = Math.round(px / 256) * 256 - S / 2, cz = Math.round(pz / 256) * 256 - S / 2;
+  let nb = 0; for (const im of IMGS) if (im.px && im.state === 'ready') nb++; for (const R of regions.values()) if (R.wm) nb += 1000;
+  if (!(Math.abs(cx - SEEF.x0) >= 512 || Math.abs(cz - SEEF.z0) >= 512 || nb !== SEEF.nb || now - SEEF.t > 15)) return;
+  SEEF.x0 = cx; SEEF.z0 = cz; SEEF.nb = nb; SEEF.t = now;
+  const IL = IMGS.filter(im => im.px && im.state === 'ready').sort((a, b) => b.pr - a.pr || (a.x1 - a.x0) - (b.x1 - b.x0)), C = SEEF.c, D = SEEF.d, W = SEEF.w, W2 = SEEF.w2, Q = [[], [], []], med = A => { A.sort((a, b) => a - b); const m = A.length >> 1; return A.length & 1 ? A[m] : (A[m - 1] + A[m]) / 2; };
+  for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { Q[0].length = Q[1].length = Q[2].length = 0;
+    for (let b = 0; b < 3; b++) for (let a = 0; a < 3; a++) { const x = cx + (k + (a + .5) / 3) * Z, z = cz + (j + (b + .5) / 3) * Z; if (waterLevel(x, z) < -1e8) continue;
+      for (const im of IL) { if (x < im.x0 || x >= im.x1 || z < im.z0 || z >= im.z1) continue; const pw = im.pw, q = (((z - im.z0) / (im.z1 - im.z0) * pw | 0) * pw + ((x - im.x0) / (im.x1 - im.x0) * pw | 0)) * 4; for (let c = 0; c < 3; c++) Q[c].push(im.px[q + c]); break; } }
+    const i = j * N + k; W[i] = Q[0].length ? 1 : 0; if (W[i]) for (let c = 0; c < 3; c++) C[i * 3 + c] = med(Q[c]); }
+  let sr = 0, sg = 0, sb = 0, sn = 0;
+  for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { const i = j * N + k; W2[i] = W[i]; if (!W[i]) continue; let r = 0, g = 0, b = 0, n = 0;   // 3 × 3 glätten, nur über Wasser
+    for (let v = Math.max(0, j - 1); v <= Math.min(N - 1, j + 1); v++) for (let u = Math.max(0, k - 1); u <= Math.min(N - 1, k + 1); u++) { const e = v * N + u; if (!W[e]) continue; r += C[e * 3]; g += C[e * 3 + 1]; b += C[e * 3 + 2]; n++; }
+    D[i * 3] = r / n; D[i * 3 + 1] = g / n; D[i * 3 + 2] = b / n; sr += D[i * 3]; sg += D[i * 3 + 1]; sb += D[i * 3 + 2]; sn++; }
+  if (sn) SEEF.mit.value.set(sr / sn / 255, sg / sn / 255, sb / sn / 255);
+  for (let pass = 0; pass < 2; pass++) { for (let i = 0; i < N * N; i++) W[i] = W2[i];   // Ufer: zwei Ringe Landfelder mit der Farbe der Wasser-Nachbarn
+    for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { const i = j * N + k; if (W[i]) continue; let r = 0, g = 0, b = 0, n = 0;
+      for (let v = Math.max(0, j - 1); v <= Math.min(N - 1, j + 1); v++) for (let u = Math.max(0, k - 1); u <= Math.min(N - 1, k + 1); u++) { const e = v * N + u; if (!W[e]) continue; r += D[e * 3]; g += D[e * 3 + 1]; b += D[e * 3 + 2]; n++; }
+      if (n) { D[i * 3] = r / n; D[i * 3 + 1] = g / n; D[i * 3 + 2] = b / n; W2[i] = 1; } } }
+  const M = SEEF.mit.value, P = SEEF.px; for (let i = 0; i < N * N; i++) { const o = i * 4; if (W2[i]) { P[o] = D[i * 3]; P[o + 1] = D[i * 3 + 1]; P[o + 2] = D[i * 3 + 2]; } else { P[o] = M.x * 255; P[o + 1] = M.y * 255; P[o + 2] = M.z * 255; } P[o + 3] = 255; }
+  SEEF.tex.needsUpdate = true; SEEF.rect.value.set(cx, cz, 1 / S); }
 function spiegelUpd(x, y, z, now) {
   SPG.land.value.copy(skyU.sunCol.value).multiplyScalar(.5).add(SPG.lc.copy(skyU.hor.value).multiplyScalar(.35));
   if ((Math.hypot(x - SPG.x, z - SPG.z) < 40 && Math.abs(y - SPG.y) < 8 && now - SPG.t < 10) || now - SPG.t < .4) return;
@@ -118,16 +147,19 @@ function lakeMaterial() {
   });
   mat.onBeforeCompile = shader => {
     shader.uniforms.rippleTime = waterTime; shader.uniforms.skyRefl = { value: skyU.hor.value }; shader.uniforms.skyTop = { value: skyU.top.value };
-    shader.uniforms.spTex = SPG.u; shader.uniforms.spCol = SPG.cu; shader.uniforms.spCam = SPG.cam; shader.uniforms.spLand = SPG.land;
+    shader.uniforms.spTex = SPG.u; shader.uniforms.spCol = SPG.cu; shader.uniforms.spCam = SPG.cam; shader.uniforms.spLand = SPG.land; shader.uniforms.wfTex = SEEF.u; shader.uniforms.wfRect = SEEF.rect; shader.uniforms.wfMit = SEEF.mit;
     shader.vertexShader = 'varying vec3 waterW;\n' + shader.vertexShader.replace(
       '#include <project_vertex>', '#include <project_vertex>\nwaterW = (modelMatrix * vec4(transformed, 1.0)).xyz;'
     );
-    shader.fragmentShader = `uniform float rippleTime; uniform vec3 skyRefl, skyTop, spCam, spLand; uniform sampler2D spTex, spCol; varying vec3 waterW;
+    shader.fragmentShader = `uniform float rippleTime; uniform vec3 skyRefl, skyTop, spCam, spLand, wfRect, wfMit; uniform sampler2D spTex, spCol, wfTex; varying vec3 waterW;
 float spH(vec2 q) { vec3 p3 = fract(vec3(q.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float spN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(spH(i), spH(i + vec2(1, 0)), f.x), mix(spH(i + vec2(0, 1)), spH(i + 1.), f.x), f.y); }
 // Wellenzug k: Steigung, ausgeblendet, sobald ein Bildpunkt mehr als rund ein Viertel der Wellenlänge deckt (sonst Streifen und Flimmern)
 #define SPW(k, a, ph) ((k) * (a) * cos(dot(p, k) + (ph)) * (1.0 - smoothstep(.5, 1.5, fw * length(k))))
-` + shader.fragmentShader.replace(
+` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      // Farbe des Wasserkörpers aus dem Luftbild (SEEF), wie das Gelände × PHOTO; ausserhalb der Karte das Mittel ihrer Wasserfelder
+      { vec2 wu = (waterW.xz - wfRect.xy) * wfRect.z; float we = smoothstep(0.0, .06, min(min(wu.x, wu.y), min(1.0 - wu.x, 1.0 - wu.y)));
+        vec3 wc = mix(wfMit, texture2D(wfTex, clamp(wu, 0.0, 1.0)).rgb, we); diffuseColor.rgb = mix(wc / 12.92, pow((wc + .055) / 1.055, vec3(2.4)), step(.04045, wc)) * ${PHOTO.r.toFixed(3)}; }`).replace(
       '#include <opaque_fragment>', `// Spiegelung des Himmels: flach betrachtet hell wie der Horizont, steil von oben dunkel und durchsichtig
       float fres = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 5.0);
       vec3 refl = mix(skyTop, skyRefl, .5 + .5 * fres);

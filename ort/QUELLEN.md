@@ -1246,6 +1246,37 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Seefarbe aus dem Luftbild statt einem Türkis für alle Gewässer (28.12.2026)
+
+- **Befund:** Alle Seen und Flüsse hatten dieselbe Wasserfarbe `0x1c4c57`, ein mittleres Türkis. Im Luftbild sind die Seen sehr verschieden.
+- **Messung** (Median 13 × 13 Bildpunkte mitten im See, Landschaftskacheln `w/l_*.jpg`, sRGB):
+
+  | See | Farbe | Eindruck |
+  |---|---|---|
+  | Sempachersee | 70 / 127 / 83 | grün |
+  | Thunersee | 54 / 85 / 116 | blau |
+  | Brienzersee | rund 90 / 150 / 160 | milchig türkis |
+  | Walensee | 43 / 76 / 95 | blaugrün |
+  | Vierwaldstättersee | 54 / 72 / 82 | graugrün |
+  | Genfersee | 46 / 57 / 77 | dunkelblau |
+  | Bielersee | 30 / 50 / 59 | dunkel |
+  | Lago Maggiore | 35 / 54 / 61 | dunkel |
+  | Zürichsee | 34 / 37 / 42 | fast schwarz |
+
+- **Neu** (`SEEF` und `seeFarbUpd` in `src/b_world.js`, Aufruf in `src/e_game.js`):
+  - Eine Karte von 128 × 128 Feldern zu 64 m (8,2 km) um die Kamera.
+  - Je Feld bis 9 Punkte auf dem Wasser. Dort wird die Farbe des feinsten geladenen Luftbilds gelesen, als Median je Kanal (gegen Boote und Glanzstellen). Danach wird über die Wasserfelder 3 × 3 geglättet.
+  - Landfelder am Ufer erhalten die Farbe der Wasser-Nachbarn, damit am Ufer kein Rand entsteht. Alle übrigen Felder und alles ausserhalb der Karte erhalten das Mittel der Wasserfelder.
+  - Die Karte wird neu berechnet nach 512 m Weg, wenn ein Luftbild oder eine Region fertig wird, sonst alle 15 s. Eine Berechnung dauert 10 bis 13 ms.
+  - Der Wassershader nimmt diese Farbe wie das Gelände das Luftbild (sRGB nach linear, × PHOTO 0,74). Senkrecht von oben sehen See und Luftbild darum gleich aus. Spiegelung, Wellen und Glanz bleiben wie bisher.
+  - Bäche (`umgBachMat`) und Becken (`fzWasserMat`) bleiben unverändert.
+- **Nebenbei behoben:** Seit dem 26.12. (Commit f07688c) bekamen Wegkreuz und Bildstock aus Blender keine Lage-Matrix (`objBlenderTeile` ohne `m`, `src/objekte.js`). `buildObjekte` brach daran mit «Cannot read properties of null (reading 'elements')» ab. In jeder Region mit einem Wegkreuz oder Bildstock fehlten danach alle weiteren Kleinobjekte (Brunnen, Statuen, Bänke, Tafeln …). Das traf schon eine Region, die beim Start geladen wird (Warnung beim Laden). Ohne Matrix steht der Teil jetzt am Ursprung des Objekts. Die Warnung beim Laden ist weg.
+- **Prüfung:** Sempachersee, Thunersee bei Hilterfingen, Brienzersee bei Brienz und die Limmat in Zürich, vorher und nachher.
+  - Mittel der Karte im Spiel: Sempachersee 66 / 119 / 79, Thunersee 55 / 88 / 118, Brienzersee 90 / 151 / 162, Vierwaldstättersee bei Luzern 54 / 76 / 77.
+  - Im Bild nahe der Kamera (20 m über dem Wasser): Sempachersee 74 / 138 / 105 (vorher 43 / 105 / 121), etwas heller als im Luftbild wegen der Himmelsspiegelung.
+  - Der Brienzersee ist jetzt türkis, der Thunersee blau mit dem Niesen im Spiegelbild, der Sempachersee grün.
+- **Regression** (TAG seefarbe): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,0 (Median 133 ms), 0 Fehler.
+
 ## Livegang 205 (28.12.2026)
 
 - **Stand:** Commit ba883a5 (Asphalt so hell wie im Sonnenlicht statt fast schwarz) auf allen vier Zweigen.

@@ -31,6 +31,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Mauern (Lage, Grundriss, Höhe) | swissBUILDINGS3D 3.0 Ebene «Floor», Objektart «Mauer gross» / «Mauer gross gedeckt» (dieselben Kacheln); OpenStreetMap `barrier=wall/retaining_wall/city_wall/fence` (lokaler Auszug); Höhe aus swissSURFACE3D 2026 (COPC-Bereichsabfrage) | Abruf 10.12.2026 | swisstopo OGD («© swisstopo»); OSM ODbL («© OpenStreetMap-Mitwirkende») |
 | Kleinbauten (Lage, Form, Dach) | swissSURFACE3D 2026, Gebäudepunkte ohne swissBUILDINGS3D-Gebäude (Cache der Fokusflächen); Dachfarbe SWISSIMAGE 10 cm | Abruf 9.12.2026 | swisstopo OGD («© swisstopo») |
 | Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Bäume ohne Messung in swissSURFACE3D (Lage, Höhe, Nadel/Laub, Krone) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `natural=tree` (Knoten), abgeglichen mit den Bäumen aus `r/*.trz` (`pipeline/baeume_osm.py`, Ergebnis `baeume/`) | Auszug vom 21.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1245,6 +1246,29 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Bäume aus OSM, wo swissSURFACE3D keinen Baum erkannt hat (28.12.2026)
+
+- **Befund:** An der Bahnhofstrasse in Zürich lag neben der Figur ein fleckiger grau-violetter Streifen am Boden. Das Luftbild ist im Frühling ohne Laub aufgenommen, die kahlen Linden der Allee liegen als Astflecken am Boden. Aus swissSURFACE3D erkannt (`r/*.trz`) sind dort 3 Bäume im Umkreis von 60 m, in OSM stehen 25 Alleebäume (`denotation=avenue`). In der ganzen Zürcher Region 2_-8 sind 7802 Bäume erkannt, und von 14 026 OSM-Bäumen liegen 10 068 mehr als 15 m vom nächsten erkannten Baum.
+- **Neu** (`pipeline/baeume_osm.py`, Ergebnis `baeume/{ix}_{iz}.json` und `baeume/index.json`, ODbL):
+  - Quelle sind alle `natural=tree` aus dem lokalen OSM-Auszug (1 039 998 Bäume).
+  - Ein OSM-Baum wird übernommen, wenn kein erkannter Baum näher als 5 m steht und im Umkreis von 8 m höchstens 2 erkannte Bäume stehen (dichter Bestand ist schon da).
+  - Wahl der 5 m: In 5 Regionen (Zürich, Luzern, Greyerz, Effretikon, Brienz) häufen sich die Abstände OSM zu gemessen bis 3 m. Zwischen 3,5 und 6 m liegt die Dichte noch 5- bis 10-mal über dem Grund, ab 8 m ist sie flach.
+  - Höhe aus `height` (2 bis 40 m). Sonst genähert: Naturdenkmal oder markanter Baum 20 m, Parkbaum 14 m, Allee- und Stadtbaum 12 m, sonst 11 m, Nadelbaum 3 m mehr, je Baum 85 bis 115 % (fest aus der OSM-Nummer).
+  - Nadelbaum aus `leaf_type` oder Gattung/Art. Kronenradius aus `diameter_crown`, sonst 30 % der Höhe (Nadelbaum 20 %, genähert).
+  - Ergebnis: 596 955 Bäume in 597 Regionen (10,5 MB). Weggelassen wurden 441 464 Bäume als derselbe Baum und 1579 als dichter Bestand.
+- **Spiel** (`trInit` in `src/c_zone.js`, Laden in `loadRegion`, Index in `src/e_game.js`):
+  - Die OSM-Bäume werden je 400-m-Teil hinter die gemessenen gelegt. Teile nur mit OSM-Bäumen kommen dazu, ersetzen aber die allgemeinen Bäume der Region nicht (`trCells` nur aus Messung).
+  - Bit 15 markiert sie: keine Kronenfarbe aus dem Luftbild, sondern die üblichen Laub- und Nadeltöne. `R.tr.I` hält die ursprüngliche Nummer der gemessenen Bäume für `umgBaumFarbe`.
+  - Stufen, Stämme, Schatten, Gras, Klang und Waldboden gelten wie für die gemessenen Bäume.
+- **Prüfung:**
+  - Spielkamera Bahnhofstrasse: Die Lindenallee steht auf beiden Seiten. Der fleckige Boden darunter liest sich nun als Baumschatten.
+  - Von oben, vorher und nachher: Am Schweizerhofquai in Luzern steht eine Baumreihe am Quai. Der Parc des Bastions in Genf ist voller Bäume (vorher leer), in Ouchy sind die Quai-Bäume dichter.
+  - Auf Augenhöhe unverändert: Bern Bundesplatz, Basel SBB, Ouchy, Beromünster, Lugano.
+  - OSM-Bäume mit dem Stamm auf einer Fahrbahn (innerhalb der halben Breite minus 0,3 m) im Umkreis von 150 m: Luzern 0 von 42, Genf 0 von 136, Ouchy 0 von 32.
+  - OSM-Bäume innerhalb eines OSM-Gebäudegrundrisses (Zürich, 8,45 bis 8,62 °E, 47,33 bis 47,42 °N): 75 von 28 788 (0,26 %), darum ohne eigenen Filter.
+  - 0 Seitenfehler.
+- **Regression** (TAG osmbaum): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler.
 
 ## Livegang 215 (28.12.2026)
 

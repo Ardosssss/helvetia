@@ -1227,9 +1227,9 @@ function wasserEcke(R, lx, lz, x0, z0) {   // Fluss oder See mit Fluss in einer 
   const i0 = Math.floor(lx / LATT), j0 = Math.floor(lz / LATT), Hs = [], h = rawH(R, lx + x0, lz + z0);
   for (let j = j0 - 1; j <= j0 + 2; j++) for (let i = i0 - 1; i <= i0 + 2; i++) if (i >= 0 && j >= 0 && i < NL && j < NL && regWater(R, x0 + i * LATT, z0 + j * LATT)) Hs.push(R.dem[j * NL + i]);
   if (!Hs.length) return h; Hs.sort((a, b) => a - b); return Math.min(h, Hs[Math.floor(Hs.length * .3)]); }
-async function buildRegion(R, d, b3, tr, ob) {
+async function buildRegion(R, d, b3, tr, ob, bo) {
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
-  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr) trInit(R, tr);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
+  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr || bo) trInit(R, tr, bo);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
   const M = coarse ? 1024 : 2048, sc = M / REG, mc = document.createElement('canvas'); mc.width = mc.height = M; const mg = mc.getContext('2d', { willReadFrequently: true }); mg.fillStyle = '#f00'; const wpolys = [];
   for (const w of d.water) { const mk = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new THREE.Vector2(a[i] / 10, a[i + 1] / 10)); return o; }, con = mk(w.o), holes = (w.h || []).map(mk).filter(h => h.length > 2); if (con.length < 3) continue; wpolys.push([con, holes]);
@@ -1438,16 +1438,32 @@ function updB3(px, pz, lim, sync) { const rb = sync ? sync : lim + 520, t0 = per
   for (const q of _b3q) { const C = q[2]; C._g = b3Gen(q[1], C, q[3]); C._R = q[1]; _b3run.add(C); n++; if (!b3Drive(C, t0, bud) || (bud && performance.now() - t0 > bud)) break; }
   return _b3q.length - n; }
 /* ---------- echte Baeume (swisstopo swissSURFACE3D): Standort, Hoehe und Krone jedes Baums; Chunks wie bei den Gebaeuden erst in der Naehe */
-const regTR = new Set();
-function trInit(R, buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] !== 0x31455254) return; const nC = h[1], dir = new Uint32Array(buf, 8, nC * 4), U = new Uint16Array(buf, 8 + nC * 16), ch = []; R.trCells = new Set();
-  for (let i = 0; i < nC; i++) { const ci = dir[i * 4] & 255, cj = dir[i * 4] >> 8; R.trCells.add(ci + ',' + cj); ch.push({ x0: ci * 400, z0: cj * 400, x: (ci + .5) * 400 + R.x0, z: (cj + .5) * 400 + R.z0, n: dir[i * 4 + 1], off: dir[i * 4 + 2], ms: null, lod: 0, seg: false }); } R.tr = { U, ch }; }
+const regTR = new Set(), regBO = new Set();   // regBO: Regionen mit Bäumen aus OSM (baeume/index.json)
+// Bäume aus OSM (baeume/{ix}_{iz}.json, pipeline/baeume_osm.py, ODbL): wo swissSURFACE3D keinen Baum erkannt hat (Alleen, Stadtbäume); je 400-m-Teil hinter die
+// gemessenen Bäume gelegt, Bit 15 markiert sie (keine Kronenfarbe aus dem Luftbild). Höhe aus OSM oder genähert, Krone aus diameter_crown, sonst 30 % der Höhe
+// (Nadelbaum 20 %, genähert). R.tr.I: ursprüngliche Nummer der gemessenen Bäume für umgBaumFarbe.
+function trInit(R, buf, bo) { let nC = 0, dir = null, U0 = null;
+  if (buf) { const h = new Uint32Array(buf, 0, 2); if (h[0] === 0x31455254) { nC = h[1]; dir = new Uint32Array(buf, 8, nC * 4); U0 = new Uint16Array(buf, 8 + nC * 16); } }
+  const t = bo && bo.t && bo.t.length ? bo.t : null; if (!dir && !t) return; const ch = []; R.trCells = new Set();
+  const mk = (k, n, off) => { const ci = k & 255, cj = k >> 8; return { x0: ci * 400, z0: cj * 400, x: (ci + .5) * 400 + R.x0, z: (cj + .5) * 400 + R.z0, n, off, ms: null, lod: 0, seg: false }; };
+  for (let i = 0; i < nC; i++) R.trCells.add((dir[i * 4] & 255) + ',' + (dir[i * 4] >> 8));   // nur gemessene Teile ersetzen die allgemeinen Bäume
+  if (!t) { for (let i = 0; i < nC; i++) ch.push(mk(dir[i * 4] & 65535, dir[i * 4 + 1], dir[i * 4 + 2])); R.tr = { U: U0, ch }; return; }
+  const add = new Map(); let nO = 0;
+  for (let i = 0; i < t.length; i += 4) { const x = t[i] / 10, z = t[i + 1] / 10; if (!(x >= 0 && z >= 0 && x < REG && z < REG)) continue; const k = Math.min(19, x / 400 | 0) | Math.min(19, z / 400 | 0) << 8; let a = add.get(k); if (!a) add.set(k, a = []); a.push(i); nO++; }
+  const nG = U0 ? U0.length / 3 : 0, U = new Uint16Array((nG + nO) * 3), I = new Uint32Array(nG + nO), keys = []; let o = 0;
+  for (let i = 0; i < nC; i++) keys.push([dir[i * 4] & 65535, dir[i * 4 + 1], dir[i * 4 + 2]]); const alt = new Set(keys.map(q => q[0])); for (const k of add.keys()) if (!alt.has(k)) keys.push([k, 0, 0]);
+  for (const [k, n, off] of keys) { const o0 = o; U.set(U0 ? U0.subarray(off, off + n * 3) : [], o * 3); for (let j = 0; j < n; j++) I[o + j] = off / 3 + j; o += n;
+    for (const i of add.get(k) || []) { const x = t[i] / 10 - (k & 255) * 400, z = t[i + 1] / 10 - (k >> 8) * 400, h = t[i + 2] / 10, nd = t[i + 3] & 1, r = (t[i + 3] >> 1) / 10 || h * (nd ? .2 : .3);
+      U[o * 3] = Math.round(x * 4); U[o * 3 + 1] = Math.round(z * 4); U[o * 3 + 2] = Math.min(255, Math.round(h * 4)) | Math.min(63, Math.round(r * 4)) << 8 | nd << 14 | 32768; I[o++] = 4294967295; }
+    ch.push(mk(k, o - o0, o0 * 3)); }
+  R.tr = { U, ch, I }; }
 function trFree(R, C) { if (!C.ms) return; if (C.lod === 2) WALD.dirty = true; for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
 function trBuild(R, C, lod) { const U = R.tr.U, step = lod === 2 ? 1 : lod === 1 ? 2 : 5, wide = lod === 2 ? 1 : lod === 1 ? 1.15 : 1.55, old = C.ms, cnt = [0, 0], k = [0, 0];   // lod 2 nah: jeder Baum; 1 mittel: jeder zweite; 3 fern: jeder fünfte, Kronen breiter (Waldfläche zeigt das Luftbild)
   for (let i = 0; i < C.n; i += step) cnt[U[C.off + i * 3 + 2] >> 14 & 1]++;
   const ms = (lod === 2 ? [zLeafGeo, zFirGeo] : [zLeafGeo2, zFirGeo2]).map((g, t) => cnt[t] ? new THREE.InstancedMesh(g, lod === 2 && !t ? treeMatNah : treeMat, cnt[t]) : null);   // nah: Laubbaum ohne gemalten Stamm
   const st = lod === 2 ? [0, 1].map(t => cnt[t] ? new THREE.InstancedMesh(zTrunkGeo[t], zBarkMat[t], cnt[t]) : null) : [null, null];   // nah: Stämme mit Rinde
   for (let i = 0; i < C.n; i += step) { const p = C.off + i * 3, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
-    const bf = umgBaumFarbe(R, p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * wide * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone
+    const bf = v >> 15 ? null : umgBaumFarbe(R, R.tr.I ? R.tr.I[p / 3] : p / 3), rk = bf && bf.r ? bf.r : r, ob = !t && umgObst(X, Z), sy = h / (t ? 9.2 : 8.2), sx = 2 * rk / (t ? 6.6 : 6.9) * wide * (ob && !(bf && bf.r) ? 1.2 : 1);   // Kronenbreite gemessen (Höhenmodell), sonst aus der Höhe; Obstgarten (OSM): runde, hellere Krone
     const tm = TM(x, y - .15, z, sx, sy, sx, 0, h2(U[p], U[p + 1]) * TAU, 0); ms[t].setMatrixAt(k[t], tm); if (st[t]) { st[t].setMatrixAt(k[t], tm); st[t].setColorAt(k[t], treeTint[(U[p] * 3 + U[p + 1]) & 3]); } ms[t].setColorAt(k[t]++, ob ? obstTint[(U[p] + U[p + 1]) & 1] : t ? (bf ? _firC.copy(firTint[(U[p] + U[p + 1]) & 3]).multiply(bf.c) : firTint[(U[p] + U[p + 1]) & 3]) : bf ? bf.c : treeTint[(U[p] + U[p + 1]) & 3]);   // Kronenfarbe aus dem Luftbild, wo vorhanden
     if (!C.seg && lod === 2 && h > 5) regSeg(R, X, Z, X, Z, y + 5); }
   if (lod === 2) C.seg = true; if (lod === 2 || C.lod === 2) WALD.dirty = true; C.ms = []; C.lod = lod;
@@ -1540,7 +1556,7 @@ let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;
   const R = { ix, iz, x0: ix * REG, z0: iz * REG, state: 'loading', g: new THREE.Group(), hc: null, dem: null, wm: null, set: null, far: [], parked: [], spawned: false }; regions.set(k, R); regBusy++;
   const bin = (set, ext) => set.has(k) && typeof DecompressionStream === 'function' ? fetch(DATA + 'r/' + ix + '_' + iz + ext).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && inflate(b)).catch(e => { console.error(e); return null; }) : null;
-  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null)]).then(q => buildRegion(R, q[0], q[1], q[2], q[3])).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
+  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null), regBO.has(k) ? getJSON('baeume/' + ix + '_' + iz + '.json').catch(() => null) : null]).then(q => buildRegion(R, q[0], q[1], q[2], q[3], q[4])).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
   return R; }
 function updRegions(px, pz) { const near = 3200, far = 6500;
   for (let ix = Math.floor((px - near) / REG); ix <= Math.floor((px + near) / REG); ix++) for (let iz = Math.floor((pz - near) / REG); iz <= Math.floor((pz + near) / REG); iz++) if (regBusy < 2) loadRegion(ix, iz);
@@ -7193,7 +7209,7 @@ async function boot(hot) {
   const say = async t => { $('load').textContent = t; await wait(20); };
   try {
     await say('Lade Karten der Schweiz …');
-    const [index, places, nat0, , ortsbilder] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
+    const [index, places, nat0, , ortsbilder, baeumeOSM] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null), getJSON('baeume/index.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
     const im0 = addImg(MAP0.x0, MAP0.z0, MAP0.x0 + MAP0.w, MAP0.z0 + MAP0.h, DATA + 'w/ortho.jpg', 4, 0, .5); imgReady(im0, nat0);
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
     for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16).hoch = true;   // hoch: Boden, darüber die Fokusbilder (ovlUpd)
@@ -7201,7 +7217,7 @@ async function boot(hot) {
     for (const [i, j] of index.fein || []) addImg(i * 6400, j * 6400, (i + 1) * 6400, (j + 1) * 6400, DATA + 'lb/f_' + i + '_' + j + '.jpg', 1, 2, .4).fein = true;   // Landschaft 1,56 m (pipeline/landbild_fein.py): gleiche Stufe wie w/l_, kleiner, also bevorzugt
     initPlaces(places, ortsbilder);
     await say('Lade Höhenmodell …'); await loadDEM(index.dem);
-    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
+    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } for (const q of baeumeOSM || []) regBO.add(RK(q[0], q[1])); natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
     buildClouds(); buildLabels();
     const sv = (hot && hot.chars) ? hot : loadSave();
     await menschLaden(); await kuhLaden();

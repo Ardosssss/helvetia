@@ -1246,6 +1246,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 213 (28.12.2026)
+
+- **Stand:** Commit eb8cd43 (Blaustichige Schatten und schräg abgebildete Dächer am Boden aufhellen) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Spielkamera am Startort Zürich (Hof des Landesmuseums): der frühere dunkelblaue Fleck ist neutral grau, im Mittel 67 / 74 / 86, wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Blaustichige Schatten und schräg abgebildete Dächer am Boden aufhellen (28.12.2026)
 
 - **Befund:** Am Startort Zürich (Innenhof des Landesmuseums) lag aus der Spielkamera ein grosser dunkelblauer, verwischter Fleck am Boden. Um 9 und um 17 Uhr war er gleich, er kommt also aus dem Luftbild, nicht vom Schatten des Spiels. In der 800-m-Kachel `z/h_30_-80.jpg` ist es das dunkle Schieferdach und der Schatten des Museums. Das Luftbild zeigt hohe Bauten schräg, darum liegt beides auf dem Hofboden.

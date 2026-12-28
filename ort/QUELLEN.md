@@ -1246,6 +1246,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dunkles Grün und fast Schwarz am Boden in Siedlungen aufhellen (28.12.2026)
+
+- **Befund:** In der Deutschen Kirchgasse in Murten lag im Hof ein schwarzgrüner Fleck am Boden (Baumkrone und Schatten im Luftbild). Mit einfarbig grauem Boden war er weg, er kommt also aus dem Bild. Die Gegenprobe im Shader zeigte: Die Schattenaufhellung (Livegang 197 und 213) liess ihn aus. Grün ist bewusst ausgenommen (Wald, Rasen), und bei fast schwarzen Bildpunkten sind Farbton und Sättigung nur noch JPEG-Rauschen. So fielen sie mal unter «grün», mal über die Sättigungsgrenze.
+- **Messung** (10-cm-Orthofoto Beromünster, grüne Bildpunkte): dunkles Grün (Kronen, Schatten auf Rasen) im Median linear 0,027 (sRGB 36 / 49 / 32), Rasen und Wiese 0,156 (97 / 116 / 80).
+- **Neu** (`withDetail` in `src/a_core.js`, Programmschlüssel `det8`), nur in Siedlungen (SIEDL):
+  - Fast Schwarz (linear unter 0,006 voll, bis 0,014 auslaufend) wird aufgehellt wie ein Schatten, ohne Prüfung von Farbton und Sättigung, mindestens auf Belaggrau 0,09. Die Umgebung, aus der die Aufhellung sonst Farbe und Helligkeit nimmt, ist dort meist auch schwarz.
+  - Dunkles Grün (unter 0,035 voll, bis 0,06 auslaufend, Grün über Rot und Blau) wird auf rund 0,10 aufgehellt, höchstens 4-fach, zu 80 %. Der Farbton bleibt (Rasen unter Bäumen). Unter echten 3D-Bäumen wirft das Spiel seinen eigenen Schatten, ohne Baum wird die Krone im Bild zu Rasen statt zum schwarzen Fleck.
+  - Wald ausserhalb der Siedlungen und der Waldboden unter dichtem 3D-Wald (Livegang 100) bleiben, wie sie sind.
+- **Prüfung:** Spielkamera in Murten (Deutsche Kirchgasse), Beromünster, Zürich (Startort), Badgasse Bern, Pilatusstrasse Luzern, Grindelwald und Lugano, vorher und nachher. Der schwarze Fleck in Murten ist grau (vorher sRGB 2 / 5 / 2, nachher 18 / 29 / 21 im dunkelsten Teil, der übrige Teil liegt im Schatten des Spiels). An den anderen Orten keine schädliche Änderung. Ein erster Einbau mit `//`-Kommentar mitten in der einzeiligen Shaderzeile brach das Bodenprogramm ab; der Kommentar steht jetzt im JS-Kopf.
+- **Regression** (TAG dunkelgruen): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,2 (Median 150 ms), 0 Fehler.
+
 ## Livegang 214 (28.12.2026)
 
 - **Stand:** Commit fff1b8f (Kein Gras unter Dächern) auf allen vier Zweigen.

@@ -1247,6 +1247,26 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dunkle Kronen und Baumschatten am Boden ausserhalb der Siedlungen aufhellen (28.12.2026)
+
+- **Befund:** An der Via Paolo Regazzoni in Lugano und an einem Waldrand bei Davos lag der Boden neben der Figur fast schwarz.
+  - Das Luftbild zeigt dort das Kronendach eines Waldstreifens (Lugano, Mitte 10 m: sRGB 31 / 36 / 28) und lange Baumschatten.
+  - Mit einfarbig grauem Boden ist der Hang hell, das Dunkel kommt also aus dem Bild.
+  - Die Aufhellung von Schatten und dunklem Grün (Livegang 197, 213, 215) gilt nur in Siedlungen (dort Siedlungskarte 0). Der Waldboden (Livegang 100) gilt erst ab 60 % Deckung durch 3D-Bäume, an der Figur waren es 21 % (4 Bäume im Umkreis von 20 m).
+- **Neu:**
+  - **Baumnähe** (zweiter Kanal der Waldkarte, `waldUpd` in `src/c_zone.js`): Krone (90 % des Radius + 1 m) und Schlagschatten im Luftbild nach Norden (0,7 × Höhe, höchstens 20 m; Sonne rund 55° hoch, genähert) jedes nahen 3D-Baums ab 2 m. Einmal 5 × 5 geglättet, nur ausserhalb dichten Walds, als Gegenstück zum Waldboden (Deckung unter 60 % voll, ab 90 % nichts). Dort gelten die Aufhellung grauer Schatten und von fast Schwarz auch ausserhalb der Siedlungen.
+  - **Dunkles Grün** wird nahe der Kamera überall angehoben, ausser unter dichtem 3D-Wald. Von weitem bleibt das Kronendach dunkel.
+  - Als grün gilt zusätzlich ein Bildpunkt, dessen Grün 5 bis 25 % über Rot und Blau liegt. Sehr dunkle Kronen haben in absoluten Werten kaum Abstand: Lugano hat linear 0,004.
+  - Beides wirkt bis 150 m von der Kamera voll und ab 300 m nicht mehr (`withDetail` in `src/a_core.js`, Programmschlüssel `det11`). Den Schatten zeichnet der 3D-Baum selbst.
+- **Prüfung** (Spielkamera, vorher und nachher):
+  - Lugano: Der Hang ist dunkelgrün mit Struktur statt schwarz, Median im Vordergrund sRGB 15 / 18 / 13 vorher, 39 / 53 / 37 nachher.
+  - Davos: Median im Vordergrund 34 / 30 / 19 vorher, 58 / 61 / 48 nachher. Das schwarze Band (Weg im Schatten) ist grau.
+  - Grindelwald: Der schwarze Schattenstreifen am Hausfuss ist grau.
+  - Sihlwald (Waldboden), Grosse Scheidegg, Murten und Beromünster sind unverändert oder kaum verändert.
+  - Von oben (70 m) über einem Waldrand bei Gunzwil: Unter den Randbäumen ist es etwas heller, das Kronendach dahinter unverändert. Kein Kreis um die Kamera sichtbar.
+  - 0 Seitenfehler.
+- **Regression** (TAG baumnah): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,2 (Median 150 ms), 0 Fehler.
+
 ## Livegang 216 (28.12.2026)
 
 - **Stand:** Commit ff3044a (Bäume aus OSM ergänzen, wo swissSURFACE3D keinen Baum erkannt hat) auf allen vier Zweigen, `baeume/index.json` und die Regionsdateien werden ausgeliefert.

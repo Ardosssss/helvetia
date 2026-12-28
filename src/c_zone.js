@@ -532,22 +532,29 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
   for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); }
 /* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
    der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
-   (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald. */
-const WALD = { N: 256, Z: 2, x0: -1e9, z0: -1e9, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), d: new Float32Array(256 * 256), px: new Uint8Array(256 * 256), dirty: true, t: 0 };
-WALD.tex = new THREE.DataTexture(WALD.px, 256, 256, THREE.RedFormat); WALD.tex.magFilter = WALD.tex.minFilter = THREE.LinearFilter; WALD.tex.needsUpdate = true;
+   (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald.
+   Zweiter Kanal (G) Baumnähe: Krone (90 % des Radius + 1 m) und ihr Schlagschatten im Luftbild nach Norden (Länge 0,7 × Höhe, Sonne rund 55° hoch, genähert,
+   höchstens 20 m) jedes nahen Baums ab 2 m, einmal 5 × 5 geglättet, nur ausserhalb dichten Walds (Gegenstück zum Waldboden: Deckung unter 60 % voll, ab 90 % nichts). Dort hebt withDetail dunkle
+   Kronen und Schatten im Bild auch ausserhalb der Siedlungen an (den Schatten wirft der 3D-Baum selbst): Waldränder, Baumgruppen auf Weiden, Böschungen. */
+const WALD = { N: 256, Z: 2, x0: -1e9, z0: -1e9, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), d: new Float32Array(256 * 256), px: new Uint8Array(256 * 256 * 2), n: new Float32Array(256 * 256), dirty: true, t: 0 };
+WALD.tex = new THREE.DataTexture(WALD.px, 256, 256, THREE.RGFormat); WALD.tex.magFilter = WALD.tex.minFilter = THREE.LinearFilter; WALD.tex.needsUpdate = true;
 WALD.uTex = { value: WALD.tex }; WALD.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
 function waldDichte(x, z) { const k = Math.floor((x - WALD.x0) / WALD.Z), j = Math.floor((z - WALD.z0) / WALD.Z); return k < 0 || j < 0 || k >= WALD.N || j >= WALD.N ? 0 : WALD.d[j * WALD.N + k]; }
 function waldUpd(px, pz) { const N = WALD.N, Z = WALD.Z, S = N * Z, now = performance.now(), cx = Math.round(px / 64) * 64 - S / 2, cz = Math.round(pz / 64) * 64 - S / 2;
   if (!(Math.abs(cx - WALD.x0) > 96 || Math.abs(cz - WALD.z0) > 96 || (WALD.dirty && now - WALD.t > 2000))) return; WALD.dirty = false; WALD.t = now; WALD.x0 = cx; WALD.z0 = cz;
-  const A = WALD.a, B = WALD.b; A.fill(0);
+  const A = WALD.a, B = WALD.b, Bn = WALD.n; A.fill(0); Bn.fill(0);
   for (const R of regions.values()) { if (R.state !== 'ready' || !R.tr || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.tr.U;
     for (const C of R.tr.ch) { if (C.lod !== 2) continue;
-      for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, v = U[p + 2]; if ((v & 255) < 16) continue;   // unter 4 m: Busch, kein Wald
-        const gx = (R.x0 + C.x0 + U[p] / 4 - cx) / Z, gz = (R.z0 + C.z0 + U[p + 1] / 4 - cz) / Z, gr = Math.max(1.5, (v >> 8 & 63) / 4) / Z; if (gx < -gr || gz < -gr || gx > N + gr || gz > N + gr) continue;
+      for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, v = U[p + 2]; if ((v & 255) < 8) continue;
+        const gx = (R.x0 + C.x0 + U[p] / 4 - cx) / Z, gz = (R.z0 + C.z0 + U[p + 1] / 4 - cz) / Z, gr = Math.max(1.5, (v >> 8 & 63) / 4) / Z; if (gx < -gr - 10 || gz < -gr - 10 || gx > N + gr || gz > N + gr + 10) continue;
+        const nr = (Math.max(1.5, (v >> 8 & 63) / 4) * .9 + 1) / Z, nl = Math.min(20, (v & 255) / 4 * .7) / Z;   // Baumnähe: Krone und Schatten nach Norden (-z)
+        for (let j = Math.max(0, Math.floor(gz - nl - nr)), j1 = Math.min(N - 1, Math.ceil(gz + nr)); j <= j1; j++) { const qz = clamp(j + .5, gz - nl, gz); for (let k = Math.max(0, Math.floor(gx - nr)), k1 = Math.min(N - 1, Math.ceil(gx + nr)); k <= k1; k++) if ((k + .5 - gx) ** 2 + (j + .5 - qz) ** 2 < nr * nr) Bn[j * N + k] = 1; }
+        if ((v & 255) < 16 || gx < -gr || gz < -gr || gx > N + gr || gz > N + gr) continue;   // unter 4 m: Busch, kein Wald
         for (let j = Math.max(0, Math.floor(gz - gr)), j1 = Math.min(N - 1, Math.ceil(gz + gr)); j <= j1; j++) for (let k = Math.max(0, Math.floor(gx - gr)), k1 = Math.min(N - 1, Math.ceil(gx + gr)); k <= k1; k++) if ((k + .5 - gx) ** 2 + (j + .5 - gz) ** 2 < gr * gr) A[j * N + k] = 1; } } }
   const box = (I, O) => { for (let j = 0; j < N; j++) { let s = 0; for (let k = -2; k < N + 2; k++) { if (k + 2 < N) s += I[j * N + k + 2]; if (k - 3 >= 0) s -= I[j * N + k - 3]; if (k >= 0 && k < N) O[j * N + k] = s / 5; } }
     for (let k = 0; k < N; k++) { let s = 0; for (let j = -2; j < N + 2; j++) { if (j + 2 < N) s += O[(j + 2) * N + k]; if (j - 3 >= 0) s -= O[(j - 3) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 5; } } };   // waagrecht nach O, senkrecht zurück nach I
-  box(A, B); box(A, B); const D = WALD.d, P = WALD.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .6) / .3, 0, 1); D[i] = A[i]; P[i] = t * t * (3 - 2 * t) * 255; }
+  box(A, B); box(A, B); box(Bn, B); const D = WALD.d, P = WALD.px, sst = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < N * N; i++) { D[i] = A[i]; P[i * 2] = sst(.6, .9, A[i]) * 255; P[i * 2 + 1] = sst(.2, .6, Bn[i]) * (1 - sst(.6, .9, A[i])) * 255; }
   WALD.tex.needsUpdate = true; WALD.uRect.value.set(cx, cz, 1 / S); }
 /* Siedlungskarte für die Aufhellung eingebrannter Schatten in Bodenbildern ohne Maske (withDetail in a_core.js): Anteil Gebäudefläche (umschliessende Rechtecke
    der Gebäude aus den Regionsdaten) im 4-m-Raster, 1024 m um die Kamera, zweimal 7 × 7 geglättet (rund ± 24 m). Ab 12 % Anteil beginnt, ab 35 % gilt die Aufhellung voll:

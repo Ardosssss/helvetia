@@ -1250,6 +1250,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 224 (28.12.2026)
+
+- **Stand:** Commit 504fc7c (Gleise jenseits der Grenze) auf allen vier Zweigen. Die Live-Seite liefert `bahn/9_-12.json` mit 137 Gleisen aus (vorher 85).
+- **Prüfung auf der Live-Seite:** Von oben bei Konstanz liegen die Gleise mit Fahrleitung und einem Bahnsteig mit Wartenden, wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Gleise jenseits der Grenze (28.12.2026)
 
 - **Befund:** Wie Seen, Häuser und Strassen (Livegang 221 bis 223) endeten auch die Gleise der Repo-Ebene `bahn/` an der Landesgrenze, weil `pipeline/bahn.py` den Schweizer OSM-Auszug liest. Bei Konstanz lagen jenseits der Grenze keine Gleise.

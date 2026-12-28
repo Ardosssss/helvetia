@@ -513,7 +513,7 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
   if (_trq.length) { _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
-  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); }
+  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); }
 /* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
    der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
    (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald. */
@@ -563,6 +563,29 @@ function lichtglockeUpd(px, pz, now) {
       if (d < 400) { for (let k = 0; k < 8; k++) B[k] += w; continue; }   // eigenes Feld: rundum
       const f = (Math.atan2(dz, dx) / TAU + .5) * 8, k0 = Math.floor(f), t = f - k0; B[(k0 + 8) % 8] += w * 8 * (1 - t); B[(k0 + 9) % 8] += w * 8 * t; } }
   let m = 0, S = 0; const G = skyU.glow.value; for (let k = 0; k < 8; k++) { G[k] = 1 - Math.exp(-B[k] / 6000); m += G[k] / 8; S += B[k] / 8; } GLOCKE.m = m; GLOCKE.S = S; }
+/* Boden unter Dächern: Das Luftbild zeigt unter jedem Dach die Dachoberseite. Unter geschlossenen Bauten ist das unsichtbar, unter offenen Bauten (Baldachin am
+   Bahnhofplatz Bern: dunkelblaues Glasdach mit Streben am Boden, Perron- und Flugdächer, Markthallen; viele davon sind in den Gebäudedaten nicht als offen markiert)
+   und unter Dachvorsprüngen aber nicht. Karte 512 × 512 Felder zu 1 m um die Kamera: alle Dachdreiecke der Gebäude im Grundriss. Dort zeigt der Boden einen neutralen
+   Belag (Farbe der Fahrbahn im 10-cm-Orthofoto Beromünster, sRGB 147 / 149 / 147; welcher Belag dort liegt, ist nicht belegt). Neu nach 64 m Weg oder wenn eine Region
+   dazukommt oder wegfällt. */
+const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: -1, px: new Uint8Array(512 * 512) };
+DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RedFormat); DACHB.tex.magFilter = DACHB.tex.minFilter = THREE.LinearFilter; DACHB.tex.needsUpdate = true;
+DACHB.uTex = { value: DACHB.tex }; DACHB.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
+function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(), cx = Math.round(px / 32) * 32 - S / 2, cz = Math.round(pz / 32) * 32 - S / 2;
+  let nb = 0; for (const R of regions.values()) if (R.b3) nb++;
+  if (!(Math.abs(cx - DACHB.x0) > 64 || Math.abs(cz - DACHB.z0) > 64 || nb !== DACHB.nb)) return; DACHB.t = now; DACHB.x0 = cx; DACHB.z0 = cz; DACHB.nb = nb;
+  const P = DACHB.px; P.fill(0);
+  for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;
+    for (const C of R.b3.ch) { if (Math.abs(C.x - cx - S / 2) > S / 2 + 400 || Math.abs(C.z - cz - S / 2) > S / 2 + 400) continue; let p = C.off;
+      for (let bi = 0; bi < C.n; bi++) { const p0 = p, nV = U[p + 2], nT = U[p + 3], v0 = p + 12, t0 = v0 + nV * 3, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 + R.x0 - cx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 + R.z0 - cz;
+        p = v0 + nV * 3 + U[p0 + 3] * 3 + U[p0 + 4] * 2 + U[p0 + 5] * 2;
+        if (bx < -200 || bz < -200 || bx > S + 200 || bz > S + 200) continue;
+        for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3,
+            ax = bx + U[a] / 10, az = bz + U[a + 2] / 10, qx = bx + U[b] / 10 - ax, qz = bz + U[b + 2] / 10 - az, rx = bx + U[c] / 10 - ax, rz = bz + U[c + 2] / 10 - az, det = qx * rz - rx * qz;
+          if (Math.abs(det) < .05) continue;   // Wanddreiecke (im Grundriss ohne Fläche)
+          const k0 = Math.max(0, Math.floor(Math.min(ax, ax + qx, ax + rx))), k1 = Math.min(N - 1, Math.ceil(Math.max(ax, ax + qx, ax + rx))), j0 = Math.max(0, Math.floor(Math.min(az, az + qz, az + rz))), j1 = Math.min(N - 1, Math.ceil(Math.max(az, az + qz, az + rz)));
+          for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const ex = k + .5 - ax, ez = j + .5 - az, l1 = (ex * rz - rx * ez) / det, l2 = (qx * ez - ex * qz) / det; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) P[j * N + k] = 255; } } } } }
+  DACHB.tex.needsUpdate = true; DACHB.uRect.value.set(cx, cz, 1 / S); }
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

@@ -1246,6 +1246,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boden unter Dächern: Belag statt Dachfoto (28.12.2026)
+
+- **Befund:** Das Luftbild zeigt unter jedem Dach die Dachoberseite, und das Spiel legte sie als Boden unter das 3D-Dach. Unter geschlossenen Bauten sieht man das nicht. Unter offenen Bauten und unter Dachvorsprüngen schon: Unter dem Baldachin am Bahnhofplatz Bern lag ein dunkelblaues Glasdach mit Streben am Boden, das aus der Spielkamera wie Wasser wirkte. Der Baldachin ist in den Gebäudedaten nicht als offener Bau markiert (Kennung 2, wenige Wandkanten), viele Perron- und Flugdächer auch nicht.
+- **Neu** (`DACHB`, `dachbodenUpd` in `src/c_zone.js`; Bodenshader `withDetail` in `src/a_core.js`, Programmschlüssel `det5`):
+  - Eine Karte von 512 × 512 Feldern zu 1 m um die Kamera. Alle Dachdreiecke der Gebäude kommen im Grundriss hinein, Wanddreiecke haben im Grundriss keine Fläche und fallen weg. Höfe bleiben frei, weil dort kein Dach liegt.
+  - Dort zeigt der Boden einen neutralen Belag in der Farbe der Fahrbahn im 10-cm-Orthofoto Beromünster (sRGB 147 / 149 / 147), mit leichter Fleckung aus der Detailtextur. Welcher Belag unter den Dächern liegt, ist nicht belegt.
+  - Die Karte wird neu berechnet nach 64 m Weg oder wenn eine Region dazukommt oder wegfällt. Eine Berechnung dauert in Bern 16 ms, dort sind 154 301 Felder gedeckt.
+  - Nicht gelöst: Wo das Luftbild hohe Gebäude schräg zeigt, liegt das Dachbild auch neben dem Grundriss (Landesmuseum Zürich). Das bleibt, wie es ist.
+- **Prüfung:** Spielkamera unter dem Baldachin Bahnhof Bern, vorher und nachher: Boden im Mittel sRGB 8 / 12 / 27 (fast schwarzblau) vorher, 69 / 82 / 95 nachher (grauer Belag im Schatten des Dachs). Spielkamera in Beromünster und beim Landesmuseum Zürich: unverändert.
+- **Regression** (TAG dachboden): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,2 (Median 133 ms), 0 Fehler.
+
 ## Livegang 211 (28.12.2026)
 
 - **Stand:** Commit e4894e8 (Fensterglas spiegelt am Tag den Himmel) auf allen vier Zweigen.

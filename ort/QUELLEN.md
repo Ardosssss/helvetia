@@ -1246,6 +1246,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fensterglas spiegelt am Tag den Himmel (28.12.2026)
+
+- **Befund:** Die Fenster der gezeichneten Fassaden und der Foto-Fassaden waren am Tag nur gemaltes Glas mit festem hellem Verlauf. Echtes Glas spiegelt den Himmel, flach gesehen stark, frontal kaum. Nur die Fassadenpläne von Beromünster (`ortGlas`, `src/ort.js`) taten das schon.
+- **Neu** (`fensterMaske` in `src/a_core.js`):
+  - Die Leuchtmasken der Nachtfenster (Livegang 207 und 208) sagen auch, wo Glas ist: gezeichnete Fenster, Schaufenster im Erdgeschoss und das erkannte Glas der Fotos Wohnblock und Büro.
+  - Dort spiegelt das Glas den Himmel in der Spiegelrichtung (Horizont- bis Zenitfarbe der Szene), nach unten den dunkleren Boden (0,32 × Horizont), mit weichem Übergang um den Horizont. Häuser und Bäume gegenüber fehlen im Spiegelbild, darum keine harte Linie.
+  - Anteil nach Fresnel genähert wie bei `ortGlas`: 0,07 + 0,78 × (1 − cos)^4, also frontal 7 %, streifend bis 85 %. Nachts spiegelt das Glas den dunklen Himmel, beleuchtete Fenster werden streifend gesehen entsprechend schwächer.
+- **Prüfung:** Strassenrand Luzern bei der Zentral- und Hochschulbibliothek und Museumstrasse Zürich auf Augenhöhe, vorher und nachher.
+  - Glasfassade eines Bürobaus aus 1 m Abstand (streifend), Mittel sRGB: oben 18 / 33 / 46 vorher, 55 / 74 / 88 nachher; unten 11 / 23 / 33 vorher, 32 / 46 / 56 nachher. Das Glas zeigt oben den Himmel, unten den dunkleren Boden, ohne Kante.
+- **Regression** (TAG glasspiegel): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,2 (Median 133 ms), 0 Fehler.
+
 ## Livegang 210 (28.12.2026)
 
 - **Stand:** Commit 51d5bec (Lichtglocke über Siedlungen bei Nacht, weniger Sterne über Städten) auf allen vier Zweigen.

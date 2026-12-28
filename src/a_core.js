@@ -106,20 +106,25 @@ function withDetail(mat, ru, rv, amp) { const sU = mat.userData.sU = {}; for (co
 const SONNE_DEK = 23.1 * Math.PI / 180, SONNE_PHI = 46.8 * Math.PI / 180, SONNE_DT = -2 + 8.2 / 15 - 4 / 60, _sonneV = new THREE.Vector3();
 /* Beleuchtete Fenster nachts: jedes Fenster der Fassadenbilder kann leuchten; ein Zufallswert je Fenster (Spalte und Geschoss der Kachel, Richtung und Lage der Wand)
    entscheidet zusammen mit dem Anteil nach Uhrzeit, ob es an ist. Anteil genähert: abends rund die Hälfte wie bisher, nach Mitternacht wenige, frühmorgens wieder mehr.
-   Ab rund einem Bildpunkt je Fenster mittelt der Shader zum Anteil (kein Flimmern in der Ferne). */
+   Ab rund einem Bildpunkt je Fenster mittelt der Shader zum Anteil (kein Flimmern in der Ferne). Am Tag spiegelt das Glas (dieselbe Maske) den Himmel. */
 const FENSTER = { value: .5 }, FENSTER_T = [[0, .22], [1, .13], [2, .07], [4, .05], [5, .1], [6, .25], [7, .2], [8, .1], [17, .3], [19, .4], [20, .5], [22, .5], [23, .35], [24, .22]];
 function fensterAnteil(t) { t = ((t % 24) + 24) % 24; for (let i = 1; i < FENSTER_T.length; i++) { const [t1, a1] = FENSTER_T[i]; if (t <= t1) { const [t0, a0] = FENSTER_T[i - 1]; return a0 + (a1 - a0) * (t - t0) / (t1 - t0); } } return FENSTER_T[0][1]; }
-function fensterMaske(sh, raster) { sh.uniforms.fAnteil = FENSTER;
+function fensterMaske(sh, raster) { sh.uniforms.fAnteil = FENSTER; sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor;
   // Zufallswert je Wand: Richtung und Lage der Wandebene (an allen vier Ecken gleich), ohne Interpolation weitergegeben (flat)
   sh.vertexShader = 'flat varying float fSeed;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
     { vec3 fpw = (modelMatrix * vec4(transformed, 1.0)).xyz, fnw = normalize(mat3(modelMatrix) * objectNormal);
       fSeed = mod(dot(floor(fnw.xz * 8.0 + .5), vec2(7.0, 13.0)) + floor(dot(fnw.xz, fpw.xz) / 4.0), 997.0); }`);
-  sh.fragmentShader = 'uniform float fAnteil; flat varying float fSeed;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#ifdef USE_EMISSIVEMAP
-    vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv);
+  sh.fragmentShader = 'uniform float fAnteil; uniform vec3 glTop, glHor; flat varying float fSeed;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `float fGlas = 0.0;
+    #ifdef USE_EMISSIVEMAP
+    vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv); fGlas = clamp(max(emissiveColor.r, emissiveColor.g) * 2.0, 0.0, 1.0);
     { vec2 fq = vEmissiveMapUv * vec2(${raster[0].toFixed(1)}, ${raster[1].toFixed(1)}), fz = floor(fq);
       float fh = fract(sin(dot(fz, vec2(12.9898, 78.233)) + fSeed * 1.618) * 43758.5453), fw = smoothstep(.5, 1.0, max(fwidth(fq.x), fwidth(fq.y)));
       totalEmissiveRadiance *= emissiveColor.rgb * mix(step(fh, fAnteil), fAnteil, fw); }
-    #endif`); }
+    #endif`).replace('#include <opaque_fragment>', `// Glas spiegelt den Himmel, flach gesehen stärker (Fresnel), wie die Fassadenpläne (ortGlas in ort.js); nach unten der dunklere Boden
+    if (fGlas > .01) { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float up = dot(rf, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+      vec3 refl = mix(glHor * .32, mix(glHor, glTop, clamp(up * 1.6, 0.0, 1.0)), smoothstep(-.15, .2, up)); float fr = .07 + .78 * pow(1.0 - clamp(dot(normal, vd), 0.0, 1.0), 4.0);   // weicher Übergang: Häuser und Bäume gegenüber fehlen im Spiegelbild
+      outgoingLight = mix(outgoingLight, refl * .85, fGlas * fr); }
+    #include <opaque_fragment>`); }
 function sonnenStand(t, out) { const Hw = (t + SONNE_DT - 12) * 15 * Math.PI / 180, se = Math.sin(SONNE_PHI) * Math.sin(SONNE_DEK) + Math.cos(SONNE_PHI) * Math.cos(SONNE_DEK) * Math.cos(Hw), ce = Math.sqrt(Math.max(0, 1 - se * se));
   const As = Math.atan2(Math.sin(Hw), Math.cos(Hw) * Math.sin(SONNE_PHI) - Math.tan(SONNE_DEK) * Math.cos(SONNE_PHI));   // Azimut ab Süden, nach Westen positiv
   out.set(-Math.sin(As) * ce, se, Math.cos(As) * ce); return se; }

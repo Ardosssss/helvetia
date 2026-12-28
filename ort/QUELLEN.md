@@ -1246,6 +1246,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Nachtfenster auch auf den Foto-Fassaden Wohnblock und Büro (28.12.2026)
+
+- **Befund:** Die Fassadentypen Wohnblock und Büro zeigen ein Foto (`media/fassaden/wohnblock.webp`, `buero.webp`). Beim Laden des Fotos wurde die Leuchtmaske entfernt, weil die gezeichneten Fenster nicht zum Foto passen. Wohnblöcke und Bürobauten blieben darum nachts ganz dunkel, auch um 21 Uhr.
+- **Neu** (`fotoGlas`, `applyFacadePhoto` in `src/c_zone.js`):
+  - Die Leuchtmaske kommt aus dem Glas im Foto selbst. Glas ist bläulich (Blau ≥ Rot + 18 und Blau ≥ Grün − 25), Verputz, Beton, Storen und weisse Brüstungen nicht.
+  - Eine Fotokachel zeigt 2 Fensterachsen × 2 Geschosse mit gleichen Fenstern. Glas zählt, wo es in mindestens zwei der vier Fensterfelder liegt. Sonst fehlte im Wohnblock-Foto ein Fenster mit dunkler Spiegelung (dort nur 2 % Glas statt 7 bis 11 %).
+  - Glasanteil der Kachel: Wohnblock 7 bis 11 %, Büro 20 % je Fensterfeld. Rahmen und Sprossen bleiben dunkel.
+  - Welche Fenster leuchten, wählt `fensterMaske` wie bei den gezeichneten Fassaden (Raster 2 × 2, Anteil nach Uhrzeit). Leuchtfarben gleich (genähert).
+  - Nur die mitgelieferten Fotos. Eigene hochgeladene Fassadenfotos bleiben ohne Leuchtmaske, die Glaserkennung ist nur an diesen zwei Fotos geprüft. Industrie (Fensterbänder) bleibt nachts dunkel wie bisher.
+- **Prüfung:** Luzern bei der Zentral- und Hochschulbibliothek um 21:00, Nahansicht eines Bürobaus und Übersicht aus 30 m Höhe. Vorher war der Bürobau bis auf das Erdgeschoss schwarz, nachher leuchten rund die Hälfte der Fensterbänder, ganz an oder ganz aus. Am Tag unverändert.
+- **Regression** (TAG fotoglas): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,4 (Median 117 ms), 0 Fehler.
+
 ## Livegang 207 (28.12.2026)
 
 - **Stand:** Commit 6eb5bc9 (Nachtfenster zufällig je Fenster und nach Uhrzeit statt im Schachbrett) auf allen vier Zweigen.

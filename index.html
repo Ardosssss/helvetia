@@ -957,21 +957,32 @@ function zFacade(ty) {                                 // Kachel: 2 Fensterachse
 }
 const zFac = [0, 1, 2, 3, 4, 5, 6, 7].map(zFacade);   // 6 modernes Haus, 7 Scheune (Holz)
 // Jede Fotokachel deckt zwei Fensterachsen und zwei Stockwerke ab.
-function applyFacadePhoto(type, image) {
+function applyFacadePhoto(type, image, glas = false) {
   const material = zFac[type], photo = imgTexture(image);
   photo.wrapS = photo.wrapT = THREE.RepeatWrapping;
   material.map.dispose();
   if (material.emissiveMap) material.emissiveMap.dispose();
   material.map = photo;
-  // Nur die gezeichneten Fenster passen zur ursprünglichen Leuchtmaske.
-  material.emissiveMap = null;
-  material.emissive.setHex(0x000000);
+  // Nur die gezeichneten Fenster passen zur ursprünglichen Leuchtmaske. Mitgelieferte Fotos (glas): Leuchtmaske aus dem Glas im Foto selbst.
+  const em = glas ? fotoGlas(image) : null;
+  material.emissiveMap = em;
+  material.emissive.setHex(em ? 0xffffff : 0x000000);
   material.needsUpdate = true;
 }
+// Leuchtmaske aus einem Fassadenfoto (2 Fensterachsen × 2 Geschosse je Kachel): Glas ist bläulich (Blau ≥ Rot + 18, Blau ≥ Grün − 25), Verputz, Beton,
+// Storen und weisse Brüstungen nicht. Glas zählt, wo es in mindestens zwei der vier gleichen Fensterfelder liegt (ein Fenster mit dunkler Spiegelung
+// fehlt sonst). Welche Fenster nachts leuchten, wählt fensterMaske; Leuchtfarben wie bei den gezeichneten Fassaden (genähert).
+function fotoGlas(image) {
+  const N = 512, h = N / 2, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0, N, N);
+  const P = g.getImageData(0, 0, N, N).data, Z = new Uint8Array(h * h);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = (y * N + x) * 4, r = P[o], gg = P[o + 1], b = P[o + 2]; if (b >= r + 18 && b >= gg - 25) Z[(y % h) * h + x % h]++; }
+  const e = g.createImageData(N, N), D = e.data, F = [[255, 217, 160], [255, 226, 180], [255, 240, 216], [255, 233, 196]];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = (y * N + x) * 4, f = F[(y >= h ? 2 : 0) + (x >= h ? 1 : 0)], an = Z[(y % h) * h + x % h] >= 2; D[o] = an ? f[0] : 0; D[o + 1] = an ? f[1] : 0; D[o + 2] = an ? f[2] : 0; D[o + 3] = 255; }
+  g.putImageData(e, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
 const facadeChanges = [0, 0, 0, 0];
 for (const [type, file] of [[1, 'wohnblock'], [2, 'buero'], [3, 'industrie']]) {
   loadImage('media/fassaden/' + file + '.webp').then(image => {
-    if (!facadeChanges[type]) applyFacadePhoto(type, image);
+    if (!facadeChanges[type]) applyFacadePhoto(type, image, type !== 3);   // Industrie: Fensterbänder bleiben nachts dunkel wie bisher
   }).catch(() => {}); // Die gezeichnete Fassade bleibt bei einem Ladefehler sichtbar.
 }
 const zRoofMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });

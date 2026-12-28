@@ -229,7 +229,7 @@ function updEnv(target) {
   skyU.sunCol.value.setRGB(1, .92 - .42 * dusk, .76 - .56 * dusk).multiplyScalar(sstep(-.10, .04, el));
   if (el > -.05) { _v.set(sd.x, Math.max(sd.y, .14), sd.z).normalize(); sun.color.setRGB(1, lerp(.72, .96, day), lerp(.5, .88, day)); sun.color.g *= 1 - .28 * dusk; sun.color.b *= 1 - .48 * dusk; sun.intensity = .25 + 2.7 * day; } else { const md = HM.mondDir, mh = md ? sstep(-.02, .35, md.y) : 0; if (mh > 0) _v.set(md.x, Math.max(md.y, .14), md.z).normalize(); else _v.set(-.3, .8, .4).normalize(); sun.color.setRGB(.55, .65, 1); sun.intensity = md ? .25 + .5 * HM.mondK * mh : .55; }   // Nachtlicht vom Mond (src/himmel.js): Richtung, nach Phase und Höhe; ohne Mond schwach
   sun.position.copy(target).addScaledVector(_v, 520); sun.target.position.copy(target); sun2.position.copy(_v); sun2.color.copy(sun.color); sun2.intensity = sun.intensity;
-  hemi.intensity = hemi2.intensity = .42 + 1.35 * day; const n = Math.max(1 - day, dusk * .42); for (const m of nightMats) m.emissiveIntensity = n * .95;
+  hemi.intensity = hemi2.intensity = .42 + 1.35 * day; const n = Math.max(1 - day, dusk * .42); for (const m of nightMats) m.emissiveIntensity = n * .95; FENSTER.value = fensterAnteil(state.time);
 }
 
 /* ============================================================ Schleife */

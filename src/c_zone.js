@@ -23,10 +23,10 @@ function zFacade(ty) {                                 // Kachel: 2 Fensterachse
     if (ty === 5) { g.fillStyle = '#3f5a3a'; g.fillRect(wx - 13, wy - 1, 10, wh + 2); g.fillRect(wx + ww + 3, wy - 1, 10, wh + 2); g.fillStyle = '#b3261e'; g.fillRect(wx - 3, wy + wh + 2, ww + 6, 5); }
     if (ty < 2 || ty === 4 || ty === 6) { g.fillStyle = ty === 6 ? '#8d9196' : 'rgba(0,0,0,.2)'; g.fillRect(wx - 4, wy + wh + 2, ww + 8, ty === 6 ? 5 : 4); }
     if (ty === 1 && (k === 1 || k === 2)) { g.fillStyle = '#7b8288'; g.fillRect(wx - 12, wy + wh - 2, ww + 24, 5); g.strokeStyle = '#7b8288'; g.lineWidth = 1.5; for (let q = 0; q <= 6; q++) { g.beginPath(); g.moveTo(wx - 12 + q * (ww + 24) / 6, wy + wh - 24); g.lineTo(wx - 12 + q * (ww + 24) / 6, wy + wh); g.stroke(); } g.beginPath(); g.moveTo(wx - 12, wy + wh - 24); g.lineTo(wx + ww + 12, wy + wh - 24); g.stroke(); }
-    if (ty !== 3 && ty !== 7 && (k === 0 || k === 3 || (ty === 2 && k === 1))) { e.fillStyle = k === 0 ? '#ffd9a0' : '#ffe9c4'; e.fillRect(wx, wy, ww, wh); }
+    if (ty !== 3 && ty !== 7) { e.fillStyle = ['#ffd9a0', '#ffe2b4', '#fff0d8', '#ffe9c4'][k]; e.fillRect(wx, wy, ww, wh); }   // jedes Fenster kann leuchten; welche an sind, wählt fensterMaske (Farben genähert)
   }
   const map = new THREE.CanvasTexture(cm); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = map.wrapT = THREE.RepeatWrapping; const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping;
-  const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true }); nightMats.push(m); return m;
+  const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true }); m.onBeforeCompile = sh => fensterMaske(sh, [2, 2]); m.customProgramCacheKey = () => 'fenster1'; nightMats.push(m); return m;
 }
 const zFac = [0, 1, 2, 3, 4, 5, 6, 7].map(zFacade);   // 6 modernes Haus, 7 Scheune (Holz)
 // Jede Fotokachel deckt zwei Fensterachsen und zwei Stockwerke ab.

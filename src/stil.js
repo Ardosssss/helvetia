@@ -95,7 +95,7 @@ function drawFacade(v0, shut, ground) {
   } else {
     // ---------------------------------------------- Obergeschosse: zwei Achsen (x 0..128, 128..256), zwei Geschosse (y 0..128, 128..256)
     const per = (fn) => { for (const fy of floors) for (const ax of axes) fn(ax, fy, (ax / 128) + (fy / 128) * 2); };
-    const litK = k => (k === 0 || k === 3) ? (k ? '#ffe9c4' : '#ffd9a0') : null;
+    const litK = k => ['#ffd9a0', '#ffe2b4', '#fff0d8', '#ffe9c4'][k];   // jedes Fenster kann leuchten; welche an sind, wählt fensterMaske (Farben genähert)
     if (v === 'putz' || v === 'romand' || v === 'mediterran' || v === 'riegel' || v === 'putz_glatt') {
       plaster(0, H, v === 'mediterran' ? 238 : 242);
       if (v === 'riegel') { const B = BEAM; per((ax, fy) => { R(ax, fy, 8, 128, B); R(ax, fy + 120, 128, 8, B); R(ax, fy, 128, 6, B); P(c => { c.moveTo(ax + 8, fy + 120); c.lineTo(ax + 30, fy + 6); }, B, true, 6); }); R(248, 0, 8, H, B); }
@@ -155,16 +155,16 @@ function drawFacade(v0, shut, ground) {
   const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping; return { map, em };
 }
 // Material, das die Hausfarbe nur auf Wandflächen anwendet (Maske im Alphakanal der Kachel)
-function stilMaterial(map, em) {
+function stilMaterial(map, em, raster = null) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true });
   m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat tMask = 1.0;\n#ifdef USE_MAP\ntMask = smoothstep(.6, .9, sampledDiffuseColor.a); diffuseColor.a = opacity;\n#endif')
-    .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif'); };
-  m.customProgramCacheKey = () => 'stilmask'; nightMats.push(m); return m;
+    .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif'); if (raster) fensterMaske(sh, raster); };
+  m.customProgramCacheKey = () => 'stilmask' + (raster ? 'Fenster' + raster.join('x') : ''); nightMats.push(m); return m;
 }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
-function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em); } _facCache.set(key, m); } return m; }
-function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em); _gfCache.set(key, m); } return m; }
+function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, [2, 2]); } _facCache.set(key, m); } return m; }
+function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1]); _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
 let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();

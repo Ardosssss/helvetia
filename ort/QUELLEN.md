@@ -1246,6 +1246,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Nachtfenster zufällig je Fenster und nach Uhrzeit statt im Schachbrett (28.12.2026)
+
+- **Befund:** Nachts leuchteten bei den gezeichneten Fassaden immer genau zwei von vier Fenstern jeder Kachel (2 Achsen × 2 Geschosse), diagonal versetzt. Über ganze Strassenzüge ergab das ein gleichmässiges Schachbrett. Der Anteil war zu jeder Nachtstunde gleich, um 3 Uhr also so hell wie um 21 Uhr. Schaufenster im Erdgeschoss leuchteten immer alle.
+- **Neu** (`FENSTER`, `fensterAnteil`, `fensterMaske` in `src/a_core.js`; `zFacade` in `src/c_zone.js`; `stilMaterial`, `litK`, `facMatOf`, `gfMatOf` in `src/stil.js`; Aufruf in `updEnv`, `src/e_game.js`):
+  - Jedes Fenster der Fassadenbilder kann leuchten. Die Leuchtfarben der vier Fenster einer Kachel sind warmweiss, leicht verschieden (genähert).
+  - Ob ein Fenster an ist, entscheidet der Shader: ein Zufallswert je Fenster (Spalte und Geschoss in der Kachel, dazu Richtung und Lage der Wandebene) gegen den Anteil zur Uhrzeit.
+  - Der Wandwert wird im Vertex-Shader aus Wandnormale und Abstand der Wandebene gebildet, ist an allen vier Ecken gleich und geht ohne Interpolation (`flat`) zum Pixel. Ein erster Versuch mit der Hausfarbe als Zufallswert ergab Pixelrauschen in den Fenstern, weil manche Gebäude die Farbe je Ecke ändern.
+  - Anteil beleuchteter Fenster (genähert): 17 Uhr 30 %, 19 Uhr 40 %, 20 bis 22 Uhr 50 % (wie bisher), 23 Uhr 35 %, Mitternacht 22 %, 1 Uhr 13 %, 2 Uhr 7 %, 4 Uhr 5 %, 5 Uhr 10 %, 6 Uhr 25 %, 7 Uhr 20 %; dazwischen linear.
+  - Ab etwa einem Bildpunkt je Fenster nimmt der Shader statt an/aus den Anteil als Helligkeit, damit ferne Fassaden nicht flimmern.
+  - Erdgeschosse der Stil-Fassaden (ein Geschoss je Kachel) gleich, mit Raster 2 × 1.
+  - Unverändert: die Fassadenpläne von Beromünster (Atlas ohne Fensterraster, eigener Programmschlüssel), Fotofassaden ohne Leuchtmaske und die Leuchtflächen von Bahnhöfen, Möbeln und Pilotbauten.
+- **Prüfung:** Luzern bei der Zentral- und Hochschulbibliothek aus 30 m Höhe um 21:00, 23:30 und 3:00, dazu eine Nahansicht eines Erdgeschosses, vorher und nachher.
+  - Vorher Schachbrett, nachher zufällig verteilte, ganz leuchtende oder ganz dunkle Fenster und Schaufenster.
+  - Helle Bildpunkte auf den Fassaden (Bildausschnitt gleich): vorher zu jeder Stunde 5,1 %; nachher 21:00 4,4 %, 23:30 2,3 %, 3:00 0,3 %.
+- **Regression** (TAG nachtfenster): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,3 (Median 117 ms), 0 Fehler.
+
 ## Livegang 206 (28.12.2026)
 
 - **Stand:** Commit 37804ed (Seefarbe aus dem Luftbild; Wegkreuz und Bildstock brechen die Kleinobjekte nicht mehr ab) auf allen vier Zweigen.

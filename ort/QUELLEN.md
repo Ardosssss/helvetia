@@ -33,6 +33,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Bäche, Flüsse, Gräben (Lage, Breite) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `waterway=*` ohne Eindolungen | Auszug vom 21.11.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Bäume ohne Messung in swissSURFACE3D (Lage, Höhe, Nadel/Laub, Krone) | OpenStreetMap, lokaler Auszug `data/ch.osm.pbf`, `natural=tree` (Knoten), abgeglichen mit den Bäumen aus `r/*.trz` (`pipeline/baeume_osm.py`, Ergebnis `baeume/`) | Auszug vom 21.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Grenzseen und Wasser im Grenzgebiet (Umriss) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen, nicht im Repo), Wasserflächen, die im Schweizer Auszug keine Fläche ergeben (`pipeline/grenzseen.py`, Ergebnis `wasser/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Gebäude jenseits der Grenze (Umriss, Höhe, Art) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen), Gebäude, die im Schweizer Auszug fehlen (`pipeline/grenzbauten.py`, Ergebnis `grenzbauten/`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1247,6 +1248,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Gebäude jenseits der Grenze (28.12.2026)
+
+- **Befund:** Konstanz (85 000 Einwohner) war im Spiel eine leere Fläche mit dem Luftbild, ebenso Weil am Rhein. Der Schweizer OSM-Auszug endet an der Grenze, die Spielregionen reichen aber darüber hinaus.
+- **Neu:**
+  - `pipeline/grenzbauten.py` nimmt aus dem Auszug mit Randzone (planet.osm.ch) alle Gebäudeumrisse, die im Schweizer Auszug fehlen (2 835 007 Gebäude im Schweizer Auszug). Ergebnis: 578 452 Gebäude in 286 Spielregionen, 46,8 MB in `grenzbauten/`, ausgeliefert komprimiert. Die grösste Region (Lörrach/Weil) hat 1,7 MB, komprimiert rund 0,4 MB.
+  - Die Kodierung ist dieselbe wie bei den Gebäuden in den Regionsdaten (`regions.py`). Höhe aus `height` oder `building:levels`, sonst nach Art und Grösse (genähert). Ohne Gebäudeteile und ohne gemessene Dachfarbe, das Spiel nimmt seine Dachpalette.
+  - Das Spiel hängt sie beim Bau der Region an die Gebäude an (`buildRegion` in `src/c_zone.js`). Fassaden, Dächer, Nachtfenster und Siedlungskarte gelten wie für die anderen OSM-Gebäude.
+  - Strassen jenseits der Grenze fehlen weiterhin (nur im Luftbild).
+- **Prüfung** (Spielkamera, vorher und nachher):
+  - Konstanz: Die Figur steht in einer Gasse zwischen Häusern statt auf einer leeren Fläche.
+  - Von oben: Konstanz ist eine ganze Stadt mit roten Dächern am Rhein und am Bodensee und schliesst ohne Doppel an Kreuzlingen an.
+  - Weil am Rhein: Hallen am Horizont.
+  - 0 Seitenfehler.
+- **Regression** (TAG grenzbau): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,6 (Median 133 ms), 0 Fehler.
 
 ## Livegang 221 (28.12.2026)
 

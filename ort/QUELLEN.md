@@ -1247,6 +1247,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 216 (28.12.2026)
+
+- **Stand:** Commit ff3044a (Bäume aus OSM ergänzen, wo swissSURFACE3D keinen Baum erkannt hat) auf allen vier Zweigen, `baeume/index.json` und die Regionsdateien werden ausgeliefert.
+- **Prüfung auf der Live-Seite:** Spielkamera an der Bahnhofstrasse Zürich: Die Lindenallee steht auf beiden Seiten wie getestet, 21 OSM-Bäume im Umkreis von 60 m. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Bäume aus OSM, wo swissSURFACE3D keinen Baum erkannt hat (28.12.2026)
 
 - **Befund:** An der Bahnhofstrasse in Zürich lag neben der Figur ein fleckiger grau-violetter Streifen am Boden. Das Luftbild ist im Frühling ohne Laub aufgenommen, die kahlen Linden der Allee liegen als Astflecken am Boden. Aus swissSURFACE3D erkannt (`r/*.trz`) sind dort 3 Bäume im Umkreis von 60 m, in OSM stehen 25 Alleebäume (`denotation=avenue`). In der ganzen Zürcher Region 2_-8 sind 7802 Bäume erkannt, und von 14 026 OSM-Bäumen liegen 10 068 mehr als 15 m vom nächsten erkannten Baum.

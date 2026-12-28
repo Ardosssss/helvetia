@@ -1251,6 +1251,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 226 (28.12.2026)
+
+- **Stand:** Commit 9e8514d (Mauern, Stromleitungen und Sportanlagen jenseits der Grenze) auf allen vier Zweigen. Die Live-Seite liefert `leitung/-1_-12.json` mit 12 252 Bytes aus, wie im Repo.
+- **Prüfung auf der Live-Seite:** Von oben bei Laufenburg läuft die 110-kV-Leitung mit Gittermasten und Seilen jenseits der Grenze weiter, wie getestet. 0 Seitenfehler. Ein HTTP-404 kam von `leitung/-2_-12.json`: Diese Region liegt ausserhalb der Spielregionen und hatte nie eine Datei. `leitung.js` behandelt das als «keine Leitungen».
+
 ## Mauern, Stromleitungen und Sportanlagen jenseits der Grenze (28.12.2026)
 
 - **Befund:** Wie Gleise, Bäume und Möbel (Livegang 224, 225) endeten auch Mauern, Zäune, Hecken, Leitplanken, Stromleitungen, Seilbahnen, Sportplätze, Schwimmbecken, Stege, Parkfelder und Friedhöfe an der Landesgrenze. Die drei Pipelines lasen fest den Schweizer Auszug. Eine 110-kV-Leitung bei Laufenburg brach an der Grenze ab.

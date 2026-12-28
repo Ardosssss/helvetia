@@ -1253,6 +1253,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Reben mit Stämmen, Pfählen und Blättern, dem Hang folgend (28.12.2026)
+
+- **Befund:** Die Rebzeilen (seit den Rebbergen aus OSM) sahen aus wie Hecken. Das Laub reichte bis auf den Boden, und jedes 4-m-Stück lag waagrecht, was an Hängen Treppen ergab. Die Zeilenenden waren auf 4 m gerundet, darum hatten Wege und Parzellenränder Zacken. Die vier Grüntöne wechselten je Stück und gaben ein Schachbrett.
+- **Neu** (`src/reben.js`):
+  - Die Stücke sind ins Gelände geschert: Jede Zeile läuft ohne Stufen, Stämme und Pfähle bleiben senkrecht. Die Zeilen enden genau am Rand der Fläche bzw. 0,6 m neben der Strasse.
+  - Aufbau wie ein Drahtrahmen (Masse genähert): Stamm alle 1 m, Laubwand von 0,65 bis rund 1,95 m mit einzelnen Trieben, Pfahl alle 4 m, schräger Endpfahl an den Zeilenenden.
+  - Laub als gezeichnetes Blattbild mit Kontur (1500 gelappte Blätter, eigene Zeichnung). Der Farbton schwankt weich über die Fläche statt je Stück.
+  - Die Richtung ist hangabwärts, neu gemittelt über die ganze Fläche statt nur in ihrer Mitte.
+  - Blattkontur, Stämme, Pfähle und Schatten nur bis 70 m (Handy 20 m, ohne Schatten). Dahinter eine geschlossene Laubwand mit gleich vielen Dreiecken wie bisher.
+- **Prüfung** (Bilder aus dem Spiel): Lavaux, Sion, Hagnau aus Augenhöhe und schräg von oben. Dreiecke im Bild: Hagnau 233 000 → rund 480 000, Sion 420 000 → 630 000, Zeichenaufrufe etwa gleich. Handy (simuliert) in Hagnau: 111 000 → 114 000 Dreiecke, Bildzeit 99 → 101 ms. 0 Seitenfehler.
+- **Regression** (TAG rebstock): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 767 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,7 (Median 133 ms), 0 Fehler.
+
 ## Livegang 228 (28.12.2026)
 
 - **Stand:** Commit 614c53c (Schiffslinien über die Grenze, wehende Landesfahnen, Comersee) auf allen vier Zweigen.

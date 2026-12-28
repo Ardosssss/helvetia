@@ -1247,6 +1247,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 218 (28.12.2026)
+
+- **Stand:** Commit a7a3405 (Fast Weisses am Boden im Ort dämpfen) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Spielkamera am Bahnhofplatz Chur: Der Schirmfleck ist hellgrau wie getestet, Median sRGB 175 / 176 / 180. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Fast Weisses am Boden im Ort dämpfen (28.12.2026)
 
 - **Befund:** Am Bahnhofplatz Chur lag neben der Gartenwirtschaft ein grosser weisser Fleck am Boden. Es sind die Sonnenschirme der Gartenwirtschaft, flach im Luftbild abgebildet (linear 0,72, sRGB 222 / 220 / 226). Die Schirme stehen im Spiel schon als 3D-Schirme (Livegang Gartenwirtschaften). Der Platzbelag daneben hat linear 0,39 (sRGB 165 / 167 / 172).

@@ -6,6 +6,8 @@ Netz: kantige Teile ohne Remesh (Röhren, Ringe, Scheiben, Quader, Ellipsoide) m
 """
 import bpy, bmesh, math
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
 from glb_klein import verkleinern
 
 
@@ -181,6 +183,51 @@ def remesh(o, ziel, marke, schutz=.85):
     dg = bpy.context.evaluated_depsgraph_get(); out = bpy.data.meshes.new_from_object(t.evaluated_get(dg)); bpy.data.objects.remove(t); bpy.data.meshes.remove(me); return out
 
 
+def schneiden(bm, marke, soll=None, runden=6, sparen=0, merk=None, dreh=16):
+    """Netz an Bereichsgrenzen schneiden: Kanten, deren Enden in verschiedenen Bereichen liegen, bekommen eine Ecke genau auf der Grenze, die Flächen werden dort geteilt (glatte Bögen statt Zacken).
+    marke(Spielpunkt) -> Bereich; soll(Spielpunkt) -> gewünschte Kantenlänge (feinere Ecken vor dem Schneiden, None: nicht verfeinern); sparen: danach ebene Flächen zusammenfassen. Der Bereich steht danach je Fläche in der Ebene «reg» (Rückgabe)."""
+    if soll:
+        for _ in range(runden):
+            ks = [e for e in bm.edges if e.calc_length() > 1.5 * soll(S((e.verts[0].co + e.verts[1].co) / 2))]
+            if not ks: break
+            bmesh.ops.subdivide_edges(bm, edges=ks, cuts=1); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    bei = lambda q: marke(Vector(S(q))); lab = {v: {bei(v.co)} for v in bm.verts}                                                         # Bereich je Ecke, auf einer Grenze die beiden Bereiche
+    for lauf in range(4):                                                                                                              # mehrere Läufe: Kanten können über mehr als eine Grenze gehen (schmale Streifen, Dreiecksecken)
+        neu = set()
+        for e in list(bm.edges):
+            a, b = e.verts; l = e.calc_length()
+            if l < .02: continue
+            T = (.03, .25, .5, .75, .97); Q = [bei(a.co.lerp(b.co, u)) for u in T]; i = next((i for i in range(4) if Q[i] != Q[i + 1]), None)
+            if i is None:
+                if lauf or (Q[0] in lab[a] and Q[0] in lab[b]): continue
+                i = 0 if Q[0] not in lab[a] else 3; T = (0., .25, .5, .75, 1.); Q[0], Q[4] = bei(a.co), bei(b.co)
+                if Q[i] == Q[i + 1]: continue
+            u, w, la, lb = T[i], T[i + 1], Q[i], Q[i + 1]
+            for _ in range(14):
+                m = (u + w) / 2; q = bei(a.co.lerp(b.co, m))
+                if q == la: u = m
+                else: w, lb = m, q
+            m = (u + w) / 2; nah = a if m * l < .004 else b if (1 - m) * l < .004 else None
+            if nah is not None: lab[nah] |= {la, lb}; continue                                                                            # Grenze liegt praktisch auf der Ecke
+            _, v = bmesh.utils.edge_split(e, a, m); lab[v] = {la, lb}; neu.add(v)
+        if not neu: break
+        bmesh.ops.connect_verts(bm, verts=[v for v in bm.verts if v in neu or (len(lab[v]) > 1)], check_degenerate=True)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    reg = bm.faces.layers.int.new('reg')
+    for f in bm.faces:
+        g = set.intersection(*(lab[v] for v in f.verts)); f[reg] = next(iter(g)) if len(g) == 1 else bei(f.calc_center_median())
+    if sparen:                                                                                                                         # fast ebene Nachbarflächen desselben Bereichs wieder zusammenfassen (sparen: Winkel in Grad)
+        for f in bm.faces: f.material_index = f[reg]
+        bmesh.ops.dissolve_degenerate(bm, dist=.002, edges=bm.edges[:])
+        ks, vs = bm.edges, bm.verts
+        if merk:                                                                                                                       # wo die glatte Normale dreht (Rundungen), Flächen behalten: sonst Flecken im Glanz
+            N = {v: glatt_an(merk, v.co) for v in bm.verts}; ks = [e for e in bm.edges if N[e.verts[0]].angle(N[e.verts[1]], 0) < math.radians(dreh)]; q = set(ks); vs = [v for v in bm.verts if all(e in q for e in v.link_edges)]
+        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(sparen), use_dissolve_boundaries=False, verts=vs, edges=ks, delimit={'MATERIAL'}); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+        for f in bm.faces: f[reg] = f.material_index; f.material_index = 0
+    return reg
+
+
 def rahmen(P, F):
     """Kopfrahmen aus Genick P und Blickrichtung F (zum Maul): Ursprung, seitlich, oben, vorn."""
     P = Vector(P); F = Vector(F).normalized(); X = Vector((1, 0, 0)); U = F.cross(X).normalized()
@@ -223,6 +270,29 @@ def bereiche_setzen(me, marke, zusatz):
         col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
         for li in p.loop_indices: ca.data[li].color = col
     me.color_attributes.active_color = ca
+
+
+def glatt_merken(bm):
+    """Glatte Normalen des ungeschnittenen Netzes als Suchbaum festhalten (vor schneiden aufrufen)."""
+    k = bm.copy(); bmesh.ops.triangulate(k, faces=k.faces[:]); k.normal_update(); k.verts.index_update(); k.faces.index_update()
+    r = (BVHTree.FromBMesh(k), [[v.index for v in f.verts] for f in sorted(k.faces, key=lambda f: f.index)], [v.co.copy() for v in k.verts], [v.normal.copy() for v in k.verts]); k.free(); return r
+
+
+def glatt_an(merk, p):
+    """glatte Normale des ungeschnittenen Netzes am nächsten Punkt"""
+    baum, F, V, N = merk; o, _, fi, _ = baum.find_nearest(p); a, b, c = F[fi]; return barycentric_transform(o, V[a], V[b], V[c], N[a], N[b], N[c]).normalized()
+
+
+def glatt_setzen(me, merk, nur):
+    """Normalen der Flächen nur[i] aus dem ungeschnittenen Netz übernehmen: schmale Dreiecke an den Schnittkanten geben sonst helle Striche."""
+    q = {}; aus = [Vector(n.vector) for n in me.corner_normals]
+    for p in me.polygons:
+        if not nur[p.index]: continue
+        for li in p.loop_indices:
+            vi = me.loops[li].vertex_index
+            if vi not in q: q[vi] = glatt_an(merk, me.vertices[vi].co)
+            aus[li] = q[vi]
+    me.normals_split_custom_set(aus)
 
 
 def statisch_exportieren(ziel, namen):

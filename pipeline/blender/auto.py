@@ -2,7 +2,7 @@
 
 Die Karosserie ist ein Loft aus Querschnitten entlang der Wagenlänge, ohne Voxel-Remesh, damit Flächen und Kanten sauber bleiben:
   Unterbau mit gerundeten Kanten und Ecken, Schulterlinie, eingezogenes Fensterband (Tumblehome), Windschutz- und Heckscheibe, Dach.
-  Räder als Reifen (Ring) mit Felge, Aussenspiegel. Masse wie die bisherigen Autos in src/d_ent.js (vehGeo), damit Lampen, Schatten und Räder passen.
+  Räder als Reifen (Ring) mit Felge (fein: Horn, fünf Doppelspeichen, Nabe), Aussenspiegel, in der feinen Stufe Türfugen und Griffe. Masse wie die bisherigen Autos in src/d_ent.js (vehGeo), damit Lampen, Schatten und Räder passen.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie: 0 Lack, 1 Glas, 2 dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule),
   3 Reifen, 4 Felge, 5 Scheinwerfer, 6 Rücklicht, 7 Kennzeichen, 8 Zierstreifen bzw. Band am Bus (Lack, wenn das Auto keinen hat).
 Dazu Lieferwagen (van), Bus (bus: 9 Sockel, 10 Dach), Lastwagen (truck: 10 Kofferaufbau weiss, 8 Zierstreifen) und Traktor (tractor), die beiden letzten aus mehreren Lofts. Netze: sedan, suv, sport, van, bus, truck, tractor in auto.glb (Desktop) und dieselben mit _grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
@@ -12,7 +12,7 @@ import bpy, bmesh, math, os, sys
 from mathutils import Vector
 
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
-from bau import B, Bau, statisch_exportieren                                                     # gemeinsame Bauwerkzeuge (bau.py)
+from bau import B, Bau, glatt_merken, glatt_setzen, schneiden, statisch_exportieren                                                     # gemeinsame Bauwerkzeuge (bau.py)
 
 ZIEL = os.path.join(HIER, '..', '..', 'modelle', 'auto.glb')
 LACK, GLAS, DUNKEL, REIFEN, FELGE, LICHTV, LICHTH, SCHILD, STREIFEN, SOCKEL, DACH = range(11)
@@ -48,8 +48,8 @@ def breite(A, z):
 
 
 def querschnitt(A, z):
-    yb, yg, yr, w = A['yb'], tab(A['yg'], z), tab(A['yr'], z), breite(A, z); wg = w * A['tg']; dach = yr - yg > .08
-    yrr = yr if dach else yg + .015
+    yb, yg, yr, w = A['yb'], tab(A['yg'], z), tab(A['yr'], z), breite(A, z); wg = w * A['tg']
+    yrr = max(yr, yg + .015)                                                                                                            # stetig, sonst zackt der untere Scheibenrand
     seite = [(w, yb + (yg - yb) * f) for f in (.387, .489, .606, .803)] if A.get('bus') else [(w + .005, (yb + yg) / 2)]   # Bus: Punkte an Sockelkante und Band
     rechts = [(0, yb), (w * .55, yb - .005), (w - .07, yb + .005), (w, yb + .08)] + seite + [(w, yg - .07), (w - .035, yg - .01), (wg + .04, yg + .01),
               (wg + (wg * .02), yg + .25 * (yrr - yg)), (wg - .02, yg + .7 * (yrr - yg)), (wg - .07, yrr - .02), (wg * .55, yrr), (0, yrr + .005)]
@@ -65,6 +65,8 @@ def karosserie(A, stationen):
     bm = bmesh.new(); z0, z1 = A['z']
     if A.get('bus'): Z = [z0 + (z1 - z0) * i / (stationen - 1) for i in range(stationen)]                                                # Bus gleichmässig (Fenstersäulen)
     else: Z = [z0 + (z1 - z0) * (.5 - .5 * math.cos(math.pi * i / (stationen - 1))) for i in range(stationen)]                          # dichter an den Enden
+    if not A.get('bus'):                                                                                                                  # Querschnitte genau an den Knicken der Seitenansicht (Scheibenränder)
+        K = sorted({z for T in ('yg', 'yr') for z, _ in A[T]}); Z = sorted(K + [z for z in Z if min(abs(z - k) for k in K) > (.035 if stationen > 20 else .09)])
     pr = [ring(A, z) for z in Z]
     def kappe(R, dz):                                                                                                                     # Stirnfläche aus schrumpfenden Ringen statt eines Fächers
         cx = sum(p[0] for p in R) / len(R); cy = sum(p[1] for p in R) / len(R); return [[(cx + (x - cx) * f, cy + (y - cy) * f, z + dz * (1 - f)) for (x, y, z) in R] for f in A.get('kappen', (.86, .72, .58, .44, .3, .16))]
@@ -84,21 +86,39 @@ def bereich_karosserie(A, p, streifen):
     if y < A['yb'] + .09: return DUNKEL                                                                                                 # Schweller, Stossfänger unten
     r, _, rx, zf, zh = A['rad']
     for zr in (zf, zh):
-        if ax > w - .12 and math.hypot(z - zr, y - r) < r + .08: return DUNKEL                                                           # Radkasten
-    if z > z1 - .1:
-        if abs(y - A['lv']) < .045 and .5 < ax < w - .07: return LICHTV                                                              # zwei Scheinwerfer
-        if ax < .26 and abs(y - (A['yb'] + .16)) < .06: return SCHILD
-        if ax < .38 and A['yb'] + .09 < y < A['lv'] + .02: return DUNKEL                                                                 # Kühlergrill
-    if z < z0 + .1:
-        if abs(y - A['lh']) < .06 and ax > .38: return LICHTH
-        if ax < .26 and abs(y - (A['yb'] + .2)) < .06: return SCHILD
-    if yr - yg > .08 and y > yg + .035:
-        if y > yr - .045: return STREIFEN if streifen and ax < .23 else LACK                                                            # Dach
+        if ax > w - .2 and math.hypot(z - zr, y - r) < r + .055: return DUNKEL                                                           # Radkasten
+    if z > z1 - .22:
+        if abs(y - A['lv'] - .07 * (ax - .6)) < .052 and ax > .47: return LICHTV                                                     # zwei Scheinwerfer, um die Ecke gezogen
+        if z > z1 - .12:
+            if ax < .26 and abs(y - (A['yb'] + .17)) < .055: return SCHILD
+            if ax < .43 - .35 * abs(y - A['lv'] + .06) and A['yb'] + (.25 if A['lv'] - A['yb'] > .35 else .13) < y < A['lv'] + .03: return DUNKEL                                 # Kühlergrill
+    if z < z0 + .2:
+        if abs(y - A['lh']) < .062 and ax > .44: return LICHTH
+        if z < z0 + .1 and ax < .26 and abs(y - (A['yb'] + .2)) < .055: return SCHILD
+    steil = abs(tab(A['yr'], z + .04) - tab(A['yr'], z - .04)) / .08; wg = w * A['tg']
+    if yr - yg > .095 and y > yr - .06 and steil > .3 and ax < wg - .1 - .05 * (yr - yg) and not (A.get('glas_ab') is not None and z < A['glas_ab']): return GLAS      # Front- und Heckscheibe (unterer Rand gerade quer)
+    if yr - yg > .095 and y > yg + .03:                                                                                                  # gleiche Schwelle wie oben: kein schmaler Zwischenstreifen, den Kanten überspringen
+        if y > yr - .06: return STREIFEN if streifen and ax < .23 and steil <= .3 else LACK                                              # Dach, Rand der Scheiben
         if A.get('glas_ab') is not None and z < A['glas_ab']: return LACK                                                              # Kastenaufbau ohne Fenster
         if A['bs'] is not None and abs(z - A['bs']) < .05 and ax > .3: return DUNKEL                                                     # B-Säule
+        if y > yr - .085 and steil > .3: return LACK                                                                                    # A- und C-Säule neben den Scheiben
         return GLAS
     if streifen and ax < .23 and y > yg - .02: return STREIFEN                                                                           # Streifen über Haube und Heck
     return LACK
+
+
+def feinheit(A, grob):
+    """Kantenlänge vor dem Schneiden: fein an Front, Heck, Radkästen und Scheibenrändern."""
+    z0, z1 = A['z']; r, _, _, zf, zh = A['rad']; f = 1.9 if grob else 1.0
+    def soll(p):
+        x, y, z = p; ax = abs(x)
+        if A.get('bus'):
+            if ax > A['w'] - .2 and min(abs(math.hypot(z - zr, y - r) - r - .075) for zr in (zf, zh)) < .08: return .1 * f                # runde Radkästen
+            return .11 * f if (z > z1 - .15 or z < z0 + .15) else .3 * f
+        if z > z1 - .22 or z < z0 + .22: return .055 * f if y < max(A['lv'], A['lh']) + .15 else .16 * f
+        if ax > A['w'] - .2 and min(abs(math.hypot(z - zr, y - r) - r - .055) for zr in (zf, zh)) < .05: return .075 * f
+        return .2 * f
+    return soll
 
 
 def bereich_bus(A, p):
@@ -106,7 +126,7 @@ def bereich_bus(A, p):
     x, y, z = p; z0, z1 = A['z']; yg, yr, w = tab(A['yg'], z), tab(A['yr'], z), breite(A, z); ax = abs(x); r, _, rx, zf, zh = A['rad']
     if y < A['yb'] + .12: return DUNKEL
     for zr in (zf, zh):
-        if ax > w - .15 and math.hypot(z - zr, y - r) < r + .1: return DUNKEL
+        if ax > w - .15 and math.hypot(z - zr, y - r) < r + .075: return DUNKEL
     if z > z1 - .12:                                                                                                                      # Front
         if y > yr - .3: return DUNKEL                                                                                                     # Zielanzeige
         if abs(y - A['lv']) < .06 and .55 < ax < w - .08: return LICHTV
@@ -124,6 +144,50 @@ def bereich_bus(A, p):
     return SOCKEL if y < 1.0 else LACK
 
 
+def felge(bm, xo, sx, r, zr, R0, seg, speichen=5):
+    """Leichtmetallfelge der feinen Stufe: Horn, fünf Doppelspeichen und Nabe vor einer dunklen, zurückversetzten Scheibe."""
+    teile = []; P = lambda rho, a, dx: B(xo - sx * dx, r + rho * math.cos(a), zr + rho * math.sin(a))
+    def flaeche(pts, m, nach=None):
+        vs = [bm.verts.new(p) for p in pts]; f = bm.faces.new(vs); f.normal_update(); n = nach if nach is not None else Vector((sx, 0, 0))
+        if f.normal.dot(n) < 0: f.normal_flip()
+        teile.append((f, m))
+    A_ = [2 * math.pi * i / seg for i in range(seg + 1)]; Ri = R0 * .9
+    for a, b in zip(A_, A_[1:]):
+        flaeche([P(R0, a, .002), P(R0, b, .002), P(Ri, b, .006), P(Ri, a, .006)], FELGE)                                                 # Horn
+        m = (a + b) / 2; flaeche([P(Ri, a, .006), P(Ri, b, .006), P(Ri, b, .075), P(Ri, a, .075)], FELGE, -(P(1, m, 0) - P(0, m, 0)))         # Felgenbett
+        flaeche([P(0, 0, .075), P(Ri, a, .075), P(Ri, b, .075)], DUNKEL)
+        flaeche([P(0, 0, .004), P(R0 * .2, a, .010), P(R0 * .2, b, .010)], FELGE)                                                      # Nabe
+    for k in range(speichen):
+        for d in (-.17, .17):                                                                                                         # Doppelspeiche
+            w = 2 * math.pi * k / speichen + math.pi / 2; q = lambda rho, s, dx: P(math.hypot(rho, s), w + d * (1.0 - .35 * (1 - rho / Ri)) + math.atan2(s, rho), dx); a0, a1, h0, h1 = R0 * .15, Ri * 1.01, R0 * .055, R0 * .05
+            flaeche([q(a0, -h0, .012), q(a1, -h1, .012), q(a1, h1, .012), q(a0, h0, .012)], FELGE)
+            for s in (-1, 1): flaeche([q(a0, s * h0, .012), q(a1, s * h1, .012), q(a1, s * h1, .06), q(a0, s * h0, .06)], FELGE, q(R0 * .5, s * h0 * 2, 0) - q(R0 * .5, 0, 0))
+    return teile
+
+
+# Türfugen (z) und Griffe (z) der feinen Stufe
+TUEREN = {'sedan': ((.93, -.18, -1.0), (.0, -.86)), 'suv': ((1.02, -.5 + .4, -1.12), (.08, -.95)), 'sport': ((.82, -.6), (-.42,)), 'van': ((1.62, .62, -.75), (.78, .46))}
+
+
+def fugen(bm, art, A):
+    teile = []; zs, gr = TUEREN[art]; br = .006
+    for sx in (-1, 1):
+        for z in zs:
+            Ra, Rb = querschnitt(A, z - br), querschnitt(A, z + br); n = len(Ra); schraeg = abs(tab(A['yr'], z + .04) - tab(A['yr'], z - .04)) > .024; bis = n - 2 if tab(A['yr'], z) - tab(A['yg'], z) > .2 and not schraeg else 7
+            for k in range(3, bis):
+                q = [(Ra[k], z - br), (Rb[k], z + br), (Rb[k + 1], z + br), (Ra[k + 1], z - br)]; f = bm.faces.new([bm.verts.new(B(sx * (p[0] + .0025), p[1] + (.002 if k >= 5 else 0), zz)) for p, zz in q]); f.normal_update()
+                if f.normal.dot(Vector((sx, 0, .1))) < 0: f.normal_flip()
+                teile.append((f, DUNKEL))
+        for z in gr:                                                                                                                   # Griff: flacher Bügel
+            y = tab(A['yg'], z) - .14; x = breite(A, z); a = [(x + .001, y - .014, z - .085), (x + .001, y - .014, z + .085), (x + .001, y + .014, z + .085), (x + .001, y + .014, z - .085)]; b = [(x + .024, y - .009, z - .07), (x + .024, y - .009, z + .07), (x + .024, y + .009, z + .07), (x + .024, y + .009, z - .07)]
+            V0 = [bm.verts.new(B(sx * p[0], p[1], p[2])) for p in a]; V1 = [bm.verts.new(B(sx * p[0], p[1], p[2])) for p in b]
+            for vs in [V1] + [[V0[i], V0[(i + 1) % 4], V1[(i + 1) % 4], V1[i]] for i in range(4)]:
+                f = bm.faces.new(vs); f.normal_update(); c = f.calc_center_median() - Vector(B(sx * (x - .02), y, z))
+                if f.normal.dot(c) < 0: f.normal_flip()
+                teile.append((f, LACK))
+    return teile
+
+
 def rad(bm, A, sx, zr, seg, marken):
     r, wbr, rx, _, _ = A['rad']; x = sx * rx; t = r * .32; rm = r - t / 2; teile = []
     ringe = []
@@ -136,6 +200,7 @@ def rad(bm, A, sx, zr, seg, marken):
     for i in range(seg):
         for k in range(6):
             f = bm.faces.new((ringe[i][k], ringe[(i + 1) % seg][k], ringe[(i + 1) % seg][(k + 1) % 6], ringe[i][(k + 1) % 6])); teile.append((f, REIFEN))
+    if seg >= 12: return teile + felge(bm, x + sx * (wbr / 2 - .02), sx, r, zr, r - t, seg)
     xo = x + sx * (wbr / 2 - .02); c = bm.verts.new(B(xo + sx * .01, r, zr)); rv = [bm.verts.new(B(xo, r + (r - t) * math.cos(2 * math.pi * i / seg), zr + (r - t) * math.sin(2 * math.pi * i / seg))) for i in range(seg)]
     for i in range(seg):
         f = bm.faces.new((rv[i], rv[(i + 1) % seg], c) if sx > 0 else (rv[(i + 1) % seg], rv[i], c)); teile.append((f, FELGE))                  # Felge nach aussen
@@ -143,23 +208,25 @@ def rad(bm, A, sx, zr, seg, marken):
 
 
 def auto(name, art, stationen, seg):
-    A = ART[art]; bm = karosserie(A, stationen); nk = len(bm.faces); teile = []
+    A = ART[art]; bm = karosserie(A, stationen); bm.normal_update(); glatt = glatt_merken(bm); reg = schneiden(bm, lambda p: bereich_karosserie(A, tuple(p), A['streifen']), feinheit(A, seg < 12), sparen=2.0 if seg >= 12 else 5.0, merk=glatt, dreh=40 if A.get('bus') else 24 if seg >= 12 else 60); teile = []; kf = bm.faces.layers.int.new('kf')
+    for f in bm.faces: f[kf] = 1
     for sx in (-1, 1):
         for zr in A['rad'][3:]: teile += rad(bm, A, sx, zr, seg, None)
+    if seg >= 12 and art in TUEREN: teile += fugen(bm, art, A)
     for sx in (-1, 1):                                                                                                                    # Aussenspiegel an der Fensterbasis vorn
         zsp = A['sp']; ysp = tab(A['yg'], zsp) + .08; xsp = sx * (breite(A, zsp) + .06)
-        T = Bau(); T.ellipsoid((xsp, ysp, zsp), (.07, .055, .1), LACK, n=8); m2 = bpy.data.meshes.new('t'); T.bm.to_mesh(m2); T.bm.free(); n0 = len(bm.faces); bm.from_mesh(m2); bpy.data.meshes.remove(m2)
-        bm.faces.ensure_lookup_table(); teile += [(f, LACK) for f in bm.faces[n0:]]
-    bm.faces.index_update(); bm.faces.ensure_lookup_table(); marken = {f.index: m for f, m in teile}                                  # Nummern der neuen Flächen gültig machen
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    for p in me.polygons: p.use_smooth = marken.get(p.index) != FELGE                                                              # weich ausser den Felgenscheiben
+        T = Bau(); T.ellipsoid((xsp, ysp, zsp), (.07, .055, .1), LACK, n=8); m2 = bpy.data.meshes.new('t'); T.bm.to_mesh(m2); T.bm.free(); alt = set(bm.faces); bm.from_mesh(m2); bpy.data.meshes.remove(m2)
+        teile += [(f, LACK) for f in bm.faces if f not in alt]                                                                          # neue Flächen füllen Lücken in der Liste, stehen also nicht am Ende
+    for f, m in teile: f[reg] = m; f[kf] = 0                                                                                                   # Bereich steht je Fläche in der Ebene «reg» (Karosserie aus schneiden, Anbauteile hier)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); marken = [0] * len(me.polygons); me.attributes['reg'].data.foreach_get('value', marken)
+    for p in me.polygons: p.use_smooth = marken[p.index] != FELGE                                                                     # weich ausser den Felgen
+    nur = [0] * len(me.polygons); me.attributes['kf'].data.foreach_get('value', nur); glatt_setzen(me, glatt, nur)
     ca = me.color_attributes.new('bereich', 'FLOAT_COLOR', 'CORNER')
     for p in me.polygons:
-        if p.index in marken: m = marken[p.index]
-        else: c = sum((me.vertices[i].co for i in p.vertices), Vector()) / len(p.vertices); m = bereich_karosserie(A, (c.x, c.z, -c.y), A['streifen'])
+        m = marken[p.index]
         col = (m & 1, (m >> 1) & 1, (m >> 2) & 1, 0.0 if m & 8 else 1.0)
         for li in p.loop_indices: ca.data[li].color = col
-    me.color_attributes.active_color = ca
+    me.color_attributes.active_color = ca; me.attributes.remove(me.attributes['reg']); me.attributes.remove(me.attributes['kf'])
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
     return len(me.polygons)
 
@@ -240,7 +307,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 zahl = {}
 for art in ART:
     fein, grob = (90, 46) if ART[art].get('bus') else (34, 20)
-    zahl[art] = auto(art, art, fein, 14); zahl[art + '_grob'] = auto(art + '_grob', art, grob, 9)
+    zahl[art] = auto(art, art, fein, 18); zahl[art + '_grob'] = auto(art + '_grob', art, grob, 9)
 zahl['truck'] = lastwagen('truck', 16, 12); zahl['truck_grob'] = lastwagen('truck_grob', 8, 8)
 zahl['tractor'] = traktor('tractor', 12, 14); zahl['tractor_grob'] = traktor('tractor_grob', 6, 9)
 os.makedirs(os.path.dirname(ZIEL), exist_ok=True)

@@ -236,6 +236,13 @@ function ground(x, z, y) { let g = H(x, z); const k = GK(Math.floor(x / 40), Mat
     const a = S.bgrid.get(k); if (!a) continue; for (let q = 0; q < a.length; q += 2) { const rd = S.roads[a[q]], i = a[q + 1], P = rd.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1); if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) > rd.w / 2 + .35) continue; const s = rd.cum[i] + t * Math.sqrt(l2), yd = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .12; if (y >= yd - 2.6 && yd > g) g = yd; } }
   if (bodenHook) { const b = bodenHook(x, z, y); if (b > g) g = b; }
   return g + .1; }
+// Die gezeichnete Fahrbahn liegt rund 17 cm über dem Gelände, ground() nur 10 cm: Räder und Schuhe auf der Strasse steckten 7 cm im Belag, der weiche Schatten lag darunter.
+// Diesen Rest hebt nur die Darstellung an. Brücken, Trottoirs und Bahnsteige haben in ground() schon ihre volle Höhe.
+const fahrbahnRest = rd => rd.fl & 1 ? 0 : .07 - rd.cls * .004;
+function fahrbahnHub(x, z, y) { const g = H(x, z); if (y > g + .115 || y < g) return 0; const k = GK(Math.floor(x / 40), Math.floor(z / 40)); let h = 0;
+  for (const S of roadSets) { const a = S.rgrid.get(k); if (!a) continue; for (let q = 0; q < a.length; q += 2) { const rd = S.roads[a[q]], r = fahrbahnRest(rd); if (r <= h) continue; const i = a[q + 1], P = rd.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, t = clamp(((x - x1) * dx + (z - z1) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) < rd.w / 2) h = r; } }
+  return h; }
+const hubGlatt = (o, dt, an) => o.hub = lerp(o.hub || 0, an ? fahrbahnHub(o.x, o.z, o.y) : 0, Math.min(1, dt * 9));
 
 // Strassen ragen über die Regionsgrenze: beim Bau fehlt dort oft noch die Nachbarregion (H = grobes Landesmodell), die Fahrbahn schwebt oder versinkt.
 // Ist die Nachbarregion bereit, bekommen diese Punkte ihre richtige Höhe (gespeichert je Netz: Punkt, x, z, Anhebung).

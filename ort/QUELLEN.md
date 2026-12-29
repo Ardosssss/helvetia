@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Autos mit sauberen Scheiben, Felgen und Spiegelung (29.12.2026)
+
+- **Befund:** Die Autos hatten gezackte Scheibenränder, flache Felgen, keine Türen und matten Lack. Räder und Schuhe steckten auf der Strasse rund 7 cm im Belag, weil die gezeichnete Fahrbahn höher liegt als der gerechnete Boden. Aus demselben Grund war der weiche Schatten unter den Autos verdeckt.
+- **Modelle** (`pipeline/blender/auto.py`, `schneiden` in `bau.py`): Das Netz wird genau an den Grenzen von Scheiben, Lampen, Grill, Radkästen und Schwellern geschnitten, die Normalen kommen aus der ungeschnittenen Form (keine Glanzflecken). Neu sind Felgen mit fünf Doppelspeichen, Türfugen und Griffe (nur Desktop). Dreiecke Limousine: Desktop 5016 (vorher 3032), Handy 1926 (vorher 2100); Bus: Desktop 4159 (vorher 6944), Handy 2420 (vorher 4044).
+- **Lack und Glas** (`vehMat` in `src/d_ent.js`): Himmel, Horizontlinie und Strasse spiegeln sich je nach Blickwinkel. Gummi und Kunststoff sind dunkelgrau statt schwarz, ausgeschaltete Scheinwerfer sind klares Glas statt gelber Felder.
+- **Auf der Strasse** (`fahrbahnHub` in `src/c_zone.js`): Autos, Velos, Figur und Leute stehen auf der gezeichneten Fahrbahn. Unter jedem Auto liegt ein weicher Schatten in Wagenform, auch unter den parkierten Autos im Luftbildgebiet.
+- **Boden und Dächer:** Waldhänge zeigen kein Tarnmuster mehr, offenes Land wurde dort doppelt aufgehellt (`src/a_core.js`). Flachdächer aus dem Luftbild sind aus der Nähe ruhiger (Mittel über 2,5 m, `src/b_world.js`).
+- **Genähert:** Formen, Felgen und Türen sind erfundene Allerweltsautos ohne Marke. Die Spiegelung ist gerechnet (Himmelsfarbe und eine zufällige Horizontlinie), sie zeigt nicht die wirkliche Umgebung.
+- **Geprüft:** Verkehr am Bahnhofquai in Zürich, parkierte Autos in Beromünster auf Desktop und Handy, Waldhang im Emmental, Flachdach in Rapperswil, 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Zürich 158 und 166 ms vorher, 164 und 163 ms nachher; Beromünster 160 und 216 ms vorher, 223 und 231 ms nachher.
+- **Regression** (TAG auto): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 800 ms, vorher 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms wie vorher), 0 Fehler. Software-Grafik.
+
 ## Livegang 245 (29.12.2026)
 
 - **Stand:** Commit fc80d95 (Boden im Ort ohne Farbstich und dunkle Flecken, Dächer von unten mit Decke) auf allen vier Zweigen.

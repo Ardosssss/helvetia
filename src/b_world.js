@@ -74,14 +74,18 @@ function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new TH
     if (dsA.x > 0.0) {   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
       vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + ny) + max(dot(n, dsS), 0.0)), vec3(3.2)); vec3 c = diffuseColor.rgb * f; float h0 = dot(diffuseColor.rgb, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3);
       diffuseColor.rgb = h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
-    if (ny >= .985 && nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah);   // Flachdach: feine Körnung über dem unscharfen Luftbild
+    if (ny >= .985 && nah > 0.0) {
+      #ifdef USE_MAP
+      float tl = log2(2.5 / max(1e-4, length(vec2(dFdx(dL.x), dFdy(dL.x)) ) / max(length(vec2(dFdx(vMapUv.x), dFdy(vMapUv.x))) * float(textureSize(map, 0).x), 1e-6))); vec3 gl = textureLod(map, vMapUv, clamp(tl, 0.0, 6.0)).rgb * diffuse; float l0 = max(dot(diffuseColor.rgb, vec3(.3, .6, .1)), 1e-3), l1 = dot(gl, vec3(.3, .6, .1)); diffuseColor.rgb = mix(diffuseColor.rgb, gl * mix(1.0, clamp(l0 / max(l1, 1e-3), .85, 1.15), .5), .85 * nah);   // Flachdach nah: Flecken des unscharfen Luftbilds über 2,5 m gemittelt
+      #endif
+      diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
     if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
       float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
       float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
       float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
       diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); }
     if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) diffuseColor.rgb = dachUnten(n, dL, nah); }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel4'; return mat; }
+  mat.customProgramCacheKey = () => 'dachZiegel5'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];

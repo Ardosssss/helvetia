@@ -95,16 +95,38 @@ function zweiradBlender(kind, paint, fern) {              // Velo und Motorrad a
   if (!rad || !fahrer || !helm) return null;
   if (!velo) VL.moto = [.92, .59, 0, .945];                // Nachtlichter an Scheinwerfer und Rücklicht des Modells
   return geoVereinen([[rad], [fahrer], [helm, kopf]]); }
+/* Lack, Glas und Felgen spiegeln die Umgebung (genähert): oben der Himmel (skyU), am Horizont eine dunkle, zackige Zeile aus Häusern und Bäumen, unten die Strasse; flach gesehen stärker (Fresnel).
+   Was Glas, Felge, Reifen oder dunkler Kunststoff ist, erkennt der Shader an der festen Farbe des Bereichs (autoBlender), alles Übrige gilt als Lack. */
 const vehMat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x555555 });
+vehMat.onBeforeCompile = sh => { const L = h => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(6)}, ${c.g.toFixed(6)}, ${c.b.toFixed(6)})`; }; sh.uniforms.vsTop = skyU.top; sh.uniforms.vsHor = skyU.hor;
+  sh.fragmentShader = 'uniform vec3 vsTop, vsHor;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+    #define VS(c) step(distance(vColor, c), .0008)
+    { float gl = VS(${L(0x1a2733)}), fe = VS(${L(0x9aa0a6)}), lv = VS(${L(0xfff3c4)}), ma = max(VS(${L(0x121315)}), VS(${L(0x1c1e21)}));   // Glas, Felge, Reifen und Kunststoff
+      if (ma > .5) outgoingLight = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * 3.4 + reflectedLight.directSpecular * .35;   // Gummi und Kunststoff: dunkelgrau statt schwarz, matt
+      else { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal), rw = vec3(dot(rf, viewMatrix[0].xyz), dot(rf, viewMatrix[1].xyz), dot(rf, viewMatrix[2].xyz));
+        float az = atan(rw.z, rw.x) * 3.8197186, a0 = floor(az), h0 = fract(sin(a0 * 12.9898 + 4.1) * 43758.5453), h1 = fract(sin((a0 + 1.0) * 12.9898 + 4.1) * 43758.5453), zeile = .05 + .20 * mix(h0, h1, smoothstep(.35, .65, fract(az)));
+        vec3 him = mix(vsHor, vsTop, clamp(rw.y * 1.5, 0.0, 1.0)), um = mix(vsHor * vec3(.20, .215, .19), him, smoothstep(zeile - .03, zeile + .05, rw.y)); um = mix(vsHor * vec3(.27, .27, .26), um, smoothstep(-.10, .02, rw.y));
+        float fr = pow(1.0 - clamp(dot(normal, vd), 0.0, 1.0), 5.0), f = mix(mix(.06 + .60 * fr, .10 + .80 * fr, max(gl, lv)), .42, fe);
+        outgoingLight *= mix(vec3(1.0), vec3(.40, .43, .50), lv);                                                // ausgeschalteter Scheinwerfer: klares Glas vor silbernem Grund statt gelbem Feld
+        outgoingLight = mix(outgoingLight, um * mix(vec3(1.0), vec3(.9, .93, .96), fe), f); } }
+    #include <opaque_fragment>`); };
+vehMat.customProgramCacheKey = () => 'fahrzeug4';
 const shadowTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(.7, 'rgba(0,0,0,.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });
 const shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const rotorGeo = merge([box(10.4, .06, .4, 0, 0, 0, 0x202225), box(.4, .06, 10.4, 0, 0, 0, 0x202225)]);
 let ROTOR_B = null; function rotorGeoAkt() { if (!ROTOR_B && KUH.Heli) ROTOR_B = tierGeo(KUH.Heli, 'heli_rotor', [0x202225, 0, 0x2a2d30, 0, 0, 0x202225]); return ROTOR_B || rotorGeo; }   // Hauptrotor aus Blender, sonst zwei Balken
+// Weicher Schatten unter Fahrzeugen in ihrer Form (Rechteck mit weichem Rand): der dunkle Spalt unter dem Wagen, den die Sonnenschatten allein nicht zeigen. Gilt mit und ohne Sonnenschatten.
+const wagenSchTex = canvasTex(64, 128, g => { const im = g.createImageData(64, 128), s = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let j = 0; j < 128; j++) for (let i = 0; i < 64; i++) { const x = Math.abs(i - 31.5) / 32, y = Math.abs(j - 63.5) / 64, k = (j * 64 + i) * 4; im.data[k + 3] = 255 * .72 * (1 - s(.62, 1, x)) * (1 - s(.8, 1, y)); } g.putImageData(im, 0, 0); });
+const wagenSchMat = new THREE.MeshBasicMaterial({ map: wagenSchTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 });
+const WAGEN_B = { bus: 2.5, truck: 2.5, velo: .5, moto: .6, tractor: 1.7, van: 2.0 };
+function wagenSchForm(sh, kind) { sh.scale.set((WAGEN_B[kind] || 1.85) + .55, 1, VT[kind].L * 1.02 + .5); }
+function wagenSchatten(kind) { const sh = new THREE.Mesh(shadowGeo, wagenSchMat); wagenSchForm(sh, kind); sh.position.y = .07; return sh; }
 const vehicles = [], blobs = [];
 function spawnVehicle(kind, x, z, a, paint, opt) {
   opt = opt || {}; const t = opt.t || VT[kind], g = new THREE.Group(), body = new THREE.Mesh(vehGeo(kind, paint, opt.stripe), vehMat); body.castShadow = true; g.add(body);
-  const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, t.L * 1.25); sh.position.y = .07; g.add(sh); blobs.push(sh);
+  let sh; if (t.heli) { sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(3.2, 1, t.L * 1.25); sh.position.y = .07; blobs.push(sh); } else sh = wagenSchatten(kind); g.add(sh);
   const v = { kind, t, g, x, z, y: 0, a, vx: 0, vz: 0, vy: 0, driver: null, grounded: true, awake: true, q: new THREE.Quaternion(), rotor: null, rs: 0, sh, tilt: 0, roll: 0, keep: !!opt.keep, sid: opt.sid || null, reg: opt.reg || null };
   if (t.heli) { v.rotor = new THREE.Mesh(rotorGeoAkt(), vehMat); v.rotor.position.set(0, 3.25, .2); g.add(v.rotor); }
   v.q.setFromAxisAngle(_v.set(0, 1, 0), a); g.quaternion.copy(v.q); v.y = ground(x, z, 1e9); g.position.set(x, v.y, z); scene.add(g); vehicles.push(v); return v;
@@ -145,7 +167,7 @@ function updVehicle(v, dt, inp) {
   if (v.grounded) { const Lh = T.L * .36, Wh = .9, yy = v.y + 1, hF = ground(nx + fx * Lh, nz + fz * Lh, yy), hB = ground(nx - fx * Lh, nz - fz * Lh, yy), hL = ground(nx + fz * Wh, nz - fx * Wh, yy), hR = ground(nx - fz * Wh, nz + fx * Wh, yy);
     _f.set(fx * 2 * Lh, hF - hB, fz * 2 * Lh).normalize(); _l.set(fz * 2 * Wh, hL - hR, -fx * 2 * Wh).normalize(); _u.crossVectors(_f, _l).normalize(); _l.crossVectors(_u, _f); _bm.makeBasis(_l, _u, _f); _tq.setFromRotationMatrix(_bm); v.q.slerp(_tq, Math.min(1, dt * 12)); }
   else { _tq.setFromAxisAngle(_u.set(0, 1, 0), v.a); v.q.slerp(_tq, Math.min(1, dt * 1.5)); }
-  v.g.position.set(v.x, v.y, v.z); v.g.quaternion.copy(v.q);
+  v.g.position.set(v.x, v.y + hubGlatt(v, v.driver ? dt : 1, v.grounded), v.z); v.g.quaternion.copy(v.q);
   v.awake = !!v.driver || Math.abs(v.vx) + Math.abs(v.vz) > .05 || !v.grounded;
 }
 const heliGround = (x, z) => Math.max(ground(x, z, 1e9), waterLevel(x, z) + .1);
@@ -280,7 +302,7 @@ function updChar(ch, dt, inp) {
   ch.amt += ((v > .12 ? Math.min(1, v / (v > 3.2 ? RENNEN * .75 : GEHEN * .8)) : 0) - ch.amt) * Math.min(1, dt * 8);
   ch.ph += dt * (ch.swim ? (v > .3 ? 3.4 + v * 1.2 : 2) : TAU * v / (v > 3.2 ? 2.8 : 1.45));                 // Schrittlänge: Gehen 1,45 m je Doppelschritt, Laufen 2,8 m
   animHuman(ch.P, ch.ph, ch.amt, v > 3.2 && !ch.swim, !ch.grounded && !ch.swim, { t: now, land: ch.land, schwimm: ch.swim ? ch.lage : -1, schlag: ch.schlag, hand: ch.hand });
-  ch.P.g.position.set(ch.x, ch.y, ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = ch.grounded && !sun.castShadow && !wat;
+  ch.P.g.position.set(ch.x, ch.y + hubGlatt(ch, dt, ch.grounded && !wat), ch.z); ch.P.g.rotation.set(0, ch.a, 0); ch.P.sh.visible = ch.grounded && !sun.castShadow && !wat;
 }
 function klettStart(ch, now, boden) { const W = ch.wand, hoch = W.top - ch.y; if (hoch <= .25) return;
   ch.a = Math.atan2(-W.nx, -W.nz); ch.vx = ch.vz = 0;
@@ -361,7 +383,7 @@ let lastBump = 0; function bump() { const n = performance.now(); if (n - lastBum
 
 /* ============================================================ Verkehr auf dem echten Strassennetz */
 const traffic = [], _ep = { x: 0, z: 0, tx: 0, tz: 1 }, peds = [];
-function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.scale.set(kind === 'bus' ? 4 : 3.2, 1, VT[kind].L * 1.25); sh.position.y = .07; m.add(sh); blobs.push(sh); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ id: traffic.length, m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
+function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; m.add(wagenSchatten(kind)); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ id: traffic.length, m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
 function resetNPC() { for (const t of traffic) { t.live = false; t.m.visible = false; } for (const p of peds) { p.live = false; p.P.g.visible = false; } }
 // Busfarbe nach Ort: Stadtbusse in den grösseren Städten weiss mit Stadtfarbe, sonst Postauto (Farben genähert)
 const BUS_STADT = [[24035, -63163, 7000, 0x1f5aa5], [-48450, -82290, 6000, 0x2f8a3e], [-59900, -15570, 6000, 0xc8202a], [-159000, 67800, 6000, 0xd4462c], [-121470, 32250, 5000, 0xc8202a], [6569, -26573, 4000, 0x1f5aa5]];
@@ -388,7 +410,7 @@ function verkehrArt(rd, x, z) { const q = Math.random(), ort = PLACES.some(p => 
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null; t.blink = 0; t.blinkT = 0; t.planRd = null; t.plan = null;
     if (t.kind !== 'bus') { const k = verkehrArt(h.rd, h.x, h.z); if (k !== t.kind) { t.kind = k; t.t = VT[k]; t.paint = k === 'tractor' ? TRAKTOR_LACK[Math.random() * 4 | 0] : PAINT[Math.random() * PAINT.length | 0]; t.m.geometry = vehGeo(k, t.paint);   // Art wechseln (Geometrie aus dem Vorrat)
-      const sh = t.m.children[0]; if (sh) sh.scale.set(k === 'truck' ? 4 : k === 'velo' || k === 'moto' ? .9 : 3.2, 1, VT[k].L * 1.25); } }
+      const sh = t.m.children[0]; if (sh) wagenSchForm(sh, k); } }
     if (t.kind === 'bus') { const lv = busLack(h.x, h.z); if (t.lv !== lv) { t.lv = lv; t.m.geometry = vehGeo('bus', lv); } } return; } t.live = false; t.m.visible = false; }
 const _bl1 = {}, _bl2 = {};
 function updTraffic(dt, px, pz, pv) {
@@ -426,7 +448,7 @@ function updTraffic(dt, px, pz, pv) {
       if (opts.length && !frei.length) { t.s = clamp(t.s, 0, rd.len); t.sp = 0; t.endW = (t.endW || 0) + dt;                              // sonst am Ende warten; nach 12 s ausser Sicht (über 80 m) neu einsetzen, damit sich nichts verkeilt
         if (t.endW > 12 && Math.hypot(t.x - px, t.z - pz) > 80) { t.endW = 0; t.live = false; t.m.visible = false; continue; } }
       else if (opts.length) { t.endW = 0; const o = (t.plan && frei.find(q => q.rd === t.plan.rd && q.end === t.plan.end)) || frei[Math.random() * frei.length | 0]; if (t.blink) t.blinkT = 1.5; t.rd = o.rd; t.dir = o.end === 0 ? 1 : -1; t.s = o.end === 0 ? 0 : o.rd.len; } else if (rd.fl & 2) { t.live = false; t.m.visible = false; continue; } else { t.dir = -t.dir; t.s = clamp(t.s, 0, rd.len); } }
-    const y = ground(t.x, t.z, t.y + 1), y2 = ground(t.x + dirx * 3, t.z + dirz * 3, y + 1), ta = Math.atan2(dirx, dirz); t.a = isNaN(t.a) ? ta : t.a + angDiff(t.a, ta) * Math.min(1, dt * 7); t.y = y; t.m.position.set(t.x, y, t.z); t.m.rotation.set(-Math.atan2(y2 - y, 3), t.a, 0);
+    const y = ground(t.x, t.z, t.y + 1), y2 = ground(t.x + dirx * 3, t.z + dirz * 3, y + 1), ta = Math.atan2(dirx, dirz); t.a = isNaN(t.a) ? ta : t.a + angDiff(t.a, ta) * Math.min(1, dt * 7); t.y = y; t.m.position.set(t.x, y + fahrbahnRest(rd), t.z); t.m.rotation.set(-Math.atan2(y2 - y, 3), t.a, 0);
   }
 }
 
@@ -472,7 +494,7 @@ function updPeds(dt, px, pz, pv) {
     const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
     if (pv) { const dx = p.x - pv.x, dz = p.z - pv.z, d = Math.hypot(dx, dz), sp = Math.hypot(pv.vx, pv.vz); if (d < pv.t.rad + .5 && sp > 3 && Math.abs(pv.y - p.y) < 2.5) { p.down = 3.2; toast(SAY[Math.random() * SAY.length | 0]); bump(); } }
     const steht = !!p.warte; p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : steht ? 0 : 4.6 * p.sp); animHuman(p.P, p.ph, steht ? 0 : 1, flieht, false);
-    p.P.g.position.set(p.x, p.y, p.z); p.P.g.rotation.set(0, p.quer ? Math.atan2(-_ep.tz * p.quer.v, _ep.tx * p.quer.v) : Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
+    p.P.g.position.set(p.x, p.y + (dd < 60 ? hubGlatt(p, dt, true) : p.hub || 0), p.z); p.P.g.rotation.set(0, p.quer ? Math.atan2(-_ep.tz * p.quer.v, _ep.tx * p.quer.v) : Math.atan2(_ep.tx * p.dir, _ep.tz * p.dir), 0);
   }
 }
 

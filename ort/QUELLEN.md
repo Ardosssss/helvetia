@@ -1254,6 +1254,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 230 (29.12.2026)
+
+- **Stand:** Commit 6fa4d9c (Randlücken am Rand der Spielwelt geschlossen) auf allen vier Zweigen. Die Live-Seite liefert `grenzbauten/13_-7.json` mit 1 476 118 Bytes aus, wie im Repo.
+- **Prüfung auf der Live-Seite:** Bei Übersaxen stehen die Häuser an der Strasse, der Lago di Piano spiegelt. 0 Seitenfehler. Vier HTTP-404 kamen von Regionen ohne Leitungsdatei (kein Fehler, siehe Livegang 226).
+
 ## Randlücken am Rand der Spielwelt geschlossen (28.12.2026)
 
 - **Befund:** Der Auszug mit Randzone (planet.osm.ch) folgt einem Umriss. 35 Spielregionen am Rand ragen zusammen 182 km² darüber hinaus, z. B. bei Übersaxen (Vorarlberg), Verbania, Como, Village-Neuf, Chamonix und Porlezza. Dort fehlten Häuser, Strassen, Bäume und Wasser.

@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 232 (29.12.2026)
+
+- **Stand:** Commit d529fe1 (Fontänen aus Tropfen, Bergspiegelung ohne schwarze Streifen) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Der Jet d'eau in Genf und der See auf dem Gotthard sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Fontänen aus Tropfen, Bergspiegelung ohne schwarze Streifen (29.12.2026)
 
 - **Befund:** Der Jet d'eau und alle anderen Wasserstrahlen waren ein starrer weisser Kegel. In Bergseen (Gotthardpass) zeigte die Spiegelung fast schwarze Streifen: Je Richtung bestimmte ein einziger Punkt am Grat die Farbe des ganzen Spiegelbilds, oft ein Felsschatten im Luftbild.

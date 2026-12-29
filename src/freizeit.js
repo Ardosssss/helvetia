@@ -33,6 +33,7 @@ function fzRegion(ix, iz, d) { FZ.R.set(ix + '_' + iz, true); if (!d) return;
     let best = 0, d0 = [1, 0]; for (let i = 0; i < A.length; i += 2) { const j = (i + 2) % A.length, dx = A[j] - A[i], dz = A[j + 1] - A[i + 1], l = Math.hypot(dx, dz); if (l > best) { best = l; d0 = [dx / l, dz / l]; } }
     const p = { A, xa, za, xb, zb, dir: d0 };
     for (let cx = Math.floor(xa / FZG_F); cx <= Math.floor(xb / FZG_F); cx++) for (let cz = Math.floor(za / FZG_F); cz <= Math.floor(zb / FZG_F); cz++) { const k = FZ_FK(cx, cz); let a = FZG.Z.get(k); if (!a) FZG.Z.set(k, a = []); a.push(p); const c = FZG.F.get(k); if (c) fzgFrei(c); } }
+  if (d.f && d.f.length) wiesenNeu();                                                                                                      // Rasen auf Friedhöfen neu säen (kurz)
   for (const b of d.b || []) { const R = []; let sx = 0, sz = 0; for (let i = 0; i < b.length; i += 2) { const x = x0 + b[i] / 10, z = z0 + b[i + 1] / 10; R.push([x, z]); sx += x; sz += z; } add(sx / R.length, sz / R.length, { R }); }
   for (const k of neu) { const c = FZ.F.get(k); if (c) fzFrei(c); } }
 // Deckhöhe eines Stegs: höchster Wasserspiegel an Punkten und Segmentmitten (echter und gezeichneter) plus 0,7 m, schwimmend 0,3 m; ohne Wasser über dem tiefsten Gelände
@@ -139,17 +140,33 @@ function fzBoote(e, c, BB) { const P = e.P, hw = e.w / 2;
         BB.P.push(X + lx * cs + lz * sn, y + gp[k + 1], Z - lx * sn + lz * cs); BB.N.push(qx * cs + qz * sn, gn[k + 1], -qx * sn + qz * cs); BB.C.push(gc[k], gc[k + 1], gc[k + 2]); }
       BB.n++; BOOT.nh = (BOOT.nh || 0) + 1; } } }
 function fzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; FZ.F.delete(c.k); FZ.BK.delete(c.k); }
-// Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche; Grabstein und bepflanztes Beet;
-// etwa ein Viertel der Plätze leer, 1 m Rand frei, nicht auf Wegen und Strassen, nicht unter Dächern und nicht näher als 1,2 m an Hauswänden. Eigene 50-m-Felder, deren Rand höchstens FZG_SICHT entfernt ist (viele kleine Teile).
-const FZG_SICHT = coarse ? 35 : 90, FZG_F = 50, FZG = { Z: new Map(), F: new Map() };
-const fzgGeo = (() => { const P = [], N = [], C = [], kiste = (w, h, d, x, y, z, hex) => { const c = new THREE.Color(hex), a = w / 2, b = d / 2;   // Grabstein und Beet je ohne Unterseite: 20 Dreiecke je Grab
-    const f = (p, n) => { for (const q of p) { P.push(q[0] + x, q[1] + y, q[2] + z); N.push(...n); C.push(c.r, c.g, c.b); } };
-    f([[-a, h, -b], [-a, h, b], [a, h, b], [-a, h, -b], [a, h, b], [a, h, -b]], [0, 1, 0]);
-    f([[-a, 0, b], [a, 0, b], [a, h, b], [-a, 0, b], [a, h, b], [-a, h, b]], [0, 0, 1]); f([[a, 0, -b], [-a, 0, -b], [-a, h, -b], [a, 0, -b], [-a, h, -b], [a, h, -b]], [0, 0, -1]);
-    f([[a, 0, b], [a, 0, -b], [a, h, -b], [a, 0, b], [a, h, -b], [a, h, b]], [1, 0, 0]); f([[-a, 0, -b], [-a, 0, b], [-a, h, b], [-a, 0, -b], [-a, h, b], [-a, h, -b]], [-1, 0, 0]); };
-  kiste(.56, .8, .12, 0, 0, -.75, '#a4a29d'); if (!coarse) kiste(.8, .16, 1.45, 0, 0, 0, '#4f633d');                                          // Handy: nur Grabsteine
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g; })();
-const fzgMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+// Grabreihen in Friedhöfen (genähert): Reihen 2,4 m, Gräber 1,1 m entlang der längsten Kante der Fläche, dazwischen Kieswege; sieben Formen aus Blender (modelle/grab.glb, pipeline/blender/grab.py)
+// mit Farbe von Stein und Blüten je Grab. Etwa ein Sechstel der Plätze und jeder zwölfte (Querweg) leer, 1 m Rand frei, nicht auf Wegen und Strassen, nicht unter Dächern und nicht näher als 1,2 m an Hauswänden.
+// Eigene 25-m-Felder, deren Rand höchstens FZG_SICHT entfernt ist; bis FZG_NAH feine Modelle (Handy mittlere), dahinter grobe.
+const FZG_SICHT = coarse ? 35 : 90, FZG_NAH = coarse ? 3 : 16, FZG_F = 25, FZG = { Z: new Map(), F: new Map(), G: new Map() };
+const FZG_ART = [['rund', .30], ['schraeg', .50], ['fels', .64], ['stele', .76], ['kreuz', .85], ['platte', .93], ['holz', 1]], FZG_STEIN = ['#8f8d89', '#a7a29a', '#8b8f92', '#5c5d5f', '#3d3e40', '#97796b', '#b9a98c', '#d3d0c9', '#6f7668'].map(c => new THREE.Color(c));
+const fzgMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+fzgMat.onBeforeCompile = sh => {                                                                                                          // gst: 1 Stein (Farbe je Grab), 2 Blüten (zwei Farben je Grab), 3 Kies, 4 Erde
+  sh.vertexShader = `attribute float gst; varying vec3 vGp; varying float vGs; float fzH(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    vec3 fzB(float h) { return h < .30 ? vec3(.62, .03, .06) : h < .50 ? vec3(.74, .20, .33) : h < .68 ? vec3(.80, .77, .70) : h < .84 ? vec3(.80, .52, .05) : vec3(.33, .12, .47); }\n` +
+  sh.vertexShader.replace('#include <color_vertex>', `vColor = color; vGp = position; vGs = gst;
+    #ifdef USE_INSTANCING_COLOR
+      if (gst > .5 && gst < 1.5) vColor *= instanceColor;
+    #endif
+    #ifdef USE_INSTANCING
+      if (gst > 1.5 && gst < 2.5) { vec2 o = floor(instanceMatrix[3].xz * 7.0); vColor = fzB(fzH(o + (fzH(floor(position.xz * 5.0) + o) < .6 ? 0.0 : 41.0))); }
+    #endif`);
+  sh.fragmentShader = `varying vec3 vGp; varying float vGs; float fzH(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n` +
+  sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    { vec2 g = vGs > 2.5 ? vGp.xz : vGp.xy + vGp.zz * vec2(.71, .37); float px = max(length(dFdx(g)), length(dFdy(g))), z = vGs > 2.5 ? .012 : .0045, k = fzH(floor(g / z) + 300.0), st = vGs > .5 && vGs < 1.5 ? .34 : vGs > 3.5 ? .7 : vGs > 2.5 ? .55 : 0.0;
+      diffuseColor.rgb *= 1.0 + st * (k - .5) * (1.0 - smoothstep(z * .6, z * 2.2, px)); }                                                  // Korn von Granit, Kies und Erde aus der Nähe`); };
+fzgMat.customProgramCacheKey = () => 'grab1';
+function fzgGeo(art, nah) { const k = art + (nah ? '' : '_g'); if (FZG.G.has(k)) return FZG.G.get(k); const M = KUH.Grab; if (!M) return null; const n = art + (nah ? coarse ? '_mittel' : '' : '_grob'), V = M[n] || M[art]; if (!V) return null;
+  const g = tierGeo({ [art]: V }, art, ['#ffffff', '#3b352b', '#a7a49c', '#46362a', '#4f7a35', '#c03048', '#7a5a3c', '#6b5330', '#b01818', '#2f5228', '#a9a08e']), S = new Float32Array(V.reg.length); for (let i = 0; i < S.length; i++) S[i] = [1, 0, 0, 4, 0, 2, 0, 0, 0, 0, 3][V.reg[i]] || 0;
+  g.setAttribute('gst', new THREE.BufferAttribute(S, 1)); FZG.G.set(k, g); return g; }
+function fzgIn(x, z) { const L = FZG.Z.get(FZ_FK(Math.floor(x / FZG_F), Math.floor(z / FZG_F))); if (!L) return false;                         // auf einem Friedhof? (kein hohes Gras, src/wiese.js)
+  for (const { A } of L) { let c = false; for (let i = 0, j = A.length - 2; i < A.length; j = i, i += 2) if ((A[i + 1] > z) !== (A[j + 1] > z) && x < (A[j] - A[i]) * (z - A[i + 1]) / (A[j + 1] - A[i + 1]) + A[i]) c = !c; if (c) return true; } return false; }
+function fzgBlender() { for (const c of [...FZG.F.values()]) fzgFrei(c); }                                                                     // Modelle sind da: Felder neu bauen
 function fzgZelle(c) { const M = [], x0 = c.x0, z0 = c.z0, x1 = x0 + FZG_F, z1 = z0 + FZG_F, RR = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG)));
   for (const p of c.polys) { const [dx, dz] = p.dir, ux = -dz, uz = dx, cs = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], A = p.A;
     let s0 = Infinity, s1 = -Infinity; for (const [x, z] of cs) { const s = x * ux + z * uz; s0 = Math.min(s0, s); s1 = Math.max(s1, s); }
@@ -158,21 +175,25 @@ function fzgZelle(c) { const M = [], x0 = c.x0, z0 = c.z0, x1 = x0 + FZG_F, z1 =
       if (T.length < 2) continue; T.sort((a, b) => a - b);
       let ta = -Infinity, tb = Infinity; for (const [lo, hi, o, dd] of [[x0, x1, ox, dx], [z0, z1, oz, dz]]) { if (Math.abs(dd) < 1e-9) { if (o < lo || o > hi) { ta = 1; tb = 0; } continue; } let q0 = (lo - o) / dd, q1 = (hi - o) / dd; if (q0 > q1) [q0, q1] = [q1, q0]; ta = Math.max(ta, q0); tb = Math.min(tb, q1); }
       for (let q = 0; q + 1 < T.length; q += 2) { const a = Math.max(T[q] + 1, ta), b = Math.min(T[q + 1] - 1, tb); if (b - a < 1) continue;
-        for (let t = Math.ceil(a / 1.1) * 1.1; t <= b; t += 1.1) { const x = ox + dx * t, z = oz + dz * t, hsh = h2(Math.round(x * 3), Math.round(z * 3)); if (hsh < .25) continue;   // leere Plätze
+        for (let t = Math.ceil(a / 1.1) * 1.1; t <= b; t += 1.1) { const x = ox + dx * t, z = oz + dz * t, hsh = h2(Math.round(x * 3), Math.round(z * 3)), leer = hsh < .17 || ((Math.round(t / 1.1) % 12) + 12) % 12 === 0;   // leere Plätze und Querwege: nur Kies
           const r = nearRoad(x, z, 9, 4, true); if (r && r.d < r.rd.w / 2 + .6) continue; const hs = RR && objHaus(RR, x, z, 1.2); if (hs && (hs.dach || hs.d < 1.2)) continue;   // nicht in und an Häusern (src/objekte.js)
-          M.push(x, z, hsh, Math.atan2(ux, uz)); if (M.length > 16000) break; } } } }   // Grab quer zur Reihe, Stein hinten
-  if (!M.length) { c.ms = []; return; }
-  const n = M.length / 4, im = new THREE.InstancedMesh(fzgGeo, fzgMat, n), col = new THREE.Color();
-  for (let i = 0; i < n; i++) { const x = M[i * 4], z = M[i * 4 + 1], hs = M[i * 4 + 2]; im.setMatrixAt(i, TM(x - x0, H(x, z), z - z0, 1, .9 + hs * .3, 1, 0, M[i * 4 + 3], 0)); im.setColorAt(i, col.setScalar(.82 + hs * .26)); }
-  im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.position.set(x0, 0, z0); im.receiveShadow = true; scene.add(im); c.ms = [im]; }
+          M.push(x, z, leer ? -1 : h2(Math.round(x * 5) + 7, Math.round(z * 5)), Math.atan2(ux, uz)); if (M.length > 16000) break; } } } }   // Grab quer zur Reihe, Stein hinten
+  c.ms = []; if (!M.length || !KUH.Grab) return; const T = new Map();
+  for (let i = 0; i < M.length; i += 4) { const h = M[i + 2], a = h < 0 ? 'leer' : FZG_ART.find(q => h <= q[1])[0]; let l = T.get(a); if (!l) T.set(a, l = []); l.push(i); }
+  const mm = new THREE.Matrix4(), col = new THREE.Color();
+  for (const [art, L] of T) { const g = fzgGeo(art, c.nah); if (!g) continue; const im = new THREE.InstancedMesh(g, fzgMat, L.length);
+    L.forEach((i, n) => { const x = M[i], z = M[i + 1], h1 = h2(Math.round(x * 11), Math.round(z * 11)), h3 = h2(Math.round(x * 13) + 3, Math.round(z * 13)), w = M[i + 3] + (art === 'leer' ? 0 : (h1 - .5) * .05), s = Math.sin(w), co = Math.cos(w), hq = (d, e) => H(x + co * d + s * e, z - s * d + co * e);
+      mm.set(co, 0, s, x - x0, hq(.5, 0) - hq(-.5, 0), .9 + h3 * .22, (hq(0, .9) - hq(0, -.9)) / 1.8, H(x, z), -s, 0, co, z - z0, 0, 0, 0, 1); im.setMatrixAt(n, mm);                 // dem Hang nach geschert, der Stein bleibt senkrecht
+      im.setColorAt(n, col.copy(FZG_STEIN[h1 * FZG_STEIN.length | 0]).multiplyScalar(.9 + h3 * .2)); });
+    im.position.set(x0, 0, z0); im.receiveShadow = true; im.castShadow = !coarse && c.nah && art !== 'leer'; scene.add(im); c.ms.push(im); } }
 function fzgFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.dispose(); } c.ms = null; FZG.F.delete(c.k); }
 function fzgUpd(px, pz) { const abst = (cx, cz) => Math.hypot(Math.max(cx * FZG_F - px, 0, px - (cx + 1) * FZG_F), Math.max(cz * FZG_F - pz, 0, pz - (cz + 1) * FZG_F));   // Abstand zum Feldrand
-  for (const c of [...FZG.F.values()]) if (abst(Math.floor(c.x / FZG_F), Math.floor(c.z / FZG_F)) > FZG_SICHT + 30) fzgFrei(c);
+  let um = 0; for (const c of [...FZG.F.values()]) { const d = abst(Math.floor(c.x / FZG_F), Math.floor(c.z / FZG_F)); if (d > FZG_SICHT + 30) fzgFrei(c); else if (um < 2 && (c.nah ? d > FZG_NAH + 6 : d < FZG_NAH)) { fzgFrei(c); um++; } }   // Stufe wechseln: Feld neu bauen
   let neu = 0; const c0 = Math.floor((px - FZG_SICHT) / FZG_F), c1 = Math.floor((px + FZG_SICHT) / FZG_F), d0 = Math.floor((pz - FZG_SICHT) / FZG_F), d1 = Math.floor((pz + FZG_SICHT) / FZG_F);
   for (let cx = c0; cx <= c1 && neu < 4; cx++) for (let cz = d0; cz <= d1 && neu < 4; cz++) { const k = FZ_FK(cx, cz), polys = FZG.Z.get(k); if (!polys || FZG.F.has(k)) continue;
     const x = (cx + .5) * FZG_F, z = (cz + .5) * FZG_F; if (abst(cx, cz) > FZG_SICHT) continue;
     const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || R.state !== 'ready') continue;
-    const c = { k, x, z, x0: cx * FZG_F, z0: cz * FZG_F, polys, ms: null }; FZG.F.set(k, c); fzgZelle(c); neu++; } }
+    const c = { k, x, z, x0: cx * FZG_F, z0: cz * FZG_F, polys, nah: abst(cx, cz) < FZG_NAH + 3, ms: null }; FZG.F.set(k, c); fzgZelle(c); neu++; } }
 let _fzT = 0;
 function updFreizeit(px, pz) { const now = performance.now(); if (now - _fzT < 380) return; _fzT = now; fzgUpd(px, pz);
   const ix = Math.floor(px / REG), iz = Math.floor(pz / REG);

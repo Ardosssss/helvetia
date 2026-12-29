@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Friedhöfe mit echten Gräbern, Asphalt neben den Strassen (29.12.2026)
+
+- **Befund:** Gräber waren grüne Kisten mit einer grauen Platte, dazwischen stand hohes Gras (Appenzell). Asphalt neben den Strassen und unter Dächern zeigte ein Grasmuster und faustgrosse Flecken, unter Dächern war er grünlich und zu hell (Davos, Lausanne, Bahnhof Luzern).
+- **Gräber** (`pipeline/blender/grab.py`, `modelle/grab.glb`, `src/freizeit.js`): sieben Formen aus Blender (Stein mit gerundeter und mit schräger Oberkante, Findling, Steinkreuz, Holzkreuz auf frischem Grab, Stele, liegende Platte) mit eingefassten, bepflanzten Beeten und Grablichtern. Farbe von Stein und Blüten je Grab, Kieswege zwischen den Reihen und Querwege. Die Gräber folgen dem Hang, der Stein bleibt senkrecht. Kein hohes Gras mehr auf Friedhöfen.
+- **Stufen:** Desktop bis 16 m fein (492 bis 970 Dreiecke), dahinter grob (82 bis 108); Handy bis 3 m vom Feldrand mittel (108 bis 268), dahinter grob.
+- **Asphalt** (`withDetail` in `src/a_core.js`): Grauer Boden zählt nie mehr als Rasen oder Erde. Sein Korn ist fein wie auf den Fahrbahnen, der Blaustich ist herausgerechnet. Unter Dächern gilt die Asphaltfarbe der Strassen.
+- **Genähert:** Lage, Zahl, Form und Farbe der Gräber sind gestreut, nur die Friedhofsfläche stammt aus OSM. Inschriften sind Striche ohne Namen.
+- **Geprüft:** Friedhof Appenzell (Desktop und Handy), Davos, Lausanne, Bern, Bahnhof Luzern, Thun, Parkplatz Beromünster. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Friedhof Appenzell 321 und 311 ms vorher, 271 und 274 ms nachher; Zürich 175 und 168 ms vorher und nachher.
+- **Regression** (TAG grab): Desktop 2/2 Ziele, 9/9 Wände, fps 1,2 (Median 867 ms wie vorher), 0 Fehler; Handy 2/2, 9/9, fps 6,0 (Median 150 ms wie vorher), 0 Fehler. Software-Grafik.
+
 ## Livegang 248 (29.12.2026)
 
 - **Stand:** Commit 0aec7e5 (Gleise aus der Nähe: Schotter, Schwellen, Schienen) auf allen vier Zweigen.

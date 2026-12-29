@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 236 (29.12.2026)
+
+- **Stand:** Commit b941fd2 (Boden neben Häusern: gekippte Dächer und Wände entfernt) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Die Riedtlistrasse in Zürich und die Rütimeyerstrasse in Basel sehen von oben aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Boden neben Häusern: gekippte Dächer und Wände entfernt (29.12.2026)
 
 - **Befund:** Weil das Luftbild auf den Boden entzerrt ist, liegt jedes Haus darin schräg: Wand und Dach bedecken neben dem Haus einen Bodenstreifen von k · Höhe, bei 15 m Höhe und k = 0,23 rund 3,5 m. Vor vielen Fassaden lagen darum Fensterflecken und Dachkanten auf dem Trottoir.

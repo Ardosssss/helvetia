@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gras aus der Nähe (29.12.2026)
+
+- **Befund:** Die Grashalme waren 2 bis 3 cm breit, viel dunkler und grüner als der Boden darunter, und am Hang ragten ganze Büschelflächen aus dem Boden oder steckten darin. An Felswänden wuchs Gras. Am Rand des Nahbereichs (38 m) war eine dunkle Kante zu sehen.
+- **Neu** (`src/wiese.js`): Halme von 4 bis 7 mm, dichter Unterwuchs, einzelne Rispen. Jedes Büschel besteht aus zwölf kleinen, verschieden gedrehten Flächen statt drei grossen. Der Fuss folgt der Hangneigung, und die Halme sind beleuchtet wie der Boden darunter. Ab 48° Neigung wird das Gras spärlicher, ab 60° wächst keines.
+- **Farbe:** wie der gezeichnete Boden an derselben Stelle. Die Kurve, die der Bodenshader auf dunkle Luftbilder anwendet, gilt jetzt auch für das Gras (`wiBoden`), und die Helligkeit der gezeichneten Halme ist ausgeglichen. Gemessen am Rand des Nahbereichs in Hochdorf, linear, Gras geteilt durch Boden: Rot 0,98, Grün 1,16, Blau 0,49.
+- **Blumen** in natürlicher Grösse (Blüten 4 bis 5 cm).
+- **Genähert:** Form und Dichte der Halme, Rispen, Blumenarten.
+- **Geprüft:** Hochdorf (Tag und Abend), Beromünster, Emmental, eine Alp bei Interlaken, ein Steilhang bei Schwyz, Rapperswil, Thun und das Waadtland auf dem Desktop, zwei Orte auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Hochdorf 215 und 214 ms vorher, 229 und 222 ms nachher; Alp 165 und 160 ms vorher, 161 und 168 ms nachher.
+- **Regression** (TAG gras): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 733 ms, vorher 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,5 (Median 150 ms, vorher 133 ms), 0 Fehler. Software-Grafik.
+
 ## Livegang 241 (29.12.2026)
 
 - **Stand:** Commit 1aaff5f (Menschenfigur mit Kopf, Händen und Stoff, Schatten weniger blau) auf allen vier Zweigen.

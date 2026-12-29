@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 237 (29.12.2026)
+
+- **Stand:** Commit ed208af (Boden aus der Nähe mit Struktur je Bodenart, Gras auf Alpweiden) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Gotthard und Röslistrasse in Zürich sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Boden aus der Nähe: Struktur je Bodenart, trockenes Gras auf Alpweiden (29.12.2026)
 
 - **Befund:** Das Luftbild hat am Boden 0,2 bis 1,6 m je Bildpunkt. Aus Augenhöhe war der Boden neben den Strassen eine Fläche aus verschwommenen Farbflecken. Auf Alpweiden wuchs kein Gras, weil die Weide im Bild gelbbraun statt grün ist.

@@ -198,8 +198,8 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
       diffuseColor *= sampledDiffuseColor; diffuseColor.a = opacity;
       #endif`)
       .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(vec3(1.0, .80, .52) * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell, 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = step(tLicht, -.5) * clamp('); };
-  m.customProgramCacheKey = () => 'stilmask2' + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
+    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(vec3(1.0, .80, .52) * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell, 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = step(tLicht, -.5) * clamp('); if (raster) putzAlt(sh, 'tMask', raster[1] === 1); };
+  m.customProgramCacheKey = () => 'stilmask3' + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
 }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }

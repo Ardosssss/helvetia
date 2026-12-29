@@ -791,6 +791,33 @@ let PLACES = [], PLACE = {};
 function initPlaces(list, ob) { PLACES = list.map(p => Object.assign(p, { found: false, hx: p.hub[0], hz: p.hub[1], ha: p.hub[2], ax: p.hub[3], az: p.hub[4], aa: p.hub[5] })); PLACE = {}; for (const p of PLACES) { PLACE[p.id] = p; const o = ob && ob[p.id]; addImg(p.img[0], p.img[1], p.img[2], p.img[3], DATA + (o && o.datei ? o.datei : 'z/' + p.id + '.jpg'), 0, 3, .22); } }   // ob: ort/ortsbilder.json (Orthofoto 2048 px), sonst das alte Ortsbild
 function placeAt(x, z) { let best = null, bd = 1e9; for (const p of PLACES) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.r && d / p.r < bd) { bd = d / p.r; best = p; } } return best; }
 function nearestPlace(x, z, big) { let best = null, bd = 1e18; for (const p of PLACES) { if (big && p.kind === 'village') continue; const d = Math.hypot(x - p.x, z - p.z); if (d < bd) { bd = d; best = p; } } return best; }
+/* ============================================================ Verwitterung von Hausmauern
+   Die Fassaden waren makellos glatt. Der Shader legt auf Wandflächen (nicht auf Fenster, Läden und Türen) ein feines Putzkorn, wolkige Tönung, senkrechte Ablaufspuren und im Erdgeschoss
+   einen dunkleren Spritzwasserstreifen über dem Boden. Lage und Stärke sind gestreut, das Alter je Haus fest aus seiner Wandfarbe (genähert, nicht aus Daten).
+   putzTex: Rot Korn, Grün Wolken, Blau Ablaufspuren (0 = keine), Alpha feine Wolken; nahtlose Kachel. */
+const putzTex = (() => { const N = coarse ? 256 : 512, r = rng32(77123), D = new Uint8Array(N * N * 4), B = new Float32Array(N * N);
+  const netz = p => { const g = new Float32Array(p * p).map(() => r()); return (x, y) => { const X = x * p / N, Y = y * p / N, i = Math.floor(X), j = Math.floor(Y), a = X - i, b = Y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b), i1 = (i + 1) % p, j1 = (j + 1) % p; return (g[j * p + i] * (1 - u) + g[j * p + i1] * u) * (1 - v) + (g[j1 * p + i] * (1 - u) + g[j1 * p + i1] * u) * v; }; };
+  const n4 = netz(4), n8 = netz(8), n16 = netz(16), n32 = netz(32), n128 = netz(N / 4), n2 = netz(N / 2);
+  for (let i = 0; i < 120; i++) { const x0 = r() * N, y0 = r() * N, l = N * (.12 + r() * .55), w = N * (.004 + r() * r() * .03), s = .25 + r() * .75; for (let q = 0; q < l; q++) { const y = Math.floor(y0 + q) % N, f = s * Math.min(1, q / (4 + .16 * l)) * (1 - q / l), m = Math.ceil(w * 2.2); for (let d = -m; d <= m; d++) { const x = ((Math.floor(x0 + d) % N) + N) % N, k = y * N + x; B[k] = Math.max(B[k], f * Math.exp(-d * d / (w * w))); } } }   // Spuren laufen in der Kachel nach unten aus (y wächst nach unten, im Shader gespiegelt)
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const k = y * N + x; D[k * 4] = 255 * clamp(.5 + (r() - .5) * .55 + (n2(x, y) - .5) * .7 + (n128(x, y) - .5) * .35, 0, 1); D[k * 4 + 1] = 255 * (n4(x, y) * .45 + n8(x, y) * .33 + n16(x, y) * .22); D[k * 4 + 2] = 255 * clamp(B[k], 0, 1); D[k * 4 + 3] = 255 * (n16(x, y) * .5 + n32(x, y) * .5); }
+  const t = new THREE.DataTexture(D, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = coarse ? 2 : 8; t.needsUpdate = true; return t; })();
+// In onBeforeCompile aufrufen. wand: GLSL-Ausdruck für den Wandanteil (0 bis 1); erd: Erdgeschoss mit Wandkoordinaten aus c_zone.js (v 0,01 = 0,5 m unter, 0,99 = 3,1 m über dem Boden); stark: Faktor
+function putzAlt(sh, wand, erd, stark = 1) { sh.uniforms.ptTex = { value: putzTex };
+  sh.vertexShader = 'varying vec3 vPw, vPn;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vPw = transformed; vPn = objectNormal;');
+  sh.fragmentShader = 'varying vec3 vPw, vPn; uniform sampler2D ptTex;\n' + sh.fragmentShader.replace('#include <alphamap_fragment>', `{ float pD = length(vViewPosition), pM = ${wand};
+      if (pM > .02 && pD < ${coarse ? '160.0' : '420.0'}) { vec2 pT = normalize(vec2(-vPn.z, vPn.x) + 1e-5), pA = vec2(dot(vPw.xz, pT), -vPw.y);
+        #ifdef USE_COLOR
+          float pX = .82 + .47 * sin(dot(vColor.rb / max(vColor.g, .01), vec2(19.0, 11.0)));                      // Alter des Hauses aus dem Farbton (die Helligkeit ändert sich von unten nach oben)
+        #else
+          float pX = .7;
+        #endif
+        vec4 g2 = texture2D(ptTex, pA / vec2(7.3, 11.0) + .31), g3 = texture2D(ptTex, pA / 23.0 + .67);
+        float pF = 1.0 + (g3.g - .5) * .30 * pX, pS = g2.b * smoothstep(.30, .62, g3.a) * pX;
+        ${coarse ? '' : 'if (pD < 22.0) pF += (texture2D(ptTex, pA / 1.4).r - .5) * .34 * (1.0 - smoothstep(6.0, 22.0, pD));'}
+        vec3 pC = diffuseColor.rgb * pF * mix(vec3(1.0), vec3(.70, .69, .65), min(pS * .8, .75));
+        ${erd ? 'float hB = (vMapUv.y - .01) * 3.67 - .5, pB = (1.0 - smoothstep(.05, .60, hB + (g2.a - .5) * .7)) * (.35 + .5 * pX); pC = mix(pC, pC * vec3(.60, .575, .52) + vec3(.010, .008, .005), min(pB, .8));' : ''}
+        diffuseColor.rgb = mix(diffuseColor.rgb, pC, pM * ${stark.toFixed(2)} * (1.0 - smoothstep(${coarse ? '110.0, 160.0' : '280.0, 420.0'}, pD))); } }
+    #include <alphamap_fragment>`); }
 /* ============================================================ Ortsbild: Fassadenarten, Profile je Kanton und Ort, Wahrzeichen
    Die Angaben stehen in stil/*.json (von Menschen und Recherche-Agenten gepflegt) und werden mit pipeline/stil.py zu media/stil.json.
    Jede Fassadenart ist eine gezeichnete Kachel: zwei Fensterachsen breit, oben zwei Geschosse (256 x 256), unten das Erdgeschoss (256 x 128).
@@ -991,8 +1018,8 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
       diffuseColor *= sampledDiffuseColor; diffuseColor.a = opacity;
       #endif`)
       .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(vec3(1.0, .80, .52) * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell, 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = step(tLicht, -.5) * clamp('); };
-  m.customProgramCacheKey = () => 'stilmask2' + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
+    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(vec3(1.0, .80, .52) * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell, 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = step(tLicht, -.5) * clamp('); if (raster) putzAlt(sh, 'tMask', raster[1] === 1); };
+  m.customProgramCacheKey = () => 'stilmask3' + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
 }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
@@ -1138,8 +1165,8 @@ function blkMat() { if (BLK.mat) return BLK.mat; const N = BLK.N, t = BLK.tex = 
       if (bE > 3.5 && bE < 7.5 || bE > 9.5) { if (blkFix.y >= 0.) bE = blkFix.y; } else if (blkFix.x >= 0.) bE = blkFix.x;
       vec4 bT = texture(blk, vec3(bU, bE)); vec2 bF = fwidth(bU); float bK = smoothstep(.1, .3, max(min(bF.x, bF.y), max(bF.x, bF.y) / ${coarse ? 4 : 8}.)); vec2 bA = mix(vec2(smoothstep(.6, .9, bT.a), 1. - smoothstep(.12, .38, bT.a)), blkAnteil[int(bE)], bK);
       diffuseColor.rgb = bT.rgb; diffuseColor.a = opacity;`).replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(1.), vColor, bA.x);')
-      .replace('vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv);', 'vec4 emissiveColor = vec4(mix(vec3(1., .69, .35), vec3(1., .86, .66), fract(sin(dot(floor(bU * 2.), vec2(41.3, 17.9)) + fSeed) * 9127.3)) * bA.y, 1.);'); };
-  m.customProgramCacheKey = () => 'block1'; nightMats.push(m); return m; }
+      .replace('vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv);', 'vec4 emissiveColor = vec4(mix(vec3(1., .69, .35), vec3(1., .86, .66), fract(sin(dot(floor(bU * 2.), vec2(41.3, 17.9)) + fSeed) * 9127.3)) * bA.y, 1.);'); putzAlt(sh, 'bA.x', false, .85); };
+  m.customProgramCacheKey = () => 'block2'; nightMats.push(m); return m; }
 /* ============================================================ Flachdächer: Kies, Bitumen oder extensive Begrünung nach der gemessenen Dachfarbe, Blechrand an den Kanten
    Die Farbe kommt wie bisher aus dem Luftbild (ein Wert je Haus); Körnung und Flecken schwanken darum herum, ihr Mittel ist 1. Grünliche Dächer bekommen Sedumflecken.
    Der Blechrand (Attika) liegt auf den Aussenkanten flacher Dachteile naher Häuser: 26 cm breit, 10 cm hoch, leicht nach innen geneigt. Körnung, Flecken, Masse und Farbton des Blechs sind genähert. */
@@ -1397,7 +1424,8 @@ function* strassenBau(list, names, ox, oz, urbanAt, dorf, eigen) {        // eig
     // Fahrbahnstück zwischen zwei Querschnitten feiner teilen, wo das Gelände (25-m-Dreiecke) dazwischen einen Buckel oder eine Mulde hat: sonst sticht es durch den Belag. true, wenn geteilt.
     const feiner = (o, A, B, w, lift, c) => { const D = (x, z) => { const fx = x / LATT, fz = z / LATT, i = Math.floor(fx), j = Math.floor(fz); return i * 4096 + j + (fx - i + fz - j > 1 ? .5 : 0); }, d0 = D(A[0], A[1]); if (d0 === D(A[2], A[3]) && d0 === D(B[0], B[1]) && d0 === D(B[2], B[3])) return false;   // ganz in einem Dreieck: eben
       const M = (i, u, v) => { const a = A[i] + (A[i + (i > 3 ? 1 : 2)] - A[i]) * u, b = B[i] + (B[i + (i > 3 ? 1 : 2)] - B[i]) * u; return a + (b - a) * v; }, U = w > 3.5 ? [0, .25, .5, .75, 1] : [0, .5, 1]; let n = false;
-      for (const v of [0, .25, .5, .75, 1]) { if (n) break; for (const u of U) { const e = H(M(0, u, v), M(1, u, v)) + lift - M(4, u, v); if (e > (coarse ? .13 : .09) || e < (coarse ? -.3 : -.2)) { n = true; break; } } } if (!n) return false;
+      for (const v of [0, .25, .5, .75, 1]) { if (n) break; for (const u of U) { const e = H(M(0, u, v), M(1, u, v)) + lift - M(4, u, v); if (e > (coarse ? .13 : .09) || e < (coarse ? -.11 : -.06)) { n = true; break; }   // auch in Mulden: sonst liegen Pfeile und Linien (Gelände + 0,21 m) unter dem Belag
+        } } if (!n) return false;
       const nx = Math.max(1, Math.round(w / (coarse ? 3.6 : 2.6))), ny = Math.max(2, Math.round(Math.hypot(B[0] - A[0], B[1] - A[1]) / (coarse ? 4 : 2.7))), b0 = o.pos.length / 3;
       for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / ny, x = M(0, u, v), z = M(1, u, v); if (eigen && (x < ox || x > ox + REG || z < oz || z > oz + REG)) o.rand.push(o.pos.length / 3, x, z, lift);
         o.pos.push(x - ox, H(x, z) + lift - M(10, u, v), z - oz); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); o.fb.push(w * (.5 - u), A[6] + (B[6] - A[6]) * v, w / 2); o.fe.push(M(7, u, v), A[9], saat);
@@ -2268,7 +2296,7 @@ function ortGlas(m, mask) { const vor = m.onBeforeCompile;
 function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ortWand[i];
   const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); const im = g.getImageData(0, 0, w, h), D = im.data; for (let p = 0, j = 0; p < D.length; p += 4, j++) { const n = (h2(j % w + 3, (j / w | 0) + 77) - .5) * 14 + (h2((j % w >> 4) + 9, (j / w | 0) >> 4) - .5) * 6; D[p] += n; D[p + 1] += n; D[p + 2] += n; } g.putImageData(im, 0, 0);
     if (holz) for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(60,40,20,.35)'; g.fillRect(x, 0, 2, h); g.fillStyle = `rgba(${h2(x, 3) < .5 ? '0,0,0' : '255,240,220'},${(h2(x, 5) * .08).toFixed(3)})`; g.fillRect(x + 2, 0, 14, h); } }, true);
-  const mat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); _ortWand[i] = mat; return mat; }
+  const mat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); mat.onBeforeCompile = sh => putzAlt(sh, '1.0', false, holz ? .6 : 1); mat.customProgramCacheKey = () => 'ortwand1' + i; _ortWand[i] = mat; return mat; }
 const _oc = new THREE.Color();
 function ortRGB(hx, sd) { _oc.set(hx); return [Math.min(255, _oc.r * sd * 255) | 0, Math.min(255, _oc.g * sd * 255) | 0, Math.min(255, _oc.b * sd * 255) | 0]; }
 // Wand w eines geplanten Hauses h: schlichte Wand nach o (pos, nor, uv, col, idx), Bauteile nach t (Atlas). base = Erdgeschossboden (m ü. M.)

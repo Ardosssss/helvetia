@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Hausmauern mit Putzkorn und Verwitterung (29.12.2026)
+
+- **Befund:** Die Mauern waren makellos glatt und einfarbig. In Mulden lag die Fahrbahn bis 20 cm über dem Gelände, Pfeile und Linien (Gelände + 0,21 m) verschwanden dort teilweise darunter.
+- **Mauern** (`src/putz.js`, neu, für alle gezeichneten Fassaden, Wohnblöcke und Büros sowie die Häuser von Beromünster): feines Putzkorn aus der Nähe (Desktop), wolkige Tönung, senkrechte Ablaufspuren und im Erdgeschoss ein dunklerer Spritzwasserstreifen über dem Boden. Nur auf Wandflächen, nicht auf Fenstern, Läden und Türen.
+- **Strassen** (`strassenBau` in `src/c_zone.js`): Fahrbahnen sind auch in Mulden feiner geteilt.
+- **Genähert:** Lage und Stärke der Spuren sind gestreut, das Alter je Haus ist aus dem Farbton der Wand abgeleitet, nicht aus dem Baujahr. Industriehallen mit Fotofassade sind unverändert.
+- **Geprüft:** Zug, Locarno, St. Gallen, Bern (Rathausgasse), Thun, Beromünster; Handy: Zug. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Zürich 158 und 164 ms vorher, 168 und 170 ms nachher; Zug 135 und 210 ms vorher, 220 und 211 ms nachher.
+- **Regression** (TAG putz): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 867 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,9 Bilder/s (Median 150 ms, beim letzten Livegang 133 ms).
+
 ## Livegang 250 (29.12.2026)
 
 - **Stand:** Commit c3bd93b (Luftperspektive und ferne Wälder) auf allen vier Zweigen.

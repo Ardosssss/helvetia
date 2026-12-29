@@ -72,7 +72,7 @@ function ortGlas(m, mask) { const vor = m.onBeforeCompile;
 function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ortWand[i];
   const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); const im = g.getImageData(0, 0, w, h), D = im.data; for (let p = 0, j = 0; p < D.length; p += 4, j++) { const n = (h2(j % w + 3, (j / w | 0) + 77) - .5) * 14 + (h2((j % w >> 4) + 9, (j / w | 0) >> 4) - .5) * 6; D[p] += n; D[p + 1] += n; D[p + 2] += n; } g.putImageData(im, 0, 0);
     if (holz) for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(60,40,20,.35)'; g.fillRect(x, 0, 2, h); g.fillStyle = `rgba(${h2(x, 3) < .5 ? '0,0,0' : '255,240,220'},${(h2(x, 5) * .08).toFixed(3)})`; g.fillRect(x + 2, 0, 14, h); } }, true);
-  const mat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); _ortWand[i] = mat; return mat; }
+  const mat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); mat.onBeforeCompile = sh => putzAlt(sh, '1.0', false, holz ? .6 : 1); mat.customProgramCacheKey = () => 'ortwand1' + i; _ortWand[i] = mat; return mat; }
 const _oc = new THREE.Color();
 function ortRGB(hx, sd) { _oc.set(hx); return [Math.min(255, _oc.r * sd * 255) | 0, Math.min(255, _oc.g * sd * 255) | 0, Math.min(255, _oc.b * sd * 255) | 0]; }
 // Wand w eines geplanten Hauses h: schlichte Wand nach o (pos, nor, uv, col, idx), Bauteile nach t (Atlas). base = Erdgeschossboden (m ü. M.)

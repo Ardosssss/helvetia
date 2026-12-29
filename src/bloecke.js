@@ -79,5 +79,5 @@ function blkMat() { if (BLK.mat) return BLK.mat; const N = BLK.N, t = BLK.tex = 
       if (bE > 3.5 && bE < 7.5 || bE > 9.5) { if (blkFix.y >= 0.) bE = blkFix.y; } else if (blkFix.x >= 0.) bE = blkFix.x;
       vec4 bT = texture(blk, vec3(bU, bE)); vec2 bF = fwidth(bU); float bK = smoothstep(.1, .3, max(min(bF.x, bF.y), max(bF.x, bF.y) / ${coarse ? 4 : 8}.)); vec2 bA = mix(vec2(smoothstep(.6, .9, bT.a), 1. - smoothstep(.12, .38, bT.a)), blkAnteil[int(bE)], bK);
       diffuseColor.rgb = bT.rgb; diffuseColor.a = opacity;`).replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(1.), vColor, bA.x);')
-      .replace('vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv);', 'vec4 emissiveColor = vec4(mix(vec3(1., .69, .35), vec3(1., .86, .66), fract(sin(dot(floor(bU * 2.), vec2(41.3, 17.9)) + fSeed) * 9127.3)) * bA.y, 1.);'); };
-  m.customProgramCacheKey = () => 'block1'; nightMats.push(m); return m; }
+      .replace('vec4 emissiveColor = texture2D(emissiveMap, vEmissiveMapUv);', 'vec4 emissiveColor = vec4(mix(vec3(1., .69, .35), vec3(1., .86, .66), fract(sin(dot(floor(bU * 2.), vec2(41.3, 17.9)) + fSeed) * 9127.3)) * bA.y, 1.);'); putzAlt(sh, 'bA.x', false, .85); };
+  m.customProgramCacheKey = () => 'block2'; nightMats.push(m); return m; }

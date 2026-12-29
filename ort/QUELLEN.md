@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 250 (29.12.2026)
+
+- **Stand:** Commit c3bd93b (Luftperspektive und ferne Wälder) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Die Berge um Lugano und Interlaken liegen im bläulichen Dunst und sind nicht mehr schwarz, die Spiegelung im See passt dazu. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Luftperspektive und ferne Wälder (29.12.2026)
 
 - **Befund:** Der Dunst wuchs mit dem Quadrat der Distanz und tat bis 5 km fast nichts (1 % in 3 km). Hügel wie der Monte Brè oder die Berge um Interlaken wirkten wie ausgeschnitten und fast schwarz. Ferne Wälder sind im Luftbild durch die Schatten zwischen den Kronen fast schwarz (Emmental).

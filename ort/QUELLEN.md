@@ -1255,6 +1255,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Wasser mit feiner Kräuselung (29.12.2026)
+
+- **Befund:** Die kürzeste Welle auf Seen und Flüssen war 1,8 m lang, und die langen Wellen bis 14 m hatten am meisten Neigung. Aus der Nähe sah das Wasser aus wie Öl, mit dunklen Flecken im Spiegelbild.
+- **Neu:** Eine gezeichnete, nahtlose Wellentextur mit 72 Wellen (`wellenTex` in `src/b_world.js`) liegt in zwei Grössen übereinander. Sie deckt Wellen von rund 5 cm bis 2 m ab, die Richtung ist um den Wind gestreut. Die langen Wellen sind auf rund ein Drittel gedämpft. In der Ferne mittelt sich die Kräuselung weg und das Spiegelbild wird unschärfer.
+- **Genähert:** Windstärke (leichter Wind, überall gleich), Windrichtung, Stärke der Kräuselung.
+- **Geprüft:** Rapperswil (Mittag und Abend), Thun und Luzern auf dem Desktop, Rapperswil auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy in Rapperswil (Median, Software-Grafik, zwei Läufe): 296 und 296 ms vorher, 301 und 313 ms nachher.
+- **Regression** (TAG welle): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,0 (Median 133 ms), 0 Fehler.
+
 ## Livegang 239 (29.12.2026)
 
 - **Stand:** Commit 400c522 (Schattenhänge aufgehellt, Ersatzfichten grün, Pipeline für fehlende Bäume) auf allen vier Zweigen. Die nachgerechneten Bäume sind noch nicht dabei.

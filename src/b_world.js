@@ -150,17 +150,26 @@ function spiegelUpd(x, y, z, now) {
       else for (const q of [o, u]) { SPG.cd[q] = 95; SPG.cd[q + 1] = 115; SPG.cd[q + 2] = 75; SPG.cd[q + 3] = 127; }
       SPG.data[o] = hf(g); SPG.data[o + 1] = hf(gs / 1000); SPG.data[o + 2] = hf(yw - y); SPG.data[o + 3] = hf(1); } }
   SPG.tex.needsUpdate = SPG.ct.needsUpdate = true; }
+/* Kräuselung des Wassers bei leichtem Wind (genähert): Rot und Grün Steigung nach Osten und Süden, Summe von 72 Wellen mit 4 bis 46 Wellen je Kachel, Richtung um den Wind gestreut (±45°),
+   Steigung je Welle fast unabhängig von ihrer Länge (kurze Wellen sind flacher, aber steiler gestaffelt). Nahtlos, weil jede Welle ganzzahlig oft in die Kachel passt; in der Ferne mittelt die
+   Mip-Stufe die Neigung weg, dafür wird das Spiegelbild unschärfer. Der Shader legt sie in zwei Grössen übereinander (8 m und 2,5 m je Kachel: Wellen von 2 m bis 5 cm). */
+let _wellenTex = null;
+function wellenTex() { if (_wellenTex) return _wellenTex; const N = coarse ? 256 : 512, r = rng32(7331), T = new Float32Array(N).map((_, i) => Math.cos(i / N * TAU)), X = new Float32Array(N * N), Y = new Float32Array(N * N);
+  for (let w = 0; w < 72; w++) { const k = 4 * Math.pow(11.5, (w + r()) / 72), g = (r() + r() + r() - 1.5) * 1.05 + .65 + (w % 9 ? 0 : Math.PI), kx = Math.round(k * Math.cos(g)), ky = Math.round(k * Math.sin(g)), l = Math.hypot(kx, ky); if (l < 3) continue; const a = Math.pow(l, -.25), ax = kx / l * a, ay = ky / l * a, ph = r() * N | 0;
+    for (let y = 0, i = 0; y < N; y++) { let p = ky * y + ph; for (let x = 0; x < N; x++, i++, p += kx) { const c = T[((p % N) + N) % N]; X[i] += ax * c; Y[i] += ay * c; } } }
+  let q = 0; for (let i = 0; i < N * N; i++) q += X[i] * X[i] + Y[i] * Y[i]; q = 127.5 / (4 * Math.sqrt(q / N / N)); const D = new Uint8Array(N * N * 4), c = v => clamp(v * q + 127.5, 0, 255); for (let i = 0; i < N * N; i++) { D[i * 4] = c(X[i]); D[i * 4 + 1] = c(Y[i]); D[i * 4 + 2] = 128; D[i * 4 + 3] = 255; }   // 1 Einheit = 4 mal die mittlere Steigung
+  const t = _wellenTex = new THREE.DataTexture(D, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = coarse ? 2 : 8; t.needsUpdate = true; return t; }
 function lakeMaterial() {
   const mat = new THREE.MeshPhongMaterial({
     color: 0x1c4c57, specular: 0xd8e4e4, shininess: 120, transparent: true, opacity: 0.93
   });
   mat.onBeforeCompile = shader => {
-    shader.uniforms.rippleTime = waterTime; shader.uniforms.skyRefl = { value: skyU.hor.value }; shader.uniforms.skyTop = { value: skyU.top.value };
+    shader.uniforms.rippleTime = waterTime; shader.uniforms.krTex = { value: wellenTex() }; shader.uniforms.skyRefl = { value: skyU.hor.value }; shader.uniforms.skyTop = { value: skyU.top.value };
     shader.uniforms.spTex = SPG.u; shader.uniforms.spCol = SPG.cu; shader.uniforms.spCam = SPG.cam; shader.uniforms.spLand = SPG.land; shader.uniforms.wfTex = SEEF.u; shader.uniforms.wfRect = SEEF.rect; shader.uniforms.wfMit = SEEF.mit;
-    shader.vertexShader = 'varying vec3 waterW;\n' + shader.vertexShader.replace(
-      '#include <project_vertex>', '#include <project_vertex>\nwaterW = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+    shader.vertexShader = 'varying vec3 waterW; varying vec2 waterL;\n' + shader.vertexShader.replace(
+      '#include <project_vertex>', '#include <project_vertex>\nwaterW = (modelMatrix * vec4(transformed, 1.0)).xyz; waterL = transformed.xz;'   // waterL: Lage in der Region, genau genug für Wellen von 5 cm
     );
-    shader.fragmentShader = `uniform float rippleTime; uniform vec3 skyRefl, skyTop, spCam, spLand, wfRect, wfMit; uniform sampler2D spTex, spCol, wfTex; varying vec3 waterW;
+    shader.fragmentShader = `uniform sampler2D krTex; varying vec2 waterL; uniform float rippleTime; uniform vec3 skyRefl, skyTop, spCam, spLand, wfRect, wfMit; uniform sampler2D spTex, spCol, wfTex; varying vec3 waterW;
 float spH(vec2 q) { vec3 p3 = fract(vec3(q.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float spN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(spH(i), spH(i + vec2(1, 0)), f.x), mix(spH(i + vec2(0, 1)), spH(i + 1.), f.x), f.y); }
 // Wellenzug k: Steigung, ausgeblendet, sobald ein Bildpunkt mehr als rund ein Viertel der Wellenlänge deckt (sonst Streifen und Flimmern)
@@ -191,10 +200,13 @@ float spN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); 
       vec2 p = waterW.xz; float fw = max(length(fwidth(p)), 1e-3), gust = .45 + .8 * spN(p * .007 + vec2(t * .013, t * .007));
       vec2 slope = SPW(vec2(.42,.21), 1., t * 1.4) + SPW(vec2(.16,-.34), 1., -t * 1.1) + SPW(vec2(-.71,.53), .55, t * 1.9 + sin(p.y * .05))
                  + SPW(vec2(1.13,.87), .3, -t * 2.3 + sin(p.x * .07)) + SPW(vec2(2.3,-1.4), .16, t * 3.1 + sin(p.y * .11)) + SPW(vec2(-1.9,-2.9), .12, -t * 3.6 + sin(p.x * .13));
-      vec3 wN = normalize(vec3(slope.x * .16 * gust, 1.0, slope.y * .16 * gust));
+      // lange Wellen schwach, darüber die Kräuselung in zwei Grössen, die mit dem Wind zieht; ruhigere Flecken von einigen Metern
+      float fleck = .55 + .75 * spN(p * .11 + vec2(-t * .05, t * .03)); vec2 kr = (texture2D(krTex, waterL / 8.0 + fract(vec2(t * .021, t * .016))).rg - .5) * .30;
+      if (fw < .12) kr += (texture2D(krTex, vec2(waterL.y, -waterL.x) / 2.5 + fract(vec2(-t * .05, t * .037))).gr * vec2(-1.0, 1.0) + vec2(.5, -.5)) * .22 * (1.0 - smoothstep(.03, .12, fw));
+      vec2 nei = slope * .055 * gust + kr * gust * fleck; vec3 wN = normalize(vec3(nei.x, 1.0, nei.y));
       normal = normalize(mat3(viewMatrix) * wN);
       // nicht mehr aufgeloeste Wellen verwischen das Spiegelbild (unscharf, in Boeen staerker)
-      float spBl = .015 + .04 * gust * smoothstep(.3, 4.0, fw);`
+      float spBl = .015 + gust * (.022 * smoothstep(.02, .5, fw) + .022 * smoothstep(.3, 4.0, fw));`
     );
   };
   return mat;

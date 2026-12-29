@@ -314,11 +314,27 @@ function objWasserA(R, x, z) {       // Fläche (m²) des Gewässers, in dem (x,
     for (const r of [P[k][0], ...P[k][1]]) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], c = r[i]; if ((c.y > lz) !== (a.y > lz) && lx < a.x + (lz - a.y) * (c.x - a.x) / (c.y - a.y)) inn = !inn; }
     if (inn) best = Math.max(best, P[k][1].reduce((s, h) => s - F(h), F(P[k][0]))); }
   return best; }
-let objStrahlMat = null;
-function objFontaene(R, x, y, z, h) {  // Fontäne im See oder Teich: durchscheinender Wasserstrahl ab der Wasserfläche (eigenes Netz, kein Trog, keine Kollision)
-  if (!objStrahlMat) objStrahlMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .8, emissive: 0x667788 });
-  const r = h > 40 ? 4 : clamp(h * .08, .3, 1.5), ms = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10).translate(0, h / 2, 0), objStrahlMat);
-  ms.position.set(x - R.x0, y, z - R.z0); R.g.add(ms); }
+/* Fontäne im See oder Teich und Wasserstrahl im Becken: Tropfen im Vertex-Shader (kein Trog, keine Kollision). Jeder Tropfen steigt mit der Austrittsgeschwindigkeit für die Strahlhöhe h
+   (v = Wurzel aus 2 g h; Jet d'eau 140 m: 52 m/s), wird oben langsam und fällt als Gischt mit begrenzter Fallgeschwindigkeit; der Wind (bootWind, 4 m/s mit Böen, genähert) trägt die Gischt fort.
+   Attribute: position = (h, Zufall, Zufall), ft = (Phase, Zufall, Zufall, Zufall). Hohe Strahlen (ab 60 m) sind abends bis 23.15 Uhr weiss angestrahlt (genähert). */
+const OBJ_F = { t: { value: 0 }, wind: { value: new THREE.Vector2(2, 2) }, geo: new Map(), mat: null, hell: null };
+function objStrahlMat() { const m = new THREE.PointsMaterial({ color: 0xffffff, size: 1, transparent: true, depthWrite: false });
+  m.onBeforeCompile = sh => { sh.uniforms.fT = OBJ_F.t; sh.uniforms.fW = OBJ_F.wind; sh.vertexShader = 'attribute vec4 ft;\nuniform float fT;\nuniform vec2 fW;\nvarying float fA;\nvarying float fS;\nfloat fG;\n' + sh.vertexShader.replace('#include <begin_vertex>', `
+    float h = position.x * (.9 + .1 * ft.y), v = sqrt(19.62 * h), los = position.z < .5 ? mix(1., .3 + 1.4 * position.z, smoothstep(5., 80., position.x)) : 1., tu = v / 9.81 * los, ho = v * tu - 4.905 * tu * tu, vf = mix(3. + 1.6 * sqrt(h), 7. + 7. * ft.z, smoothstep(6., 40., h)), ta = vf / 9.81, T = tu + ho / vf + ta * .8;     // Steigzeit (hohe Strahlen: die Hälfte löst sich schon unterwegs als Vorhang ab), Fallgeschwindigkeit der Gischt, Dauer
+    float t = fract(fT / T + ft.x) * T, tf = max(0., t - tu), ts = min(t, tu), w = ft.w * 6.2832, gross = smoothstep(5., 80., h), y = v * ts - 4.905 * ts * ts - vf * (tf - ta * (1. - exp(-tf / ta)));
+    float r = (.02 + sqrt(position.y) * mix(mix(.075, .026, smoothstep(2., 16., position.x)), .014, gross) * v * (ts + tf * mix(1., .55, gross))); vec3 transformed = vec3(cos(w) * r, max(y, 0.), sin(w) * r);
+    float trieb = (.12 * ts + tf * (.55 + .45 * ft.z)) * mix(.12, 1., gross); transformed.xz += fW * trieb + vec2(sin(fT * .7 + t * 1.3 + w), cos(fT * .6 + t * 1.1 + w)) * tf * .28 * gross;
+    float o = clamp(y / h, 0., 1.); fG = mix(mix(.03 + .012 * h, .07 + .042 * h, o), mix(.7, 3.8, o), gross) + tf * mix(.03 + .02 * h, .75, gross); fA = tf > 0. ? mix(.42, .13, gross) * (1. - smoothstep(.7, 1., tf / (T - tu))) : mix(.75, .62, o); fS = position.z;`)
+    .replace('gl_PointSize = size;', 'gl_PointSize = max(fG * projectionMatrix[1][1], 0.);').replace('#include <fog_vertex>', '#include <fog_vertex>\nif (gl_PointSize < 1.5) { fA *= gl_PointSize / 1.5; gl_PointSize = 1.5; }');
+    sh.fragmentShader = 'varying float fA;\nvarying float fS;\n' + sh.fragmentShader.replace('#include <color_fragment>', 'vec2 fp = gl_PointCoord - .5; float fr = length(fp) * 2., fn = .75 + .25 * sin(fp.x * 17. + fS * 40.) * sin(fp.y * 13. + fS * 23.); diffuseColor.a = fA * fn * (1. - smoothstep(.15, 1., fr)); diffuseColor.rgb *= .92 + .08 * fp.y * -2.;'); };
+  return m; }
+function objFontaene(R, x, y, z, h) { if (!OBJ_F.mat) { OBJ_F.mat = objStrahlMat(); OBJ_F.hell = objStrahlMat(); }
+  const hr = Math.round(h * 2) / 2 || .5; let g = OBJ_F.geo.get(hr); if (!g) { const n = Math.round((hr >= 60 ? 4600 : 160 + 34 * Math.sqrt(hr) * Math.min(7, hr)) * (coarse ? .45 : 1)), P = new Float32Array(n * 3), F = new Float32Array(n * 4), rnd = rng32(hr * 977 | 0);
+    for (let i = 0; i < n; i++) { P[i * 3] = hr; P[i * 3 + 1] = rnd(); P[i * 3 + 2] = rnd(); F[i * 4] = i / n; F[i * 4 + 1] = rnd(); F[i * 4 + 2] = rnd(); F[i * 4 + 3] = rnd(); }
+    g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('ft', new THREE.BufferAttribute(F, 4)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, hr / 2, 0), hr * .9 + 2); OBJ_F.geo.set(hr, g); }
+  const m = new THREE.Points(g, hr >= 60 ? OBJ_F.hell : OBJ_F.mat); m.position.set(x - R.x0, y, z - R.z0); m.renderOrder = 2; R.g.add(m); }
+function updFontaenen(dt) { if (!OBJ_F.mat) return; const t = OBJ_F.t.value = (OBJ_F.t.value + dt) % 7200, w = bootWind(), v = 4 + 1.4 * Math.sin(t * .13) + .7 * Math.sin(t * .41 + 2), day = fgTag().day, k = .1 + .9 * day;
+  OBJ_F.wind.value.set(Math.sin(w) * v, Math.cos(w) * v); OBJ_F.mat.color.setRGB(k * .97, k * .99, k * 1.02); const a = state.time > 12 && state.time < 23.25 ? Math.max(k, .85) : k; OBJ_F.hell.color.setRGB(a, a, a * 1.02); }
 async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms je Bild), damit grosse Städte beim Nachladen nicht ruckeln
   const x0 = R.x0, z0 = R.z0, rnd = rng32(R.ix * 31337 + R.iz * 7331 | 0), felder = new Map(), drop = function () { this.array = null; }; R.objN = []; R.objW = []; R.objMs = []; R.objK = [];
   let t0 = performance.now(), n = 0; const feld = new Map(); if (R.b3) for (const C of R.b3.ch) feld.set(Math.floor(C.x / 400) + ',' + Math.floor(C.z / 400), C.n);

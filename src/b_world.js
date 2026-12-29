@@ -84,19 +84,20 @@ const tnodes = new Map(); let tFrame = 0, tBudget = 0;
 const waterTime = { value: 0 };
 /* Spiegelung von Ufer, Hügeln und Bergen im See (genähert): Tabelle ab Kamera, 64 Richtungen × 32 Abstandsstufen (4 m bis 20 km, logarithmisch).
    Je Richtung und Startpunkt P im Abstand d0: steilster Winkel (tan), unter dem das Gelände hinter P über den Wasserspiegel ragt (Erdkrümmung mit Refraktion k = 0,13),
-   Abstand dieses Punkts von P, Wasserspiegel (erstes Wasser in dieser Richtung); in einer zweiten Tabelle die Farbe dort aus dem feinsten geladenen Luftbild
-   (Wald dunkel, Wiesen hell, Fels grau) und die Beleuchtung des Hangs (Lambert mit 35 % Himmelslicht, bezogen auf ebenes Land). Land trägt 6 m Bewuchs und Häuser (genähert).
+   Abstand dieses Punkts von P, Wasserspiegel (erstes Wasser in dieser Richtung); in einer zweiten Tabelle die Farbe des sichtbaren Hangs aus dem feinsten geladenen Luftbild
+   (Wald dunkel, Wiesen hell, Fels grau) und seine Beleuchtung (Lambert mit 35 % Himmelslicht, bezogen auf ebenes Land), je gemittelt über bis zu fünf Punkte der oberen (Zeilen 0 bis 31)
+   und der unteren Hälfte (32 bis 63): so färbt ein einzelner Felsschatten am Grat nicht das ganze Spiegelbild. Land trägt 6 m Bewuchs und Häuser (genähert).
    Neu nach 40 m Weg oder 10 s, höchstens alle 0,4 s. Der Shader spiegelt dort, wo der Spiegelstrahl unter diesem Winkel bleibt, Gelände statt Himmel;
    Licht aus Sonnenfarbe und Horizontfarbe (Anteile genähert, so hell wie das Land daneben), Dunst wie der Nebel der Szene. */
 const SPG = { NA: 64, ND: 32, x: 1e9, y: 1e9, z: 1e9, t: -1e9, cam: { value: new THREE.Vector3(0, -1e5, 0) }, land: { value: new THREE.Color() }, lc: new THREE.Color().setRGB(.2, .25, .12) };
 SPG.data = new Uint16Array(SPG.NA * SPG.ND * 4); SPG.tex = new THREE.DataTexture(SPG.data, SPG.NA, SPG.ND, THREE.RGBAFormat, THREE.HalfFloatType);
 SPG.tex.magFilter = SPG.tex.minFilter = THREE.LinearFilter; SPG.tex.wrapS = THREE.RepeatWrapping; SPG.u = { value: SPG.tex };
-SPG.cd = new Uint8Array(SPG.NA * SPG.ND * 4); SPG.ct = new THREE.DataTexture(SPG.cd, SPG.NA, SPG.ND); SPG.ct.magFilter = SPG.ct.minFilter = THREE.LinearFilter; SPG.ct.wrapS = THREE.RepeatWrapping; SPG.cu = { value: SPG.ct };
+SPG.cd = new Uint8Array(SPG.NA * SPG.ND * 8); SPG.ct = new THREE.DataTexture(SPG.cd, SPG.NA, SPG.ND * 2); SPG.ct.magFilter = SPG.ct.minFilter = THREE.LinearFilter; SPG.ct.wrapS = THREE.RepeatWrapping; SPG.cu = { value: SPG.ct };
 function spFarbe(L, x, z, o) {     // Luftbildfarbe (sRGB-Bytes, 3 × 3 Bildpunkte gemittelt) aus dem ersten Bild der Liste, das (x, z) enthält; sonst Wiesengrün (genähert)
   for (const im of L) { if (x < im.x0 || x >= im.x1 || z < im.z0 || z >= im.z1) continue; const pw = im.pw, u = clamp((x - im.x0) / (im.x1 - im.x0) * pw | 0, 1, pw - 2), v = clamp((z - im.z0) / (im.z1 - im.z0) * pw | 0, 1, pw - 2); let r = 0, g = 0, b = 0;
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = ((v + j) * pw + u + i) * 4; r += im.px[q]; g += im.px[q + 1]; b += im.px[q + 2]; } SPG.cd[o] = r / 9; SPG.cd[o + 1] = g / 9; SPG.cd[o + 2] = b / 9; return; }
-  SPG.cd[o] = 95; SPG.cd[o + 1] = 115; SPG.cd[o + 2] = 75; }
-SPG.D = []; for (let d = 4; d < 25000; d *= 1.04) SPG.D.push(d); SPG.Hr = new Float32Array(SPG.D.length);
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const q = ((v + j) * pw + u + i) * 4; r += im.px[q]; g += im.px[q + 1]; b += im.px[q + 2]; } SPG.mc[o] = r / 9; SPG.mc[o + 1] = g / 9; SPG.mc[o + 2] = b / 9; return; }
+  SPG.mc[o] = 95; SPG.mc[o + 1] = 115; SPG.mc[o + 2] = 75; }
+SPG.D = []; for (let d = 4; d < 25000; d *= 1.04) SPG.D.push(d); SPG.Hr = new Float32Array(SPG.D.length); SPG.mc = new Float32Array(SPG.D.length * 4 + 4); SPG.md = new Uint8Array(SPG.D.length); SPG.vi = new Uint16Array(SPG.D.length); SPG.vq = new Float32Array(SPG.D.length);
 /* Wasserfarbe aus dem Luftbild: jeder See und Fluss in der Farbe, die das Luftbild dort zeigt (Sempachersee grün, Thunersee blau, Brienzersee türkis, Zürichsee
    fast schwarz), statt einem Türkis für alle. Karte 128 × 128 Felder zu 64 m (8,2 km) um die Kamera: je Feld bis 9 Punkte auf dem Wasser, Farbe des feinsten
    geladenen Luftbilds dort (Median je Kanal, gegen Boote und Glanzstellen), über Wasserfelder 3 × 3 geglättet. Landfelder am Ufer erhalten die Farbe der
@@ -135,11 +136,15 @@ function spiegelUpd(x, y, z, now) {
     for (let i = 0; i < nD; i++) { const px = x + cx * D[i], pz = z + cz * D[i]; Hr[i] = H(px, pz); if (yw < -1e8 && waterLevel(px, pz) > -1e8) yw = wasserSicht(px, pz); }
     if (yw < -1e8) yw = yd;
     for (let i = 0; i < nD; i++) { const r = Hr[i] - yw; Hr[i] = r > .5 ? r + 6 * Math.min(1, (r - .5) / 2) : r; }
-    for (let k = 0, i0 = 0; k < ND; k++) { const d0 = 4 * Math.pow(5000, k / (ND - 1)); let g = -1, gs = 25000, gi = -1; while (i0 < nD && D[i0] <= d0) i0++;
-      for (let i = i0; i < nD; i++) { const s = D[i] - d0, q = (Hr[i] - s * s * 6.83e-8) / (s + 10); if (q > g) { g = q; gs = s; gi = i; } }
-      const o = (k * NA + a) * 4; let li = 1; if (gi >= 0) { const qx = x + cx * D[gi], qz = z + cz * D[gi], e = Math.max(10, D[gi] * .01), nx = (H(qx - e, qz) - H(qx + e, qz)) / (2 * e), nz = (H(qx, qz - e) - H(qx, qz + e)) / (2 * e), nl = Math.hypot(nx, 1, nz);
-        li = (.35 + .65 * Math.max(0, (nx * sd.x + sd.y + nz * sd.z) / nl)) / l0; spFarbe(IL, qx, qz, o); } else spFarbe(IL, 1e9, 1e9, o);
-      SPG.data[o] = hf(g); SPG.data[o + 1] = hf(gs / 1000); SPG.data[o + 2] = hf(yw - y); SPG.data[o + 3] = hf(1); SPG.cd[o + 3] = clamp(li, .1, 2) * 127; } }
+    SPG.md.fill(0); const V = SPG.vi, Vq = SPG.vq, F = i => { if (SPG.md[i]) return; SPG.md[i] = 1; const qx = x + cx * D[i], qz = z + cz * D[i], e = Math.max(10, D[i] * .01), nx = (H(qx - e, qz) - H(qx + e, qz)) / (2 * e), nz = (H(qx, qz - e) - H(qx, qz + e)) / (2 * e), nl = Math.hypot(nx, 1, nz);
+      SPG.mc[i * 4 + 3] = (.35 + .65 * Math.max(0, (nx * sd.x + sd.y + nz * sd.z) / nl)) / l0; spFarbe(IL, qx, qz, i * 4); };
+    const mittel = (a0, a1, o) => { let r = 0, g = 0, b = 0, l = 0; const n = Math.min(5, a1 - a0); for (let q = 0; q < n; q++) { const i = V[a0 + ((q + .5) * (a1 - a0) / n | 0)]; F(i); r += SPG.mc[i * 4]; g += SPG.mc[i * 4 + 1]; b += SPG.mc[i * 4 + 2]; l += SPG.mc[i * 4 + 3]; }
+      SPG.cd[o] = r / n; SPG.cd[o + 1] = g / n; SPG.cd[o + 2] = b / n; SPG.cd[o + 3] = clamp(l / n, .1, 2) * 127; };
+    for (let k = 0, i0 = 0; k < ND; k++) { const d0 = 4 * Math.pow(5000, k / (ND - 1)); let g = -1, gs = 25000, nV = 0; while (i0 < nD && D[i0] <= d0) i0++;
+      for (let i = i0; i < nD; i++) { const s = D[i] - d0, q = (Hr[i] - s * s * 6.83e-8) / (s + 10); if (q > g) { g = q; gs = s; if (q > 0) { V[nV] = i; Vq[nV++] = q; } } }          // sichtbare Punkte des Hangs: jeder überragt alle näheren
+      const o = (k * NA + a) * 4, u = o + NA * ND * 4; if (nV) { let m = 0; while (m < nV - 1 && Vq[m] < g * .5) m++; mittel(m, nV, o); if (m) mittel(0, m, u); else for (let q = 0; q < 4; q++) SPG.cd[u + q] = SPG.cd[o + q]; }
+      else for (const q of [o, u]) { SPG.cd[q] = 95; SPG.cd[q + 1] = 115; SPG.cd[q + 2] = 75; SPG.cd[q + 3] = 127; }
+      SPG.data[o] = hf(g); SPG.data[o + 1] = hf(gs / 1000); SPG.data[o + 2] = hf(yw - y); SPG.data[o + 3] = hf(1); } }
   SPG.tex.needsUpdate = SPG.ct.needsUpdate = true; }
 function lakeMaterial() {
   const mat = new THREE.MeshPhongMaterial({
@@ -167,9 +172,10 @@ float spN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); 
       vec3 sV = normalize(waterW - cameraPosition), sR = reflect(sV, normalize(vec3(wN.x * .5, wN.y, wN.z * .5)));   // halbe Neigung: Spiegelbild nur leicht zerrissen
       float tr = max(sR.y, 0.0) / max(length(sR.xz), 1e-3), dP = length(waterW.xz - spCam.xz);
       vec2 su = vec2(atan(sR.z, sR.x) / 6.2831853 + .5, (log(max(dP, 4.0) / 4.0) / log(5000.0) * 31.0 + .5) / 32.0);
-      vec4 sp = texture2D(spTex, su), sc = texture2D(spCol, su);
+      vec4 sp = texture2D(spTex, su);
       float sD = max(sp.g * 1000.0, 30.0), th = sp.r + clamp((sp.b + spCam.y - waterW.y) / sD, -.2, .2);
       float mk = smoothstep(-spBl, spBl, th - tr) * step(-1e4, spCam.y);
+      vec4 sc = mix(texture2D(spCol, vec2(su.x, su.y * .5 + .5)), texture2D(spCol, vec2(su.x, su.y * .5)), smoothstep(.2, .8, tr / max(th, 1e-3)));   // unten Ufer, oben Grat
       float hz = 1.0 - exp(-pow((sD + dP) * ${FOGD.toFixed(7)}, 2.0));
       refl = mix(refl, mix(pow(sc.rgb, vec3(2.2)) * (sc.a * 2.0) * spLand, skyRefl, hz), mk);
       outgoingLight = mix(outgoingLight, refl * .72, clamp(.08 + .72 * fres, 0.0, .85));

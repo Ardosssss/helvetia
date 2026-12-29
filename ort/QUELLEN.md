@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fontänen aus Tropfen, Bergspiegelung ohne schwarze Streifen (29.12.2026)
+
+- **Befund:** Der Jet d'eau und alle anderen Wasserstrahlen waren ein starrer weisser Kegel. In Bergseen (Gotthardpass) zeigte die Spiegelung fast schwarze Streifen: Je Richtung bestimmte ein einziger Punkt am Grat die Farbe des ganzen Spiegelbilds, oft ein Felsschatten im Luftbild.
+- **Neu:**
+  - **Fontänen** (`src/objekte.js`): Tropfen im Vertex-Shader. Sie steigen mit der Austrittsgeschwindigkeit für die Strahlhöhe (Jet d'eau 140 m nach OSM: 52 m/s), werden oben langsam und fallen als Gischt. Bei hohen Strahlen löst sich die Hälfte schon unterwegs und bildet den Vorhang am Strahl. Der Wind trägt die Gischt fort (4 m/s mit Böen, genähert). Bündelung und Tropfengrösse richten sich nach der Höhe.
+  - Der Jet d'eau ist abends bis 23.15 Uhr weiss angestrahlt (genähert). 4600 Tropfen, Handy 2070; kleine Brunnen 160 bis 400.
+  - **Spiegelung** (`src/b_world.js`): Die Farbe wird über bis zu fünf sichtbare Punkte des Hangs gemittelt, getrennt nach unterer und oberer Hälfte.
+- **Prüfung** (Bilder aus dem Spiel, vorher/nachher): Jet d'eau bei Tag und Nacht, Fontäne in Lugano (20 m), kleine Brunnen bei Reinach BL und Baden. Gotthardpass ohne schwarze Streifen, Luzern und Brienzersee unverändert gut. Rechenzeit der Spiegeltabelle 4,9 → 5,9 ms, höchstens alle 40 m Weg oder 10 s. 0 Seitenfehler.
+- **Regression** (TAG fontaene): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 133 ms), 0 Fehler.
+
 ## Livegang 231 (29.12.2026)
 
 - **Stand:** Commit 3f2dd24 (Flugplätze mit Markierungen, Befeuerung und Flugzeugen) auf allen vier Zweigen. Die Live-Seite liefert `flugplatz/43.json` (Zürich) mit 83 909 Bytes aus, wie im Repo.

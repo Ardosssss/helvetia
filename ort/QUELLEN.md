@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 245 (29.12.2026)
+
+- **Stand:** Commit fc80d95 (Boden im Ort ohne Farbstich und dunkle Flecken, Dächer von unten mit Decke) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Die Perrondächer am Bahnhof Luzern und der Boden in der Länggasse in Thun sehen aus wie getestet, die Fensterrahmen der Wohnblöcke stimmen wieder. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Boden im Ort ohne Farbstich, Dächer von unten (29.12.2026)
 
 - **Befund:** Neben Häusern lagen im Luftbild violette, rötliche und fast schwarze Flecken (Zermatt, Thun, St. Gallen, Beromünster). Von unten zeigten Perron- und Vordächer das Luftbild des Dachs mit Ziegelmuster (Bahnhof Luzern). Seit Livegang 244 stand bei Erdgeschossen von Wohnblöcken neben den Fenstersprossen Wandfarbe statt Rahmen.

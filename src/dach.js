@@ -42,6 +42,6 @@ if (typeof fetch === 'function') fetch('ort/dachsonne.json').then(r => r.ok ? r.
 /* Seitlicher Versatz der Dächer in den 800-m-Kacheln (ort/dachversatz.bin, pipeline/dachversatz.py): Das Luftbild ist auf den Boden entzerrt, ein Dach in der Höhe h liegt darin
    um k · h nach Süden verschoben. k je Feld von 400 × 50 m; der Flugstreifen läuft ost-westlich, in dieser Richtung gibt es keinen Versatz. */
 const DVERS = new Map();
-function dachVersatz(im, x, z) { const K = DVERS.get(Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)); return K ? K[clamp((x - im.x0) / 400 | 0, 0, 1) * 16 + clamp((z - im.z0) / 50 | 0, 0, 15)] / 100 : 0; }
+function dachK(x, z) { const i = Math.floor(x / 800), j = Math.floor(z / 800), K = DVERS.get(i + '_' + j); return K ? K[(x - i * 800 >= 400 ? 16 : 0) + clamp((z - j * 800) / 50 | 0, 0, 15)] / 100 : 0; }
 if (typeof fetch === 'function') fetch('ort/dachversatz.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (!b) return; const V = new DataView(b); for (let o = 0; o + 36 <= b.byteLength; o += 36) DVERS.set(V.getInt16(o, true) + '_' + V.getInt16(o + 2, true), new Int8Array(b, o + 4, 32));
-  if (typeof b3Dirty === 'function') for (const im of IMGS) if (im.hoch && im.state === 'ready') b3Dirty(im); }).catch(() => {});
+  DACHB.nb = '-'; if (typeof b3Dirty === 'function') for (const im of IMGS) if (im.hoch && im.state === 'ready') b3Dirty(im); }).catch(() => {});

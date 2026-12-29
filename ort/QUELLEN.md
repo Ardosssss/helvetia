@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boden neben Häusern: gekippte Dächer und Wände entfernt (29.12.2026)
+
+- **Befund:** Weil das Luftbild auf den Boden entzerrt ist, liegt jedes Haus darin schräg: Wand und Dach bedecken neben dem Haus einen Bodenstreifen von k · Höhe, bei 15 m Höhe und k = 0,23 rund 3,5 m. Vor vielen Fassaden lagen darum Fensterflecken und Dachkanten auf dem Trottoir.
+- **Neu:** Die Karte der Dächer um die Kamera (`DACHB` in `src/c_zone.js`, 512 × 512 Felder zu 1 m) enthält jetzt auch diese Streifen. Grundlage sind die Dachhöhen und k aus `ort/dachversatz.bin`. Der Bodenshader (`withDetail` in `src/a_core.js`) holt die Farbe dort gespiegelt vom freien Boden hinter der äusseren Kante. In Gassen ohne freien Boden steht der neutrale Belag wie unter Dächern. Das Gras fragt die Luftbildfarbe an derselben gespiegelten Stelle ab.
+- **Genähert:** Was hinter dem gekippten Haus wirklich liegt, zeigt das Bild nicht.
+- **Gilt für:** 800-m-Kacheln mit gemessenem Versatz. Fokus- und Gemeindebilder sind schon entzerrt.
+- **Geprüft:** Zürich-Oberstrass und Basel von oben und von der Strasse im Vergleich vorher und nachher, Zürich auf dem Handy, 0 Seitenfehler.
+- **Regression** (TAG kipp): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,5 (Median 133 ms), 0 Fehler.
+
 ## Livegang 235 (29.12.2026)
 
 - **Stand:** Commit 2845cbd (Luftbilddächer: Lage und Beleuchtung der Aufnahme ausgeglichen) auf allen vier Zweigen. Die Live-Seite liefert `ort/dachversatz.bin` mit 80 532 Bytes aus, wie im Repo.

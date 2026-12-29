@@ -40,7 +40,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
     flaechen = wiFlaechen(ci * C, cj * C, C), ort = PLACES.some(p => Math.hypot(ci * C - p.x, cj * C - p.z) < p.r + 250);   // im Ort hat jede Strasse cls 1–4 ein Trottoir
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
-    const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z, im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
+    const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     if (!(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese

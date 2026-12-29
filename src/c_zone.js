@@ -406,7 +406,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
     if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = mk(1, 0, 0)); }
     let nkx = 0, nkz = 0, nky = by; if (Pim && Pim.neig) { const N = Pim.neig, i = Math.min(2, Math.max(0, Math.floor(((xa + xb) / 2 + x0 - Pim.x0) / N.zelle))), j = Math.min(2, Math.max(0, Math.floor(((za + zb) / 2 + z0 - Pim.z0) / N.zelle))), k = N.k[i + '_' + j]; if (k) { nkx = k[0]; nkz = k[1]; } }   // Dachtextur lagekorrigiert: Bildpunkt = Lage + k · Höhe über dem Hausfuss
-    else if (Pim && Pim.hoch) { nkz = dachVersatz(Pim, (xa + xb) / 2 + x0, (za + zb) / 2 + z0); if (nkz) { nky = gr ? gr + sh : gmin; let top = 0; for (let i = 0; i < nV; i++) if (B3Y[i] - nky > top) top = B3Y[i] - nky; if (za + z0 + Math.min(0, nkz * top) < Pim.z0 || zb + z0 + Math.max(0, nkz * top) > Pim.z1) nkz = 0; } }   // 800-m-Kacheln: Höhe über Boden, nur Nord-Süd (ort/dachversatz.bin); am Bildrand ohne
+    else if (Pim && Pim.hoch) { nkz = dachK((xa + xb) / 2 + x0, (za + zb) / 2 + z0); if (nkz) { nky = gr ? gr + sh : gmin; let top = 0; for (let i = 0; i < nV; i++) if (B3Y[i] - nky > top) top = B3Y[i] - nky; if (za + z0 + Math.min(0, nkz * top) < Pim.z0 || zb + z0 + Math.max(0, nkz * top) > Pim.z1) nkz = 0; } }   // 800-m-Kacheln: Höhe über Boden, nur Nord-Süd (ort/dachversatz.bin); am Bildrand ohne
     // Turmhelm: oberhalb von 25 m über Boden fast nur steile Flächen (mehr als 5-mal so viel wie flache) – dort kein Luftbild, es zeigt bei so steilen
     // Helmen nur verschmierte Seitenflächen (Stiftskirche Beromünster: 3,5 m² flache Teile über 25 m neben 762 m² steilen); Hochhausdächer bleiben, da flach
     let helmY = Infinity; if (Rp) { let st = 0, fl = 0; for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], cy = (B3Y[a] + B3Y[b] + B3Y[c]) / 3; if (cy < gmin + 25) continue;
@@ -598,26 +598,44 @@ function lichtglockeUpd(px, pz, now) {
    Bahnhofplatz Bern: dunkelblaues Glasdach mit Streben am Boden, Perron- und Flugdächer, Markthallen; viele davon sind in den Gebäudedaten nicht als offen markiert)
    und unter Dachvorsprüngen aber nicht. Karte 512 × 512 Felder zu 1 m um die Kamera: alle Dachdreiecke der Gebäude im Grundriss. Dort zeigt der Boden einen neutralen
    Belag (Farbe der Fahrbahn im 10-cm-Orthofoto Beromünster, sRGB 147 / 149 / 147; welcher Belag dort liegt, ist nicht belegt). Neu nach 64 m Weg oder wenn eine Region
-   dazukommt oder wegfällt. */
-const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: '-', px: new Uint8Array(512 * 512) };
-DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RedFormat); DACHB.tex.magFilter = DACHB.tex.minFilter = THREE.LinearFilter; DACHB.tex.needsUpdate = true;
+   dazukommt oder wegfällt.
+   Neben den Häusern zeigt eine 800-m-Kachel das gekippte Haus: Wand und Dach liegen im Bild um k · Höhe nach Norden oder Süden auf dem Boden (k aus ort/dachversatz.bin).
+   Grün: Abstand (0,1 m, 40 = 0) nach innen zur äusseren Kante dieser Zone, Blau: Anteil des freien Bodens dahinter, Alpha: Richtung (255 Süden). Der Bodenshader
+   (withDetail) holt die Farbe dort gespiegelt vom freien Boden hinter der Kante; wo keiner ist (enge Gassen), gilt der neutrale Belag. */
+const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: '-', px: new Uint8Array(512 * 512 * 4), h: new Float32Array(512 * 512) };
+DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RGBAFormat); DACHB.tex.magFilter = DACHB.tex.minFilter = THREE.LinearFilter; DACHB.tex.needsUpdate = true;
 DACHB.uTex = { value: DACHB.tex }; DACHB.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
 function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(), cx = Math.round(px / 32) * 32 - S / 2, cz = Math.round(pz / 32) * 32 - S / 2;
   let nb = ''; for (const R of regions.values()) if (R.b3) nb += R.ix + '_' + R.iz + ';';   // welche Regionen, nicht bloss wie viele: nach einer Reise sind es oft gleich viele andere
   if (!(Math.abs(cx - DACHB.x0) > 64 || Math.abs(cz - DACHB.z0) > 64 || nb !== DACHB.nb)) return; if (nb !== DACHB.nb) DACHB.ver = (DACHB.ver || 0) + 1; DACHB.t = now; DACHB.x0 = cx; DACHB.z0 = cz; DACHB.nb = nb;   // ver: neue Dächer (Region dazu oder weg), nicht bloss verschobene Karte
-  const P = DACHB.px; P.fill(0);
+  const P = DACHB.px, HH = DACHB.h; P.fill(0); HH.fill(-1);
   for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;
     for (const C of R.b3.ch) { if (Math.abs(C.x - cx - S / 2) > S / 2 + 400 || Math.abs(C.z - cz - S / 2) > S / 2 + 400) continue; let p = C.off;
-      for (let bi = 0; bi < C.n; bi++) { const p0 = p, nV = U[p + 2], nT = U[p + 3], v0 = p + 12, t0 = v0 + nV * 3, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 + R.x0 - cx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 + R.z0 - cz;
+      for (let bi = 0; bi < C.n; bi++) { const p0 = p, nV = U[p + 2], nT = U[p + 3], v0 = p + 12, t0 = v0 + nV * 3, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 + R.x0 - cx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 + R.z0 - cz, hu = U[p + 11] ? clamp((U[p + 10] - U[p + 11]) / 10, 0, 80) : 3;
         p = v0 + nV * 3 + U[p0 + 3] * 3 + U[p0 + 4] * 2 + U[p0 + 5] * 2;
         if (bx < -200 || bz < -200 || bx > S + 200 || bz > S + 200) continue;
         for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3,
-            ax = bx + U[a] / 10, az = bz + U[a + 2] / 10, qx = bx + U[b] / 10 - ax, qz = bz + U[b + 2] / 10 - az, rx = bx + U[c] / 10 - ax, rz = bz + U[c + 2] / 10 - az, det = qx * rz - rx * qz;
+            ax = bx + U[a] / 10, az = bz + U[a + 2] / 10, qx = bx + U[b] / 10 - ax, qz = bz + U[b + 2] / 10 - az, rx = bx + U[c] / 10 - ax, rz = bz + U[c + 2] / 10 - az, det = qx * rz - rx * qz, ya = hu + U[a + 1] / 10, yq = hu + U[b + 1] / 10 - ya, yr = hu + U[c + 1] / 10 - ya;
           if (Math.abs(det) < .05) continue;   // Wanddreiecke (im Grundriss ohne Fläche)
           const k0 = Math.max(0, Math.floor(Math.min(ax, ax + qx, ax + rx))), k1 = Math.min(N - 1, Math.ceil(Math.max(ax, ax + qx, ax + rx))), j0 = Math.max(0, Math.floor(Math.min(az, az + qz, az + rz))), j1 = Math.min(N - 1, Math.ceil(Math.max(az, az + qz, az + rz)));
-          for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const ex = k + .5 - ax, ez = j + .5 - az, l1 = (ex * rz - rx * ez) / det, l2 = (qx * ez - ex * qz) / det; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) P[j * N + k] = 255; } } } } }
+          for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const ex = k + .5 - ax, ez = j + .5 - az, l1 = (ex * rz - rx * ez) / det, l2 = (qx * ez - ex * qz) / det; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) { const y = ya + l1 * yq + l2 * yr, q = j * N + k; if (y > HH[q]) HH[q] = y; } } } } } }
+  dachKipp(P, HH, N, cx, cz);
   DACHB.tex.needsUpdate = true; DACHB.uRect.value.set(cx, cz, 1 / S); }
-function dachUnter(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); return k >= 0 && j >= 0 && k < D.N && j < D.N && D.px[j * D.N + k] > 0; }   // liegt (x, z) unter einem Dach (Karte oben)?
+// je 1-m-Spalte von Nord nach Süd (k > 0) und zurück (k < 0): wie weit reicht das gekippte Bild der Häuser über ihre Wand hinaus?
+function dachKipp(P, HH, N, cx, cz) { const K = new Float32Array(N), hat = DVERS.size > 0;
+  for (let i = 0; i < N; i++) { let da = false;
+    if (hat) for (let j = 0; j < N;) { const z = cz + j, n = Math.min(N - j, 50 - ((z % 50) + 50) % 50), k = dachK(cx + i + .5, z + .5); for (let e = j + n; j < e; j++) K[j] = k; if (k) da = true; }
+    for (let j = 0; j < N; j++) { const q = (j * N + i) * 4; if (HH[j * N + i] >= 0) P[q] = 255; P[q + 1] = 0; }
+    if (da) for (const r of [1, -1]) { let reich = -1e9; const at = j => r > 0 ? j : N - 1 - j;                                              // j läuft in Kipprichtung
+      for (let j = 0; j < N; j++) { const jj = at(j), h = HH[jj * N + i], k = K[jj] * r; if (h >= 0) { if (k > 0) reich = Math.max(reich, j + 1 + k * h); continue; }
+        if (reich <= j + .3) continue;
+        let e = j; while (e < N && e < reich && HH[at(e) * N + i] < 0) e++;                                                                 // Bodenfelder j … e−1 in der Zone
+        const ende = Math.min(reich, e), s = ende - j; let f = 0; while (f < s + 1 && e + f < N && HH[at(e + f) * N + i] < 0) f++; f += e - ende;   // freier Boden hinter der Kante
+        const frei = f >= 1.2, b = frei ? Math.min(1, f / s) * 255 | 0 : 0;
+        for (let m = Math.max(0, j - 2); m < Math.min(N, e + 3); m++) { const q = (at(m) * N + i) * 4; if (m >= j && m < e && !frei) P[q] = 255; if (!frei) continue; P[q + 1] = clamp((ende - m - .5) * 10 + 40, 0, 255) | 0; P[q + 2] = b; P[q + 3] = r > 0 ? 255 : 0; }
+        reich = -1e9; j = e - 1; } } } }
+function bodenDz(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); if (k < 0 || j < 0 || k >= D.N || j >= D.N) return 0; const q = (j * D.N + k) * 4, s = (D.px[q + 1] - 40) / 10; return s > 0 ? (D.px[q + 3] > 127 ? 1 : -1) * s * (1 + D.px[q + 2] / 255) : 0; }   // wo (x, z) in der gekippten Zone liegt: Abstand zur gespiegelten Stelle
+function dachUnter(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); return k >= 0 && j >= 0 && k < D.N && j < D.N && D.px[(j * D.N + k) * 4] > 0; }   // liegt (x, z) unter einem Dach (Karte oben)?
 function freeRegion(R) { R.dead = true; regions.delete(RK(R.ix, R.iz)); _lr = null; scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;

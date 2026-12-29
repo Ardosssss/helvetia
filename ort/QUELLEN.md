@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 235 (29.12.2026)
+
+- **Stand:** Commit 2845cbd (Luftbilddächer: Lage und Beleuchtung der Aufnahme ausgeglichen) auf allen vier Zweigen. Die Live-Seite liefert `ort/dachversatz.bin` mit 80 532 Bytes aus, wie im Repo.
+- **Prüfung auf der Live-Seite:** Basel und Zürich-Oberstrass sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Luftbilddächer: Lage und Beleuchtung der Aufnahme ausgeglichen (29.12.2026)
 
 - **Befund:** SWISSIMAGE ist auf den Boden entzerrt, nicht auf die Dächer. In den 800-m-Kacheln lag das Dachbild bis zu mehreren Metern neben dem Dach, auf hohen Häusern war ein Streifen Wand oder Strasse zu sehen. Dazu zeigt das Bild die Dächer im Sonnenstand der Befliegung. Das Spiel schattierte sie ein zweites Mal, Schattenseiten wurden fast schwarz.

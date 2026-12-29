@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boden im Ort ohne Farbstich, Dächer von unten (29.12.2026)
+
+- **Befund:** Neben Häusern lagen im Luftbild violette, rötliche und fast schwarze Flecken (Zermatt, Thun, St. Gallen, Beromünster). Von unten zeigten Perron- und Vordächer das Luftbild des Dachs mit Ziegelmuster (Bahnhof Luzern). Seit Livegang 244 stand bei Erdgeschossen von Wohnblöcken neben den Fenstersprossen Wandfarbe statt Rahmen.
+- **Boden im Ort** (`withDetail` in `src/a_core.js`): Violett dunkle Stellen gelten jetzt als Schatten der Aufnahme und werden aufgehellt. Der Rest von Lila-, Blau- und Rotstich wird herausgerechnet, auch in den scharfen Bildern von Beromünster. Halbschatten der Aufnahme sind über eine stetige Kurve angehoben (Schwarz auf 0,05, ab 0,15 unverändert, bis 150 m von der Kamera voll). Das Gras rechnet gleich (`wiBoden`).
+- **Dächer von unten** (`dachUnten` in `src/dach.js`): flache Dächer mit hellen Deckenplatten, schräge Vorsprünge mit Holzschalung.
+- **Behoben:** Die Leibung der Fenster hat die Farbe, die dort am Rand steht (Wand, Gewände oder Rahmen).
+- **Genähert:** Farbe und Material der Untersichten, Stärke der Aufhellung. Echte violette oder dunkelrote Beläge im Ort würden ebenfalls grauer.
+- **Geprüft:** Thun, Zermatt (drei Stellen), St. Gallen, Zürich, Luzern Bahnhof, Beromünster und Gunzwil auf dem Desktop, Luzern auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Luzern 199 und 221 ms vorher, 189 und 198 ms nachher; Thun 126 und 133 ms vorher, 138 und 137 ms nachher.
+- **Regression** (TAG lila): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 733 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms, vorher 133 ms), 0 Fehler. Software-Grafik.
+
 ## Livegang 244 (29.12.2026)
 
 - **Stand:** Commit 718b7de (Fenster mit Tiefe, Berner Lauben mit Gang) auf allen vier Zweigen.

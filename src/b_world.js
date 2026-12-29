@@ -79,8 +79,9 @@ function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new TH
       float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
       float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
       float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
-      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); } }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel3'; return mat; }
+      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); }
+    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) diffuseColor.rgb = dachUnten(n, dL, nah); }`); };
+  mat.customProgramCacheKey = () => 'dachZiegel4'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];

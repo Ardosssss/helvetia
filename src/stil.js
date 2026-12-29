@@ -167,7 +167,7 @@ function drawFacade(v0, shut, ground) {
 const ERD_TUER = { putz: [0, 3], putz_glatt: [0, 3], chalet: [0, 3], engadin: [0, 3], romand: [0, 3], riegel: [0, 3], riegel_dunkel: [0, 3], mediterran: [0, 3], schindel: [0, 3], schindel_holz: [0, 3], holz_hell: [0, 3], holz_dunkel: [0, 3], stein: [0, 3],
   sandstein: [1, 2], kalkstein: [1, 2], gruenderzeit: [1, 2], altstadt: [1, 2], altstadt_laeden: [1, 2], bemalt: [1, 2], backstein: [1, 2], kirche: [1, 3], modern: [1, 3], industrie: [1, 4] };
 /* tief: Öffnungen (Alpha 40) liegen so viele Meter hinter der Wand (0: flach, z. B. Atlas der Fassadenpläne, Handy). Der Blickstrahl wird bis zur Fensterebene verfolgt: Trifft er sie nicht mehr in
-   der Öffnung, sieht man Sturz, Leibung oder Bank in der Wandfarbe. laube: hinter dem 55 cm dicken Pfeiler ein 2,9 m tiefer Gang mit Boden, Decke, Schaufenster und Tür (genähert, nach Berner Lauben), nachts beleuchtet. */
+   der Öffnung, sieht man Sturz, Leibung oder Bank in der Farbe, die dort am Rand steht (Wand, Gewände oder Rahmen). laube: hinter dem 55 cm dicken Pfeiler ein 2,9 m tiefer Gang mit Boden, Decke, Schaufenster und Tür (genähert, nach Berner Lauben), nachts beleuchtet. */
 function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = false) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true }); if (coarse && !laube) tief = 0;
   m.onBeforeCompile = sh => { if (raster) fensterMaske(sh, raster);
@@ -182,7 +182,7 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
         vec2 dU = vec2(dot(r1 * tX.x + r2 * tY.x, V), dot(r1 * tX.y + r2 * tY.y, V)) / (det * max(-dot(V, Ng), .14));   // Verschiebung in der Kachel je Meter Tiefe
         float t1 = ${tief.toFixed(3)}${laube ? '' : ' * (1.0 - smoothstep(35.0, 70.0, tD))'}; vec2 q = tU + dU * t1; vec4 s1 = textureGrad(map, q, tX, tY);
         if (s1.a > .32) { float seite = step(textureGrad(map, vec2(tU.x, q.y), tX, tY).a, .32), h = mix(dU.y > 0.0 ? .42 : 1.0, .66, seite);   // Leibung (seitlich), Sturz oben dunkel, Bank unten hell
-          sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, vec3(.80, .79, .76) * h, tOff); tMask = mix(tMask, 1.0, tOff); tLicht = 0.0; }
+          float wand = smoothstep(.6, .9, s1.a); sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, mix(s1.rgb, vec3(.80, .79, .76), wand) * h, tOff); tMask = mix(tMask, wand, tOff); tLicht = 0.0; }
         else {${laube ? ` vec2 b = tU + dU * 3.45; vec3 c; float L = 0.0, wx = fract(b.x * 2.0), by = (b.y - .06) / .88;
           if (b.y > .94) { float f = clamp((.94 - tU.y) / max(b.y - tU.y, 1e-4), 0.0, 1.0); c = vec3(.52, .49, .43) * mix(.50, .30, f); L = .10; }                                   // Gewölbe
           else if (b.y < .06) { float f = clamp((tU.y - .06) / max(tU.y - b.y, 1e-4), 0.0, 1.0); vec2 pl = abs(fract((tU + (b - tU) * f) * vec2(12.0, 1.0) + vec2(0.0, f * 6.0)) - .5); c = vec3(.34, .33, .31) * mix(1.0, .42, f) * (1.0 - .18 * step(.46, max(pl.x, pl.y))); L = .06; }   // Bodenplatten

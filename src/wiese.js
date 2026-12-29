@@ -58,7 +58,9 @@ function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) 
 const wiLin = c => c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
 /* Farbe des Bodens an einer Stelle, wie sie der Bodenshader zeichnet (withDetail in a_core.js, Kurve für offenes Gelände; im Ort dunkles Grün auf rund 0,10): Luftbild 0..255 -> linear. Sonst stand dunkles Gras auf hellem Boden.
    WI.hell gleicht die mittlere Helligkeit und zur Hälfte den Farbton der gezeichneten Halme aus. */
-function wiBoden(R, G, B, dichte, scharf) { let c = [wiLin(R / 255), wiLin(G / 255), wiLin(B / 255)]; const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; if (L >= .16 || scharf) return c;                 // scharf: Fokus- und Gemeindebilder zeichnet der Shader ohne diese Kurve
+function wiBoden(R, G, B, dichte, scharf) { let c = [wiLin(R / 255), wiLin(G / 255), wiLin(B / 255)]; const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; 
+  const ort = v => { const z = .05 * (1 - sstep(0, .15, L)) * clamp((dichte - 20) / 80, 0, 1), k = Math.min(1.2 * z / (L + z), .8); return z > .001 ? v.map(q => { const b = q * (L + z) / Math.max(L, 1e-3); return b + (L + z - b) * k; }) : v; };      // im Ort Halbschatten angehoben, wie im Bodenshader
+  if (L >= .16 || scharf) return ort(c);                 // scharf: Fokus- und Gemeindebilder zeichnet der Shader ohne diese Kurve
   if (dichte > 60) { const h = 1 - sstep(.035, .06, L), f = clamp(.10 / Math.max(L, 1e-3), 1, 4); return c.map(v => v * (1 + (f - 1) * h * .8)); }
   const t = sstep(.02, .14, L), n = L + .062 * (1 - sstep(0, .16, L)); return [.92, 1.06, .66].map((w, i) => (w + (c[i] / Math.max(L, 1e-3) - w) * t) * n); }
 function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), xi = x - Math.floor(x), zi = z - Math.floor(z), u = xi * xi * (3 - 2 * xi), v = zi * zi * (3 - 2 * zi);

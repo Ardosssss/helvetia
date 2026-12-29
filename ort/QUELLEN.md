@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Strassen aus der Nähe: Asphalt, Risse, Schachtdeckel, Randsteine (29.12.2026)
+
+- **Befund:** Der Strassenbelag war ein 4-m-Bild mit hellen Flecken, das sich sichtbar wiederholte. Auf der A2 bei Chäppeliacher stach das Gelände durch die Fahrbahn: Es besteht aus 25-m-Dreiecken, die Strasse lag nur an den Rändern alle 8 m darauf. Mittellinien schwebten an steilen Stellen waagrecht über der Strasse. Parkierte Autos standen auch am Hang waagrecht und steckten im erhöhten Trottoir.
+- **Belag** (`src/asphalt.js`, neu, ersetzt `media/belag.webp`): Körnung aus Splitt, wolkige Helligkeit, hellere Radspuren und dunklerer Mittelstreifen je Fahrspur. Auf dem Desktop dazu Flickstellen, Leitungsgräben, vergossene Risse, die Naht in der Mitte, im Ort Schachtdeckel und Einlaufroste. Im Ort Wassersteine am Fahrbahnrand und ein Randstein am Trottoir, ausserorts Staub und Erde am Rand. Markierungen sind leicht abgefahren.
+- **Lage** (`strassenBau` in `src/c_zone.js`): Fahrbahnen sind dort feiner geteilt, wo das Gelände sonst durchsticht. An Kreuzungen und unter Parallelstrassen entfallen Wassersteine und Randstein, Seitenstrassen liegen dort 5 cm tiefer. Mittel- und Randlinien folgen dem Gelände. Die Eckdaten sind gepackt (37 statt 44 Bytes je Punkt), Regionen bauen ihre Strassen in kleinen Schritten.
+- **Parkierte Autos** (`umgAutoHoehe` in `src/umgebung.js`): Höhe und Neigung kommen aus den vier Rädern.
+- **Genähert:** Lage und Zahl von Flickstellen, Rissen, Schachtdeckeln, Rosten, Wassersteinen und Randsteinen sind gestreut (je Strasse fest), nicht gemessen. Farbe und Körnung des Asphalts ebenfalls.
+- **Geprüft:** Bahnhofquai und Hottingerstrasse in Zürich, Beromünster und Schwarzenbach, A2 bei Chäppeliacher, Grindelwald, Landstrasse bei Sursee; Handy: Beromünster (Tag und Nacht), Zürich, A2, Grindelwald. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Beromünster 193 und 202 ms vorher, 196 und 217 ms nachher; Zürich 188 und 172 ms vorher, 172 und 193 ms nachher.
+- **Regression** (TAG asphalt): Desktop 2/2 Ziele, 9/9 Wände, fps 1,1 (Median 867 ms, vorher 800 ms), 0 Fehler; Handy 2/2, 9/9, fps 5,9 (Median 150 ms wie vorher), 0 Fehler. Software-Grafik.
+
 ## Livegang 246 (29.12.2026)
 
 - **Stand:** Commit 7dc9abc (Autos mit sauberen Scheiben, Felgen und Spiegelung, Räder auf dem Belag) auf allen vier Zweigen.

@@ -326,19 +326,23 @@ function umgAutoBasis(kind) { if (UMG_AB.has(kind)) return UMG_AB.get(kind); con
   const n = V.idx.count, P = new Float32Array(n * 3), N = new Float32Array(n * 3), G = new Uint8Array(n);
   for (let i = 0; i < n; i++) { const v = V.idx.getX(i); P[i * 3] = V.pos.getX(v); P[i * 3 + 1] = V.pos.getY(v); P[i * 3 + 2] = V.pos.getZ(v); N[i * 3] = V.nor.getX(v); N[i * 3 + 1] = V.nor.getY(v); N[i * 3 + 2] = V.nor.getZ(v); G[i] = V.reg[v]; }
   const B = { n, P, N, G }; UMG_AB.set(kind, B); return B; }
-function umgAutoNah(c) { for (const q of c.auto) { const h = H(q.x, q.z), r = fahrbahnHub(q.x, q.z, h + .1); q.y = h + (r ? .1 + r : 0); }     // auf der Fahrbahn parkiert: auf den Belag statt darunter
+// Höhe und Neigung parkierter Autos aus den vier Rädern: am Hang, auf der Fahrbahn und mit einem Rad auf dem Trottoir. q.y Mitte, q.na/q.nb Anstieg quer/längs. true, wenn sich etwas geändert hat.
+function umgAutoHoehe(c) { let neu = false; for (const q of c.auto) { const s = Math.sin(q.a), co = Math.cos(q.a), l = q.k === 'van' ? 1.8 : 1.42;
+    const E = [[-.8, -l], [.8, -l], [-.8, l], [.8, l]].map(([a, b]) => { const x = q.x + co * a + s * b, z = q.z - s * a + co * b, g = H(x, z), t = ground(x, z, g + 1) - g; if (t > .115) return g + Math.min(t, .5); const r = fahrbahnHub(x, z, g + .1); return g + (r ? .1 + r : 0); });
+    const y = (E[0] + E[1] + E[2] + E[3]) / 4, na = (E[1] + E[3] - E[0] - E[2]) / 3.2, nb = (E[2] + E[3] - E[0] - E[1]) / (4 * l); if (Math.abs(y - q.y) > .03 || Math.abs(na - (q.na || 0)) > .02 || Math.abs(nb - (q.nb || 0)) > .015) neu = true; q.y = y; q.na = na; q.nb = nb; } return neu; }
+function umgAutoNah(c) { umgAutoHoehe(c);
   const B = c.auto.map(q => umgAutoBasis(q.k === 'van' ? 'van' : 'sedan')); let geo;
   if (B.every(Boolean)) { let n = 0; for (const b of B) n += b.n; const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0;
     c.auto.forEach((q, j) => { const b = B[j], s = Math.sin(q.a), co = Math.cos(q.a), X = q.x - c.x, Z = q.z - c.z;
       const F = [parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16), 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee].map(h => { _col.set(h); return [_col.r, _col.g, _col.b]; });
-      for (let i = 0; i < b.n; i++, o += 3) { const x = b.P[i * 3], z = b.P[i * 3 + 2], nx = b.N[i * 3], nz = b.N[i * 3 + 2], f = F[b.G[i]] || F[0];
-        P[o] = X + co * x + s * z; P[o + 1] = q.y + b.P[i * 3 + 1]; P[o + 2] = Z - s * x + co * z; N[o] = co * nx + s * nz; N[o + 1] = b.N[i * 3 + 1]; N[o + 2] = -s * nx + co * nz; C[o] = f[0]; C[o + 1] = f[1]; C[o + 2] = f[2]; } });
+      for (let i = 0; i < b.n; i++, o += 3) { const x = b.P[i * 3], z = b.P[i * 3 + 2], ny = b.N[i * 3 + 1], nx = b.N[i * 3] - q.na * ny, nz = b.N[i * 3 + 2] - q.nb * ny, f = F[b.G[i]] || F[0];
+        P[o] = X + co * x + s * z; P[o + 1] = q.y + b.P[i * 3 + 1] + q.na * x + q.nb * z; P[o + 2] = Z - s * x + co * z; N[o] = co * nx + s * nz; N[o + 1] = ny; N[o + 2] = -s * nx + co * nz; C[o] = f[0]; C[o + 1] = f[1]; C[o + 2] = f[2]; } });
     geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.BufferAttribute(C, 3)); }
   else { const T = c.auto.map(q => { const g = vehGeo(q.k === 'van' ? 'van' : 'sedan', parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16)).clone(); g.applyMatrix4(TM(q.x - c.x, q.y, q.z - c.z, 1, 1, 1, 0, q.a, 0)); return g; }); geo = umgVerbinde(T); for (const g of T) g.dispose(); }
   const m = new THREE.Mesh(geo, vehMat); m.position.set(c.x, 0, c.z); m.castShadow = m.receiveShadow = true; m.userData.auto = true; scene.add(m); c.ms.push(m);
   { const n = c.auto.length, P = new Float32Array(n * 12), U = new Float32Array(n * 8), I = [];                                                   // weicher Schatten unter jedem Auto (wie wagenSchatten in src/d_ent.js), als Kind: gleiche Sichtweite wie die Autos
     c.auto.forEach((q, j) => { const v = q.k === 'van', w = (v ? 2.55 : 2.4) / 2, l = (v ? 6.0 : 5.1) / 2, s = Math.sin(q.a), co = Math.cos(q.a), X = q.x - c.x, Z = q.z - c.z;
-      [[-w, -l, 0, 0], [w, -l, 1, 0], [w, l, 1, 1], [-w, l, 0, 1]].forEach(([x, z, u, t], k) => { P.set([X + co * x + s * z, q.y + .05, Z - s * x + co * z], (j * 4 + k) * 3); U.set([u, t], (j * 4 + k) * 2); }); const b = j * 4; I.push(b, b + 2, b + 1, b, b + 3, b + 2); });
+      [[-w, -l, 0, 0], [w, -l, 1, 0], [w, l, 1, 1], [-w, l, 0, 1]].forEach(([x, z, u, t], k) => { P.set([X + co * x + s * z, q.y + .05 + q.na * x + q.nb * z, Z - s * x + co * z], (j * 4 + k) * 3); U.set([u, t], (j * 4 + k) * 2); }); const b = j * 4; I.push(b, b + 2, b + 1, b, b + 3, b + 2); });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setIndex(I); m.add(new THREE.Mesh(g, wagenSchMat)); m.userData.frei = () => g.dispose(); }
   return m; }
 function umgAutoKante(q, y) { const R = regions.get(RK(Math.floor(q.x / REG), Math.floor(q.z / REG))); if (!R || !R.segs || q.R === R) return; q.R = R;     // Umriss als Kollisionskante (1,5 m hoch), je Region einmal
@@ -351,4 +355,5 @@ function updUmgebung(px, pz) { if (!UMG) return; const now = performance.now(); 
     if (d > UMG_SICHT + 180) { if (c.ms) umgFrei(c); continue; }
     if (d < UMG_SICHT && !c.ms && neu < 3) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || R.state !== 'ready') continue; umgZelle(c); neu++; }
     if (c.autoLod) { const nah = Math.hypot(clamp(px, c.x - UMG_F / 2, c.x + UMG_F / 2) - px, clamp(pz, c.z - UMG_F / 2, c.z + UMG_F / 2) - pz) < 90; if (nah && !c.autoLod[0] && neu < 3) { c.autoLod[0] = umgAutoNah(c); neu++; }
+      if (nah && c.autoLod[0] && neu < 3 && !(c.autoT > performance.now())) { c.autoT = performance.now() + 4000; if (umgAutoHoehe(c)) { const m = c.autoLod[0]; scene.remove(m); m.geometry.dispose(); if (m.userData.frei) m.userData.frei(); c.ms.splice(c.ms.indexOf(m), 1); c.autoLod[0] = umgAutoNah(c); neu++; } }   // Trottoirs und Strassen kommen später dazu: Höhe nachführen
       if (c.autoLod[0]) c.autoLod[0].visible = nah; c.autoLod[1].visible = !(nah && c.autoLod[0]); } } }   // geparkte Autos: Blender-Modell bis 90 m vom Zellrand, dahinter Quader

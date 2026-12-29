@@ -4,7 +4,7 @@
    Höhe: Gelände des Spiels (25-m-Raster, wie die Strassen); Brücken gerade zwischen ihren Enden, mit Pfeilern (Stein- und Bogenbrücken mit Rundbögen). Masse genähert (Normalspur: Schwelle 2,6 m, Mastabstand 55 m).
    Gebaut je 200-m-Feld, sobald die Figur näher als BAHN_SICHT ist. Keine Kollision: Schienen sind niedrig, Masten dünn. */
 const BAHN_SICHT = coarse ? 260 : 420, BAHN_F = 200;
-const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map(), ZS: new Map() };   // ZS: Feld -> Signale und Prellböcke   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
+const BAHN = { R: new Map(), S: new Set(), Z: new Map(), F: new Map(), B: new Map(), ZB: new Map(), ZS: new Map(), G: new Map() };   // G: 40-m-Raster -> Gleisstücke (Gleisbett begehbar)   // ZS: Feld -> Signale und Prellböcke   // B: 40-m-Raster -> Bahnsteige (Bodenhöhe), ZB: Feld -> Bahnsteige   // R: geladene Regionen, S: bekannte Gleise, Z: Feld -> [Gleis, Abschnitt], F: gebaute Felder
 const bahnTex = canvasTex(64, 64, (g, w, h) => {                       // Schotter (Körnung) mit einer Betonschwelle je Bildhöhe (0,6 m); Schwelle über 76 % der Breite
   const r = mulberry(7); g.fillStyle = '#7d766c'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { const v = 85 + r() * 70 | 0; g.fillStyle = `rgb(${v + 6},${v},${v - 8})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
@@ -12,7 +12,33 @@ const bahnTex = canvasTex(64, 64, (g, w, h) => {                       // Schott
   for (let i = 0; i < 120; i++) { const v = 130 + r() * 40 | 0; g.fillStyle = `rgb(${v},${v - 2},${v - 6})`; g.fillRect(s0 + r() * (s1 - s0), h * .3 + r() * h * .4, 1, 1); } }, true);
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const bahnSchotterMat = new THREE.MeshLambertMaterial({ map: bahnTex, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+// Gleisbett aus der Nähe (Shader statt der 64er-Kachel): gebrochener Schotter Stein für Stein mit eigener Neigung und Farbe, Betonschwellen mit Schienenbefestigung, Rostbraun an den Schienen.
+// uv.x trägt die Spurweite mit (10 · Spur in cm + 2 + Lage 0–1 quer), uv.y zählt Schwellen (0,6 m). Ab rund 3 cm je Bildpunkt (Handy 1,4 cm) Mittelwerte. Farben und Formen genähert.
+bahnSchotterMat.onBeforeCompile = sh => {
+  sh.vertexShader = 'varying vec2 vGw, vGu;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vGw = position.xz + vec2(0.0, position.y); vGu = uv;');
+  sh.fragmentShader = `varying vec2 vGw, vGu; float glH(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    vec4 glStein(vec2 p) { vec2 i = floor(p), f = fract(p), r1 = vec2(0.0), z = vec2(0.0); float d1 = 9.0, d2 = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), o = vec2(glH(i + g), glH(i + g + 57.3)), r = g + o - f; float d = dot(r, r); if (d < d1) { d2 = d1; d1 = d; r1 = r; z = i + g; } else if (d < d2) d2 = d; }
+      return vec4(-r1 * .7 + (vec2(glH(z + 11.7), glH(z + 23.1)) - .5) * 1.5, glH(z + 31.9), sqrt(d2) - sqrt(d1)); }\n` +
+  sh.fragmentShader.replace('#include <map_fragment>', `
+    vec2 glN = vec2(0.0); { float sp = floor(vGu.x / 10.0) * .01, u = vGu.x - floor(vGu.x / 10.0) * 10.0 - 2.0, Ls = sp + 1.1, a = (u - .5) * Ls / .76, px = max(length(dFdx(vGw)), length(dFdy(vGw))) * .7, fern = smoothstep(${coarse ? '.005, .014' : '.010, .034'}, px), g2 = sp * .5 + .035, ds = abs(abs(a) - g2);
+      vec4 st = vec4(0.0, 0.0, .5, .3); if (fern < 1.0) st = glStein(vGw / .046);
+      vec3 c = mix(vec3(.125, .120, .110), vec3(.31, .30, .28), mix(st.z * st.z, .33, fern)) * mix((.22 + .86 * smoothstep(.02, .34, st.w)) * (1.0 + .42 * dot(st.xy, vec2(.55, .45))), .74, fern); glN = st.xy * 1.25 * (1.0 - fern); c *= 1.0 + .7 * (glH(floor(vGw / .05)) - .5) * fern * (1.0 - smoothstep(.016, .05, px));                                    // weiter weg nur noch Korn
+      float rost = exp(-ds * ds * 16.0) * .7 + .10; c *= mix(vec3(1.0), vec3(.80, .60, .46), rost);
+      if (u > .07 && u < .93) { float al = abs(fract(vGu.y) - .5) * .6, d = max(al - .13, abs(a) - Ls * .5), s = clamp(-(d + (st.z - .35) * .05 * (1.0 - fern)) / max(px, .004) + .5, 0.0, 1.0), fl = glH(floor(vGw / .013)), sch = glH(vec2(floor(vGu.y), sp * 7.0));      // Schwelle, einzelne Steine liegen auf dem Rand
+        vec3 b = vec3(.335, .32, .295) * (.82 + .26 * sch) * mix(.93 + .14 * fl, 1.0, smoothstep(.004, .012, px)) * (1.0 - .35 * smoothstep(-.035, .0, d)); b *= mix(vec3(1.0), vec3(.72, .52, .39), exp(-ds * ds * 30.0) * .8);
+        float bf = step(.05, ds) * step(ds, .15) * step(al, .075); b = mix(b, vec3(.085, .066, .052) * (.7 + .9 * step(length(vec2(ds - .10, al)), .022)), bf * (1.0 - .5 * fern));                                                   // Klemmen mit Schraube
+        c = mix(c, b, s); glN *= 1.0 - s; }
+      c = mix(c, vec3(.085, .055, .038), smoothstep(.085, .065, ds) * step(.07, u) * step(u, .93));                                                                                   // Schienenfuss
+      diffuseColor.rgb = c; }`).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n    normal = normalize(normal + (viewMatrix * vec4(glN.x, 0.0, glN.y, 0.0)).xyz);'); };
+bahnSchotterMat.customProgramCacheKey = () => 'gleisbett1';
 const bahnStahlMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+// Schienenkopf (#b8bbbd) blank gefahren: spiegelt den Himmel, vor allem flach gesehen
+bahnStahlMat.onBeforeCompile = sh => { const k = new THREE.Color('#b8bbbd'); sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor;
+  sh.fragmentShader = 'uniform vec3 glTop, glHor;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+    if (distance(vColor, vec3(${k.r.toFixed(5)}, ${k.g.toFixed(5)}, ${k.b.toFixed(5)})) < .002) { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float ry = dot(rf, viewMatrix[1].xyz), fr = pow(1.0 - abs(dot(normal, vd)), 4.0); outgoingLight = mix(outgoingLight * .42, mix(glHor, glTop, clamp(ry * 1.4, 0.0, 1.0)) * .9, .22 + .6 * fr); }
+    #include <opaque_fragment>`); };
+bahnStahlMat.customProgramCacheKey = () => 'gleisstahl1';
+const bahnSteigMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12 });   // Bahnsteigwände, Kanten und Linien: vor dem Belag (zRoadMat 0)
 const bahnDrahtMat = new THREE.LineBasicMaterial({ color: 0x3a3c3e });
 const BAHN_FK = (cx, cz) => cx + ',' + cz;
 // Vorlagen für Signale und Prellböcke (Vorderseite +z, zum Zug), erst beim ersten Gebrauch gebaut; Formen und Farben genähert (Lichtsignale, oberes Licht grün)
@@ -44,7 +70,8 @@ function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return
     if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);                    // Gleise über eine Regionsgrenze stehen in beiden Dateien
     const P = new Float64Array(n * 2), cum = new Float64Array(n); for (let i = 0; i < n; i++) { P[i * 2] = x0 + e[2 + i * 2] / 10; P[i * 2 + 1] = z0 + e[3 + i * 2] / 10; if (i) cum[i] = cum[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); }
     const w = { fl: e[0], spur: e[1] / 1000, P, cum, n }; zugGleis(w);                 // auch ins Knotenverzeichnis der fahrenden Züge (zuege.js)
-    for (let i = 0; i < n - 1; i++) { const k = BAHN_FK(Math.floor((P[i * 2] + P[i * 2 + 2]) / 2 / BAHN_F), Math.floor((P[i * 2 + 1] + P[i * 2 + 3]) / 2 / BAHN_F)); let a = BAHN.Z.get(k); if (!a) BAHN.Z.set(k, a = []); a.push(w, i); neu.add(k); } }
+    for (let i = 0; i < n - 1; i++) { const k = BAHN_FK(Math.floor((P[i * 2] + P[i * 2 + 2]) / 2 / BAHN_F), Math.floor((P[i * 2 + 1] + P[i * 2 + 3]) / 2 / BAHN_F)); let a = BAHN.Z.get(k); if (!a) BAHN.Z.set(k, a = []); a.push(w, i); neu.add(k);
+      if (!(e[0] & 4)) for (let gx = Math.floor((Math.min(P[i * 2], P[i * 2 + 2]) - 2.6) / 40); gx <= Math.floor((Math.max(P[i * 2], P[i * 2 + 2]) + 2.6) / 40); gx++) for (let gz = Math.floor((Math.min(P[i * 2 + 1], P[i * 2 + 3]) - 2.6) / 40); gz <= Math.floor((Math.max(P[i * 2 + 1], P[i * 2 + 3]) + 2.6) / 40); gz++) { const gk = GK(gx, gz); let l = BAHN.G.get(gk); if (!l) BAHN.G.set(gk, l = []); l.push(w, i); } } }
   for (const k of neu) { const c = BAHN.F.get(k); if (c) bahnFrei(c); } ZUG.ver++; }  // schon gebaute Felder mit neuen Gleisen neu bauen; Gleisenden der Züge neu prüfen
 function bahnY(w, s, x, z) { if (!(w.fl & 1)) return H(x, z);         // Brücke: gerade zwischen den Geländehöhen ihrer Enden
   if (w.ya === undefined) { w.ya = H(w.P[0], w.P[1]); w.yb = H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]); }
@@ -62,12 +89,18 @@ function bahnInnen(p, x, z) { let c = false; for (let i = 0, j = p.n - 1; i < p.
 function bahnBoden(x, z, y) { const a = BAHN.B.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (!a) return -1e9; let g = -1e9;   // für ground(): auf dem Bahnsteig stehen
   for (const p of a) { if (x < p.xa || x > p.xb || z < p.za || z > p.zb || !bahnInnen(p, x, z)) continue; const t = bahnTop(p); if (y >= t - 2.6 && t - .1 > g) g = t - .1; }
   return g; }
-bodenHook = bahnBoden;
-function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [], ox = c.x0, oz = c.z0, FP = { P: [], N: [], C: [] };   // FP: Fahrleitungsmasten aus Blender
+// Auf dem Gleisbett stehen statt darin zu versinken: Krone 0,25 m über dem Gelände, Böschung 0,9 m breit. Auch auf Bahnbrücken. An Bahnübergängen gilt die Fahrbahn.
+function bahnBett(x, z, y) { const L = BAHN.G.get(GK(Math.floor(x / 40), Math.floor(z / 40))); let g = -1e9; if (!L) return g;
+  for (let q = 0; q < L.length; q += 2) { const w = L[q], i = L[q + 1], P = w.P, ax = P[i * 2], az = P[i * 2 + 1], dx = P[i * 2 + 2] - ax, dz = P[i * 2 + 3] - az, l2 = dx * dx + dz * dz || 1, u = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1), d = Math.hypot(x - ax - dx * u, z - az - dz * u), hw = (w.spur + 1.1) / 1.52; if (d > hw + .8) continue;
+    const t = bahnY(w, w.cum[i] + u * Math.sqrt(l2), x, z) + (d <= hw ? .25 : .25 - (d - hw) * .555); if (t - .1 <= g || y < t - 2.6) continue; if (bahnBuendig(w, x, z)) continue; g = t - .1; }
+  return g; }
+bodenHook = (x, z, y) => Math.max(bahnBoden(x, z, y), bahnBett(x, z, y));
+const sgn = (a, b, c) => (b.y - a.y) * (c.x - a.x) - (b.x - a.x) * (c.y - a.y) > 0;                                                 // Dreieck (x, z) von oben gesehen richtig herum?
+function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [], ox = c.x0, oz = c.z0, FP = { P: [], N: [], C: [] }, BP = [], BC = [], BO = [];   // FP: Fahrleitungsmasten aus Blender; BP/BC: Bahnsteigwände und -kanten, BO: Bahnsteigbelag
   const tri = (A, B, C, col) => { TP.push(A[0] - ox, A[1], A[2] - oz, B[0] - ox, B[1], B[2] - oz, C[0] - ox, C[1], C[2] - oz); for (let k = 0; k < 3; k++) TC.push(col.r, col.g, col.b); };
   const quad = (A, B, C, D4, col) => { tri(A, B, C, col); tri(A, C, D4, col); };
   const squad = (A, B, C, D4, ua, ub, va, vb) => { for (const [p, u, v] of [[A, ua, va], [B, ub, va], [C, ub, vb], [A, ua, va], [C, ub, vb], [D4, ua, vb]]) { SP.push(p[0] - ox, p[1], p[2] - oz); SU.push(u, v); } };
-  const KOPF = new THREE.Color('#b8bbbd'), FLANKE = new THREE.Color('#6a4b3b'), MAST = new THREE.Color('#8e9296'), STRASSE = new THREE.Color('#5c5e60'), STEIN = new THREE.Color('#b5a78e');
+  const KOPF = new THREE.Color('#b8bbbd'), FLANKE = new THREE.Color('#6a4b3b'), MAST = new THREE.Color('#8e9296'), STEIN = new THREE.Color('#b5a78e'), RILLE = new THREE.Color('#141517'), LIPPE = new THREE.Color('#77797b'), FUGE = new THREE.Color('#1f2022');
   if (c.sig && c.sig.length) { const V = bahnSigV(), SI = [];                                                                                // Signale neben dem Gleis, zum Zug gedreht; Prellbock am Gleisende
     for (const [typ, x, z, h, sd] of c.sig) { const dx = Math.cos(h), dz = Math.sin(h), a = Math.atan2(-dx, -dz);
       if (typ === 5) { const px = x - dx * .8, pz = z - dz * .8; SI.push(['prellbock', px, H(px, pz) + .25, pz, a]); continue; }
@@ -86,10 +119,10 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
       let y0, y1, top;
       if (flush) { y0 = bahnStrasseY(x0, z0); y1 = bahnStrasseY(x1, z1); top = 0; }   // Rillenschiene bündig in der Fahrbahn
       else { y0 = bahnY(w, s0, x0, z0); y1 = bahnY(w, s1, x1, z1); top = .27;
-        const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], v0 = s0 / .6, v1 = s1 / .6;
-        squad(P0(-Wt / 2, .25), P0(Wt / 2, .25), P1(Wt / 2, .25), P1(-Wt / 2, .25), 0, 1, v0, v1);                                    // Schotterkrone mit Schwellen
-        squad(P0(-Wt / 2 - .9, -.25), P0(-Wt / 2, .25), P1(-Wt / 2, .25), P1(-Wt / 2 - .9, -.25), 0, .06, v0, v1);                      // Böschungen bis unter das Gelände
-        squad(P0(Wt / 2, .25), P0(Wt / 2 + .9, -.25), P1(Wt / 2 + .9, -.25), P1(Wt / 2, .25), .94, 1, v0, v1);
+        const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], v0 = s0 / .6, v1 = s1 / .6, us = Math.round(w.spur * 100) * 10 + 2;
+        squad(P0(-Wt / 2, .25), P0(Wt / 2, .25), P1(Wt / 2, .25), P1(-Wt / 2, .25), us, us + 1, v0, v1);                                    // Schotterkrone mit Schwellen
+        squad(P0(-Wt / 2 - .9, -.25), P0(-Wt / 2, .25), P1(-Wt / 2, .25), P1(-Wt / 2 - .9, -.25), us, us + .06, v0, v1);                      // Böschungen bis unter das Gelände
+        squad(P0(Wt / 2, .25), P0(Wt / 2 + .9, -.25), P1(Wt / 2 + .9, -.25), P1(Wt / 2, .25), us + .94, us + 1, v0, v1);
         if (w.fl & 1) { quad(P0(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -1.1), P0(-Wt / 2 - .9, -1.1), MAST);         // Brückenplatte (Beton, genähert)
           quad(P0(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -.25), P0(Wt / 2 + .9, -.25), MAST); quad(P0(-Wt / 2 - .9, -1.1), P1(-Wt / 2 - .9, -1.1), P1(Wt / 2 + .9, -1.1), P0(Wt / 2 + .9, -1.1), MAST);
           // Pfeiler ab 3 m Höhe: Beton alle 30 m; Stein- und Bogenbrücken (Flag 128) alle 18 m in Steinfarbe, dazwischen Rundbögen. Abstände und Masse genähert.
@@ -106,9 +139,10 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
       const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], rh = flush ? .004 : .15;
       const schienen = w.fl & 32 && !flush ? [-g2, g2, 0] : [-g2, g2];
       for (const o of schienen) { const a = o - .035, b = o + .035;                                                                 // Schiene: Kopf und beide Flanken
-        quad(P0(a, top + rh), P0(b, top + rh), P1(b, top + rh), P1(a, top + rh), flush ? STRASSE : KOPF);
+        if (!flush) quad(P0(a, top + rh), P0(b, top + rh), P1(b, top + rh), P1(a, top + rh), KOPF);
         if (!flush) { quad(P0(a, top), P0(a, top + rh), P1(a, top + rh), P1(a, top), FLANKE); quad(P0(b, top + rh), P0(b, top), P1(b, top), P1(b, top + rh), FLANKE); } }
-      if (flush) for (const o of [-g2, g2]) quad(P0(o + .036, top + rh + .001), P0(o + .07, top + rh + .001), P1(o + .07, top + rh + .001), P1(o + .036, top + rh + .001), KOPF);   // blanke Lauffläche neben der Rille
+      if (flush) for (const o of [-g2, g2]) { const si = o < 0 ? 1 : -1, y = top + rh, Q = (a, b, c) => quad(P0(o + si * a, y), P0(o + si * b, y), P1(o + si * b, y), P1(o + si * a, y), c);      // Rillenschiene: Fahrkopf, Rille und Lippe zur Gleismitte, beidseitig vergossene Fuge
+        Q(-.03, .03, KOPF); Q(.03, .068, RILLE); if (!coarse) { Q(.068, .086, LIPPE); Q(-.055, -.03, FUGE); Q(.086, .11, FUGE); } }
       if (w.fl & 2) { const hd = (w.fl & 4 ? 5.8 : 5.5) + top + rh; D.push(x0 - ox, y0 + hd, z0 - oz, x1 - ox, y1 + hd, z1 - oz);       // Fahrdraht über der Gleismitte
         if (!(w.fl & 4)) D.push(x0 + nx * .0 - ox, y0 + hd + 1.2, z0 - oz, x1 - ox, y1 + hd + 1.2, z1 - oz); } }                   // Tragseil (genähert parallel)
     if (w.fl & 2) { const ab = w.fl & 4 ? 40 : 55, off = w.fl & 4 ? Ls / 2 + 2.6 : Ls / 2 + 1.7;                                       // Masten in festem Abstand ab Gleisanfang
@@ -121,16 +155,22 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         if (FM && FA) { bahnVorlage(FP, FM, mx - ox, yb, mz - oz, -nx, -nz, yt - yb, 1); bahnVorlage(FP, FA, mx - ox, ya, mz - oz, -nx, -nz, 1, mo2); continue; }   // aus Blender: Mast auf die Höhe, Ausleger auf die Länge gestreckt
         quad(A, B, up(B), up(A), MAST); quad(B, C, up(C), up(B), MAST); quad(C, D4, up(D4), up(C), MAST); quad(D4, A, up(A), up(D4), MAST);   // Mast (Vierkant, verzinkt)
         quad([mx, ya, mz], [cx0, ya, cz0], [cx0, ya - .08, cz0], [mx, ya - .08, mz], MAST); quad([mx, ya + .5, mz], [cx0, ya - .05, cz0], [cx0, ya - .12, cz0], [mx, ya + .43, mz], MAST); } } }
-  const BETON = new THREE.Color('#7c7e80'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#e9e7e0');   // Belag asphaltgrau (genähert), Randsteine hell
+  const BETON = new THREE.Color('#7b7a77'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#cfccc3');   // Belag asphaltgrau (genähert), Randsteine hell
+  const TP0 = TP.length;
   for (const p of c.bst || []) { const t = bahnTop(p), V = []; let fl = 0; for (let i = 0; i < p.n; i++) { V.push(new THREE.Vector2(p.R[i * 2], p.R[i * 2 + 1])); const j = (i + 1) % p.n; fl += p.R[i * 2] * p.R[j * 2 + 1] - p.R[j * 2] * p.R[i * 2 + 1]; }
     const sg = fl > 0 ? 1 : -1;                                                                                   // Umlaufsinn: Innenseite links bzw. rechts der Kante   // Bahnsteig: Platte, Seitenwände bis unter das Gelände, helle Kante
-    for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(V, [])) tri([V[a].x, t, V[a].y], [V[b].x, t, V[b].y], [V[d].x, t, V[d].y], BETON);
+    for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(V, [])) for (const q of sgn(V[a], V[b], V[d]) ? [V[a], V[b], V[d]] : [V[a], V[d], V[b]]) BO.push(q.x - ox, t, q.y - oz);
     for (let i = 0; i < p.n; i++) { const ax = p.R[i * 2], az = p.R[i * 2 + 1], bx = p.R[(i + 1) % p.n * 2], bz = p.R[(i + 1) % p.n * 2 + 1], L = Math.hypot(bx - ax, bz - az), m = Math.max(1, Math.ceil(L / 5));
       const gl = L > 3 && bahnGleisNah((ax + bx) / 2 + (bz - az) / L * sg * 1.8, (az + bz) / 2 - (bx - ax) / L * sg * 1.8, 1.5);   // Kante zum Gleis: weisse Sicherheitslinie 0,9 m innerhalb
       for (let k = 0; k < m; k++) { const x0 = ax + (bx - ax) * k / m, z0 = az + (bz - az) * k / m, x1 = ax + (bx - ax) * (k + 1) / m, z1 = az + (bz - az) * (k + 1) / m;
         quad([x0, t, z0], [x1, t, z1], [x1, Math.min(t, H(x1, z1)) - .25, z1], [x0, Math.min(t, H(x0, z0)) - .25, z0], WAND);
         const ix = -(bz - az) / L * sg * .3, iz = (bx - ax) / L * sg * .3; quad([x0, t + .006, z0], [x1, t + .006, z1], [x1 + ix, t + .006, z1 + iz], [x0 + ix, t + .006, z0 + iz], KANTE);   // helle Randsteine, 0,3 m
         if (gl) { const f0 = 2.83, f1 = 3.17; quad([x0 + ix * f0, t + .007, z0 + iz * f0], [x1 + ix * f0, t + .007, z1 + iz * f0], [x1 + ix * f1, t + .007, z1 + iz * f1], [x0 + ix * f1, t + .007, z0 + iz * f1], BAHN_SICHER); } } } }
+  if (TP.length > TP0) { BP.push(...TP.splice(TP0)); BC.push(...TC.splice(TP0)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BP, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(BC, 3)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, bahnSteigMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }                       // Bahnsteige werfen keinen Schatten: sonst Streifen auf der eigenen Fläche
+  if (BO.length) { const n = BO.length / 3, N = new Float32Array(n * 3), C = new Float32Array(n * 3), U = new Float32Array(n * 2); for (let i = 0; i < n; i++) { N[i * 3 + 1] = 1; C[i * 3] = BETON.r * 1.45; C[i * 3 + 1] = BETON.g * 1.45; C[i * 3 + 2] = BETON.b * 1.45; }   // Belag wie die Trottoirs (src/asphalt.js), Bild im Mittel 0,58
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(BO, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+    const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }
   bahnStationsschilder(c, ms, quad);
   if (SP.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(SU, 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, bahnSchotterMat); m.position.set(ox, 0, oz); m.receiveShadow = true; ms.push(m); }

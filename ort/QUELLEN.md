@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gleise aus der Nähe: Schotter, Schwellen, Schienen (29.12.2026)
+
+- **Befund:** Schotter und Schwellen waren ein kleines unscharfes Bild (64 Bildpunkte je Schwelle), Tramschienen wirkten wie weisse Striche. Bahnsteige zeigten Streifen, weil sie Schatten auf sich selbst warfen. Die Figur versank bis zu den Waden im Schotter.
+- **Gleisbett** (`bahnSchotterMat` in `src/bahn.js`): gebrochener Schotter Stein für Stein mit eigener Neigung und Farbe, Betonschwellen mit Schienenbefestigung, Rostbraun an den Schienen. Auf dem Handy nur in den nächsten Metern, weiter weg Korn.
+- **Schienen:** Der Schienenkopf spiegelt den Himmel. Strassenbahnen haben Rillenschienen mit Fahrkopf und Rille, auf dem Desktop auch mit Lippe und vergossenen Fugen.
+- **Bahnsteige:** Asphalt mit Körnung wie die Trottoirs, ohne Schattenstreifen.
+- **Begehbar** (`bahnBett`): Die Figur steht auf dem Gleisbett, auch auf Bahnbrücken. An Bahnübergängen gilt die Fahrbahn.
+- **Genähert:** Alle Gleise haben Betonschwellen im Abstand von 0,6 m (Holz- und Stahlschwellen stehen nicht in den Daten). Farbe und Korngrösse des Schotters.
+- **Geprüft:** Bahnhof Luzern (Zentralbahn), Bahnhofquai in Zürich (Tram), Bahnhof Sursee; Handy: Zürich und Sursee. 0 Seitenfehler. Bildzeit auf dem Handy auf dem Gleis in Sursee (Median, Software-Grafik, je drei Läufe): 151, 124 und 146 ms vorher, 154, 126 und 126 ms nachher.
+- **Regression** (TAG gleis): Desktop 2/2 Ziele, 9/9 Wände, fps 1,2 (Median 867 ms wie vorher), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms wie vorher), 0 Fehler. Software-Grafik.
+
 ## Livegang 247 (29.12.2026)
 
 - **Stand:** Commit 9f94d71 (Strassen aus der Nähe: Asphalt, Risse, Schachtdeckel, Randsteine) auf allen vier Zweigen.

@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 243 (29.12.2026)
+
+- **Stand:** Commit 438f258 (Nahe Bäume als Körper) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Der Waldrand bei Zürich und der Sihlwald sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Nahe Bäume als Körper (29.12.2026)
 
 - **Befund:** Jeder Baum bestand aus zwei oder drei gekreuzten Bildern. Aus der Nähe sah man flache Tafeln, im Wald standen sie als Wände. Gestreckte Laubbäume wirkten wie Trauerweiden, und die Stämme waren bis doppelt so dick wie in Wirklichkeit.

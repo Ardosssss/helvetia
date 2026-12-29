@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 242 (29.12.2026)
+
+- **Stand:** Commit 17f3323 (Gras mit feinen Halmen, folgt dem Hang und hat die Farbe des Bodens) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Die Wiesen bei Hochdorf und im Emmental sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Gras aus der Nähe (29.12.2026)
 
 - **Befund:** Die Grashalme waren 2 bis 3 cm breit, viel dunkler und grüner als der Boden darunter, und am Hang ragten ganze Büschelflächen aus dem Boden oder steckten darin. An Felswänden wuchs Gras. Am Rand des Nahbereichs (38 m) war eine dunkle Kante zu sehen.

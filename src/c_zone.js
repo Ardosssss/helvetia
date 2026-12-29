@@ -28,9 +28,10 @@ function zFacade(ty) {                                 // Kachel: 2 Fensterachse
   const map = new THREE.CanvasTexture(cm); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = map.wrapT = THREE.RepeatWrapping; const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping;
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true }); m.onBeforeCompile = sh => fensterMaske(sh, [2, 2]); m.customProgramCacheKey = () => 'fenster1'; nightMats.push(m); return m;
 }
-const zFac = [0, 1, 2, 3, 4, 5, 6, 7].map(zFacade);   // 6 modernes Haus, 7 Scheune (Holz)
+const zFac = { 3: zFacade(3) };   // nur noch Industrie; Wohnblock und Büro stehen in src/bloecke.js, alle übrigen Fassadenarten in src/stil.js
 // Jede Fotokachel deckt zwei Fensterachsen und zwei Stockwerke ab.
 function applyFacadePhoto(type, image, glas = false) {
+  if (type < 3) { blkBild(type, image, !glas); return; }   // Wohnblock, Büro: Ebene im Texturstapel (src/bloecke.js)
   const material = zFac[type], photo = imgTexture(image);
   photo.wrapS = photo.wrapT = THREE.RepeatWrapping;
   material.map.dispose();
@@ -319,10 +320,10 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
     for (let i = 0; i < n; i += n > 8 ? 2 : 1) { const g = H(xs[i] + x0, zs[i] + z0); if (g < gmin) gmin = g; }
     const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = houseStyle(church ? 4 : ty, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0], x1b - x0b, z1b - z0b),
       Wl = obucket(c.w, st.up), G = obucket(c.gf, st.gf), wc = st.cu, sh = .9 + h2(b[6], b[5]) * .16, cr = wc[0] * sh, cg = wc[1] * sh, cb = wc[2] * sh, gcr = st.cg[0] * sh, gcg = st.cg[1] * sh, gcb = st.cg[2] * sh, sroof = st.roof;
-    const gfTop = base > 0 || top - gav < 4.3 || coarse ? (base > 0 ? bot : top) : gav + 3.1, nf = Math.max(1, Math.round((top - gfTop) / 3.1)), v0 = .01, v1 = .99;
+    const gfTop = base > 0 || coarse && top - gav >= 4.3 ? bot : top - gav < 4.3 ? top : gav + 3.1, nf = Math.max(1, Math.round((top - gfTop) / 3.1)), v0 = .01, v1 = .99;
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, dx = xs[j] - xs[i], dz = zs[j] - zs[i], len = Math.hypot(dx, dz); if (len < .05) continue; const nx = -dz / len, nz = dx / len, nb = len < 2 ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02;
-      if (gfTop > bot && base === 0) { const k = G.pos.length / 3; G.pos.push(xs[i], bot, zs[i], xs[j], bot, zs[j], xs[j], gfTop, zs[j], xs[i], gfTop, zs[i]); G.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const ua = h2(b[5] + i, b[6]) < .5 ? 0 : .5; G.uv.push(ua, v0, ua + u1, v0, ua + u1, v1, ua, v1); for (let q = 0; q < 4; q++) G.col.push(gcr, gcg, gcb); G.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
-      if (top > gfTop + .3) { const k = Wl.pos.length / 3, lo = base > 0 ? bot : gfTop; Wl.pos.push(xs[i], lo, zs[i], xs[j], lo, zs[j], xs[j], top, zs[j], xs[i], top, zs[i]); Wl.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const vv = nb && top - lo >= 2.4 ? nf / 2 : .02; Wl.uv.push(0, 0, u1, 0, u1, vv, 0, vv); for (let q = 0; q < 4; q++) Wl.col.push(cr, cg, cb); Wl.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+      if (gfTop > bot && base === 0) { const k = G.pos.length / 3; G.pos.push(xs[i], bot, zs[i], xs[j], bot, zs[j], xs[j], gfTop, zs[j], xs[i], gfTop, zs[i]); G.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const ua = blkErdU(st.blk, h2(b[5] + i, b[6])), ue = ua + (st.blk < 0 ? u1 : u1 * BLK_ERD); G.uv.push(ua, v0, ue, v0, ue, v1, ua, v1); for (let q = 0; q < 4; q++) G.col.push(gcr, gcg, gcb); G.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+      if (top > gfTop + .3) { const k = Wl.pos.length / 3, lo = base > 0 ? bot : gfTop; Wl.pos.push(xs[i], lo, zs[i], xs[j], lo, zs[j], xs[j], top, zs[j], xs[i], top, zs[i]); Wl.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); const vv = nb && top - lo >= 2.4 ? nf / 2 : .02; const uv = blkUV(st.blk, u1, vv, vv, nz); Wl.uv.push(uv[0], uv[2], uv[1], uv[2], uv[1], uv[3], uv[0], uv[4]); for (let q = 0; q < 4; q++) Wl.col.push(cr, cg, cb); Wl.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }
       if (base < 2.5) regSeg(R, xs[i] + x0, zs[i] + z0, xs[j] + x0, zs[j] + z0, top); }
     /* Dach: echtes Luftbild auf der Dachflaeche, wo ein scharfes Bild vorliegt; sonst gemessene Dachfarbe */
     Pim = null; for (const im of patches) if (im.x0 <= x0b + x0 - 1 && im.x1 >= x1b + x0 + 1 && im.z0 <= z0b + z0 - 1 && im.z1 >= z1b + z0 + 1) { Pim = im; break; }
@@ -397,7 +398,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     if (ymin + sh < gmin + 2.1) sh = gmin + 2.1 - ymin;
     if (sh) { for (let i = 0; i < nV; i++) B3Y[i] += sh; ymin += sh; }
     let hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
-      gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up);
+      gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up), blk = st.blk;
     if (OH && OH[9]) { const c = C3(OH[9]); cr = Math.min(255, c[0] * sd) | 0; cg = Math.min(255, c[1] * sd) | 0; cb = Math.min(255, c[2] * sd) | 0; }
     const OC = OH ? { w: [cr, cg, cb], s: OH[11] ? ortRGB(OH[11], sd / 255) : [gr_, gg_, gb_], gf: OH[11] && OH[12] & 512 ? ortRGB(OH[11], sd / 255) : null, sh: ortRGB(OH[10] || SHUT[(hs * 977 | 0) % 9], 1), t: ortRGB(OH[4] <= 1 ? '#6f4a2c' : '#d8d8d4', 1), l: ortRGB(OH[10] || '#34424c', 1), os: OS, k: OK, gel: (x, z) => H(x + x0, z + z0), ao: OAO, bod: (x, z) => ground(x + x0, z + z0, H(x + x0, z + z0) + 1.5) - .06 } : null, OB = OH ? (gr ? gr + sh : gmin) : 0, OHZ = OH && (OH[4] === 5 || ty === 5) ? 1 : 0;
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const q0 = (bc >> 8 & 15) / 15, q1 = (bc >> 4 & 15) / 15, q2 = (bc & 15) / 15, qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
@@ -449,11 +450,11 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }
       if (PH && i === PH.ei) { let o = PM.get(PH.h); if (!o) PM.set(PH.h, o = mk(1, 0, 1)); pilotFassade(o, PH.h, U, t0, nT, ax, az, qx, qz, ya, yb, bot, PH.h.strasse + sh); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }
       const up = (lo, A, Bq) => { if (!nb || hi - lo < 2.4) return [.02, .02]; if (lev) { const real = nfl ? (lo > bot + 1 ? nfl - 1 : nfl) : 0, est = Math.round((hi - lo) / 3.1), f = Math.max(1, real && Math.abs(real - est) <= Math.max(1, est * .4) ? real : est) / 2; return [f, f]; } return [Math.max(0, A - lo) / 6.2, Math.max(0, Bq - lo) / 6.2]; };
-      if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / (gfTop - bot);
-        quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, gr_, gg_, gb_, .68);
-        if (ya > gfTop + .05 || yb > gfTop + .05) { const v = up(gfTop, ya, yb); quad(Wl, ax, az, qx, qz, ga, gb, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); } }
-      else if (full) { const ua = h2(U[p0 + 6] + i, U[p0 + 8]) < .5 ? 0 : .5, k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ua + u1, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, gr_, gg_, gb_, .7); }
-      else { const v = up(bot, ya, yb); quad(Wl, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, 0, u1, 0, 0, v[0], v[1], cr, cg, cb); }
+      if (full && hi - gav >= 4.3) { const ga = Math.min(ya, gfTop), gb = Math.min(yb, gfTop), ua = blkErdU(blk, h2(U[p0 + 6] + i, U[p0 + 8])), ue = ua + (blk < 0 ? u1 : u1 * BLK_ERD), k = (vg1 - vg0) / (gfTop - bot);
+        quad(G, ax, az, qx, qz, bot, bot, ga, gb, nx, nz, ua, ue, vg0, vg0, vg0 + (ga - bot) * k, vg0 + (gb - bot) * k, gr_, gg_, gb_, .68);
+        if (ya > gfTop + .05 || yb > gfTop + .05) { const v = up(gfTop, ya, yb), uv = blkUV(blk, u1, v[0], v[1], nz / 127); quad(Wl, ax, az, qx, qz, ga, gb, ya, yb, nx, nz, uv[0], uv[1], uv[2], uv[2], uv[3], uv[4], cr, cg, cb); } }
+      else if (full) { const ua = blkErdU(blk, h2(U[p0 + 6] + i, U[p0 + 8])), ue = ua + (blk < 0 ? u1 : u1 * BLK_ERD), k = (vg1 - vg0) / Math.max(3.3, hi - bot); quad(G, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, ua, ue, vg0, vg0, vg0 + Math.max(0, ya - bot) * k, vg0 + Math.max(0, yb - bot) * k, gr_, gg_, gb_, .7); }
+      else { const v = up(bot, ya, yb), uv = blkUV(blk, u1, v[0], v[1], nz / 127); quad(Wl, ax, az, qx, qz, bot, bot, ya, yb, nx, nz, uv[0], uv[1], uv[2], uv[2], uv[3], uv[4], cr, cg, cb); }
       if (segOk && !FS) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); };
     for (let i = 0; i < (FP ? 0 : nE); i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], ax = B3X[a], az = B3Z[a], qx = B3X[b], qz = B3Z[b], ya = B3Y[a], yb = B3Y[b];
       if (!SP) { wand(i, ax, az, ya, qx, qz, yb, C1); continue; }
@@ -469,7 +470,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (OH) { const top = Math.min(ya, yb) - ib, tn = ORT.typname[OH[4]], T = ORT.typen[tn], sch = tn === 'scheune', rand = tn === 'alt' ? .9 : sch ? 1.5 : 1, fh = tn === 'gross' ? 3.6 : tn === 'alt' || tn === 'nachkrieg' ? 2.75 : 2.85,
           nA = top >= 2.2 && len >= T[1] + .9 ? Math.max(1, Math.floor((len - 2 * rand) / T[3]) + 1) : 0;   // Stufenwand eines geplanten Hauses: Fenster nach Fenstertyp (Näherung), ohne Sockel und Türen
         ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
-      const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02; quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, 0, u1, 0, 0, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, cr, cg, cb); }
+      const tall = len >= 3 && Math.min(ya, yb) - ib > 6, u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02, uv = blkUV(blk, u1, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, dx / len); quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, uv[0], uv[1], uv[2], uv[2], uv[3], uv[4], cr, cg, cb); }
   }
   yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };

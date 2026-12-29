@@ -155,16 +155,24 @@ function drawFacade(v0, shut, ground) {
   const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping; return { map, em };
 }
 // Material, das die Hausfarbe nur auf Wandflächen anwendet (Maske im Alphakanal der Kachel)
-function stilMaterial(map, em, raster = null) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
+// Erdgeschosse: Achse der Tür in der gezeichneten Kachel (0 links, 1 rechts) und jede wievielte Kachel (6,8 m) die Tür behält; sonst steht dort die Fensterachse daneben.
+// Stadthäuser mit Läden haben mehr Türen als Wohnhäuser (genähert). Ohne Eintrag (Laube, Hotel, Scheune, Fabrik): wie gezeichnet.
+const ERD_TUER = { putz: [0, 3], putz_glatt: [0, 3], chalet: [0, 3], engadin: [0, 3], romand: [0, 3], riegel: [0, 3], riegel_dunkel: [0, 3], mediterran: [0, 3], schindel: [0, 3], schindel_holz: [0, 3], holz_hell: [0, 3], holz_dunkel: [0, 3], stein: [0, 3],
+  sandstein: [1, 2], kalkstein: [1, 2], gruenderzeit: [1, 2], altstadt: [1, 2], altstadt_laeden: [1, 2], bemalt: [1, 2], backstein: [1, 2], kirche: [1, 3], modern: [1, 3], industrie: [1, 4] };
+function stilMaterial(map, em, raster = null, tuer = null) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true });
   m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat tMask = 1.0;\n#ifdef USE_MAP\ntMask = smoothstep(.6, .9, sampledDiffuseColor.a); diffuseColor.a = opacity;\n#endif')
-    .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif'); if (raster) fensterMaske(sh, raster); };
-  m.customProgramCacheKey = () => 'stilmask' + (raster ? 'Fenster' + raster.join('x') : ''); nightMats.push(m); return m;
+    .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif'); if (raster) fensterMaske(sh, raster);
+    // Tür nur in jeder n-ten Kachel, je Wand versetzt; Ableitungen der ungeteilten Koordinate, damit an den Achsgrenzen keine Naht entsteht
+    if (tuer) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `vec2 tU = vMapUv, tX = dFdx(vMapUv), tY = dFdy(vMapUv);
+      if (${tuer[0] ? 'fract(tU.x) >= .5' : 'fract(tU.x) < .5'} && mod(floor(tU.x) + floor(fract(sin(fSeed * 12.9898) * 43758.5453) * ${tuer[1]}.), ${tuer[1]}.) > .5) tU.x += ${tuer[0] ? '-.5' : '.5'};
+      vec4 sampledDiffuseColor = textureGrad(map, tU, tX, tY); diffuseColor *= sampledDiffuseColor;`).replace('texture2D(emissiveMap, vEmissiveMapUv)', 'textureGrad(emissiveMap, tU, tX, tY)'); };
+  m.customProgramCacheKey = () => 'stilmask' + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : ''); nightMats.push(m); return m;
 }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
-function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, [2, 2]); } _facCache.set(key, m); } return m; }
-function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1]); _gfCache.set(key, m); } return m; }
+function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, [2, 2]); } _facCache.set(key, m); } return m; }
+function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null); } _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
 let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();
@@ -203,7 +211,7 @@ function landmarkAt(x, z, w, d) { const a = LMGRID.get(Math.floor(x / 100) + ','
 function landmarkNear(x, z, r) { let best = null, bd = r; for (let i = Math.floor((x - r) / 100); i <= Math.floor((x + r) / 100); i++) for (let j = Math.floor((z - r) / 100); j <= Math.floor((z + r) / 100); j++) { const a = LMGRID.get(i + ',' + j); if (!a) continue;
     for (const l of a) { if (!l.name) continue; const d = Math.max(0, Math.hypot((l.x0 + l.x1) / 2 - x, (l.z0 + l.z1) / 2 - z) - Math.min(l.x1 - l.x0, l.z1 - l.z0) / 2); if (d < bd) { bd = d; best = l; } } } return best; }
 // Aussehen eines Hauses: Fassadenart, Farbe der Obergeschosse und des Erdgeschosses (linear), Läden, Dachfarbe
-const _stOut = { up: '', gf: '', cu: [1, 1, 1], cg: [1, 1, 1], roof: null, lm: null };
+const _stOut = { up: '', blk: -1, gf: '', cu: [1, 1, 1], cg: [1, 1, 1], roof: null, lm: null };
 function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   const lm = bw ? landmarkAt(cx, cz, bw, bd) : null, st = styleAt(cx, cz);
   let v = lm && VARIANT[lm.fassade] ? lm.fassade : st.fass[ty] || VDEF[ty];
@@ -220,5 +228,7 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   if (lm && lm.px !== undefined) { const a = LMGRID.get(Math.floor(cx / 100) + ',' + Math.floor(cz / 100)) || [];
     for (const l of a) if (l !== lm && l.px !== undefined && l.x0 === lm.x0 && l.z0 === lm.z0 && l.x1 === lm.x1 && l.z1 === lm.z1) {
       sp = { ax: lm.px, az: lm.pz, bx: l.px, bz: l.pz, ta: lm.ta || 0, tg: lm.tg || null, cu: l.wc || cu, cg: l.gc || (l.wc && V.gm === V.mat ? l.wc : cg) }; break; } }
-  _stOut.up = facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
+  // Wohnblöcke und Büros: Bauart als Ebene des Texturstapels (src/bloecke.js)
+  const blk = V.photo === 1 || V.photo === 2; _stOut.blk = !blk ? -1 : lm ? (V.photo === 1 ? 0 : 4) : blkEbene(V.photo === 2, cx, cz, seed1, seed2, bw ? Math.min(bw, bd) : 20);
+  _stOut.up = blk ? 'block' : facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
 }

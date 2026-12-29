@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden der Wohnblöcke und Bürohäuser (29.12.2026)
+
+- **Befund:** Für Wohnblöcke und Büros gab es je eine einzige Fototextur mit beigebrauner Wand. Das Spiel multiplizierte sie mit der Putzfarbe des Kantons, dadurch waren alle Blöcke im Land gleich braun. In den Erdgeschossen stand alle 6,8 m eine Haustür, auch an Einfamilienhäusern. Auf dem Handy waren Häuser jenseits der Grenze mit einem haushoch gezogenen Erdgeschoss tapeziert.
+- **Neu (`src/bloecke.js`):** Elf Bauarten in einem Texturstapel, ein Material: die zwei mitgelieferten Fotos und neun eigene Zeichnungen (Lochfassade, Balkone mit Glasgeländer, Loggien, französische Fenster, Nachkriegsblock mit Fensterläden, Bandfenster, Glasfassade, Raster, Büro mit Lochfassade). Balkone und Loggien stehen nur auf den Sonnenseiten.
+- **Farben:** In den Fotos ist die Wandfläche auf Weiss normiert. Alle Bauarten nehmen die Putzfarben aus `media/stil.json` an, wie die übrigen Häuser. Fenster, Storen und Geländer behalten ihre eigene Farbe.
+- **Erdgeschosse:** Wohnblöcke haben eine Kachel über acht Achsen (27 m) mit einem Eingang samt Vordach und Briefkästen, Büros eine Glasfront. Bei allen übrigen Häusern bleibt nur jede zweite bis vierte Türachse eine Tür, sonst steht dort ein Fenster (`ERD_TUER` in `src/stil.js`).
+- **Genähert:** Welche Bauart ein Haus hat, ist nicht erfasst. Ein fester Zufall wählt sie, zwei Drittel der Häuser richten sich nach ihrem 160-m-Feld, damit Siedlungen einheitlich aussehen. Zeichnungen, Anteile und Lage der Eingänge sind ebenfalls genähert.
+- **Unverändert:** Wahrzeichen mit den Fassadenarten Wohnblock und Büro behalten das Foto. Ein eigenes Fassadenfoto gilt weiterhin für alle Häuser des Typs (mit einem Testbild geprüft).
+- **Geprüft:** Zürich-Oerlikon, Bern-Tscharnergut (Tag und Nacht), Genf und Zürcher Altstadt auf dem Desktop, Tscharnergut und Konstanz auf dem Handy, 0 Seitenfehler. Zeichenaufrufe vorher und nachher gleich (Oerlikon 1128 und 1118, Tscharnergut 853 und 836).
+- **Regression** (TAG bloecke): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,1 (Median 150 ms), 0 Fehler.
+
 ## Livegang 232 (29.12.2026)
 
 - **Stand:** Commit d529fe1 (Fontänen aus Tropfen, Bergspiegelung ohne schwarze Streifen) auf allen vier Zweigen.

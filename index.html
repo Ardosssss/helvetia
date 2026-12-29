@@ -513,20 +513,23 @@ function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const 
   if (best && best.state === 'none') best.state = 'want'; return ready; }
 function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
-function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); } return im.roofMat; }
+function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); dachSonne(im); } return im.roofMat; }
 // Ziegelstruktur auf geneigten Dachflächen mit Luftbild (nur nahe der Kamera, Farbe bleibt aus dem Luftbild): Reihen dem Gefälle nach (33 cm), Ziegel 24 cm breit, versetzt.
 // Die Struktur ist genähert (Dachdeckung nicht belegt) und verschwindet ab ~120 m; Flachdächer (Neigung < 14°) und fast senkrechte Flächen bleiben glatt.
-function dachZiegel(mat) { mat.onBeforeCompile = sh => {
+function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
   sh.vertexShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed;');
-  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
   { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, nah = 1.0 - smoothstep(30.0, 120.0, length(vViewPosition));
+    if (dsA.x > 0.0) {   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
+      vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + ny) + max(dot(n, dsS), 0.0)), vec3(3.2)); vec3 c = diffuseColor.rgb * f; float h0 = dot(diffuseColor.rgb, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3);
+      diffuseColor.rgb = h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
     if (ny >= .985 && nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah);   // Flachdach: feine Körnung über dem unscharfen Luftbild
     if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
       float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
       float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
       float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
       diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); } }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel2'; return mat; }
+  mat.customProgramCacheKey = () => 'dachZiegel3'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];
@@ -1089,6 +1092,17 @@ const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
    Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
 const _dfb = [0, 0, 0];
 function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); return _dfb; }
+/* Sonnenstand der Befliegung je Luftbild (ort/dachsonne.json, pipeline/dachsonne.py): Azimut, Höhe, Himmelslicht je Farbkanal. Ohne Eintrag bleibt das Dach wie im Bild. */
+let DSONNE = null;
+function dachSonne(im) { const U = im.roofMat && im.roofMat.userData.sonne, d = DSONNE && DSONNE[im.bn || Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)]; if (!U || !d || !im.bn && !im.hoch) return;
+  const a = d[0] * Math.PI / 180, h = d[1] * Math.PI / 180; U.dsS.value.set(Math.sin(a) * Math.cos(h), Math.sin(h), -Math.cos(a) * Math.cos(h)); U.dsA.value.set(d[2] / 100, d[3] / 100, d[4] / 100); }
+if (typeof fetch === 'function') fetch('ort/dachsonne.json').then(r => r.ok ? r.json() : null).then(d => { DSONNE = d; for (const im of IMGS) dachSonne(im); }).catch(() => {});
+/* Seitlicher Versatz der Dächer in den 800-m-Kacheln (ort/dachversatz.bin, pipeline/dachversatz.py): Das Luftbild ist auf den Boden entzerrt, ein Dach in der Höhe h liegt darin
+   um k · h nach Süden verschoben. k je Feld von 400 × 50 m; der Flugstreifen läuft ost-westlich, in dieser Richtung gibt es keinen Versatz. */
+const DVERS = new Map();
+function dachVersatz(im, x, z) { const K = DVERS.get(Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)); return K ? K[clamp((x - im.x0) / 400 | 0, 0, 1) * 16 + clamp((z - im.z0) / 50 | 0, 0, 15)] / 100 : 0; }
+if (typeof fetch === 'function') fetch('ort/dachversatz.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (!b) return; const V = new DataView(b); for (let o = 0; o + 36 <= b.byteLength; o += 36) DVERS.set(V.getInt16(o, true) + '_' + V.getInt16(o + 2, true), new Int8Array(b, o + 4, 32));
+  if (typeof b3Dirty === 'function') for (const im of IMGS) if (im.hoch && im.state === 'ready') b3Dirty(im); }).catch(() => {});
 /* ============================================================ Fassaden, Daecher, Materialien */
 function zFacade(ty) {                                 // Kachel: 2 Fensterachsen x 2 Geschosse
   const W = 256, cm = document.createElement('canvas'), ce = document.createElement('canvas'); cm.width = cm.height = ce.width = ce.height = W; const g = cm.getContext('2d'), e = ce.getContext('2d'); e.fillStyle = '#000'; e.fillRect(0, 0, W, W);
@@ -1496,7 +1510,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
     if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = mk(1, 0, 0)); }
-    let nkx = 0, nkz = 0; if (Pim && Pim.neig) { const N = Pim.neig, i = Math.min(2, Math.max(0, Math.floor(((xa + xb) / 2 + x0 - Pim.x0) / N.zelle))), j = Math.min(2, Math.max(0, Math.floor(((za + zb) / 2 + z0 - Pim.z0) / N.zelle))), k = N.k[i + '_' + j]; if (k) { nkx = k[0]; nkz = k[1]; } }   // Dachtextur lagekorrigiert: Bildpunkt = Lage + k · Höhe über dem Hausfuss
+    let nkx = 0, nkz = 0, nky = by; if (Pim && Pim.neig) { const N = Pim.neig, i = Math.min(2, Math.max(0, Math.floor(((xa + xb) / 2 + x0 - Pim.x0) / N.zelle))), j = Math.min(2, Math.max(0, Math.floor(((za + zb) / 2 + z0 - Pim.z0) / N.zelle))), k = N.k[i + '_' + j]; if (k) { nkx = k[0]; nkz = k[1]; } }   // Dachtextur lagekorrigiert: Bildpunkt = Lage + k · Höhe über dem Hausfuss
+    else if (Pim && Pim.hoch) { nkz = dachVersatz(Pim, (xa + xb) / 2 + x0, (za + zb) / 2 + z0); if (nkz) { nky = gr ? gr + sh : gmin; let top = 0; for (let i = 0; i < nV; i++) if (B3Y[i] - nky > top) top = B3Y[i] - nky; if (za + z0 + Math.min(0, nkz * top) < Pim.z0 || zb + z0 + Math.max(0, nkz * top) > Pim.z1) nkz = 0; } }   // 800-m-Kacheln: Höhe über Boden, nur Nord-Süd (ort/dachversatz.bin); am Bildrand ohne
     // Turmhelm: oberhalb von 25 m über Boden fast nur steile Flächen (mehr als 5-mal so viel wie flache) – dort kein Luftbild, es zeigt bei so steilen
     // Helmen nur verschmierte Seitenflächen (Stiftskirche Beromünster: 3,5 m² flache Teile über 25 m neben 762 m² steilen); Hochhausdächer bleiben, da flach
     let helmY = Infinity; if (Rp) { let st = 0, fl = 0; for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], cy = (B3Y[a] + B3Y[b] + B3Y[c]) / 3; if (cy < gmin + 25) continue;
@@ -1512,7 +1527,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       const qx = B3X[b], qy = B3Y[b], qz = B3Z[b], sx = B3X[c], sy = B3Y[c], sz = B3Z[c], o = ny >= .35 && Rp && (ay + qy + sy) / 3 < helmY ? Rp : ny >= .97 || ny < .2 ? Rf : Rt, n1 = nx * 127 | 0, n2 = ny * 127 | 0, n3 = nz * 127 | 0;
       o.pos.push(ax, ay, az, qx, qy, qz, sx, sy, sz); o.nor.push(n1, n2, n3, n1, n2, n3, n1, n2, n3);
       if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
-      else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + nkx * (ay - by) + ou) * ku, 1 - (az + nkz * (ay - by) + ov) * kv, (qx + nkx * (qy - by) + ou) * ku, 1 - (qz + nkz * (qy - by) + ov) * kv, (sx + nkx * (sy - by) + ou) * ku, 1 - (sz + nkz * (sy - by) + ov) * kv); }
+      else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + nkx * (ay - nky) + ou) * ku, 1 - (az + nkz * (ay - nky) + ov) * kv, (qx + nkx * (qy - nky) + ou) * ku, 1 - (qz + nkz * (qy - nky) + ov) * kv, (sx + nkx * (sy - nky) + ou) * ku, 1 - (sz + nkz * (sy - nky) + ov) * kv); }
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
     if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); if (OH[17]) ortTechnik(OK, OSo, OH[17], bx, by + sh, bz, (x, z) => H(x + x0, z + z0)); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
     if (fl & 1 || UST) { /* offene Bauten: Stuetzen statt Waende */
@@ -2302,7 +2317,7 @@ const umgJson = u => (typeof fetch === 'function' ? fetch(u).then(r => r.ok ? r.
 // Bildversatz je Fokusfeld (ort/neigung.json, pipeline/kamine_lidar.py): Das Luftbild ist nicht senkrecht aufgenommen, Dächer liegen darin um k · Höhe versetzt
 const umgFokus = Promise.all([umgJson('ort/fokus.json'), umgJson('ort/neigung.json'), umgJson('ort/schatten.json')]).then(([d, ng, sch]) => {
   const dazu = () => { if (!IMGS.length) { setTimeout(dazu, 250); return; }     // erst nach der Grundkarte: IMGS[0] dient dem Gelände als Rückfall
-    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true; im.ovl = b.art !== 'gemeinde' || !!b.ortho; im.ovlM = (b.x1 - b.x0) / (b.px || 2048); if (sch && sch.bilder && sch.bilder[b.name] && sch.bilder[b.name].karte) im.schatten = { url: 'ort/schatten/' + b.name + '.webp', karte: 'ort/schatten/' + b.name + '_k.webp' }; if (!b.ortho && ng && ng.bilder && ng.bilder[b.name]) im.neig = ng.bilder[b.name];   // Orthofoto (pipeline/orthofoto.py): Dächer schon an der wahren Stelle, kein Versatz
+    for (const b of (d && d.bilder) || []) { const im = addImg(b.x0, b.z0, b.x1, b.z1, DATA + b.datei, 0, 4, .16); im.fokus = true; im.bn = b.name; im.ovl = b.art !== 'gemeinde' || !!b.ortho; im.ovlM = (b.x1 - b.x0) / (b.px || 2048); if (sch && sch.bilder && sch.bilder[b.name] && sch.bilder[b.name].karte) im.schatten = { url: 'ort/schatten/' + b.name + '.webp', karte: 'ort/schatten/' + b.name + '_k.webp' }; if (!b.ortho && ng && ng.bilder && ng.bilder[b.name]) im.neig = ng.bilder[b.name];   // Orthofoto (pipeline/orthofoto.py): Dächer schon an der wahren Stelle, kein Versatz
       for (const R of regions.values()) if (R.hi && b.x0 < R.x0 + REG && b.x1 > R.x0 && b.z0 < R.z0 + REG && b.z1 > R.z0) R.hi.unshift(im); } };
   dazu(); const B = (d && d.bilder) || [];
   // Gegenstände im Fokusgebiet (pipeline/fokus_objekte.py): geparkte Autos und Trampoline wie im 10-cm-Luftbild; dort keine zufällig verteilten Parkautos

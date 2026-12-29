@@ -34,3 +34,14 @@ const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
    Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
 const _dfb = [0, 0, 0];
 function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); return _dfb; }
+/* Sonnenstand der Befliegung je Luftbild (ort/dachsonne.json, pipeline/dachsonne.py): Azimut, Höhe, Himmelslicht je Farbkanal. Ohne Eintrag bleibt das Dach wie im Bild. */
+let DSONNE = null;
+function dachSonne(im) { const U = im.roofMat && im.roofMat.userData.sonne, d = DSONNE && DSONNE[im.bn || Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)]; if (!U || !d || !im.bn && !im.hoch) return;
+  const a = d[0] * Math.PI / 180, h = d[1] * Math.PI / 180; U.dsS.value.set(Math.sin(a) * Math.cos(h), Math.sin(h), -Math.cos(a) * Math.cos(h)); U.dsA.value.set(d[2] / 100, d[3] / 100, d[4] / 100); }
+if (typeof fetch === 'function') fetch('ort/dachsonne.json').then(r => r.ok ? r.json() : null).then(d => { DSONNE = d; for (const im of IMGS) dachSonne(im); }).catch(() => {});
+/* Seitlicher Versatz der Dächer in den 800-m-Kacheln (ort/dachversatz.bin, pipeline/dachversatz.py): Das Luftbild ist auf den Boden entzerrt, ein Dach in der Höhe h liegt darin
+   um k · h nach Süden verschoben. k je Feld von 400 × 50 m; der Flugstreifen läuft ost-westlich, in dieser Richtung gibt es keinen Versatz. */
+const DVERS = new Map();
+function dachVersatz(im, x, z) { const K = DVERS.get(Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)); return K ? K[clamp((x - im.x0) / 400 | 0, 0, 1) * 16 + clamp((z - im.z0) / 50 | 0, 0, 15)] / 100 : 0; }
+if (typeof fetch === 'function') fetch('ort/dachversatz.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (!b) return; const V = new DataView(b); for (let o = 0; o + 36 <= b.byteLength; o += 36) DVERS.set(V.getInt16(o, true) + '_' + V.getInt16(o + 2, true), new Int8Array(b, o + 4, 32));
+  if (typeof b3Dirty === 'function') for (const im of IMGS) if (im.hoch && im.state === 'ready') b3Dirty(im); }).catch(() => {});

@@ -57,7 +57,7 @@ function blkErdMat(buero) { const S = coarse ? 1 : 2, W = 1024, H = 128, { g, F,
   const P = lese(), w = W * S, h = H * S, z = w * 4, D = new Uint8Array(P.length), E = new Uint8Array(P.length), F4 = [[255, 217, 160], [255, 226, 180], [255, 240, 216], [255, 233, 196]];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = (h - 1 - y) * z + x * 4, b = y * z + x * 4, f = F4[(x / (128 * S) | 0) % 4]; for (let k = 0; k < 4; k++) D[b + k] = P[a + k]; if (P[a + 3] < 60) for (let k = 0; k < 3; k++) E[b + k] = f[k]; E[b + 3] = 255; }
   const tex = d => { const t = new THREE.DataTexture(d, w, h); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = coarse ? 4 : 8; t.needsUpdate = true; return t; };
-  return stilMaterial(tex(D), tex(E), [8, 1]); }
+  return stilMaterial(tex(D), tex(E), [8, 1], null, .1); }
 // Anfang der Textur am Erdgeschoss: beliebige der acht Achsen bzw. eine der zwei Achsen der übrigen Fassadenarten
 function blkErdU(e, z) { return e < 0 ? z < .5 ? 0 : .5 : Math.floor(z * 8) / 8; }
 function blkFoto(image, type, eigen) {   // mitgeliefertes Foto: Wand normiert (Mittel -> 240), Glas und eigene Farben getrennt; eigenes Foto des Spielers: unverändert, ganz in der Hausfarbe getönt wie bisher

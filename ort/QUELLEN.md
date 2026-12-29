@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fenster mit Tiefe, Berner Lauben mit Gang (29.12.2026)
+
+- **Befund:** Fenster waren flach auf die Fassade gezeichnet, alle mit demselben blauen Glas. Nachts leuchtete das ganze Fenster samt Rahmen gleichmässig weiss. Die Bögen der Berner Lauben waren schwarze Flächen mit einem blauen Rechteck.
+- **Neu, Tiefe** (`stilMaterial` in `src/stil.js`): Fenster und Türen der gezeichneten Fassaden liegen auf dem Desktop bis 70 m von der Kamera 16 cm hinter der Wand. Je nach Blickwinkel sieht man Leibung, Sturz oder Bank. Bei den Erdgeschossen von Wohnblöcken und Büros sind es 10 cm.
+- **Neu, Zimmer:** Jedes Fenster der Obergeschosse ist etwas heller oder dunkler, rund die Hälfte hat Vorhänge. Nachts leuchtet nur das Glas, jedes Zimmer verschieden hell und warm.
+- **Neu, Lauben:** Hinter dem 55 cm dicken Pfeiler liegt ein 2,9 m tiefer Gang mit Bodenplatten, Decke, Rückwand, Schaufenster und Tür, nachts beleuchtet. Das gilt auch auf dem Handy.
+- **Neu, Schärfe:** Die Fassadenkacheln sind auf dem Desktop doppelt so fein (1,3 cm je Bildpunkt).
+- **Genähert:** Tiefe der Fenster, Vorhänge, Licht in den Zimmern, Masse und Einrichtung der Lauben. Die Lauben sind eine Darstellung im Shader. Man kann sie nicht betreten.
+- **Geprüft:** Bern Kramgasse (Tag und Nacht), St. Gallen, Zürich und Beromünster auf dem Desktop, Bern und St. Gallen auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Bern 271 und 271 ms vorher, 292 und 290 ms nachher; St. Gallen 201 und 215 ms vorher, 202 und 197 ms nachher.
+- **Regression** (TAG fenster): Desktop 2/2 Ziele, 9/9 Wände, fps 1,3 (Median 750 ms, vorher 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,5 (Median 133 ms), 0 Fehler. Software-Grafik.
+
 ## Livegang 243 (29.12.2026)
 
 - **Stand:** Commit 438f258 (Nahe Bäume als Körper) auf allen vier Zweigen.

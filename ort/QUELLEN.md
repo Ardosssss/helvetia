@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Felswände mit Struktur und Relief (29.12.2026)
+
+- **Befund:** Das Luftbild ist von oben aufgenommen. Auf einer steilen Wand wird jeder Bildpunkt zu einem langen Streifen, und schattig aufgenommene Wände (Lauterbrunnen) waren fast schwarz.
+- **Neu:** Ab rund 37° Neigung legt der Bodenshader eine gezeichnete Felsstruktur auf die Wand (`felsTex` in `src/a_core.js`): Bänke, Klüfte und gekippte Blöcke in drei Grössen (8, 40 und 160 m je Kachel). Das Relief kippt auch die Normalen, Sonne und Schatten modellieren die Wand also nach der Spielzeit. Bewachsene Hänge bekommen kaum Struktur.
+- **Farbe:** Sie bleibt die des Luftbilds, über rund 5 m geglättet. Sehr dunkle Wände werden auf eine Helligkeit von mindestens 0,12 (linear) gehoben, höchstens fünffach.
+- **Genähert:** Verlauf der Bänke und Klüfte, Neigungsschwelle, Mindesthelligkeit. Die Gesteinsart ist nicht berücksichtigt.
+- **Geprüft:** Lauterbrunnen, Schöllenen, Creux du Van auf dem Desktop, Lauterbrunnen und Gotthard auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy in Lauterbrunnen (Median, Software-Grafik, zwei Läufe): 245 und 233 ms vorher, 251 und 270 ms nachher.
+- **Regression** (TAG fels): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,9 (Median 133 ms), 0 Fehler.
+
 ## Livegang 237 (29.12.2026)
 
 - **Stand:** Commit ed208af (Boden aus der Nähe mit Struktur je Bodenart, Gras auf Alpweiden) auf allen vier Zweigen.

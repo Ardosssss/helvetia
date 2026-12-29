@@ -1255,6 +1255,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 252 (29.12.2026)
+
+Stand `7227052` auf https://ardosssss.github.io/helvetia/ geprüft: Bern (Rathausgasse) und Bellinzona (Castel Grande), Quader und Bruchstein im Massstab, keine dunklen Bänder, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Fassaden aus der Nähe: Mauerwerk, Türen, Läden, Burgen (29.12.2026)
 
 - **Befund:** Fensterlose Wände (Stufen zwischen Häusern, schmale Vorsprünge, niedrige Wandstücke) dehnten einen 12 cm hohen Streifen der Fassadenkachel über die ganze Wand: verwaschene dunkle Bänder (Bern, Rathausgasse). Sandstein hatte nur dicke waagrechte Fugen und wirkte wie Holz, Bruchstein bestand aus Ovalen, Backsteine waren 64 × 19 cm gross, Türen und Läden einfarbige Rechtecke. Burgmauern hatten Fensterläden.

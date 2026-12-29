@@ -194,7 +194,7 @@ float spN(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); 
       float sD = max(sp.g * 1000.0, 30.0), th = sp.r + clamp((sp.b + spCam.y - waterW.y) / sD, -.2, .2);
       float mk = smoothstep(-spBl, spBl, th - tr) * step(-1e4, spCam.y);
       vec4 sc = mix(texture2D(spCol, vec2(su.x, su.y * .5 + .5)), texture2D(spCol, vec2(su.x, su.y * .5)), smoothstep(.2, .8, tr / max(th, 1e-3)));   // unten Ufer, oben Grat
-      float hz = 1.0 - exp(-pow((sD + dP) * ${FOGD.toFixed(7)}, 2.0));
+      float hz = 1.0 - exp(-(sD + dP) * ${(FOGD * DUNST[1]).toFixed(8)});
       refl = mix(refl, mix(pow(sc.rgb, vec3(2.2)) * (sc.a * 2.0) * spLand, skyRefl, hz), mk);
       outgoingLight = mix(outgoingLight, refl * .72, clamp(.08 + .72 * fres, 0.0, .85));
       diffuseColor.a = mix(diffuseColor.a, 1.0, fres);

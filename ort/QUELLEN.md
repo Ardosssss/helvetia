@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Luftperspektive und ferne Wälder (29.12.2026)
+
+- **Befund:** Der Dunst wuchs mit dem Quadrat der Distanz und tat bis 5 km fast nichts (1 % in 3 km). Hügel wie der Monte Brè oder die Berge um Interlaken wirkten wie ausgeschnitten und fast schwarz. Ferne Wälder sind im Luftbild durch die Schatten zwischen den Kronen fast schwarz (Emmental).
+- **Dunst** (`fog_fragment` in `src/a_core.js`): nimmt gleichmässig mit der Distanz zu (Gesetz von Lambert-Beer), Blau stärker als Rot. In 3 km rund 9 %, in 10 km 27 %, in 30 km 60 bis 65 % wie bisher. Gemischt wird annähernd linear statt in Bildschirmwerten. Die Spiegelung im See rechnet gleich (`src/b_world.js`).
+- **Ferne Wälder** (`withDetail`): Ausserhalb der Orte ist sehr dunkler Boden ab rund 200 m Distanz auf die Helligkeit von Wald gehoben (rund 0,04).
+- **Genähert:** klare Sommerluft mit rund 120 km Sichtweite, überall und zu jeder Tageszeit gleich. Farbanteile der Streuung.
+- **Geprüft:** Lugano (Mittag und Abend), Interlaken, Emmental, Beromünster, Davos, Gornergrat mit Matterhorn, Chasseral mit Seeland und Alpen; Handy: Interlaken. 0 Seitenfehler. Bildzeit auf dem Handy in Interlaken (Median, Software-Grafik, je drei Läufe): 273, 274 und 270 ms vorher, 271, 274 und 273 ms nachher.
+- **Regression** (TAG dunst): Desktop 2/2 Ziele, 9/9 Wände, fps 1,2 (Median 850 ms, vorher 867 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,8 (Median 133 ms, vorher 150 ms), 0 Fehler. Software-Grafik.
+
 ## Livegang 249 (29.12.2026)
 
 - **Stand:** Commit c574153 (Friedhöfe mit echten Gräbern, Asphalt neben den Strassen) auf allen vier Zweigen.

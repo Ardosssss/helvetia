@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fassaden aus der Nähe: Mauerwerk, Türen, Läden, Burgen (29.12.2026)
+
+- **Befund:** Fensterlose Wände (Stufen zwischen Häusern, schmale Vorsprünge, niedrige Wandstücke) dehnten einen 12 cm hohen Streifen der Fassadenkachel über die ganze Wand: verwaschene dunkle Bänder (Bern, Rathausgasse). Sandstein hatte nur dicke waagrechte Fugen und wirkte wie Holz, Bruchstein bestand aus Ovalen, Backsteine waren 64 × 19 cm gross, Türen und Läden einfarbige Rechtecke. Burgmauern hatten Fensterläden.
+- **Fensterlose Wände** (`glattFeld` in `src/stil.js`, `wand` in `src/c_zone.js`): fensterloser Ausschnitt derselben Fassadenart im richtigen Massstab. Gezeichnete Wände unter 2,45 m Breite haben keine gestauchten Fenster mehr.
+- **Kacheln** (`drawFacade`): Quader mit Stoss- und Lagerfugen, kantiger Bruchstein in Lagen, Backstein 28 × 7,7 cm samt Fuge, Jalousieläden mit Lamellen (an Holz- und Steinhäusern Bretter mit Leisten), Türen mit Füllungen, Drücker und Schwelle, Gurtgesimse und Fensterbänke mit Schatten.
+- **Fassadenart «burg»**: Bruchstein mit Scharten und wenigen kleinen Fenstern, ohne Läden. `pipeline/burgen.py` setzt sie bei 88 Einträgen in `stil/` (87 Wahrzeichen im Spiel), deren Name oder Notiz eine Burg, einen Turm, eine Befestigung oder eine Kirche aus Stein nennt und die keine Läden angeben. Die übrigen Wahrzeichen aus Bruchstein ohne Ladenangabe haben keine Läden mehr.
+- **Genähert:** Fugenbild, Lage der Scharten, Tür- und Ladenform sind gezeichnet, nicht vermessen. Wandfarben unverändert.
+- **Geprüft:** Bern (auch 22.30 Uhr), Thun, Zug, Zermatt, Guarda, Bellinzona (Castel Grande), Rubigenstrasse 20 (Kefiturm), Zürich (Rotes Schloss), Luzern (Zytturm, Wasserturm); Handy: Bern, Zürich. 0 Seitenfehler. Kein fensterloser Ausschnitt trifft eine Öffnung (alle gezeichneten Arten geprüft). Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Zug 132 und 135 ms vorher, 134 und 132 ms nachher; Bern 255 und 266 ms vorher, 277 und 270 ms nachher.
+- **Regression** (TAG glatt): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,2 Bilder/s (Median 833 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,4 Bilder/s (Median 133,5 ms).
+
 ## Livegang 251 (29.12.2026)
 
 Stand `d35a79c` auf https://ardosssss.github.io/helvetia/ geprüft: Thun (Länggasse) und Bern (Rathausgasse), Mauern mit Putzkorn und Ablaufspuren, 0 Seitenfehler, 0 HTTP-Fehler.

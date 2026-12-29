@@ -75,7 +75,8 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `holz_dunkel` | dunkles, sonnenverbranntes Lärchenholz (Wallis, Bergdörfer) |
 | `schindel` | Holzschindeln, oft farbig gestrichen, Fensterreihen (Appenzell, Toggenburg, Entlebuch) |
 | `engadin` | dicke weisse Mauern, kleine trichterförmige Fenster, Sgraffito-Verzierungen (Engadin, Graubünden) |
-| `stein` | Bruchstein/Natursteinmauer (Tessiner Rustico, Walliser Steinhaus, Burgen) |
+| `stein` | Bruchstein/Natursteinmauer (Tessiner Rustico, Walliser Steinhaus); bei Wahrzeichen ohne `laeden` ohne Fensterläden |
+| `burg` | Bruchsteinmauer mit wenigen Scharten und kleinen Fenstern, ohne Läden (Burgen, Wehrtürme, Stadtmauern, Steinkirchen); gesetzt mit `pipeline/burgen.py` |
 | `mediterran` | farbiger Verputz (Ocker, Rosa, Gelb) mit grünen Läden und Loggien (Tessin) |
 | `romand` | heller beiger Verputz, graue oder weisse Läden, Steingewände (Westschweiz) |
 | `gruenderzeit` | Stadthaus um 1900, 4–6 Geschosse, Stuck, Gesimse, Balkone (Zürich, Basel, Genf, Bern) |

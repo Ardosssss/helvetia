@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Nahe Bäume als Körper (29.12.2026)
+
+- **Befund:** Jeder Baum bestand aus zwei oder drei gekreuzten Bildern. Aus der Nähe sah man flache Tafeln, im Wald standen sie als Wände. Gestreckte Laubbäume wirkten wie Trauerweiden, und die Stämme waren bis doppelt so dick wie in Wirklichkeit.
+- **Neu** (`src/baeume.js`): Im Umkreis von 70 m (Handy 32 m) hat jeder Baum eine Krone aus vielen kleinen Zweigflächen. Laubbäume haben Laubballen rund um die Äste, aussen hell und innen dunkel. Fichten haben schmale Äste mit hängenden Zweigen, unten breit und oben aufgerichtet. Die Sonne scheint durchs Laub, und ein leichter Wind bewegt die Kronen. Es gibt vier Formen für Laubbäume und zwei für Fichten.
+- **Unverändert:** Lage, Höhe, Kronenbreite und Farbe je Baum. Sie sind gemessen (swissSURFACE3D, Luftbild) oder gelten wie bisher für die Ersatzbäume, wo die Messung fehlt.
+- **Ferne Bäume:** Ihr Bild zeichnet das Spiel beim Start einmal aus denselben Kronen. Die mittlere Farbe entspricht dem bisherigen Baumbild, das auf den Wald im Luftbild abgestimmt ist. `media/baeume.webp` gilt nur noch, bis das neue Bild da ist, und bei Fehlern.
+- **Stämme** sind dünner: 0,46 m am Fuss bei 6,9 m Kronenbreite (bisher 0,72 m).
+- **Genähert:** Form der Kronen, Zweige, Blätter und Nadeln, Dicke der Stämme, Wind. Baumarten ausser Laub- und Nadelbaum sind nicht bekannt.
+- **Geprüft:** Sihlwald, Waadtländer Waldrand, Zürich, Hochdorf (auch aus der Luft), Emmental, Gotthardstrasse, Bern, Rapperswil und Beromünster auf dem Desktop, Sihlwald und Hochdorf auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): dichter Wald 387 und 395 ms vorher, 430 und 438 ms nachher; Zürich 139 und 148 ms vorher, 143 und 139 ms nachher.
+- **Regression** (TAG baum): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler. Software-Grafik.
+
 ## Livegang 242 (29.12.2026)
 
 - **Stand:** Commit 17f3323 (Gras mit feinen Halmen, folgt dem Hang und hat die Farbe des Bodens) auf allen vier Zweigen.

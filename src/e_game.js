@@ -244,7 +244,7 @@ function stream(px, pz, py) {
   updRegions(px, pz); updNatRoads(px, pz); updPortalMeshes(px, pz); pumpImages();
   const lim = VIEW + Math.max(0, py - H(px, pz) - 40) * 3;
   updB3(px, pz, Math.min(lim, VIEW + 1500));
-  updTrees(px, pz, lim);
+  updTrees(px, pz, lim); updBaumNah();
   updUmgebung(px, pz);
   updBahn(px, pz);
   updLeitung(px, pz);

@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 246 (29.12.2026)
+
+- **Stand:** Commit 7dc9abc (Autos mit sauberen Scheiben, Felgen und Spiegelung, Räder auf dem Belag) auf allen vier Zweigen.
+- **Prüfung auf der Live-Seite:** Der Parkplatz in Beromünster zeigt die neuen Autos mit Felgen, Türfugen und Schatten wie getestet, am Bahnhofquai in Zürich steht die Figur auf dem Belag. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Autos mit sauberen Scheiben, Felgen und Spiegelung (29.12.2026)
 
 - **Befund:** Die Autos hatten gezackte Scheibenränder, flache Felgen, keine Türen und matten Lack. Räder und Schuhe steckten auf der Strasse rund 7 cm im Belag, weil die gezeichnete Fahrbahn höher liegt als der gerechnete Boden. Aus demselben Grund war der weiche Schatten unter den Autos verdeckt.

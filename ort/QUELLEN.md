@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boden aus der Nähe: Struktur je Bodenart, trockenes Gras auf Alpweiden (29.12.2026)
+
+- **Befund:** Das Luftbild hat am Boden 0,2 bis 1,6 m je Bildpunkt. Aus Augenhöhe war der Boden neben den Strassen eine Fläche aus verschwommenen Farbflecken. Auf Alpweiden wuchs kein Gras, weil die Weide im Bild gelbbraun statt grün ist.
+- **Neu:** Näher als 48 m glättet der Bodenshader die Helligkeitsflecken über rund 1,8 m und legt danach eine Struktur je Bodenart auf: Halme auf Rasen, Steinchen und Krumen auf Erde und Kies, feines Korn auf Asphalt und Platten (`nahTex` und `withDetail` in `src/a_core.js`). Die Bodenart folgt aus der Farbe des Luftbilds. Die Struktur hat das Mittel 1, die Farbe bleibt also die des Bilds.
+- **Alpweiden:** Über 1300 m wächst auch auf gelbbraunem Boden Gras, kürzer und in der Farbe des Bilds (`src/wiese.js`).
+- **Genähert:** Zeichnung der Strukturen, Schwellen der Bodenarten, Länge des Alpgrases.
+- **Geprüft:** Zürich (zwei Orte), Basel, Bern, Beromünster, Davos, Gotthard und eine Wiese bei Sursee auf dem Desktop, Gotthard auf dem Handy, 0 Seitenfehler. Bildzeit auf dem Handy an der Röslistrasse 303 ms vorher und 277 ms nachher (Median, Software-Grafik).
+- **Regression** (TAG nah): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 650 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,5 (Median 117 ms), 0 Fehler.
+
 ## Livegang 236 (29.12.2026)
 
 - **Stand:** Commit b941fd2 (Boden neben Häusern: gekippte Dächer und Wände entfernt) auf allen vier Zweigen.

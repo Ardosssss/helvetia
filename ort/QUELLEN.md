@@ -1255,6 +1255,14 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schattenhänge und Ersatzfichten (29.12.2026)
+
+- **Schattenhänge:** Ausserhalb der Siedlungen war Boden, den das Luftbild im Schatten zeigt, nahe der Kamera fast schwarz (Göschenen). Er wird jetzt über eine stetige Kurve angehoben: Schwarz auf 0,062 (linear), ab 0,16 bleibt alles unverändert. Das gilt bis 130 m von der Kamera voll und ab 250 m nicht mehr, neben Bäumen bis 300 m, nicht in dichtem Wald. Fast Schwarzes hat im Bild keinen brauchbaren Farbton und bekommt den von Weide und Erde (genähert). Vorher galt neben Bäumen ausserhalb der Orte das Belaggrau der Siedlungen, das ergab graue Flecken im Hang.
+- **Ersatzfichten:** Wo gemessene Bäume fehlen, pflanzt das Spiel Ersatzbäume. Ihre Fichten hatten die Tönung der Laubbäume und waren grau. Sie haben jetzt dieselbe Tönung wie die gemessenen Fichten.
+- **Fehlende Bäume (`pipeline/baeume_luecken.py`), noch nicht im Spiel:** 118 Regionen haben gemessene Bäume nur in einem Rechteck um den Ort, zusammen fehlen sie auf 6295 km². Grund: `baeume_ch.py` hatte die Regionen aus dem ersten Lauf ausgelassen. Nachgerechnet sind 18,5 Mio. Bäume aus swissSURFACE3D und swissALTI3D, Nadel und Laub nach dem Waldmischungsgrad (BAFU). Die 118 Dateien haben zusammen 107 MB statt 15 MB. Vorhandene Felder bleiben unverändert. Die Dateien liegen erst lokal, das Hochladen auf den Datenspeicher ist nicht freigegeben.
+- **Geprüft:** Göschenen (mit den neuen Bäumen), Opfikon, Davos, Lugano und Gotthard auf dem Desktop, Göschenen auf dem Handy, 0 Seitenfehler.
+- **Regression** (TAG hang): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 700 ms), 0 Fehler; Handy 2/2, 9/9, fps 7,2 (Median 133 ms), 0 Fehler.
+
 ## Livegang 238 (29.12.2026)
 
 - **Stand:** Commit 29d3e8c (Felswände mit Struktur und Relief) auf allen vier Zweigen.

@@ -1255,6 +1255,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Flachdächer mit Kies, Begrünung und Blechrand (29.12.2026)
+
+- **Befund:** Flachdächer ohne scharfes Luftbild waren einfarbige Flächen ohne Rand. Dunkle graue Dächer erschienen violett oder oliv.
+- **Farbe:** Die Dachfarbe ist je Haus aus dem Luftbild gemessen und mit 4 Bit je Kanal gespeichert. Bei dunklen Dächern macht der Rundungsfehler den Farbstich. In fünf Regionen (Zürich, Bern, Basel, Luzern, Lausanne, zusammen rund 27 000 Flachdächer) ist das Mittel der Flachdächer fast neutral. Das Spiel zieht deshalb Farbabweichungen bis zu einer halben Stufe ab (`dachFarbe` in `src/dach.js`), die Helligkeit bleibt. Das gilt auch für Steildächer ohne Luftbild.
+- **Belag:** Kieskörnung aus der Nähe und Flecken über einige Meter schwanken um die gemessene Farbe. Grünliche Dächer bekommen Sedumflecken. Auf Luftbilddächern liegt die Körnung schwächer über dem unscharfen Bild.
+- **Blechrand:** Aussenkanten flacher Dachteile naher Häuser haben einen 26 cm breiten, 10 cm hohen, leicht nach innen geneigten Rand mit 16 cm Blende. Altstadthäuser, Holzhäuser, Scheunen, offene Bauten und die geplanten Häuser in Beromünster sind ausgenommen.
+- **Genähert:** Körnung, Flecken, Masse und Farbton des Blechs.
+- **Nachbesserung an den Blockfassaden:** Die schwarze Linie an der Wandoberkante über Balkonachsen ist weg.
+- **Geprüft:** Zürich-Oerlikon, Bern-Tscharnergut, Luzern, Lausanne und Basel auf dem Desktop, Oerlikon auf dem Handy, 0 Seitenfehler. Oerlikon auf dem Handy: 425 000 Dreiecke vorher, 467 000 nachher, 397 und 391 Zeichenaufrufe.
+- **Regression** (TAG dach): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,8 (Median 133 ms), 0 Fehler.
+
 ## Livegang 233 (29.12.2026)
 
 - **Stand:** Commit 1c4bbca (Wohnblöcke und Büros mit Putzfarben und elf Bauarten) auf allen vier Zweigen.

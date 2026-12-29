@@ -1,0 +1,36 @@
+/* ============================================================ Flachdächer: Kies, Bitumen oder extensive Begrünung nach der gemessenen Dachfarbe, Blechrand an den Kanten
+   Die Farbe kommt wie bisher aus dem Luftbild (ein Wert je Haus); Körnung und Flecken schwanken darum herum, ihr Mittel ist 1. Grünliche Dächer bekommen Sedumflecken.
+   Der Blechrand (Attika) liegt auf den Aussenkanten flacher Dachteile naher Häuser: 26 cm breit, 10 cm hoch, leicht nach innen geneigt. Körnung, Flecken, Masse und Farbton des Blechs sind genähert. */
+const DACH_GLSL = `
+  float dfH(vec2 p) { p = mod(p, 251.0); return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float dfN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dfH(i), dfH(i + vec2(1.0, 0.0)), f.x), mix(dfH(i + vec2(0.0, 1.0)), dfH(i + vec2(1.0, 1.0)), f.x), f.y); }
+  // Kieselsteine: nächster von vier versetzten Punkten; Helligkeit je Stein, dunkler zum Rand hin (Mittel 0)
+  float dfK(vec2 p) { vec2 i = floor(p - .5), f = p - i; float d = 9.0, h = 0.0; for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) { vec2 o = vec2(float(a), float(b)), c = i + o; vec2 r = o + .5 + .7 * (vec2(dfH(c), dfH(c + 57.0)) - .5) - f; float e = dot(r, r); if (e < d) { d = e; h = dfH(c + 113.0); } }
+    return .55 * (h - .5) + .25 - 1.1 * d; }
+  // c: Dachfarbe (linear), q: Lage in Metern, stark: 1 einfarbiges Dach, kleiner auf Luftbildern
+  vec3 dachBelag(vec3 c, vec2 q, float stark) { float fw = max(fwidth(q.x) + fwidth(q.y), 1e-4) * .7, k = 0.0;
+    float g1 = 1.0 - smoothstep(.35, 1.1, fw / .036), g2 = 1.0 - smoothstep(.4, 1.3, fw / .17), g3 = 1.0 - smoothstep(.5, 1.6, fw / .8);
+    if (g1 > 0.0) k += .8 * dfK(q / .032) * g1; if (g2 > 0.0) k += .22 * (dfN(q / .17) - .5) * g2;
+    float f1 = dfN(q / 3.1 + 7.0) - .5, f2 = g3 > 0.0 ? (dfN(q / .8 + 31.0) - .5) * g3 : 0.0, gr = smoothstep(.12, .35, (c.g - max(c.r, c.b)) / max(c.g, .001)) * stark, hell = smoothstep(.02, .12, dot(c, vec3(.3, .6, .1)));
+    c *= 1.0 + stark * (k * mix(.55, 1.0, hell) + .20 * f1 + .16 * f2);
+    return mix(c, c * mix(vec3(1.0), vec3(1.22, .95, .86), clamp(f1 + f2 * 1.6 + .12, 0.0, 1.0) * 1.2), gr); }
+`;
+function dachFlach(mat) { mat.onBeforeCompile = sh => {
+  sh.vertexShader = 'varying vec3 dL; varying float dN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ndL = transformed; dN = normalize(objectNormal).y;');   // Lage in der Region: genau genug für 5-cm-Körner
+  sh.fragmentShader = 'varying vec3 dL; varying float dN;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (dN > .985) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, 1.0);'); };
+  mat.customProgramCacheKey = () => 'dachFlach1'; return mat; }
+// Blechrand über der Wand von A nach B (Oberkanten ya und yb) in die Dachgeometrie o
+function dachRand(o, ax, az, ya, qx, qz, yb, col) { let dx = qx - ax, dz = qz - az; const l = Math.hypot(dx, dz); if (l < .4) return; dx /= l; dz /= l;
+  const ox = -dz, oz = dx, e = .03, w = -.26, t = .1, u = -.16, A = [ax - dx * e, az - dz * e], B = [qx + dx * e, qz + dz * e], P = (q, s) => [q[0] + ox * s, q[1] + oz * s], a = P(A, e), b = P(B, e), a1 = P(A, w), b1 = P(B, w);
+  const f = (p, py, q, qy, r, ry, s, sy, nx, ny, nz) => { o.pos.push(p[0], py, p[1], q[0], qy, q[1], r[0], ry, r[1], p[0], py, p[1], r[0], ry, r[1], s[0], sy, s[1]); for (let i = 0; i < 6; i++) { o.nor.push(nx, ny, nz); o.col.push(col[0], col[1], col[2]); } };
+  f(a, ya + u, b, yb + u, b, yb + t, a, ya + t, ox * 127 | 0, 0, oz * 127 | 0); f(a, ya + t, b, yb + t, b1, yb + t - .03, a1, ya + t - .03, -ox * 26 | 0, 124, -oz * 26 | 0); f(b1, yb, a1, ya, a1, ya + t - .03, b1, yb + t - .03, -ox * 127 | 0, 0, -oz * 127 | 0); }
+// Liegt die Mitte der Wandkante a–b auf einer flachen Dachkante? Rund 15 % der Wände haben andere Zwischenpunkte als das Dach darüber.
+function dachKante(FK, a, b, X, Y, Z) { const mx = (X[a] + X[b]) / 2, my = (Y[a] + Y[b]) / 2, mz = (Z[a] + Z[b]) / 2;
+  for (const k of FK) { const p = Math.floor(k / 65536), q = k % 65536, dx = X[q] - X[p], dz = Z[q] - Z[p], l2 = dx * dx + dz * dz; if (l2 < .04) continue; const t = ((mx - X[p]) * dx + (mz - Z[p]) * dz) / l2; if (t < 0 || t > 1) continue;
+    if (Math.abs(Y[p] + (Y[q] - Y[p]) * t - my) < .12 && Math.hypot(X[p] + dx * t - mx, Z[p] + dz * t - mz) < .1 && Math.abs(dx * (Z[b] - Z[a]) - dz * (X[b] - X[a])) < .06 * Math.sqrt(l2) * Math.hypot(X[b] - X[a], Z[b] - Z[a])) return true; }
+  return false; }
+const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
+/* Gemessene Dachfarbe aus den Regionsdaten (4 Bit je Kanal): Farbabweichungen bis zu einer halben Stufe sind Rundungsfehler und machten dunkle, graue Dächer violett oder oliv.
+   Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
+const _dfb = [0, 0, 0];
+function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); return _dfb; }

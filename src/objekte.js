@@ -28,11 +28,13 @@ function objBlenderTeile(n, F, m = null) { const V = KUH.Moeb && KUH.Moeb[n]; if
   if (!L) { const I = V.idx.array, J = new Map(); for (let i = 0; i < I.length; i += 3) { const r = V.reg[I[i]]; let a = J.get(r); if (!a) J.set(r, a = []); a.push(I[i], I[i + 1], I[i + 2]); }
     L = [...J].map(([r, a]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', V.pos); g.setAttribute('normal', V.nor); g.setIndex(a); return [g, r]; }); _objBlR.set(n, L); }
   return L.map(([g, r]) => [g, F[r] || F[0], m || new THREE.Matrix4()]); }   // ohne Matrix: am Ursprung des Objekts (sonst bricht buildObjekte für die ganze Region ab)
-// Büste: Oberkörper der Menschenfigur mit hängenden Armen (oberhalb 1,25 m, unter der Schulter ohne Arme), unten offen, steht auf einem Fuss
+// Büste: Oberkörper der Menschenfigur, unten offen, steht auf einem Fuss. Schnittkante am Rumpf auf 1,25 m, zu den Schultern hin ansteigend (keine Armstummel); Ecken darunter liegen genau auf der Kante
 let _objBueste = null;
-function objBueste() { if (_objBueste) return _objBueste; const f = 0x808080, S = menschStatisch({ skin: f, hair: f, top: f, sleeve: f, oberarm: f, bottom: f, beine: f, shoes: f, collar: f, long: false }, () => null, coarse ? '_fern' : '_grob'); if (!S) return null; const P = S.attributes.position, I = S.index.array, J = [];
-  const drin = k => P.getY(k) > 1.25 && (P.getY(k) > 1.42 || Math.abs(P.getX(k)) < .17); for (let i = 0; i < I.length; i += 3) if (drin(I[i]) && drin(I[i + 1]) && drin(I[i + 2])) J.push(I[i], I[i + 1], I[i + 2]);   // unter der Schulter nur der Rumpf (keine Armstummel)
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', P); g.setAttribute('normal', S.attributes.normal); g.setIndex(J); return _objBueste = g; }
+function objBueste() { if (_objBueste) return _objBueste; const f = 0x808080, S = menschStatisch({ skin: f, hair: f, top: f, sleeve: f, oberarm: f, bottom: f, beine: f, shoes: f, collar: f, long: false }, () => null, coarse ? '_fern' : '_grob'); if (!S) return null;
+  const a = S.attributes.position.array.slice(), I = S.index.array, J = [], kante = x => { const t = Math.max(0, Math.min(1, (Math.abs(x) - .12) / .13)); return 1.25 + .16 * t * t; }, frei = k => a[k * 3 + 1] > kante(a[k * 3]);
+  for (let i = 0; i < I.length; i += 3) if (frei(I[i]) || frei(I[i + 1]) || frei(I[i + 2])) J.push(I[i], I[i + 1], I[i + 2]);
+  for (const k of new Set(J)) a[k * 3 + 1] = Math.max(a[k * 3 + 1], kante(a[k * 3]));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('normal', S.attributes.normal); g.setIndex(J); return _objBueste = g; }
 // Korpus am Wegkreuz: Menschenfigur aus Blender mit ausgebreiteten Armen, einfarbig
 let _objKorpus = null;
 function objKorpus() { if (_objKorpus) return _objKorpus; const f = 0x808080;

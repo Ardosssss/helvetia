@@ -1255,6 +1255,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Menschenfigur mit Kopf, Händen und Stoff, Schattenfarbe (29.12.2026)
+
+- **Befund:** Aus der Nähe hatte die Figur weder Nase noch Ohren, die Hände waren Fäustlinge, Kragen und Saum waren ausgefranst, die Schultern hatten Höcker, und die Hose lag an wie eine zweite Haut. Asphalt und Fassaden im Schatten waren stahlblau.
+- **Neu, Kopf:** `pipeline/blender/kopf.py` beschreibt den Kopf als Form aus glatt verschmolzenen Körpern: Schädel, Jochbeine, Brauenbogen, Augenhöhlen, Nase, Lippen, Kinn, Ohren, Hals und Haar. Die Proportionen folgen üblichen Mittelwerten für Erwachsene. Die Figur mit langem Haar hat einen schmaleren Kiefer und vollere Lippen.
+- **Neu, Körper:** Hände mit vier Fingern und Daumen, Nackenmuskel statt Schulterhöcker, dunkle Schuhsohle. Das Netz ist entlang der Kleidergrenzen geschnitten, Kragen und Saum haben darum glatte Ränder.
+- **Neu, im Spiel** (`src/mensch.js`): Hosenbeine und lange Ärmel fallen als Stoff (`menschStoff`), bei kurzen Hosen und Badekleidung bleibt die Körperform. Auf dem Desktop kommen Falten an Knie, Ellbogen, Knöchel und Bund dazu. Je Ecke ist eingerechnet, wie viel Himmel der eigene Körper verdeckt (Achseln, Schritt, unter dem Kinn).
+- **Statuen und Büsten** (`src/objekte.js`): Augen und Lippen haben die Farbe des Steins, die Büste hat eine saubere Schnittkante.
+- **Schattenfarbe** (`src/a_core.js`): Das Himmelslicht ist weniger blau (Verhältnis Blau zu Rot 1,26 statt 1,60, gleiche Helligkeit), weil das Auge sich an blaues Licht anpasst.
+- **Genähert:** Gesicht, Falten und Stoffweite, Stärke der Anpassung an das Himmelslicht.
+- **Umfang:** nah rund 10 800 Dreiecke (bisher 4000), mittel 2400 (1900), fern 800 (600). `mensch.glb` 701 kB (304), `mensch_grob.glb` 221 kB (194). Das Handy lädt nur die zweite Datei.
+- **Geprüft:** Figur von vier Seiten, gehend und rennend auf Desktop und Handy, dazu Büste, Statue, Wegkreuz, Schwimmer, Badegäste, Velo- und Motorradfahrer. Schattenfarbe in St. Gallen, Neuenburg, Chur, Lauterbrunnen und Basel am Tag, in Rapperswil in der Dämmerung und bei Nacht. 0 Seitenfehler.
+- **Regression** (TAG figur): Desktop 2/2 Ziele, 9/9 Wände, fps 1,5 (Median 667 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,9 (Median 133 ms), 0 Fehler.
+
 ## Livegang 240 (29.12.2026)
 
 - **Stand:** Commit d2e5286 (Wasser mit feiner Kräuselung statt glatter Dünung) auf allen vier Zweigen.

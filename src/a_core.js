@@ -51,7 +51,8 @@ const FOGD = 0.000034, VIEW = coarse ? 1300 : 2400;    // Sichtweite fuer Gebaeu
 const scene = new THREE.Scene(), bgScene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0xbcd7ea, FOGD); bgScene.fog = new THREE.FogExp2(0xbcd7ea, FOGD);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.5, 14000), bgCam = new THREE.PerspectiveCamera(60, 1, 30, 600000);
-const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6f7a55, 1.7), sun = new THREE.DirectionalLight(0xfff2dc, 2.8);
+// Himmelslicht: reiner blauer Himmel hätte Blau/Rot um 1,6 (linear), Schatten auf Asphalt wirkten damit stahlblau. Das Auge passt sich zum grossen Teil an: rund 7500 K, Blau/Rot 1,26 (genähert), Helligkeit wie bisher
+const hemi = new THREE.HemisphereLight(0xd9e1f0, 0x6f7a55, 1.7), sun = new THREE.DirectionalLight(0xfff2dc, 2.8);
 scene.add(hemi, sun, sun.target);
 const hemi2 = hemi.clone(), sun2 = new THREE.DirectionalLight(0xfff2dc, 2.8); bgScene.add(hemi2, sun2);
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.4;

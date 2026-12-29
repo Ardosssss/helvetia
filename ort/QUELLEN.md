@@ -1255,6 +1255,11 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 231 (29.12.2026)
+
+- **Stand:** Commit 3f2dd24 (Flugplätze mit Markierungen, Befeuerung und Flugzeugen) auf allen vier Zweigen. Die Live-Seite liefert `flugplatz/43.json` (Zürich) mit 83 909 Bytes aus, wie im Repo.
+- **Prüfung auf der Live-Seite:** Zürich Piste 10 im Anflug und das Vorfeld mit den abgestellten Flugzeugen sehen aus wie getestet. 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Flugplätze mit Markierungen, Befeuerung und Flugzeugen (29.12.2026)
 
 - **Befund:** Die Pisten von Zürich, Genf und Basel waren nur das unscharfe Luftbild. Es gab keine Markierungen, keine Lichter und keine Flugzeuge am Boden. In den Graspisten und auf Vorfeldern wuchs hohes Gras.

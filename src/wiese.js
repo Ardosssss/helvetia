@@ -45,7 +45,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
-    if (waterLevel(x, z) > -1e8) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (waterLevel(x, z) > -1e8 || fpBelag(x, z)) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue;
     const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = 1 + r() * .5, k = .9 + r() * .25;

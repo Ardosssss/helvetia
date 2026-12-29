@@ -39,6 +39,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Rebberge, Strände und Gartenwirtschaften jenseits der Grenze | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen): `pipeline/reben.py`, `pipeline/strand.py`, `pipeline/terrassen.py` lesen den Auszug wahlweise als Argument (Ergebnis `reben/`, `strand/strand.json`, `terrassen/terrassen.json`) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Schiffslinien und Fahnenmasten jenseits der Grenze (Lage, Betreiber, Land) | OpenStreetMap, Auszug mit Randzone `switzerland-padded.osm.pbf` von planet.osm.ch (nur gelesen): `pipeline/faehren.py`, `pipeline/fahnen.py` mit `pipeline/land_osm.py` (Landesfläche der Schweiz und Liechtensteins aus OSM, Nachbarländer nach der Lage, genähert); Ergebnis `schiffe/faehren.json`, `fahnen/fahnen.json`. Fahnenbilder im Spiel gezeichnet (Landesfarben, Europafahne, Savoyen) | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Randlücken des Auszugs (Spielregionen ausserhalb von `switzerland-padded.poly`, 182 km²) | OpenStreetMap, Regionalauszüge von download.openstreetmap.fr (OSM France, nur gelesen): lombardia, trentino_alto_adige, valle_aosta, piemonte, tirol, vorarlberg, alsace, franche_comte, rhone_alpes; vereinigt mit dem Auszug mit Randzone von planet.osm.ch (`pipeline/auszug_voll.py`, Ergebnis nicht im Repo) | Auszüge vom 27./28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
+| Flugplätze: Pisten, Rollwege, Vorfelder, Haltepunkte, Standplätze, Windsäcke | OpenStreetMap (`aeroway=*`), Auszug mit Randzone samt Randlücken (`pipeline/flugplaetze.py`, Ergebnis `flugplatz/`). Markierungen im Spiel nach ICAO Annex 14 gerechnet, Masse genähert | Auszug vom 28.12.2026 | ODbL («© OpenStreetMap-Mitwirkende») |
 | Hausnummern (Nummer, Eingang) | GWR Kanton Luzern, Eingänge (`eingang_entree_entrata.csv`), wie oben | GWR-Export wie oben | wie GWR oben |
 | Ortsbilder der 183 Orte (Luftbild als Orthofoto) | SWISSIMAGE 10 cm, STAC `https://data.geo.admin.ch/api/stac/v0.9`, Collection `ch.swisstopo.swissimage-dop10`, neuestes Jahr je km-Kachel (COG, nur der Ausschnitt). Höhen: Spieldächer `r/*.b3z`, swissALTI3D 2 m, Baumkronen swissSURFACE3D (neuestes Jahr je Kachel, wie oben) | Abruf 10./11.12.2026 | swisstopo OGD («© swisstopo») |
 | Pilot Fischer, LUKB und Dolder (Fläcke 13 bis 17) | `pilot/flaecke.json`, `pilot/QUELLEN.md` | Pilot 5f82f8f | unverändert übernommen |
@@ -1253,6 +1254,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Flugplätze mit Markierungen, Befeuerung und Flugzeugen (29.12.2026)
+
+- **Befund:** Die Pisten von Zürich, Genf und Basel waren nur das unscharfe Luftbild. Es gab keine Markierungen, keine Lichter und keine Flugzeuge am Boden. In den Graspisten und auf Vorfeldern wuchs hohes Gras.
+- **Neu:**
+  - `pipeline/flugplaetze.py` nimmt aus OSM 61 Flugplätze: 78 Pisten, 2185 Rollwegstücke, 217 Haltepunkte, 298 Standplätze (nur Zürich, Genf, Basel), 23 Stoppflächen, 189 Vorfelder, 46 Windsäcke. Teilstücke einer Piste sind zusammengesetzt. Die Längen stimmen mit den veröffentlichten überein (Zürich 16/34 3708 m, 14/32 3319 m, 10/28 2529 m; Genf und Basel 3906 m).
+  - `src/flugplatz.js` legt den Belag auf das Gelände. Der Shader rechnet die Markierungen: Schwellenstreifen nach Pistenbreite, Nummern, Mittellinie, Zielpunkt, Aufsetzzone, Randlinien, Pfeile vor versetzten Schwellen. Dazu kommen Gummiabrieb, Betonplattenfugen und Asphaltbahnen (genähert).
+  - Rollwege haben eine gelbe Mittellinie, Haltepunkte zwei ausgezogene und zwei gestrichelte Linien, Stoppflächen gelbe Winkel, Graspisten weisse Randmarken. In der Gemeinde Beromünster fehlen die Randmarken, weil das Luftbild (10/20 cm) dort die echten zeigt.
+  - Nachts leuchten Randfeuer, Schwellen- und Endfeuer, ab 2400 m Länge auch Anflugfeuer, Mittelfeuer und PAPI, dazu die Rollwegfeuer (Abstände genähert).
+  - In Zürich, Genf und Basel stehen Flugzeuge auf gut der Hälfte der Standplätze (fester Zufall, nicht nach Flugplan). Es sind höchstens 80 gleichzeitig (Handy 20).
+  - Windsäcke zeigen mit dem Wind der Fahnen und Segelboote. Auf Pisten, Rollwegen und Vorfeldern wächst kein Gras mehr.
+- **Prüfung** (Bilder aus dem Spiel, Tag und Nacht): Zürich Piste 10 vom Boden, im Anflug und von der Seite, Vorfeld, Haltepunkt, Windsack; Genf Piste 22; Neudorf. Handy (simuliert) auf der Piste 10: Bildzeit 236 → rund 249 ms, gleich viele Dreiecke wie vorher. 0 Seitenfehler.
+- **Regression** (TAG flugplatz): Desktop 2/2 Ziele, 9/9 Wände, fps 1,4 (Median 717 ms), 0 Fehler; Handy 2/2, 9/9, fps 6,4 (Median 150 ms), 0 Fehler.
 
 ## Livegang 230 (29.12.2026)
 

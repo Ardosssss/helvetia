@@ -17,7 +17,57 @@ const DACH_GLSL = `
     float f1 = dfN(q / 3.1 + 7.0) - .5, f2 = g3 > 0.0 ? (dfN(q / .8 + 31.0) - .5) * g3 : 0.0, gr = smoothstep(.12, .35, (c.g - max(c.r, c.b)) / max(c.g, .001)) * stark, hell = smoothstep(.02, .12, dot(c, vec3(.3, .6, .1)));
     c *= 1.0 + stark * (k * mix(.55, 1.0, hell) + .20 * f1 + .16 * f2);
     return mix(c, c * mix(vec3(1.0), vec3(1.22, .95, .86), clamp(f1 + f2 * 1.6 + .12, 0.0, 1.0) * 1.2), gr); }
+  /* Deckung geneigter Dächer im Massstab. q: Lage auf der Dachfläche in Metern (x längs der Traufe, y dem Gefälle nach aufwärts), t: 0 Falzziegel 22 × 34 cm, 1 Biberschwanz 18 × 15,5 cm mit rundem Ende,
+     2 Schiefer oder Faserzement 30 × 20 cm, 3 Blech mit Stehfalz alle 53 cm, 4 Steinplatten. g: Steigung der Oberfläche längs q (für das Licht). Mittel der Helligkeit rund 1; jede Stufe verschwindet, bevor sie flimmert. */
+  float dkA(float b, float fw) { return 1.0 - smoothstep(.28, .62, fw / b); }
+  float dkL(float d, float b, float fw) { return (1.0 - smoothstep(b - .5 * fw, b + .5 * fw + 1e-4, d)); }   // Linie der Breite b, d: Abstand vom Rand
+  vec3 dachDeck(vec2 q, float t, out vec2 g) { vec2 f2 = vec2(length(vec2(dFdx(q.x), dFdy(q.x))), length(vec2(dFdx(q.y), dFdy(q.y)))) + 1e-4; float fw = max(f2.x, f2.y); g = vec2(0.0); float k = 0.0, w = 0.0; vec2 id = vec2(0.0);
+    if (t > 2.5 && t < 3.5) { float c = q.x / .53, u = fract(c) * .53, a = dkA(.06, f2.x), a2 = dkA(.35, f2.x); id = vec2(floor(c), floor((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2)); w = .10 * (dfH(id) - .5) * a2;
+      float s = u < .265 ? u : u - .53; g.x = -sign(s) * 1.1 * (1.0 - smoothstep(.008, .022, abs(s))) * a; k = -.16 * dkL(abs(s - .012), .010, f2.x) * a + .0064 * a; float qn = fract((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2) * 5.2; k -= .18 * dkL(qn, .012, f2.y) * dkA(.06, f2.y);
+      g.x += .05 * sin(u * 11.86) * a2 * (dfH(id + 9.0) - .3); return vec3(1.0 + k + w); }
+    if (t > 4.5) { float c = q.x / .36, u = fract(c) * .36, a = dkA(.12, f2.x); id = vec2(floor(c), 7.0); k = -.38 * dkL(u, .022, f2.x) * a + .025 * a; w = .16 * (dfH(id) - .5) * dkA(.36, f2.x); g.x = -.9 * dkL(abs(u - .035), .012, f2.x) * a; return vec3(1.0 + k + w); }   // First- und Gratziegel, 36 cm lang
+    vec2 z = t < .5 ? vec2(.22, .34) : t < 1.5 ? vec2(.18, .155) : t < 2.5 ? vec2(.30, .20) : vec2(.52, .30); float a = dkA(z.x, f2.x) * dkA(z.y, f2.y), av = dkA(z.y, f2.y);
+    if (av <= 0.0) return vec3(1.0);
+    float yy = q.y; if (t > 3.5) yy += .035 * (dfN(q / vec2(.21, .5)) - .5);
+    float r = yy / z.y, ro = floor(r), v = r - ro, c = q.x / z.x + .5 * mod(ro, 2.0), i = floor(c), u = c - i;
+    if (t > .5 && t < 1.5) { float m = 2.0 * u - 1.0, ed = .55 * m * m; if (v < ed) { v += 1.0; ro -= 1.0; c = q.x / z.x + .5 * mod(ro, 2.0); i = floor(c); u = c - i; w = -.0; k -= .30 * (1.0 - smoothstep(.0, .55, ed - v + 1.0)) * a; }   // zwischen den runden Enden: Ziegel der Reihe darunter
+      else g.y += 1.3 * (1.0 - smoothstep(.0, .13, v - ed)) * a; id = vec2(i, ro); float mm = abs(2.0 * u - 1.0); k -= .22 * dkL((1.0 - mm) * .5 * z.x, .005, f2.x) * a; k -= .16 * smoothstep(.55, 1.0, v) * step(v, 1.0) * av; k += .075 * a + .036 * (av - a); w = .20 * (dfH(id) - .5) * a; }
+    else if (t < .5) { id = vec2(i, ro); g.x = (.42 * sin(12.566 * u) + .5 * (1.0 - smoothstep(.03, .14, u))) * a * smoothstep(.02, .10, v); g.y = 1.5 * (1.0 - smoothstep(.03, .10, v)) * av; k = -.42 * smoothstep(.86, .97, v) * av - .16 * dkL(u * z.x, .008, f2.x) * a; k += .045 * av + .006 * a; w = .13 * (dfH(id) - .5) * a; }
+    else if (t < 2.5) { id = vec2(i, ro); g.y = .7 * (1.0 - smoothstep(.02, .08, v)) * av; k = -.26 * dkL((1.0 - v) * z.y, .012, f2.y) * av - .26 * dkL(u * z.x, .005, f2.x) * a; k += .016 * av + .004 * a; w = .11 * (dfH(id) - .5) * a; }
+    else { c = q.x / z.x + 9.0 * dfH(vec2(ro, 5.0)); i = floor(c); u = c - i; float b0 = .5 * (dfH(vec2(i, ro)) - .5), b1 = 1.0 + .5 * (dfH(vec2(i + 1.0, ro)) - .5); if (u < b0) { i -= 1.0; b1 = b0; b0 = -1.0 + .5 * (dfH(vec2(i, ro)) - .5); } else if (u > b1) { i += 1.0; b0 = b1; b1 = 2.0 + .5 * (dfH(vec2(i + 1.0, ro)) - .5); }
+      id = vec2(i, ro); g.y = 1.6 * (1.0 - smoothstep(.02, .13, v)) * av; g += .22 * (vec2(dfH(id + 3.0), dfH(id + 8.0)) - .5) * a; k = -.50 * smoothstep(.84, .96, v) * av - .42 * dkL(min(u - b0, b1 - u) * z.x, .010, f2.x) * a; k += .055 * av + .016 * a; w = .34 * (dfH(id) - .5) * a; }
+    float hh = dfH(id + 41.0) - .5; return (1.0 + k) * (1.0 + w) * (vec3(1.0) + (t < 1.5 ? vec3(.10, -.01, -.09) : t > 3.5 ? vec3(.07, .0, -.06) : vec3(.02, .0, -.02)) * hh * a); }
+  // Alterung: Flecken und Läufer dem Gefälle nach, Mittel 1
+  float dachAlt(vec2 q, float t) { float fw = max(fwidth(q.x), fwidth(q.y)) + 1e-4, a = 1.0 - smoothstep(.4, 1.2, fw / .5), b = 1.0 - smoothstep(.4, 1.2, fw / 2.2); if (b <= 0.0) return 1.0;
+    return 1.0 + (.19 * (dfN(q / vec2(1.9, 3.4)) - .5) * b + (a > 0.0 ? .15 * (dfN(q / vec2(.28, 2.3) + 17.0) - .5) * a : 0.0)) * (t > 2.5 && t < 3.5 ? .45 : 1.0); }
 `;
+/* Deckung je Haus: nach der gemessenen Dachfarbe q (0–1, sonst null), Haustyp, Kanton und Höhe. Belegt ist nur die Farbe, die Zuordnung zur Deckung ist genähert:
+   Altstadthäuser → Biberschwanz, rötlich → Ziegel, grünlich → Kupferblech, grau → Faserzement oder Schiefer, Betonziegel, Blech; in den Bergen des Wallis, im Tessin und im Engadin Steinplatten. */
+function dachTyp(q, ty, x, z, y, r) { const m = q ? (q[0] + q[1] + q[2]) / 3 + 1e-3 : 0, s = q ? (q[0] - q[2]) / m : ty === 3 ? 0 : .3, gr = q ? (q[1] - Math.max(q[0], q[2])) / m : 0, k = kantonAt(x, z);
+  if (gr > .05) return 3; if (ty === 4 && m < .55 && !(k === 'VS' || k === 'GR') || ty === 4 && s > .05) return 1; if (s > .13) return ty === 3 && s < .25 ? 3 : ty === 4 ? 1 : r < .4 ? 1 : 0; if (ty === 3) return 3;
+  if (k === 'VS' && y > 900 || k === 'TI' && y > 260 || k === 'GR' && y > 1100 && x > 100000) { if (r < .62) return 4; return r < .85 ? 3 : 2; }
+  if (s > .05) return r < .35 ? 1 : r < .8 ? 0 : 2;
+  return m < .36 ? (r < .5 ? 2 : r < .85 ? 0 : 3) : r < .6 ? 2 : r < .8 ? 0 : 3; }
+/* First- und Gratziegel über der Kante A–B zweier geneigter Dachflächen (nur nahe Häuser am Desktop): 26 cm breit, 7 cm hoch. V1, V2: dritte Ecke der beiden Dreiecke, n1, n2: ihre Normalen. Masse genähert. */
+function dachFirst(o, uv, col, X, Y, Z, a, b, v1, n1, v2, n2) { const ax = X[a], ay = Y[a], az = Z[a], bx = X[b], by = Y[b], bz = Z[b]; let dx = bx - ax, dy = by - ay, dz = bz - az; const l = Math.hypot(dx, dy, dz); if (l < .6) return; dx /= l; dy /= l; dz /= l;
+  if ((X[v2] - ax) * n1[0] + (Y[v2] - ay) * n1[1] + (Z[v2] - az) * n1[2] > -.02) return;   // Kehle oder ebener Anschluss
+  let ux = n1[0] + n2[0], uy = n1[1] + n2[1], uz = n1[2] + n2[2]; const ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+  for (const [v, n] of [[v1, n1], [v2, n2]]) { let sx = n[1] * dz - n[2] * dy, sy = n[2] * dx - n[0] * dz, sz = n[0] * dy - n[1] * dx; if ((X[v] - ax) * sx + (Y[v] - ay) * sy + (Z[v] - az) * sz < 0) { sx = -sx; sy = -sy; sz = -sz; }
+    const t = .07, w = .13, h = .015, P = [ax + ux * t, ay + uy * t, az + uz * t, bx + ux * t, by + uy * t, bz + uz * t, bx + sx * w + n[0] * h, by + sy * w + n[1] * h, bz + sz * w + n[2] * h, ax + sx * w + n[0] * h, ay + sy * w + n[1] * h, az + sz * w + n[2] * h],
+      N = [ux * 127 | 0, uy * 127 | 0, uz * 127 | 0], M = [(sx * .75 + n[0] * .66) * 127 | 0, (sy * .75 + n[1] * .66) * 127 | 0, (sz * .75 + n[2] * .66) * 127 | 0]; if (M[1] < 0) M[1] = 0;
+    const vor = (dy * sz - dz * sy) * n[0] + (dz * sx - dx * sz) * n[1] + (dx * sy - dy * sx) * n[2] > 0;   // Umlaufsinn nach aussen
+    for (const i of vor ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { o.pos.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); o.nor.push(...(i < 2 ? N : M)); o.col.push(col[0], col[1], col[2], 200); o.dq.push(i === 1 || i === 2 ? dq16(l) : 0, i < 2 ? 7 : 0); if (uv) { const e = i === 1 || i === 2; uv(o, e ? bx : ax, e ? by : ay, e ? bz : az); } } } }
+/* Dachrand geneigter Dächer über der Wand von A nach B: waagrecht (Traufe) eine Dachrinne aus Blech, 13 cm breit; schräg (Ortgang) ein 14 cm hohes Randbrett oder -blech. Aussen liegt links von A→B. Masse genähert. */
+function dachTraufe(o, ax, az, ya, qx, qz, yb, rinne, brett) { let dx = qx - ax, dz = qz - az; const l = Math.hypot(dx, dz); if (l < .5) return; dx /= l; dz /= l; const ox = -dz, oz = dx, tr = Math.abs(yb - ya) < .07 * l, c = tr ? rinne : brett;
+  const Q = (s0, h0, s1, h1, nx, ny, k) => { const p = [ax + ox * s0, ya + h0, az + oz * s0, qx + ox * s0, yb + h0, qz + oz * s0, qx + ox * s1, yb + h1, qz + oz * s1, ax + ox * s1, ya + h1, az + oz * s1]; for (const i of [0, 1, 2, 0, 2, 3]) { o.pos.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); o.nor.push(ox * nx * 127 | 0, ny * 127 | 0, oz * nx * 127 | 0); o.col.push(c[0] * k | 0, c[1] * k | 0, c[2] * k | 0); } };
+  if (tr) { Q(0, -.15, .09, -.13, .88, -.46, .8); Q(.09, -.13, .135, -.035, .95, -.3, 1); Q(.135, -.035, .12, -.03, .6, .8, 1.25); Q(.12, -.03, 0, -.07, .3, .8, .3); }
+  else { Q(.05, -.12, .05, .035, 1, 0, 1); Q(.05, .035, -.10, .035, .3, .92, 1.1); Q(0, -.12, .05, -.12, .88, -.46, .6); } }
+const RINNE = ['#7d8285', '#8f9496', '#6a4b39', '#5c4334', '#9a9d9e'].map(C3).map(q => q.map(v => v * 255 | 0));
+// Lage der drei Ecken auf der Dachfläche (Schritte von 2 cm): längs der Traufe und dem Gefälle nach; e: [Traufrichtung x, z, Sinus der Neigung], o: Bezugspunkt des Hauses
+const DQ_S = 50, dq16 = v => Math.max(-32767, Math.min(32767, Math.round(v * DQ_S)));
+function dachQ(dq, e, ox, oy, oz, x, y, z) { if (e[2] < .05) dq.push(dq16(x - ox), dq16(z - oz)); else dq.push(dq16((x - ox) * e[0] + (z - oz) * e[1]), dq16((y - oy) / e[2])); }
+function dachE(nx, nz) { const h = Math.hypot(nx, nz); return h < .05 ? [1, 0, 0] : [-nz / h, nx / h, h]; }
+
 function dachFlach(mat) { mat.onBeforeCompile = sh => {
   sh.vertexShader = 'varying vec3 dL; varying float dN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ndL = transformed; dN = normalize(objectNormal).y;');   // Lage in der Region: genau genug für 5-cm-Körner
   sh.fragmentShader = 'varying vec3 dL; varying float dN;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (dN > .985) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, 1.0);\nif (abs(dN) > .5 && dot((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, vViewPosition) < 0.0) diffuseColor.rgb = dachUnten(vec3(0.0, 1.0, 0.0), dL, 1.0 - smoothstep(20.0, 60.0, length(vViewPosition)));'); };
@@ -36,7 +86,7 @@ const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
 /* Gemessene Dachfarbe aus den Regionsdaten (4 Bit je Kanal): Farbabweichungen bis zu einer halben Stufe sind Rundungsfehler und machten dunkle, graue Dächer violett oder oliv.
    Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
 const _dfb = [0, 0, 0];
-function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); return _dfb; }
+function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); if (_dfb[0] > _dfb[1]) _dfb[2] = Math.min(_dfb[2], _dfb[1] - .3 * (_dfb[0] - _dfb[1])); else _dfb[1] = Math.max(_dfb[1], (_dfb[0] + _dfb[2]) / 2 - .004); return _dfb; }   // Lila gibt es auf Dächern nicht (Himmelslicht der Aufnahme): bei Rottönen weniger Blau, sonst mehr Grün
 /* Sonnenstand der Befliegung je Luftbild (ort/dachsonne.json, pipeline/dachsonne.py): Azimut, Höhe, Himmelslicht je Farbkanal. Ohne Eintrag bleibt das Dach wie im Bild. */
 let DSONNE = null;
 function dachSonne(im) { const U = im.roofMat && im.roofMat.userData.sonne, d = DSONNE && DSONNE[im.bn || Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)]; if (!U || !d || !im.bn && !im.hoch) return;

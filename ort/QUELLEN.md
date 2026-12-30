@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dächer aus der Nähe: Ziegel, Schiefer, Blech und Steinplatten (30.12.2026)
+
+- **Befund:** Geneigte Dächer zeigten aus der Nähe ein verschmiertes Luftbild mit eingebrannten Schatten, weissen Flecken und einem Lilastich. Alle hatten dasselbe Linienmuster, gleich welche Deckung.
+- **Farbe** (`dachZiegel` in `src/b_world.js`): Grundlage ist die gemessene Dachfarbe des Hauses, dazu der Farbton des Luftbilds über rund 3 m gemittelt. Helligkeitsunterschiede des Bilds bleiben nahe schwach, ab 150 m nehmen sie zu. Lila wird entfernt (weniger Blau bei Rottönen, sonst mehr Grün). In den Orten mit 10-cm-Bildern bleibt mehr vom Bild. Flachdächer: Flecken über 2,5 m gemittelt und zum Mittel des Hauses gezogen.
+- **Deckung im Massstab** (`dachDeck` in `src/dach.js`): Falzziegel 22 × 34 cm, Biberschwanz 18 × 15,5 cm mit rundem Ende, Schiefer oder Faserzement 30 × 20 cm, Blech mit Stehfalz alle 53 cm, unregelmässige Steinplatten. Jede Struktur verschwindet, bevor sie flimmert. Dazu Flecken und Läufer dem Gefälle nach (`dachAlt`).
+- **Kanten** (nur Desktop, `dachFirst` und `dachTraufe`): First- und Gratziegel, Dachrinne an der Traufe, Randbrett am Giebel. Rinnen und Bretter sind bis rund 440 m Entfernung sichtbar.
+- **Genähert:** Belegt ist nur die Farbe. Die Zuordnung zur Deckung (`dachTyp`) folgt Farbe, Haustyp, Kanton und Höhe: Altstadthäuser Biberschwanz, rötliche Dächer Ziegel, grünliche und unter 15° geneigte Blech, graue gestreut Faserzement, Ziegel oder Blech; im Wallis ab 900 m, im Tessin ab 260 m und im Engadin ab 1100 m rund 60 % der grauen Dächer Steinplatten. Masse der Rinnen, Bretter und Firstziegel sind angenommen. Dachfenster und Solarmodule sind weiterhin nur dort zu sehen, wo das Luftbild sie zeigt, nahe schwächer als vorher.
+- **Geprüft:** Appenzell, St. Moritz, Basel, Luzern, Zermatt, Emmental, Beromünster, Sonogno und Guarda im Vergleich vorher/nachher, dazu Handy und Dämmerung. 0 Seitenfehler. Bildzeit über den Dächern von Basel und Luzern (Median, Software-Grafik): Desktop 933 und 900 ms vorher, 983 und 950 ms nachher; Handy unverändert.
+- **Regression** (TAG dachdeck): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 900 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,1 Bilder/s (Median 150 ms).
+
 ## Livegang 257 (30.12.2026)
 
 Stand `817ab1a` auf https://ardosssss.github.io/helvetia/ geprüft: zwei Passanten in Luzern aus der Nähe, Haare mit Strähnen, T-Shirts und kurze Hose, ruhiger Saum beim Gehen, 0 Seitenfehler, 0 HTTP-Fehler.

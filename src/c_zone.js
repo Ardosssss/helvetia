@@ -60,7 +60,7 @@ for (const [type, file] of [[1, 'wohnblock'], [2, 'buero'], [3, 'industrie']]) {
   }).catch(() => {}); // Die gezeichnete Fassade bleibt bei einem Ladefehler sichtbar.
 }
 const zRoofMat = dachFlach(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-const zTileMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map: canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#f2f0ec'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, y, w, 2.5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, y + 3, w, 2); g.fillStyle = 'rgba(0,0,0,.09)'; for (let x = (y / 16 % 2) * 6; x < w; x += 12) g.fillRect(x, y + 3, 1.5, 13); } const im = g.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const n = (h2(i % w, i / w | 0) - .5) * 16; im.data[i * 4] += n; im.data[i * 4 + 1] += n; im.data[i * 4 + 2] += n; } g.putImageData(im, 0, 0); }, true) });
+const zTileMat = dachZiegel(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }));   // geneigte Dächer ohne Luftbild: gemessene Farbe und Deckung
 const zNoise = canvasTex(128, 128, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const v = 200 + (h2(i % w, (i / w | 0) + 9) * 55 | 0); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }, true);
 const zRoadMat = [-1, -2, -3].map(f => new THREE.MeshLambertMaterial({ vertexColors: true, map: zNoise, polygonOffset: true, polygonOffsetFactor: f, polygonOffsetUnits: f * 4, emissive: 0x2e2a24, emissiveIntensity: 0 }));
 nightMats.push(...zRoadMat);   // nachts warmer Schimmer der Strassenbeleuchtung
@@ -334,14 +334,15 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   R.set = await makeRoadSetA(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null, dorfStrassen(R), true); R.far.push(...R.set.far); dorfZusaetze(R); await tick();
   /* Gebaeude */
   const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0).sort((a, b) => (a.x1 - a.x0) - (b.x1 - b.x0)); if (b3) b3Init(R, b3);
-  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
-  let Rf, Rt, Rp, Pim, rc, tux = 1, tuz = 0;
+  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], dq: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
+  let Rf, Rt, Rp, Pim, rc, rty = 0, qo = [0, 0, 0], tux = 1, tuz = 0;
+  const dachPush = (o, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, q) => { const um = ny < 0; if (um) { nx = -nx; ny = -ny; nz = -nz; let t = bx; bx = cx; cx = t; t = by; by = cy; cy = t; t = bz; bz = cz; cz = t; } const e = dachE(nx, nz), a = rty * 40 / 255; o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); o.col.push(q[0], q[1], q[2], a, q[0], q[1], q[2], a, q[0], q[1], q[2], a); dachQ(o.dq, e, ...qo, ax, ay, az); dachQ(o.dq, e, ...qo, bx, by, bz); dachQ(o.dq, e, ...qo, cx, cy, cz); };
   const tri = (ax, ay, az, bx, by, bz, cx, cy, cz, c, tile) => { const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-6) return; nx /= l; ny /= l; nz /= l;
-    if (tile) { const q = c || rc, U = (x, z) => (x * tux + z * tuz) / 1.1, V = y => y / .42; if (ny < 0) { Rt.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; Rt.uv.push(U(ax, az), V(ay), U(cx, cz), V(cy), U(bx, bz), V(by)); } else { Rt.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); Rt.uv.push(U(ax, az), V(ay), U(bx, bz), V(by), U(cx, cz), V(cy)); } Rt.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); Rt.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); return; }
-    const o = Pim && !c ? Rp : Rf;
-    if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(cx), Vv(cz), U(bx), Vv(bz)); } }
-    else { o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(bx), Vv(bz), U(cx), Vv(cz)); } }
-    o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); if (o === Rf) { const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); } };
+    if (tile) { const q = c || rc; dachPush(Rt, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, q); return; }
+    if (Pim && !c) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), V = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); if (ny < 0) Rp.uv.push(U(ax), V(az), U(cx), V(cz), U(bx), V(bz)); else Rp.uv.push(U(ax), V(az), U(bx), V(bz), U(cx), V(cz)); dachPush(Rp, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, rc); return; }
+    const o = Rf;
+    if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; } else o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+    o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); };
   const B = d.bld, ERS = await kbErsetzt; let last = performance.now();
   for (let bi = 0; bi < B.length; bi++) {
     if ((bi & 255) === 0 && performance.now() - last > 14) { await tick(); last = performance.now(); if (R.dead) return; }
@@ -362,7 +363,8 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
       if (base < 2.5) regSeg(R, xs[i] + x0, zs[i] + z0, xs[j] + x0, zs[j] + z0, top); }
     /* Dach: echtes Luftbild auf der Dachflaeche, wo ein scharfes Bild vorliegt; sonst gemessene Dachfarbe */
     Pim = null; for (const im of patches) if (im.x0 <= x0b + x0 - 1 && im.x1 >= x1b + x0 + 1 && im.z0 <= z0b + z0 - 1 && im.z1 >= z1b + z0 + 1) { Pim = im; break; }
-    if (Pim) { Rp = c.rp.get(Pim); if (!Rp) c.rp.set(Pim, Rp = { pos: [], nor: [], uv: [] }); }
+    if (Pim) { Rp = c.rp.get(Pim); if (!Rp) c.rp.set(Pim, Rp = { pos: [], nor: [], uv: [], col: [], dq: [] }); }
+    qo = [x0b, top, z0b]; rty = dachTyp(bc >= 4096 ? dachFarbe(bc) : null, ty, cx + x0, cz + z0, gav, h2(b[6] + 11, b[5]));
     Rf = c.r; Rt = c.rt; if (bc >= 4096) { const q = dachFarbe(bc); _col.setRGB(Math.min(1, q[0] * 1.12 + .03), Math.min(1, q[1] * 1.12 + .03), Math.min(1, q[2] * 1.12 + .03), THREE.SRGBColorSpace); rc = [_col.r, _col.g, _col.b]; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat; rc = sroof || pal[h2(b[5] + 7, b[6]) * pal.length | 0]; }
     let mode = 'flat', rise = 0, O = null;
     if (rf > 0.05) { mode = 'tent'; rise = rf; }
@@ -379,8 +381,8 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   }
   await tick(); if (R.dead) return;
   for (const c of chunks.values()) {
-    const add = (o, mat, uvs) => { if (!o.pos.length) return; const at = { position: o.pos, normal: o.nor }; if (o.col) at.color = o.col; if (uvs) at.uv = o.uv; const m = new THREE.Mesh(geo(at, o.idx || null), mat); m.castShadow = m.receiveShadow = true; m.userData.c = c; R.g.add(m); R.far.push(m); };
-    for (const [k, o] of c.w) add(o, facMatOf(k), true); for (const [k, o] of c.gf) add(o, gfMatOf(k), true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, true); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
+    const add = (o, mat, uvs) => { if (!o.pos.length) return; const at = { position: o.pos, normal: o.nor }; if (o.col && !o.dq) at.color = o.col; if (uvs) at.uv = o.uv; const g = geo(at, o.idx || null); if (o.dq) { g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(o.col), 4)); g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); } const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = c; R.g.add(m); R.far.push(m); };
+    for (const [k, o] of c.w) add(o, facMatOf(k), true); for (const [k, o] of c.gf) add(o, gfMatOf(k), true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, false); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
   }
   /* Baeume, Masten */
   const ta = [], tb = [], T = d.trees, maxT = coarse ? 1500 : 6000, step = Math.max(1, Math.ceil(T.length / 3 / maxT));
@@ -412,7 +414,7 @@ function b3Free(R, C) { if (!C.ms || C._g) return; for (const m of C.ms) { R.g.r
 function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein Haus je Schritt), damit kein einzelnes Bild lange hängt; die alten Meshes bleiben bis zum Schluss sichtbar
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, FERTIG0 = ORT_FERTIG, SEG0 = !C.seg && FERTIG0;   // Kollision für den ganzen Chunk einheitlich (Zustand beim Start)
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
+  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), RN = mk(0, 1, 0), Rt = { pos: [], nor: [], col: [], dq: [] }, RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -439,7 +441,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const [q0, q1, q2] = dachFarbe(bc), qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
-    if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = mk(1, 0, 0)); }
+    if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = { pos: [], nor: [], uv: [], col: [], dq: [] }); }
+    const rty = dachTyp(bc >= 4096 ? dachFarbe(bc) : null, ty, cx + x0, cz + z0, gmin, h2(U[p0 + 8] + 11, U[p0 + 6])), EB = [];   // Deckung; EB: Dachebenen des Hauses (die Dreiecke einer Ebene teilen Traufrichtung und Neigung, sonst wären die Ziegelreihen an den Dreieckskanten versetzt)
     let nkx = 0, nkz = 0, nky = by; if (Pim && Pim.neig) { const N = Pim.neig, i = Math.min(2, Math.max(0, Math.floor(((xa + xb) / 2 + x0 - Pim.x0) / N.zelle))), j = Math.min(2, Math.max(0, Math.floor(((za + zb) / 2 + z0 - Pim.z0) / N.zelle))), k = N.k[i + '_' + j]; if (k) { nkx = k[0]; nkz = k[1]; } }   // Dachtextur lagekorrigiert: Bildpunkt = Lage + k · Höhe über dem Hausfuss
     else if (Pim && Pim.hoch) { nkz = dachK((xa + xb) / 2 + x0, (za + zb) / 2 + z0); if (nkz) { nky = gr ? gr + sh : gmin; let top = 0; for (let i = 0; i < nV; i++) if (B3Y[i] - nky > top) top = B3Y[i] - nky; if (za + z0 + Math.min(0, nkz * top) < Pim.z0 || zb + z0 + Math.max(0, nkz * top) > Pim.z1) nkz = 0; } }   // 800-m-Kacheln: Höhe über Boden, nur Nord-Süd (ort/dachversatz.bin); am Bildrand ohne
     // Turmhelm: oberhalb von 25 m über Boden fast nur steile Flächen (mehr als 5-mal so viel wie flache) – dort kein Luftbild, es zeigt bei so steilen
@@ -449,6 +452,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
         if (l < 1e-6) continue; if (Math.abs(ny) / l < .35) st += l / 2; else fl += l / 2; }
       if (st > 5 * fl && st > 20) helmY = gmin + 25; }
     const FK = full && !OH && ty !== 4 && ty !== 5 && ty !== 7 && !(fl & 1) && !UST ? new Set() : null;   // Kanten flacher Dachteile für den Blechrand
+    const uvP = (o, x, y, z) => o.uv.push((x + nkx * (y - nky) + x0 - Pim.x0) / (Pim.x1 - Pim.x0), 1 - (z + nkz * (y - nky) + z0 - Pim.z0) / (Pim.z1 - Pim.z0));
+    const PK = full && !coarse && !OH && !UST && !(fl & 1) ? new Map() : null;   // Kanten geneigter Dachflächen: Firstziegel, Dachrinne, Ortgang (src/dach.js)
     /* Dachflaechen */
     for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3]; let b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2];
       const ax = B3X[a], ay = B3Y[a], az = B3Z[a]; let ux = B3X[b] - ax, uy = B3Y[b] - ay, uz = B3Z[b] - az, vx = B3X[c] - ax, vy = B3Y[c] - ay, vz = B3Z[c] - az, nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-5) continue; nx /= l; ny /= l; nz /= l;
@@ -456,9 +461,16 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (FK && ny >= .985) FK.add(a * 65536 + b).add(b * 65536 + c).add(c * 65536 + a);
       const qx = B3X[b], qy = B3Y[b], qz = B3Z[b], sx = B3X[c], sy = B3Y[c], sz = B3Z[c], o = ny >= .35 && Rp && (ay + qy + sy) / 3 < helmY ? Rp : ny >= .97 || ny < .2 ? Rf : Rt, n1 = nx * 127 | 0, n2 = ny * 127 | 0, n3 = nz * 127 | 0;
       o.pos.push(ax, ay, az, qx, qy, qz, sx, sy, sz); o.nor.push(n1, n2, n3, n1, n2, n3, n1, n2, n3);
-      if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
-      else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + nkx * (ay - nky) + ou) * ku, 1 - (az + nkz * (ay - nky) + ov) * kv, (qx + nkx * (qy - nky) + ou) * ku, 1 - (qz + nkz * (qy - nky) + ov) * kv, (sx + nkx * (sy - nky) + ou) * ku, 1 - (sz + nkz * (sy - nky) + ov) * kv); }
+      if (o === Rt || o === Rp) { let E = null; for (const k of EB) if (k[3] * nx + k[4] * ny + k[5] * nz > .9985) { E = k; break; } if (!E) { E = dachE(nx, nz); E.push(nx, ny, nz); EB.push(E); }
+        const al = (rty < 3 && ny > .966 ? 3 : rty) * 40; o.col.push(rr, rg, rb, al, rr, rg, rb, al, rr, rg, rb, al); dachQ(o.dq, E, bx, ymin, bz, ax, ay, az); dachQ(o.dq, E, bx, ymin, bz, qx, qy, qz); dachQ(o.dq, E, bx, ymin, bz, sx, sy, sz);
+        if (PK && ny < .985) for (const [e, g, v] of [[a, b, c], [b, c, a], [c, a, b]]) { const k = e < g ? e * 65536 + g : g * 65536 + e, q = PK.get(k); if (!q) { PK.set(k, [E, v, al, 1]); continue; } q[3] = 0; if (q[0] !== E && al < 120 && q[2] < 120) dachFirst(o, o === Rp ? uvP : null, [rr, rg, rb], B3X, B3Y, B3Z, e, g, q[1], [q[0][3], q[0][4], q[0][5]], v, [nx, ny, nz]); } }   // unter 15° Neigung: Blech statt Ziegel
+      if (o === Rp) { uvP(o, ax, ay, az); uvP(o, qx, qy, qz); uvP(o, sx, sy, sz); }
+      else if (o === Rt);
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
+    if (PK) { const rinne = RINNE[hs * 367 % (rty < 2 ? 5 : 2) | 0], brett = rty < 2 ? [rr * .8, rg * .8, rb * .8] : rinne;   // Kanten mit nur einem Dreieck: Traufe (Gefälle zeigt nach aussen) oder Ortgang
+      for (const [k, q] of PK) if (q[3]) { let a = Math.floor(k / 65536), b = k % 65536, v = q[1]; if (Math.min(B3Y[a], B3Y[b]) < gmin + 1.8) continue; let ox = B3Z[a] - B3Z[b], oz = B3X[b] - B3X[a]; const l = Math.hypot(ox, oz); if (l < .5) continue;
+        if (ox * (B3X[a] - B3X[v]) + oz * (B3Z[a] - B3Z[v]) < 0) { const t = a; a = b; b = t; ox = -ox; oz = -oz; }
+        const g = (ox * q[0][3] + oz * q[0][5]) / l; if (Math.abs(B3Y[a] - B3Y[b]) < .07 * l && g < .05) continue; dachTraufe(RN, B3X[a], B3Z[a], B3Y[a], B3X[b], B3Z[b], B3Y[b], rinne, brett); } }   // waagrechte Kante bergwärts (First eines Pultdachs, Anschluss an eine Wand): nichts
     if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); if (OH[17]) ortTechnik(OK, OSo, OH[17], bx, by + sh, bz, (x, z) => H(x + x0, z + z0)); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
     if (fl & 1 || UST) { /* offene Bauten: Stuetzen statt Waende */
       const bot = gmin - .3, st = Math.max(1, Math.ceil(nE / 8)), w = .13;
@@ -518,9 +530,9 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
   }
   yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), o.dq ? 4 : 3, true)); if (o.dq) g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };
-  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
+  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); if (RN.pos.length) { const m = add(RN, zRoofMat); m.castShadow = false; m.userData.nah = 440; } yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
   const old = C.ms; if (FERTIG0) C.seg = true; C.ms = NEW; C.lod = lod; for (const m of NEW) { R.g.add(m); R.far.push(m); }   // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }

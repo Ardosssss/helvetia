@@ -250,7 +250,7 @@ function stream(px, pz, py) {
   updLeitung(px, pz);
   leitDreh();
   updReben(px, pz); updMauern(px, pz); updMoebel(px, pz); updFreizeit(px, pz); updStrassennamen(px, pz); updTurmuhren(px, pz);
-  for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
+  for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < (m.userData.nah || lim + 420); }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }
   for (const v of vehicles) v.g.visible = Math.hypot(v.x - px, v.z - pz) < lim;

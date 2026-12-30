@@ -287,9 +287,10 @@ async function loadStil() {
     STIL = { kt, codes: s.codes, n: s.wahrzeichen.length };
   } catch (e) { STIL = null; }
 }
+function kantonAt(x, z) { if (!STIL) return null; const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS), id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0; return id ? STIL.codes[id] : null; }
 function styleAt(x, z) {
   if (!STIL) return STILDEF;
-  const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0, code = id ? STIL.codes[id] : null;
+  const code = kantonAt(x, z);
   // kleinster Kreis gewinnt; Regionen aus Kantonsdateien gelten nur im eigenen Kanton
   const a = BEGRID.get(Math.floor(x / 2000) + ',' + Math.floor(z / 2000)); if (a) for (const b of a) if ((x - b.x) ** 2 + (z - b.z) ** 2 < b.r * b.r && (!b.nk || !code || b.nk === code)) return b;
   return (code && STIL.kt[code]) || STILDEF;

@@ -28,7 +28,7 @@ const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];
@@ -58,34 +58,39 @@ function pumpImages() {
 }
 function evictImages() { for (const [pr, fe] of [[3, 0], [2, 1], [2, 0], [1, 0]]) { const lim = fe ? FEIN_N : pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && !!im.fein === !!fe && im.state === 'ready'); if (list.length <= lim) continue;   // Landschaft 1,56 m (fein): eigene Grenze
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
-    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
+    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
 function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready') || (im.fein && !_feinNah.has(im))) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
     if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }
 function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
-function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); dachSonne(im); } return im.roofMat; }
-// Ziegelstruktur auf geneigten Dachflächen mit Luftbild (nur nahe der Kamera, Farbe bleibt aus dem Luftbild): Reihen dem Gefälle nach (33 cm), Ziegel 24 cm breit, versetzt.
-// Die Struktur ist genähert (Dachdeckung nicht belegt) und verschwindet ab ~120 m; Flachdächer (Neigung < 14°) und fast senkrechte Flächen bleiben glatt.
-function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
-  sh.vertexShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed;');
-  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, nah = 1.0 - smoothstep(30.0, 120.0, length(vViewPosition));
-    if (dsA.x > 0.0) {   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
-      vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + ny) + max(dot(n, dsS), 0.0)), vec3(3.2)); vec3 c = diffuseColor.rgb * f; float h0 = dot(diffuseColor.rgb, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3);
-      diffuseColor.rgb = h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
-    if (ny >= .985 && nah > 0.0) {
-      #ifdef USE_MAP
-      float tl = log2(2.5 / max(1e-4, length(vec2(dFdx(dL.x), dFdy(dL.x)) ) / max(length(vec2(dFdx(vMapUv.x), dFdy(vMapUv.x))) * float(textureSize(map, 0).x), 1e-6))); vec3 gl = textureLod(map, vMapUv, clamp(tl, 0.0, 6.0)).rgb * diffuse; float l0 = max(dot(diffuseColor.rgb, vec3(.3, .6, .1)), 1e-3), l1 = dot(gl, vec3(.3, .6, .1)); diffuseColor.rgb = mix(diffuseColor.rgb, gl * mix(1.0, clamp(l0 / max(l1, 1e-3), .85, 1.15), .5), .85 * nah);   // Flachdach nah: Flecken des unscharfen Luftbilds über 2,5 m gemittelt
-      #endif
-      diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
-    if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
-      float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
-      float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
-      float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
-      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); }
-    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) diffuseColor.rgb = dachUnten(n, dL, nah); }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel5'; return mat; }
+function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO, side: THREE.DoubleSide })); dachSonne(im); } return im.roofMat; }
+// Dachflächen nah und fern. Farbe: vorwiegend die gemessene Dachfarbe des Hauses (vColor, ein Wert je Haus), dazu die weichen Unterschiede aus dem Luftbild; dessen verschmierte Einzelheiten und
+// eingebrannte Schatten bleiben nur schwach. Darauf die Deckung im Massstab (dachDeck in dach.js, vColor.a: Art). Flachdächer behalten das Luftbild (Aufbauten, Begrünung), nah über 2,5 m gemittelt.
+function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.vertexColors = true; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+  sh.vertexShader = 'attribute vec2 dq; varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed; dQ = dq / ' + DQ_S + '.0;');
+  sh.fragmentShader = 'varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA; vec3 dkN = vec3(0.0);\n' + DACH_GLSL + `
+  vec3 dachOhneSonne(vec3 p, vec3 n) { if (dsA.x <= 0.0) return p;   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
+    vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + n.y) + max(dot(n, dsS), 0.0)), vec3(3.2)), c = p * f; float h0 = dot(p, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3); return h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
+  ` + sh.fragmentShader.replace('#include <color_fragment>', '').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + mat3(viewMatrix) * dkN * faceDirection);').replace('#include <map_fragment>', `#include <map_fragment>
+  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, ent = length(vViewPosition), nah = 1.0 - smoothstep(30.0, 120.0, ent), art = floor(vColor.a * 255.0 / 40.0 + .1); vec3 hc = vColor.rgb; const vec3 LU = vec3(.3, .6, .1);
+    #ifdef USE_MAP
+    diffuseColor.rgb = dachOhneSonne(diffuseColor.rgb, n);
+    float px = max(1e-4, length(vec2(dFdx(dL.x), dFdy(dL.x)))) / max(length(vec2(dFdx(vMapUv.x), dFdy(vMapUv.x))) * float(textureSize(map, 0).x), 1e-6);   // Bildpunkt des Luftbilds in Metern
+    if (ny < .985) { vec3 gl = dachOhneSonne(textureLod(map, vMapUv, clamp(log2(2.6 / px), 0.0, 8.0)).rgb * diffuse, n); float lp = max(dot(diffuseColor.rgb, LU), 1e-3), lg = max(dot(gl, LU), 1e-3), lh = max(dot(hc, LU), 1e-3), fern = max(smoothstep(150.0, 900.0, ent), .7 * (1.0 - smoothstep(.10, .17, px)));   // 10-cm-Bilder der Fokusorte sind scharf: dort mehr Bild
+      vec3 cw = gl / lg, chH = hc / lh; cw.g = min(cw.g, max(cw.r, chH.g)); if (cw.r > cw.g) cw.b = min(cw.b, max(cw.g - .35 * (cw.r - cw.g), .3)); else cw.g = max(cw.g, .5 * (cw.r + cw.b)); cw /= max(dot(cw, LU), 1e-3);   // Farbton über rund 3 m gemittelt, ohne Lila und ohne Grün der Gärten; Schatten (bläulich) zählen wenig
+      vec3 ch = mix(chH, cw, .75 * smoothstep(.22, .6, lg / lh) * (1.0 - .7 * smoothstep(.0, .25, cw.b - cw.r))); float L = lh * pow(clamp(lg / lh, .35, 2.4), .38) * pow(clamp(lp / lg, .5, 1.7), mix(.22, .8, fern));
+      diffuseColor.rgb = mix(ch * L, diffuseColor.rgb, .06 + .44 * fern); }
+    else if (ent < 500.0) { float fl = 1.0 - smoothstep(120.0, 500.0, ent); vec3 gl = textureLod(map, vMapUv, clamp(log2(2.5 / px), 0.0, 6.0)).rgb * diffuse; float l0 = max(dot(diffuseColor.rgb, LU), 1e-3), l1 = max(dot(gl, LU), 1e-3), lh = max(dot(hc, LU), 1e-3), sch = 1.0 - smoothstep(.25, .7, l1 / lh);   // sch: eingebrannter Schatten, dort Farbton des Hauses
+      vec3 ch = gl / l1; ch.g = max(ch.g, .5 * (ch.r + ch.b) - .01); ch = mix(ch, hc / lh, .35 + .55 * sch); diffuseColor.rgb = mix(diffuseColor.rgb, ch * lh * pow(clamp(l1 / lh, .2, 3.0), .55) * mix(1.0, clamp(l0 / l1, .7, 1.4), .5), .9 * fl); }   // Flachdach: Flecken des unscharfen Luftbilds über 2,5 m gemittelt, Helligkeit zum Mittel des Hauses gezogen
+    #else
+    diffuseColor.rgb = hc;
+    #endif
+    if (ny >= .985) { if (nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
+    else if (ny > .2 && ent < 420.0) { vec2 g; diffuseColor.rgb *= dachDeck(dQ, art, g) * mix(1.0, dachAlt(dQ, art), 1.0 - smoothstep(200.0, 420.0, ent));
+      vec2 hd = normalize(n.xz + 1e-5); dkN = -g.x * vec3(-hd.y, 0.0, hd.x) - g.y * vec3(-hd.x * ny, sqrt(max(1.0 - ny * ny, 0.0)), -hd.y * ny); dkN *= .55; }
+    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) { diffuseColor.rgb = dachUnten(n, dL, nah); dkN = vec3(0.0); } }`); };
+  mat.customProgramCacheKey = () => 'dachZiegel6'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];

@@ -517,7 +517,7 @@ const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];
@@ -547,34 +547,39 @@ function pumpImages() {
 }
 function evictImages() { for (const [pr, fe] of [[3, 0], [2, 1], [2, 0], [1, 0]]) { const lim = fe ? FEIN_N : pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && !!im.fein === !!fe && im.state === 'ready'); if (list.length <= lim) continue;   // Landschaft 1,56 m (fein): eigene Grenze
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
-    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.color.set(0x8a8780); im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
+    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
 function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready') || (im.fein && !_feinNah.has(im))) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
     if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }
 function imgAt(x, z) { let r = null; for (const im of IMGS) if (im.state === 'ready' && im.x0 <= x && im.x1 >= x && im.z0 <= z && im.z1 >= z && (!r || im.pr > r.pr || (im.pr === r.pr && im.x1 - im.x0 < r.x1 - r.x0))) r = im; return r; }
 function patchAt(x0, z0, x1, z1) { for (const im of IMGS) if (im.pr === 3 && im.x0 <= x0 && im.z0 <= z0 && im.x1 >= x1 && im.z1 >= z1) return im; return null; }
-function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: im.tex ? PHOTO : 0x8a8780, side: THREE.DoubleSide })); dachSonne(im); } return im.roofMat; }
-// Ziegelstruktur auf geneigten Dachflächen mit Luftbild (nur nahe der Kamera, Farbe bleibt aus dem Luftbild): Reihen dem Gefälle nach (33 cm), Ziegel 24 cm breit, versetzt.
-// Die Struktur ist genähert (Dachdeckung nicht belegt) und verschwindet ab ~120 m; Flachdächer (Neigung < 14°) und fast senkrechte Flächen bleiben glatt.
-function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
-  sh.vertexShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed;');
-  sh.fragmentShader = 'varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, nah = 1.0 - smoothstep(30.0, 120.0, length(vViewPosition));
-    if (dsA.x > 0.0) {   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
-      vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + ny) + max(dot(n, dsS), 0.0)), vec3(3.2)); vec3 c = diffuseColor.rgb * f; float h0 = dot(diffuseColor.rgb, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3);
-      diffuseColor.rgb = h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
-    if (ny >= .985 && nah > 0.0) {
-      #ifdef USE_MAP
-      float tl = log2(2.5 / max(1e-4, length(vec2(dFdx(dL.x), dFdy(dL.x)) ) / max(length(vec2(dFdx(vMapUv.x), dFdy(vMapUv.x))) * float(textureSize(map, 0).x), 1e-6))); vec3 gl = textureLod(map, vMapUv, clamp(tl, 0.0, 6.0)).rgb * diffuse; float l0 = max(dot(diffuseColor.rgb, vec3(.3, .6, .1)), 1e-3), l1 = dot(gl, vec3(.3, .6, .1)); diffuseColor.rgb = mix(diffuseColor.rgb, gl * mix(1.0, clamp(l0 / max(l1, 1e-3), .85, 1.15), .5), .85 * nah);   // Flachdach nah: Flecken des unscharfen Luftbilds über 2,5 m gemittelt
-      #endif
-      diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
-    if (ny < .97 && ny > .25 && nah > 0.0) { vec2 hd = normalize(n.xz + 1e-5), e = vec2(-hd.y, hd.x); float st = sqrt(max(1.0 - ny * ny, .01));
-      float r = zW.y / st / .33, c = dot(zW.xz, e) / .24 + .5 * floor(r), fr = fract(r), fc = fract(c);
-      float k = 1.0 - .30 * smoothstep(.80, .97, 1.0 - fr) * (1.0 - smoothstep(.97, 1.0, 1.0 - fr)) - .10 * (1.0 - smoothstep(.0, .06, fc)) + .06 * (fr - .5);
-      float v = fract(sin(dot(floor(vec2(c, r)), vec2(12.9898, 78.233))) * 43758.5453);
-      diffuseColor.rgb *= mix(1.0, k * (.94 + .12 * v), nah); }
-    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) diffuseColor.rgb = dachUnten(n, dL, nah); }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel5'; return mat; }
+function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.MeshLambertMaterial({ map: im.tex, color: PHOTO, side: THREE.DoubleSide })); dachSonne(im); } return im.roofMat; }
+// Dachflächen nah und fern. Farbe: vorwiegend die gemessene Dachfarbe des Hauses (vColor, ein Wert je Haus), dazu die weichen Unterschiede aus dem Luftbild; dessen verschmierte Einzelheiten und
+// eingebrannte Schatten bleiben nur schwach. Darauf die Deckung im Massstab (dachDeck in dach.js, vColor.a: Art). Flachdächer behalten das Luftbild (Aufbauten, Begrünung), nah über 2,5 m gemittelt.
+function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.vertexColors = true; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+  sh.vertexShader = 'attribute vec2 dq; varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed; dQ = dq / ' + DQ_S + '.0;');
+  sh.fragmentShader = 'varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA; vec3 dkN = vec3(0.0);\n' + DACH_GLSL + `
+  vec3 dachOhneSonne(vec3 p, vec3 n) { if (dsA.x <= 0.0) return p;   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
+    vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + n.y) + max(dot(n, dsS), 0.0)), vec3(3.2)), c = p * f; float h0 = dot(p, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3); return h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
+  ` + sh.fragmentShader.replace('#include <color_fragment>', '').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + mat3(viewMatrix) * dkN * faceDirection);').replace('#include <map_fragment>', `#include <map_fragment>
+  { vec3 n = normalize(zN); if (n.y < 0.0) n = -n; float ny = n.y, ent = length(vViewPosition), nah = 1.0 - smoothstep(30.0, 120.0, ent), art = floor(vColor.a * 255.0 / 40.0 + .1); vec3 hc = vColor.rgb; const vec3 LU = vec3(.3, .6, .1);
+    #ifdef USE_MAP
+    diffuseColor.rgb = dachOhneSonne(diffuseColor.rgb, n);
+    float px = max(1e-4, length(vec2(dFdx(dL.x), dFdy(dL.x)))) / max(length(vec2(dFdx(vMapUv.x), dFdy(vMapUv.x))) * float(textureSize(map, 0).x), 1e-6);   // Bildpunkt des Luftbilds in Metern
+    if (ny < .985) { vec3 gl = dachOhneSonne(textureLod(map, vMapUv, clamp(log2(2.6 / px), 0.0, 8.0)).rgb * diffuse, n); float lp = max(dot(diffuseColor.rgb, LU), 1e-3), lg = max(dot(gl, LU), 1e-3), lh = max(dot(hc, LU), 1e-3), fern = max(smoothstep(150.0, 900.0, ent), .7 * (1.0 - smoothstep(.10, .17, px)));   // 10-cm-Bilder der Fokusorte sind scharf: dort mehr Bild
+      vec3 cw = gl / lg, chH = hc / lh; cw.g = min(cw.g, max(cw.r, chH.g)); if (cw.r > cw.g) cw.b = min(cw.b, max(cw.g - .35 * (cw.r - cw.g), .3)); else cw.g = max(cw.g, .5 * (cw.r + cw.b)); cw /= max(dot(cw, LU), 1e-3);   // Farbton über rund 3 m gemittelt, ohne Lila und ohne Grün der Gärten; Schatten (bläulich) zählen wenig
+      vec3 ch = mix(chH, cw, .75 * smoothstep(.22, .6, lg / lh) * (1.0 - .7 * smoothstep(.0, .25, cw.b - cw.r))); float L = lh * pow(clamp(lg / lh, .35, 2.4), .38) * pow(clamp(lp / lg, .5, 1.7), mix(.22, .8, fern));
+      diffuseColor.rgb = mix(ch * L, diffuseColor.rgb, .06 + .44 * fern); }
+    else if (ent < 500.0) { float fl = 1.0 - smoothstep(120.0, 500.0, ent); vec3 gl = textureLod(map, vMapUv, clamp(log2(2.5 / px), 0.0, 6.0)).rgb * diffuse; float l0 = max(dot(diffuseColor.rgb, LU), 1e-3), l1 = max(dot(gl, LU), 1e-3), lh = max(dot(hc, LU), 1e-3), sch = 1.0 - smoothstep(.25, .7, l1 / lh);   // sch: eingebrannter Schatten, dort Farbton des Hauses
+      vec3 ch = gl / l1; ch.g = max(ch.g, .5 * (ch.r + ch.b) - .01); ch = mix(ch, hc / lh, .35 + .55 * sch); diffuseColor.rgb = mix(diffuseColor.rgb, ch * lh * pow(clamp(l1 / lh, .2, 3.0), .55) * mix(1.0, clamp(l0 / l1, .7, 1.4), .5), .9 * fl); }   // Flachdach: Flecken des unscharfen Luftbilds über 2,5 m gemittelt, Helligkeit zum Mittel des Hauses gezogen
+    #else
+    diffuseColor.rgb = hc;
+    #endif
+    if (ny >= .985) { if (nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
+    else if (ny > .2 && ent < 420.0) { vec2 g; diffuseColor.rgb *= dachDeck(dQ, art, g) * mix(1.0, dachAlt(dQ, art), 1.0 - smoothstep(200.0, 420.0, ent));
+      vec2 hd = normalize(n.xz + 1e-5); dkN = -g.x * vec3(-hd.y, 0.0, hd.x) - g.y * vec3(-hd.x * ny, sqrt(max(1.0 - ny * ny, 0.0)), -hd.y * ny); dkN *= .55; }
+    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) { diffuseColor.rgb = dachUnten(n, dL, nah); dkN = vec3(0.0); } }`); };
+  mat.customProgramCacheKey = () => 'dachZiegel6'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];
@@ -1171,9 +1176,10 @@ async function loadStil() {
     STIL = { kt, codes: s.codes, n: s.wahrzeichen.length };
   } catch (e) { STIL = null; }
 }
+function kantonAt(x, z) { if (!STIL) return null; const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS), id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0; return id ? STIL.codes[id] : null; }
 function styleAt(x, z) {
   if (!STIL) return STILDEF;
-  const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS); const id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0, code = id ? STIL.codes[id] : null;
+  const code = kantonAt(x, z);
   // kleinster Kreis gewinnt; Regionen aus Kantonsdateien gelten nur im eigenen Kanton
   const a = BEGRID.get(Math.floor(x / 2000) + ',' + Math.floor(z / 2000)); if (a) for (const b of a) if ((x - b.x) ** 2 + (z - b.z) ** 2 < b.r * b.r && (!b.nk || !code || b.nk === code)) return b;
   return (code && STIL.kt[code]) || STILDEF;
@@ -1308,7 +1314,57 @@ const DACH_GLSL = `
     float f1 = dfN(q / 3.1 + 7.0) - .5, f2 = g3 > 0.0 ? (dfN(q / .8 + 31.0) - .5) * g3 : 0.0, gr = smoothstep(.12, .35, (c.g - max(c.r, c.b)) / max(c.g, .001)) * stark, hell = smoothstep(.02, .12, dot(c, vec3(.3, .6, .1)));
     c *= 1.0 + stark * (k * mix(.55, 1.0, hell) + .20 * f1 + .16 * f2);
     return mix(c, c * mix(vec3(1.0), vec3(1.22, .95, .86), clamp(f1 + f2 * 1.6 + .12, 0.0, 1.0) * 1.2), gr); }
+  /* Deckung geneigter Dächer im Massstab. q: Lage auf der Dachfläche in Metern (x längs der Traufe, y dem Gefälle nach aufwärts), t: 0 Falzziegel 22 × 34 cm, 1 Biberschwanz 18 × 15,5 cm mit rundem Ende,
+     2 Schiefer oder Faserzement 30 × 20 cm, 3 Blech mit Stehfalz alle 53 cm, 4 Steinplatten. g: Steigung der Oberfläche längs q (für das Licht). Mittel der Helligkeit rund 1; jede Stufe verschwindet, bevor sie flimmert. */
+  float dkA(float b, float fw) { return 1.0 - smoothstep(.28, .62, fw / b); }
+  float dkL(float d, float b, float fw) { return (1.0 - smoothstep(b - .5 * fw, b + .5 * fw + 1e-4, d)); }   // Linie der Breite b, d: Abstand vom Rand
+  vec3 dachDeck(vec2 q, float t, out vec2 g) { vec2 f2 = vec2(length(vec2(dFdx(q.x), dFdy(q.x))), length(vec2(dFdx(q.y), dFdy(q.y)))) + 1e-4; float fw = max(f2.x, f2.y); g = vec2(0.0); float k = 0.0, w = 0.0; vec2 id = vec2(0.0);
+    if (t > 2.5 && t < 3.5) { float c = q.x / .53, u = fract(c) * .53, a = dkA(.06, f2.x), a2 = dkA(.35, f2.x); id = vec2(floor(c), floor((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2)); w = .10 * (dfH(id) - .5) * a2;
+      float s = u < .265 ? u : u - .53; g.x = -sign(s) * 1.1 * (1.0 - smoothstep(.008, .022, abs(s))) * a; k = -.16 * dkL(abs(s - .012), .010, f2.x) * a + .0064 * a; float qn = fract((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2) * 5.2; k -= .18 * dkL(qn, .012, f2.y) * dkA(.06, f2.y);
+      g.x += .05 * sin(u * 11.86) * a2 * (dfH(id + 9.0) - .3); return vec3(1.0 + k + w); }
+    if (t > 4.5) { float c = q.x / .36, u = fract(c) * .36, a = dkA(.12, f2.x); id = vec2(floor(c), 7.0); k = -.38 * dkL(u, .022, f2.x) * a + .025 * a; w = .16 * (dfH(id) - .5) * dkA(.36, f2.x); g.x = -.9 * dkL(abs(u - .035), .012, f2.x) * a; return vec3(1.0 + k + w); }   // First- und Gratziegel, 36 cm lang
+    vec2 z = t < .5 ? vec2(.22, .34) : t < 1.5 ? vec2(.18, .155) : t < 2.5 ? vec2(.30, .20) : vec2(.52, .30); float a = dkA(z.x, f2.x) * dkA(z.y, f2.y), av = dkA(z.y, f2.y);
+    if (av <= 0.0) return vec3(1.0);
+    float yy = q.y; if (t > 3.5) yy += .035 * (dfN(q / vec2(.21, .5)) - .5);
+    float r = yy / z.y, ro = floor(r), v = r - ro, c = q.x / z.x + .5 * mod(ro, 2.0), i = floor(c), u = c - i;
+    if (t > .5 && t < 1.5) { float m = 2.0 * u - 1.0, ed = .55 * m * m; if (v < ed) { v += 1.0; ro -= 1.0; c = q.x / z.x + .5 * mod(ro, 2.0); i = floor(c); u = c - i; w = -.0; k -= .30 * (1.0 - smoothstep(.0, .55, ed - v + 1.0)) * a; }   // zwischen den runden Enden: Ziegel der Reihe darunter
+      else g.y += 1.3 * (1.0 - smoothstep(.0, .13, v - ed)) * a; id = vec2(i, ro); float mm = abs(2.0 * u - 1.0); k -= .22 * dkL((1.0 - mm) * .5 * z.x, .005, f2.x) * a; k -= .16 * smoothstep(.55, 1.0, v) * step(v, 1.0) * av; k += .075 * a + .036 * (av - a); w = .20 * (dfH(id) - .5) * a; }
+    else if (t < .5) { id = vec2(i, ro); g.x = (.42 * sin(12.566 * u) + .5 * (1.0 - smoothstep(.03, .14, u))) * a * smoothstep(.02, .10, v); g.y = 1.5 * (1.0 - smoothstep(.03, .10, v)) * av; k = -.42 * smoothstep(.86, .97, v) * av - .16 * dkL(u * z.x, .008, f2.x) * a; k += .045 * av + .006 * a; w = .13 * (dfH(id) - .5) * a; }
+    else if (t < 2.5) { id = vec2(i, ro); g.y = .7 * (1.0 - smoothstep(.02, .08, v)) * av; k = -.26 * dkL((1.0 - v) * z.y, .012, f2.y) * av - .26 * dkL(u * z.x, .005, f2.x) * a; k += .016 * av + .004 * a; w = .11 * (dfH(id) - .5) * a; }
+    else { c = q.x / z.x + 9.0 * dfH(vec2(ro, 5.0)); i = floor(c); u = c - i; float b0 = .5 * (dfH(vec2(i, ro)) - .5), b1 = 1.0 + .5 * (dfH(vec2(i + 1.0, ro)) - .5); if (u < b0) { i -= 1.0; b1 = b0; b0 = -1.0 + .5 * (dfH(vec2(i, ro)) - .5); } else if (u > b1) { i += 1.0; b0 = b1; b1 = 2.0 + .5 * (dfH(vec2(i + 1.0, ro)) - .5); }
+      id = vec2(i, ro); g.y = 1.6 * (1.0 - smoothstep(.02, .13, v)) * av; g += .22 * (vec2(dfH(id + 3.0), dfH(id + 8.0)) - .5) * a; k = -.50 * smoothstep(.84, .96, v) * av - .42 * dkL(min(u - b0, b1 - u) * z.x, .010, f2.x) * a; k += .055 * av + .016 * a; w = .34 * (dfH(id) - .5) * a; }
+    float hh = dfH(id + 41.0) - .5; return (1.0 + k) * (1.0 + w) * (vec3(1.0) + (t < 1.5 ? vec3(.10, -.01, -.09) : t > 3.5 ? vec3(.07, .0, -.06) : vec3(.02, .0, -.02)) * hh * a); }
+  // Alterung: Flecken und Läufer dem Gefälle nach, Mittel 1
+  float dachAlt(vec2 q, float t) { float fw = max(fwidth(q.x), fwidth(q.y)) + 1e-4, a = 1.0 - smoothstep(.4, 1.2, fw / .5), b = 1.0 - smoothstep(.4, 1.2, fw / 2.2); if (b <= 0.0) return 1.0;
+    return 1.0 + (.19 * (dfN(q / vec2(1.9, 3.4)) - .5) * b + (a > 0.0 ? .15 * (dfN(q / vec2(.28, 2.3) + 17.0) - .5) * a : 0.0)) * (t > 2.5 && t < 3.5 ? .45 : 1.0); }
 `;
+/* Deckung je Haus: nach der gemessenen Dachfarbe q (0–1, sonst null), Haustyp, Kanton und Höhe. Belegt ist nur die Farbe, die Zuordnung zur Deckung ist genähert:
+   Altstadthäuser → Biberschwanz, rötlich → Ziegel, grünlich → Kupferblech, grau → Faserzement oder Schiefer, Betonziegel, Blech; in den Bergen des Wallis, im Tessin und im Engadin Steinplatten. */
+function dachTyp(q, ty, x, z, y, r) { const m = q ? (q[0] + q[1] + q[2]) / 3 + 1e-3 : 0, s = q ? (q[0] - q[2]) / m : ty === 3 ? 0 : .3, gr = q ? (q[1] - Math.max(q[0], q[2])) / m : 0, k = kantonAt(x, z);
+  if (gr > .05) return 3; if (ty === 4 && m < .55 && !(k === 'VS' || k === 'GR') || ty === 4 && s > .05) return 1; if (s > .13) return ty === 3 && s < .25 ? 3 : ty === 4 ? 1 : r < .4 ? 1 : 0; if (ty === 3) return 3;
+  if (k === 'VS' && y > 900 || k === 'TI' && y > 260 || k === 'GR' && y > 1100 && x > 100000) { if (r < .62) return 4; return r < .85 ? 3 : 2; }
+  if (s > .05) return r < .35 ? 1 : r < .8 ? 0 : 2;
+  return m < .36 ? (r < .5 ? 2 : r < .85 ? 0 : 3) : r < .6 ? 2 : r < .8 ? 0 : 3; }
+/* First- und Gratziegel über der Kante A–B zweier geneigter Dachflächen (nur nahe Häuser am Desktop): 26 cm breit, 7 cm hoch. V1, V2: dritte Ecke der beiden Dreiecke, n1, n2: ihre Normalen. Masse genähert. */
+function dachFirst(o, uv, col, X, Y, Z, a, b, v1, n1, v2, n2) { const ax = X[a], ay = Y[a], az = Z[a], bx = X[b], by = Y[b], bz = Z[b]; let dx = bx - ax, dy = by - ay, dz = bz - az; const l = Math.hypot(dx, dy, dz); if (l < .6) return; dx /= l; dy /= l; dz /= l;
+  if ((X[v2] - ax) * n1[0] + (Y[v2] - ay) * n1[1] + (Z[v2] - az) * n1[2] > -.02) return;   // Kehle oder ebener Anschluss
+  let ux = n1[0] + n2[0], uy = n1[1] + n2[1], uz = n1[2] + n2[2]; const ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+  for (const [v, n] of [[v1, n1], [v2, n2]]) { let sx = n[1] * dz - n[2] * dy, sy = n[2] * dx - n[0] * dz, sz = n[0] * dy - n[1] * dx; if ((X[v] - ax) * sx + (Y[v] - ay) * sy + (Z[v] - az) * sz < 0) { sx = -sx; sy = -sy; sz = -sz; }
+    const t = .07, w = .13, h = .015, P = [ax + ux * t, ay + uy * t, az + uz * t, bx + ux * t, by + uy * t, bz + uz * t, bx + sx * w + n[0] * h, by + sy * w + n[1] * h, bz + sz * w + n[2] * h, ax + sx * w + n[0] * h, ay + sy * w + n[1] * h, az + sz * w + n[2] * h],
+      N = [ux * 127 | 0, uy * 127 | 0, uz * 127 | 0], M = [(sx * .75 + n[0] * .66) * 127 | 0, (sy * .75 + n[1] * .66) * 127 | 0, (sz * .75 + n[2] * .66) * 127 | 0]; if (M[1] < 0) M[1] = 0;
+    const vor = (dy * sz - dz * sy) * n[0] + (dz * sx - dx * sz) * n[1] + (dx * sy - dy * sx) * n[2] > 0;   // Umlaufsinn nach aussen
+    for (const i of vor ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) { o.pos.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); o.nor.push(...(i < 2 ? N : M)); o.col.push(col[0], col[1], col[2], 200); o.dq.push(i === 1 || i === 2 ? dq16(l) : 0, i < 2 ? 7 : 0); if (uv) { const e = i === 1 || i === 2; uv(o, e ? bx : ax, e ? by : ay, e ? bz : az); } } } }
+/* Dachrand geneigter Dächer über der Wand von A nach B: waagrecht (Traufe) eine Dachrinne aus Blech, 13 cm breit; schräg (Ortgang) ein 14 cm hohes Randbrett oder -blech. Aussen liegt links von A→B. Masse genähert. */
+function dachTraufe(o, ax, az, ya, qx, qz, yb, rinne, brett) { let dx = qx - ax, dz = qz - az; const l = Math.hypot(dx, dz); if (l < .5) return; dx /= l; dz /= l; const ox = -dz, oz = dx, tr = Math.abs(yb - ya) < .07 * l, c = tr ? rinne : brett;
+  const Q = (s0, h0, s1, h1, nx, ny, k) => { const p = [ax + ox * s0, ya + h0, az + oz * s0, qx + ox * s0, yb + h0, qz + oz * s0, qx + ox * s1, yb + h1, qz + oz * s1, ax + ox * s1, ya + h1, az + oz * s1]; for (const i of [0, 1, 2, 0, 2, 3]) { o.pos.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); o.nor.push(ox * nx * 127 | 0, ny * 127 | 0, oz * nx * 127 | 0); o.col.push(c[0] * k | 0, c[1] * k | 0, c[2] * k | 0); } };
+  if (tr) { Q(0, -.15, .09, -.13, .88, -.46, .8); Q(.09, -.13, .135, -.035, .95, -.3, 1); Q(.135, -.035, .12, -.03, .6, .8, 1.25); Q(.12, -.03, 0, -.07, .3, .8, .3); }
+  else { Q(.05, -.12, .05, .035, 1, 0, 1); Q(.05, .035, -.10, .035, .3, .92, 1.1); Q(0, -.12, .05, -.12, .88, -.46, .6); } }
+const RINNE = ['#7d8285', '#8f9496', '#6a4b39', '#5c4334', '#9a9d9e'].map(C3).map(q => q.map(v => v * 255 | 0));
+// Lage der drei Ecken auf der Dachfläche (Schritte von 2 cm): längs der Traufe und dem Gefälle nach; e: [Traufrichtung x, z, Sinus der Neigung], o: Bezugspunkt des Hauses
+const DQ_S = 50, dq16 = v => Math.max(-32767, Math.min(32767, Math.round(v * DQ_S)));
+function dachQ(dq, e, ox, oy, oz, x, y, z) { if (e[2] < .05) dq.push(dq16(x - ox), dq16(z - oz)); else dq.push(dq16((x - ox) * e[0] + (z - oz) * e[1]), dq16((y - oy) / e[2])); }
+function dachE(nx, nz) { const h = Math.hypot(nx, nz); return h < .05 ? [1, 0, 0] : [-nz / h, nx / h, h]; }
+
 function dachFlach(mat) { mat.onBeforeCompile = sh => {
   sh.vertexShader = 'varying vec3 dL; varying float dN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ndL = transformed; dN = normalize(objectNormal).y;');   // Lage in der Region: genau genug für 5-cm-Körner
   sh.fragmentShader = 'varying vec3 dL; varying float dN;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (dN > .985) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, 1.0);\nif (abs(dN) > .5 && dot((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, vViewPosition) < 0.0) diffuseColor.rgb = dachUnten(vec3(0.0, 1.0, 0.0), dL, 1.0 - smoothstep(20.0, 60.0, length(vViewPosition)));'); };
@@ -1327,7 +1383,7 @@ const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
 /* Gemessene Dachfarbe aus den Regionsdaten (4 Bit je Kanal): Farbabweichungen bis zu einer halben Stufe sind Rundungsfehler und machten dunkle, graue Dächer violett oder oliv.
    Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
 const _dfb = [0, 0, 0];
-function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); return _dfb; }
+function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); if (_dfb[0] > _dfb[1]) _dfb[2] = Math.min(_dfb[2], _dfb[1] - .3 * (_dfb[0] - _dfb[1])); else _dfb[1] = Math.max(_dfb[1], (_dfb[0] + _dfb[2]) / 2 - .004); return _dfb; }   // Lila gibt es auf Dächern nicht (Himmelslicht der Aufnahme): bei Rottönen weniger Blau, sonst mehr Grün
 /* Sonnenstand der Befliegung je Luftbild (ort/dachsonne.json, pipeline/dachsonne.py): Azimut, Höhe, Himmelslicht je Farbkanal. Ohne Eintrag bleibt das Dach wie im Bild. */
 let DSONNE = null;
 function dachSonne(im) { const U = im.roofMat && im.roofMat.userData.sonne, d = DSONNE && DSONNE[im.bn || Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)]; if (!U || !d || !im.bn && !im.hoch) return;
@@ -1401,7 +1457,7 @@ for (const [type, file] of [[1, 'wohnblock'], [2, 'buero'], [3, 'industrie']]) {
   }).catch(() => {}); // Die gezeichnete Fassade bleibt bei einem Ladefehler sichtbar.
 }
 const zRoofMat = dachFlach(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-const zTileMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map: canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#f2f0ec'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, y, w, 2.5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, y + 3, w, 2); g.fillStyle = 'rgba(0,0,0,.09)'; for (let x = (y / 16 % 2) * 6; x < w; x += 12) g.fillRect(x, y + 3, 1.5, 13); } const im = g.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const n = (h2(i % w, i / w | 0) - .5) * 16; im.data[i * 4] += n; im.data[i * 4 + 1] += n; im.data[i * 4 + 2] += n; } g.putImageData(im, 0, 0); }, true) });
+const zTileMat = dachZiegel(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }));   // geneigte Dächer ohne Luftbild: gemessene Farbe und Deckung
 const zNoise = canvasTex(128, 128, (g, w, h) => { const im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const v = 200 + (h2(i % w, (i / w | 0) + 9) * 55 | 0); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }, true);
 const zRoadMat = [-1, -2, -3].map(f => new THREE.MeshLambertMaterial({ vertexColors: true, map: zNoise, polygonOffset: true, polygonOffsetFactor: f, polygonOffsetUnits: f * 4, emissive: 0x2e2a24, emissiveIntensity: 0 }));
 nightMats.push(...zRoadMat);   // nachts warmer Schimmer der Strassenbeleuchtung
@@ -1675,14 +1731,15 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   R.set = await makeRoadSetA(d.roads, d.names, x0, z0, towns.length ? (x, z) => towns.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 250) : null, dorfStrassen(R), true); R.far.push(...R.set.far); dorfZusaetze(R); await tick();
   /* Gebaeude */
   const CH = 400, chunks = new Map(), patches = IMGS.filter(im => im.pr === 3 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0); R.patches = patches; R.hi = IMGS.filter(im => im.pr === 4 && im.x0 < x0 + REG && im.x1 > x0 && im.z0 < z0 + REG && im.z1 > z0).sort((a, b) => (a.x1 - a.x0) - (b.x1 - b.x0)); if (b3) b3Init(R, b3);
-  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], uv: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
-  let Rf, Rt, Rp, Pim, rc, tux = 1, tuz = 0;
+  const chunk = (x, z) => { const k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let c = chunks.get(k); if (!c) chunks.set(k, c = { w: new Map(), gf: new Map(), r: { pos: [], nor: [], col: [] }, rt: { pos: [], nor: [], col: [], dq: [] }, rp: new Map(), x: (Math.floor(x / CH) + .5) * CH + x0, z: (Math.floor(z / CH) + .5) * CH + z0 }); return c; };
+  let Rf, Rt, Rp, Pim, rc, rty = 0, qo = [0, 0, 0], tux = 1, tuz = 0;
+  const dachPush = (o, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, q) => { const um = ny < 0; if (um) { nx = -nx; ny = -ny; nz = -nz; let t = bx; bx = cx; cx = t; t = by; by = cy; cy = t; t = bz; bz = cz; cz = t; } const e = dachE(nx, nz), a = rty * 40 / 255; o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); o.col.push(q[0], q[1], q[2], a, q[0], q[1], q[2], a, q[0], q[1], q[2], a); dachQ(o.dq, e, ...qo, ax, ay, az); dachQ(o.dq, e, ...qo, bx, by, bz); dachQ(o.dq, e, ...qo, cx, cy, cz); };
   const tri = (ax, ay, az, bx, by, bz, cx, cy, cz, c, tile) => { const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-6) return; nx /= l; ny /= l; nz /= l;
-    if (tile) { const q = c || rc, U = (x, z) => (x * tux + z * tuz) / 1.1, V = y => y / .42; if (ny < 0) { Rt.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; Rt.uv.push(U(ax, az), V(ay), U(cx, cz), V(cy), U(bx, bz), V(by)); } else { Rt.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); Rt.uv.push(U(ax, az), V(ay), U(bx, bz), V(by), U(cx, cz), V(cy)); } Rt.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); Rt.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); return; }
-    const o = Pim && !c ? Rp : Rf;
-    if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(cx), Vv(cz), U(bx), Vv(bz)); } }
-    else { o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz); if (o === Rp) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), Vv = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); o.uv.push(U(ax), Vv(az), U(bx), Vv(bz), U(cx), Vv(cz)); } }
-    o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); if (o === Rf) { const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); } };
+    if (tile) { const q = c || rc; dachPush(Rt, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, q); return; }
+    if (Pim && !c) { const U = x => (x + x0 - Pim.x0) / (Pim.x1 - Pim.x0), V = z => 1 - (z + z0 - Pim.z0) / (Pim.z1 - Pim.z0); if (ny < 0) Rp.uv.push(U(ax), V(az), U(cx), V(cz), U(bx), V(bz)); else Rp.uv.push(U(ax), V(az), U(bx), V(bz), U(cx), V(cz)); dachPush(Rp, nx, ny, nz, ax, ay, az, bx, by, bz, cx, cy, cz, rc); return; }
+    const o = Rf;
+    if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; } else o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+    o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); };
   const B = d.bld, ERS = await kbErsetzt; let last = performance.now();
   for (let bi = 0; bi < B.length; bi++) {
     if ((bi & 255) === 0 && performance.now() - last > 14) { await tick(); last = performance.now(); if (R.dead) return; }
@@ -1703,7 +1760,8 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
       if (base < 2.5) regSeg(R, xs[i] + x0, zs[i] + z0, xs[j] + x0, zs[j] + z0, top); }
     /* Dach: echtes Luftbild auf der Dachflaeche, wo ein scharfes Bild vorliegt; sonst gemessene Dachfarbe */
     Pim = null; for (const im of patches) if (im.x0 <= x0b + x0 - 1 && im.x1 >= x1b + x0 + 1 && im.z0 <= z0b + z0 - 1 && im.z1 >= z1b + z0 + 1) { Pim = im; break; }
-    if (Pim) { Rp = c.rp.get(Pim); if (!Rp) c.rp.set(Pim, Rp = { pos: [], nor: [], uv: [] }); }
+    if (Pim) { Rp = c.rp.get(Pim); if (!Rp) c.rp.set(Pim, Rp = { pos: [], nor: [], uv: [], col: [], dq: [] }); }
+    qo = [x0b, top, z0b]; rty = dachTyp(bc >= 4096 ? dachFarbe(bc) : null, ty, cx + x0, cz + z0, gav, h2(b[6] + 11, b[5]));
     Rf = c.r; Rt = c.rt; if (bc >= 4096) { const q = dachFarbe(bc); _col.setRGB(Math.min(1, q[0] * 1.12 + .03), Math.min(1, q[1] * 1.12 + .03), Math.min(1, q[2] * 1.12 + .03), THREE.SRGBColorSpace); rc = [_col.r, _col.g, _col.b]; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat; rc = sroof || pal[h2(b[5] + 7, b[6]) * pal.length | 0]; }
     let mode = 'flat', rise = 0, O = null;
     if (rf > 0.05) { mode = 'tent'; rise = rf; }
@@ -1720,8 +1778,8 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   }
   await tick(); if (R.dead) return;
   for (const c of chunks.values()) {
-    const add = (o, mat, uvs) => { if (!o.pos.length) return; const at = { position: o.pos, normal: o.nor }; if (o.col) at.color = o.col; if (uvs) at.uv = o.uv; const m = new THREE.Mesh(geo(at, o.idx || null), mat); m.castShadow = m.receiveShadow = true; m.userData.c = c; R.g.add(m); R.far.push(m); };
-    for (const [k, o] of c.w) add(o, facMatOf(k), true); for (const [k, o] of c.gf) add(o, gfMatOf(k), true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, true); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
+    const add = (o, mat, uvs) => { if (!o.pos.length) return; const at = { position: o.pos, normal: o.nor }; if (o.col && !o.dq) at.color = o.col; if (uvs) at.uv = o.uv; const g = geo(at, o.idx || null); if (o.dq) { g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(o.col), 4)); g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); } const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = c; R.g.add(m); R.far.push(m); };
+    for (const [k, o] of c.w) add(o, facMatOf(k), true); for (const [k, o] of c.gf) add(o, gfMatOf(k), true); add(c.r, zRoofMat, false); add(c.rt, zTileMat, false); for (const [im, o] of c.rp) add(o, roofMatOf(im), true);
   }
   /* Baeume, Masten */
   const ta = [], tb = [], T = d.trees, maxT = coarse ? 1500 : 6000, step = Math.max(1, Math.ceil(T.length / 3 / maxT));
@@ -1753,7 +1811,7 @@ function b3Free(R, C) { if (!C.ms || C._g) return; for (const m of C.ms) { R.g.r
 function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein Haus je Schritt), damit kein einzelnes Bild lange hängt; die alten Meshes bleiben bis zum Schluss sichtbar
   const U = R.b3.U, x0 = R.x0, z0 = R.z0, full = lod === 2, FERTIG0 = ORT_FERTIG, SEG0 = !C.seg && FERTIG0;   // Kollision für den ganzen Chunk einheitlich (Zustand beim Start)
   const mk = (uv, col, idx) => ({ pos: [], nor: [], uv: uv ? [] : null, col: col ? [] : null, idx: idx ? [] : null });
-  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), Rt = mk(1, 1, 0), RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
+  const WM = new Map(), GM = new Map(), PM = new Map(), OW = [mk(1, 1, 1), mk(1, 1, 1)], OT = mk(1, 1, 1), OK = mk(0, 1, 1), OSo = mk(1, 0, 1), OAO = mk(1, 0, 1), OS = new Map(), Rf = mk(0, 1, 0), RN = mk(0, 1, 0), Rt = { pos: [], nor: [], col: [], dq: [] }, RP = new Map(), bucket = (M, k) => { let o = M.get(k); if (!o) M.set(k, o = mk(1, 1, 1)); return o; };
   const quad = (o, ax, az, bx, bz, a0, b0, a1, b1, nx, nz, u0, u1, va0, vb0, va1, vb1, r, g, b, dk = 1) => { const k = o.pos.length / 3, r0 = r * dk | 0, g0 = g * dk | 0, b0_ = b * dk | 0; o.pos.push(ax, a0, az, bx, b0, bz, bx, b1, bz, ax, a1, az); o.nor.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz); o.uv.push(u0, va0, u1, vb0, u1, vb1, u0, va1); o.col.push(r0, g0, b0_, r0, g0, b0_, r, g, b, r, g, b); o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const flatq = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, nz, r, g, b) => { Rf.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz, ax, ay, az, cx, cy, cz, dx, dy, dz); for (let i = 0; i < 6; i++) { Rf.nor.push(nx, 0, nz); Rf.col.push(r, g, b); } };
   let p = C.off;
@@ -1780,7 +1838,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     let rr, rg, rb; if (bc >= 4096) { /* gemessene Dachfarbe: etwas kraeftiger und dunkler, weil die Sonne im Spiel die Dachflaeche zusaetzlich aufhellt */ const [q0, q1, q2] = dachFarbe(bc), qm = (q0 + q1 + q2) / 3; _col.setRGB(clamp((qm + (q0 - qm) * 1.05 + (q0 - q1) * .12) * .9, 0, 1), clamp((qm + (q1 - qm) * .8) * .9, 0, 1), clamp((qm + (q2 - qm) * 1.05) * .9, 0, 1), THREE.SRGBColorSpace); rr = _col.r * 255 | 0; rg = _col.g * 255 | 0; rb = _col.b * 255 | 0; } else { const pal = ty === 3 ? ROOFC.metal : ty === 4 ? ROOFC.old : ty === 0 || ty >= 5 ? ROOFC.tile : ROOFC.flat, q = st.roof || pal[h2(U[p0 + 6] + 7, U[p0 + 8]) * pal.length | 0]; rr = q[0] * 255 | 0; rg = q[1] * 255 | 0; rb = q[2] * 255 | 0; }
     let Pim = null, Rp = null; if (full) for (const im of R.hi) if (im.state === 'ready' && im.x0 <= xa + x0 && im.x1 >= xb + x0 && im.z0 <= za + z0 && im.z1 >= zb + z0) { Pim = im; break; }
     if (!Pim) for (const im of R.patches) if (im.x0 <= xa + x0 - 1 && im.x1 >= xb + x0 + 1 && im.z0 <= za + z0 - 1 && im.z1 >= zb + z0 + 1) { Pim = im; break; }
-    if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = mk(1, 0, 0)); }
+    if (Pim) { Rp = RP.get(Pim); if (!Rp) RP.set(Pim, Rp = { pos: [], nor: [], uv: [], col: [], dq: [] }); }
+    const rty = dachTyp(bc >= 4096 ? dachFarbe(bc) : null, ty, cx + x0, cz + z0, gmin, h2(U[p0 + 8] + 11, U[p0 + 6])), EB = [];   // Deckung; EB: Dachebenen des Hauses (die Dreiecke einer Ebene teilen Traufrichtung und Neigung, sonst wären die Ziegelreihen an den Dreieckskanten versetzt)
     let nkx = 0, nkz = 0, nky = by; if (Pim && Pim.neig) { const N = Pim.neig, i = Math.min(2, Math.max(0, Math.floor(((xa + xb) / 2 + x0 - Pim.x0) / N.zelle))), j = Math.min(2, Math.max(0, Math.floor(((za + zb) / 2 + z0 - Pim.z0) / N.zelle))), k = N.k[i + '_' + j]; if (k) { nkx = k[0]; nkz = k[1]; } }   // Dachtextur lagekorrigiert: Bildpunkt = Lage + k · Höhe über dem Hausfuss
     else if (Pim && Pim.hoch) { nkz = dachK((xa + xb) / 2 + x0, (za + zb) / 2 + z0); if (nkz) { nky = gr ? gr + sh : gmin; let top = 0; for (let i = 0; i < nV; i++) if (B3Y[i] - nky > top) top = B3Y[i] - nky; if (za + z0 + Math.min(0, nkz * top) < Pim.z0 || zb + z0 + Math.max(0, nkz * top) > Pim.z1) nkz = 0; } }   // 800-m-Kacheln: Höhe über Boden, nur Nord-Süd (ort/dachversatz.bin); am Bildrand ohne
     // Turmhelm: oberhalb von 25 m über Boden fast nur steile Flächen (mehr als 5-mal so viel wie flache) – dort kein Luftbild, es zeigt bei so steilen
@@ -1790,6 +1849,8 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
         if (l < 1e-6) continue; if (Math.abs(ny) / l < .35) st += l / 2; else fl += l / 2; }
       if (st > 5 * fl && st > 20) helmY = gmin + 25; }
     const FK = full && !OH && ty !== 4 && ty !== 5 && ty !== 7 && !(fl & 1) && !UST ? new Set() : null;   // Kanten flacher Dachteile für den Blechrand
+    const uvP = (o, x, y, z) => o.uv.push((x + nkx * (y - nky) + x0 - Pim.x0) / (Pim.x1 - Pim.x0), 1 - (z + nkz * (y - nky) + z0 - Pim.z0) / (Pim.z1 - Pim.z0));
+    const PK = full && !coarse && !OH && !UST && !(fl & 1) ? new Map() : null;   // Kanten geneigter Dachflächen: Firstziegel, Dachrinne, Ortgang (src/dach.js)
     /* Dachflaechen */
     for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3]; let b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2];
       const ax = B3X[a], ay = B3Y[a], az = B3Z[a]; let ux = B3X[b] - ax, uy = B3Y[b] - ay, uz = B3Z[b] - az, vx = B3X[c] - ax, vy = B3Y[c] - ay, vz = B3Z[c] - az, nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-5) continue; nx /= l; ny /= l; nz /= l;
@@ -1797,9 +1858,16 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (FK && ny >= .985) FK.add(a * 65536 + b).add(b * 65536 + c).add(c * 65536 + a);
       const qx = B3X[b], qy = B3Y[b], qz = B3Z[b], sx = B3X[c], sy = B3Y[c], sz = B3Z[c], o = ny >= .35 && Rp && (ay + qy + sy) / 3 < helmY ? Rp : ny >= .97 || ny < .2 ? Rf : Rt, n1 = nx * 127 | 0, n2 = ny * 127 | 0, n3 = nz * 127 | 0;
       o.pos.push(ax, ay, az, qx, qy, qz, sx, sy, sz); o.nor.push(n1, n2, n3, n1, n2, n3, n1, n2, n3);
-      if (o === Rt) { const hl = Math.hypot(nx, nz), tx = -nz / hl / 1.1, tz = nx / hl / 1.1, vs = 1 / (.73 * hl); o.uv.push((ax - bx) * tx + (az - bz) * tz, (ay - by) * vs, (qx - bx) * tx + (qz - bz) * tz, (qy - by) * vs, (sx - bx) * tx + (sz - bz) * tz, (sy - by) * vs); o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
-      else if (o === Rp) { const ku = 1 / (Pim.x1 - Pim.x0), kv = 1 / (Pim.z1 - Pim.z0), ou = x0 - Pim.x0, ov = z0 - Pim.z0; o.uv.push((ax + nkx * (ay - nky) + ou) * ku, 1 - (az + nkz * (ay - nky) + ov) * kv, (qx + nkx * (qy - nky) + ou) * ku, 1 - (qz + nkz * (qy - nky) + ov) * kv, (sx + nkx * (sy - nky) + ou) * ku, 1 - (sz + nkz * (sy - nky) + ov) * kv); }
+      if (o === Rt || o === Rp) { let E = null; for (const k of EB) if (k[3] * nx + k[4] * ny + k[5] * nz > .9985) { E = k; break; } if (!E) { E = dachE(nx, nz); E.push(nx, ny, nz); EB.push(E); }
+        const al = (rty < 3 && ny > .966 ? 3 : rty) * 40; o.col.push(rr, rg, rb, al, rr, rg, rb, al, rr, rg, rb, al); dachQ(o.dq, E, bx, ymin, bz, ax, ay, az); dachQ(o.dq, E, bx, ymin, bz, qx, qy, qz); dachQ(o.dq, E, bx, ymin, bz, sx, sy, sz);
+        if (PK && ny < .985) for (const [e, g, v] of [[a, b, c], [b, c, a], [c, a, b]]) { const k = e < g ? e * 65536 + g : g * 65536 + e, q = PK.get(k); if (!q) { PK.set(k, [E, v, al, 1]); continue; } q[3] = 0; if (q[0] !== E && al < 120 && q[2] < 120) dachFirst(o, o === Rp ? uvP : null, [rr, rg, rb], B3X, B3Y, B3Z, e, g, q[1], [q[0][3], q[0][4], q[0][5]], v, [nx, ny, nz]); } }   // unter 15° Neigung: Blech statt Ziegel
+      if (o === Rp) { uvP(o, ax, ay, az); uvP(o, qx, qy, qz); uvP(o, sx, sy, sz); }
+      else if (o === Rt);
       else if (ny < .2) o.col.push(cr, cg, cb, cr, cg, cb, cr, cg, cb); else o.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb); }
+    if (PK) { const rinne = RINNE[hs * 367 % (rty < 2 ? 5 : 2) | 0], brett = rty < 2 ? [rr * .8, rg * .8, rb * .8] : rinne;   // Kanten mit nur einem Dreieck: Traufe (Gefälle zeigt nach aussen) oder Ortgang
+      for (const [k, q] of PK) if (q[3]) { let a = Math.floor(k / 65536), b = k % 65536, v = q[1]; if (Math.min(B3Y[a], B3Y[b]) < gmin + 1.8) continue; let ox = B3Z[a] - B3Z[b], oz = B3X[b] - B3X[a]; const l = Math.hypot(ox, oz); if (l < .5) continue;
+        if (ox * (B3X[a] - B3X[v]) + oz * (B3Z[a] - B3Z[v]) < 0) { const t = a; a = b; b = t; ox = -ox; oz = -oz; }
+        const g = (ox * q[0][3] + oz * q[0][5]) / l; if (Math.abs(B3Y[a] - B3Y[b]) < .07 * l && g < .05) continue; dachTraufe(RN, B3X[a], B3Z[a], B3Y[a], B3X[b], B3Z[b], B3Y[b], rinne, brett); } }   // waagrechte Kante bergwärts (First eines Pultdachs, Anschluss an eine Wand): nichts
     if (OH) { ortDachrand(OK, OH, U, t0, nT); if (OH[16]) ortSolar(OSo, OH[16], bx, by + sh, bz); if (OH[17]) ortTechnik(OK, OSo, OH[17], bx, by + sh, bz, (x, z) => H(x + x0, z + z0)); }   // Beromünster: Dachuntersicht, Stirnbretter (genähert), Solarmodule (BFE-Register)
     if (fl & 1 || UST) { /* offene Bauten: Stuetzen statt Waende */
       const bot = gmin - .3, st = Math.max(1, Math.ceil(nE / 8)), w = .13;
@@ -1859,9 +1927,9 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
   }
   yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), 3, true)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), o.dq ? 4 : 3, true)); if (o.dq) g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };
-  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
+  for (const [k, o] of WM) { add(o, facMatOf(k)); yield; } for (const [k, o] of GM) { add(o, gfMatOf(k)); yield; } for (const [h, o] of PM) add(o, h._mat); add(OW[0], ortWandMat(0)); add(OW[1], ortWandMat(1)); yield; if (OT.pos.length) add(OT, ortAtlas()); if (OK.pos.length) add(OK, zPropMat); if (OSo.pos.length) add(OSo, ortSolarMat()); if (OAO.pos.length) { const m = add(OAO, ortAOMat); m.castShadow = m.receiveShadow = false; m.renderOrder = 1; } for (const [k, o] of OS) add(o, ortSchildMat(k)); yield; add(Rf, zRoofMat); if (RN.pos.length) { const m = add(RN, zRoofMat); m.castShadow = false; m.userData.nah = 440; } yield; add(Rt, zTileMat); yield; for (const [im, o] of RP) { add(o, roofMatOf(im)); yield; }
   const old = C.ms; if (FERTIG0) C.seg = true; C.ms = NEW; C.lod = lod; for (const m of NEW) { R.g.add(m); R.far.push(m); }   // Kollision erst, wenn feststeht, ob ein gemessener Grundriss gilt (src/ort.js)
   if (old) { for (const m of old) { R.g.remove(m); m.geometry.dispose(); } const dead = new Set(old); R.far = R.far.filter(m => !dead.has(m)); }
 }
@@ -8199,7 +8267,7 @@ function stream(px, pz, py) {
   updLeitung(px, pz);
   leitDreh();
   updReben(px, pz); updMauern(px, pz); updMoebel(px, pz); updFreizeit(px, pz); updStrassennamen(px, pz); updTurmuhren(px, pz);
-  for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 420; }
+  for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < (m.userData.nah || lim + 420); }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }
   for (const v of vehicles) v.g.visible = Math.hypot(v.x - px, v.z - pz) < lim;

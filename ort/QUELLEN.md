@@ -1256,6 +1256,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahntunnel: Portale, Röhren mit Gleis und Züge, die hineinfahren (30.12.2026)
+
+- **Befund:** Bahngleise endeten am Hang, Züge tauchten dort in den Boden ab. In engen Bögen (Landwassertunnel) fand der Zug die Fortsetzung hinter dem Berg nicht. Den Zahnradbahnen fehlte überall die Zahnstange, weil die Karte sie mit `rack` und nicht mit `railway:rack` bezeichnet.
+- **Portale** (`pipeline/portale.py`, gleiche Dateien `portale/`, jetzt 418 Regionen, 8,2 MB, 79 506 feine Felder): 930 Röhren mit 1732 Portalen aus OpenStreetMap (`railway` mit `tunnel=yes` oder `avalanche_protector`, ohne Standseilbahnen). Gleise mit weniger als 6,6 m Abstand teilen sich eine Röhre. Bei 1541 Portalen zeigt das Höhenmodell (swissALTI3D, 2 m) die Stirnwand eindeutig. Weggelassen sind einzelne Tunnelenden ohne Namen und ohne Geländekante, meist Hallen und Anschlussgleise.
+- **Röhren** (`src/portale.js`): Schotterbett, Schwellen, Schienen und Fahrdraht laufen im Tunnel weiter. 550 Tunnel bis 260 m sind durchgehend gebaut, ebenso 25 Galerien mit offener Talseite. Zu Fuss kommt man in lange Tunnel 46 m hinein.
+- **Züge** (`src/zuege.js`): Sie fahren auf dem Gleis in die Röhre und kommen am zugehörigen Portal wieder heraus, in kurzen Tunneln genau auf der Achse.
+- **Zahnstange** (`pipeline/bahn.py`): 895 Gleise, zum Beispiel Pilatus, Brienzer Rothorn und Wengernalp.
+- **Auch für Strassentunnel:** Die Stirnwand endet jetzt gut 3 m über dem Scheitel, darüber steht Fels statt einer bis zu 35 m hohen Mauer.
+- **Genähert:** Querschnitt und Bauart. Schmalspur und Strecken unter 130 km/h bekommen Naturstein, schnellere Strecken Beton.
+- **Geprüft:** Landwasser, Göschenen, Hauenstein, Wattinger, Goppenstein, Albula, Genf, Zürich, Pilatus, Brienzer Rothorn und Wengernalp, dazu Züge am Landwasserviadukt und in Göschenen. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Landwasser 1533 und 1600 ms, Göschenen 750 und 767 ms; Handy Landwasser 413 und 389 ms, Göschenen 218 und 190 ms, Zürich 191 und 182 ms.
+- **Regression** (TAG bahntunnel): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,0 Bilder/s (Median 150 ms).
+
 ## Livegang 262 (30.12.2026)
 
 Stand `2565b84` auf https://ardosssss.github.io/helvetia/ geprüft: Sustentunnel mit Natursteinportal und Leimerntunnel (A8) mit Beleuchtung und Tunnelsignal, 0 Seitenfehler, 0 HTTP-Fehler.

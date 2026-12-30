@@ -73,8 +73,8 @@ function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return
     for (let i = 0; i < n - 1; i++) { const k = BAHN_FK(Math.floor((P[i * 2] + P[i * 2 + 2]) / 2 / BAHN_F), Math.floor((P[i * 2 + 1] + P[i * 2 + 3]) / 2 / BAHN_F)); let a = BAHN.Z.get(k); if (!a) BAHN.Z.set(k, a = []); a.push(w, i); neu.add(k);
       if (!(e[0] & 4)) for (let gx = Math.floor((Math.min(P[i * 2], P[i * 2 + 2]) - 2.6) / 40); gx <= Math.floor((Math.max(P[i * 2], P[i * 2 + 2]) + 2.6) / 40); gx++) for (let gz = Math.floor((Math.min(P[i * 2 + 1], P[i * 2 + 3]) - 2.6) / 40); gz <= Math.floor((Math.max(P[i * 2 + 1], P[i * 2 + 3]) + 2.6) / 40); gz++) { const gk = GK(gx, gz); let l = BAHN.G.get(gk); if (!l) BAHN.G.set(gk, l = []); l.push(w, i); } } }
   for (const k of neu) { const c = BAHN.F.get(k); if (c) bahnFrei(c); } ZUG.ver++; }  // schon gebaute Felder mit neuen Gleisen neu bauen; Gleisenden der Züge neu prüfen
-function bahnY(w, s, x, z) { if (!(w.fl & 1)) return H(x, z);         // Brücke: gerade zwischen den Geländehöhen ihrer Enden
-  if (w.ya === undefined) { w.ya = H(w.P[0], w.P[1]); w.yb = H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]); }
+function bahnY(w, s, x, z) { const pt = feinN ? bahnPortale(w) : null; if (!(w.fl & 1)) return pt && (pt[0] || pt[1]) ? strH(x, z) : H(x, z);         // Brücke: gerade zwischen den Geländehöhen ihrer Enden; Gleis am Tunnelportal: Fahrbahn statt Berg (src/portale.js)
+  if (w.ya === undefined || w.yv !== feinN) { w.yv = feinN; w.ya = pt && pt[0] ? pt[0].y : H(w.P[0], w.P[1]); w.yb = pt && pt[1] ? pt[1].y : H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]); }
   return w.ya + (w.yb - w.ya) * s / (w.cum[w.n - 1] || 1); }
 function bahnBuendig(w, x, z) { if (w.fl & 4) return true; if (w.fl & 1) return false;   // Strassenbahn immer, sonst nur auf der Fahrbahn (Bahnübergang)
   const r = nearRoad(x, z, 9, 9, true); return !!r && r.d < r.rd.w / 2 + .9; }

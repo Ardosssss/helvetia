@@ -31,7 +31,7 @@ function zugWeiter(w, e) { const C = w.zW || (w.zW = [null, null]), c = C[e]; if
   C[e] = { v: ZUG.ver, r }; return r; }
 // Gleisende e (0 Anfang, 1 Ende) -> { typ 1: weiter auf (w, i, t, d) | 2: offen (Tunnelportal ohne Gegenstück, Daten noch nicht geladen) | 3: Kopfgleis |
 //   4: Lücke bis zu einem gegenüberliegenden Gleisende (Tunnel, in den Daten weggelassen), als Bezierkurve zwischen den Portalen durchfahren }
-function zugBerg(w, e) { const [ex, ez, hx, hz] = zugEnde(w, e), y = bahnY(w, e ? w.cum[w.n - 1] : 0, ex, ez);   // Gelände steigt vor dem Gleisende an: Tunnelportal
+function zugBerg(w, e) { const [ex, ez, hx, hz] = zugEnde(w, e); if (feinN && feinGleis(ex, ez)) return true; const y = bahnY(w, e ? w.cum[w.n - 1] : 0, ex, ez);   // Gelände steigt vor dem Gleisende an: Tunnelportal
   for (const s of [12, 25, 45]) if (H(ex + hx * s, ez + hz * s) > y + 3.5) return true; return false; }
 function zugSeite(w, e) { const C = w.zS || (w.zS = [null, null]), c = C[e]; if (c && c.v === ZUG.ver) return c.r;   // Seite (±1) des benachbarten offenen Gleisendes (Doppelspur), 0 ohne
   const [ex, ez, hx, hz] = zugEnde(w, e); let r = 0, bd = 7;
@@ -50,6 +50,7 @@ function zugGegenende(w, e) { const C = w.zL || (w.zL = [null, null]), c = C[e];
 function zugAnschluss(w, e) { const C = w.zA || (w.zA = [null, null]), c = C[e]; if (c && c.v === ZUG.ver) return c;
   let r = zugWeiter(w, e); const [ex, ez, hx, hz] = zugEnde(w, e);
   if (!r && zugPrell(ex, ez)) r = { typ: 3 };
+  if (!r && feinN) r = tunnelGegen(w, e, ex, ez, hx, hz);                      // Tunnel mit bekanntem anderem Portal (src/portale.js), auch in engen Bögen
   if (!r) { const best = zugGegenende(w, e);                                 // Lücke nur gegenseitig (A ist auch das beste Gegenende von B); über 150 m nur zwischen zwei Portalen am Hang
     if (best) { const [w2, e2, bx, bz, vx, vz, D] = best, b2 = zugGegenende(w2, e2);
       if (b2 && b2[0] === w && b2[1] === e && (D <= 150 || (zugBerg(w, e) && zugBerg(w2, e2))))
@@ -74,11 +75,11 @@ function zugVor(c, ds) {                                                    // u
     return ds; }
   return 0; }
 function zugEndY(w, e) { const Y = w.zY || (w.zY = [null, null]); if (Y[e] === null) { const j = e ? w.n - 1 : 0, x = w.P[j * 2], z = w.P[j * 2 + 1]; Y[e] = w.fl & 4 ? bahnStrasseY(x, z) : bahnY(w, e ? w.cum[w.n - 1] : 0, x, z) + .42; } return Y[e]; }
-function zugOrt(c, o) { const w = c.w, P = w.P;                            // Lage auf Schienenoberkante (Gleishöhe + 0,42 m)
+function zugOrt(c, o) { const w = c.w, P = w.P, tun = c.ext && feinN ? tunnelZug(c, o) : 0; if (tun === 1) return o;                            // Lage auf Schienenoberkante (Gleishöhe + 0,42 m)
   if (c.ext && c.g) { const g = c.g, t = Math.min(1, Math.max(0, c.off / g.L)), u = 1 - t, b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
-    o.x = b0 * g.A[0] + b1 * g.P1[0] + b2 * g.P2[0] + b3 * g.B[0]; o.z = b0 * g.A[1] + b1 * g.P1[1] + b2 * g.P2[1] + b3 * g.B[1]; o.y = g.yA + (g.yB - g.yA) * t - Math.min(8, .1 * Math.min(c.off, g.L - c.off)); return o; }   // im Tunnel 10 % abgesenkt: taucht am Portal ins Gelände
+    o.x = b0 * g.A[0] + b1 * g.P1[0] + b2 * g.P2[0] + b3 * g.B[0]; o.z = b0 * g.A[1] + b1 * g.P1[1] + b2 * g.P2[1] + b3 * g.B[1]; o.y = g.yA + (g.yB - g.yA) * t - Math.min(8, .1 * Math.max(0, Math.min(c.off, g.L - c.off) - (tun ? 130 : 0))); return o; }   // im Tunnel 10 % abgesenkt: taucht am Portal ins Gelände
   if (c.ext) { const j = c.e ? w.n - 1 : 0, k = c.e ? w.n - 2 : 1; let ux = P[j * 2] - P[k * 2], uz = P[j * 2 + 1] - P[k * 2 + 1]; const l = Math.hypot(ux, uz) || 1;
-    o.x = P[j * 2] + ux / l * c.off; o.z = P[j * 2 + 1] + uz / l * c.off; o.y = zugEndY(w, c.e) - Math.min(8, .1 * c.off); return o; }
+    o.x = P[j * 2] + ux / l * c.off; o.z = P[j * 2 + 1] + uz / l * c.off; o.y = zugEndY(w, c.e) - Math.min(8, .1 * Math.max(0, c.off - (tun ? 130 : 0))); return o; }
   const L = zugSegL(w, c.i), f = L > 0 ? c.t / L : 0, i = c.i; o.x = P[i * 2] + (P[i * 2 + 2] - P[i * 2]) * f; o.z = P[i * 2 + 1] + (P[i * 2 + 3] - P[i * 2 + 1]) * f;
   o.y = w.fl & 4 ? bahnStrasseY(o.x, o.z) : bahnY(w, w.cum[i] + c.t, o.x, o.z) + .42; return o; }   // Tram: Rillenschiene bündig in der Fahrbahn
 const zugKlon = c => Object.assign({}, c);

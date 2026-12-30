@@ -30,7 +30,7 @@ AUS, EIN, SEITE = 130, 45, 40        # Umkreis um ein Portal: hinaus, hinein, se
 def umkreis(p):
     ox, oz = math.sin(p[2]), math.cos(p[2]); return [(p[0] + ox * s - oz * q, p[1] + oz * s + ox * q) for s in range(-EIN - 10, AUS + 11, 15) for q in range(-SEITE - 10, SEITE + 11, 15)]
 def laden():
-    P = portale(); regs = sorted({rk(p[0], p[1]) for p in P} | {rk(x, z) for p in P for x, z in umkreis(p)}); print('Portale', len(P), 'Regionen', len(regs), flush=True)
+    P = portale() + ([(g['x'], g['z'], g['a']) for g in bahnknoten()] if os.path.exists(D + 'bahn_osm.json') else []); regs = sorted({rk(p[0], p[1]) for p in P} | {rk(x, z) for p in P for x, z in umkreis(p)}); print('Portale', len(P), 'Regionen', len(regs), flush=True)
     with ThreadPoolExecutor(8) as ex: ok = list(ex.map(lambda r: r2(*r), regs))
     print('Regionen da', sum(ok), flush=True)
     need = set()
@@ -139,7 +139,12 @@ def osm():
         if tun in ('no', 'building_passage', 'culvert'): continue
         nd = [(n.ref, round(wx(n.lon), 2), round(wz(n.lat), 2)) for n in o.nodes if n.location.valid()]
         if len(nd) > 1: W.append(dict(tun=tun, hw=t.get('highway'), nd=nd, t={k: t.get(k) for k in ('lanes', 'maxheight', 'oneway', 'name', 'tunnel:name') if t.get(k)}))
-    json.dump(W, open(D + 'osm.json', 'w')); print('Tunnelstücke', len(W))
+    json.dump(W, open(D + 'osm.json', 'w')); print('Tunnelstücke', len(W)); B = []
+    for o in osmium.FileProcessor(os.environ.get('PBF', HIER + '/../data/ch.osm.pbf')).with_locations().with_filter(osmium.filter.KeyFilter('railway')):
+        if not o.is_way() or o.tags.get('railway') not in ('rail', 'narrow_gauge', 'light_rail', 'tram', 'funicular'): continue
+        t = o.tags; nd = [(n.ref, round(wx(n.lon), 2), round(wz(n.lat), 2)) for n in o.nodes if n.location.valid()]
+        if len(nd) > 1: B.append(dict(art=t.get('railway'), tun=t.get('tunnel') or ('covered' if t.get('covered', 'no') != 'no' else 'no'), nd=nd, br=t.get('bridge', 'no') != 'no', t={k: t.get(k) for k in ('gauge', 'electrified', 'name', 'tunnel:name', 'service', 'maxspeed', 'rack') if t.get(k)}))
+    json.dump(B, open(D + 'bahn_osm.json', 'w')); print('Gleise', len(B))
 def zahl(v):
     try: return float(str(v).replace(',', '.').split()[0])
     except Exception: return None
@@ -205,50 +210,161 @@ def lage(P, x, z):
         if L[i] < 1e-6: continue
         tx, tz = (P[i + 1] - P[i]) / L[i]; a = (x - P[i, 0]) * tx + (z - P[i, 1]) * tz; b = -(x - P[i, 0]) * tz + (z - P[i, 1]) * tx; ac = np.clip(a, 0 if i else -1e9, L[i] if i < len(P) - 2 else 1e9); d = np.hypot(a - ac, b); m = d < bd; bd = np.where(m, d, bd); t = np.where(m, c[i] + ac, t); q = np.where(m, np.where(np.abs(a - ac) > 1e-9, np.sign(b) * d, b), q)
     return t, q
+def ende(x, z, a, L, mh, arten, pts, st, br, bh=None, bahn=None):
+    """ein Portal messen: Lage der Stirnwand, Höhe der Fahrbahn, lichte Höhe; pts = Achse nach aussen, bh = Höhe einer Brücke am Portal, bahn = Angaben der Gleise"""
+    ox, oz = math.sin(a), math.cos(a); an = lambda s, q: (x + ox * s - oz * q, z + oz * s + ox * q); c, fl, nm, w = st if st else (4, 0, '', 5.); hw = w / 2
+    if len(pts) < 2: pts = [(x, z), an(20, 0)]
+    S = np.arange(4, 15, 1.); X = auf(pts, S); h = alti(X[:, 0], X[:, 1]); ok = ~np.isnan(h)
+    if br is not None and br < 14: ok &= S < max(br, 5)
+    g, y = np.polyfit(S[ok], h[ok], 1) if ok.sum() > 3 else (0, float(np.nanmedian(h)) if ok.any() else float(grob(x, z)[0])); gm = (.5 if bahn['zahn'] else .075) if bahn else .13; g = float(np.clip(g, -gm, gm)); y = float(np.median(h[ok] - g * S[ok])) if ok.any() else y   # Zahnradbahnen bis 48 %
+    s = np.arange(-14, 6.1, .5); u = np.median([alti(*an(s, q)) for q in (-1.5, 0, 1.5)], axis=0) - (y + g * s); hoch = np.where(u > .6)[0]; s0 = 0.; stufe = 0.
+    if len(hoch):
+        f = s[hoch[-1]] + .3; oben = u[(s <= f - 2) & (s >= f - 5)]
+        if len(oben) and np.nanmax(oben) > 2.5: s0 = float(np.clip(f, -9, 5)); stufe = 1
+    if br is not None and br < 3 and bh is not None: y, g, s0, stufe = bh, 0., 0., 1         # Portal direkt an einer Brücke: Höhe der Fahrbahn aus den Brückendaten
+    y0 = y + g * s0; qs = np.arange(-15, 15.1, 1.); oben = alti(*an(s0 - 2.4, qs)); unten = alti(*an(s0 + 1.5, qs)); mi = np.abs(qs) <= max(1.5, hw); hs = float(np.nanmedian(oben[mi]) - y0) if stufe else 0.
+    if np.isnan(hs): hs = 0.
+    gal = 'avalanche_protector' in arten or 'noiseprotection galerie' in arten
+    if bahn:
+        wi = bahn['wi']; cr0 = bahn['cr']; bogen = hs >= cr0 + .35 and not gal; cr = float(np.clip(hs - .85, cr0 - .3, cr0 + (.7 if len(bahn['gl']) > 1 else .3))) if bogen else cr0 - .3
+    else:
+        b = .95 if c <= 1 else .65; wi = hw + b; alpin = c in (1, 2, 3, 4) and y0 > 850 and not fl & 2; bogen = hs >= 5.2 and not gal and (L >= 70 or alpin)
+        minh = max(3.4, (mh or (3.8 if c > 3 else 4.2)) + .35); cr = float(np.clip(hs - .85, max(minh, 4.7), 7.0 if c == 0 else 5.6 if alpin else 6.2)) if bogen else float(np.clip(hs - .85, minh, max(minh, 5.3)))
+    r = dict(x=round(x, 2), z=round(z, 2), a=round(a, 4), c=c, fl=fl, w=round(w, 2), wi=round(wi, 2), y=round(y0, 2), g=round(g, 3), s0=round(s0, 2), hs=round(hs, 2), cr=round(cr, 2), bogen=int(bogen), br=br, pts=[(round(px, 2), round(pz, 2)) for px, pz in pts], auf=int(stufe), gal=int(gal), _o=oben, _u=unten)
+    if bahn: r['bahn'] = {k: bahn[k] for k in ('gl', 'sp', 'el', 'v')}
+    return r
 def messen():
-    P = portale(); A = achsen(); T = []; gr = collections.defaultdict(list); PORT.update((p[0], p[1]) for p in P)
-    for n, p in enumerate(P): gr[int(p[0] // 60), int(p[1] // 60)].append(n)
+    P = portale(); A = achsen(); T = []; PORT.update((p[0], p[1]) for p in P)
     for k, a in enumerate(A):
         t = dict(P=[(round(x, 2), round(z, 2)) for x, z in a['P']], L=round(float(np.hypot(*np.diff(np.array(a['P']), axis=0).T).sum()), 1), mh=a['mh'], lanes=a['lanes'], arten=a['arten'], ohne=a.get('ohne', 0), name=P[2 * k][4], e=[])
         for e in (0, 1):
-            p = P[2 * k + e]; ox, oz = math.sin(p[2]), math.cos(p[2]); an = lambda s, q: (p[0] + ox * s - oz * q, p[1] + oz * s + ox * q)
-            pts, st, br = achse(p); c, fl, nm, w = st if st else (4, 0, '', 5.); hw = w / 2
-            if len(pts) < 2: pts = [p[:2], an(20, 0)]
-            S = np.arange(4, 15, 1.); X = auf(pts, S); h = alti(X[:, 0], X[:, 1]); ok = ~np.isnan(h)
-            if br is not None and br < 14: ok &= S < max(br, 5)
-            g, y = np.polyfit(S[ok], h[ok], 1) if ok.sum() > 3 else (0, float(np.nanmedian(h)) if ok.any() else float(grob(*p[:2])[0])); g = float(np.clip(g, -.13, .13)); y = float(np.median(h[ok] - g * S[ok])) if ok.any() else y
-            s = np.arange(-14, 6.1, .5); u = np.median([alti(*an(s, q)) for q in (-1.5, 0, 1.5)], axis=0) - (y + g * s); hoch = np.where(u > .6)[0]; s0 = 0.; stufe = 0.
-            if len(hoch):
-                f = s[hoch[-1]] + .3; oben = u[(s <= f - 2) & (s >= f - 5)]
-                if len(oben) and np.nanmax(oben) > 2.5: s0 = float(np.clip(f, -9, 5)); stufe = 1
-            if br is not None and br < 3:                                                    # Portal direkt an einer Brücke: Höhe der Fahrbahn aus den Brückendaten
-                bh = [(m[5], m[6])[en] for m, en in anschluss(p[0], p[1]) if m[1] & 1 and m[0] <= 5]
-                if bh: y, g, s0, stufe = bh[0], 0., 0., 1
-            y0 = y + g * s0; qs = np.arange(-15, 15.1, 1.); oben = alti(*an(s0 - 2.4, qs)); unten = alti(*an(s0 + 1.5, qs)); mi = np.abs(qs) <= max(1.5, hw); hs = float(np.nanmedian(oben[mi]) - y0) if stufe else 0.
-            b = .95 if c <= 1 else .65; wi = hw + b; gal = 'avalanche_protector' in a['arten'] or 'noiseprotection galerie' in a['arten']; alpin = c in (1, 2, 3, 4) and y0 > 850 and not fl & 2; bogen = hs >= 5.2 and not gal and (t['L'] >= 70 or alpin)
-            minh = max(3.4, (a['mh'] or (3.8 if c > 3 else 4.2)) + .35); cr = float(np.clip(hs - .85, max(minh, 4.7), 7.0 if c == 0 else 5.6 if alpin else 6.2)) if bogen else float(np.clip(hs - .85, minh, max(minh, 5.3)))
-            t['e'].append(dict(x=p[0], z=p[1], a=p[2], c=c, fl=fl, w=w, wi=round(wi, 2), y=round(y0, 2), g=round(g, 3), s0=round(s0, 2), hs=round(hs, 2), cr=round(cr, 2), bogen=int(bogen), br=br, zu=int(len(pts) > 1 and (round(pts[-1][0], 1), round(pts[-1][1], 1)) in PORT), pts=[(round(x, 2), round(z, 2)) for x, z in pts], auf=int(stufe), gal=int(gal), _o=oben, _u=unten))
-        cr = min(e['cr'] for e in t['e']); T.append(t)
-        for e in t['e']: e['cr'] = cr if t['L'] < 200 else e['cr']
-        if t['L'] < 200: b = min(e['bogen'] for e in t['e']); wi = max(e['wi'] for e in t['e']); [e.update(bogen=b, wi=wi) for e in t['e']]
+            p = P[2 * k + e]; pts, st, br = achse(p); bh = next(((m[5], m[6])[en] for m, en in anschluss(p[0], p[1]) if m[1] & 1 and m[0] <= 5), None) if br is not None and br < 3 else None
+            r = ende(p[0], p[1], p[2], t['L'], a['mh'], a['arten'], pts, st, br, bh); r['zu'] = int(len(pts) > 1 and (round(pts[-1][0], 1), round(pts[-1][1], 1)) in PORT); t['e'].append(r)
+        T.append(t)
         if k % 300 == 0: print('Messung', k, flush=True)
+    nS = len(T); T += [t for t in bahntunnel() if len(t['e']) == 2 or t['e'][0]['auf'] or t['name']]   # einzelne Enden ohne Namen und ohne Geländekante: Hallen, Unterführungen von Anschlussgleisen
+    print('Strassentunnel', nS, 'Bahnröhren', len(T) - nS, flush=True)
+    for t in T:
+        if len(t['e']) == 2:
+            if t['L'] < 200 or t.get('bahn') and t['L'] <= FAHR: cr = min(e['cr'] for e in t['e']); [e.update(cr=cr) for e in t['e']]
+            if t['L'] <= FAHR: b = min(e['bogen'] for e in t['e']); wi = max(e['wi'] for e in t['e']); [e.update(bogen=b, wi=wi) for e in t['e']]
     # Breite der Stirnwand je Seite: soweit die Stufe reicht, höchstens bis zur Mitte zum Nachbarportal
-    for n, p in enumerate(P):
-        e = T[n // 2]['e'][n % 2]; ox, oz = math.sin(p[2]), math.cos(p[2]); o, u = e.pop('_o'), e.pop('_u'); qs = np.arange(-15, 15.1, 1.); lim = [e['wi'] + 11, e['wi'] + 11]
+    E = [e for t in T for e in t['e']]; gr = collections.defaultdict(list)
+    for n, e in enumerate(E): gr[int(e['x'] // 60), int(e['z'] // 60)].append(n)
+    for n, e in enumerate(E):
+        ox, oz = math.sin(e['a']), math.cos(e['a']); o, u = e.pop('_o'), e.pop('_u'); qs = np.arange(-15, 15.1, 1.); lim = [e['wi'] + 11, e['wi'] + 11]
         for a in range(-1, 2):
             for b in range(-1, 2):
-                for m in gr.get((int(p[0] // 60) + a, int(p[1] // 60) + b), ()):
-                    q = P[m]
-                    if m == n or math.cos(q[2] - p[2]) < .75: continue
-                    dx, dz = q[0] - p[0], q[1] - p[1]; ds = dx * ox + dz * oz; dq = -dx * oz + dz * ox
-                    if abs(ds) < 25 and 3 < abs(dq) < 45: i = 1 if dq > 0 else 0; w2 = T[m // 2]['e'][m % 2]['wi']; mitte = abs(dq) / 2 + (e['wi'] - w2) / 2; lim[i] = min(lim[i], max(e['wi'] + .35, mitte)); e.setdefault('nb', [0, 0])[i] = 1
+                for m in gr.get((int(e['x'] // 60) + a, int(e['z'] // 60) + b), ()):
+                    q = E[m]
+                    if m == n or math.cos(q['a'] - e['a']) < .75: continue
+                    dx, dz = q['x'] - e['x'], q['z'] - e['z']; ds = dx * ox + dz * oz; dq = -dx * oz + dz * ox
+                    if abs(ds) < 25 and 3 < abs(dq) < 45: i = 1 if dq > 0 else 0; mitte = abs(dq) / 2 + (e['wi'] - q['wi']) / 2; lim[i] = min(lim[i], max(e['wi'] + .35, mitte)); e.setdefault('nb', [0, 0])[i] = 1
         r = []
         for sg, li in ((-1, lim[0]), (1, lim[1])):
             q = e['wi'] + 1.6
             while q < li and np.interp(sg * q, qs, np.nan_to_num(o - u)) > .7: q += .5
             r.append(round(float(min(max(q, e['wi'] + 1.6), li)), 2))
         e['qL'], e['qR'] = r
-    json.dump(T, open(D + 'messung.json', 'w')); print('Portale gemessen', len(P))
+    json.dump(T, open(D + 'messung.json', 'w')); print('Portale gemessen', len(E))
+# ------------------------------------------------------------------ Bahntunnel (OSM railway=*, tunnel=yes/avalanche_protector)
+_B = {}
+def bahnnetz():
+    if not _B:
+        W = json.load(open(D + 'bahn_osm.json')); N = collections.defaultdict(list)
+        for k, w in enumerate(W):
+            w['t0'] = w['tun'] in ('yes', 'avalanche_protector')
+            for e in (0, -1): N[w['nd'][e][0]].append((k, e))
+        _B.update(W=W, N=N)
+    return _B['W'], _B['N']
+BART = ('rail', 'narrow_gauge', 'light_rail', 'tram')
+def bahnknoten():
+    """Knoten, an denen ein offenes Gleis in einen Tunnel führt"""
+    W, N = bahnnetz(); G = []; ART = BART
+    for r, l in N.items():
+        t = [(k, e) for k, e in l if W[k]['t0'] and W[k]['art'] in ART]; o = [(k, e) for k, e in l if not W[k]['t0'] and W[k]['art'] in ART]
+        if not t or not o: continue
+        k, e = t[0]; nd = W[k]['nd']; n, m = (nd[0], nd[1]) if e == 0 else (nd[-1], nd[-2]); j = 2
+        while math.hypot(n[1] - m[1], n[2] - m[2]) < 6 and j < len(nd): m = nd[j] if e == 0 else nd[-1 - j]; j += 1
+        sp = zahl(str(W[k]['t'].get('gauge', '')).split(';')[0]) or (1000 if W[k]['art'] in ('narrow_gauge', 'tram') else 1435); G.append(dict(r=r, x=n[1], z=n[2], a=math.atan2(n[1] - m[1], n[2] - m[2]), k=k, o=o[0], sp=sp / 1000, el=int(W[k]['t'].get('electrified') == 'contact_line'), v=zahl(W[k]['t'].get('maxspeed')) or 0, name=W[k]['t'].get('tunnel:name') or W[k]['t'].get('name') or '', zahn=W[k]['t'].get('rack', 'no') != 'no', art=W[k]['tun'], tram=W[k]['art'] == 'tram'))
+    return G
+def bahntunnel():
+    """parallele Gleise mit gemeinsamem Portal bilden eine Röhre; kurze Tunnel (zwei Portale) durchgehend, lange als zwei Stümpfe"""
+    W, N = bahnnetz(); G = bahnknoten(); ART = BART
+    par = list(range(len(G))); gr = collections.defaultdict(list)
+    def wz_(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for i, g in enumerate(G): gr[int(g['x'] // 20), int(g['z'] // 20)].append(i)
+    for i, g in enumerate(G):
+        ox, oz = math.sin(g['a']), math.cos(g['a'])
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                for j in gr.get((int(g['x'] // 20) + a, int(g['z'] // 20) + b), ()):
+                    if j <= i: continue
+                    h = G[j]; dx, dz = h['x'] - g['x'], h['z'] - g['z']
+                    if math.cos(h['a'] - g['a']) > .96 and abs(dx * ox + dz * oz) < 9 and abs(-dx * oz + dz * ox) < 6.6: par[wz_(i)] = wz_(j)
+    grp = collections.defaultdict(list)
+    for i in range(len(G)): grp[wz_(i)].append(i)
+    R = []; von = {}
+    for l in grp.values():
+        a = math.atan2(sum(math.sin(G[i]['a']) for i in l), sum(math.cos(G[i]['a']) for i in l)); ox, oz = math.sin(a), math.cos(a); g0 = G[l[0]]; qs = [-(G[i]['x'] - g0['x']) * oz + (G[i]['z'] - g0['z']) * ox for i in l]; ss = [(G[i]['x'] - g0['x']) * ox + (G[i]['z'] - g0['z']) * oz for i in l]; qc = (min(qs) + max(qs)) / 2; sc = sum(ss) / len(ss); mi = min(range(len(l)), key=lambda n: abs(qs[n] - qc)); sp = max(G[i]['sp'] for i in l); breit = max(qs) - min(qs)
+        r = dict(l=l, a=a, x=g0['x'] + ox * sc - oz * qc, z=g0['z'] + oz * sc + ox * qc, qs=[round(q - qc, 2) for q in qs], mi=l[mi], off=qc - qs[mi], sp=sp, el=max(G[i]['el'] for i in l), v=max(G[i]['v'] for i in l), wi=breit / 2 + (2.65 if sp > 1.2 else 2.25), cr=6.1 if sp > 1.2 else 5.2, name=next((G[i]['name'] for i in l if G[i]['name']), '')); R.append(r)
+        for i in l: von[G[i]['r']] = len(R) - 1
+    PN = {g['r']: i for i, g in enumerate(G)}
+    def lauf(i):                                                                              # von einem Portalknoten durch den Tunnel zu den anderen: {Knoten: Linienzug}
+        g = G[i]; st = [(g['r'], [(g['x'], g['z'])], 0., [])]; aus = {}; seen = set()
+        while st:
+            r, P, L, art = st.pop()
+            if r != g['r'] and r in PN: aus[r] = (P, L, art); continue
+            if L > 30000: continue
+            for k, e in N[r]:
+                w = W[k]
+                if not w['t0'] or k in seen or w['art'] not in ART: continue
+                seen.add(k); nd = w['nd'] if e == 0 else w['nd'][::-1]; q = [(n[1], n[2]) for n in nd]; st.append((nd[-1][0], P + q[1:], L + sum(math.dist(q[n], q[n + 1]) for n in range(len(q) - 1)), art + [w['tun']]))
+        return aus
+    def aussen(r):                                                                            # offene Strecke vom Portal weg
+        g = G[r['mi']]; x, z, ref = g['x'], g['z'], g['r']; d = np.array([math.sin(r['a']), math.cos(r['a'])]); pts = [(x, z)]; s = 0; br = None; zu = 0; vor = None
+        while s < AUS:
+            best = None
+            for k, e in N[ref]:
+                w = W[k]
+                if w['t0'] or k == vor or w['art'] not in ART: continue
+                q = np.array([(n[1], n[2]) for n in (w['nd'] if e == 0 else w['nd'][::-1])]); t = q[min(len(q) - 1, 1)] - q[0]; t = t / (np.hypot(*t) or 1); co = float(t @ d)
+                if co > .7 and (best is None or co > best[0]): best = (co, k, e, q, w)
+            if best is None: break
+            _, vor, e, q, w = best
+            if w['br'] and br is None: br = s
+            for a in q[1:]: s += math.hypot(a[0] - pts[-1][0], a[1] - pts[-1][1]); pts.append((float(a[0]), float(a[1])))
+            ref = w['nd'][-1 if e == 0 else 0][0]; t = q[-1] - q[-2]; d = t / (np.hypot(*t) or 1)
+            if ref in PN: zu = 1; break
+        return versatz(pts, r['off'], 1), br, zu
+    def versatz(P, off, sinn, off2=None):                                                       # Linienzug quer verschieben (q-Achse des Portals; sinn 1 = nach aussen, -1 = hinein)
+        P = np.array(P, float); t = np.gradient(P, axis=0) if len(P) > 2 else np.repeat([P[-1] - P[0]], len(P), 0); t /= np.maximum(1e-9, np.hypot(t[:, 0], t[:, 1]))[:, None]; f = np.linspace(0, 1, len(P)); o = off if off2 is None else off * (1 - f) + off2 * f; o = np.broadcast_to(o, len(P)); return [(float(p[0] - q[1] * v * sinn), float(p[1] + q[0] * v * sinn)) for p, q, v in zip(P, t, o)]
+    T = []; fertig = set(); cache = {}
+    def eines(ri, L, arten):
+        r = R[ri]
+        if ri not in cache:
+            pts, br, zu = aussen(r); bh = None
+            if br is not None and br < 3:                                                       # Brücke am Portal: im Spiel gerade zwischen den Geländehöhen ihrer Enden
+                g = G[r['mi']]; bh = float(alti(np.array([g['x']]), np.array([g['z']]))[0]); bg = float(grob(g['x'], g['z'])[0]); bh = bg if math.isnan(bh) else min(bh, bg)
+            cache[ri] = (pts, br, zu, bh)
+        pts, br, zu, bh = cache[ri]; e = ende(r['x'], r['z'], r['a'], L, None, arten, pts, (8, 0, r['name'], 2 * r['wi'] - 2.2), br, bh, dict(wi=r['wi'], cr=r['cr'], gl=r['qs'], sp=r['sp'], el=r['el'], v=int(r['v']), zahn=any(G[i]['zahn'] for i in r['l']))); e['zu'] = zu; return e
+    for ri, r in enumerate(R):
+        if ri in fertig: continue
+        ziel = collections.Counter(); wege = {}
+        for i in r['l']:
+            for ref, (P, L, art) in lauf(i).items(): ziel[von[ref]] += 1; wege.setdefault(von[ref], {})[i] = (P, L, art, ref)
+        fertig.add(ri); paar = next(iter(ziel)) if len(ziel) == 1 and next(iter(ziel)) not in fertig and next(iter(ziel)) != ri else None
+        if paar is not None:
+            m = wege[paar]; i = r['mi'] if r['mi'] in m else next(iter(m)); P, L, art, ref = m[i]; b = R[paar]; q1 = r['off'] if i == r['mi'] else -r['qs'][r['l'].index(i)]; g2 = G[PN[ref]]; o2 = b['qs'][b['l'].index(PN[ref])]   # Gleis -> Mitte an beiden Enden (dort zeigt die q-Achse umgekehrt)
+            if L <= FAHR or len(ziel) == 1: fertig.add(paar); A = versatz(P, q1, -1, o2); A[0] = (r['x'], r['z']); A[-1] = (b['x'], b['z']); T.append(dict(P=[(round(x, 2), round(z, 2)) for x, z in A], L=round(L, 1), mh=None, lanes=None, arten=sorted(set(art)), ohne=0, name=r['name'] or b['name'], bahn=1, e=[eines(ri, L, art), eines(paar, L, art)])); continue
+        ox, oz = math.sin(r['a']), math.cos(r['a']); T.append(dict(P=[(round(r['x'], 2), round(r['z'], 2)), (round(r['x'] - ox * 1000, 2), round(r['z'] - oz * 1000, 2))], L=1000., mh=None, lanes=None, arten=[], ohne=0, name=r['name'], bahn=1, e=[eines(ri, 1000., [])]))
+    return T
+def enden(t):
+    """beide Enden; ein einzelnes Portal bekommt ein gedachtes Gegenstück 1000 m weiter"""
+    if len(t['e']) == 2: return t['e']
+    A = t['e'][0]; return [A, dict(A, x=t['P'][-1][0], z=t['P'][-1][1], a=A['a'] + math.pi, s0=0., g=0.)]
 # ------------------------------------------------------------------ Feines Gelände
 from scipy.spatial import cKDTree
 from scipy.ndimage import distance_transform_edt
@@ -263,7 +379,7 @@ class Feld:
             if b[0] > x1 or b[1] < x0 or b[2] > z1 or b[3] < z0: continue
             m = np.where((x > b[0]) & (x < b[1]) & (z > b[2]) & (z < b[3]))[0]
             if not len(m): continue
-            A, E = t['e']; tt, q = lage(t['P'], x[m], z[m]); L = t['L']; sA, sB = [(x[m] - e['x']) * math.sin(e['a']) + (z[m] - e['z']) * math.cos(e['a']) for e in (A, E)]; drin = ((sA < A['s0']) | (tt > 25)) & ((sB < E['s0']) | (tt < L - 25)) & (tt > -9) & (tt < L + 9)
+            A, E = enden(t); tt, q = lage(t['P'], x[m], z[m]); L = t['L']; sA, sB = [(x[m] - e['x']) * math.sin(e['a']) + (z[m] - e['z']) * math.cos(e['a']) for e in (A, E)]; drin = ((sA < A['s0']) | (tt > 25)) & ((sB < E['s0']) | (tt < L - 25)) & (tt > -9) & (tt < L + 9)
             lin = L <= FAHR or t.get('tal')
             if not lin: drin &= (tt < 62) | (tt > L - 62)
             f = np.clip(tt / L, 0, 1); wi = np.maximum(A['wi'], E['wi']); y = (A['y'] * (1 - f) + E['y'] * f) if lin else np.where(tt < L / 2, A['y'] - A['g'] * tt, E['y'] - E['g'] * (L - tt)); cr = np.where(tt < L / 2, A['cr'], E['cr']); aq = np.abs(q)
@@ -276,7 +392,7 @@ def talseite(t):
     if not any(e['gal'] for e in t['e']) or t['L'] > 900: return 0
     P = t['P']; L = t['L']; S = np.arange(4, L - 3, 4.)
     if len(S) < 2: return 0
-    A = auf(P, S); y = t['e'][0]['y'] + (t['e'][1]['y'] - t['e'][0]['y']) * S / L; wi = t['e'][0]['wi']; r = {}
+    A = auf(P, S); y = enden(t)[0]['y'] + (enden(t)[1]['y'] - enden(t)[0]['y']) * S / L; wi = t['e'][0]['wi']; r = {}
     for sg in (1, -1): r[sg] = np.nanmean([(alti(A[:, 0] - A[:, 3] * sg * q, A[:, 1] + A[:, 2] * sg * q) - y < 1.2) for q in (wi + 3.5, wi + 5.5)])
     b = max(r, key=r.get); return b if r[b] > .6 else 0
 def felder_von(t, k):
@@ -289,7 +405,7 @@ def felder_von(t, k):
         se = min(se, ende); e['se'] = float(se); e['de'] = float(d[min(len(d) - 1, int(se / 2))]) if len(d) else 0.; e['frei'] = int((e['br'] is not None and se >= e['br'] - 3) or (e['zu'] and se >= ln - 6)); e['ue'] = float(min(14 * abs(e['de']) + 10, max(12, .7 * (se + 12))))
         for q in range(-21, 22, 6): X = auf(e['pts'], np.arange(0, se + 22, 6.)); add(X[:, 0] - X[:, 3] * q, X[:, 1] + X[:, 2] * q)
         ox, oz = math.sin(e['a']), math.cos(e['a']); Q, S = np.meshgrid(np.arange(-e['qL'] - 13, e['qR'] + 13.1, 4), np.arange(-18, 9, 4.)); add(e['x'] + ox * S.ravel() - oz * Q.ravel(), e['z'] + oz * S.ravel() + ox * Q.ravel())
-    L = t['L']; S = np.arange(0, L + .1, 5.) if L <= FAHR or t.get('tal') else np.concatenate([np.arange(0, 66, 5.), np.arange(L - 65, L + .1, 5.)]); X = auf(t['P'], S); r = t['e'][0]['wi'] + 17                                  # 12,5 m Übergang neben mindestens 4 m voller Deckung
+    L = t['L']; S = np.arange(0, L + .1, 5.) if L <= FAHR or t.get('tal') else np.concatenate([np.arange(0, 66, 5.)] + ([np.arange(L - 65, L + .1, 5.)] if len(t['e']) == 2 else [])); X = auf(t['P'], S); r = t['e'][0]['wi'] + 17                                  # 12,5 m Übergang neben mindestens 4 m voller Deckung
     for q in np.arange(-r, r + .1, 5): add(X[:, 0] - X[:, 3] * q, X[:, 1] + X[:, 2] * q)
     return C
 def strassen_proben(reg, F, cells):
@@ -312,7 +428,42 @@ def strassen_proben(reg, F, cells):
             for d in range(-4, 5): a = np.clip(np.arange(n) + d, 0, n - 1); g = math.exp(-(d * 2) ** 2 / 32) * ((np.arange(n) + d >= 0) & (np.arange(n) + d < n)); hg += h[a] * g; wg += g
             hg /= wg; fr = np.minimum(1, np.minimum(S, L - S) / 6); hg = hg * fr + h * (1 - fr); g = np.gradient(hg, S) if n > 1 else np.zeros(n)
             O.append(np.column_stack([X[:, 0], X[:, 1], hg, np.full(n, w / 2), X[:, 2], X[:, 3], np.clip(g, -.3, .3)])[m])
+    O += gleis_proben(F, cells, ends)
     return np.concatenate(O) if O else np.zeros((0, 7))
+def gleis_proben(F, cells, ends):
+    """offene Gleise in den feinen Feldern: eben quer zum Gleis, längs geglättet"""
+    if not os.path.exists(D + 'bahn_osm.json'): return []
+    W, N = bahnnetz(); O = []
+    if 'gr' not in _B:
+        g = collections.defaultdict(set)
+        for k, w in enumerate(W):
+            if w['t0'] or w['br'] or w['art'] == 'funicular': continue
+            for (_, x0, z0), (_, x1, z1) in zip(w['nd'], w['nd'][1:]):
+                m = max(1, int(math.hypot(x1 - x0, z1 - z0) / 40) + 1)
+                for i in range(m + 1): g[int((x0 + (x1 - x0) * i / m) // 200), int((z0 + (z1 - z0) * i / m) // 200)].add(k)
+        _B['gr'] = g
+    ks = set(); ge = {(c[0] * LATT // 200, c[1] * LATT // 200) for c in cells}
+    for a, b in ge:
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): ks |= _B['gr'].get((a + i, b + j), set())
+    tun = [(e['x'], e['z'], e) for t in F.T if t.get('bahn') for e in t['e']]
+    for k in sorted(ks):
+        w = W[k]; q = np.array([(n[1], n[2]) for n in w['nd']]); L = float(np.hypot(*np.diff(q, axis=0).T).sum())
+        if L < .5: continue
+        S = np.append(np.arange(0, L, 2.), L); X = auf(q, S); m = np.array([(int(a), int(b)) in cells for a, b in zip(np.floor(X[:, 0] / LATT), np.floor(X[:, 1] / LATT))])
+        if not m.any(): continue
+        h = F(X[:, 0], X[:, 1])
+        for i in (0, -1):
+            if not any(W[n]['t0'] for n, _ in N[w['nd'][i][0]]): continue
+            e = min(tun, key=lambda v: (v[0] - q[i][0]) ** 2 + (v[1] - q[i][1]) ** 2, default=None)
+            if e and math.hypot(e[0] - q[i][0], e[1] - q[i][1]) < 14: e = e[2]; s = S if i == 0 else L - S; v = s < max(3.5, e['s0'] + 3.5); h[v] = e['y'] + e['g'] * (s[v] - e['s0'])
+        ok = ~np.isnan(h); n = len(h)
+        if ok.sum() < 2: continue
+        h = np.interp(np.arange(n), np.where(ok)[0], h[ok]); hg = np.zeros(n); wg = np.zeros(n)
+        for d in range(-6, 7): a = np.clip(np.arange(n) + d, 0, n - 1); g = math.exp(-(d * 2) ** 2 / 60) * ((np.arange(n) + d >= 0) & (np.arange(n) + d < n)); hg += h[a] * g; wg += g
+        hg /= wg; fr = np.minimum(1, np.minimum(S, L - S) / 6); hg = hg * fr + h * (1 - fr); g = np.gradient(hg, S) if n > 1 else np.zeros(n)
+        O.append(np.column_stack([X[:, 0], X[:, 1], hg, np.full(n, 1.3), X[:, 2], X[:, 3], np.clip(g, -.3, .3)])[m])
+    return O
 def hoehe(F, SP, baum, x, z, nur_feld=False):
     """Gelände mit ebener Fahrbahn"""
     h = F(x, z)
@@ -347,7 +498,7 @@ def eine(a):
     X, Zz = [], []
     for i, j in cs: u, v = np.meshgrid(np.arange(N1) * FS, np.arange(N1) * FS); X.append((i * LATT + u).ravel()); Zz.append((j * LATT + v).ravel())
     X = np.concatenate(X); Zz = np.concatenate(Zz); XX, ZZ = X.copy(), Zz.copy(); imrect = np.zeros(len(X), bool)
-    fr = [(k, e, T[k]['e'][e]) for k in nah for e in (0, 1)]
+    fr = [(k, e, T[k]['e'][e]) for k in nah for e in range(len(T[k]['e']))]
     for k, n, e in fr:                                                                        # Knoten knapp hinter der Stirnwand zeigen das Gelände davor (die Kante baut das Spiel genau auf der Wand)
         if T[k]['tal']: continue
         ox, oz = math.sin(e['a']), math.cos(e['a']); s = (X - e['x']) * ox + (Zz - e['z']) * oz - e['s0']; q = -(X - e['x']) * oz + (Zz - e['z']) * ox; m = (q > -e['qL']) & (q < e['qR']) & (s > -3.9) & (s < 1.5); d = 1.5 - s[m]; XX[m] = X[m] + ox * d; ZZ[m] = Zz[m] + oz * d; imrect |= m
@@ -376,11 +527,12 @@ def eine(a):
     for k in ks:
         t = T[k]; bei = any(rk(e['x'], e['z']) == (ix, iz) for e in t['e']) or any(c in Z and k in Z[c] for c in cs)
         if not bei: continue
-        L = t['L']; o = dict(k=k, n=t['name'], L=round(L), g=t['tal'], mh=t['mh'], P=None, e=[])
+        L = t['L']; o = dict(k=k, b=t.get('bahn', 0), n=t['name'], L=round(L), g=t['tal'], mh=t['mh'], P=None, e=[])
         PP = t['P'] if L <= FAHR or t['tal'] else None
         if PP: q = np.array(PP); o['P'] = [round(float(v), 1) for v in q.ravel()]
         for e in t['e']:
             ox, oz = math.sin(e['a']), math.cos(e['a']); r = {a: e[a] for a in ('x', 'z', 'a', 'c', 'fl', 'w', 'wi', 'y', 'g', 's0', 'cr', 'bogen', 'qL', 'qR')}; r['hs'] = e['hs']; r['nb'] = e.get('nb', [0, 0])
+            if e.get('bahn'): r['bahn'] = e['bahn']
             if not t['tal']:
                 tief = 9.
                 S = np.array([0, -2., -4., -6.5, -tief]); nq = max(5, int(round((e['qL'] + e['qR']) / 2)) + 1); Q = np.linspace(-e['qL'], e['qR'], nq); SS, QQ = np.meshgrid(S, Q, indexing='ij'); s = np.minimum(SS.ravel(), -1.6) + e['s0']; q = QQ.ravel(); pz = hoehe(F, SP, baum, e['x'] + ox * s - oz * q, e['z'] + oz * s + ox * q, nur_feld=True)

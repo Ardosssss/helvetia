@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fels im Hochgebirge ohne Farbflecken (30.12.2026)
+
+- **Befund:** Felswände im Hochgebirge waren violett und olivgrün gefleckt und im Verhältnis zum Schnee viel zu dunkel (etwa 1:15). Im Schatten der Luftbildaufnahme ist der Farbton nur Bildrauschen, zudem bekamen fast schwarze Stellen auch auf 3000 m den Farbton von Weide und Erde. Flachere Schutt- und Felspartien waren strukturlos.
+- **Farbe** (Bodenshader in `src/a_core.js`, `hal`): An steilen Hängen und oberhalb der Baumgrenze (Übergang 2050 bis 2450 m) bekommen dunkle Stellen neutrales Gestein, Blau- und Lilastich fällt weg, dunkler Fels wird stetig angehoben. Schnee und bewachsene Hänge bleiben.
+- **Struktur:** Die Felskachel setzt oberhalb der Baumgrenze (Übergang 1950 bis 2400 m) schon ab rund 20° Neigung ein statt ab 37°, nicht auf Schnee und kaum auf Gras.
+- **Genähert:** Farbton und Helligkeit des Gesteins im Schatten sind angenommen (neutraler Kalk und Gneis), nicht nach der geologischen Karte.
+- **Geprüft:** Jungfraugebiet (3150 m), Eiger (2260 m), Urserental (2670 m), Verzascatal, Bergwald oberhalb von Grindelwald; Handy: Eiger. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Eiger 203 und 224 ms vorher, 260 und 251 ms nachher; Zug (vor der letzten Einsparung gemessen) 162 und 137 ms vorher, 154 und 142 ms nachher.
+- **Regression** (TAG alp): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,2 Bilder/s (Median 850 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,1 Bilder/s (Median 150 ms).
+
 ## Livegang 254 (30.12.2026)
 
 Stand `2ffe4f3` auf https://ardosssss.github.io/helvetia/ geprüft: Luzern (Rathausquai) und Schaffhausen (Pfrundhausgasse), Läden mit Auslage hinter dem Glas, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -223,8 +223,10 @@ function hv(i, j) { const rx = Math.floor(i / 320), rz = Math.floor(j / 320); le
   const li = i - rx * 320, lj = j - rz * 320;            // Gitterpunkt auf der Grenze: steht doppelt auch in der Region links/oben (gleicher Wert) – fehlt die eigene, deren Kopie statt des groben Landesmodells
   if (li === 0 || lj === 0) for (const [ax, az] of [[1, 0], [0, 1], [1, 1]]) { if ((ax && li) || (az && lj)) continue; const Q = regions.get(RK(rx - ax, rz - az)); if (Q && Q.hc) return Q.hc[(lj + az * 320) * NL + li + ax * 320]; }
   return natC(i * LATT, j * LATT); }
-// Gelaendehoehe exakt wie das gezeichnete Dreiecksnetz
-function H(x, z) { const fx = x / LATT, fz = z / LATT, i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, b = hv(i + 1, j), c = hv(i, j + 1); if (u + v <= 1) { const a = hv(i, j); return a + (b - a) * u + (c - a) * v; } const d = hv(i + 1, j + 1); return d + (c - d) * (1 - u) + (b - d) * (1 - v); }
+// Gelaendehoehe exakt wie das gezeichnete Dreiecksnetz; rund um Tunnelportale feine Felder mit 2,5 m (src/portale.js, feinN = Anzahl geladener Regionen damit)
+let feinN = 0;
+function H(x, z) { const fx = x / LATT, fz = z / LATT, i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j; if (feinN) { const R = regAt(x, z), n = R && R.fi ? R.fi[(j - R.iz * 320) * 320 + i - R.ix * 320] : 0; if (n) return feinH(R, n - 1, u, v, x, z); }
+  const b = hv(i + 1, j), c = hv(i, j + 1); if (u + v <= 1) { const a = hv(i, j); return a + (b - a) * u + (c - a) * v; } const d = hv(i + 1, j + 1); return d + (c - d) * (1 - u) + (b - d) * (1 - v); }
 function rawH(R, x, z) { let fx = clamp((x - R.x0) / LATT, 0, NL - 1.001), fz = clamp((z - R.z0) / LATT, 0, NL - 1.001); const i = fx | 0, j = fz | 0; fx -= i; fz -= j; const o = j * NL + i, d = R.dem; return d[o] * (1 - fx) * (1 - fz) + d[o + 1] * fx * (1 - fz) + d[o + NL] * (1 - fx) * fz + d[o + NL + 1] * fx * fz; }
 function waterLevel(x, z) { const R = regAt(x, z); if (R) return R.wm && regWater(R, x, z) ? rawH(R, x, z) : -1e9; return natSD(x, z) < 0 ? natH(x, z) : -1e9; }
 function regWater(R, x, z) { const u = (x - R.x0) * R.wsc | 0, v = (z - R.z0) * R.wsc | 0; return u >= 0 && v >= 0 && u < R.wmN && v < R.wmN && R.wm[v * R.wmN + u] === 1; }

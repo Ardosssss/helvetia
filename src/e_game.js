@@ -2,7 +2,8 @@
 let busy = false, started = false, camYaw = 0, camPitch = .28, camZoom = 1, lastCamInput = -9, camSnap = true, startT = 0, portalCool = 0;
 const state = { money: 200, time: 17.05, mission: null, lastHub: null };
 const fadeOn = txt => { const f = $('fade'); f.textContent = txt || ''; f.classList.add('on'); }, fadeOff = () => $('fade').classList.remove('on');
-function settle(e, isVeh) { if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.vx = e.vz = 0; e.kl = e.mantel = null; e.P.g.position.set(e.x, e.y, e.z); } }
+function settle(e, isVeh) { const tl = feinN && !PT.hinein && tunnelLage(e.x, e.z); if (tl && Math.abs(e.y - tl[3]) < 3) { PT.hinein = true; settle(e, isVeh); PT.hinein = false; return; }   // stand im Tunnel: dort bleiben
+  if (isVeh) { const g = ground(e.x, e.z, 1e9); e.y = e.t.heli && !e.grounded ? Math.max(e.y, g) : g; e.vy = 0; e.g.position.set(e.x, e.y, e.z); e.awake = true; } else { e.y = ground(e.x, e.z, 1e9); e.vy = 0; e.grounded = true; e.vx = e.vz = 0; e.kl = e.mantel = null; e.P.g.position.set(e.x, e.y, e.z); } }
 function onRegionReady(R) {
   if (!R.spawned) { R.spawned = true; for (const q of R.parked) if (!umgImFokus(q.x, q.z)) spawnVehicle(q.kind, q.x, q.z, q.a, q.kind === 'tractor' ? 0x2d6a4f : PAINT[q.paint], { reg: R }); }
   const inR = e => e.x >= R.x0 - 30 && e.x <= R.x0 + REG + 30 && e.z >= R.z0 - 30 && e.z <= R.z0 + REG + 30;
@@ -20,10 +21,11 @@ async function switchChar() { if (!started || busy || uiOpen()) return; const o 
 function act() { if (!started || busy || uiOpen()) return; const ch = chars[active]; if (ch.veh) exitVehicle(ch); else { const v = nearVehicle(ch); if (v) enterVehicle(ch, v); } }
 function unstick() { if (!started || busy) return; const ch = chars[active], v = ch.veh, x = v ? v.x : ch.x, z = v ? v.z : ch.z, h = nearRoad(x, z, 5, 900, true); if (h) putActive(h.x, h.z, Math.atan2(h.tx, h.tz)); else if (v) { v.vx = v.vz = 0; v.y = ground(v.x, v.z, 1e9) + 1; v.q.setFromAxisAngle(_u.set(0, 1, 0), v.a); } }
 // Tunnel: am Portal hinein, am anderen Portal wieder heraus
-function checkPortal(now) { if (now < portalCool) return; const ch = chars[active], v = ch.veh, x = v ? v.x : ch.x, z = v ? v.z : ch.z; if (v && v.t.heli) return;
-  for (const p of portalsNear(x, z, v ? 9 : 5)) { const ix = -Math.sin(p.out), iz = -Math.cos(p.out), sp = v ? v.vx * ix + v.vz * iz : (ch.amt > .5 ? Math.sin(ch.a) * ix + Math.cos(ch.a) * iz : 0) * 4; if (sp > (v ? 2 : 2.5)) { goThrough(p, v ? Math.hypot(v.vx, v.vz) : 0); return; } } }
+function checkPortal(now) { if (now < portalCool) return; const ch = chars[active], v = ch.veh, x = v ? v.x : ch.x, z = v ? v.z : ch.z, y = v ? v.y : ch.y; if (v && v.t.heli) return;
+  if (feinN) { const l = tunnelLage(x, z); if (l && y < l[3] + l[0].cr[0]) { const r = l[0]; if (r.b || l[1] < (v ? PT_WEG : 22)) return; const p = portalsNear(r.a.x, r.a.z, 1)[0]; if (p) goThrough(p, v ? Math.hypot(v.vx, v.vz) : 0); return; } }   // kurze Tunnel sind durchgehend, lange 38 m weit gebaut (src/portale.js)
+  for (const p of portalsNear(x, z, v ? 9 : 5)) { if (feinEnde(p.x, p.z)) continue; const ix = -Math.sin(p.out), iz = -Math.cos(p.out), sp = v ? v.vx * ix + v.vz * iz : (ch.amt > .5 ? Math.sin(ch.a) * ix + Math.cos(ch.a) * iz : 0) * 4; if (sp > (v ? 2 : 2.5)) { goThrough(p, v ? Math.hypot(v.vx, v.vz) : 0); return; } } }
 async function goThrough(p, speed) { busy = true; const o = p.other, len = p.len < 1000 ? p.len + ' m' : (p.len / 1000).toFixed(1).replace('.', ',') + ' km'; fadeOn((p.name || 'Tunnel') + ' · ' + len); await wait(380 + Math.min(900, p.len / 12));
-  const ox = Math.sin(o.out), oz = Math.cos(o.out), x = o.x + ox * 15, z = o.z + oz * 15; resetNPC(); putActive(x, z, o.out); await ensureRegions(x, z); putActive(x, z, o.out); const v = chars[active].veh; if (v) { v.vx = ox * speed; v.vz = oz * speed; } updTerrain(true); portalCool = performance.now() / 1000 + 2.5; fadeOff(); busy = false; }
+  const ox = Math.sin(o.out), oz = Math.cos(o.out), hin = async () => { const e = feinEnde(o.x, o.z), t = e && !e.T.voll ? -30 : 15; PT.hinein = t < 0; const q = chars[active].veh ? Math.min(1.7, (e ? e.w : 0) / 4) * (e && e.fl & 2 ? 0 : 1) : 0, x = o.x + ox * t - oz * q, z = o.z + oz * t + ox * q; putActive(x, z, o.out); PT.hinein = false; return [x, z]; }; resetNPC(); const [x, z] = await hin(); await ensureRegions(x, z); await hin(); const v = chars[active].veh; if (v) { v.vx = ox * speed; v.vz = oz * speed; } updTerrain(true); portalCool = performance.now() / 1000 + (chars[active].veh ? 6 : 14); fadeOff(); busy = false; }
 
 /* ============================================================ Kurierauftraege */
 let ring, beam;
@@ -205,7 +207,9 @@ addEventListener('keydown', e => { if (!fotoOpen) return; if (e.code === 'ArrowR
 
 function updHud() {
   const ch = chars[active], v = ch.veh, x = v ? v.x : ch.x, z = v ? v.z : ch.z, y = v ? v.y : ch.y, here = placeAt(x, z), h = nearRoad(x, z, 7, 26, false); let nm, cls = '', sub = fmtM(y) + ' m ü. M.';
-  if (h && h.rd.name) { nm = h.rd.name; cls = here ? 'city' : h.rd.cls === 0 ? 'pass' : ''; if (here) sub = here.name + ' · ' + sub; }
+  const tl = feinN && tunnelLage(x, z), tn = tl && y < tl[3] + 4 ? tl[0].T.n || 'Tunnel' : '';
+  if (tn) { nm = tn; cls = tl[0].a.c === 0 ? 'pass' : ''; sub = 'Tunnel ' + (tl[0].T.L < 1000 ? Math.round(tl[0].T.L) + ' m' : (tl[0].T.L / 1000).toFixed(1).replace('.', ',') + ' km') + ' · ' + sub; }
+  else if (h && h.rd.name) { nm = h.rd.name; cls = here ? 'city' : h.rd.cls === 0 ? 'pass' : ''; if (here) sub = here.name + ' · ' + sub; }
   else if (here) { nm = here.name; cls = 'city'; }
   else { const np = nearestPlace(x, z, true), d = Math.hypot(np.x - x, np.z - z); nm = np.name + ' ' + Math.max(1, Math.round(d / 1000)) + ' km'; }
   const obn = objektNear(x, z, 14), lmn = obn ? null : landmarkNear(x, z, 35);   // benanntes Kleinobjekt (Brunnen, Denkmal ...) ganz nah, sonst Wahrzeichen in der Nähe
@@ -241,7 +245,7 @@ function updEnv(target) {
 const camT = new THREE.Vector3(); let slowAcc = 0, slowN = 0, lastW = 0, lastH = 0, last = 0, hudT = 0, saveT = 0, strT = 0, menuAng = 0, pick = 0;
 function setShadows(on) { sun.castShadow = on; renderer.shadowMap.enabled = on; for (const b of blobs) b.visible = !on; }
 function stream(px, pz, py) {
-  updRegions(px, pz); updNatRoads(px, pz); updPortalMeshes(px, pz); pumpImages();
+  updRegions(px, pz); updNatRoads(px, pz); pumpImages();
   const lim = VIEW + Math.max(0, py - H(px, pz) - 40) * 3;
   updB3(px, pz, Math.min(lim, VIEW + 1500));
   updTrees(px, pz, lim); updBaumNah();
@@ -277,7 +281,7 @@ function frame(now) {
   }
   const v = ch.veh, px = v ? v.x : ch.x, pz = v ? v.z : ch.z, py = v ? v.y : ch.y; camX = px; camZ = pz;
   if (now - strT > .25) { strT = now; stream(px, pz, py); }
-  updTerrain(false);
+  updTerrain(false); updTunnel(px, pz);
   if (!busy) { updTraffic(dt, px, pz, run ? v : null); updZuege(dt, px, pz); updWartende(dt, px, pz); updSchiffe(dt, px, pz); updBoote(dt, px, pz); updKuehe(dt, px, pz); updFlieger(dt, px, pz); updVoegel(dt, px, pz); updWasservoegel(dt, px, pz); updMurmeltiere(dt, px, pz); updWild(dt, px, pz); updWasserfall(dt, px, pz); updFahnen(dt, px, pz); updWegweiser(dt, px, pz); updFlugzeuge(dt, px, pz); updFlugplatz(dt, px, pz); updFontaenen(dt); updSeilfahrt(dt, px, pz); updSitzende(dt, px, pz); updKinder(dt, px, pz); updBuswartende(dt, px, pz); updTerrassen(dt, px, pz); updSchwimmer(dt, px, pz); updFussball(dt, px, pz); updTennis(dt, px, pz); updStrand(dt, px, pz); updHelikopter(dt, px, pz); updAmpeln(dt); updFzLicht(px, pz); updPeds(dt, px, pz, run && v && !v.t.heli ? v : null); updHunde(); updRauch(dt, px, pz); if (run) updMission(px, pz, now); }
   waterTime.value = now % 4096;
   updClouds(dt); updLabels(px, pz, now);
@@ -287,9 +291,9 @@ function frame(now) {
   else { dist = 5.6 * camZoom; th = 1.55; if (Math.abs(camera.fov - 60) > .1) { camera.fov = lerp(camera.fov, 60, dt * 3); camera.updateProjectionMatrix(); } }
   _v.set(px, py + th, pz); if (camSnap) { camT.copy(_v); camSnap = false; } else camT.lerp(_v, Math.min(1, dt * 14));
   const cp = Math.cos(camPitch), sx = -Math.sin(camYaw) * cp, sy = Math.sin(camPitch), sz = -Math.cos(camYaw) * cp;
-  if (started) { let ok = dist; for (let i = 1; i <= 8; i++) { const t = dist * i / 8, qx = camT.x + sx * t, qz = camT.z + sz * t, qy = camT.y + sy * t; if (collide(qx, qz, .45, qy) || H(qx, qz) > qy - .3) { ok = Math.max(1.2, dist * (i - 1) / 8); break; } } dist = ok; }
-  const cx = camT.x + sx * dist, cz = camT.z + sz * dist; let cy = camT.y + sy * dist;
-  cy = Math.max(cy, Math.max(H(cx, cz), wasserSicht(cx, cz) + .08) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
+  if (started) { let ok = dist; for (let i = 1; i <= 8; i++) { const t = dist * i / 8, qx = camT.x + sx * t, qz = camT.z + sz * t, qy = camT.y + sy * t; if (collide(qx, qz, .45, qy) || kamBoden(qx, qz, qy) > qy - .3) { ok = Math.max(1.2, dist * (i - 1) / 8); break; } } dist = ok; }
+  let cx = camT.x + sx * dist, cz = camT.z + sz * dist, cy = camT.y + sy * dist; { const k = kamQuer(cx, cz, cy); if (k) { cx = k[0]; cz = k[1]; } }
+  { let kb = kamBoden(cx, cz, cy); const dk = PT.decke; if (kb > 1e8) kb = -1e9; cy = dk ? clamp(cy, kb + .5, dk - .35) : Math.max(cy, Math.max(kb, wasserSicht(cx, cz) + .08) + .5); } camera.position.set(cx, cy, cz); camera.lookAt(camT);
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
   updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
   if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } try { updAcker(px, pz, py, v); } catch (e) { AK.aus = true; console.warn('Acker', e); } }
@@ -310,7 +314,7 @@ async function boot(hot) {
   const say = async t => { $('load').textContent = t; await wait(20); };
   try {
     await say('Lade Karten der Schweiz …');
-    const [index, places, nat0, , ortsbilder, baeumeOSM, wasserZusatz, grenzBauten, grenzStrassen] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null), getJSON('baeume/index.json').catch(() => null), getJSON('wasser/index.json').catch(() => null), getJSON('grenzbauten/index.json').catch(() => null), getJSON('grenzstrassen/index.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
+    const [index, places, nat0, , ortsbilder, baeumeOSM, wasserZusatz, grenzBauten, grenzStrassen, portalIndex] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null), getJSON('baeume/index.json').catch(() => null),  getJSON('wasser/index.json').catch(() => null), getJSON('grenzbauten/index.json').catch(() => null), getJSON('grenzstrassen/index.json').catch(() => null), getJSON('portale/index.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
     const im0 = addImg(MAP0.x0, MAP0.z0, MAP0.x0 + MAP0.w, MAP0.z0 + MAP0.h, DATA + 'w/ortho.jpg', 4, 0, .5); imgReady(im0, nat0);
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
     for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16).hoch = true;   // hoch: Boden, darüber die Fokusbilder (ovlUpd)
@@ -318,7 +322,7 @@ async function boot(hot) {
     for (const [i, j] of index.fein || []) addImg(i * 6400, j * 6400, (i + 1) * 6400, (j + 1) * 6400, DATA + 'lb/f_' + i + '_' + j + '.jpg', 1, 2, .4).fein = true;   // Landschaft 1,56 m (pipeline/landbild_fein.py): gleiche Stufe wie w/l_, kleiner, also bevorzugt
     initPlaces(places, ortsbilder);
     await say('Lade Höhenmodell …'); await loadDEM(index.dem);
-    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } for (const q of baeumeOSM || []) regBO.add(RK(q[0], q[1])); for (const q of wasserZusatz || []) regWZ.add(RK(q[0], q[1])); for (const q of grenzBauten || []) regGB.add(RK(q[0], q[1])); for (const q of grenzStrassen || []) regGS.add(RK(q[0], q[1])); natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
+    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } for (const q of baeumeOSM || []) regBO.add(RK(q[0], q[1])); for (const q of wasserZusatz || []) regWZ.add(RK(q[0], q[1])); for (const q of grenzBauten || []) regGB.add(RK(q[0], q[1])); for (const q of grenzStrassen || []) regGS.add(RK(q[0], q[1])); for (const q of (portalIndex && portalIndex.regionen) || []) regPR.add(RK(q[0], q[1])); natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
     buildClouds(); buildLabels();
     const sv = (hot && hot.chars) ? hot : loadSave();
     await menschLaden(); await kuhLaden();
@@ -327,12 +331,12 @@ async function boot(hot) {
     chars.forEach((c, i) => { const p = placeAt(c.x, c.z) || nearestPlace(c.x, c.z, true); $('p' + i + 's').textContent = (sv ? 'Zuletzt bei ' : 'Start in ') + p.name; });
     const c = chars[pick]; camX = c.x; camZ = c.z;
     await say('Baue ' + (placeAt(c.x, c.z) || nearestPlace(c.x, c.z, true)).name + ' im Massstab 1:1 …'); await ensureRegions(c.x, c.z);
-    for (const q of chars) settle(q, false); updTerrain(true); pumpImages();
+    PT.hinein = true; for (const q of chars) settle(q, false); PT.hinein = false; updTerrain(true); pumpImages();
     $('load').hidden = true; $('go').disabled = false; requestAnimationFrame(frame);
     if (hot && hot.started) begin();
   } catch (err) { $('load').textContent = 'Fehler beim Aufbau: ' + err.message; console.error(err); }
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => Object.assign(snapshot(), { started })); } catch (e) {}
-window.__g = { renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
+window.__g = { PT, renderer, scene, bgScene, chars, vehicles, state, H, ground, waterLevel, traffic, peds, regions, roadSets, tnodes, IMGS, get PLACES() { return PLACES; }, get PLACE() { return PLACE; }, get PORTALS() { return PORTALS; }, get active() { return active; }, get busy() { return busy; }, get regBusy() { return regBusy; }, begin, enterVehicle, travel, goTo, spawnHere, nearRoad, collide,
   tp(x, z) { putActive(x, z, chars[active].a); }, figur: { updChar, schlagTreffer, umgPoolAt, dachHoeheAt, makeHuman, animHuman, MENSCH, get active() { return active; } }, get KL() { return KL; }, get ac() { return ac; }, ampeln: { AMPEL, zustand: ampelZustand }, BUS_HALT, ZEBRA, VORTRITT, ZUG_W, SCH, schTyp, BOOT, bootTyp, KH, KUH, GS, VG, WV, MT, WF, FA, WW, SN, FG, FP, fgGeo, WD, TU, TRS, SB, SW, FZ, FB, TNS, HM, BD, HK, SITZ, BANK, MOEB_V, objTeile, KIND, SPIEL, BW, get SPAR() { return SPAR; }, spar(v) { SPAR = !!v; }, wasserfallLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasserfall(dt, c.x, c.z); }, helikopterLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updHelikopter(dt, c.x, c.z); }, flugzeugeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlugzeuge(dt, c.x, c.z); }, wildLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWild(dt, c.x, c.z); }, terrassenLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updTerrassen(dt, c.x, c.z); }, fussballLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFussball(dt, c.x, c.z); }, tennisLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updTennis(dt, c.x, c.z); }, murmelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updMurmeltiere(dt, c.x, c.z); }, wasservoegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updWasservoegel(dt, c.x, c.z); }, voegelLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updVoegel(dt, c.x, c.z); }, fliegerLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updFlieger(dt, c.x, c.z); }, kueheLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updKuehe(dt, c.x, c.z); }, wasserSicht, schiffeLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) updSchiffe(dt, c.x, c.z); }, booteLauf(n, dt) { const c = chars[active]; for (let i = 0; i < n; i++) { updSchiffe(dt, c.x, c.z); updBoote(dt, c.x, c.z); } }, zuege: { ZUG, typ: zugTyp, neu: (x, z) => zugNeu(x, z, true), neuTram: (x, z) => zugNeu(x, z, true, true), ort: zugOrt, anschluss: zugAnschluss, steig: zugSteig, stoss: zugStossFigur, kreis: zugKreis, lauf(n, dt, auto) { const c = chars[active]; for (let i = 0; i < n; i++) { updZuege(dt, c.x, c.z); updWartende(dt, c.x, c.z); if (auto) { updTraffic(dt, c.x, c.z, null); updPeds(dt, c.x, c.z, null); updAmpeln(dt); } } } }, cam(y, p, z) { camYaw = y; camPitch = p; if (z) camZoom = z; lastCamInput = 1e9; } };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || null);

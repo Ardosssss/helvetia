@@ -1256,6 +1256,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Tunnel: echte Portale, durchfahrbare Röhren und genaues Gelände an den Einfahrten (30.12.2026)
+
+- **Befund:** Ein Tunnelportal war ein grauer Kasten mit schwarzer Fläche. Das Spielgelände (25-m-Gitter) glättet dort: Die Strasse stieg auf den letzten 40 m oft 2 bis 4 m den Hang hinauf, der Berg dahinter war zu niedrig. Jeder Tunnel wurde beim Einfahren überblendet.
+- **Gelände** (`pipeline/portale.py`, `portale/`, 355 Regionen, 4,9 MB): 48 849 Felder von 25 m rund um alle 3080 Portale mit 2,5-m-Gitter aus swissALTI3D (2 m, swisstopo). Fahrbahnen sind darin quer eben, der Übergang ins grobe Gitter läuft über 12 m, entlang der Strasse mit höchstens rund 7 % zusätzlichem Gefälle.
+- **Portale:** Die Stirnwand steht auf der gemessenen Geländekante; bei 2482 der 3080 Portale ist sie im Höhenmodell eindeutig, im Median 1,2 m neben dem Punkt der Karte. Auch die Höhe des Bergs über dem Portal und die Breite der Wand sind gemessen.
+- **Röhren** (`src/portale.js`, neu): Achse, Höchsthöhe (177 Tunnel) und Galerien aus OpenStreetMap. 1070 Tunnel bis 260 m Länge und 63 Lawinengalerien mit offener Talseite sind durchgehend befahrbar, auch der Verkehr fährt hindurch. Längere Tunnel fährt man rund 40 m hinein, erst dort blendet das Spiel zum anderen Portal über. Tageslicht fällt an den Öffnungen ein, dahinter leuchten Lampen; kurze Gebirgstunnel sind dunkel.
+- **Ausrüstung:** Tunnelsignal mit Länge, Name über dem Portal ab 250 m, Höchsthöhe, Fahrstreifensignale und Strahlventilatoren auf Autobahnen, Notausgangslichter, Geländer auf der Mauerkrone, Stützmauern an steilen Einschnitten.
+- **Genähert:** Querschnitt, Bauart (Beton, über 850 m Höhe Naturstein), Beleuchtung, Signale und Ausrüstung folgen Regeln, nicht Aufnahmen. An 598 Portalen zeigt das Höhenmodell keine Kante (meist kurze Unterführungen); dort ist die Überdeckung aufgeschüttet. Fallen beide Röhren eines Tunnels sehr nah zusammen, kann ein Stück Böschung in die Öffnung ragen.
+- **Geprüft:** Sustenpass, Gotthard, Seelisberg, Bözberg, Spier, Axenstrasse, Schöllenen, San Bernardino, Zürich Überlandstrasse, Solothurn, Herisau und weitere, dazu Fahrten durch den Sustentunnel, die Galerie bei Castasegna und in den Gotthard. 0 Seitenfehler. Bildzeit am Portal (Median, Software-Grafik), vorher und nachher: Desktop Susten 500 und 550 ms, Interlaken 750 und 783 ms, Zürich ohne Tunnel 433 und 433 ms; Handy Susten 246 und 219 ms, Interlaken 169 und 128 ms, Horw 128 und 155 ms.
+- **Regression** (TAG tunnel): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 917 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,8 Bilder/s (Median 150 ms).
+
 ## Livegang 261 (30.12.2026)
 
 Stand `a03c8f9` auf https://ardosssss.github.io/helvetia/ geprüft: A2 bei Sursee mit Mittelleitplanken, Leitpfosten und Wildzaun, Weide bei Appenzell mit Viehtritten, 0 Seitenfehler, 0 HTTP-Fehler.

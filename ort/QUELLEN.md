@@ -1255,6 +1255,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 257 (30.12.2026)
+
+Stand `817ab1a` auf https://ardosssss.github.io/helvetia/ geprüft: zwei Passanten in Luzern aus der Nähe, Haare mit Strähnen, T-Shirts und kurze Hose, ruhiger Saum beim Gehen, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Menschen aus der Nähe: Haare, Haut, Sommerkleidung (30.12.2026)
 
 - **Befund:** Der Pulloversaum der Figuren franste beim Gehen aus, weil Teile davon den Beinen folgten. Haare wirkten wie ein Helm, Kleider waren einfarbig glatt, und alle Passanten trugen im Juli lange Ärmel und lange Hosen.

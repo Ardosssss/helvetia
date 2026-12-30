@@ -73,7 +73,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     const alp = dichte < 12 && Gc < R * .98 && Gc >= R * .86 && Gc >= Bc * 1.14 && L > 60 && L < 185 && H(x, z) > 1300;   // Alpweide: trockenes, gelbbraunes Gras
     if (!alp && !(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
-    const feld = acker.length ? acker.find(q => akIn(q, x, z)) : null; if (feld && feld.k !== 4) continue;   // Acker: dort wächst die Kultur (src/acker.js)
+    const feld = acker.length ? acker.find(q => akIn(q, x, z)) : null; if (feld && feld.k !== 4 && feld.k < 10 && !(feld.k === 8 && r() < .5)) continue;   // Acker: dort wächst die Kultur (src/acker.js)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z) || fzgIn(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach

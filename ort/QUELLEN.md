@@ -1256,6 +1256,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Runde Kurven statt eckiger (30.12.2026)
+
+- **Befund:** OpenStreetMap beschreibt eine Kurve mit wenigen Punkten auf der Strassenachse. Dazwischen war die Strasse gerade, und Querschnitte standen nur alle 8 m. Haarnadelkurven und Kreisel waren sichtbar eckig.
+- **Achse** (`src/bogen.js`): Beim Laden einer Region läuft ein Bogen durch die Kartenpunkte, die genau auf der Achse bleiben. Einzelne scharfe Ecken bekommen einen Bogen innen durch, höchstens 1,8 m neben dem Punkt, ausser wo eine andere Strasse anschliesst. Zwei Stücke derselben Strasse gehen ohne Knick ineinander über. In der Region Malters sinkt die Zahl der Knicke über 10 Grad von 1307 auf 178, über 20 Grad von 286 auf 2; die grösste Abweichung von der alten Linie ist 1,42 m.
+- **Fahrbahn** (`src/c_zone.js`): In Kurven stehen die Querschnitte dichter (rund 6 Grad je Abschnitt). Gelände, Markierungen, Trottoirs und Verkehr folgen der neuen Achse.
+- **Ritzen im Belag:** Zwischen fein und grob geteilten Belagsstücken klafften bis 9 cm, sichtbar als helle Linien quer zur Fahrbahn. Beide Seiten haben jetzt dieselbe Kante.
+- **Genähert:** Der Verlauf zwischen den Kartenpunkten ist nicht gemessen.
+- **Geprüft:** fünf Haarnadelkurven, drei Kreisel (Raum Zürich, Gelfingen, Raum Olten), Autobahnkurven, zwei Kurven in Beromünster und die Cramerstrasse in Zürich. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Kreisel 550 und 517 ms; Handy Kreisel 128 und 126 ms, Malters 162 und 157 ms, Luzern 167 und 163 ms. Dreiecke in Luzern auf dem Handy 386 000 und 400 000.
+- **Regression** (TAG rundkurve): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 900 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,3 Bilder/s (Median 167 ms).
+
 ## Livegang 264 (30.12.2026)
 
 Stand `c0ad42b` auf https://ardosssss.github.io/helvetia/ geprüft: Sustenstrasse, Via alla Monda in Lugano und Bahnportale in Göschenen, 0 Seitenfehler, 0 HTTP-Fehler.

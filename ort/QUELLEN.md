@@ -1256,6 +1256,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kreisel mit Mittelinsel (30.12.2026)
+
+- **Befund:** Die Mitte der Kreisel war flacher Boden aus dem Luftbild, ohne Rand. Im Ring lagen Spurlinien, die es bei einspurigen Kreiseln nicht gibt.
+- **Erkennung** (`src/kreisel.js`): OpenStreetMap führt einen Kreisel als Ring aus Einbahnstücken. Beim Laden einer Region gilt als Kreisel, was geschlossen, rund und höchstens 20 m im Radius ist. In der ganzen Schweiz sind es rund 3500. Ohne Insel bleiben jene mit einer Strasse, einem Weg oder einem Gleis durch die Mitte; die 69 Kreisel mit Gleis stehen als Liste im Code (`pipeline/kreisel.py`).
+- **Insel:** Der Hügel ist Teil des Geländes (`src/hang.js`), Wiese und Blumen wachsen darauf, wo das Luftbild grün ist, dazu einzelne Sträucher. Aussen liegt ein Randstein von 12 cm, ab 6 m Innenradius ein gepflästerter Ring von 1,1 m.
+- **Signal:** «Kreisverkehrsplatz» (2.41.1) hängt unter «Kein Vortritt», wo die Karte dieses Signal am Kreisel führt (`src/moebel.js`).
+- **Fahrbahn** (`src/c_zone.js`): Spurlinien im Ring nur noch ab 9 m Breite.
+- **Genähert:** Höhe des Hügels (nach Radius, im Ort höchstens 55 cm, sonst 1,1 m über dem Rand), Randstein, Innenring und Bepflanzung. Kunstwerke und besondere Gestaltungen fehlen, ausser wo OpenStreetMap ein Objekt einträgt.
+- **Geprüft:** sechs Kreisel von 2 bis 13 m Innenradius (Raum Zürich, Olten, Murten, Bern, Liestal, Lausanne), 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Murten 650 und 617 ms; Handy Murten 235 und 221 ms, Bern 146 und 147 ms.
+- **Regression** (TAG kreiselinsel): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 983 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,6 Bilder/s (Median 167 ms). Ein erster Desktop-Lauf brach beim Start an der 30-s-Grenze des Tests ab; der Klick auf «Losfahren» braucht in der Software-Grafik mit der vorigen Version gleich lang (30 bis 34 s). Die Grenze liegt jetzt bei 180 s.
+
 ## Livegang 265 (30.12.2026)
 
 Stand `634c720` auf https://ardosssss.github.io/helvetia/ geprüft: Haarnadelkurve bei Malters, Kreisel im Raum Zürich und eine Kurve in Beromünster, 0 Seitenfehler, 0 HTTP-Fehler.

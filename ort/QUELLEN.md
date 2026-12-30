@@ -1256,6 +1256,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Leitplanken, Leitpfosten, Wildzäune und Wiesen in mittlerer Entfernung (30.12.2026)
+
+- **Befund:** Den Autobahnen fehlte die Mittelleitplanke, weil OpenStreetMap nur einzelne Leitplanken führt. Wiesen waren hinter dem Grasring (rund 40 m) glatt und bläulich. Zwei Fehler dazu: Dächer mit fast weissem Messwert (Schnee im Luftbild, Tunnelbau am Sustenpass) brannten zu weissen Platten aus, und Gebüsch lag ab rund 250 m als helle Platte auf dem Hang (seit Livegang 260).
+- **Strassen** (`src/autobahn.js`, neu): Mittelleitplanke zwischen gegenläufigen Autobahn- und Autostrassen-Fahrbahnen bis 14 m Abstand, Aussenplanke an Böschungen ab 28 % Gefälle (an Hauptstrassen ab 55 %), Leitpfosten alle 50 m ausserorts, Wildzaun 9 m neben der Autobahn. Nicht, wo die Karte schon eine Schranke hat, wo eine andere Strasse kreuzt oder etwas im Weg steht. Sichtbar bis 420 m (Handy 170 m). Fahrzeuge fahren nicht hindurch.
+- **Wiesen** (Bodenshader in `src/a_core.js`): bis rund 600 m Büschel, Flecken und wärmeres Grün, an steilen Weiden ab 650 m Höhe waagrechte Viehtritte.
+- **Dächer** (`dachMess` in `src/dach.js`): Messwerte ab 84 % Helligkeit gelten über 1400 m als Schnee und werden Betongrau, tiefer wird die Helligkeit gedämpft. Betonkorn auch auf Dächern mit 10 bis 15° Neigung.
+- **Zwergsträucher und Gebüsch** (`src/acker.js`): Mosaik mit Lücken, durch die Gras und Fels des Luftbilds sichtbar bleiben, weichere Alpenrosenflecken. Ab rund 250 m nur noch das Luftbild.
+- **Genähert:** Lage und Bauform aller hier ergänzten Leitplanken, Leitpfosten und Wildzäune sind nach Regel gesetzt, nicht erhoben. Auch die Viehtritte sind nach Hangneigung und Höhe gestreut.
+- **Geprüft:** A2 bei Sursee, Sustenpass, Klausengebiet, Davos, Appenzell, Beromünster. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Wiese 867 und 917 ms, Autobahn 517 und 533 ms, Zwergsträucher 750 und 867 ms; Handy Wiese 337 und 354 ms, Autobahn 231 und 235 ms, Zwergsträucher 151 und 177 ms.
+- **Regression** (TAG leitpl): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 917 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,0 Bilder/s (Median 150 ms).
+
 ## Livegang 260 (30.12.2026)
 
 Stand `5655050` auf https://ardosssss.github.io/helvetia/ geprüft: Schilf am Südufer des Neuenburgersees und eine Obstanlage im Thurgau, 0 Seitenfehler, 0 HTTP-Fehler.

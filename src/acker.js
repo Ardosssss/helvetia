@@ -34,11 +34,12 @@ function akGruen(F, l, T, h, k) { const L = clamp(l, .055, .13) * h * k, g = [.5
 const AK_GLSL = DACH_GLSL.slice(DACH_GLSL.indexOf('  float dfH('), DACH_GLSL.indexOf('  // Kieselsteine'));
 function akMat() { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); m.onBeforeCompile = sh => { sh.uniforms.akC = AK.cam; sh.uniforms.akZ = waterTime;
     sh.vertexShader = 'uniform vec2 akC; attribute vec4 aq; attribute vec2 ah; varying vec4 vQ; varying vec3 vA; varying vec3 vP;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-      { vec2 wp = (modelMatrix * vec4(position, 1.0)).xz; float d = distance(wp, akC), t = aq.w, rk = t > 8.5 ? ${AK_R.E} : t > 6.5 && t < 7.5 ? ${AK_R.S} : 1.0, nah = 1.0 - smoothstep(${(AK.R * .46).toFixed(1)} * rk, ${(AK.R * .74).toFixed(1)} * rk, d);
-        float un = t < 1.5 ? .55 : t > 9.5 ? 1.0 : t > 8.5 ? .30 : t > 7.5 ? .45 : t > 6.5 ? .42 : t > 2.5 && t < 3.5 ? 1.0 : .03, f = mix(1.0, un, nah) * (1.0 - smoothstep(${(AK.F * .78).toFixed(1)}, ${AK.F.toFixed(1)}, d));
+      { vec2 wp = (modelMatrix * vec4(position, 1.0)).xz; float d = distance(wp, akC), t = aq.w, fe = t > 7.5 && t < 9.5 ? .58 : 1.0, rk = t > 8.5 ? ${AK_R.E} : t > 6.5 && t < 7.5 ? ${AK_R.S} : 1.0, nah = 1.0 - smoothstep(${(AK.R * .46).toFixed(1)} * rk, ${(AK.R * .74).toFixed(1)} * rk, d);
+        float un = t < 1.5 ? .55 : t > 9.5 ? 1.0 : t > 8.5 ? .30 : t > 7.5 ? .45 : t > 6.5 ? .42 : t > 2.5 && t < 3.5 ? 1.0 : .03, f = mix(1.0, un, nah) * (1.0 - smoothstep(${(AK.F * .78).toFixed(1)} * fe, ${AK.F.toFixed(1)} * fe, d));
         if (t > 6.5 && t < 7.5 && aq.z < 1.5) f *= .86; transformed.y += ah.x * f + .03; if (t > 9.5 && abs(normal.y) < .95) { transformed.xz -= normalize(normal.xz + 1e-6) * (normal.y < .65 ? .45 : .22) * nah; transformed.y -= (ah.x - .6) * .24 * nah; } vQ = aq; vA = vec3(ah.y > 0.0 ? ah.x / ah.y : 1.0, nah, d); vP = transformed; }`);
     sh.fragmentShader = 'uniform float akZ; varying vec4 vQ; varying vec3 vA; varying vec3 vP;\n' + AK_GLSL + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      { vec2 q = vQ.xy; float t = vQ.w, wand = step(1.5, vQ.z), z = fract(vQ.z), fw = max(fwidth(q.x), fwidth(q.y)) + 1e-4, h = vA.x, nah = vA.y, d = vA.z; vec3 c = diffuseColor.rgb; float L = dot(c, vec3(.2126, .7152, .0722));
+      { if (vA.z > (vQ.w > 7.5 && vQ.w < 9.5 ? .58 : 1.0) * ${(AK.F * .985).toFixed(1)}) discard;   // weiter weg das Luftbild
+        vec2 q = vQ.xy; float t = vQ.w, wand = step(1.5, vQ.z), z = fract(vQ.z), fw = max(fwidth(q.x), fwidth(q.y)) + 1e-4, h = vA.x, nah = vA.y, d = vA.z; vec3 c = diffuseColor.rgb; float L = dot(c, vec3(.2126, .7152, .0722));
         #define AKA(b) (1.0 - smoothstep(.16, .55, fw / (b)))
         float n1 = dfN(q / 2.7 + z), n2 = AKA(.45) > 0.0 ? dfN(q / .42) - .5 : 0.0, n3 = AKA(.09) > 0.0 ? dfN(q / .075) - .5 : 0.0, fein = n2 * .30 * AKA(.45) + n3 * .55 * AKA(.09);
         float gn = 1.0 - smoothstep(60.0, 260.0, d);
@@ -53,17 +54,18 @@ function akMat() { const m = new THREE.MeshLambertMaterial({ vertexColors: true,
         else if (t > 6.5) { if (t < 7.5 && wand > .5 && h > .80 && h > .80 + .2 * dfN(vec2(q.x / .05, 1.0)) * (.6 + .4 * AKA(.12))) discard;   // Schilf: ausgefranster oberer Rand
           float w1 = wand > .5 ? (dfN(vec2(q.x, vP.y * (t < 7.5 ? .2 : 1.0)) / (t < 7.5 ? .06 : .24)) - .5) * AKA(t < 7.5 ? .08 : .3) + (t < 7.5 ? .4 * (dfN(vec2(q.x / .31, vP.y * .3)) - .5) : 0.0) : 0.0, gr = 1.0 - smoothstep(150.0, ${(AK.F * .75).toFixed(0)}.0, d);
           if (t < 7.5) { float M = clamp(L, .11, .17); c = mix(c, M * mix(vec3(.78, 1.16, .34), vec3(1.18, .99, .52), smoothstep(.35, .85, .55 * n1 + .45 * dfN(q / .8 + 5.0)) * .5), .85 * gr); c *= 1.0 + fein * 1.2 + .22 * (n1 - .5) + 1.1 * w1; c *= mix(1.0, .42, nah); }   // Schilf: im Sommer grün, dazwischen alte beige Halme und Rispen
-          else if (t < 8.5) { float bl = smoothstep(.56, .70, dfN(q / 7.0 + 40.0)) * smoothstep(.45, .62, dfN(q / 1.3 + 9.0)), pk = AKA(.12) > 0.0 ? smoothstep(.12, .3, dfN(q / .11 + 2.0) - .5) : 0.0; c = mix(c, clamp(L, .035, .09) * vec3(.72, 1.18, .42), .6 * gr); c *= 1.0 + n2 * .7 * AKA(.45) + n3 * .8 * AKA(.09) + .4 * (n1 - .5);
-            c = mix(c, vec3(.36, .085, .16), bl * mix(.30, pk * .85, AKA(.12)) * gr * (1.0 - .6 * nah)); }   // Zwergsträucher; Alpenrosen blühen Anfang Juli in Gruppen
-          else { float n5 = dfN(q / 1.15 + z * 7.0) - .5; c = mix(c, clamp(L, .075, .12) * vec3(.62, 1.24, .30), .7 * gr); c *= 1.0 + 1.0 * n5 * AKA(1.2) + n2 * .7 * AKA(.45) + n3 * .5 * AKA(.09) + 1.0 * w1; c *= mix(1.0, .85, nah); }   // Grünerlen: Kuppen und Lücken
-          if (wand > .5) c *= mix(.35, 1.0, h); }
+          else if (t < 8.5) { float ms = dfN(q / 2.3 + 11.0) * .6 + dfN(q / .62) * .4; if (ms > .60) discard;   // Mosaik: dazwischen Gras, Fels und Erde des Luftbilds
+            float bl = smoothstep(.52, .74, dfN(q / 7.0 + 40.0)) * smoothstep(.36, .66, dfN(q / 1.3 + 9.0)), pk = AKA(.12) > 0.0 ? smoothstep(.12, .3, dfN(q / .11 + 2.0) - .5) : 0.0; c = mix(c, clamp(L, .035, .09) * vec3(.72, 1.18, .42), .6 * gr); c *= 1.0 + n2 * .7 * AKA(.45) + n3 * .8 * AKA(.09) + .4 * (n1 - .5);
+            c = mix(c, vec3(.36, .085, .16), bl * mix(.13, pk * .8, AKA(.12)) * gr * (1.0 - .6 * nah)); }   // Zwergsträucher; Alpenrosen blühen Anfang Juli in Gruppen
+          else { float n5 = dfN(q / 1.15 + z * 7.0) - .5, n6 = dfN(q / 4.3 + 3.0) - .5, ge = 1.0 - smoothstep(60.0, ${(AK.F * .5).toFixed(0)}.0, d); c = mix(c, clamp(L, .055, .12) * vec3(.66, 1.22, .34), .25 + .5 * ge); c *= (1.0 + .55 * n6) * (1.0 + 1.0 * n5 * AKA(1.2) + n2 * .7 * AKA(.45) + n3 * .5 * AKA(.09) + 1.0 * w1); c *= mix(1.0, .85, nah); }   // Grünerlen: Kuppen und Lücken
+          if (wand > .5) c *= mix(1.0, mix(.35, 1.0, h), 1.0 - smoothstep(.5, .85, d / (${AK.F.toFixed(1)} * (t > 7.5 ? .58 : 1.0)))); }
         else if (t < 2.5 || t > 4.5) { float ab = t < 2.5 || t > 5.5 ? .75 : .5, u = abs(fract(q.x / ab) - .5) * 2.0, a = AKA(ab) * (1.0 - wand), br = t < 2.5 ? .30 : .22;   // Reihen: Blattmitte hell, dazwischen Schatten oder Boden
           c = mix(c, L * vec3(.60, 1.30, .28), .5 * gn); vec3 bod = vec3(.17, .125, .085) * (.8 + .4 * n1), bl = c * (t < 2.5 ? 1.0 : 1.08); float lu = smoothstep(br, br + .45, 1.0 - u + n2 * .5 * AKA(.45)); vec3 zw = t < 2.5 ? bl * .42 : mix(bl * .45, bod, .55);
           c = mix(bl, mix(zw, bl * 1.22, lu), a) * (1.0 + fein * 1.3 + .14 * (n1 - .5)); c = mix(c, bod * (1.0 + fein) * .8, nah); if (wand > .5) { vec2 wq = vec2(q.x, vP.y) / vec2(.15, .22); float w1 = (dfN(wq) - .5) * AKA(.18), w2 = (dfN(wq * vec2(.28, .5) + 9.0) - .5) * AKA(.6); c *= mix(.34, 1.08, h) * (1.0 + .9 * w1 + .5 * w2); } }
         else {   // offener Boden: Krümel, flache Dämme
           float u = fract(q.x / .75) - .5, a = AKA(.4); c = mix(c, c * vec3(1.02, .97, .90) * .92, gn); float n4 = AKA(.034) > 0.0 ? (dfN(q / .028 + 3.0) - .5) * AKA(.034) : 0.0, kr = smoothstep(.12, .42, n3) * AKA(.09); c *= 1.0 + .20 * cos(6.283 * u) * a + n2 * .16 * AKA(.45) + n3 * .75 * AKA(.09) + n4 * .7 + .16 * (n1 - .5) - .35 * kr; }
         diffuseColor.rgb = max(c, vec3(0.0)); }`); };
-  m.customProgramCacheKey = () => 'acker2'; return m; }
+  m.customProgramCacheKey = () => 'acker3'; return m; }
 // Hagelnetz über einer Obstanlage: grau, durchscheinend, Streifen im Abstand der Reihen
 function akNetz() { const m = new THREE.MeshLambertMaterial({ color: 0xaeb4b6, side: THREE.DoubleSide, transparent: true, opacity: .55, depthWrite: false }); m.onBeforeCompile = sh => { sh.uniforms.akC = AK.cam;
     sh.vertexShader = 'uniform vec2 akC; attribute vec4 aq; attribute vec2 ah; varying vec4 vQ;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>

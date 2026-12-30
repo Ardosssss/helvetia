@@ -70,8 +70,8 @@ function dachE(nx, nz) { const h = Math.hypot(nx, nz); return h < .05 ? [1, 0, 0
 
 function dachFlach(mat) { mat.onBeforeCompile = sh => {
   sh.vertexShader = 'varying vec3 dL; varying float dN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ndL = transformed; dN = normalize(objectNormal).y;');   // Lage in der Region: genau genug für 5-cm-Körner
-  sh.fragmentShader = 'varying vec3 dL; varying float dN;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (dN > .985) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, 1.0);\nif (abs(dN) > .5 && dot((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, vViewPosition) < 0.0) diffuseColor.rgb = dachUnten(vec3(0.0, 1.0, 0.0), dL, 1.0 - smoothstep(20.0, 60.0, length(vViewPosition)));'); };
-  mat.customProgramCacheKey = () => 'dachFlach2'; return mat; }
+  sh.fragmentShader = 'varying vec3 dL; varying float dN;\n' + DACH_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (dN > .965) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, 1.0);\nif (abs(dN) > .5 && dot((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, vViewPosition) < 0.0) diffuseColor.rgb = dachUnten(vec3(0.0, 1.0, 0.0), dL, 1.0 - smoothstep(20.0, 60.0, length(vViewPosition)));'); };
+  mat.customProgramCacheKey = () => 'dachFlach3'; return mat; }
 // Blechrand über der Wand von A nach B (Oberkanten ya und yb) in die Dachgeometrie o
 function dachRand(o, ax, az, ya, qx, qz, yb, col) { let dx = qx - ax, dz = qz - az; const l = Math.hypot(dx, dz); if (l < .4) return; dx /= l; dz /= l;
   const ox = -dz, oz = dx, e = .03, w = -.26, t = .1, u = -.16, A = [ax - dx * e, az - dz * e], B = [qx + dx * e, qz + dz * e], P = (q, s) => [q[0] + ox * s, q[1] + oz * s], a = P(A, e), b = P(B, e), a1 = P(A, w), b1 = P(B, w);
@@ -87,6 +87,8 @@ const DACH_BLECH = ['#9ba0a3', '#83888b', '#5f6468', '#b3b6b6', '#6f7376'];
    Sie werden abgezogen (dunkel eine halbe, hell ein Fünftel Stufe), die Helligkeit bleibt. In fünf Städten (Zürich, Bern, Basel, Luzern, Lausanne) ist das Mittel der Flachdächer fast neutral. */
 const _dfb = [0, 0, 0];
 function dachFarbe(bc) { const a = (bc >> 8 & 15) / 15, b = (bc >> 4 & 15) / 15, c = (bc & 15) / 15, m = (a + b + c) / 3, k = (.5 - .3 * clamp((m - .3) / .35, 0, 1)) / 15, f = v => { const d = v - m; return m + Math.sign(d) * Math.max(0, Math.abs(d) - k); }; _dfb[0] = f(a); _dfb[1] = f(b); _dfb[2] = f(c); if (_dfb[0] > _dfb[1]) _dfb[2] = Math.min(_dfb[2], _dfb[1] - .3 * (_dfb[0] - _dfb[1])); else _dfb[1] = Math.max(_dfb[1], (_dfb[0] + _dfb[2]) / 2 - .004); return _dfb; }   // Lila gibt es auf Dächern nicht (Himmelslicht der Aufnahme): bei Rottönen weniger Blau, sonst mehr Grün
+// Fast weisse Messwerte: in den Bergen (über 1400 m) lag bei der Aufnahme meist Schnee, dort Betongrau; tiefer hell gedämpft (heller Kies, Folie), sonst brennt das Dach zur weissen Fläche aus
+function dachMess(bc, y) { const q = dachFarbe(bc), m = (q[0] + q[1] + q[2]) / 3; if (m > .78) { const k = (y > 1400 && m > .84 ? .50 : .78 + (m - .78) * .2) / m; q[0] *= k; q[1] *= k; q[2] *= k; } return q; }
 /* Sonnenstand der Befliegung je Luftbild (ort/dachsonne.json, pipeline/dachsonne.py): Azimut, Höhe, Himmelslicht je Farbkanal. Ohne Eintrag bleibt das Dach wie im Bild. */
 let DSONNE = null;
 function dachSonne(im) { const U = im.roofMat && im.roofMat.userData.sonne, d = DSONNE && DSONNE[im.bn || Math.round(im.x0 / 800) + '_' + Math.round(im.z0 / 800)]; if (!U || !d || !im.bn && !im.hoch) return;

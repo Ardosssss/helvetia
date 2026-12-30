@@ -200,7 +200,7 @@ h1 small{color:#f9d9ce;font-size:clamp(10px,1.45vw,15px);letter-spacing:.26em}
     <button id="go" type="button" disabled>Losfahren</button>
     <p id="load">Die Schweiz wird aufgebaut …</p>
     <p id="how">Die ganze Schweiz im Massstab 1:1 mit echtem Gelände. 27 Städte und der ganze Kanton Luzern mit jedem Gebäude und jeder Strasse. Fahrzeuge holst du jederzeit aus der Garage.</p>
-    <p class="credit">Karten: © OpenStreetMap-Mitwirkende · Luftbilder: © swisstopo; Rheinfelden (Baden): Datenquelle LGL, www.lgl-bw.de, dl-de/by-2-0, verändert (zugeschnitten, Farben angeglichen) · Höhen: © swisstopo, Mapzen Terrain Tiles · Gebäudedaten: © BFS (GWR) · Fotos: Wikimedia Commons, Autor und Lizenz in der Fotoansicht</p>
+    <p class="credit">Karten: © OpenStreetMap-Mitwirkende · Luftbilder: © swisstopo; Rheinfelden (Baden): Datenquelle LGL, www.lgl-bw.de, dl-de/by-2-0, verändert (zugeschnitten, Farben angeglichen) · Höhen: © swisstopo, Mapzen Terrain Tiles · Gebäudedaten: © BFS (GWR) · Ackerflächen: © BAFU/WSL (Lebensraumkarte der Schweiz) · Fotos: Wikimedia Commons, Autor und Lizenz in der Fotoansicht</p>
   </div></div>
 
   <div id="mapov" class="ov" hidden>
@@ -6686,7 +6686,7 @@ function wiInit() {
 #endif
 #include <alphatest_fragment>`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifndef FLAT_SHADED\nnormal = normalize( vNormal );\n#endif'); }; return m; };   // Rückseiten wie Vorderseiten beleuchten (sonst schwarze Halme)
-  const mat = (map, at) => wind(new THREE.MeshLambertMaterial({ map, alphaTest: at, side: THREE.DoubleSide }));
+  WI.wind = wind; const mat = (map, at) => wind(new THREE.MeshLambertMaterial({ map, alphaTest: at, side: THREE.DoubleSide }));
   const mk = (geo, m, n) => { const ms = new THREE.InstancedMesh(geo, m, n); ms.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ms.setColorAt(0, new THREE.Color(1, 1, 1)); ms.count = 0; ms.frustumCulled = false; ms.castShadow = false; ms.receiveShadow = true; scene.add(ms); return ms; };
   WI.gras = mk(horst(12, coarse ? .36 : .34), mat(halme, .4), coarse ? 7000 : 18000); WI.blumen = mk(busch(2, .3, 1), mat(blueten, .5), coarse ? 1200 : 3500);
 }
@@ -6708,12 +6708,13 @@ function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), 
   return lerp(lerp(f(x, z), f(x + 1, z), u), lerp(f(x, z + 1), f(x + 1, z + 1), u), v); }
 function wiZelle(ci, cj) {                            // Büschel und Blumen einer 8-m-Zelle, fest an die Welt gebunden (kein Flimmern beim Gehen)
   const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2),
-    dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
+    dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), acker = akFelder(ci * C, cj * C, ci * C + C, cj * C + C) || [], kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
     flaechen = wiFlaechen(ci * C, cj * C, C), ort = PLACES.some(p => Math.hypot(ci * C - p.x, cj * C - p.z) < p.r + 250);   // im Ort hat jede Strasse cls 1–4 ein Trottoir
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     const alp = dichte < 12 && Gc < R * .98 && Gc >= R * .86 && Gc >= Bc * 1.14 && L > 60 && L < 185 && H(x, z) > 1300;   // Alpweide: trockenes, gelbbraunes Gras
     if (!alp && !(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
+    const feld = acker.length ? acker.find(q => akIn(q, x, z)) : null; if (feld && feld.k !== 4) continue;   // Acker: dort wächst die Kultur (src/acker.js)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z) || fzgIn(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
@@ -6724,7 +6725,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (alp && r() > .75) continue; const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (alp ? .6 : 1) * (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = (1 + r() * .5) * (steil > .7 ? .75 : 1), k = .9 + r() * .25;
     const F = wiBoden(R, Gc, Bc, dichte, f[4]); F[2] = Math.min(F[2], F[1] * .72); if (!alp) F[0] = Math.min(F[0], F[1] * .95); const lu = .2126 * F[0] + .7152 * F[1] + .0722 * F[2], sat = (c, h) => Math.max(0, lu + (c - lu) * 1.12) * k * h;   // Halme sind nie bläulich (im Schatten aufgenommener Rasen); etwas satter als das (dunstige) Luftbild
     G.push(x, y - .02, z, r() * TAU, sx, hh, sat(F[0], WI.hell[0]), sat(F[1], WI.hell[1]), sat(F[2], WI.hell[2]), gx, gz);
-    if (hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
+    if (!feld && hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, wiLin(c[0]), wiLin(c[1]), wiLin(c[2]), gx, gz); } }
   return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2), dv: DACHB.ver || 0 }; }
 function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); return !R ? 'keine' : R.state; }   // 'ready' = Höhen, Strassen, Bäume geladen
@@ -6769,7 +6770,132 @@ function updWiese(px, pz, py, fz) {
     const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter
 }
-function wiesenNeu() { WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern
+function wiesenNeu() { ackerNeu(); WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern
+/* ============================================================ Äcker: Getreide, Mais, Zuckerrüben, Kartoffeln und offener Boden mit junger Kultur, ganze Schweiz.
+   Lage und Umriss der Felder: Lebensraumkarte der Schweiz (BAFU/WSL), nach der Farbe des Luftbilds in Felder geteilt (pipeline/acker.py, acker/<i>_<j>.akr). Die Kultur ist aus der Farbe abgeleitet und genähert.
+   Ein Feld besteht aus der Bestandesfläche (Oberkante der Kultur, mit Seitenwänden am Feldrand, bis AK.F Meter) und aus einzelnen Pflanzen rund um die Kamera; dort sinkt die Fläche ab. Jahreszeit im Spiel: Anfang Juli. */
+const AK = { K: new Map(), idx: null, R: coarse ? 22 : 36, F: coarse ? 190 : 430, CH: 128, G: 8, ch: new Map(), zellen: new Map(), cx: 1e9, cz: 1e9, ms: null, aus: false, mat: null, cam: { value: new THREE.Vector2(1e9, 1e9) } };
+//          Getreide, Mais, offener Boden, (Kunstwiese), Rüben, Kartoffeln: Höhe, Reihenabstand, Länge eines Reihenstücks
+const AK_H = [0, .86, 1.45, .05, 0, .42, .5], AK_S = [0, .72, .75, .75, 0, .5, .75], AK_L = [0, .72, 1.5, .75, 0, 1.2, 1.4], AK_T = 21;   // AK_T: Fahrgassen alle 21 m (Vielfaches aller Reihenabstände)
+if (typeof fetch === 'function') fetch('acker/index.json').then(r => r.ok ? r.json() : null).then(d => { if (d) AK.idx = new Set(d.map(q => q[0] + '_' + q[1])); }).catch(() => {});
+async function akLaden(k) { const Z = { st: 'laden', F: [], g: new Map() }; AK.K.set(k, Z); const [i, j] = k.split('_').map(Number), X = i * 6400, Y = j * 6400;
+  try { const r = await fetch('acker/' + k + '.akr'); if (!r.ok) throw new Error(r.status); const b = await inflate(await r.arrayBuffer()), V = new DataView(b); let o = 6;
+    for (let n = V.getUint16(4, true); n > 0; n--) { const f = { k: V.getUint8(o), w: V.getUint8(o + 1) / 256 * Math.PI, z: V.getUint8(o + 2), r: [], x0: 1e9, z0: 1e9, x1: -1e9, z1: -1e9 }, m = V.getUint8(o + 3); o += 4;
+      for (let q = 0; q < m; q++) { const c = V.getUint16(o, true), P = new Float64Array(c * 2); o += 2; for (let a = 0; a < c; a++, o += 4) { const x = P[a * 2] = X + V.getInt16(o, true) / 4, z = P[a * 2 + 1] = Y + V.getInt16(o + 2, true) / 4; if (!q) { f.x0 = Math.min(f.x0, x); f.x1 = Math.max(f.x1, x); f.z0 = Math.min(f.z0, z); f.z1 = Math.max(f.z1, z); } } f.r.push(P); }
+      Z.F.push(f); for (let a = Math.floor(f.x0 / 100); a <= Math.floor(f.x1 / 100); a++) for (let c = Math.floor(f.z0 / 100); c <= Math.floor(f.z1 / 100); c++) { const q = a + ',' + c; let L = Z.g.get(q); if (!L) Z.g.set(q, L = []); L.push(f); } }
+    Z.st = 'da'; } catch (e) { Z.st = 'fehlt'; }
+  for (const M of [WI, AK]) { for (const q of M.zellen.keys()) { const [a, c] = q.split(',').map(Number); if (a * WI.C + WI.C > X && a * WI.C < X + 6400 && c * WI.C + WI.C > Y && c * WI.C < Y + 6400) M.zellen.delete(q); } M.cx = 1e9; }   // schon gewachsenes Gras in dieser Kachel neu prüfen
+  if (AK.K.size > 14) for (const q of AK.K.keys()) { const [a, c] = q.split('_').map(Number); if (Math.hypot(a * 6400 + 3200 - camX, c * 6400 + 3200 - camZ) > 16000) AK.K.delete(q); } }
+// Felder, die das Rechteck berühren (null: Daten laden noch)
+function akFelder(x0, z0, x1, z1) { if (!AK.idx) return []; const S = new Set(); for (let i = Math.floor(x0 / 6400); i <= Math.floor(x1 / 6400); i++) for (let j = Math.floor(z0 / 6400); j <= Math.floor(z1 / 6400); j++) { const k = i + '_' + j; if (!AK.idx.has(k)) continue; const Z = AK.K.get(k); if (!Z) { akLaden(k); return null; } if (Z.st === 'laden') return null;
+    for (let a = Math.floor(x0 / 100); a <= Math.floor(x1 / 100); a++) for (let c = Math.floor(z0 / 100); c <= Math.floor(z1 / 100); c++) for (const f of Z.g.get(a + ',' + c) || []) if (f.x0 < x1 && f.x1 > x0 && f.z0 < z1 && f.z1 > z0) S.add(f); }
+  return [...S]; }
+function akIn(f, x, z) { if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) return false; let c = false; for (const P of f.r) for (let i = 0, n = P.length, j = n - 2; i < n; j = i, i += 2) if (P[i + 1] > z !== P[j + 1] > z && x < (P[j] - P[i]) * (z - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) c = !c; return c; }
+// Steht hier eine Kultur? (Kunstwiese zählt nicht; solange die Daten laden: ja, damit kein Tier im Mais landet)
+function aufAcker(x, z) { const L = akFelder(x, z, x + .01, z + .01); return !L || L.some(f => f.k !== 4 && akIn(f, x, z)); }
+const akHoehe = f => AK_H[f.k] * (f.k === 1 ? (f.z < 80 ? .82 : 1) * (.94 + f.z % 16 / 130) : f.k === 2 ? .72 + f.z / 256 * .55 : f.k === 3 ? 1 : .85 + f.z % 32 / 100);
+/* Farbe an einer Stelle: Boden, wie ihn das Luftbild zeigt (wiBoden), Getreide in der Nähe goldener; liefert [Bestand, Bodenfarbe zwischen den Reihen] */
+function akFarbe(f, x, z, im) { const q = wiFarbe(x, z, im); let c = q ? wiBoden(q[0], q[1], q[2], 0, true) : f.k === 1 ? [.42, .37, .26] : f.k === 3 ? [.24, .19, .14] : [.07, .11, .045]; if (f.k === 3 || !q) return c;
+  if (!f.m) { const M = [0, 0, 0]; let n = 0; for (let k = 0; k < 60 && n < 16; k++) { const a = lerp(f.x0, f.x1, h2(k, f.z)), b = lerp(f.z0, f.z1, h2(f.z, k + 7)); if (Math.hypot(a - x, b - z) > 250 || !akIn(f, a, b)) continue; const p = wiFarbe(a, b, im); if (!p) continue; const e = wiBoden(p[0], p[1], p[2], 0, true); n++; for (let i = 0; i < 3; i++) M[i] += e[i]; } if (n < 5) return c; f.m = M.map(v => v / n); }
+  return c.map((v, i) => lerp(v, f.m[i], .6)); }   // 60 % Mittel des Felds: eingebrannte Schatten und Flecken bleiben schwach
+
+// Farbe der Blattpflanzen: halb Farbton des Luftbilds, halb Blattgrün; T: mittlere Farbe der Textur (linear), h: Helligkeit gegen den Boden im Bild
+function akGruen(F, l, T, h, k) { const L = clamp(l, .055, .13) * h * k, g = [.56, 1.21, .24]; return F.map((c, i) => L * lerp(g[i], clamp(c / Math.max(l, .01), .2, 1.4), .45) / T[i]); }
+
+/* ---------- Bestandesfläche */
+const AK_GLSL = DACH_GLSL.slice(DACH_GLSL.indexOf('  float dfH('), DACH_GLSL.indexOf('  // Kieselsteine'));
+function akMat() { const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); m.onBeforeCompile = sh => { sh.uniforms.akC = AK.cam; sh.uniforms.akZ = waterTime;
+    sh.vertexShader = 'uniform vec2 akC; attribute vec4 aq; attribute vec2 ah; varying vec4 vQ; varying vec3 vA; varying vec3 vP;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      { vec2 wp = (modelMatrix * vec4(position, 1.0)).xz; float d = distance(wp, akC), t = aq.w, nah = 1.0 - smoothstep(${(AK.R * .46).toFixed(1)}, ${(AK.R * .74).toFixed(1)}, d);
+        float un = t < 1.5 ? .55 : t > 2.5 && t < 3.5 ? 1.0 : .03, f = mix(1.0, un, nah) * (1.0 - smoothstep(${(AK.F * .78).toFixed(1)}, ${AK.F.toFixed(1)}, d));
+        transformed.y += ah.x * f + .03; vQ = aq; vA = vec3(ah.y > 0.0 ? ah.x / ah.y : 1.0, nah, d); vP = transformed; }`);
+    sh.fragmentShader = 'uniform float akZ; varying vec4 vQ; varying vec3 vA; varying vec3 vP;\n' + AK_GLSL + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      { vec2 q = vQ.xy; float t = vQ.w, wand = step(1.5, vQ.z), z = vQ.z - 2.0 * wand, fw = max(fwidth(q.x), fwidth(q.y)) + 1e-4, h = vA.x, nah = vA.y, d = vA.z; vec3 c = diffuseColor.rgb; float L = dot(c, vec3(.2126, .7152, .0722));
+        #define AKA(b) (1.0 - smoothstep(.16, .55, fw / (b)))
+        float n1 = dfN(q / 2.7 + z), n2 = AKA(.45) > 0.0 ? dfN(q / .42) - .5 : 0.0, n3 = AKA(.09) > 0.0 ? dfN(q / .075) - .5 : 0.0, fein = n2 * .30 * AKA(.45) + n3 * .55 * AKA(.09);
+        float gn = 1.0 - smoothstep(60.0, 260.0, d);
+        if (t < 1.5) {   // Getreide: reif goldbraun (nah stärker als im dunstigen Luftbild), Ährenkorn, Fahrgassen, Böen
+          vec3 gold = max(L, .25) * (z < .32 ? vec3(1.22, .98, .58) : vec3(1.26, .96, .50)); float gelb = smoothstep(-.02, .06, (c.r - c.g) / max(L, .01) + .06); c = mix(c, gold, .75 * gn * gelb);
+          float r = abs(fract(q.x / ${AK_T}.0) * ${AK_T}.0 - ${(AK_T / 2).toFixed(1)}), sp = (1.0 - smoothstep(.20, .20 + max(fw, .06), abs(r - .9))) * (1.0 - smoothstep(.3, 1.6, fw)); c *= 1.0 - .42 * sp;
+          c *= 1.0 + fein + .12 * (n1 - .5) + .10 * (dfN(q / 9.0 + vec2(akZ * .35, akZ * .12)) - .5) * gn; c = mix(c, gold * .60, nah * gelb); c *= mix(1.0, .62, nah * (1.0 - gelb)); if (wand > .5) { float s = AKA(.03) > 0.0 ? dfN(vec2(q.x + q.y * .7, q.y - q.x * .7) / .022) - .5 : 0.0; c *= mix(.42, 1.0, h) * (1.0 + .7 * s * AKA(.03)); } }
+        else if (t < 2.5 || t > 4.5) { float ab = t < 2.5 || t > 5.5 ? .75 : .5, u = abs(fract(q.x / ab) - .5) * 2.0, a = AKA(ab) * (1.0 - wand), br = t < 2.5 ? .30 : .22;   // Reihen: Blattmitte hell, dazwischen Schatten oder Boden
+          c = mix(c, L * vec3(.60, 1.30, .28), .5 * gn); vec3 bod = vec3(.17, .125, .085) * (.8 + .4 * n1), bl = c * (t < 2.5 ? 1.0 : 1.08); float lu = smoothstep(br, br + .45, 1.0 - u + n2 * .5 * AKA(.45)); vec3 zw = t < 2.5 ? bl * .42 : mix(bl * .45, bod, .55);
+          c = mix(bl, mix(zw, bl * 1.22, lu), a) * (1.0 + fein * 1.3 + .14 * (n1 - .5)); c = mix(c, bod * (1.0 + fein) * .8, nah); if (wand > .5) { vec2 wq = vec2(q.x * .8 + q.y, vP.y) / vec2(.15, .22); float w1 = (dfN(wq) - .5) * AKA(.18), w2 = (dfN(wq * vec2(.28, .5) + 9.0) - .5) * AKA(.6); c *= mix(.34, 1.08, h) * (1.0 + .9 * w1 + .5 * w2); } }
+        else {   // offener Boden: Krümel, flache Dämme
+          float u = fract(q.x / .75) - .5, a = AKA(.4); c = mix(c, c * vec3(1.02, .97, .90) * .92, gn); float n4 = AKA(.034) > 0.0 ? (dfN(q / .028 + 3.0) - .5) * AKA(.034) : 0.0, kr = smoothstep(.12, .42, n3) * AKA(.09); c *= 1.0 + .20 * cos(6.283 * u) * a + n2 * .16 * AKA(.45) + n3 * .75 * AKA(.09) + n4 * .7 + .16 * (n1 - .5) - .35 * kr; }
+        diffuseColor.rgb = max(c, vec3(0.0)); }`); };
+  m.customProgramCacheKey = () => 'acker1'; return m; }
+// Vieleck (Punktliste) an einer achsparallelen Geraden abschneiden: v < g (s = 1) oder v > g (s = -1), a: 0 x, 1 z
+function akSchnitt(P, a, g, s) { const O = [], n = P.length; for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], dp = (g - p[a]) * s, dq = (g - q[a]) * s; if (dp >= 0) O.push(p); if (dp >= 0 !== dq >= 0) { const t = dp / (dp - dq); O.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } } return O; }
+function akChunk(ci, cj) { const CH = AK.CH, G = AK.G, X = ci * CH, Z = cj * CH, fs = akFelder(X, Z, X + CH, Z + CH); if (!fs) return null; const C = { m: null, bild: true }; if (!fs.length) return C; const mx = X + CH / 2, mz = Z + CH / 2, im = imgAt(mx, mz); if (!im) C.bild = false;
+  const pos = [], nor = [], col = [], aq = [], ah = [], idx = []; const hc = new Map(), Hh = (x, z) => { const k = Math.round(x * 20) * 65536 + Math.round((z - Z) * 20); let h = hc.get(k); if (h === undefined) hc.set(k, h = H(x, z)); return h; };
+  for (const f of fs) { if (f.k === 4) continue; const hh = akHoehe(f), cw = Math.cos(f.w), sw = Math.sin(f.w), qu = Math.round((-mx * sw + mz * cw) / AK_T) * AK_T, qv = Math.round((mx * cw + mz * sw) / AK_T) * AK_T;
+    const punkt = (x, z, o, nx, ny, nz, w = 0) => { const y = Hh(x, z), c = akFarbe(f, x, z, im); pos.push(x - X, y, z - Z); nor.push(nx * 127, ny * 127, nz * 127); col.push(Math.min(255, c[0] * 255), Math.min(255, c[1] * 255), Math.min(255, c[2] * 255)); aq.push(-x * sw + z * cw - qu, x * cw + z * sw - qv, f.z / 256 + w, f.k); ah.push(o ? hh : 0, hh); return pos.length / 3 - 1; };
+    const oben = (x, z) => { const gx = (Hh(x + 2, z) - Hh(x - 2, z)) / 4, gz = (Hh(x, z + 2) - Hh(x, z - 2)) / 4, l = 1 / Math.hypot(gx, 1, gz); return punkt(x, z, 1, -gx * l, l, -gz * l); };
+    const RI = f.r.map(P => { const O = []; for (let i = 0; i < P.length; i += 2) O.push([P[i], P[i + 1]]); return O; }), ganz = new Map();
+    for (let a = Math.max(0, Math.floor((f.x0 - X) / G)); a < Math.min(CH / G, Math.ceil((f.x1 - X) / G)); a++) { const xa = X + a * G, S0 = RI.map(P => akSchnitt(akSchnitt(P, 0, xa, -1), 0, xa + G, 1)); if (S0[0].length < 3) continue;
+      for (let b = Math.max(0, Math.floor((f.z0 - Z) / G)); b < Math.min(CH / G, Math.ceil((f.z1 - Z) / G)); b++) { const zb = Z + b * G, S = S0.map(P => P.length > 2 ? akSchnitt(akSchnitt(P, 1, zb, -1), 1, zb + G, 1) : []).filter((P, i) => P.length > 2 || i === 0); if (S[0].length < 3) continue;
+        let A = 0; const P0 = S[0]; for (let i = 0; i < P0.length; i++) { const p = P0[i], q = P0[(i + 1) % P0.length]; A += p[0] * q[1] - q[0] * p[1]; } A = Math.abs(A) / 2; if (A < .3) continue;
+        if (S.length === 1 && A > G * G - .01) { const e = (x, z) => { const k = x + ',' + z; let i = ganz.get(k); if (i === undefined) ganz.set(k, i = oben(x, z)); return i; }, p = e(xa, zb), q = e(xa + G, zb), r = e(xa + G, zb + G), s = e(xa, zb + G); idx.push(p, r, q, p, s, r); continue; }
+        const V2 = S.map(P => P.map(p => new THREE.Vector2(p[0] - xa, p[1] - zb))); let T; try { T = THREE.ShapeUtils.triangulateShape(V2[0], V2.slice(1)); } catch (e) { continue; } const al = S.flat(), I = al.map(p => oben(p[0], p[1]));
+        for (const t of T) { const p = al[t[0]], q = al[t[1]], r = al[t[2]], kr = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); if (Math.abs(kr) < 1e-4) continue; if (kr > 0) idx.push(I[t[0]], I[t[2]], I[t[1]]); else idx.push(I[t[0]], I[t[1]], I[t[2]]); } } }
+    if (f.k !== 3) for (const P of RI) { let A = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; A += p[0] * q[1] - q[0] * p[1]; } const s = A > 0 ? 1 : -1;   // Seitenwände am Feldrand
+      for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.ceil(l / 8)), nx = (q[1] - p[1]) / l * s, nz = -(q[0] - p[0]) / l * s; if (l < .1) continue; let v = null;
+        for (let k = 0; k <= n; k++) { const x = p[0] + (q[0] - p[0]) * k / n, z = p[1] + (q[1] - p[1]) * k / n, inn = x >= X - 8 && x < X + CH + 8 && z >= Z - 8 && z < Z + CH + 8; if (!inn) { v = null; continue; } const w = [punkt(x, z, 0, nx * .7, .7, nz * .7, 2), punkt(x, z, 1, nx * .7, .7, nz * .7, 2)];
+          if (v) { const xm = p[0] + (q[0] - p[0]) * (k - .5) / n, zm = p[1] + (q[1] - p[1]) * (k - .5) / n; if (xm >= X && xm < X + CH && zm >= Z && zm < Z + CH) idx.push(v[0], w[0], w[1], v[0], w[1], v[1]); } v = w; } } } }
+  if (!idx.length) return C; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(nor), 3, true)); g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(col), 3, true));
+  g.setAttribute('aq', new THREE.Float32BufferAttribute(aq, 4)); g.setAttribute('ah', new THREE.Float32BufferAttribute(ah, 2)); g.setIndex(idx); g.computeBoundingSphere(); g.boundingSphere.radius += 3; C.m = new THREE.Mesh(g, AK.mat); C.m.position.set(X, 0, Z); C.m.receiveShadow = true; scene.add(C.m); return C; }
+
+/* ---------- einzelne Pflanzen */
+function akInit() { AK.mat = akMat(); const r = rng32(1207);
+  // Getreide: Halme mit Ähren, 512 px auf 1,1 m
+  const korn = wiTextur((g, w, h) => { for (let i = 0; i < 74; i++) { const x = 6 + r() * (w - 12), hh = h * (.72 + r() * .20), k = (r() - .5) * 34, l = 190 + r() * 60, c = f => `rgb(${l * f | 0},${l * .865 * f | 0},${l * .63 * f | 0})`, y = h - hh;
+      g.strokeStyle = c(.86); g.lineWidth = 1.7; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + k * .2, h - hh * .5, x + k, y); g.stroke();
+      if (r() < .5) { const yb = h - hh * (.35 + r() * .35), s = r() < .5 ? -1 : 1; g.strokeStyle = c(.74); g.lineWidth = 2.4; g.beginPath(); g.moveTo(x + k * .15, yb); g.quadraticCurveTo(x + s * 14, yb - 22, x + s * 26, yb - 4 + r() * 16); g.stroke(); }   // dürres Blatt
+      g.save(); g.translate(x + k, y); g.rotate(k * .014 + (r() - .5) * .3); for (let q = 0; q < 9; q++) for (const s of [-1, 1]) { g.fillStyle = c(.92 + r() * .16); g.beginPath(); g.ellipse(s * 2.3, 4 - q * 3.9, 2.5, 3.6, s * .5, 0, TAU); g.fill(); }
+      if (i % 3 === 0) { g.strokeStyle = c(1.0); g.lineWidth = .8; for (let q = 0; q < 7; q++) { g.beginPath(); g.moveTo((q - 3) * .9, -4 - q * 3); g.lineTo((q - 3) * 3.4, -40 - r() * 14); g.stroke(); } } g.restore(); } }, 512, 256);
+  // Mais: links Ansicht längs der Reihe (1,5 m), rechts eine Pflanze quer (0,75 m); Höhe 1,1 Einheiten
+  const mais = wiTextur((g, w, h) => { const pf = (x, b, n) => { const l = 118 + r() * 30, c = f => `rgb(${l * .62 * f | 0},${l * f | 0},${l * .36 * f | 0})`, H0 = h * (.80 + r() * .16); g.strokeStyle = c(.8); g.lineWidth = 5; g.beginPath(); g.moveTo(x, h); g.lineTo(x + (r() - .5) * 8, h - H0 * .82); g.stroke();
+      for (let q = 0; q < n; q++) { const y = h - H0 * (.12 + .70 * q / n), s = q % 2 ? 1 : -1, L = b * (.55 + .45 * Math.sin((q + 1) / n * 2.6)) * (.8 + r() * .4), st = H0 * (.16 + r() * .10), br = 5.5 + r() * 2.5, dunkel = .62 + .58 * q / n; g.fillStyle = c(dunkel * (.9 + r() * .2));   // Blatt: steigt schräg auf und hängt über
+        g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + s * L * .25, y - st, x + s * L * .65, y - st * 1.15, x + s * L, y + st * (r() * .5 - .1)); g.bezierCurveTo(x + s * L * .65, y - st * 1.15 + br * 1.7, x + s * L * .25, y - st + br * 1.7, x, y + br * .8); g.closePath(); g.fill();
+        g.strokeStyle = c(dunkel * 1.3); g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + s * L * .25, y - st + br * .6, x + s * L * .65, y - st * 1.15 + br * .6, x + s * L, y + st * .1); g.stroke(); } };
+    for (let i = 0; i < 10; i++) pf(w * .664 * (i + .5) / 10 + (r() - .5) * 8, 58, 9); g.clearRect(w * .664 + 1, 0, w, h); pf(w * .834, w * .155, 10); }, 1024, 512);
+  // Rübe und Kartoffel: ein breites Blatt je Ausschnitt (links Rübe, rechts gefiedertes Kartoffelblatt)
+  const blatt = wiTextur((g, w, h) => { const gr = (x, k) => { const q = g.createLinearGradient(0, h, 0, 0); q.addColorStop(0, `rgb(${70 * k | 0},${108 * k | 0},${44 * k | 0})`); q.addColorStop(1, `rgb(${98 * k | 0},${150 * k | 0},${56 * k | 0})`); return q; };
+    g.fillStyle = gr(0, 1); g.beginPath(); g.moveTo(60, h); g.bezierCurveTo(56, h * .7, 14, h * .62, 12, h * .36); g.bezierCurveTo(10, h * .1, 44, 6, 64, 6); g.bezierCurveTo(84, 6, 118, h * .1, 116, h * .36); g.bezierCurveTo(114, h * .62, 72, h * .7, 68, h); g.closePath(); g.fill();
+    g.strokeStyle = 'rgb(142,176,100)'; g.lineWidth = 4; g.beginPath(); g.moveTo(64, h); g.lineTo(64, 24); g.stroke(); g.strokeStyle = 'rgb(108,150,68)'; g.lineWidth = 1.5; for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const y = h * (.62 - i * .08); g.beginPath(); g.moveTo(64, y); g.quadraticCurveTo(64 + s * 22, y - 8, 64 + s * 40, y - 24); g.stroke(); }
+    g.save(); g.translate(128, 0); g.strokeStyle = 'rgb(96,136,60)'; g.lineWidth = 3; g.beginPath(); g.moveTo(64, h); g.lineTo(64, 30); g.stroke(); g.fillStyle = gr(0, .92); for (let i = 0; i < 5; i++) for (const s of i === 4 ? [0] : [-1, 1]) { const y = h * (.72 - i * .15), e = i === 4 ? 0 : s * 27; g.beginPath(); g.ellipse(64 + e, i === 4 ? 30 : y, i === 4 ? 21 : 25, i === 4 ? 30 : 17, i === 4 ? 0 : -s * .45, 0, TAU); g.fill(); } g.restore(); }, 256, 256);
+  const geo_ = q => { const P = [], U = [], N = [], I = []; for (const [p, u] of q) { const o = P.length / 3; for (let i = 0; i < 4; i++) { P.push(...p[i]); N.push(0, 1, 0); } U.push(u[0], u[1], u[2], u[1], u[2], u[3], u[0], u[3]); I.push(o, o + 1, o + 2, o, o + 2, o + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
+  const steh = (x, z, w, b, h, u0, u1, kx = 0, kz = 0) => { const c = Math.cos(w) * b / 2, s = Math.sin(w) * b / 2; return [[[x - c, 0, z - s], [x + c, 0, z + s], [x + c + kx, h, z + s + kz], [x - c + kx, h, z - s + kz]], [u0, 0, u1, 1]]; };
+  const Gk = [], Gm = [], Gr = [], Gp = [], n = coarse ? 9 : 13; for (let k = 0; k < n; k++) { const a = k * 2.4 + r(), d = Math.sqrt((k + .3) / n) * .52, u = r() * .6; Gk.push(steh(Math.cos(a) * d, Math.sin(a) * d, r() * Math.PI, .44, .93 + r() * .14, u, u + .4, (r() - .5) * .1, (r() - .5) * .1)); }
+  // Mais längs x: zwei lange Flächen, fünf Pflanzen quer
+  Gm.push(steh(0, .05, .06, 1.52, 1, 0, .663), steh(0, -.05, -.07, 1.52, .95, .663, 0)); for (let k = 0; k < 5; k++) Gm.push(steh(-.6 + k * .3 + (r() - .5) * .08, 0, Math.PI / 2 + (r() - .5) * .9, .8, .9 + r() * .18, k % 2 ? .67 : 1, k % 2 ? 1 : .67));
+  const staude = (L, abst, m, b, l, u0, u1) => { for (let x = -.6 + abst / 2; x < .6; x += abst) for (let k = 0; k < m; k++) { const a = k / m * TAU + r() * .8, st = .55 + r() * .55, c = Math.cos(a), s = Math.sin(a), le = l * (.8 + r() * .4), R0 = le * Math.cos(st), y = le * Math.sin(st) / .45, bx = -s * b / 2, bz = c * b / 2, ez = (r() - .5) * .04; L.push([[[x - bx, 0, ez - bz], [x + bx, 0, ez + bz], [x + c * R0 + bx, y, ez + s * R0 + bz], [x + c * R0 - bx, y, ez + s * R0 - bz]], [u0, 0, u1, 1]]); } };
+  staude(Gr, .2, coarse ? 4 : 6, .17, .42, 0, .5); staude(Gp, .3, coarse ? 6 : 9, .24, .46, .5, 1);
+  const mat = (map, at) => { const m = WI.wind(new THREE.MeshLambertMaterial({ map, alphaTest: at, side: THREE.DoubleSide })); return m; }, mk = (g, m, c) => { const ms = new THREE.InstancedMesh(g, m, c); ms.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ms.setColorAt(0, new THREE.Color(1, 1, 1)); ms.count = 0; ms.frustumCulled = false; ms.castShadow = false; ms.receiveShadow = true; scene.add(ms); return ms; };
+  const A2 = Math.PI * AK.R ** 2 * 1.1, bm = mat(blatt, .45); AK.ms = { K: mk(geo_(Gk), mat(korn, .38), A2 / .518 | 0), M: mk(geo_(Gm), mat(mais, .4), A2 / .55 | 0), R: mk(geo_(Gr), bm, A2 / .6 | 0), P: mk(geo_(Gp), bm, A2 / 1.05 | 0) }; }
+function akZelle(ci, cj) { const C = WI.C, x0 = ci * C, z0 = cj * C, fs = akFelder(x0, z0, x0 + C, z0 + C); if (!fs) return null; const O = { K: [], M: [], R: [], P: [] }, im = imgAt(x0 + C / 2, z0 + C / 2), r = rng32(ci * 73856093 ^ cj * 83492791);
+  for (const f of fs) { if (f.k === 4) continue; const hh = akHoehe(f), cw = Math.cos(f.w), sw = Math.sin(f.w), s = AK_S[f.k], L = AK_L[f.k], qs = [[x0, z0], [x0 + C, z0], [x0, z0 + C], [x0 + C, z0 + C]], U = qs.map(q => -q[0] * sw + q[1] * cw), V = qs.map(q => q[0] * cw + q[1] * sw);
+    for (let a = Math.floor(Math.min(...U) / s); a <= Math.max(...U) / s; a++) for (let b = Math.floor(Math.min(...V) / L); b <= Math.max(...V) / L; b++) { let u = (a + .5) * s, v = (b + .5) * L; const e = h2(a * 7 + f.z, b * 13 + 5); if (f.k === 1) { u += (e - .5) * .4; v += (h2(b, a) - .5) * .4; const t = Math.abs(u - Math.floor(u / AK_T) * AK_T - AK_T / 2); if (Math.abs(t - .9) < .42) continue; }
+      const x = -u * sw + v * cw, z = u * cw + v * sw; if (x < x0 || x >= x0 + C || z < z0 || z >= z0 + C || !akIn(f, x, z)) continue; const y = H(x, z), gx = (H(x + .6, z) - y) / .6, gz = (H(x, z + .6) - y) / .6, F = akFarbe(f, x, z, im), l = .2126 * F[0] + .7152 * F[1] + .0722 * F[2], k = .86 + e * .28; if (waterLevel(x, z) > -1e8) continue;
+      if (f.k === 1) { const gelb = sstep(-.02, .06, (F[0] - F[1]) / Math.max(l, .01) + .06), m = 1.5 * k, g = f.z < 82 ? [1.04, 1.0, 1.0] : [1.06, .98, .86]; O.K.push(x, y - .02, z, e * TAU, 1, hh * (.92 + e * .16), ...F.map((c, i) => m * lerp(c * [.9, 1.06, 1.5][i], Math.max(l, .25) * g[i], gelb))); }
+      else if (f.k === 5 || f.k === 6) { const m = akGruen(F, l, [.092, .225, .036], f.k === 5 ? 1.22 : 1.05, k); (f.k === 5 ? O.R : O.P).push(x, y - .02, z, -f.w + (e < .5 ? Math.PI : 0), f.k === 5 ? 1 : 1.17, hh * (.88 + e * .24), ...m); }
+      else { const jung = f.k === 3, m = akGruen(jung ? [.06, .12, .03] : F, jung ? .1 : l, [.085, .22, .033], 1.02, k); if (jung && h2(a + 3, b * 5) < .06) continue; O.M.push(x, y - .02, z, -f.w + (e < .5 ? Math.PI : 0), jung ? .5 : 1, jung ? .24 + f.z / 256 * .22 : hh * (.9 + e * .2), ...m); }
+      const q = f.k === 1 ? O.K : f.k === 5 ? O.R : f.k === 6 ? O.P : O.M; q.push(gx, gz); } }
+  for (const k in O) O[k] = new Float32Array(O[k]); O.im = im ? im.pr : -1; return O; }
+function updAcker(px, pz, py, fz) { if (AK.aus || !AK.idx || busy) return; if (!AK.ms) { if (!WI.wind) return; try { akInit(); } catch (e) { AK.aus = true; console.warn('Acker', e); return; } } const t0 = performance.now(), CH = AK.CH, cp = camera.position; AK.cam.value.set(cp.x, cp.z);
+  // Bestandesflächen: je Bild höchstens einige Millisekunden, die nächsten zuerst
+  if (Math.hypot(cp.x - (AK.bx ?? 1e9), cp.z - (AK.bz ?? 1e9)) > 20 || AK.offen) { AK.bx = cp.x; AK.bz = cp.z; AK.offen = false; const L = [], n = Math.ceil(AK.F / CH) + 1, a0 = Math.floor(cp.x / CH), b0 = Math.floor(cp.z / CH), dd = (i, j) => Math.hypot(clamp(cp.x, i * CH, i * CH + CH) - cp.x, clamp(cp.z, j * CH, j * CH + CH) - cp.z);
+    for (let i = a0 - n; i <= a0 + n; i++) for (let j = b0 - n; j <= b0 + n; j++) { const d = dd(i, j); if (d < AK.F) { const C = AK.ch.get(i + ',' + j); if (!C || !C.bild && imgAt(i * CH + 64, j * CH + 64) || C.reg !== 'ready' && wiRegion(i * CH + 64, j * CH + 64) === 'ready') L.push([d, i, j]); } }
+    L.sort((a, b) => a[0] - b[0]); for (const [, i, j] of L) { if (performance.now() - t0 > (coarse ? 4 : 6)) { AK.offen = true; break; } const reg = wiRegion(i * CH + 64, j * CH + 64); if (reg !== 'ready' && reg !== 'keine') { AK.offen = true; continue; } const C = akChunk(i, j); if (!C) { AK.offen = true; continue; } C.reg = reg; const k = i + ',' + j, alt = AK.ch.get(k); if (alt && alt.m) { scene.remove(alt.m); alt.m.geometry.dispose(); } AK.ch.set(k, C); }
+    for (const [k, C] of AK.ch) { const [i, j] = k.split(',').map(Number); if (dd(i, j) > AK.F + 150) { if (C.m) { scene.remove(C.m); C.m.geometry.dispose(); } AK.ch.delete(k); } } }
+  // Pflanzen rund um die Figur
+  const flug = py - H(px, pz) > 30 || (fz && fz.t.heli), R = AK.R; for (const k in AK.ms) AK.ms[k].visible = !flug; if (flug) return; px = cp.x; pz = cp.z; const C = WI.C; let neu = 0, fehlt = 0; const t1 = performance.now();
+  for (let i = Math.floor((px - R) / C); i <= Math.floor((px + R) / C); i++) for (let j = Math.floor((pz - R) / C); j <= Math.floor((pz + R) / C); j++) { const k = i + ',' + j, d = Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz); if (d > R || AK.zellen.has(k)) continue; if (performance.now() - t1 > (coarse ? 3 : 5)) { fehlt++; continue; } const rz = wiRegion(i * C + 4, j * C + 4); if (rz !== 'ready' && rz !== 'keine') { fehlt++; continue; } const Z = akZelle(i, j); if (!Z) { fehlt++; continue; } AK.zellen.set(k, Z); neu++; }
+  const jetzt = performance.now(); if ((neu || Math.hypot(px - AK.cx, pz - AK.cz) > (fz ? 7 : 3)) && jetzt - (AK.ft || 0) > 120) { AK.cx = px; AK.cz = pz; AK.ft = jetzt; const L = []; for (const [k, Z] of AK.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { AK.zellen.delete(k); continue; } L.push(Z); }
+    const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; for (const k in AK.ms) wiFuellen(AK.ms[k], L, k, ox, oz, px, pz, R); }
+  if (fehlt) AK.cx = 1e9; }
+function ackerNeu() { AK.zellen.clear(); AK.cx = 1e9; AK.offen = true; for (const C of AK.ch.values()) C.bild = false; }
 /* ============================================================ Nahe Bäume als Körper: Im Umkreis von 70 m (Handy 32 m) steht statt der drei gekreuzten Baumbilder (treeCrown in c_zone.js) eine
    Krone aus vielen kleinen Zweigflächen. Laubbaum: Laubballen rund um die Äste, aussen hell, innen dunkel. Nadelbaum: Astquirle, jeder Ast ein dachförmiger, hängender Zweig.
    Lage, Höhe, Kronenbreite und Farbe sind dieselben wie beim fernen Baum (trLage: gemessen aus swissSURFACE3D, Farbe aus dem Luftbild). Form der Krone, Zweige und Blätter sind genähert.
@@ -6922,7 +7048,7 @@ function khModell(fell, gras) { if (fell.startsWith('schaf')) return khSchaf(fel
     B(-.07, .07, .4, .54, .98, 1.1, '#b8902e'); }
   return K.geo(); }
 function khInit() { KH.M = []; for (const f of KH_FELL) for (const g of [0, 1]) { const m = new THREE.InstancedMesh(khModell(f, g), ZUG_MAT, f.startsWith('schaf') ? KH_SMAX : KH_KMAX); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); KH.M.push(m); } }
-function khWeide(x, z, schaf) { const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
+function khWeide(x, z, schaf) { if (aufAcker(x, z)) return false; const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
   if (!(G >= R * .98 && G >= Bc * 1.06 && L > 52 && L < 200)) return false; if (waterLevel(x, z) > -1e8 || wiDichte(x, z) > 25) return false;
   if (PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 60)) return false; const nr = nearRoad(x, z, 9, 14); if (nr && nr.d < nr.rd.w / 2 + 7) return false;
   const y = H(x, z); if (y > (schaf ? 2700 : 2300) || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > (schaf ? .85 : .58)) return false; return !collide(x, z, schaf ? .8 : 1.4, y + 1); }
@@ -8309,7 +8435,7 @@ function frame(now) {
   cy = Math.max(cy, Math.max(H(cx, cz), wasserSicht(cx, cz) + .08) + .5); camera.position.set(cx, cy, cz); camera.lookAt(camT);
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
   updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
-  if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } }
+  if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } try { updAcker(px, pz, py, v); } catch (e) { AK.aus = true; console.warn('Acker', e); } }
   updHimmel(px, pz); updMenschStufen();
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }
   if (ac && started) { try { updKlang(dt, px, pz, py, v); } catch (e) { console.warn('Klang', e); } }

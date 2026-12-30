@@ -50,7 +50,7 @@ function khModell(fell, gras) { if (fell.startsWith('schaf')) return khSchaf(fel
     B(-.07, .07, .4, .54, .98, 1.1, '#b8902e'); }
   return K.geo(); }
 function khInit() { KH.M = []; for (const f of KH_FELL) for (const g of [0, 1]) { const m = new THREE.InstancedMesh(khModell(f, g), ZUG_MAT, f.startsWith('schaf') ? KH_SMAX : KH_KMAX); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; m.receiveShadow = true; scene.add(m); KH.M.push(m); } }
-function khWeide(x, z, schaf) { const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
+function khWeide(x, z, schaf) { if (aufAcker(x, z)) return false; const f = wiFarbe(x, z); if (!f) return false; const R = f[0], G = f[1], Bc = f[2], L = (R + G + Bc) / 3;                       // Wiese im Luftbild
   if (!(G >= R * .98 && G >= Bc * 1.06 && L > 52 && L < 200)) return false; if (waterLevel(x, z) > -1e8 || wiDichte(x, z) > 25) return false;
   if (PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 60)) return false; const nr = nearRoad(x, z, 9, 14); if (nr && nr.d < nr.rd.w / 2 + 7) return false;
   const y = H(x, z); if (y > (schaf ? 2700 : 2300) || Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6 > (schaf ? .85 : .58)) return false; return !collide(x, z, schaf ? .8 : 1.4, y + 1); }

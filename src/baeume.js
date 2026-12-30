@@ -30,6 +30,9 @@ function bnLaub(seed, ballen, karten, gr) {           // Masse in Baumeinheiten 
         const tief = Math.hypot((p.x - M.x) / 3.4, (p.y - M.y) / 3, (p.z - M.z) / 3.4), h = (.4 + .6 * sstep(.3, .95, tief)) * (.8 + .2 * sstep(-.8, .6, nn.y)) * 1.9;
         P.push(p.x, p.y, p.z); N.push(nn.x, nn.y, nn.z); U.push(((sp ? -e : e) * .5 + .5) * .5, f * .5 + .5); C.push(h, h, h); }
       I.push(m, m + 1, m + 2, m, m + 2, m + 3); } }
+  // Kern: Die Ballen lassen die Mitte leer, der Schatten am Boden hatte dort ein rundes helles Loch. Sieben dunkle Zweigflächen im Innern schliessen es (nur mit Schattenwurf nötig)
+  if (!coarse) for (let i = 0; i < 7; i++) { a.set(Math.cos(i * .9 + r()), (r() - .5) * 1.2, Math.sin(i * .9 + r())).normalize(); b.copy(rand()).cross(a).normalize(); const s = 1.15 + r() * .35, m = P.length / 3, x = M.x + (r() - .5) * 1.5, y = M.y - .9 + i * .33, w = M.z + (r() - .5) * 1.5;
+    for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + a.x * e * s + b.x * f * s, y + a.y * e * s + b.y * f * s, w + a.z * e * s + b.z * f * s); N.push(0, 1, 0); U.push((e * .5 + .5) * .5, f * .5 + .5); C.push(.68, .68, .68); } I.push(m, m + 1, m + 2, m, m + 2, m + 3); }
   return bnGeo(P, N, U, C, I); }
 function bnFichte(seed, stufen, aeste) {               // 9,2 hoch, unten 6,6 breit; je Ast zwei Flächen, vom Aststrang nach beiden Seiten abfallend (hängende Zweige)
   const r = rng32(seed), P = [], N = [], U = [], C = [], I = [];

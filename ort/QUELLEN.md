@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Farbtreue Tonwerte, Baumschatten ohne Loch (30.12.2026)
+
+- **Befund:** Die Filmkurve ACES machte dunkle Farben viel satter und Schatten fast schwarz. Gerechnet für das Rote Schloss in Zürich (gemessene Wandfarbe #a65440, Sättigung 0,61): in der Sonne 0,74, im Schatten 0,78. Wiesen wirkten neongrün, Balken und Läden im Schatten schwarz. Baumschatten hatten in der Mitte ein rundes helles Loch, weil die nahe Laubkrone innen leer ist.
+- **Tonwerte** (`CustomToneMapping` in `src/a_core.js`): eigene Kurve statt ACES. Mittleres Grau in der Sonne bleibt gleich hell, dunkle Töne werden nach der Leuchtdichte leicht abgesenkt (Farbton und Sättigung bleiben), Lichter laufen weich aus. Das Rote Schloss hat jetzt 0,65 in der Sonne und 0,64 im Schatten, die Wiese 0,54 statt 0,67 (Vorlage 0,50). Gilt für alles ausser den Bedienelementen, auch für Himmel und Wasser.
+- **Bäume** (`bnLaub` in `src/baeume.js`): sieben dunkle Zweigflächen im Kern der nahen Laubkronen, nur auf dem Desktop (das Handy hat keine Schatten).
+- **Genähert:** Die Kurve ist nach diesen Vorlagen eingestellt, keine Kalibrierung einer bestimmten Kamera.
+- **Geprüft** (vorher und nachher nebeneinander): Bern, Verzascatal, Zug (13.00, 20.36, 23.30 Uhr), Hochgebirge auf 3150 m, Lugano (5.54, 14.00, 20.54 Uhr), Zürich, Luzern. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Zug 141 und 251 ms vorher, 141 und 255 ms nachher; Zürich 141 und 157 ms vorher, 150 und 153 ms nachher.
+- **Regression** (TAG ton): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 883 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,2 Bilder/s (Median 150 ms).
+
 ## Livegang 252 (29.12.2026)
 
 Stand `7227052` auf https://ardosssss.github.io/helvetia/ geprüft: Bern (Rathausgasse) und Bellinzona (Castel Grande), Quader und Bruchstein im Massstab, keine dunklen Bänder, 0 Seitenfehler, 0 HTTP-Fehler.

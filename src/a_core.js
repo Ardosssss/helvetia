@@ -43,7 +43,12 @@ try {
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2));
 renderer.autoClear = false;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+/* Tonwerte: Die Filmkurve ACES machte dunkle Farben viel satter und Schatten fast schwarz (Rotes Schloss Zürich: gemessen #a65440, Sättigung 0,61; im Schatten #4c1a11 mit 0,78, grelles Gras).
+   Eigene Kurve: gleich hell in der Sonne, dunkle Töne leicht abgesenkt nach der Leuchtdichte (Farbton und Sättigung bleiben), Lichter laufen je Kanal weich aus. */
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\([^}]*\}/, `vec3 CustomToneMapping( vec3 color ) {
+  color = max(color, vec3(0.0)) * toneMappingExposure * 1.26; float L = dot(color, vec3(.2126, .7152, .0722)); color *= (L + .010) / (L + .034);
+  return mix(color, 1.0 - .2025 / (max(color, vec3(.5)) - .10), step(.55, color)); }`);
+renderer.toneMapping = THREE.CustomToneMapping;
 renderer.toneMappingExposure = 1.08;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const MAXTEX = Math.min(renderer.capabilities.maxTextureSize, coarse ? 2048 : 4096);

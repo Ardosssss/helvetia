@@ -1256,6 +1256,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahngleise eben im Hang, runde Gleiskurven, Masten am Rand (30.12.2026)
+
+- **Befund:** Gleise hatten wie früher die Strassen die Querneigung des Hangs. In einer Stichprobe aus 90 Dateien lagen 22 % der Gleise mit mehr als 10 % quer, 7 % mit mehr als 25 %. Kurven waren eckig, und Fahrleitungsmasten standen auf dem Nachbargleis.
+- **Gelände** (`src/hang.js`): Die Gleise laufen beim Laden der Region mit den Strassen durch dieselbe Rechnung. 3,5 m neben der Achse ist es eben, danach folgt die Böschung. Gleise nebeneinander liegen auf gleicher Höhe. Führt eine Strasse dicht daneben, gibt sie die Höhe vor (bis 3 m Abstand ganz, ab 8 m nicht mehr). Brücken und Strassenbahnen bleiben, wie sie waren.
+- **Kurven** (`src/bogen.js`): Auch Gleise laufen als Bogen durch die Kartenpunkte, an Weichen tangential an das geradeste Gleis. In vier geprüften Dateien sinkt die Zahl der Knicke über 4 Grad von 691 auf 9; die grösste Abweichung von der alten Linie ist 1,19 m.
+- **Masten** (`src/bahn.js`): Sie stehen auf der Seite mit Platz, mindestens 1,9 m neben jeder anderen Gleisachse.
+- **Genähert:** Höhe der Gleise aus dem 25-m-Gitter, Breite des Bahnkörpers, Neigung der Böschung und Verlauf zwischen den Kartenpunkten.
+- **Geprüft:** zehn Stellen (Rheintal, Hübeliweg, Grindelwaldstrasse, Leventina, Bern, Wengen, Raum Chur und Zug), 20 236 Ränder der Geländefelder um Göschenen ohne Höhensprung, Züge fahren in Göschenen und am Landwasser in den Tunnel. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Handy Grindelwaldstrasse 326 und 296 ms, Bern 183 und 184 ms; Desktop Grindelwaldstrasse 1067 und 1067 ms.
+- **Regression** (TAG gleishang): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 933 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,6 Bilder/s (Median 167 ms).
+
 ## Livegang 266 (30.12.2026)
 
 Stand `f817b0b` auf https://ardosssss.github.io/helvetia/ geprüft: Kreisel bei Murten und in Bern, 0 Seitenfehler, 0 HTTP-Fehler.

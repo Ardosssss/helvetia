@@ -318,7 +318,7 @@ function wasserEcke(R, lx, lz, x0, z0) {   // Fluss oder See mit Fluss in einer 
   const i0 = Math.floor(lx / LATT), j0 = Math.floor(lz / LATT), Hs = [], h = rawH(R, lx + x0, lz + z0);
   for (let j = j0 - 1; j <= j0 + 2; j++) for (let i = i0 - 1; i <= i0 + 2; i++) if (i >= 0 && j >= 0 && i < NL && j < NL && regWater(R, x0 + i * LATT, z0 + j * LATT)) Hs.push(R.dem[j * NL + i]);
   if (!Hs.length) return h; Hs.sort((a, b) => a - b); return Math.min(h, Hs[Math.floor(Hs.length * .3)]); }
-async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
+async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
   if (gs && gs.roads && gs.roads.length) { const o = (d.names || []).length; d.names = (d.names || []).concat(gs.names || []); d.roads = (d.roads || []).concat(gs.roads.map(r => { r[2] += o; return r; })); }   // Strassen jenseits der Grenze (grenzstrassen/, pipeline/grenzstrassen.py)
   if (d.roads) { bogenStrassen(d.roads); R.kr = kreiselFinden(d.roads, R.x0, R.z0); }   // Kurven rund (src/bogen.js), Kreisel (src/kreisel.js)
   if (wz && wz.water && wz.water.length) d.water = (d.water || []).concat(wz.water);
@@ -333,7 +333,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   if (wpolys.length) { const id = mg.getImageData(0, 0, M, M).data, wm = new Uint8Array(M * M); for (let i = 0; i < M * M; i++) wm[i] = id[i * 4 + 3] > 127 ? 1 : 0; R.wm = wm; R.wmN = M; R.wsc = sc; R.wpolys = wpolys;     /* genaue Umrisse: Kleinobjekte am Ufer (src/objekte.js) */
     for (let j = 0; j < NL; j++) for (let i = 0; i < NL; i++) { const u = Math.min(M - 1, i * LATT * sc | 0), v = Math.min(M - 1, j * LATT * sc | 0); if (wm[v * M + u]) hc[j * NL + i] -= 2.4; } }
   if (R.prt) feinLaden(R, hc);                                             // feines Gelände und Tunnel (src/portale.js)
-  hangStrassen(R, hc, d.roads || []);                                      // Strassen eben im Hang (src/hang.js)
+  hangStrassen(R, hc, (d.roads || []).concat(hangGleise(bg)));             // Strassen und Gleise eben im Hang (src/hang.js)
   R.hc = hc; _lr = null; await tick();
   /* Strassen */
   const towns = PLACES.filter(p => p.kind !== 'village' && p.x > x0 - 2500 && p.x < x0 + REG + 2500 && p.z > z0 - 2500 && p.z < z0 + REG + 2500);
@@ -704,7 +704,7 @@ let regIndex = new Set(), regBusy = 0;
 function loadRegion(ix, iz) { const k = RK(ix, iz); if (regions.has(k) || !regIndex.has(k)) return regions.get(k) || null;
   const R = { ix, iz, x0: ix * REG, z0: iz * REG, state: 'loading', g: new THREE.Group(), hc: null, dem: null, wm: null, set: null, far: [], parked: [], spawned: false }; regions.set(k, R); regBusy++;
   const bin = (set, ext) => set.has(k) && typeof DecompressionStream === 'function' ? fetch(DATA + 'r/' + ix + '_' + iz + ext).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && inflate(b)).catch(e => { console.error(e); return null; }) : null;
-  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null), regBO.has(k) ? getJSON('baeume/' + ix + '_' + iz + '.json').catch(() => null) : null, regWZ.has(k) ? getJSON('wasser/' + ix + '_' + iz + '.json').catch(() => null) : null, regGB.has(k) ? getJSON('grenzbauten/' + ix + '_' + iz + '.json').catch(() => null) : null, regGS.has(k) ? getJSON('grenzstrassen/' + ix + '_' + iz + '.json').catch(() => null) : null, portalDatei(ix, iz)]).then(q => { R.prt = q[8]; return buildRegion(R, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]); }).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
+  R.promise = Promise.all([getJSON(DATA + 'r/' + ix + '_' + iz + '.json'), bin(regB3, '.b3z'), bin(regTR, '.trz'), getJSON(DATA + 'o/' + ix + '_' + iz + '.json').catch(() => null), regBO.has(k) ? getJSON('baeume/' + ix + '_' + iz + '.json').catch(() => null) : null, regWZ.has(k) ? getJSON('wasser/' + ix + '_' + iz + '.json').catch(() => null) : null, regGB.has(k) ? getJSON('grenzbauten/' + ix + '_' + iz + '.json').catch(() => null) : null, regGS.has(k) ? getJSON('grenzstrassen/' + ix + '_' + iz + '.json').catch(() => null) : null, portalDatei(ix, iz), getJSON('bahn/' + ix + '_' + iz + '.json').catch(() => null)]).then(q => { R.prt = q[8]; return buildRegion(R, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[9]); }).catch(e => { console.error(e); R.state = 'failed'; }).finally(() => { regBusy--; if (R.state === 'ready') strassenNachfuehren(R); if (R.state === 'ready' && typeof onRegionReady === 'function') onRegionReady(R); });
   return R; }
 function updRegions(px, pz) { const near = 3200, far = 6500;
   for (let ix = Math.floor((px - near) / REG); ix <= Math.floor((px + near) / REG); ix++) for (let iz = Math.floor((pz - near) / REG); iz <= Math.floor((pz + near) / REG); iz++) if (regBusy < 2) loadRegion(ix, iz);

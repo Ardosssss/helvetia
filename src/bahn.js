@@ -54,7 +54,7 @@ function bahnSigV() { if (_bahnSigV) return _bahnSigV; const V = {}, B = (w, h, 
   mk('prellbock', [B(.18, 1.0, .18, -.75, .5, -.4, '#4a4d50'), B(.18, 1.0, .18, .75, .5, -.4, '#4a4d50'), B(.12, .12, 1.2, -.75, .3, -.9, '#4a4d50'), B(.12, .12, 1.2, .75, .3, -.9, '#4a4d50'), ...sb]);   // Prellbock: Stahlrahmen, rot-weisser Balken
   for (const k of ['haupt', 'vor', 'zwerg', 'prellbock']) if (MOEB_V['bahn_' + k]) V[k] = MOEB_V['bahn_' + k];   // aus Blender (moebel.js, moebBlender), sonst die Kisten oben
   return _bahnSigV = V; }
-function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return;
+function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return; gleisRund(d);
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
   for (let bi = 0; bi < (d.b || []).length; bi++) { const e = d.b[bi], n = (e.length - 1) / 2; if (n < 3) continue;   // Bahnsteige: Umriss, Höhe über Schienenoberkante, Stationsname (bn)
     const sig = 'b' + n + ',' + Math.round(x0 * 10 + e[1]) + ',' + Math.round(z0 * 10 + e[2]); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);
@@ -66,7 +66,7 @@ function bahnRegion(ix, iz, d) { BAHN.R.set(ix + '_' + iz, true); if (!d) return
   for (const e of d.s || []) { const x = x0 + e[1] / 10, z = z0 + e[2] / 10, sig = 's' + Math.round(x * 10) + ',' + Math.round(z * 10); if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);   // Signale und Prellböcke
     const k = BAHN_FK(Math.floor(x / BAHN_F), Math.floor(z / BAHN_F)); let a = BAHN.ZS.get(k); if (!a) BAHN.ZS.set(k, a = []); a.push([e[0], x, z, e[3] / 1000, e[4]]); neu.add(k); }
   for (const e of d.g || []) { const n = (e.length - 2) / 2; if (n < 2) continue;
-    const sig = e[0] + ',' + n + ',' + Math.round(x0 * 10 + e[2]) + ',' + Math.round(z0 * 10 + e[3]) + ',' + Math.round(x0 * 10 + e[e.length - 2]) + ',' + Math.round(z0 * 10 + e[e.length - 1]);
+    const sig = e[0] + ',' + (e.n0 || n) + ',' + Math.round(x0 * 10 + e[2]) + ',' + Math.round(z0 * 10 + e[3]) + ',' + Math.round(x0 * 10 + e[e.length - 2]) + ',' + Math.round(z0 * 10 + e[e.length - 1]);
     if (BAHN.S.has(sig)) continue; BAHN.S.add(sig);                    // Gleise über eine Regionsgrenze stehen in beiden Dateien
     const P = new Float64Array(n * 2), cum = new Float64Array(n); for (let i = 0; i < n; i++) { P[i * 2] = x0 + e[2 + i * 2] / 10; P[i * 2 + 1] = z0 + e[3 + i * 2] / 10; if (i) cum[i] = cum[i - 1] + Math.hypot(P[i * 2] - P[i * 2 - 2], P[i * 2 + 1] - P[i * 2 - 1]); }
     const w = { fl: e[0], spur: e[1] / 1000, P, cum, n }; zugGleis(w);                 // auch ins Knotenverzeichnis der fahrenden Züge (zuege.js)
@@ -79,9 +79,10 @@ function bahnY(w, s, x, z) { const pt = feinN ? bahnPortale(w) : null; if (!(w.f
 function bahnBuendig(w, x, z) { if (w.fl & 4) return true; if (w.fl & 1) return false;   // Strassenbahn immer, sonst nur auf der Fahrbahn (Bahnübergang)
   const r = nearRoad(x, z, 9, 9, true); return !!r && r.d < r.rd.w / 2 + .9; }
 function bahnStrasseY(x, z) { const h = H(x, z); return Math.max(ground(x, z, h + .4) - .088, h + .19); }   // über dem Fahrbahnband (Gelände + 0,13–0,17 m), unter den Markierungen (+0,22 m)
-function bahnMastOrt(x, z, nx, nz, off) {                                // Mast neben dem Gleis; steht er in einer Strasse, an den Strassenrand rücken (höchstens 10 m weiter)
-  for (let k = 0; k <= 20; k++) { const o = off + k * .5, mx = x + nx * o, mz = z + nz * o, r = nearRoad(mx, mz, 9, 8, true); if (!r || r.d > r.rd.w / 2 + .4) return [mx, mz, o]; }
+function bahnMastOrt(x, z, nx, nz, off) {                                // Mast neben dem Gleis, auf der Seite mit Platz: nicht auf einem Nachbargleis und nicht in einer Strasse (höchstens 10 m weiter); [x, z, Abstand, Seite]
+  for (let k = 0; k <= 20; k++) for (const sg of [1, -1]) { const o = off + k * .5, mx = x + nx * o * sg, mz = z + nz * o * sg; if (bahnBesetzt(mx, mz, 1.9)) continue; const r = nearRoad(mx, mz, 9, 8, true); if (!r || r.d > r.rd.w / 2 + .4) return [mx, mz, o, sg]; }
   return null; }
+function bahnBesetzt(x, z, d) { const L = BAHN.G.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (L) for (let q = 0; q < L.length; q += 2) { const P = L[q].P, i = L[q + 1], x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, t = clamp(((x - x1) * dx + (z - z1) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) < d) return true; } return false; }
 function bahnTop(p) { if (p.top !== undefined) return p.top;            // Bahnsteig waagrecht: Median des Geländes längs des Umrisses + Schienenoberkante (0,42 m) + Bahnsteighöhe
   const Y = []; for (let i = 0; i < p.n; i++) { const ax = p.R[i * 2], az = p.R[i * 2 + 1], bx = p.R[(i + 1) % p.n * 2], bz = p.R[(i + 1) % p.n * 2 + 1], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 10)); for (let k = 0; k < m; k++) Y.push(H(ax + (bx - ax) * k / m, az + (bz - az) * k / m)); }
   Y.sort((a, b) => a - b); return p.top = Y[Y.length >> 1] + .42 + p.h; }
@@ -147,12 +148,12 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
         if (!(w.fl & 4)) D.push(x0 + nx * .0 - ox, y0 + hd + 1.2, z0 - oz, x1 - ox, y1 + hd + 1.2, z1 - oz); } }                   // Tragseil (genähert parallel)
     if (w.fl & 2) { const ab = w.fl & 4 ? 40 : 55, off = w.fl & 4 ? Ls / 2 + 2.6 : Ls / 2 + 1.7;                                       // Masten in festem Abstand ab Gleisanfang
       for (let s = Math.ceil(w.cum[i] / ab) * ab; s < w.cum[i] + len; s += ab) { const t = (s - w.cum[i]) / len, gx = ax + (bx - ax) * t, gz = az + (bz - az) * t, mo = bahnMastOrt(gx, gz, nx, nz, off); if (!mo) continue;
-        const [mx, mz, mo2] = mo, flushG = bahnBuendig(w, gx, gz), yg = flushG ? bahnStrasseY(gx, gz) : bahnY(w, s, gx, gz) + .27;
+        const [mx, mz, mo2, sg] = mo, qx = nx * sg, qz = nz * sg, flushG = bahnBuendig(w, gx, gz), yg = flushG ? bahnStrasseY(gx, gz) : bahnY(w, s, gx, gz) + .27;
         const yb = Math.min(H(mx, mz), w.fl & 1 ? yg - 1.2 : H(mx, mz)) - .1, yt = yg + (w.fl & 4 ? 6.0 : 7.0);
         const m0 = [mx - tx * .11 - nx * .11, 0, mz - tz * .11 - nz * .11], e = (p, dx, dz, y) => [p[0] + dx, y, p[2] + dz];
         const A = e(m0, 0, 0, yb), B = e(m0, tx * .22, tz * .22, yb), C = e(m0, tx * .22 + nx * .22, tz * .22 + nz * .22, yb), D4 = e(m0, nx * .22, nz * .22, yb), up = p => [p[0], yt, p[2]];
-        const ya = yt - .9, cx0 = mx - nx * mo2, cz0 = mz - nz * mo2, FM = MOEB_V.bahn_fl_mast, FA = MOEB_V.bahn_fl_ausleger;                // Ausleger bis über die Gleismitte
-        if (FM && FA) { bahnVorlage(FP, FM, mx - ox, yb, mz - oz, -nx, -nz, yt - yb, 1); bahnVorlage(FP, FA, mx - ox, ya, mz - oz, -nx, -nz, 1, mo2); continue; }   // aus Blender: Mast auf die Höhe, Ausleger auf die Länge gestreckt
+        const ya = yt - .9, cx0 = mx - qx * mo2, cz0 = mz - qz * mo2, FM = MOEB_V.bahn_fl_mast, FA = MOEB_V.bahn_fl_ausleger;                // Ausleger bis über die Gleismitte
+        if (FM && FA) { bahnVorlage(FP, FM, mx - ox, yb, mz - oz, -qx, -qz, yt - yb, 1); bahnVorlage(FP, FA, mx - ox, ya, mz - oz, -qx, -qz, 1, mo2); continue; }   // aus Blender: Mast auf die Höhe, Ausleger auf die Länge gestreckt
         quad(A, B, up(B), up(A), MAST); quad(B, C, up(C), up(B), MAST); quad(C, D4, up(D4), up(C), MAST); quad(D4, A, up(A), up(D4), MAST);   // Mast (Vierkant, verzinkt)
         quad([mx, ya, mz], [cx0, ya, cz0], [cx0, ya - .08, cz0], [mx, ya - .08, mz], MAST); quad([mx, ya + .5, mz], [cx0, ya - .05, cz0], [cx0, ya - .12, cz0], [mx, ya + .43, mz], MAST); } } }
   const BETON = new THREE.Color('#7b7a77'), WAND = new THREE.Color('#8f8c85'), KANTE = new THREE.Color('#cfccc3');   // Belag asphaltgrau (genähert), Randsteine hell

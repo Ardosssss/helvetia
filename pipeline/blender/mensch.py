@@ -237,6 +237,8 @@ def figur(name, lang, ziel, arm):
             ort, _, fi, _ = bvh.find_nearest(v.co); vi = list(grund.polygons[fi].vertices); ab = [1 / (1e-6 + (grund.vertices[i].co - ort).length) for i in vi]
             for i, a in zip(vi, ab):
                 for n, w in gw[i].items(): ws[n] = ws.get(n, 0) + a * w / sum(ab)
+        if y > .925:                                        # Oberteil und Bund folgen nur der Hüfte: Anteile der Beine liessen den Saum beim Gehen und Sitzen ausfransen
+            f = 1 - float(kopf.stufe(.925, .995, np.float64(y))); ws = {n: w * (f if n.startswith(('leg', 'shin')) else 1) for n, w in ws.items()}; ws = {n: w for n, w in ws.items() if w > 1e-5}
         if not ws: ws = {'hips': 1.0}
         q = {n: w ** 3 for n, w in sorted(ws.items(), key=lambda e: -e[1])[:4]}; s = sum(q.values())
         for n, w in q.items(): o.vertex_groups[n].add([v.index], w / s, 'REPLACE')

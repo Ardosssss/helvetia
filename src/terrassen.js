@@ -16,8 +16,8 @@ function trsModelle() { const T = zugBauer(), S = zugBauer(), U = zugBauer();
   return [T.geo(), S.geo(), U.geo()]; }
 function trsInit() { const [gT, gS, gU] = trsModelle(), mk = (g, n, farbe) => { const m = new THREE.InstancedMesh(g, ZUG_MAT, n); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; if (farbe) m.setColorAt(0, new THREE.Color()); scene.add(m); return m; };
   TRS.M = { tisch: mk(gT, TRS_MT), stuhl: mk(gS, TRS_MT * 2), schirm: mk(gU, TRS_MT / 2, true) };
-  const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0xd9d4c7], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0xf2f2ee], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(4711);
-  for (let i = 0; i < TRS_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 });
+  const r = rng32(4711);
+  for (let i = 0; i < TRS_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.hips.position.y = .53; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = -Math.PI / 2; P['shin' + n].rotation.x = Math.PI / 2; P['arm' + n].rotation.x = -.7; P['fore' + n].rotation.x = -.8; }   // sitzen, Unterarme auf dem Tisch
     P.sh.visible = false; P.g.visible = false; scene.add(P.g); TRS.P.push({ P, platz: null, ph: r() * 6 }); } }
 // Tische einer Gaststätte: [{ x, y, z, a }] (a: Richtung quer zur Strasse), [] wenn kein Platz, null solange Region oder Häuserverzeichnis fehlen

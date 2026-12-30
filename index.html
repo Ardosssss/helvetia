@@ -5100,13 +5100,14 @@ function objVisible(px, pz) { for (const R of regions.values()) if (R.state === 
    Ein durchgehender, weich verformter Körper mit Skelett statt neun Einzelteilen. Die Gelenke heissen wie bisher (hips, armL/R, foreL/R, legL/R, shinL/R; Ruhelage ohne Drehung mit hängenden Armen),
    also bewegt animHuman sie unverändert. Schultern schmaler und Arme länger als bei der alten Figur (wirklichkeitsnäher). Bewegungen: Gehen, Rennen, Sitzen, Klettern, Schwimmen, Schlagen. Ein Zeichenaufruf je Figur statt neun.
    Der Kopf hat Nase, Ohren, Augenhöhlen, Lippen und Haaransatz (Form in pipeline/blender/kopf.py), die Hände haben Finger. Je Ecke ist die Umgebungsverdeckung eingerechnet (Achseln, Schritt, unter dem Kinn).
-   Hosenbeine und lange Ärmel liegen nicht an, sondern fallen als Stoff (menschStoff), auf dem Desktop mit Falten an Knie, Ellbogen, Knöchel und Bund (genähert, im Shader).
+   Hosenbeine und lange Ärmel liegen nicht an, sondern fallen als Stoff (menschStoff), auf dem Desktop mit Falten an Knie, Ellbogen, Knöchel und Bund, Rippbund, Nähten und Taschen;
+   Haare haben Strähnen und ein Glanzband, die Haut rötere Wangen, Nase und Ohren und bei kurzen Haaren einen Bartschatten (genähert, im Shader).
    Bereiche je Ecke (Haut, Haare und Brauen, Oberteil, Ärmel, Hose, Schuhe, Iris, Kragen, Augenweiss, Lippen, Oberarm wie Oberteil oder st.oberarm,
    Beine wie Hose oder st.beine) werden je Figur gefärbt. Lage, Normalen, Gewichte und Dreiecke teilen alle Figuren.
    Detailstufen nach Abstand: fein (rund 11 000 Dreiecke) bis 15 m, grob (2400) bis 45 m, fern (800, ohne Gesichtsteile) dahinter; das Handy lädt nur grob und fern.
    Schatten werfen nur Figuren bis 40 m. Eigenes Material und eigenes Schattenmaterial, damit der Renderer nicht bei jedem Wechsel zwischen verformten
    und starren Körpern das Shaderprogramm neu wählt. Fehlt die Datei oder ist sie unlesbar, baut makeHuman die alte Figur aus Einzelteilen. */
-const MODELL_V = '09e7cca6a2';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
+const MODELL_V = 'a266947322';                         // Inhalts-Hash der Modelle (build.sh), an die Adressen gehängt, damit nach einem Livegang keine alten Dateien aus dem Zwischenspeicher kommen
 const MENSCH_STUFEN = [15, 45];
 const MENSCH = { V: null, K: null, alle: [], mat: new THREE.MeshLambertMaterial({ vertexColors: true }), tiefe: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), kugel: new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.4) };   // Kugel für die Sichtprüfung: deckt jede Haltung (auch liegend und mit erhobenen Armen)
 function glbLesen(buf) {                                // glb (glTF 2.0, binär): JSON- und BIN-Block, Zugriff auf eng gepackte Accessoren
@@ -5128,12 +5129,14 @@ function glbBereich(f) {                              // Bereich je Ecke aus COL
 function menschFrei(f, reg) {                         // Umgebungsverdeckung je Ecke: Alpha 128 bis 255 (Bit 3 nicht gesetzt) oder 0 bis 125 (gesetzt), beide 0 bis 1
   const n = reg.length, a = new Float32Array(n), m = f.norm || 1; for (let i = 0; i < n; i++) { const w = f.k > 3 ? f.a[i * f.k + 3] / m : 1; a[i] = Math.max(0, Math.min(1, reg[i] & 8 ? w / .49 : (w - .502) / .498)); } return a; }
 /* Stoff statt enger Haut: Hosenbeine (ausser bei blossen Beinen) und lange Ärmel stehen vom Körper ab und fallen gerade bis auf den Schuh bzw. ans Handgelenk. Einmal je Netz und Kleidung gerechnet, alle Figuren teilen das Ergebnis. */
-function menschStoff(V, hose, lang) {
-  const key = (hose ? 'h' : '') + (lang ? 'a' : ''); if (!key) return V.pos; V.stoff = V.stoff || {}; if (V.stoff[key]) return V.stoff[key];
+function menschStoff(V, hose, lang, shorts, tshirt) {
+  const key = (hose ? 'h' : '') + (lang ? 'a' : '') + (shorts ? 's' : '') + (tshirt ? 't' : ''); if (!key) return V.pos; V.stoff = V.stoff || {}; if (V.stoff[key]) return V.stoff[key];
   const a = V.pos.array.slice(), N = V.nor.array, m = V.nor.normalized ? 127 : 1, K = [[.90, 0], [.78, .004], [.66, .007], [.50, .011], [.38, .008], [.28, .013], [.18, .021], [.088, .024]];
   for (let i = 0; i < V.reg.length; i++) { const g = V.reg[i], x = a[i * 3], y = a[i * 3 + 1], z = a[i * 3 + 2], s = x < 0 ? -1 : 1;
     if (hose && (g === 11 || g === 4) && y < .9) { let k = 0; while (k < K.length - 2 && y < K[k + 1][0]) k++; const f = Math.min(1, (K[k][0] - y) / (K[k][0] - K[k + 1][0])), d = K[k][1] + (K[k + 1][1] - K[k][1]) * f, dx = x - .095 * s, dz = z + .002, r = Math.hypot(dx, dz) || 1;
       a[i * 3] += dx / r * d; a[i * 3 + 2] += dz / r * d; if (y < .092) a[i * 3 + 1] -= .036; }                         // Saum bis auf den Schuh
+    else if (shorts && g === 4 && y < .92) { const f = Math.min(1, (.92 - y) / .16), dx = x - .095 * s, dz = z + .002, r = Math.hypot(dx, dz) || 1; a[i * 3] += dx / r * .017 * f; a[i * 3 + 2] += dz / r * .017 * f; }      // kurze Hose steht am Oberschenkel ab
+    else if (tshirt && g === 10) { const h = 1.465 + (x * s - .2) * -Math.sin(.21) + (y - 1.465) * Math.cos(.21), d = .012 * Math.max(0, Math.min(1, (1.36 - h) / .19)); for (let k = 0; k < 3; k++) a[i * 3 + k] += N[i * V.nor.itemSize + k] / m * d; }   // weiter kurzer Ärmel
     else if (lang && (g === 3 || g === 10)) { const h = 1.465 + (x * s - .2) * -Math.sin(.21) * 1 + (y - 1.465) * Math.cos(.21), d = h > 1.35 ? 0 : h > 1.15 ? .005 * (1.35 - h) / .2 : .005 + .005 * Math.min(1, (1.15 - h) / .24), l = h < .912 ? .014 : 0;   // h: Höhe am hängenden Arm
       a[i * 3] += N[i * V.nor.itemSize] / m * d + s * Math.sin(.21) * l; a[i * 3 + 1] += N[i * V.nor.itemSize + 1] / m * d - Math.cos(.21) * l; a[i * 3 + 2] += N[i * V.nor.itemSize + 2] / m * d; } }
   return V.stoff[key] = new THREE.BufferAttribute(a, 3);
@@ -5147,14 +5150,42 @@ float mfR(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f)
   return mix(mix(mix(mfH(i), mfH(i + vec3(1, 0, 0)), f.x), mix(mfH(i + vec3(0, 1, 0)), mfH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(mfH(i + vec3(0, 0, 1)), mfH(i + vec3(1, 0, 1)), f.x), mix(mfH(i + vec3(0, 1, 1)), mfH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 float mfG(float a, float b) { a /= b; return exp(-a * a); }
 float falten(vec3 p) { float s = p.x < 0.0 ? -1.0 : 1.0, bein = 1.0 - smoothstep(.86, .96, p.y), arm = (1.0 - bein) * smoothstep(.185, .215, abs(p.x) + (1.4 - p.y) * .02);
-  float w = .28 + bein * (.9 * mfG(p.y - .50, .07) + 1.0 * mfG(p.y - .12, .08) + .7 * mfG(p.y - .84, .06)) + arm * (.9 * mfG(p.y - 1.17, .06) + .6 * mfG(p.y - .95, .05) + .6 * mfG(p.y - 1.40, .05)) + (1.0 - bein) * (1.0 - arm) * .6 * mfG(p.y - 1.05, .06);
+  float w = .16 + .12 * bein + bein * (.9 * mfG(p.y - .50, .07) + 1.0 * mfG(p.y - .12, .08) + .7 * mfG(p.y - .84, .06)) + arm * (.9 * mfG(p.y - 1.17, .06) + .6 * mfG(p.y - .95, .05) + .25 * mfG(p.y - 1.40, .05)) + (1.0 - bein) * (1.0 - arm) * .6 * mfG(p.y - 1.05, .06);
   vec3 q = vec3(p.x * 9.0 + s * 3.0, p.y * 26.0 + (p.x * s) * 22.0 * (1.0 - bein) + p.z * 14.0, p.z * 9.0); float n = mfR(q + 1.6 * mfR(q * .45 + 7.0)), m = mfR(q * vec3(1.9, 2.1, 1.9) + 31.0);
   return w * (.0042 * (1.0 - abs(2.0 * n - 1.0)) + .0014 * m); }`)
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-if (vStoff > .5) { float fw = length(fwidth(vRuhe)) * 26.0, aus = 1.0 - smoothstep(.35, 1.1, fw);
-  if (aus > 0.0) { float h = falten(vRuhe) * aus; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1);
-    vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); normal = normalize(abs(det) * normal - g); diffuseColor.rgb *= .90 + 24.0 * h; } }`);
-}; MENSCH.mat.customProgramCacheKey = () => 'mensch-stoff1'; }
+float mGl = 0.0; vec3 mT = vec3(0.0); { vec3 p = vRuhe, sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1), px = length(fwidth(vRuhe)), h = 0.0;
+  if (vStoff > .5 && vStoff < 1.5 || vStoff > 4.5) { float fw = px * 26.0, aus = 1.0 - smoothstep(.35, 1.1, fw), hf = 0.0;                                      // Stoff: Falten, Bündchen, Nähte
+    if (aus > 0.0) { hf = falten(p); h = hf * aus; } float s = p.x < 0.0 ? -1.0 : 1.0, nah = 1.0 - smoothstep(.0012, .0035, px), arm = 1.465 - (p.x * s - .2) * .2085 + (p.y - 1.465) * .978, ax = abs(p.x) - (.2 + (1.465 - p.y) * .2131), d = 1.0;
+    if (vStoff < 1.5 && nah > 0.0) { bool am = p.y < 1.36 && ax > -.062; float rip = am ? smoothstep(.985, .975, arm) : smoothstep(1.058, 1.050, p.y), w = am ? atan(p.z, ax) * 17.0 : atan(p.x, p.z) * 62.0;   // Rippbund am Saum und an den Ärmeln, darüber feines Gestrick
+      float q = .5 + .5 * cos(w); h += rip * nah * .0011 * q; d *= mix(1.0, .74 + .30 * q, rip * nah) * (1.0 - .22 * nah * (am ? mfG(arm - .981, .0022) : mfG(p.y - 1.054, .0022)));
+      float m = 1.0 - smoothstep(.0005, .0014, px), a2 = am ? atan(p.z, ax) * .045 : atan(p.x, p.z) * .15; vec2 k = vec2(a2 / .0052, p.y / .0044); k.y += abs(fract(k.x) - .5) * 1.1; d *= 1.0 + m * (1.0 - rip) * .16 * (smoothstep(.05, .45, abs(fract(k.y) - .5)) * smoothstep(.02, .2, abs(fract(k.x) - .5)) - .55); }
+    if (vStoff > 9.5) { bool am = p.y < 1.40 && ax > -.062; float u = am ? atan(p.z, ax) * .045 : atan(p.x, p.z) * .150, v = am ? arm : p.y;                                                  // T-Shirt, Hemd: Saumnähte, Streifen, Karo, Knopfleiste
+      if (nah > 0.0) d *= 1.0 - nah * .24 * (am ? mfG(arm - 1.182, .0018) : mfG(p.y - 1.020, .0018)) - nah * .16 * (am ? 0.0 : mfG(length(vec2(p.x, p.z + .01)) - .083, .0022) * step(1.44, p.y));
+      if (vStoff > 10.5 && vStoff < 11.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.74, .73, .70), smoothstep(-.12, .12, (abs(fract(v / .046) - .5) - .25) * 4.0) * (1.0 - smoothstep(.006, .02, px)) * .92 + .46 * smoothstep(.006, .02, px));
+      if (vStoff > 11.5 && vStoff < 12.5) { vec2 k = abs(fract(vec2(u / .058, v / .058)) - .5), b = smoothstep(.22, .28, k), l = smoothstep(.030, .012, abs(k - .11)); float f = 1.0 - smoothstep(.006, .02, px); d *= mix(.72, .46 + .27 * (b.x + b.y), f); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.70, .68, .62), .55 * max(l.x, l.y) * f); }
+      if (vStoff > 11.5 && nah > 0.0 && !am && p.z > 0.0 && p.y < 1.50) { float kn = mfG(length(vec2(p.x, (fract(p.y / .086) - .5) * .086)), .0045); d *= 1.0 - nah * .50 * (mfG(p.x - .017, .0019) + mfG(p.x + .017, .0014) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.66, .64, .58), kn * nah);
+        vec2 ta = abs(vec2(p.x - .080, p.y - 1.340)) - vec2(.040, .046); float t = max(ta.x, ta.y); d *= 1.0 - nah * .40 * mfG(t, .0018); } }
+    if (vStoff > 4.5 && vStoff < 5.5 && nah > 0.0) { float lx = p.x - .095 * s, a = atan(lx * s, p.z), n = mfR(p * vec3(420.0, 260.0, 420.0)) - .5; d *= 1.0 + .14 * n * (1.0 - smoothstep(.0006, .002, px));             // Hose: Köper, Seitennaht, Taschen, Schlitz, Saumnaht
+      float na = p.y < .92 ? mfG(abs(a) - 1.45, .035) : mfG(abs(atan(p.x, p.z)) - 1.5, .02), tz = p.z > 0.0 ? mfG(p.y - (.965 - 1.5 * max(0.0, abs(p.x) - .085)), .0022) * step(.085, abs(p.x)) : mfG(p.y - .955, .0022) * step(.035, abs(p.x)) * step(abs(p.x), .125), sl = p.z > 0.0 ? mfG(p.x - .006, .0016) * step(.87, p.y) : mfG(p.x, .0018) * step(.84, p.y), su = mfG(p.y - .108, .0018);
+      float z = max(max(na, tz), max(sl, su)) * nah; d *= 1.0 - .42 * z; h -= .0009 * z; h += .0004 * nah * mfG(p.y - .116, .004); }
+    diffuseColor.rgb *= d * (.90 + 24.0 * hf * aus); }
+  else if (vStoff > 1.5 && vStoff < 2.5 && p.y > 1.45) { vec2 c = vec2(p.x, p.z + .032); float w = atan(c.x, c.y), g = length(vec3(c, (1.858 - p.y) * 1.1)), nah = 1.0 - smoothstep(.0016, .0050, px);        // Haar: Strähnen vom Wirbel aus, Grund dunkel, Spitzen heller
+    float a = mfR(vec3(w * 16.0 + 2.2 * sin(g * 26.0 + w * 3.0), g * 11.0, 3.0)), b = mfR(vec3(w * 58.0 + 3.0 * a, g * 24.0, 9.0)), e = mfR(vec3(w * 150.0 + 4.0 * b, g * 40.0, 17.0)), k = a * .42 + b * .36 + e * .22 * nah;
+    diffuseColor.rgb = diffuseColor.rgb * (.42 + 1.25 * k) + vec3(.012, .009, .006) * k * nah; h = (.0052 * a + .0026 * b + .0012 * e * nah) * (1.0 - smoothstep(.006, .016, px)); mGl = .5 + .9 * k; mT = (dFdx(g) * r1 + dFdy(g) * r2) * sign(det); }
+  else if (vStoff > 2.5 && vStoff < 4.5) { float s = abs(p.x), nah = 1.0 - smoothstep(.0008, .0030, px);                                                                // Haut: Wangen, Nase, Ohren und Knöchel röter, Augenhöhlen kühler, Bartschatten, Poren
+    if (p.y > 1.60) { float rot = .85 * mfG(length(vec3(s - .046, p.y - 1.706, (p.z - .066) * .6)), .021) + .9 * mfG(length(vec3(s, p.y - 1.711, p.z - .104)), .013) + .7 * smoothstep(.071, .080, s), auge = mfG(length(vec2(s - .031, (p.y - 1.738) * 1.5)), .016) * step(.05, p.z);
+      diffuseColor.rgb *= mix(vec3(1.0), vec3(1.07, .86, .82), min(rot, 1.0) * .62) * mix(vec3(1.0), vec3(.90, .86, .90), auge * .55);
+      if (vStoff > 3.5) { float bart = smoothstep(.000, .035, p.z + .012) * (1.0 - smoothstep(1.684, 1.702, p.y - .35 * max(0.0, s - .03))) * smoothstep(1.618, 1.640, p.y + .3 * max(0.0, p.z - .03)); bart = max(bart, mfG(p.y - 1.694, .006) * step(s, .026) * step(.07, p.z)); diffuseColor.rgb *= mix(vec3(1.0), vec3(.70, .72, .76), bart * (.50 + .30 * nah * (mfR(p * 900.0) - .5))); } }
+    else { float ha = smoothstep(.93, .90, 1.465 - (s - .2) * .2085 + (p.y - 1.465) * .978) * step(.15, s); diffuseColor.rgb *= mix(vec3(1.0), vec3(1.04, .90, .87), ha * .45); }
+    float po = mfR(p * 520.0) - .5, gr = mfR(p * 46.0) - .5; diffuseColor.rgb *= 1.0 + .07 * gr + .06 * po * nah; h = .00022 * po * nah; }
+  if (h != 0.0) { vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); normal = normalize(abs(det) * normal - g); } }`)
+    .replace('#include <opaque_fragment>', `#if NUM_DIR_LIGHTS > 0
+if (mGl > 0.0 && dot(mT, mT) > 0.0) { vec3 T = normalize(mT), Hh = normalize(directionalLights[0].direction + normalize(vViewPosition)); float th = dot(T, Hh), s = sqrt(max(0.0, 1.0 - th * th)), li = clamp(dot(reflectedLight.directDiffuse, vec3(.33)) / max(dot(diffuseColor.rgb, vec3(.33)), 1e-3) * 1.6, 0.0, 1.0);   // Glanzband quer zu den Strähnen
+  outgoingLight += directionalLights[0].color * (.030 * pow(s, 28.0) + (diffuseColor.rgb * .22 + .010) * pow(s, 9.0)) * mGl * li; }
+#endif
+#include <opaque_fragment>`);
+}; MENSCH.mat.customProgramCacheKey = () => 'mensch-stoff2'; }
 async function menschLaden() {                         // Desktop: fein (nah) aus mensch.glb, grob und fern aus mensch_grob.glb, Handy nur mensch_grob.glb
   for (const datei of coarse ? ['modelle/mensch_grob.glb'] : ['modelle/mensch.glb', 'modelle/mensch_grob.glb'])
     try { const r = await fetch(datei + '?v=' + MODELL_V); if (!r.ok) continue; const { js, acc } = glbLesen(await r.arrayBuffer()), sk = js.skins[0], m = new THREE.Matrix4(), welt = {}, eltern = {};
@@ -5172,15 +5203,27 @@ async function menschLaden() {                         // Desktop: fein (nah) au
       MENSCH.K = MENSCH.K || K; MENSCH.V = V;
     } catch (e) { console.warn('Menschenfigur (' + datei + ') nicht geladen:', e.message); }
 }
+/* Kleidung der Passanten an einem Sommertag (gestreut, genähert): gut die Hälfte T-Shirts, dazu Hemden, ärmellose Oberteile und einige Pullover; ein Drittel kurze Hosen. r: Zufallsgenerator */
+function passant(r, kind) {
+  const w = a => a[r() * a.length | 0], skin = w([0xe2b595, 0xdcab88, 0xd8a582, 0xc48d69, 0x946547, 0x6a4830]), long = r() < .48, st = { skin, long, hair: w(kind ? [0x3a281a, 0x6b4a2a, 0x9a7444, 0xb8925a, 0x1c1613] : [0x2a1d14, 0x14110f, 0x4a3220, 0x6b4a2a, 0x8a6238, 0xb8925a, 0x8d8b88, 0xb9b5ae]) };
+  const o = r(), uni = [0xe9e7e1, 0xe9e7e1, 0x23324a, 0x2a2b2e, 0x6d7276, 0x5b6b4a, 0x9c2f2a, 0x8fb0cc, 0xc9b590, 0xc8922f, 0xb9747c, 0x2f6b6b, 0x3f6aa3];
+  if (o < .54 || (kind && o < .8)) Object.assign(st, { tshirt: true, stoff: r() < .22 ? 11 : 10, sleeve: skin, collar: skin, top: w(uni) });
+  else if (o < .66 && long) Object.assign(st, { stoff: 10, oberarm: skin, sleeve: skin, collar: skin, top: w(uni) });
+  else if (o < .86) Object.assign(st, r() < .4 ? { stoff: 12, top: w([0x3b5f94, 0x9a3a34, 0x4b6b52, 0x5f6670]) } : { stoff: 13, top: w([0xe9e7e1, 0x9dbbd6, 0xdedbd2, 0x33445f, 0xb8a98a]) });
+  else Object.assign(st, { stoff: 1, top: w([0x24324a, 0x7a2f35, 0x5c6a5a, 0x8a8478, 0xb98a3c]), collar: r() < .4 ? 0xe4e2da : undefined });
+  if (st.collar === undefined) delete st.collar;
+  st.bottom = w([0x35496b, 0x3f5679, 0x2a3850, 0x24262a, 0x24262a, 0xa8987a, 0x6f6a5e, 0x595e64, 0x4d5641]); if (r() < (kind ? .6 : .34)) { st.shorts = true; st.beine = skin; }
+  st.shoes = w([0xe6e4de, 0xe6e4de, 0x1c1c1d, 0x5a3f2a, 0x77797a, 0x2f3b52]); return st; }
 function menschBauen(st) {                              // Figur mit Skelett, oder null, wenn das Modell fehlt
   const art = 'mensch_' + (st.long ? 'lang' : 'kurz'), S = MENSCH.V ? [art, art + '_grob', art + '_fern'].map(n => MENSCH.V[n]).filter(Boolean) : []; if (!S.length || !MENSCH.K) return null;
   const lip = new THREE.Color(st.skin).lerp(_col.set(0x9c4a48), .4).getHex(), F = [st.skin, st.hair, st.top, st.sleeve || st.top, st.bottom, st.shoes, 0x2b211b, st.collar || st.top, 0xe9e5dc, lip, st.oberarm !== undefined ? st.oberarm : st.top, st.beine !== undefined ? st.beine : st.bottom].map(c => { _col.set(c); return [_col.r, _col.g, _col.b]; });
   if (st.skin === st.hair && st.skin === st.top) for (const i of [6, 8, 9]) F[i] = F[0];                                             // Statuen: Augen und Lippen aus demselben Stein
-  const hose = st.beine === undefined, lang = st.oberarm === undefined && (st.sleeve === undefined || st.sleeve !== st.skin), sohle = st.shoes === st.skin ? F[0] : F[6], tuch = [0, 0, 1, lang ? 1 : 0, 1, 0, 0, 0, 0, 0, st.oberarm === undefined ? 1 : 0, hose ? 1 : 0];
+  const hose = st.beine === undefined, lang = st.oberarm === undefined && (st.sleeve === undefined || st.sleeve !== st.skin), sohle = st.shoes === st.skin ? F[0] : F[6], stein = st.skin === st.hair && st.skin === st.top, haut = stein ? 0 : st.long ? 3 : 4,
+    tuch = [haut, stein ? 0 : 2, st.top === st.skin ? haut : st.stoff || 1, lang ? st.stoff || 1 : haut, 5, 0, 0, st.collar === st.skin ? haut : 0, 0, 0, st.oberarm === undefined ? st.stoff || 1 : haut, hose ? 5 : haut];   // je Ecke: 0 glatt, 1 Oberteil, 2 Haar, 3 Haut, 4 Haut mit Bartschatten, 5 Hose, 10 T-Shirt, 11 gestreift, 12 kariertes Hemd, 13 Hemd
   const G = S.map(V => { const n = V.reg.length, geo = new THREE.BufferGeometry(), col = new Float32Array(n * 3), stoff = new Uint8Array(n);
     for (let i = 0; i < n; i++) { const g = V.reg[i], f = g === 6 && V.pos.array[i * 3 + 1] < .1 ? sohle : F[g], h = .35 + .65 * V.frei[i]; col[i * 3] = f[0] * h; col[i * 3 + 1] = f[1] * h; col[i * 3 + 2] = f[2] * h; stoff[i] = tuch[g]; }
     if (!coarse) geo.setAttribute('aStoff', new THREE.BufferAttribute(stoff, 1));
-    geo.setAttribute('position', menschStoff(V, hose, lang)); geo.setAttribute('normal', V.nor); geo.setAttribute('skinIndex', V.si); geo.setAttribute('skinWeight', V.sw); geo.setIndex(V.idx);
+    geo.setAttribute('position', menschStoff(V, hose, lang, !!st.shorts, !!st.tshirt)); geo.setAttribute('normal', V.nor); geo.setAttribute('skinIndex', V.si); geo.setAttribute('skinWeight', V.sw); geo.setIndex(V.idx);
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.boundingSphere = MENSCH.kugel; return geo; });
   const P = {}, kn = MENSCH.K.map(k => { const b = new THREE.Bone(); b.name = k.n; b.position.copy(k.p); P[k.n] = b; return b; }), mesh = new THREE.SkinnedMesh(G[0], MENSCH.mat);
   MENSCH.K.forEach((k, i) => { if (k.e) P[k.e].add(kn[i]); else mesh.add(kn[i]); });
@@ -5667,8 +5710,7 @@ const HUND_FELL = [['#7a5230', '#4a3020'], ['#1d1d1f', '#3a3a3c'], ['#d9b27a', '
 function hundGeo(k) { const F = HUND_FELL[k]; return tierGeo(KUH.H, 'hund', [F[0], F[1], '#111111', '#141210', '#b3262b']) || HUND_GEO[k]; }   // Hund aus Blender (modelle/hund.glb, pipeline/blender/hund.py): Fell, Abzeichen, Nase, Augen, rotes Halsband
 const RUCK_GEO = new THREE.BoxGeometry(.3, .42, .17), RUCK_MAT = ['#b3262b', '#2b5d8a', '#3f6b3a', '#d9822b', '#3a3d42'].map(c => new THREE.MeshLambertMaterial({ color: c }));   // Rucksäcke der Wanderer
 function buildPeds() {
-  const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0x5a2d1a], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x4a7a8a], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x2d3a2f, 0x6b6f76];
-  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 5 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 }); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(hundGeo(i % HUND_GEO.length), ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
+  const r = rng32(31); for (let i = 0; i < (coarse ? 14 : 26); i++) { const P = makeHuman(passant(r)); P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); const ruck = new THREE.Mesh(RUCK_GEO, RUCK_MAT[i % RUCK_MAT.length]); ruck.position.set(0, .36, -.2); ruck.visible = false; ruck.castShadow = true; P.hips.add(ruck); let hund = null; if (i % 4 === 1) { const m = new THREE.Mesh(hundGeo(i % HUND_GEO.length), ZUG_MAT), l = new THREE.Mesh(LEINE_GEO, LEINE_MAT); m.castShadow = true; m.visible = l.visible = false; scene.add(m, l); hund = { m, l, s: .85 + r() * .4 }; }   // jeder vierte mit Hund
     peds.push({ hund, ruck, P, rd: null, s: 0, dir: 1, off: 0, x: 0, z: 0, y: 1e9, sp: 1.25 + r() * .5, ph: r() * 6, down: 0, live: false }); }
 }
 const _hdV = new THREE.Vector3(), _hdQ = new THREE.Quaternion(), _hdU = new THREE.Vector3(0, 1, 0);
@@ -5732,8 +5774,8 @@ function updFzLicht(px, pz) { const n = nightMats.length ? nightMats[0].emissive
    Tagsüber (8 bis 20 Uhr) sitzen auf rund einem Drittel der Bänke bis 70 m von der Figur (fester Zufall je Bank) eine oder zwei Personen, höchstens 10 (Handy 5).
    Bänke aus der Strassenmöblierung (src/moebel.js, BANK). Sitzhaltung: Oberschenkel waagrecht, Unterschenkel senkrecht, Hände im Schoss; dazu ein leichtes Atmen. */
 const SITZ = { P: [], t: 0, nT: 0 }, SITZ_N = coarse ? 5 : 10;
-function sitzInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0xd9d4c7], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x8d6e63], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(77);
-  for (let i = 0; i < SITZ_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 });
+function sitzInit() { const r = rng32(77);
+  for (let i = 0; i < SITZ_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.hips.position.y = .53; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = -Math.PI / 2; P['shin' + n].rotation.x = Math.PI / 2; P['arm' + n].rotation.x = -.35; P['fore' + n].rotation.x = -.9; }   // sitzen
     P.armL.rotation.z = -.12; P.armR.rotation.z = .12; P.sh.visible = false; P.g.visible = false; scene.add(P.g); SITZ.P.push({ P, bank: null, ph: r() * 6 }); } }
 const sitzHash = b => { const h = Math.sin(b.x * 12.9898 + b.z * 78.233) * 43758.5453; return h - Math.floor(h); };
@@ -5750,8 +5792,8 @@ function updSitzende(dt, px, pz) { if (!started) return; if (!SITZ.P.length) sit
    Von 9 bis 19 Uhr spielen bei den Spielgeräten der Strassenmöblierung (src/moebel.js, SPIEL) bis 60 m von der Figur 1 bis 3 Kinder je Spielplatz (fester Zufall), höchstens 8 (Handy 4):
    Sie gehen um die Geräte, bleiben stehen oder sitzen im Sandkasten. Kleine Figuren (0,5- bis 0,65-fach), Kleidung bunt. */
 const KIND = { P: [], t: 0, nT: 0 }, KIND_N = coarse ? 4 : 8;
-function kindInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], tops = [0xd7262b, 0xf4c400, 0x1f7ac2, 0x2d8a4e, 0xe0602a, 0x8e2fa0, 0xf2f2ee], bots = [0x23262b, 0x3b4a66, 0x1f7ac2, 0xd36a8a], r = rng32(99);
-  for (let i = 0; i < KIND_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: r() < .5 ? 0x6b4a2a : 0xb8925a, top: tops[r() * 7 | 0], bottom: bots[r() * 4 | 0], shoes: tops[r() * 7 | 0], long: r() < .5 });
+function kindInit() { const tops = [0xd7262b, 0xf4c400, 0x1f7ac2, 0x2d8a4e, 0xe0602a, 0x8e2fa0, 0xf2f2ee], r = rng32(99);
+  for (let i = 0; i < KIND_N; i++) { const st = passant(r, true); st.top = tops[r() * 7 | 0]; st.shoes = tops[r() * 7 | 0]; const P = makeHuman(st);
     P.g.scale.setScalar(.5 + r() * .15); P.g.visible = false; scene.add(P.g); KIND.P.push({ P, platz: null, x: 0, z: 0, a: 0, tx: 0, tz: 0, t: 0, sitz: false, ph: r() * 6 }); } }
 function kindSitzen(P, an) { P.hips.position.y = an ? .25 : .93; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = an ? -Math.PI / 2 : 0; P['shin' + n].rotation.x = an ? .15 : 0; } }   // im Sand sitzen: Beine nach vorn
 function updKinder(dt, px, pz) { if (!started) return; if (!KIND.P.length) kindInit(); KIND.t += dt; const tag = state.time >= 9 && state.time <= 19;
@@ -5770,8 +5812,8 @@ function updKinder(dt, px, pz) { if (!started) return; if (!KIND.P.length) kindI
    Von 6 bis 22 Uhr stehen an den Haltestellen bis 80 m von der Figur 1 bis 3 Personen beim Schild (fester Zufall), höchstens 8 (Handy 4). Hält ein Bus (src/d_ent.js, t.halt),
    gehen sie zu ihm und steigen ein; danach bleibt die Haltestelle 1 bis 3 Minuten leer. */
 const BW = { P: [], t: 0, nT: 0, leer: new Map() }, BW_N = coarse ? 4 : 8;
-function bwInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x8d6e63], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(55);
-  for (let i = 0; i < BW_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: [0x2a1d14, 0x6b4a2a, 0xb8925a, 0x8d8d8d][r() * 4 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: 0x1a1a1a, long: r() < .45 });
+function bwInit() { const r = rng32(55);
+  for (let i = 0; i < BW_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); BW.P.push({ P, h: null, x: 0, z: 0, a: 0, ziel: null, ph: r() * 6 }); } }
 function updBuswartende(dt, px, pz) { if (!started) return; if (!BW.P.length) bwInit(); BW.t += dt; const tag = state.time >= 6 && state.time <= 22;
   for (const w of BW.P) { if (!w.h) continue;
@@ -7549,8 +7591,8 @@ function trsModelle() { const T = zugBauer(), S = zugBauer(), U = zugBauer();
   return [T.geo(), S.geo(), U.geo()]; }
 function trsInit() { const [gT, gS, gU] = trsModelle(), mk = (g, n, farbe) => { const m = new THREE.InstancedMesh(g, ZUG_MAT, n); m.count = 0; m.frustumCulled = false; m.castShadow = !coarse; if (farbe) m.setColorAt(0, new THREE.Color()); scene.add(m); return m; };
   TRS.M = { tisch: mk(gT, TRS_MT), stuhl: mk(gS, TRS_MT * 2), schirm: mk(gU, TRS_MT / 2, true) };
-  const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0xd9d4c7], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0xf2f2ee], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(4711);
-  for (let i = 0; i < TRS_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 });
+  const r = rng32(4711);
+  for (let i = 0; i < TRS_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.hips.position.y = .53; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = -Math.PI / 2; P['shin' + n].rotation.x = Math.PI / 2; P['arm' + n].rotation.x = -.7; P['fore' + n].rotation.x = -.8; }   // sitzen, Unterarme auf dem Tisch
     P.sh.visible = false; P.g.visible = false; scene.add(P.g); TRS.P.push({ P, platz: null, ph: r() * 6 }); } }
 // Tische einer Gaststätte: [{ x, y, z, a }] (a: Richtung quer zur Strasse), [] wenn kein Platz, null solange Region oder Häuserverzeichnis fehlen

@@ -2,8 +2,8 @@
    Tagsüber (8 bis 20 Uhr) sitzen auf rund einem Drittel der Bänke bis 70 m von der Figur (fester Zufall je Bank) eine oder zwei Personen, höchstens 10 (Handy 5).
    Bänke aus der Strassenmöblierung (src/moebel.js, BANK). Sitzhaltung: Oberschenkel waagrecht, Unterschenkel senkrecht, Hände im Schoss; dazu ein leichtes Atmen. */
 const SITZ = { P: [], t: 0, nT: 0 }, SITZ_N = coarse ? 5 : 10;
-function sitzInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], hairs = [0x2a1d14, 0x14110f, 0x6b4a2a, 0xb8925a, 0x8d8d8d, 0xd9d4c7], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x8d6e63], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(77);
-  for (let i = 0; i < SITZ_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: hairs[r() * 6 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: r() < .5 ? 0x1a1a1a : 0xe8e8e4, long: r() < .45 });
+function sitzInit() { const r = rng32(77);
+  for (let i = 0; i < SITZ_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.hips.position.y = .53; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = -Math.PI / 2; P['shin' + n].rotation.x = Math.PI / 2; P['arm' + n].rotation.x = -.35; P['fore' + n].rotation.x = -.9; }   // sitzen
     P.armL.rotation.z = -.12; P.armR.rotation.z = .12; P.sh.visible = false; P.g.visible = false; scene.add(P.g); SITZ.P.push({ P, bank: null, ph: r() * 6 }); } }
 const sitzHash = b => { const h = Math.sin(b.x * 12.9898 + b.z * 78.233) * 43758.5453; return h - Math.floor(h); };
@@ -20,8 +20,8 @@ function updSitzende(dt, px, pz) { if (!started) return; if (!SITZ.P.length) sit
    Von 9 bis 19 Uhr spielen bei den Spielgeräten der Strassenmöblierung (src/moebel.js, SPIEL) bis 60 m von der Figur 1 bis 3 Kinder je Spielplatz (fester Zufall), höchstens 8 (Handy 4):
    Sie gehen um die Geräte, bleiben stehen oder sitzen im Sandkasten. Kleine Figuren (0,5- bis 0,65-fach), Kleidung bunt. */
 const KIND = { P: [], t: 0, nT: 0 }, KIND_N = coarse ? 4 : 8;
-function kindInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], tops = [0xd7262b, 0xf4c400, 0x1f7ac2, 0x2d8a4e, 0xe0602a, 0x8e2fa0, 0xf2f2ee], bots = [0x23262b, 0x3b4a66, 0x1f7ac2, 0xd36a8a], r = rng32(99);
-  for (let i = 0; i < KIND_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: r() < .5 ? 0x6b4a2a : 0xb8925a, top: tops[r() * 7 | 0], bottom: bots[r() * 4 | 0], shoes: tops[r() * 7 | 0], long: r() < .5 });
+function kindInit() { const tops = [0xd7262b, 0xf4c400, 0x1f7ac2, 0x2d8a4e, 0xe0602a, 0x8e2fa0, 0xf2f2ee], r = rng32(99);
+  for (let i = 0; i < KIND_N; i++) { const st = passant(r, true); st.top = tops[r() * 7 | 0]; st.shoes = tops[r() * 7 | 0]; const P = makeHuman(st);
     P.g.scale.setScalar(.5 + r() * .15); P.g.visible = false; scene.add(P.g); KIND.P.push({ P, platz: null, x: 0, z: 0, a: 0, tx: 0, tz: 0, t: 0, sitz: false, ph: r() * 6 }); } }
 function kindSitzen(P, an) { P.hips.position.y = an ? .25 : .93; for (const n of ['L', 'R']) { P['leg' + n].rotation.x = an ? -Math.PI / 2 : 0; P['shin' + n].rotation.x = an ? .15 : 0; } }   // im Sand sitzen: Beine nach vorn
 function updKinder(dt, px, pz) { if (!started) return; if (!KIND.P.length) kindInit(); KIND.t += dt; const tag = state.time >= 9 && state.time <= 19;
@@ -40,8 +40,8 @@ function updKinder(dt, px, pz) { if (!started) return; if (!KIND.P.length) kindI
    Von 6 bis 22 Uhr stehen an den Haltestellen bis 80 m von der Figur 1 bis 3 Personen beim Schild (fester Zufall), höchstens 8 (Handy 4). Hält ein Bus (src/d_ent.js, t.halt),
    gehen sie zu ihm und steigen ein; danach bleibt die Haltestelle 1 bis 3 Minuten leer. */
 const BW = { P: [], t: 0, nT: 0, leer: new Map() }, BW_N = coarse ? 4 : 8;
-function bwInit() { const skins = [0xf0c8a8, 0xe6b594, 0xc98f6a, 0x9a6a48, 0x6e4a32], tops = [0x2f5d8a, 0x8a2f2f, 0x2f6a4a, 0xd9d4c7, 0x33363b, 0xc98a2b, 0x6a4a8a, 0x8d6e63], bots = [0x23262b, 0x3b4a66, 0x5a5348, 0x6b6f76], r = rng32(55);
-  for (let i = 0; i < BW_N; i++) { const P = makeHuman({ skin: skins[r() * 5 | 0], hair: [0x2a1d14, 0x6b4a2a, 0xb8925a, 0x8d8d8d][r() * 4 | 0], top: tops[r() * 8 | 0], bottom: bots[r() * 4 | 0], shoes: 0x1a1a1a, long: r() < .45 });
+function bwInit() { const r = rng32(55);
+  for (let i = 0; i < BW_N; i++) { const P = makeHuman(passant(r));
     P.g.scale.setScalar(.92 + r() * .14); P.g.visible = false; scene.add(P.g); BW.P.push({ P, h: null, x: 0, z: 0, a: 0, ziel: null, ph: r() * 6 }); } }
 function updBuswartende(dt, px, pz) { if (!started) return; if (!BW.P.length) bwInit(); BW.t += dt; const tag = state.time >= 6 && state.time <= 22;
   for (const w of BW.P) { if (!w.h) continue;

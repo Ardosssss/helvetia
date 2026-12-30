@@ -1255,6 +1255,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Schaufenster mit Auslage und Raum dahinter (30.12.2026)
+
+- **Befund:** Die grossen Erdgeschossfenster in Altstädten waren leere blaue Flächen.
+- **Umsetzung** (`src/schau.js`, neu; `stilMaterial` in `src/stil.js`): Hinter dem Glas liegt ein 3,4 m tiefer Raum mit Podest, Auslage, Boden, Decke mit Leuchten und Regalen an der Rückwand und einer Seite. Der Shader verfolgt den Blickstrahl, darum verschiebt sich alles richtig beim Vorbeigehen. Sechs Auslagen (Kleider, Bäckerei und Wein, Bücher, Blumen, Haushalt, Drogerie), jedes fünfte Fenster hat stattdessen einen halbhohen Vorhang. Das Glas spiegelt weiter den Himmel, nachts leuchten die Läden wie die übrigen Fenster nach Uhrzeit. Gilt für die Fassadenarten Altstadt, bemalt, Sandstein, Kalkstein, Gründerzeit und Backstein.
+- **Handy und ab 70 m Distanz:** ein festes Bild des Raums in der Fassadenkachel, ohne Mehraufwand.
+- **Genähert:** Ware, Einrichtung und Verteilung sind gezeichnet und gestreut. Sie entsprechen nicht dem wirklichen Laden, auch nicht neben einem Ladenschild aus OSM. Keine Fotos verwendet.
+- **Geprüft:** Luzern (12.00, 13.00 und 22.00 Uhr), Zug, Schaffhausen; Handy: Luzern. 0 Seitenfehler. Bildzeit auf dem Desktop direkt vor den Läden (Median, Software-Grafik, je zwei Läufe): 933 ms vorher, 950 ms nachher.
+- **Regression** (TAG schau): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,2 Bilder/s (Median 833 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,4 Bilder/s (Median 150 ms).
+
 ## Livegang 253 (30.12.2026)
 
 Stand `14b521d` auf https://ardosssss.github.io/helvetia/ geprüft: Luzern (Rathausquai) und Zug (Wiese über dem See), natürliche Farben, geschlossener Baumschatten, 0 Seitenfehler, 0 HTTP-Fehler.

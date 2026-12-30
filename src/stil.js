@@ -2,7 +2,7 @@
    Die Angaben stehen in stil/*.json (von Menschen und Recherche-Agenten gepflegt) und werden mit pipeline/stil.py zu media/stil.json.
    Jede Fassadenart ist eine gezeichnete Kachel: zwei Fensterachsen breit, oben zwei Geschosse (256 x 256), unten das Erdgeschoss (256 x 128).
    Im Alphakanal steht, welche Stellen die Wandfarbe des Hauses annehmen (Verputz, Holz, Stein: 255), welche ihre eigene Farbe behalten (Läden, Balken: 128)
-   und welche Öffnungen sind (Fenster und Türen: 40). Öffnungen liegen in der Nähe 16 cm hinter der Wand (stilMaterial), Lauben haben einen begehbar wirkenden Gang dahinter. */
+   und welche Öffnungen sind (Fenster und Türen: 40, Glas der Schaufenster: 64, Raum dahinter in schau.js). Öffnungen liegen in der Nähe 16 cm hinter der Wand (stilMaterial), Lauben haben einen begehbar wirkenden Gang dahinter. */
 const TYKEYS = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune'];
 const VDEF = ['putz', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holz_hell', 'modern', 'scheune'];
 // mat: Material der Obergeschosse, gm: des Erdgeschosses (putz | holz | stein), sh: Fensterläden, col: Grundfarbe für Holz/Stein ohne Ortsangabe
@@ -90,12 +90,12 @@ function drawFacade(v0, shut, ground) {
     if (o.shut && o.shutW !== 0) { const sw = o.shutW ?? w / 2 - 1; for (const a of [x - sw - 3, x + w + 3]) laden(a, y - 1, sw, h + 2, o.shut, v === 'chalet' || v === 'holz_hell' || v === 'stein'); }
     const glass = c => { c.beginPath(); if (o.arch) { c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); } else c.rect(x, y, w, h); };
     const tief = () => { m.fillStyle = m.strokeStyle = '#00f'; m.lineWidth = fw; m.beginPath(); glass(m); m.fill(); m.stroke(); };                       // Öffnung samt Rahmen (Maske blau)
-    P(glass, '#2f3d47'); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(170,205,230,.42)'); gr.addColorStop(.6, 'rgba(170,205,230,0)'); g.fillStyle = gr; glass(g); g.fill();
+    P(glass, '#2f3d47'); if (o.schau) schauBild(g, x, y, w, h, rnd); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(170,205,230,.42)'); gr.addColorStop(.6, 'rgba(170,205,230,0)'); g.fillStyle = gr; glass(g); g.fill();
     P(glass, fr, true, fw);
     if (o.mull !== 'none') P(c => { c.moveTo(x + w / 2, y + (o.arch ? w / 2 : 0)); c.lineTo(x + w / 2, y + h); if (o.mull !== 'v') { const yy = y + h * (o.trans || .42); c.moveTo(x, yy); c.lineTo(x + w, yy); } }, fr, true, Math.max(1.5, fw - 1));
     { const s = (x0, y0, x1, y1, xx, yy, ww, hh) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, 'rgba(8,10,14,.42)'); q.addColorStop(1, 'rgba(8,10,14,0)'); g.save(); glass(g); g.clip(); g.fillStyle = q; g.fillRect(xx, yy, ww, hh); g.restore(); };
       s(0, y, 0, y + 9, x, y, w, 9); s(x, 0, x + 5, 0, x, y, 5, h); s(x + w, 0, x + w - 5, 0, x + w - 5, y, 5, h); }                                                   // Schatten des Sturzes und der Leibung
-    tief();
+    tief(); if (o.schau) { m.fillStyle = '#0ff'; m.fillRect(x + fw / 2, y + fw / 2, w / 2 - fw / 2 - (fw - 1) / 2, h - fw); m.fillRect(x + w / 2 + (fw - 1) / 2, y + fw / 2, w / 2 - fw / 2 - (fw - 1) / 2, h - fw); }
     if (o.sill) { R(x - 4, y + h + 1, w + 8, 4, o.sill); linie(x - 4, y + h + 1, w + 8, .7, 'rgba(255,255,255,.4)'); linie(x - 4, y + h + 4.3, w + 8, .7, 'rgba(40,34,26,.35)'); VERL(x - 4, y + h + 5, w + 8, 4, .42); }
     if (o.lit) { e.fillStyle = o.lit; e.beginPath(); glass(e); e.fill(); e.strokeStyle = '#000'; e.lineWidth = fw; e.stroke();                                          // Rahmen und Sprossen leuchten nicht (und gelten nicht als Glas)
       if (o.mull !== 'none') { e.lineWidth = Math.max(1.5, fw - 1); e.beginPath(); e.moveTo(x + w / 2, y + (o.arch ? w / 2 : 0)); e.lineTo(x + w / 2, y + h); if (o.mull !== 'v') { const yy = y + h * (o.trans || .42); e.moveTo(x, yy); e.lineTo(x + w, yy); } e.stroke(); } } };
@@ -107,11 +107,11 @@ function drawFacade(v0, shut, ground) {
     if (v === 'laube') { ashlar(0, H, 21, 44); for (const ax of axes) { const bogen = c => { c.moveTo(ax + 16, H); c.lineTo(ax + 16, 54); c.arc(ax + 64, 54, 48, Math.PI, 0); c.lineTo(ax + 112, H); c.closePath(); };
         P(bogen, '#4a443b'); m.fillStyle = '#00f'; m.beginPath(); bogen(m); m.fill(); P(c => { c.moveTo(ax + 14, 54); c.arc(ax + 64, 54, 50, Math.PI, 0); }, 'rgba(70,64,52,.55)', false, 1.5); } }      // der Gang dahinter entsteht im Shader (stilMaterial)
     else if (v === 'sandstein' || v === 'kalkstein' || v === 'gruenderzeit') { if (v === 'gruenderzeit') { plaster(0, H, 236); for (let y = 6; y < H; y += 14) R(0, y, W, 2, 'rgba(60,55,45,.35)', false); } else ashlar(0, H, v === 'kalkstein' ? 18 : 21, v === 'kalkstein' ? 58 : 44);
-      win(18, 30, 92, 72, { frame: '#5b5148', mull: 'v', surround: v === 'kalkstein' ? '#e2d6b0' : STONE, sw: 5, lit: '#ffe9c4' }); haustuer(160, 34, 48, fl - 34, '#5a4431', true); tuere(160, 34, 48, fl - 34); }
+      win(18, 30, 92, 72, { frame: '#5b5148', mull: 'v', surround: v === 'kalkstein' ? '#e2d6b0' : STONE, sw: 5, lit: '#ffe9c4', schau: true }); haustuer(160, 34, 48, fl - 34, '#5a4431', true); tuere(160, 34, 48, fl - 34); }
     else if (v === 'chalet' || v === 'engadin' || v === 'romand' || v === 'putz' || v === 'riegel' || v === 'mediterran' || v === 'kirche' || v === 'putz_glatt' || v === 'hotel' || v === 'altstadt' || v === 'bemalt' || v === 'schindel') {
       if (v === 'schindel') shingles(0, H); else plaster(0, H, v === 'engadin' ? 246 : 240);
       R(0, fl, W, H - fl, 'rgba(80,74,64,.55)', false);
-      if (v === 'altstadt' || v === 'bemalt') { win(14, 22, 100, 82, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0' }); R(10, 14, 108, 6, v === 'bemalt' ? '#8b3a2e' : '#6d6a62'); bogentuer(150, 52, 46, fl, c => { c.moveTo(150, fl); c.lineTo(150, 46); c.arc(176, 46, 26, Math.PI, 0); c.lineTo(202, fl); c.closePath(); }, '#634430'); if (v === 'bemalt') { R(0, 0, W, 8, '#b5853a'); for (let x = 4; x < W; x += 16) R(x, 2, 8, 4, '#7c2d22'); } }
+      if (v === 'altstadt' || v === 'bemalt') { win(14, 22, 100, 82, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0', schau: true }); R(10, 14, 108, 6, v === 'bemalt' ? '#8b3a2e' : '#6d6a62'); bogentuer(150, 52, 46, fl, c => { c.moveTo(150, fl); c.lineTo(150, 46); c.arc(176, 46, 26, Math.PI, 0); c.lineTo(202, fl); c.closePath(); }, '#634430'); if (v === 'bemalt') { R(0, 0, W, 8, '#b5853a'); for (let x = 4; x < W; x += 16) R(x, 2, 8, 4, '#7c2d22'); } }
       else if (v === 'kirche') { bogentuer(150, 52, 50, fl, c => { c.moveTo(150, fl); c.lineTo(150, 50); c.arc(176, 50, 26, Math.PI, 0); c.lineTo(202, fl); c.closePath(); }, '#64432b'); R(30, 40, 50, 6, 'rgba(0,0,0,.08)', false); }
       else if (v === 'engadin') { bogentuer(18, 92, 46, fl, c => { c.moveTo(18, fl); c.lineTo(18, 46); c.arc(64, 46, 46, Math.PI, 0); c.lineTo(110, fl); c.closePath(); }, '#64452e'); P(c => { c.moveTo(18, 46); c.arc(64, 46, 46, Math.PI, 0); }, '#d9d4c8', true, 6);
         win(170, 48, 26, 28, { frame: '#e8e3d6', fw: 2, mull: 'none', surround: '#dcd6c8', sw: 7, lit: '#ffd9a0' }); for (let x = 8; x < W; x += 24) R(x, 6, 12, 3, '#8d8a82'); }
@@ -125,7 +125,7 @@ function drawFacade(v0, shut, ground) {
     else if (v === 'burg') { rubble(0, H); P(c => { c.moveTo(20, fl); c.lineTo(20, 58); c.arc(50, 58, 30, Math.PI, 0); c.lineTo(80, fl); c.closePath(); }, '#b3ab9c'); for (let q = 0; q < 9; q++) { const w = Math.PI * (1 + q / 8); g.strokeStyle = 'rgba(38,33,26,.5)'; g.lineWidth = .7; g.beginPath(); g.moveTo(50 + Math.cos(w) * 22, 58 + Math.sin(w) * 22); g.lineTo(50 + Math.cos(w) * 30, 58 + Math.sin(w) * 30); g.stroke(); } for (let q = 66; q < fl; q += 9) { linie(20, q, 8, .7, 'rgba(38,33,26,.5)'); linie(72, q, 8, .7, 'rgba(38,33,26,.5)'); }
       bogentuer(28, 44, 58, fl, c => { c.moveTo(28, fl); c.lineTo(28, 58); c.arc(50, 58, 22, Math.PI, 0); c.lineTo(72, fl); c.closePath(); }, '#5c4330'); win(189, 40, 6, 34, { frame: '#3a352c', fw: 1, mull: 'none', surround: '#bcb4a5', sw: 5 }); }
     else if (v === 'holz_dunkel' || v === 'stein') { rubble(0, H); haustuer(36, 34, 40, fl - 34, '#583a26'); tuere(36, 34, 40, fl - 34); win(160, 46, 30, 34, { frame: '#d8d2c4', fw: 3, mull: 'none', surround: '#b9b2a4', sw: 5, shut: v === 'stein' ? SH : null, shutW: 14, lit: '#ffd9a0' }); }
-    else if (v === 'backstein') { bricks(0, H); soldier(12, 12, 104); win(16, 22, 96, 84, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0' }); soldier(152, 24, 60); haustuer(158, 34, 48, fl - 34, '#54412f', true); tuere(158, 34, 48, fl - 34); }
+    else if (v === 'backstein') { bricks(0, H); soldier(12, 12, 104); win(16, 22, 96, 84, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0', schau: true }); soldier(152, 24, 60); haustuer(158, 34, 48, fl - 34, '#54412f', true); tuere(158, 34, 48, fl - 34); }
     else if (v === 'fabrik') { plaster(0, H, 236); R(0, fl - 14, W, 14, 'rgb(200,195,186)', false); P(c => c.rect(22, 16, 124, fl - 16), '#4d524c'); for (let q = 22; q < 146; q += 15) R(q, 16, 2, fl - 16, '#3a3e3a'); R(22, 16, 124, 5, '#2f332f');
       win(178, 28, 56, 64, { frame: '#59626a', fw: 3, mull: 'cross', trans: .5, lit: '#ffe2b0' }); }
     else if (v === 'modern') { plaster(0, H, 244); win(16, 20, 112, 92, { frame: '#3d4146', fw: 5, mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(162, 30, 44, fl - 30), '#3d4146'); R(168, 36, 32, 40, 'rgba(255,255,255,.18)'); }
@@ -190,7 +190,7 @@ function drawFacade(v0, shut, ground) {
   }
   // feines Rauschen, dann Maske in den Alphakanal: Wandfläche 255, eigene Farbe 128
   const im = g.getImageData(0, 0, W * Q, H * Q), mm = m.getImageData(0, 0, W * Q, H * Q).data, D = im.data;
-  for (let i = 0, p = 0; i < D.length; i += 4, p++) { const n = (h2(p % (W * Q) + v.length * 37, (p / (W * Q) | 0) + (ground ? 911 : 0)) - .5) * 9; D[i] = clamp(D[i] + n, 0, 255); D[i + 1] = clamp(D[i + 1] + n, 0, 255); D[i + 2] = clamp(D[i + 2] + n, 0, 255); D[i + 3] = mm[i] > 127 ? 255 : mm[i + 2] > 127 ? 40 : 128; }
+  for (let i = 0, p = 0; i < D.length; i += 4, p++) { const n = (h2(p % (W * Q) + v.length * 37, (p / (W * Q) | 0) + (ground ? 911 : 0)) - .5) * 9; D[i] = clamp(D[i] + n, 0, 255); D[i + 1] = clamp(D[i + 1] + n, 0, 255); D[i + 2] = clamp(D[i + 2] + n, 0, 255); D[i + 3] = mm[i] > 127 ? 255 : mm[i + 2] > 127 ? mm[i + 1] > 127 ? 64 : 40 : 128; }
   g.putImageData(im, 0, 0);
   const map = new THREE.CanvasTexture(cg); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.premultiplyAlpha = false;
   const em = new THREE.CanvasTexture(ce); em.colorSpace = THREE.SRGBColorSpace; em.wrapS = em.wrapT = THREE.RepeatWrapping; return { map, em };
@@ -202,11 +202,11 @@ const ERD_TUER = { putz: [0, 3], putz_glatt: [0, 3], chalet: [0, 3], engadin: [0
   sandstein: [1, 2], kalkstein: [1, 2], gruenderzeit: [1, 2], altstadt: [1, 2], altstadt_laeden: [1, 2], bemalt: [1, 2], backstein: [1, 2], burg: [0, 6], stein_ohne: [0, 3], kirche: [1, 3], modern: [1, 3], industrie: [1, 4] };
 /* tief: Öffnungen (Alpha 40) liegen so viele Meter hinter der Wand (0: flach, z. B. Atlas der Fassadenpläne, Handy). Der Blickstrahl wird bis zur Fensterebene verfolgt: Trifft er sie nicht mehr in
    der Öffnung, sieht man Sturz, Leibung oder Bank in der Farbe, die dort am Rand steht (Wand, Gewände oder Rahmen). laube: hinter dem 55 cm dicken Pfeiler ein 2,9 m tiefer Gang mit Boden, Decke, Schaufenster und Tür (genähert, nach Berner Lauben), nachts beleuchtet. */
-function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = false, glatt = null) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
+function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = false, glatt = null, schau = null) {     // raster: Fenster je Kachel (Spalten, Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
   const m = new THREE.MeshLambertMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true }); if (coarse && !laube) tief = 0;
   m.onBeforeCompile = sh => { if (raster) fensterMaske(sh, raster);
     // Tür nur in jeder n-ten Kachel, je Wand versetzt; Ableitungen der ungeteilten Koordinate, damit an den Achsgrenzen keine Naht entsteht
-    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `float tMask = 1.0, tLicht = -1.0, tGl = 0.0; vec3 tHell = vec3(1.0);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `float tMask = 1.0, tLicht = -1.0, tGl = 0.0, tGlas = 0.0; vec3 tFar = vec3(1.0, .80, .52); vec3 tHell = vec3(1.0);
       #ifdef USE_MAP
       vec2 tU = vMapUv${tief || tuer ? ', tX = dFdx(vMapUv), tY = dFdy(vMapUv)' : ''};
       ${glatt ? 'if (vMapUv.x < -256.0) { tGl = 1.0; vec2 ga = vec2(tU.x + 512.0, tU.y) / glR.zw; tU = glR.xy + mix(fract(ga), abs(fract(ga * .5) * 2.0 - 1.0), glM) * glR.zw; }' : ''}
@@ -225,7 +225,7 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
             float rx = smoothstep(.125, .135, wx) * (1.0 - smoothstep(.595, .605, wx)) * smoothstep(.16, .17, by) * (1.0 - smoothstep(.69, .70, by)) * (1.0 - smoothstep(.006, .010, .012 - abs(wx - .365)));
             vec3 wand = vec3(.62, .58, .48) * (.86 + .14 * by), aus = mix(vec3(.30, .26, .20), vec3(.12, .14, .15), smoothstep(.2, .6, by)) * (.7 + .6 * fract(sin(floor(wx * 14.0) * 12.9 + floor(b.x * 2.0) * 7.7) * 43758.5));   // Auslage: unten Waren, oben dunkles Glas
             c = mix(wand, vec3(.16, .13, .10), gx * gy); c = mix(c, aus, rx); c = mix(c, vec3(.20, .13, .08), tx); c *= .40 * (1.0 - .35 * by); L = mix(.07, .42, rx); }
-          float fern = smoothstep(90.0, 240.0, tD); c = mix(c, vec3(.13, .12, .10), fern); L = mix(L, .2, fern); sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, c, tOff); tLicht = L; ` : ` sampledDiffuseColor = s1; tU = q; `}} }
+          float fern = smoothstep(90.0, 240.0, tD); c = mix(c, vec3(.13, .12, .10), fern); L = mix(L, .2, fern); sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, c, tOff); tLicht = L; ` : ` sampledDiffuseColor = s1; tU = q; ${tief && schau ? SCHAU_GLSL : ''} `}} }
       ${raster && !tuer && !laube && raster[1] === 2 ? `if (tD < 160.0 && tLicht < 0.0 && sampledDiffuseColor.a < .32) { vec2 rq = tU * vec2(${raster[0].toFixed(1)}, ${raster[1].toFixed(1)}), rl = fract(rq); float rh = fract(sin(dot(floor(rq), vec2(12.9898, 78.233)) + fSeed * 2.713) * 43758.5453), rn = 1.0 - smoothstep(80.0, 160.0, tD);
         float gl = (1.0 - smoothstep(.15, .21, dot(sampledDiffuseColor.rgb, vec3(.3, .6, .1)))) * rn, s = abs(rl.x - .5), v = step(.45, fract(rh * 7.31)) * smoothstep(0.0, .012, s - .045 - .075 * fract(rh * 13.7));   // jedes Fenster etwas anders: Räume heller oder dunkler, rund die Hälfte mit Vorhang an den Seiten (gestreut, genähert)
         sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb * mix(1.0, .55 + .8 * rh, gl), vec3(.34, .335, .32) * (.86 + .14 * sin(rl.x * 190.0)) * (.75 + .5 * fract(rh * 3.3)), gl * v * .8);
@@ -233,9 +233,10 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
       diffuseColor *= sampledDiffuseColor; diffuseColor.a = opacity;
       #endif`)
       .replace('#include <color_fragment>', '#ifdef USE_COLOR\ndiffuseColor.rgb *= mix(vec3(1.0), vColor, tMask);\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(vec3(1.0, .80, .52) * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell * (1.0 - tGl), 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = step(tLicht, -.5) * clamp('); if (raster) putzAlt(sh, 'tMask', raster[1] === 1);
-    if (glatt) { sh.uniforms.glR = { value: new THREE.Vector4(...glatt.slice(0, 4)) }; sh.uniforms.glM = { value: new THREE.Vector2(glatt[4], glatt[5]) }; sh.fragmentShader = 'uniform vec4 glR; uniform vec2 glM;\n' + sh.fragmentShader; } };
-  m.customProgramCacheKey = () => 'stilmask4' + (glatt ? 'glatt' : '') + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
+    sh.fragmentShader = sh.fragmentShader.replace('texture2D(emissiveMap, vEmissiveMapUv)', tief || tuer ? '(tLicht >= 0.0 ? vec4(tFar * tLicht, 1.0) : textureGrad(emissiveMap, tU, tX, tY) * vec4(tHell, 1.0))' : 'texture2D(emissiveMap, vEmissiveMapUv) * vec4(tHell * (1.0 - tGl), 1.0)'); if (tief) sh.fragmentShader = sh.fragmentShader.replace('fGlas = clamp(', 'fGlas = tGlas > .5 ? 1.0 : step(tLicht, -.5) * clamp('); if (raster) putzAlt(sh, 'tMask', raster[1] === 1);
+    if (glatt) { sh.uniforms.glR = { value: new THREE.Vector4(...glatt.slice(0, 4)) }; sh.uniforms.glM = { value: new THREE.Vector2(glatt[4], glatt[5]) }; sh.fragmentShader = 'uniform vec4 glR; uniform vec2 glM;\n' + sh.fragmentShader; }
+    if (tief && schau) { sh.uniforms.schauT = { value: schauTextur() }; sh.uniforms.sfR = { value: new THREE.Vector4(schau[0] / 256, 1 - (schau[1] + schau[3]) / 128, schau[2] / 256, schau[3] / 128) }; sh.fragmentShader = 'uniform sampler2D schauT; uniform vec4 sfR;\n' + sh.fragmentShader; } };
+  m.customProgramCacheKey = () => 'stilmask5' + (glatt ? 'glatt' : '') + (tief && schau ? 'schau' : '') + (raster ? 'Fenster' + raster.join('x') : '') + (tuer ? 'Tuer' + tuer.join('x') : '') + (tief ? 'tief' + tief : '') + (laube ? 'laube' : ''); nightMats.push(m); return m;
 }
 /* Fensterlose Wände (Stufen zwischen Häusern, schmale Vorsprünge, niedrige Wandstücke über dem Erdgeschoss) zeigten einen 12 cm hohen Streifen der Kachel über die ganze Wand gedehnt:
    verwaschene dunkle Bänder. Jetzt holen sie einen fensterlosen Ausschnitt derselben Fassadenart im richtigen Massstab. Bildpunkte der Kachel [x, y, Breite, Höhe] (y nach unten, 256 = Breite),
@@ -251,7 +252,7 @@ function glattFeld(v, erd) { const w = (GLATT_WIE[v] || [v, v])[erd ? 1 : 0]; if
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
 function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, [2, 2], null, .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
-function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true)); } _gfCache.set(key, m); } return m; }
+function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
 let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();

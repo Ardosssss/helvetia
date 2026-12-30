@@ -1255,6 +1255,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Plätze ohne eingebrannte Flecken, Kirchenfenster mit Bleiglas (30.12.2026)
+
+- **Befund:** Plätze und Höfe waren fleckig: Schlagschatten, Marktstände, Sonnenschirme, Autos und schräg abgebildete Dächer sind im Luftbild eingebrannt (Marktplatz Basel, Winterthur, Appenzell, Lugano). Kirchenfenster hatten Wohnzimmervorhänge und leuchteten nachts je Geschoss verschieden.
+- **Belag im Ort** (Bodenshader in `src/a_core.js`): Fast farbloser Boden wird in der Helligkeit stark zum mittleren Belag gezogen (linear 0,205, Kontrast hoch 0,34). Dasselbe gilt für auffallend helle und ziegelrote Stellen. Grün bleibt. Wirkt bis 180 m voll, ab 420 m nicht mehr. In Bildern mit eigener Schattenkarte etwas schwächer.
+- **Siedlungskarte** (`siedlUpd` in `src/c_zone.js`): Ein zweiter Kanal schliesst Plätze und Höfe ein, die auf allen vier Seiten Häuser haben. Vorher hatte die Karte auf grossen Plätzen ein Loch.
+- **Kirchenfenster** (`drawFacade` in `src/stil.js`): Bleiglas aus kleinen Scheiben, Masswerk mit zwei Spitzbögen und Rund, 30 cm tiefe Leibung. Nachts leuchtet jede Scheibe in ihrer Farbe, eine Wand einheitlich.
+- **Genähert:** Echte helle oder rötliche Beläge im Ort werden ebenfalls grauer. Bleiglas und Masswerk sind gezeichnet und für alle Kirchen gleich, nicht nach dem wirklichen Bau.
+- **Geprüft:** Basel, Appenzell, Winterthur, Genf (Kathedrale, 13.00, 21.36 und 22.00 Uhr), Chur, Solothurn, Lugano, Beromünster, Hochdorf; Handy: Basel. 0 Seitenfehler. Bildzeit auf dem Handy (Median, Software-Grafik, je zwei Läufe): Basel 175 und 181 ms vorher, 180 und 187 ms nachher; Zug 132 und 196 ms vorher, 157 und 270 ms nachher (starke Streuung).
+- **Regression** (TAG platz): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 883 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,7 Bilder/s (Median 133 ms).
+
 ## Livegang 255 (30.12.2026)
 
 Stand `72bc56a` auf https://ardosssss.github.io/helvetia/ geprüft: Eiger (2260 m) und Jungfraugebiet (3150 m), neutraler Fels mit Struktur auch auf flacheren Hängen, 0 Seitenfehler, 0 HTTP-Fehler.

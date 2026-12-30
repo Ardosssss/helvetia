@@ -610,8 +610,8 @@ function waldUpd(px, pz) { const N = WALD.N, Z = WALD.Z, S = N * Z, now = perfor
 /* Siedlungskarte für die Aufhellung eingebrannter Schatten in Bodenbildern ohne Maske (withDetail in a_core.js): Anteil Gebäudefläche (umschliessende Rechtecke
    der Gebäude aus den Regionsdaten) im 4-m-Raster, 1024 m um die Kamera, zweimal 7 × 7 geglättet (rund ± 24 m). Ab 12 % Anteil beginnt, ab 35 % gilt die Aufhellung voll:
    Altstadt und Strassenzüge ja, Wald, Wiesen und Bergflanken (oft ebenso dunkel und farblos wie Schatten) nein. Neu nach 96 m Weg oder alle 5 s */
-const SIEDL = { N: 256, Z: 4, x0: -1e9, z0: -1e9, t: 0, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), px: new Uint8Array(256 * 256) };
-SIEDL.tex = new THREE.DataTexture(SIEDL.px, 256, 256, THREE.RedFormat); SIEDL.tex.magFilter = SIEDL.tex.minFilter = THREE.LinearFilter; SIEDL.tex.needsUpdate = true;
+const SIEDL = { N: 256, Z: 4, x0: -1e9, z0: -1e9, t: 0, a: new Float32Array(256 * 256), b: new Float32Array(256 * 256), px: new Uint8Array(256 * 256 * 2) };   // Rot: Siedlung, Grün: dazu Plätze und Höfe, die auf allen vier Seiten Häuser haben
+SIEDL.tex = new THREE.DataTexture(SIEDL.px, 256, 256, THREE.RGFormat); SIEDL.tex.magFilter = SIEDL.tex.minFilter = THREE.LinearFilter; SIEDL.tex.needsUpdate = true;
 SIEDL.uTex = { value: SIEDL.tex }; SIEDL.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 1024) };
 function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = performance.now(), cx = Math.round(px / 64) * 64 - S / 2, cz = Math.round(pz / 64) * 64 - S / 2;
   if (!(Math.abs(cx - SIEDL.x0) > 96 || Math.abs(cz - SIEDL.z0) > 96 || now - SIEDL.t > 5000)) return; SIEDL.t = now; SIEDL.x0 = cx; SIEDL.z0 = cz;
@@ -624,7 +624,9 @@ function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = per
         for (let j = Math.max(0, Math.floor(za / Z)), j1 = Math.min(N - 1, Math.floor(zb / Z)); j <= j1; j++) for (let k = Math.max(0, Math.floor(xa / Z)), k1 = Math.min(N - 1, Math.floor(xb / Z)); k <= k1; k++) A[j * N + k] = 1; } } }
   const box = (I, O) => { for (let j = 0; j < N; j++) { let s = 0; for (let k = -3; k < N + 3; k++) { if (k + 3 < N) s += I[j * N + k + 3]; if (k - 4 >= 0) s -= I[j * N + k - 4]; if (k >= 0 && k < N) O[j * N + k] = s / 7; } }
     for (let k = 0; k < N; k++) { let s = 0; for (let j = -3; j < N + 3; j++) { if (j + 3 < N) s += O[(j + 3) * N + k]; if (j - 4 >= 0) s -= O[(j - 4) * N + k]; if (j >= 0 && j < N) I[j * N + k] = s / 7; } } };
-  box(A, B); box(A, B); const P = SIEDL.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .12) / .23, 0, 1); P[i] = t * t * (3 - 2 * t) * 255; }
+  box(A, B); box(A, B); const P = SIEDL.px; for (let i = 0; i < N * N; i++) { const t = clamp((A[i] - .12) / .23, 0, 1); A[i] = t * t * (3 - 2 * t); P[i * 2] = A[i] * 255; }
+  { const d = Z / 110; for (let j = 0; j < N; j++) { let l = 0, q = j * N; for (let i = 0; i < N; i++) B[q + i] = l = Math.max(A[q + i], l - d); l = 0; for (let i = N - 1; i >= 0; i--) { l = Math.max(A[q + i], l - d); if (l < B[q + i]) B[q + i] = l; } }   // je Richtung nimmt der Wert mit dem Abstand zur Siedlung ab, der kleinste zählt
+    for (let i = 0; i < N; i++) { let l = 0; for (let j = 0, q = i; j < N; j++, q += N) { l = Math.max(A[q], l - d); P[q * 2 + 1] = Math.min(l, B[q]) * 255; } l = 0; for (let j = N - 1, q = i + (N - 1) * N; j >= 0; j--, q -= N) { l = Math.max(A[q], l - d); if (l * 255 < P[q * 2 + 1]) P[q * 2 + 1] = l * 255; } } }
   SIEDL.tex.needsUpdate = true; SIEDL.uRect.value.set(cx, cz, 1 / S); }
 /* Lichtglocke bei Nacht: Licht der Siedlungen streut im Dunst über ihnen (Gesetz von Walker: Himmelshelligkeit ~ Lichtmenge × Abstand^-2,5). Lichtmenge genähert
    aus der Zahl der Gebäude je 400-m-Feld der geladenen Regionen (bis 8 km), Gewicht (1 km / Abstand)^2,5, im ersten Kilometer 1 (sonst bestimmt das

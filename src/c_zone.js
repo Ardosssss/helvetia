@@ -330,6 +330,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs) {
   if (wpolys.length) { const id = mg.getImageData(0, 0, M, M).data, wm = new Uint8Array(M * M); for (let i = 0; i < M * M; i++) wm[i] = id[i * 4 + 3] > 127 ? 1 : 0; R.wm = wm; R.wmN = M; R.wsc = sc; R.wpolys = wpolys;     /* genaue Umrisse: Kleinobjekte am Ufer (src/objekte.js) */
     for (let j = 0; j < NL; j++) for (let i = 0; i < NL; i++) { const u = Math.min(M - 1, i * LATT * sc | 0), v = Math.min(M - 1, j * LATT * sc | 0); if (wm[v * M + u]) hc[j * NL + i] -= 2.4; } }
   if (R.prt) feinLaden(R, hc);                                             // feines Gelände und Tunnel (src/portale.js)
+  hangStrassen(R, hc, d.roads || []);                                      // Strassen eben im Hang (src/hang.js)
   R.hc = hc; _lr = null; await tick();
   /* Strassen */
   const towns = PLACES.filter(p => p.kind !== 'village' && p.x > x0 - 2500 && p.x < x0 + REG + 2500 && p.z > z0 - 2500 && p.z < z0 + REG + 2500);
@@ -429,12 +430,12 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     const PH = PILOT ? pilotHaus(xa + x0, xb + x0, za + z0, zb + z0, U, e0, nE, x0, z0) : null;   // Pilot Fläcke (src/pilot.js): eigene Strassenfassade
     const OHa = ORT ? ortHaus(R, p0, U) : null, OH = full ? OHa : null, UST = !!OHa && ORT.typname[OHa[4]] === 'unterstand';   // Beromünster (src/ort.js): Fassadenplan aus Daten; Unterstand (GWR): offen auf Stützen
     /* Boden im Spiel: das Gebaeude wird so gesetzt, dass es gleich hoch ueber dem Gelaende steht wie in echt */
-    const cx = (xa + xb) / 2, cz = (za + zb) / 2, gc = H(cx + x0, cz + z0); let gmin = 1e9;
-    for (let i = 0; i < nE; i += nE > 10 ? 2 : 1) { const a = U[e0 + i * 2], g = H(B3X[a] + x0, B3Z[a] + z0); if (g < gmin) gmin = g; }
-    if (gmin > 1e8) gmin = gc; const gav = Math.max(gmin, gc);
-    let sh = gr ? clamp(gmin - gr, -5, 5) : 0;
+    const cx = (xa + xb) / 2, cz = (za + zb) / 2, gc = H(cx + x0, cz + z0); let gmin = 1e9, gmG = 1e9;                                  // gmG: ohne den Einschnitt einer Strasse daneben (src/hang.js), sonst sänke das ganze Haus
+    for (let i = 0; i < nE; i += nE > 10 ? 2 : 1) { const a = U[e0 + i * 2], g = H(B3X[a] + x0, B3Z[a] + z0), gg = feinN ? hangOhne(B3X[a] + x0, B3Z[a] + z0) : g; if (g < gmin) gmin = g; if (gg < gmG) gmG = gg; }
+    if (gmin > 1e8) gmin = gmG = gc; const gav = Math.max(gmin, gc);
+    let sh = gr ? clamp(gmG - gr, -5, 5) : 0;
     if (PH) { const h = PH.h; sh = clamp(H(h.mx - h.uz * .8, h.mz + h.ux * .8) - h.strasse, -5, 5); }   // Pilot: Höhe an der Strassenfassade (Trottoir swissALTI3D), nicht am tiefsten Punkt hinten
-    if (ymin + sh < gmin + 2.1) sh = gmin + 2.1 - ymin;
+    if (ymin + sh < gmG + 2.1) sh = gmG + 2.1 - ymin;
     if (sh) { for (let i = 0; i < nV; i++) B3Y[i] += sh; ymin += sh; }
     let hs = h2(U[p0 + 6], U[p0 + 8]), st = houseStyle(ty, cx + x0, cz + z0, hs, h2(U[p0 + 8] + 3, U[p0 + 6]), WALLC[ty][hs * WALLC[ty].length | 0], xb - xa, zb - za), wc = st.cu, sd = (.9 + h2(U[p0 + 8], U[p0 + 6]) * .16) * 255, cr = Math.min(255, wc[0] * sd) | 0, cg = Math.min(255, wc[1] * sd) | 0, cb = Math.min(255, wc[2] * sd) | 0,
       gr_ = Math.min(255, st.cg[0] * sd) | 0, gg_ = Math.min(255, st.cg[1] * sd) | 0, gb_ = Math.min(255, st.cg[2] * sd) | 0, G = bucket(GM, st.gf), Wl = bucket(WM, st.up), blk = st.blk, GLW = blk < 0 && !(VARIANT[st.up.split('|')[0]] || {}).photo;   // GLW: gezeichnete Fassade, fensterlose Wände im Massstab (glattFeld in stil.js)
@@ -481,7 +482,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
         flatq(x - w, bot, z + w, x - w, bot, z - w, x - w, t, z - w, x - w, t, z + w, -127, 0, 95, 98, 100); flatq(x + w, bot, z - w, x + w, bot, z + w, x + w, t, z + w, x + w, t, z - w, 127, 0, 95, 98, 100); }
       continue; }
     /* Aussenwaende: Erdgeschoss + Obergeschosse, oben schraeg der Dachkante folgend */
-    const bot = gmin - .5, gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = SEG0, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
+    const bot = gmin - (gmin < gmG - .05 ? 1.4 : .5), gfTop = gav + 3.1, vg0 = .01, vg1 = .99, FP = OH && OH[15], segOk = SEG0, FS = FP || (segOk && ORT ? ortHaus(R, p0, U)?.[15] : null);
     if (FS && !FP) for (const rg of FS) { const n = rg.length / 3; for (let j = 0; j < n; j++) { const a = j * 3, c = (j + 1) % n * 3; regSeg(R, bx + rg[a] / 10 + x0, bz + rg[a + 2] / 10 + z0, bx + rg[c] / 10 + x0, bz + rg[c + 2] / 10 + z0, by + sh + Math.max(rg[a + 1], rg[c + 1]) / 10); } }   // ferne Stufe: Kollision trotzdem am Grundriss
     if (FP) { let i = 0; for (const rg of FP) { const n = rg.length / 3;                          // Beromünster: Wände auf dem gemessenen Grundriss (Dach ragt um den Vorsprung darüber)
       for (let j = 0; j < n; j++, i++) { const a = j * 3, c = (j + 1) % n * 3, ax = bx + rg[a] / 10, az = bz + rg[a + 2] / 10, qx = bx + rg[c] / 10, qz = bz + rg[c + 2] / 10, ya = by + sh + rg[a + 1] / 10, yb = by + sh + rg[c + 1] / 10;

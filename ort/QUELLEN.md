@@ -1256,6 +1256,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Strassen liegen eben im Hang (30.12.2026)
+
+- **Befund:** Das Gelände kommt aus einem 25-m-Gitter. Eine Strasse quer zum Hang hatte deshalb die Neigung des ganzen Hangs. Stichprobe aus jeder dritten Region: 22 bis 27 % der Haupt- und Nebenstrassen (Klassen 1 bis 4) lagen seitlich mit mehr als 20 % schief.
+- **Neu** (`src/hang.js`): Beim Laden einer Region bekommen alle Strassenstücke mit mehr als 9 % Querneigung feine Geländefelder (2,5 m). Die Fahrbahn und 2,6 m daneben liegen eben auf der Höhe der Strassenachse. Danach folgt die Böschung bis zum Gelände: bergseitig ein Einschnitt, talseitig ein Damm. Brücken sind ausgenommen, Strassen ohne Querneigung daneben behalten ihr Gelände. Zusätzliche Daten braucht es keine.
+- **Portalfelder** (`src/portale.js`): Die gemessenen Felder an Tunnelportalen laufen im gleichen Durchgang mit, damit gemeinsame Ränder gleich hoch sind. Geprüft um Göschenen: 18 078 Ränder, keiner mit mehr als 5 cm Unterschied.
+- **Häuser** (`src/c_zone.js`): Sie richten sich weiterhin nach dem Gelände ohne Einschnitt und sinken nicht ab. Wo daneben abgegraben ist, reicht die Mauer tiefer.
+- **Dreiecke** (`src/portale.js`, `src/b_world.js`): Ebene 5-m-Blöcke haben zwei statt acht Dreiecke, in entfernten Kacheln (ab 170 bis 230 m) alle neuen Felder. In Luzern (Fluhmühlerain) sind es auf dem Handy 375 000 Dreiecke im Bild, vorher 271 000, am Sustenpass 139 000, vorher 129 000.
+- **Genähert:** Höhe der Achse aus dem 25-m-Gitter (längs geglättet), Breite des Banketts und Neigung der Böschung. Stützmauern an diesen Strassen sind nicht gemessen und fehlen, ausser wo OpenStreetMap sie einträgt.
+- **Geprüft:** Sustenstrasse, A2, Hauptstrasse, Veja Alvra, Schönriedstrasse, Schäfbodenstrasse und A3; Quartierstrassen in Lausanne, Zürich, Lugano und Luzern; fünf Haarnadelkurven; sechs Tunnelportale. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Luzern 933 und 950 ms; Handy Luzern 292 und 282 ms, Susten 150 und 136 ms. Aufbau in einer Gebirgsregion mit 2910 Feldern: 68 bis 125 ms, einmal beim Laden.
+- **Regression** (TAG hangstrasse): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 933 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,5 Bilder/s (Median 167 ms, vorher 150 ms).
+
 ## Livegang 263 (30.12.2026)
 
 Stand `a96544a` auf https://ardosssss.github.io/helvetia/ geprüft: Portale des Landwassertunnels und in Göschenen, 0 Seitenfehler, 0 HTTP-Fehler.

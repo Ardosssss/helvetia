@@ -239,8 +239,8 @@ function buildNode(n) {
     let nx = (hh[o - 1] - hh[o + 1]) / (2 * c), nz = (hh[o - M] - hh[o + M]) / (2 * c); const l = Math.hypot(nx, 1, nz); nor[k * 3] = nx / l; nor[k * 3 + 1] = 1 / l; nor[k * 3 + 2] = nz / l;
     uv[k * 2] = (x0 + i * c - im.x0) / iw; uv[k * 2 + 1] = 1 - (z0 + j * c - im.z0) / ih; }
   for (let q = 0; q < ring.length; q++) { const s = ring[q], k = V * V + q; pos[k * 3] = pos[s * 3]; pos[k * 3 + 1] = pos[s * 3 + 1] - SKIRT[n.l]; pos[k * 3 + 2] = pos[s * 3 + 2]; nor[k * 3] = nor[s * 3]; nor[k * 3 + 1] = nor[s * 3 + 1]; nor[k * 3 + 2] = nor[s * 3 + 2]; uv[k * 2] = uv[s * 2]; uv[k * 2 + 1] = uv[s * 2 + 1]; }
-  const fein = n.l === 0 && feinN ? feinKachel(x0, z0, S, { pos, nor, uv, u0: im.x0, v0: im.z0, iw, ih, V, c }) : null;   // feine Felder an Tunnelportalen (src/portale.js)
-  const g = fein || geo({ position: pos, normal: nor, uv }); if (!fein) g.setIndex(new THREE.BufferAttribute(tIndex.idx, 1));
+  const fein = n.l === 0 && feinN ? feinKachel(x0, z0, S, { nah: n.nah = Math.hypot(clamp(camX, x0, x0 + S) - camX, clamp(camZ, z0, z0 + S) - camZ) < 170, pos, nor, uv, u0: im.x0, v0: im.z0, iw, ih, V, c }) : null;   // feine Felder an Tunnelportalen (src/portale.js)
+  n.fein = !!fein; const g = fein || geo({ position: pos, normal: nor, uv }); if (!fein) g.setIndex(new THREE.BufferAttribute(tIndex.idx, 1));
   const m = new THREE.Mesh(g, im.mat); m.position.set(x0, 0, z0); m.receiveShadow = n.l === 0; m.matrixAutoUpdate = false; m.updateMatrix(); n.mesh = m; n.img = im; (n.l ? bgScene : scene).add(m);
   // Seen ausserhalb der Detailgebiete (dort kommt das Wasser aus den Kartendaten)
   const wp = [];
@@ -257,6 +257,7 @@ function tVisit(l, i, j) {
   if (l > 0 && d < S * SPLIT[l]) { let ok = true; const cs = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) cs.push(tnode(l - 1, i * 4 + a, j * 4 + b));
     for (const ch of cs) { if (!ch.mesh || ch.dirty) { if (tBudget > 0) { buildNode(ch); tBudget--; } else if (!ch.mesh) ok = false; } }
     if (ok) { n.show = false; for (const ch of cs) tVisit(l - 1, ch.i, ch.j); return; } for (const ch of cs) { ch.seen = tFrame; ch.show = false; } }
+  if (n.fein && l === 0 && (n.nah ? d > 230 : d < 150)) n.dirty = true;   // feine Felder: nah genau, fern mit 5-m-Blöcken
   if (!n.mesh || (n.dirty && tBudget > 0)) { buildNode(n); tBudget--; } n.show = true;
 }
 function updTerrain(force) {

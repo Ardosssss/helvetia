@@ -1256,6 +1256,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 275 (31.12.2026)
+
+Stand `f252791` auf https://ardosssss.github.io/helvetia/ geprüft: Landwasserviadukt und Bietschtalbrücke, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Bahnbrücken: Viadukte auf gemessener Höhe, Tunnelportale an Brücken (31.12.2026)
 
 - **Befund:** Bahnbrücken lagen auf dem 25-m-Gelände und hatten alle dieselbe graue Platte. Fahrleitungsmasten standen im Fluss oder im Talboden. Tunnelportale direkt an einer Brücke sassen auf der Höhe des Hangs darunter: Das Portal des Glion-Tunnels der A9 lag 12 m zu tief und stand als schwarzes Band über Montreux, jenes am Landwasserviadukt 10 m zu tief.

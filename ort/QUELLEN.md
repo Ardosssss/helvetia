@@ -1256,6 +1256,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Grünerlen als Büsche statt als Decke (31.12.2026)
+
+- **Befund:** Gebüsch an Berghängen (Grünerlen, Lebensraumkarte) war ab 15 bis 25 m Abstand eine glatte, rund 2 m hohe Decke mit senkrechten, dunklen Wänden am Rand, zum Beispiel über der Galerie an der Sustenstrasse.
+- **Form** (`src/acker.js`): Die Fläche besteht aus Kuppen mit rund 3,4 m Abstand und verschiedener Grösse. Zwischen den Büschen reicht sie bis auf den Boden, am Rand des Bestands läuft sie auf 3 m aus. Wände gibt es keine mehr. Das Netz ist in der Nähe fein (1,6 m, Handy 2,7 m), weiter weg gröber.
+- **Nahe Büsche:** Die einzelnen Pflanzen folgen denselben Kuppen, hoch in der Mitte und niedrig am Rand, in den Senken dunkler. Farbe und Helligkeit passen nah und fern zusammen.
+- **Genähert:** Lage, Grösse und Höhe der einzelnen Büsche. Umriss der Bestände: Lebensraumkarte, Grundfarbe: Luftbild.
+- **Geprüft:** acht Hänge (Raum Altdorf, Brig, Sion, Engelberg, Interlaken, Bellinzona, Ladsteg und Susten), 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Handy bei Engelberg 371 und 344 ms, bei Sion 207 und 219 ms. Desktop bei Engelberg, wo das Gebüsch das Bild füllt, im Mittel 454 ms (fünf Läufe, 433 bis 483) und 508 ms (zwei Läufe, 500 und 517).
+- **Regression** (TAG gruenerle): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 933 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,5 Bilder/s (Median 167 ms).
+
 ## Livegang 268 (31.12.2026)
 
 Stand `35eb275` auf https://ardosssss.github.io/helvetia/ geprüft: Bahnübergänge Seeweg am Zürichsee und Birkenstrasse bei St. Margrethen, 0 Seitenfehler, 0 HTTP-Fehler.

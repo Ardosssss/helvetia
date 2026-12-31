@@ -272,6 +272,7 @@ function ground(x, z, y) { let g = H(x, z); const k = GK(Math.floor(x / 40), Mat
   for (const S of roadSets) { const tr = S.tgrid && S.tgrid.get(k); if (tr) { const tg = dorfTrottoir(S, tr, x, z) - .1; if (tg > g) g = tg; }   // erhöhtes Dorftrottoir (src/strassen.js)
     const a = S.bgrid.get(k); if (!a) continue; for (let q = 0; q < a.length; q += 2) { const rd = S.roads[a[q]], i = a[q + 1], P = rd.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l2 = dx * dx + dz * dz || 1, t = clamp(((x - x1) * dx + (z - z1) * dz) / l2, 0, 1), dq = Math.hypot(x - x1 - dx * t, z - z1 - dz * t), tw = rd.bt && dq > rd.w / 2 ? rd.bt[(z - z1) * dx - (x - x1) * dz > 0 ? 0 : 1] : 0; if (dq > rd.w / 2 + .35 + tw) continue; const s = rd.cum[i] + t * Math.sqrt(l2), yd = brLin(rd, s) + .12 + (tw ? brTrH(rd, s) : 0); if (y >= yd - 2.6 && yd > g) g = yd; } }
   if (bodenHook) { const b = bodenHook(x, z, y); if (b > g) g = b; }
+  { const t = trpBei(x, z, false); if (t !== null && y > t - 1.4 && y < t + 1.6) return t; }        // auf einer Treppe (src/treppen.js), auch wenn das Gelände daneben höher liegt
   if (feinN) { const t = tunnelBoden(x, z, y); if (t > -1e8) return t; }                         // im Tunnel (src/portale.js)
   return g + .1; }
 // Die gezeichnete Fahrbahn liegt rund 17 cm über dem Gelände, ground() nur 10 cm: Räder und Schuhe auf der Strasse steckten 7 cm im Belag, der weiche Schatten lag darunter.
@@ -647,7 +648,7 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
   if (_trq.length) { _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
-  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); wegUpd(); }
+  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); wegUpd(); updTreppen(px, pz); }
 /* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
    der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
    (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald.

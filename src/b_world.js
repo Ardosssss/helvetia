@@ -28,7 +28,7 @@ const _hi = [];
 function updHi() { _hi.length = 0; for (const im of IMGS) if (im.pr === 4) _hi.push([Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ), im]); _hi.sort((a, b) => a[0] - b[0]);
   for (let r = 0; r < _hi.length; r++) { const [d, im] = _hi[r];
     if (im.state === 'none') { if (d < HI_IN && r < HI_MAX) im.state = 'want'; } else if (im.state === 'want') { if (d > HI_IN + 300 || r >= HI_MAX) im.state = 'none'; }
-    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
+    else if (im.state === 'ready' && (d > HI_OUT || r >= HI_MAX + 2)) { im.state = 'none'; im.tex.dispose(); im.mat.dispose(); if (im.matT) { im.matT.dispose(); im.matT = null; } freeImg(im); im.tex = im.mat = null; if (im.ovl) { if (im.sTex) { im.sTex.dispose(); im.kTex.dispose(); } ovlUpd(); } if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } if (typeof b3Dirty === 'function') b3Dirty(im); dirtyRect(im.x0, im.z0, im.x1, im.z1, 0); } } }
 // Landschaft 1,56 m (fein): nur die nächsten Kacheln (Desktop 4, Handy 2) innerhalb 4 km kommen in Frage. Sonst wollen die Geländestücke
 // bis weit hinaus feine Kacheln, die Grenze in evictImages wirft sie wieder hinaus, und sie werden immer wieder neu geladen.
 const FEIN_N = coarse ? 2 : 4, _feinNah = new Set(), _feinD = [];
@@ -58,7 +58,7 @@ function pumpImages() {
 }
 function evictImages() { for (const [pr, fe] of [[3, 0], [2, 1], [2, 0], [1, 0]]) { const lim = fe ? FEIN_N : pr === 3 ? (coarse ? 2 : 5) : pr === 2 ? (coarse ? 2 : 4) : (coarse ? 1 : 3), list = IMGS.filter(im => im.pr === pr && !!im.fein === !!fe && im.state === 'ready'); if (list.length <= lim) continue;   // Landschaft 1,56 m (fein): eigene Grenze
     list.sort((a, b) => Math.hypot(clamp(camX, a.x0, a.x1) - camX, clamp(camZ, a.z0, a.z1) - camZ) - Math.hypot(clamp(camX, b.x0, b.x1) - camX, clamp(camZ, b.z0, b.z1) - camZ));
-    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
+    for (const im of list.slice(lim)) { if (Math.hypot(clamp(camX, im.x0, im.x1) - camX, clamp(camZ, im.z0, im.z1) - camZ) < 600) continue; im.state = 'none'; im.tex.dispose(); im.mat.dispose(); if (im.matT) { im.matT.dispose(); im.matT = null; } freeImg(im); im.tex = im.mat = im.px = null; if (im.roofMat) { im.roofMat.map = null; im.roofMat.needsUpdate = true; } dirtyRect(im.x0, im.z0, im.x1, im.z1, im.maxL); } } }
 function pickImg(x0, z0, x1, z1, L) { let best = null, ready = null; for (const im of IMGS) { if (im.maxL < L || im.x0 > x0 || im.z0 > z0 || im.x1 < x1 || im.z1 < z1 || im.state === 'failed' || (im.pr === 4 && im.state !== 'ready') || (im.fein && !_feinNah.has(im))) continue; const fein = (a, b) => a.pr > b.pr || (a.pr === b.pr && a.x1 - a.x0 < b.x1 - b.x0);   // gleiche Stufe: das feinere (kleinere) Bild gewinnt (Fokusgebiete)
     if (!best || fein(im, best)) best = im; if (im.state === 'ready' && (!ready || fein(im, ready))) ready = im; }
   if (best && best.state === 'none') best.state = 'want'; return ready; }
@@ -240,7 +240,7 @@ function buildNode(n) {
     uv[k * 2] = (x0 + i * c - im.x0) / iw; uv[k * 2 + 1] = 1 - (z0 + j * c - im.z0) / ih; }
   for (let q = 0; q < ring.length; q++) { const s = ring[q], k = V * V + q; pos[k * 3] = pos[s * 3]; pos[k * 3 + 1] = pos[s * 3 + 1] - SKIRT[n.l]; pos[k * 3 + 2] = pos[s * 3 + 2]; nor[k * 3] = nor[s * 3]; nor[k * 3 + 1] = nor[s * 3 + 1]; nor[k * 3 + 2] = nor[s * 3 + 2]; uv[k * 2] = uv[s * 2]; uv[k * 2 + 1] = uv[s * 2 + 1]; }
   const fein = n.l === 0 && feinN ? feinKachel(x0, z0, S, { nah: n.nah = Math.hypot(clamp(camX, x0, x0 + S) - camX, clamp(camZ, z0, z0 + S) - camZ) < 170, pos, nor, uv, u0: im.x0, v0: im.z0, iw, ih, V, c }) : null;   // feine Felder an Tunnelportalen (src/portale.js)
-  n.fein = !!fein; const g = fein || geo({ position: pos, normal: nor, uv }); if (!fein) g.setIndex(new THREE.BufferAttribute(tIndex.idx, 1));
+  n.fein = !!fein; const g = fein || geo({ position: pos, normal: nor, uv }); if (!fein) g.setIndex(new THREE.BufferAttribute(n.l ? tIndex.idx : tIndex.idx.slice(), 1));   // Ebene 0: eigene Reihenfolge der Dreiecke (trpBoden in src/treppen.js)
   const m = new THREE.Mesh(g, im.mat); m.position.set(x0, 0, z0); m.receiveShadow = n.l === 0; m.matrixAutoUpdate = false; m.updateMatrix(); n.mesh = m; n.img = im; (n.l ? bgScene : scene).add(m);
   // Seen ausserhalb der Detailgebiete (dort kommt das Wasser aus den Kartendaten)
   const wp = [];

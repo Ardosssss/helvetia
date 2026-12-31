@@ -143,6 +143,7 @@ python3 grenze_genau.py --schreiben  # Landesgrenze im Spiel aus swissBOUNDARIES
 python3 baeume_ch.py liste && python3 baeume_ch.py lauf && python3 baeume_ch.py schreiben   # echte Bäume übrige Schweiz (swissSURFACE3D 1 m, Waldmischungsgrad LFI)
 python3 bruecken_hoehen.py liste && python3 bruecken_hoehen.py messen && BAHN=1 python3 bruecken_hoehen.py liste && BAHN=1 python3 bruecken_hoehen.py messen && python3 bruecken_feld.py && FELD=1 python3 bruecken_hoehen.py messen && python3 bruecken.py   # danach portale.py messen und rechnen.
 # Brücken: Fahrbahnhöhe (swissSURFACE3D, swissALTI3D), Bauart (OSM, Kulturgüterschutz-Inventar)
+python3 treppen.py         # Aussentreppen aus OSM -> treppen/
 python3 wege.py            # Feld-, Wald- und Wanderwege aus OSM für den Boden aus der Nähe -> wege/
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/

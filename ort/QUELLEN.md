@@ -1256,6 +1256,19 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Aussentreppen mit echten Stufen (31.12.2026)
+
+- **Befund:** An der Stelle von Treppen lag nur der schräge Boden mit dem Luftbild.
+- **Daten** (`pipeline/treppen.py`, `treppen/`, 702 Regionen, 2,8 MB): 70 821 Treppen aus OpenStreetMap (highway=steps, ODbL). Bei 17 969 ist die Stufenzahl bekannt, bei 18 470 ein Handlauf. Weggelassen sind Innentreppen, Unterführungen, Rolltreppen und Treppen auf Brücken.
+- **Bild** (`src/treppen.js`): Tritte und Setzstufen aus Beton, Naturstein, Holz, Gitterrost oder Erde mit Holzkante, niedrige Wangen, Handläufe nach OSM. Gebaut im Umkreis von 170 m (Handy 95 m).
+- **Am Hang:** Die Treppe ist eingeschnitten. Der Bodenshader lässt ihren Grundriss frei, bergseits hält die Wange die Erde. Holz- und Gittertreppen stehen offen über dem Boden.
+- **Geschwindigkeit:** Nur die 25-m-Felder mit einer Treppe werden mit der Bodenvariante gezeichnet, die Bildpunkte weglässt (`trpBoden`). Für das ganze Gelände würde das auf Handys die frühe Verdeckungsprüfung ausschalten.
+- **Begehbar:** `ground()` liefert auf der Treppe die Höhe des Tritts. Auf Treppen wächst kein Gras.
+- **Genähert:** Stufenzahl ohne Angabe (16,5 cm je Stufe), Breite ohne Angabe (1,6 m, im Gelände 1,2 m), Stoff ohne Angabe (Beton), Handlauf ab 1,6 m Höhe auf einer Seite. Die Höhen folgen dem Gelände des Spiels.
+- **Bekannt:** Das Gelände im Spiel ist im Ort meist flacher als in Wirklichkeit, die Treppen sind dort entsprechend niedriger. Unter 30 cm Höhenunterschied entsteht keine Treppe. Treppenpodeste fehlen.
+- **Geprüft:** Zürich, Freiburg, Bern, Neuenburg, Lugano und St. Gallen, zwei Treppen begangen, 0 Seitenfehler. Bildzeit am Handy (Median, Software-Grafik), vorher und nachher: Bern 229 und 241 ms, Zürich 171 und 168 ms.
+- **Regression** (TAG treppen): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,4 Bilder/s (Median 167 ms).
+
 ## Livegang 277 (31.12.2026)
 
 Stand `80ce55c` auf https://ardosssss.github.io/helvetia/ geprüft: Feldwege bei Willisau und Beromünster, 0 Seitenfehler, 0 HTTP-Fehler.
@@ -1267,7 +1280,7 @@ Stand `80ce55c` auf https://ardosssss.github.io/helvetia/ geprüft: Feldwege bei
 - **Bild** (`src/wege.js`, `withDetail` in `src/a_core.js`): Rund um die Kamera entsteht eine Karte mit dem Querabstand zum nächsten Weg (Desktop 256 m, Handy 160 m). Der Bodenshader zeichnet daraus Kies, zwei Fahrspuren mit Grasstreifen, Erdspuren in der Wiese, schmale Pfade oder Asphalt. Oberhalb von rund 2000 m wird der Kies grau. Ab rund 65 bis 110 m (Handy 40 bis 65 m) gilt wieder das Luftbild.
 - **Umgebung:** Auf den Fahrspuren wachsen kein Gras und kein Getreide, im Mittelstreifen schon. Liegt der Weg im Luftbild daneben, wird der helle Streifen dort an die Wiese angeglichen.
 - **Genähert:** Breite ohne Angabe (Feldweg 2,6 bis 3 m, Pfad 0,8 bis 1,1 m), Grasanteil nach tracktype, Farben und Körnung.
-- **Bekannt:** OSM und Luftbild liegen bis etwa 2 m auseinander. Fusswege ohne Belagsangabe bleiben Luftbild. Treppen sind nicht enthalten.
+- **Bekannt:** OSM und Luftbild liegen bis etwa 2 m auseinander. Fusswege ohne Belagsangabe bleiben Luftbild.
 - **Dazu behoben:** Am Zürcher Hauptbahnhof brach der Aufbau der Bahnsteige mit einem Seitenfehler ab (zu viele Werte auf einmal). Bei Liestal hob die Böschung einer Feldwegbrücke den Rand der Autobahn an.
 - **Geprüft:** 12 Ansichten (Freiburg, Thun, Biel, Chur, Willisau, Solothurn, Kleine Scheidegg, Gornergrat, Emmental, Beromünster, Zürich, Biel am Handy), am Ende 0 Seitenfehler. Bildzeit am Handy direkt auf einem Weg, vorher und nachher: Biel 352 und 364 ms, Beromünster 183 und 195 ms, Emmental 184 und 205 ms (Software-Grafik).
 - **Regression** (TAG feldwege): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,4 Bilder/s (Median 167 ms).

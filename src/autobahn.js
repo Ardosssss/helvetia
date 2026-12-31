@@ -9,7 +9,7 @@ const AB = { F: 200, S: coarse ? 170 : 420, C: new Map(), t: 0, mat: null }, AB_
 const AB_FARBE = { zink: C3(0xaeb3b6), zinkD: C3(0x7f858a), weiss: C3(0xeceeec), schwarz: C3(0x1c1d1f), licht: C3(0xf4e7b0), rohr: C3(0x69716a) };
 const AB_PROFIL = [[0, .75], [.075, .69], [.075, .64], [.012, .595], [.075, .55], [.075, .50], [0, .44]];   // W-Profil: [Tiefe zur Fahrbahn, Höhe]
 // Höhe der Fahrbahn oder des Bodens daneben an der Stelle s (Brücke: gerade zwischen den Widerlagern)
-const abY = (rd, s, x, z) => rd.fl & 1 ? rd.y0 + (rd.y1 - rd.y0) * clamp(s / rd.len, 0, 1) + .22 : H(x, z);
+const abY = (rd, s, x, z) => rd.fl & 1 ? brLin(rd, s) + .22 : H(x, z);
 // gegenläufige Fahrbahn links: [Abstand der Ränder, Nachbarstrasse] oder null
 function abGegen(rd, x, z, tx, tz) { let b = null, bd = 60; for (const S of roadSets) for (let gx = Math.floor((x - 30) / 40); gx <= Math.floor((x + 30) / 40); gx++) for (let gz = Math.floor((z - 30) / 40); gz <= Math.floor((z + 30) / 40); gz++) { const a = S.rgrid.get(GK(gx, gz)); if (!a) continue;
     for (let q = 0; q < a.length; q += 2) { const o = S.roads[a[q]]; if (o === rd || o.cls !== 0 || !(o.fl & 2)) continue; const i = a[q + 1], P = o.pts, x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, l = Math.hypot(dx, dz) || 1; if ((dx * tx + dz * tz) / l > -.85) continue;
@@ -32,10 +32,11 @@ function abZelle(c) { const P = [], N = [], Cl = [], F = { P: [], N: [], U: [] }
       for (let k = 0; k <= n; k++) { const s = clamp(k * st, .01, rd.len - .01); roadPos(rd, s, t); const tx = t.tx, tz = t.tz, X = t.x, Z = t.z; if (X < x0 - 8 || X > x1 + 8 || Z < z0 - 8 || Z > z1 + 8) { vorher.L = vorher.R = vorher.Z = null; continue; }
         const an = q => [X - tz * q, 0, Z + tx * q], drin = (A, B) => { const mx = (A[0] + B[0]) / 2, mz = (A[2] + B[2]) / 2; return mx >= x0 && mx < x1 && mz >= z0 && mz < z1; }, setz = (A, q) => { A[1] = abY(rd, s, A[0], A[2]); return A; };
         let links = null, rechts = null, dop = false, zaun = null;
-        if (ab && einb) { const g = abGegen(rd, X, Z, tx, tz); if (g && g[0] > .7 && g[0] < 14) { dop = g[0] <= 3.2; if (!dop || (rd.set === g[1].set ? rd.ix < g[1].ix : rd.k0 < g[1].k0)) { const A = setz(an(-(hw + (dop ? g[0] / 2 : .7)))); if (!karte(A[0], A[2], dop ? 2.2 : 1.6, hart) && abFrei(rd, A[0], A[2], .15)) links = A; } } }
+        if (ab && einb) { const g = abGegen(rd, X, Z, tx, tz); if (g && g[0] > .7 && g[0] < 14) { dop = g[0] <= 3.2; if (!dop || (rd.set === g[1].set ? rd.ix < g[1].ix : rd.k0 < g[1].k0)) { const A = setz(an(-(hw + (dop ? g[0] / 2 : rd.fl & 1 ? .12 : .7)))); if (!karte(A[0], A[2], dop ? 2.2 : 1.6, hart) && abFrei(rd, A[0], A[2], .15)) links = A; } } }
         if (!(rd.fl & 1)) { const e = an(hw + .8), y0 = H(e[0], e[2]), w1 = an(hw + 5), w2 = an(hw + 9), fall = Math.max((y0 - H(w1[0], w1[2])) / 4.2, (y0 - H(w2[0], w2[2])) / 8.2); if (fall > (ab ? .28 : .55) && !karte(e[0], e[2], 2.5, hart) && abFrei(rd, e[0], e[2], .5) && !collide(e[0], e[2], .3, y0 + .4)) rechts = setz(e);
           if (!ab && !einb) { const e2 = an(-(hw + .8)), yy = H(e2[0], e2[2]), v1 = an(-(hw + 5)), v2 = an(-(hw + 9)), f2 = Math.max((yy - H(v1[0], v1[2])) / 4.2, (yy - H(v2[0], v2[2])) / 8.2); if (f2 > .55 && !karte(e2[0], e2[2], 2.5, hart) && abFrei(rd, e2[0], e2[2], .5) && !collide(e2[0], e2[2], .3, yy + .4)) links = setz(e2); }
           if (ab && einb && rd.w > 6.5) { const e = an(hw + 9); e[1] = H(e[0], e[2]); if (Math.abs(e[1] - y0) < 5 && abFrei(rd, e[0], e[2], 1.2) && !karte(e[0], e[2], 7) && waterLevel(e[0], e[2]) < -1e8 && !collide(e[0], e[2], .5, e[1] + .8) && wiDichte(e[0], e[2]) < 60) zaun = e; } }
+        else if (rd.br && !rd.br.ort && !rd.bt && rd.br.bau !== 'gedeckt' && rd.br.bau !== 'stein') { const e = an(hw + .12), e2 = an(-(hw + .12)); if (abFrei(rd, e[0], e[2], .1)) rechts = setz(e); if (!links && !dop && abFrei(rd, e2[0], e2[2], .1)) links = setz(e2); }   // Brücken ausserorts: Leitschranke auf der Randkappe
         const ndx = -tz, ndz = tx;
         if (links && vorher.L && drin(vorher.L, links)) planke(vorher.L, links, ndx, ndz, dop && vorher.d, s);
         if (rechts && vorher.R && drin(vorher.R, rechts)) planke(vorher.R, rechts, -ndx, -ndz, false, s);

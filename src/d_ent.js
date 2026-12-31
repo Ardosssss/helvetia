@@ -489,7 +489,7 @@ function updPeds(dt, px, pz, pv) {
         let frei = true; for (const t of traffic) if (t.live && t.rd === rd) { const d = t.dir > 0 ? z.s - t.s : t.s - z.s; if (d > -2 && d < 22 + t.sp) { frei = false; break; } }
         if (frei) { p.s = z.s; p.quer = { z, ziel: -p.off, v: p.off > 0 ? -1 : 1 }; z.quer++; break; } } }
     if (p.s < 0 || p.s > rd.len) { const opts = nodeOpts(p.s < 0 ? rd.k0 : rd.k1).filter(o => o.rd !== rd && o.rd.cls >= 2); if (opts.length) { const o = opts[Math.random() * opts.length | 0]; p.rd = o.rd; p.dir = o.end === 0 ? 1 : -1; p.s = o.end === 0 ? 0 : o.rd.len; if (o.rd.cls >= 6) p.off = clamp(p.off, -o.rd.w * .3, o.rd.w * .3); else p.off = (o.rd.w / 2 + 1.1) * Math.sign(p.off || 1); } else { p.dir = -p.dir; p.s = clamp(p.s, 0, rd.len); } }
-    roadPos(p.rd, p.s, _ep); p.x = _ep.x - _ep.tz * p.off; p.z = _ep.z + _ep.tx * p.off; p.y = ground(p.x, p.z, p.y + 1);
+    const pq = brLeute(p.rd, p.off); roadPos(p.rd, p.s, _ep); p.x = _ep.x - _ep.tz * pq; p.z = _ep.z + _ep.tx * pq; p.y = ground(p.x, p.z, p.y + 1);
     const dd = Math.hypot(p.x - px, p.z - pz), wl = waterLevel(p.x, p.z); if (dd > 240 || (wl > p.y + .4 && !(p.rd.fl & 1))) { pedQuerEnde(p); p.live = false; p.P.g.visible = false; continue; }
     if (pv) { const dx = p.x - pv.x, dz = p.z - pv.z, d = Math.hypot(dx, dz), sp = Math.hypot(pv.vx, pv.vz); if (d < pv.t.rad + .5 && sp > 3 && Math.abs(pv.y - p.y) < 2.5) { p.down = 3.2; toast(SAY[Math.random() * SAY.length | 0]); bump(); } }
     const steht = !!p.warte; p.ph += dt * (flieht ? TAU * 4.3 / 2.8 : steht ? 0 : 4.6 * p.sp); animHuman(p.P, p.ph, steht ? 0 : 1, flieht, false);

@@ -74,14 +74,14 @@ function zugVor(c, ds) {                                                    // u
     if (a.typ === 2 || a.typ === 4) { c.ext = true; c.e = e; c.off = 0; c.d = 1; c.g = a.typ === 4 ? a : null; continue; }
     return ds; }
   return 0; }
-function zugEndY(w, e) { const Y = w.zY || (w.zY = [null, null]); if (Y[e] === null) { const j = e ? w.n - 1 : 0, x = w.P[j * 2], z = w.P[j * 2 + 1]; Y[e] = w.fl & 4 ? bahnStrasseY(x, z) : bahnY(w, e ? w.cum[w.n - 1] : 0, x, z) + .42; } return Y[e]; }
+function zugEndY(w, e) { const Y = w.zY || (w.zY = [null, null]); if (Y[e] === null) { const j = e ? w.n - 1 : 0, x = w.P[j * 2], z = w.P[j * 2 + 1]; Y[e] = w.fl & 4 && bahnBuendig(w, x, z) ? bahnStrasseY(x, z, w) : bahnY(w, e ? w.cum[w.n - 1] : 0, x, z) + .42; } return Y[e]; }
 function zugOrt(c, o) { const w = c.w, P = w.P, tun = c.ext && feinN ? tunnelZug(c, o) : 0; if (tun === 1) return o;                            // Lage auf Schienenoberkante (Gleishöhe + 0,42 m)
   if (c.ext && c.g) { const g = c.g, t = Math.min(1, Math.max(0, c.off / g.L)), u = 1 - t, b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
     o.x = b0 * g.A[0] + b1 * g.P1[0] + b2 * g.P2[0] + b3 * g.B[0]; o.z = b0 * g.A[1] + b1 * g.P1[1] + b2 * g.P2[1] + b3 * g.B[1]; o.y = g.yA + (g.yB - g.yA) * t - Math.min(8, .1 * Math.max(0, Math.min(c.off, g.L - c.off) - (tun ? 130 : 0))); return o; }   // im Tunnel 10 % abgesenkt: taucht am Portal ins Gelände
   if (c.ext) { const j = c.e ? w.n - 1 : 0, k = c.e ? w.n - 2 : 1; let ux = P[j * 2] - P[k * 2], uz = P[j * 2 + 1] - P[k * 2 + 1]; const l = Math.hypot(ux, uz) || 1;
     o.x = P[j * 2] + ux / l * c.off; o.z = P[j * 2 + 1] + uz / l * c.off; o.y = zugEndY(w, c.e) - Math.min(8, .1 * Math.max(0, c.off - (tun ? 130 : 0))); return o; }
   const L = zugSegL(w, c.i), f = L > 0 ? c.t / L : 0, i = c.i; o.x = P[i * 2] + (P[i * 2 + 2] - P[i * 2]) * f; o.z = P[i * 2 + 1] + (P[i * 2 + 3] - P[i * 2 + 1]) * f;
-  o.y = w.fl & 4 ? bahnStrasseY(o.x, o.z) : bahnY(w, w.cum[i] + c.t, o.x, o.z) + .42; return o; }   // Tram: Rillenschiene bündig in der Fahrbahn
+  o.y = w.fl & 4 && bahnBuendig(w, o.x, o.z) ? bahnStrasseY(o.x, o.z, w) : bahnY(w, w.cum[i] + c.t, o.x, o.z) + .42; return o; }   // Tram: Rillenschiene bündig in der Fahrbahn
 const zugKlon = c => Object.assign({}, c);
 function zugSteig(x, z) { const a = BAHN.B.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (!a) return null;
   for (const q of a) if (x >= q.xa && x <= q.xb && z >= q.za && z <= q.zb && bahnInnen(q, x, z)) return q; return null; }

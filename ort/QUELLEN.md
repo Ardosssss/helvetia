@@ -1256,6 +1256,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Offene Durchgänge unter Häusern (31.12.2026)
+
+- **Befund:** Wo ein Weg oder eine Strasse unter einem Haus durchführt, war die Fassade geschlossen: Stadttore, Durchfahrten in Höfe, Passagen in Blockrändern.
+- **Daten** (`pipeline/durchgaenge.py`, `durchgaenge/`): 6198 Durchgänge aus OpenStreetMap (tunnel=building_passage im Erdgeschoss, ODbL), darunter 40 Tunnelstücke unter Häusern, in 406 Regionen, zusammen 219 kB. Breite und Höhe aus OSM (width, maxheight), sonst nach Wegart.
+- **Öffnung** (`src/durchgang.js`, `src/c_zone.js`): Kreuzt die Wegachse die Aussenwände eines Hauses, bekommt die Wand auf beiden Seiten eine Öffnung mit Einfassung, an Häusern mit alter Fassadenart mit Rundbogen. Dahinter liegen Seitenwände und Decke. Schaufenster und Fenster neben der Öffnung verteilen sich neu, die Obergeschosse bleiben.
+- **Begehbar:** Figur und Autos kommen durch, die Kamera bleibt unter der Decke. Mauern und Zäune stehen nicht mehr quer im Tor (Murtentor in Freiburg).
+- **Käfigturm in Bern:** Das Tram fährt durch den Rundbogen, der Boden darin ist Asphalt mit Rillenschienen statt Schotter.
+- **Genähert:** Masse ohne OSM-Angabe, Rundbogen, Farbe und Putz innen.
+- **Bekannt:** Im Umkreis von 500 m um sechs Orte (Zürich, Bern, Basel, Luzern, St. Gallen, Freiburg) sind 98 von 133 Durchgängen offen. Bei den übrigen kreuzt die Achse den Gebäudeumriss des Spiels nicht zweimal, oder das Haus ist zu niedrig. In Beromünster gelten die eigenen Fassadenpläne.
+- **Geprüft:** zwölf offene Durchgänge im Bild, drei davon zu Fuss begangen (Murtentor, Käfigturm, Schützenmattstrasse in Basel), 0 Seitenfehler. Bildzeit am Handy (Median, Software-Grafik), vorher und nachher: Bern 293 und 294 ms, Zürich 209 und 205 ms.
+- **Regression** (TAG durchgang): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 917 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,0 Bilder/s (Median 150 ms).
+
 ## Livegang 271 (31.12.2026)
 
 Stand `4810844` auf https://ardosssss.github.io/helvetia/ geprüft: Käfigturm in Bern und Kanalstrasse in Zürich, 0 Seitenfehler, 0 HTTP-Fehler.

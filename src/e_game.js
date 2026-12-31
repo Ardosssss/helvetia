@@ -207,7 +207,7 @@ addEventListener('keydown', e => { if (!fotoOpen) return; if (e.code === 'ArrowR
 
 function updHud() {
   const ch = chars[active], v = ch.veh, x = v ? v.x : ch.x, z = v ? v.z : ch.z, y = v ? v.y : ch.y, here = placeAt(x, z), h = nearRoad(x, z, 7, 26, false); let nm, cls = '', sub = fmtM(y) + ' m ü. M.';
-  const tl = feinN && tunnelLage(x, z), tn = tl && y < tl[3] + 4 ? tl[0].T.n || 'Tunnel' : '';
+  const tl0 = feinN && tunnelLage(x, z), tl = tl0 && !tl0[0].T.haus ? tl0 : null, tn = tl && y < tl[3] + 4 ? tl[0].T.n || 'Tunnel' : '';
   if (tn) { nm = tn; cls = tl[0].a.c === 0 ? 'pass' : ''; sub = (tl[0].T.b ? 'Bahntunnel ' : 'Tunnel ') + (tl[0].T.L === 1000 && tl[0].T.b ? '' : tl[0].T.L < 1000 ? Math.round(tl[0].T.L) + ' m' : (tl[0].T.L / 1000).toFixed(1).replace('.', ',') + ' km') + ' · ' + sub; }
   else if (h && h.rd.name) { nm = h.rd.name; cls = here ? 'city' : h.rd.cls === 0 ? 'pass' : ''; if (here) sub = here.name + ' · ' + sub; }
   else if (here) { nm = here.name; cls = 'city'; }
@@ -314,7 +314,7 @@ async function boot(hot) {
   const say = async t => { $('load').textContent = t; await wait(20); };
   try {
     await say('Lade Karten der Schweiz …');
-    const [index, places, nat0, , ortsbilder, baeumeOSM, wasserZusatz, grenzBauten, grenzStrassen, portalIndex] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null), getJSON('baeume/index.json').catch(() => null),  getJSON('wasser/index.json').catch(() => null), getJSON('grenzbauten/index.json').catch(() => null), getJSON('grenzstrassen/index.json').catch(() => null), getJSON('portale/index.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
+    const [index, places, nat0, , ortsbilder, baeumeOSM, wasserZusatz, grenzBauten, grenzStrassen, portalIndex, durchIndex] = await Promise.all([getJSON(DATA + 'w/index.json'), getJSON(DATA + 'w/places.json'), loadImage(DATA + 'w/ortho.jpg'), loadStil(), getJSON('ort/ortsbilder.json').catch(() => null), getJSON('baeume/index.json').catch(() => null),  getJSON('wasser/index.json').catch(() => null), getJSON('grenzbauten/index.json').catch(() => null), getJSON('grenzstrassen/index.json').catch(() => null), getJSON('portale/index.json').catch(() => null), getJSON('durchgaenge/index.json').catch(() => null)]);   // Ortsbilder als Orthofoto (pipeline/ortsbilder.py), sonst das alte Bild
     const im0 = addImg(MAP0.x0, MAP0.z0, MAP0.x0 + MAP0.w, MAP0.z0 + MAP0.h, DATA + 'w/ortho.jpg', 4, 0, .5); imgReady(im0, nat0);
     for (const [i, j] of index.n12) addImg(i * 102400, j * 102400, (i + 1) * 102400, (j + 1) * 102400, DATA + 'w/n_' + i + '_' + j + '.jpg', 2, 1, .5);
     for (const [i, j] of index.hi || []) addImg(i * 800, j * 800, (i + 1) * 800, (j + 1) * 800, DATA + 'z/h_' + i + '_' + j + '.jpg', 0, 4, .16).hoch = true;   // hoch: Boden, darüber die Fokusbilder (ovlUpd)
@@ -322,7 +322,7 @@ async function boot(hot) {
     for (const [i, j] of index.fein || []) addImg(i * 6400, j * 6400, (i + 1) * 6400, (j + 1) * 6400, DATA + 'lb/f_' + i + '_' + j + '.jpg', 1, 2, .4).fein = true;   // Landschaft 1,56 m (pipeline/landbild_fein.py): gleiche Stufe wie w/l_, kleiner, also bevorzugt
     initPlaces(places, ortsbilder);
     await say('Lade Höhenmodell …'); await loadDEM(index.dem);
-    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } for (const q of baeumeOSM || []) regBO.add(RK(q[0], q[1])); for (const q of wasserZusatz || []) regWZ.add(RK(q[0], q[1])); for (const q of grenzBauten || []) regGB.add(RK(q[0], q[1])); for (const q of grenzStrassen || []) regGS.add(RK(q[0], q[1])); for (const q of (portalIndex && portalIndex.regionen) || []) regPR.add(RK(q[0], q[1])); natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
+    regIndex = new Set(index.regions.map(q => RK(q[0], q[1]))); for (const q of index.regions) { if (q[2]) regB3.add(RK(q[0], q[1])); if (q[3]) regTR.add(RK(q[0], q[1])); } for (const q of baeumeOSM || []) regBO.add(RK(q[0], q[1])); for (const q of wasserZusatz || []) regWZ.add(RK(q[0], q[1])); for (const q of grenzBauten || []) regGB.add(RK(q[0], q[1])); for (const q of grenzStrassen || []) regGS.add(RK(q[0], q[1])); for (const q of (portalIndex && portalIndex.regionen) || []) regPR.add(RK(q[0], q[1])); for (const q of (durchIndex && durchIndex.regionen) || []) regDG.add(RK(q[0], q[1])); natIndex = new Set(index.nat.map(q => q[0] + '_' + q[1])); initPortals(index.tunnels);
     buildClouds(); buildLabels();
     const sv = (hot && hot.chars) ? hot : loadSave();
     await menschLaden(); await kuhLaden();

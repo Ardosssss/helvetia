@@ -88,13 +88,17 @@ function bahnSenke(w, s) { if (w.fl & 5) return 0; if (w.skV !== _bahnV) { w.skV
   if (!w.sk) return 0; const m = w.sk.length - 1, f = clamp(s / (w.cum[w.n - 1] || 1), 0, 1) * m, k = Math.min(m - 1, f | 0); return w.sk[k] + (w.sk[k + 1] - w.sk[k]) * (f - k); }
 function bahnY(w, s, x, z) { const pt = feinN ? bahnPortale(w) : null; if (pt && pt[0] && pt[1] && w.cum[w.n - 1] < 30) return pt[0].y + (pt[1].y - pt[0].y) * s / (w.cum[w.n - 1] || 1);   // kurzes Stück zwischen Portal und Brücke
   if (!(w.fl & 1)) return (pt && (pt[0] || pt[1]) ? strH(x, z) : H(x, z)) + bahnSenke(w, s);         // Brücke: gerade zwischen den Geländehöhen ihrer Enden; Gleis am Tunnelportal: Fahrbahn statt Berg (src/portale.js)
-  if (w.ya === undefined || w.yv !== feinN || w.yz !== _bahnV) { w.yv = feinN; w.yz = _bahnV; const u = e => -.23 * (1 - sstep(3, 25, bahnUebAb(w, e, 25, 0))); w.ya = pt && pt[0] ? pt[0].y : H(w.P[0], w.P[1]) + u(0); w.yb = pt && pt[1] ? pt[1].y : H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]) + u(1); }
-  return w.ya + (w.yb - w.ya) * s / (w.cum[w.n - 1] || 1); }
+  if (w.ya === undefined || w.yv !== feinN || w.yz !== _bahnV) { const q = BR.K.get(bahnEK(w, 0) + '|' + bahnEK(w, 1)), fr = e => { const A = BAHN.EN.get(bahnEK(w, e)) || []; for (let i = 0; i < A.length; i += 2) if (A[i] !== w && !(A[i].fl & 1)) return true; return !(q && q.length > 1); }, my = q && q.length > 1 ? q : null; w.hb = my ? my[3] : 0;   // Brücke: gemessene Höhe (src/bruecke.js); am freien Ende das Gelände der Strecke davor
+    w.yv = feinN; w.yz = _bahnV; const u = e => -.23 * (1 - sstep(3, 25, bahnUebAb(w, e, 25, 0))); w.ya = pt && pt[0] ? pt[0].y : fr(0) ? H(w.P[0], w.P[1]) + u(0) : my[1]; w.yb = pt && pt[1] ? pt[1].y : fr(1) ? H(w.P[w.n * 2 - 2], w.P[w.n * 2 - 1]) + u(1) : my[2]; }
+  const v = clamp(s / (w.cum[w.n - 1] || 1), 0, 1); return w.ya + (w.yb - w.ya) * v + (w.hb ? w.hb * 4 * v * (1 - v) : 0); }
 function bahnBuendig(w, x, z, tx, tz) { if (w.fl & 4) return !(w.fl & 1) || brOben(x, z) !== null; if (w.fl & 1) return false;   // Strassenbahn immer, sonst nur auf der Fahrbahn (Bahnübergang)
   const r = nearRoad(x, z, 9, 9, true); if (!r) return false; const ne = tx !== undefined && Math.abs(r.tx * tx + r.tz * tz) > .85; if (r.d > r.rd.w / 2 + (tx !== undefined && !ne && r.rd.cls >= 1 && r.rd.cls <= 4 && wiDichte(x, z) > 60 ? 2 : .7)) return false; return !(ne && (r.rd.cls >= 6 || r.d > r.rd.w / 2 + .2)); }   // quer im Ort: samt Trottoir; ein Gleis neben einem Weg oder einer Strasse behält sein Schotterbett
 function bahnStrasseY(x, z, w) { if (w && w.fl & 1) { const y = brOben(x, z); if (y !== null) return y + .03; } const h = H(x, z); return Math.max(ground(x, z, h + .4) - .088, h + .19); }   // über dem Fahrbahnband (Gelände + 0,13–0,17 m), unter den Markierungen (+0,22 m)
 function bahnMastOrt(x, z, nx, nz, off) {                                // Mast neben dem Gleis, auf der Seite mit Platz: nicht auf einem Nachbargleis und nicht in einer Strasse (höchstens 10 m weiter); [x, z, Abstand, Seite]
   for (let k = 0; k <= 20; k++) for (const sg of [1, -1]) { const o = off + k * .5, mx = x + nx * o * sg, mz = z + nz * o * sg; if (bahnBesetzt(mx, mz, 1.9)) continue; const r = nearRoad(mx, mz, 9, 8, true); if (!r || r.d > r.rd.w / 2 + .4) return [mx, mz, o, sg]; }
+  return null; }
+function bahnMastBr(x, z, nx, nz, hw) {                                   // auf der Bahnbrücke: aussen am Rand des Überbaus, nicht zwischen den Gleisen (Konsole, wie üblich)
+  for (let k = 0; k <= 20; k++) for (const sg of [1, -1]) { const o = hw + .14 + k * .5; if (!bahnBesetzt(x + nx * o * sg, z + nz * o * sg, hw + .05)) return [x + nx * o * sg, z + nz * o * sg, o, sg]; }
   return null; }
 function bahnBesetzt(x, z, d) { const L = BAHN.G.get(GK(Math.floor(x / 40), Math.floor(z / 40))); if (L) for (let q = 0; q < L.length; q += 2) { const P = L[q].P, i = L[q + 1], x1 = P[i * 2], z1 = P[i * 2 + 1], dx = P[i * 2 + 2] - x1, dz = P[i * 2 + 3] - z1, t = clamp(((x - x1) * dx + (z - z1) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.hypot(x - x1 - dx * t, z - z1 - dz * t) < d) return true; } return false; }
 function bahnTop(p) { if (p.top !== undefined) return p.top;            // Bahnsteig waagrecht: Median des Geländes längs des Umrisses + Schienenoberkante (0,42 m) + Bahnsteighöhe
@@ -135,23 +139,11 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
       let y0, y1, top;
       if (flush) { y0 = bahnStrasseY(x0, z0, w); y1 = bahnStrasseY(x1, z1, w); top = 0; }   // Rillenschiene bündig in der Fahrbahn
       else { y0 = bahnY(w, s0, x0, z0); y1 = bahnY(w, s1, x1, z1); top = .27;
-        const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], v0 = s0 / .6, v1 = s1 / .6, us = Math.round(w.spur * 100) * 10 + 2;
+        const bF = w.fl & 1 ? .55 : .9, P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], v0 = s0 / .6, v1 = s1 / .6, us = Math.round(w.spur * 100) * 10 + 2;
         squad(P0(-Wt / 2, .25), P0(Wt / 2, .25), P1(Wt / 2, .25), P1(-Wt / 2, .25), us, us + 1, v0, v1);                                    // Schotterkrone mit Schwellen
-        squad(P0(-Wt / 2 - .9, -.25), P0(-Wt / 2, .25), P1(-Wt / 2, .25), P1(-Wt / 2 - .9, -.25), us, us + .06, v0, v1);                      // Böschungen bis unter das Gelände
-        squad(P0(Wt / 2, .25), P0(Wt / 2 + .9, -.25), P1(Wt / 2 + .9, -.25), P1(Wt / 2, .25), us + .94, us + 1, v0, v1);
-        if (w.fl & 1) { quad(P0(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -.25), P1(-Wt / 2 - .9, -1.1), P0(-Wt / 2 - .9, -1.1), MAST);         // Brückenplatte (Beton, genähert)
-          quad(P0(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -1.1), P1(Wt / 2 + .9, -.25), P0(Wt / 2 + .9, -.25), MAST); quad(P0(-Wt / 2 - .9, -1.1), P1(-Wt / 2 - .9, -1.1), P1(Wt / 2 + .9, -1.1), P0(Wt / 2 + .9, -1.1), MAST);
-          // Pfeiler ab 3 m Höhe: Beton alle 30 m; Stein- und Bogenbrücken (Flag 128) alle 18 m in Steinfarbe, dazwischen Rundbögen. Abstände und Masse genähert.
-          const stein = w.fl & 128, ab = stein ? 18 : 30, B = (Wt / 2 + .9) * .85, T = stein ? 1.4 : .8, col = stein ? STEIN : MAST;
-          for (let sp = Math.ceil(s0 / ab) * ab; sp < s1; sp += ab) { const f = (sp - s0) / (s1 - s0), x = x0 + (x1 - x0) * f, z = z0 + (z1 - z0) * f, yd = y0 + (y1 - y0) * f - 1.1, g = H(x, z) - .5; if (yd - g < 3.5) continue;
-            const V = (a, b, y) => [x + nx * a + tx * b, y, z + nz * a + tz * b], Bu = B * 1.1, Tu = T * 1.15;
-            quad(V(-Bu, -Tu, g), V(Bu, -Tu, g), V(B, -T, yd), V(-B, -T, yd), col); quad(V(Bu, Tu, g), V(-Bu, Tu, g), V(-B, T, yd), V(B, T, yd), col);
-            quad(V(Bu, -Tu, g), V(Bu, Tu, g), V(B, T, yd), V(B, -T, yd), col); quad(V(-Bu, Tu, g), V(-Bu, -Tu, g), V(-B, -T, yd), V(-B, T, yd), col); }
-          if (stein) { const r = ab / 2 - T, tief = (sv, x, z, yd) => { const u = Math.abs((((sv % ab) + ab) % ab) - ab / 2), d = u >= r ? 1 + r : 1 + r - Math.sqrt(r * r - u * u); return Math.min(d, yd - H(x, z) - .3); };
-            const ya = y0 - 1.1, yb = y1 - 1.1, da = tief(s0, x0, z0, ya), db = tief(s1, x1, z1, yb);
-            if (da > .2 && db > .2) { const Q0 = (o, y) => [x0 + nx * o, y, z0 + nz * o], Q1 = (o, y) => [x1 + nx * o, y, z1 + nz * o];   // Zwickelwände beidseitig und Bogenleibung
-              quad(Q0(-B, ya), Q1(-B, yb), Q1(-B, yb - db), Q0(-B, ya - da), col); quad(Q1(B, yb), Q0(B, ya), Q0(B, ya - da), Q1(B, yb - db), col);
-              quad(Q0(-B, ya - da), Q1(-B, yb - db), Q1(B, yb - db), Q0(B, ya - da), col); } } } }
+        squad(P0(-Wt / 2 - bF, -.25), P0(-Wt / 2, .25), P1(-Wt / 2, .25), P1(-Wt / 2 - bF, -.25), us, us + .06, v0, v1);                      // Böschungen bis unter das Gelände
+        squad(P0(Wt / 2, .25), P0(Wt / 2 + bF, -.25), P1(Wt / 2 + bF, -.25), P1(Wt / 2, .25), us + .94, us + 1, v0, v1);
+      }                                                                  // Tragwerk der Brücken: src/bruecke.js (brBahn)
       const P0 = (o, h) => [x0 + nx * o, y0 + h, z0 + nz * o], P1 = (o, h) => [x1 + nx * o, y1 + h, z1 + nz * o], rh = flush ? .004 : .15;
       const schienen = w.fl & 32 && !flush ? [-g2, g2, 0] : [-g2, g2];
       for (const o of schienen) { const a = o - .035, b = o + .035;                                                                 // Schiene: Kopf und beide Flanken
@@ -163,9 +155,9 @@ function bahnZelle(c) { const SP = [], SU = [], TP = [], TC = [], D = [], ms = [
       if (w.fl & 2) { const hd = (w.fl & 4 ? 5.8 : 5.5) + top + rh; D.push(x0 - ox, y0 + hd, z0 - oz, x1 - ox, y1 + hd, z1 - oz);       // Fahrdraht über der Gleismitte
         if (!(w.fl & 4)) D.push(x0 + nx * .0 - ox, y0 + hd + 1.2, z0 - oz, x1 - ox, y1 + hd + 1.2, z1 - oz); } }                   // Tragseil (genähert parallel)
     if (w.fl & 2) { const ab = w.fl & 4 ? 40 : 55, off = w.fl & 4 ? Ls / 2 + 2.6 : Ls / 2 + 1.7;                                       // Masten in festem Abstand ab Gleisanfang
-      for (let s = Math.ceil(w.cum[i] / ab) * ab; s < w.cum[i] + len; s += ab) { const t = (s - w.cum[i]) / len, gx = ax + (bx - ax) * t, gz = az + (bz - az) * t, aufB = w.fl & 4 && w.fl & 1 && bahnBuendig(w, gx, gz), mo = aufB ? brMast(gx, gz, nx, nz) : bahnMastOrt(gx, gz, nx, nz, off); if (!mo) continue;   // Tram auf einer Strassenbrücke: Mast am Rand der Brücke
+      for (let s = Math.ceil(w.cum[i] / ab) * ab; s < w.cum[i] + len; s += ab) { const t = (s - w.cum[i]) / len, gx = ax + (bx - ax) * t, gz = az + (bz - az) * t, aufB = w.fl & 4 && w.fl & 1 && bahnBuendig(w, gx, gz), frei = !aufB && w.fl & 1, mo = aufB ? brMast(gx, gz, nx, nz) : frei ? bahnMastBr(gx, gz, nx, nz, w.spur > 1.2 ? 2.35 : 2.05) : bahnMastOrt(gx, gz, nx, nz, off); if (!mo) continue;   // Tram auf einer Strassenbrücke: Mast am Rand der Brücke
         const [mx, mz, mo2, sg] = mo, qx = nx * sg, qz = nz * sg, flushG = bahnBuendig(w, gx, gz), yg = flushG ? bahnStrasseY(gx, gz, w) : bahnY(w, s, gx, gz) + .27;
-        const yb = aufB ? yg - .1 : Math.min(H(mx, mz), w.fl & 1 ? yg - 1.2 : H(mx, mz)) - .1, yt = yg + (w.fl & 4 ? 6.0 : 7.0);
+        const yb = aufB ? yg - .1 : frei ? yg - 1.3 : H(mx, mz) - .1, yt = yg + (w.fl & 4 ? 6.0 : 7.0);
         const m0 = [mx - tx * .11 - nx * .11, 0, mz - tz * .11 - nz * .11], e = (p, dx, dz, y) => [p[0] + dx, y, p[2] + dz];
         const A = e(m0, 0, 0, yb), B = e(m0, tx * .22, tz * .22, yb), C = e(m0, tx * .22 + nx * .22, tz * .22 + nz * .22, yb), D4 = e(m0, nx * .22, nz * .22, yb), up = p => [p[0], yt, p[2]];
         const ya = yt - .9, cx0 = mx - qx * mo2, cz0 = mz - qz * mo2, FM = MOEB_V.bahn_fl_mast, FA = MOEB_V.bahn_fl_ausleger;                // Ausleger bis über die Gleismitte

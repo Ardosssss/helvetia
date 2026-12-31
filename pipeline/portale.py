@@ -81,6 +81,15 @@ def netz(ix, iz):
             k = len(S); S.append((a[0], a[1], d['names'][a[2]] if a[2] >= 0 else '', a[3] / 10, q, a[4] / 10, a[5] / 10)); E[tuple(np.round(q[0], 1))].append((k, 0)); E[tuple(np.round(q[-1], 1))].append((k, 1))
         _R[ix, iz] = (S, E, d and base64.b64decode(d['dem']))
     return _R[ix, iz]
+_EB = {}
+def brueckenende(x, z, bahn):
+    """gemessene Fahrbahn einer Brücke, die hier beginnt (../data/bruecken/enden.json von bruecken.py): [Höhe, Gefälle in die Brücke hinein] oder None"""
+    if not _EB: f = HIER + '/../data/bruecken/enden.json'; _EB.update(json.load(open(f)) if os.path.exists(f) else {'': 0})
+    a, b = round(x * 10), round(z * 10)
+    for i in (0, -1, 1):
+        for j in (0, -1, 1):
+            v = _EB.get(('g' if bahn else '') + f'{a + i},{b + j}')
+            if v: return v
 def anschluss(x, z, r=.45):
     ix, iz = rk(x, z); L = []
     for a in (ix - 1, ix, ix + 1):
@@ -92,7 +101,7 @@ def anschluss(x, z, r=.45):
                     for k, e in E.get((round(x + dx, 1), round(z + dz, 1)), ()):
                         L.append((S[k], e))
     return L
-PORT = set()
+PORT = set(); BM = {}                                                                         # BM: Portal -> gemessenes Ende der ersten Brücke davor
 def achse(p, weit=AUS):
     """Strassenachse vom Portal nach aussen: [(x, z, s)], Strasse, Meter bis zur ersten Brücke"""
     x, z = p[0], p[1]; d = np.array([math.sin(p[2]), math.cos(p[2])]); pts = [(x, z)]; s = 0; erste = None; bruecke = None; vor = None
@@ -105,7 +114,7 @@ def achse(p, weit=AUS):
         if best is None: break
         _, st, Q, vor = best
         if erste is None: erste = st
-        if st[1] & 1 and bruecke is None: bruecke = s
+        if st[1] & 1 and bruecke is None: bruecke = s; BM[round(p[0], 1), round(p[1], 1)] = brueckenende(x, z, False)
         if s > 0 and (round(x, 1), round(z, 1)) in PORT: break
         for a in Q[1:]:
             s += math.hypot(a[0] - pts[-1][0], a[1] - pts[-1][1]); pts.append((float(a[0]), float(a[1])))
@@ -210,20 +219,24 @@ def lage(P, x, z):
         if L[i] < 1e-6: continue
         tx, tz = (P[i + 1] - P[i]) / L[i]; a = (x - P[i, 0]) * tx + (z - P[i, 1]) * tz; b = -(x - P[i, 0]) * tz + (z - P[i, 1]) * tx; ac = np.clip(a, 0 if i else -1e9, L[i] if i < len(P) - 2 else 1e9); d = np.hypot(a - ac, b); m = d < bd; bd = np.where(m, d, bd); t = np.where(m, c[i] + ac, t); q = np.where(m, np.where(np.abs(a - ac) > 1e-9, np.sign(b) * d, b), q)
     return t, q
-def ende(x, z, a, L, mh, arten, pts, st, br, bh=None, bahn=None):
+def ende(x, z, a, L, mh, arten, pts, st, br, bh=None, bahn=None, bm=None):
     """ein Portal messen: Lage der Stirnwand, Höhe der Fahrbahn, lichte Höhe; pts = Achse nach aussen, bh = Höhe einer Brücke am Portal, bahn = Angaben der Gleise"""
     ox, oz = math.sin(a), math.cos(a); an = lambda s, q: (x + ox * s - oz * q, z + oz * s + ox * q); c, fl, nm, w = st if st else (4, 0, '', 5.); hw = w / 2
     if len(pts) < 2: pts = [(x, z), an(20, 0)]
     S = np.arange(4, 15, 1.); X = auf(pts, S); h = alti(X[:, 0], X[:, 1]); ok = ~np.isnan(h)
     if br is not None and br < 14: ok &= S < max(br, 5)
     g, y = np.polyfit(S[ok], h[ok], 1) if ok.sum() > 3 else (0, float(np.nanmedian(h)) if ok.any() else float(grob(x, z)[0])); gm = (.5 if bahn['zahn'] else .075) if bahn else .13; g = float(np.clip(g, -gm, gm)); y = float(np.median(h[ok] - g * S[ok])) if ok.any() else y   # Zahnradbahnen bis 48 %
+    if bm and br is not None and br < 30: g = float(np.clip(bm[1], -gm, gm)); y = bm[0] - g * br   # Brücke dicht vor dem Portal: deren gemessene Fahrbahn gilt, nicht der Hang darunter
+    else: bm = None
     s = np.arange(-14, 6.1, .5); u = np.median([alti(*an(s, q)) for q in (-1.5, 0, 1.5)], axis=0) - (y + g * s); hoch = np.where(u > .6)[0]; s0 = 0.; stufe = 0.
     if len(hoch):
         f = s[hoch[-1]] + .3; oben = u[(s <= f - 2) & (s >= f - 5)]
         if len(oben) and np.nanmax(oben) > 2.5: s0 = float(np.clip(f, -9, 5)); stufe = 1
-    if br is not None and br < 3 and bh is not None: y, g, s0, stufe = bh, 0., 0., 1         # Portal direkt an einer Brücke: Höhe der Fahrbahn aus den Brückendaten
+    if bm and br < 3 and not stufe: stufe = 1
+    if bm is None and br is not None and br < 3 and bh is not None: y, g, s0, stufe = bh, 0., 0., 1         # Portal direkt an einer Brücke: Höhe der Fahrbahn aus den Brückendaten
     y0 = y + g * s0; qs = np.arange(-15, 15.1, 1.); oben = alti(*an(s0 - 2.4, qs)); unten = alti(*an(s0 + 1.5, qs)); mi = np.abs(qs) <= max(1.5, hw); hs = float(np.nanmedian(oben[mi]) - y0) if stufe else 0.
     if np.isnan(hs): hs = 0.
+    if bm and hs < -1.5: return ende(x, z, a, L, mh, arten, pts, st, br, bh, bahn)                # Gelände dahinter tiefer als die Fahrbahn: überdeckte oder doppelstöckige Brücke gemessen
     gal = 'avalanche_protector' in arten or 'noiseprotection galerie' in arten
     if bahn:
         wi = bahn['wi']; cr0 = bahn['cr']; bogen = hs >= cr0 + .35 and not gal; cr = float(np.clip(hs - .85, cr0 - .3, cr0 + (.7 if len(bahn['gl']) > 1 else .3))) if bogen else cr0 - .3
@@ -231,6 +244,7 @@ def ende(x, z, a, L, mh, arten, pts, st, br, bh=None, bahn=None):
         b = .95 if c <= 1 else .65; wi = hw + b; alpin = c in (1, 2, 3, 4) and y0 > 850 and not fl & 2; bogen = hs >= 5.2 and not gal and (L >= 70 or alpin)
         minh = max(3.4, (mh or (3.8 if c > 3 else 4.2)) + .35); cr = float(np.clip(hs - .85, max(minh, 4.7), 7.0 if c == 0 else 5.6 if alpin else 6.2)) if bogen else float(np.clip(hs - .85, minh, max(minh, 5.3)))
     r = dict(x=round(x, 2), z=round(z, 2), a=round(a, 4), c=c, fl=fl, w=round(w, 2), wi=round(wi, 2), y=round(y0, 2), g=round(g, 3), s0=round(s0, 2), hs=round(hs, 2), cr=round(cr, 2), bogen=int(bogen), br=br, pts=[(round(px, 2), round(pz, 2)) for px, pz in pts], auf=int(stufe), gal=int(gal), _o=oben, _u=unten)
+    if br is not None and br < 6 and hs > 3 and np.nanmedian(np.r_[alti(*an(s0 + 4, qs[np.abs(qs) < hw + 2])), y0]) < y0 - 3: r['klippe'] = 1   # Portal in der Felswand über einer Brücke: schmale Stirnwand
     if bahn: r['bahn'] = {k: bahn[k] for k in ('gl', 'sp', 'el', 'v')}
     return r
 def messen():
@@ -239,7 +253,7 @@ def messen():
         t = dict(P=[(round(x, 2), round(z, 2)) for x, z in a['P']], L=round(float(np.hypot(*np.diff(np.array(a['P']), axis=0).T).sum()), 1), mh=a['mh'], lanes=a['lanes'], arten=a['arten'], ohne=a.get('ohne', 0), name=P[2 * k][4], e=[])
         for e in (0, 1):
             p = P[2 * k + e]; pts, st, br = achse(p); bh = next(((m[5], m[6])[en] for m, en in anschluss(p[0], p[1]) if m[1] & 1 and m[0] <= 5), None) if br is not None and br < 3 else None
-            r = ende(p[0], p[1], p[2], t['L'], a['mh'], a['arten'], pts, st, br, bh); r['zu'] = int(len(pts) > 1 and (round(pts[-1][0], 1), round(pts[-1][1], 1)) in PORT); t['e'].append(r)
+            r = ende(p[0], p[1], p[2], t['L'], a['mh'], a['arten'], pts, st, br, bh, bm=BM.get((round(p[0], 1), round(p[1], 1)))); r['zu'] = int(len(pts) > 1 and (round(pts[-1][0], 1), round(pts[-1][1], 1)) in PORT); t['e'].append(r)
         T.append(t)
         if k % 300 == 0: print('Messung', k, flush=True)
     nS = len(T); T += [t for t in bahntunnel() if len(t['e']) == 2 or t['e'][0]['auf'] or t['name']]   # einzelne Enden ohne Namen und ohne Geländekante: Hallen, Unterführungen von Anschlussgleisen
@@ -264,6 +278,7 @@ def messen():
         for sg, li in ((-1, lim[0]), (1, lim[1])):
             q = e['wi'] + 1.6
             while q < li and np.interp(sg * q, qs, np.nan_to_num(o - u)) > .7: q += .5
+            if e.get('klippe'): q = e['wi'] + 1.6
             r.append(round(float(min(max(q, e['wi'] + 1.6), li)), 2))
         e['qL'], e['qR'] = r
     json.dump(T, open(D + 'messung.json', 'w')); print('Portale gemessen', len(E))
@@ -334,7 +349,7 @@ def bahntunnel():
                 if co > .7 and (best is None or co > best[0]): best = (co, k, e, q, w)
             if best is None: break
             _, vor, e, q, w = best
-            if w['br'] and br is None: br = s
+            if w['br'] and br is None: br = s; r['bm'] = brueckenende(x if s == 0 else pts[-1][0], z if s == 0 else pts[-1][1], True)
             for a in q[1:]: s += math.hypot(a[0] - pts[-1][0], a[1] - pts[-1][1]); pts.append((float(a[0]), float(a[1])))
             ref = w['nd'][-1 if e == 0 else 0][0]; t = q[-1] - q[-2]; d = t / (np.hypot(*t) or 1)
             if ref in PN: zu = 1; break
@@ -349,7 +364,7 @@ def bahntunnel():
             if br is not None and br < 3:                                                       # Brücke am Portal: im Spiel gerade zwischen den Geländehöhen ihrer Enden
                 g = G[r['mi']]; bh = float(alti(np.array([g['x']]), np.array([g['z']]))[0]); bg = float(grob(g['x'], g['z'])[0]); bh = bg if math.isnan(bh) else min(bh, bg)
             cache[ri] = (pts, br, zu, bh)
-        pts, br, zu, bh = cache[ri]; e = ende(r['x'], r['z'], r['a'], L, None, arten, pts, (8, 0, r['name'], 2 * r['wi'] - 2.2), br, bh, dict(wi=r['wi'], cr=r['cr'], gl=r['qs'], sp=r['sp'], el=r['el'], v=int(r['v']), zahn=any(G[i]['zahn'] for i in r['l']))); e['zu'] = zu; return e
+        pts, br, zu, bh = cache[ri]; e = ende(r['x'], r['z'], r['a'], L, None, arten, pts, (8, 0, r['name'], 2 * r['wi'] - 2.2), br, bh, dict(wi=r['wi'], cr=r['cr'], gl=r['qs'], sp=r['sp'], el=r['el'], v=int(r['v']), zahn=any(G[i]['zahn'] for i in r['l'])), bm=r.get('bm')); e['zu'] = zu; return e
     for ri, r in enumerate(R):
         if ri in fertig: continue
         ziel = collections.Counter(); wege = {}
@@ -427,6 +442,10 @@ def felder_von(t, k):
     L = t['L']; S = np.arange(0, L + .1, 5.) if L <= FAHR or t.get('tal') else np.concatenate([np.arange(0, 66, 5.)] + ([np.arange(L - 65, L + .1, 5.)] if len(t['e']) == 2 else [])); X = auf(t['P'], S); r = t['e'][0]['wi'] + 17                                  # 12,5 m Übergang neben mindestens 4 m voller Deckung
     for q in np.arange(-r, r + .1, 5): add(X[:, 0] - X[:, 3] * q, X[:, 1] + X[:, 2] * q)
     return C
+def bruecke_vor(h, s, L, e, p, bahn):
+    """kurzes Stück zwischen Portal und gemessener Brücke: gerade verbunden"""
+    b = brueckenende(float(p[0]), float(p[1]), bahn) if L < 60 else None
+    if b: k = s >= e['s0']; h[k] = e['y'] + (b[0] - e['y']) * (s[k] - e['s0']) / max(L - e['s0'], .1)
 def strassen_proben(reg, F, cells):
     """Achshöhen aller Strassen (Klasse bis 5, ohne Brücken) in den feinen Feldern: x, z, Höhe, halbe Breite, Tangente, Gefälle"""
     O = []; ends = {}
@@ -440,7 +459,7 @@ def strassen_proben(reg, F, cells):
             h = F(X[:, 0], X[:, 1])
             for i, u in ((0, 1), (-1, -1)):                                                    # Ende am Portal: Höhe von aussen fortsetzen
                 e = ends.get((round(float(q[i][0]), 1), round(float(q[i][1]), 1)))
-                if e: s = S if i == 0 else L - S; k = s < max(3.5, e['s0'] + 2.5); h[k] = e['y'] + e['g'] * (s[k] - e['s0'])
+                if e: s = S if i == 0 else L - S; k = s < max(3.5, e['s0'] + 2.5); h[k] = e['y'] + e['g'] * (s[k] - e['s0']); bruecke_vor(h, s, L, e, q[-1 if i == 0 else 0], False)
             n = len(h); ok = ~np.isnan(h)
             if ok.sum() < 2: continue
             h = np.interp(np.arange(n), np.where(ok)[0], h[ok]); hg = np.zeros(n); wg = np.zeros(n)
@@ -475,7 +494,7 @@ def gleis_proben(F, cells, ends):
         for i in (0, -1):
             if not any(W[n]['t0'] for n, _ in N[w['nd'][i][0]]): continue
             e = min(tun, key=lambda v: (v[0] - q[i][0]) ** 2 + (v[1] - q[i][1]) ** 2, default=None)
-            if e and math.hypot(e[0] - q[i][0], e[1] - q[i][1]) < 14: e = e[2]; s = S if i == 0 else L - S; v = s < max(3.5, e['s0'] + 3.5); h[v] = e['y'] + e['g'] * (s[v] - e['s0'])
+            if e and math.hypot(e[0] - q[i][0], e[1] - q[i][1]) < 14: e = e[2]; s = S if i == 0 else L - S; v = s < max(3.5, e['s0'] + 3.5); h[v] = e['y'] + e['g'] * (s[v] - e['s0']); bruecke_vor(h, s, L, e, q[-1 if i == 0 else 0], True)
         ok = ~np.isnan(h); n = len(h)
         if ok.sum() < 2: continue
         h = np.interp(np.arange(n), np.where(ok)[0], h[ok]); hg = np.zeros(n); wg = np.zeros(n)

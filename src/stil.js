@@ -14,7 +14,7 @@ const VARIANT = {
   stein: { mat: 'stein', gm: 'stein', sh: true, col: '#a29b8f' }, mediterran: { mat: 'putz', gm: 'putz', sh: true }, romand: { mat: 'putz', gm: 'putz', sh: true },
   gruenderzeit: { mat: 'putz', gm: 'stein', col: '#c9c2b2' }, hotel: { mat: 'putz', gm: 'putz' }, kirche: { mat: 'putz', gm: 'putz' },
   wohnblock: { mat: 'putz', gm: 'putz', photo: 1 }, buero: { mat: 'putz', gm: 'putz', photo: 2 }, industrie: { mat: 'putz', gm: 'putz', photo: 3 },
-  modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
+  blech: { mat: 'holz', gm: 'holz', col: '#cdd1d2' }, modern: { mat: 'putz', gm: 'putz' }, scheune: { mat: 'holz', gm: 'holz', col: '#a07a55' },
   backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' },
   riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' },
   altstadt_laeden: { mat: 'putz', gm: 'putz', sh: true },
@@ -58,8 +58,10 @@ function drawFacade(v0, shut, ground) {
         x += w; } y += h; } };
   const boards = (y0, y1, vertical, pw, gap = 'rgba(40,25,15,.55)') => { for (let p = 0; p < (vertical ? W : y1 - y0); p += pw) { const l = 205 + rnd() * 45 | 0; g.fillStyle = `rgb(${l},${l - 8},${l - 22})`;
       if (vertical) g.fillRect(p, y0, pw, y1 - y0); else g.fillRect(0, y0 + p, W, pw);
-      g.fillStyle = 'rgba(90,60,35,.12)'; for (let k = 0; k < 4; k++) { const q = p + 2 + rnd() * (pw - 4); if (vertical) g.fillRect(q, y0, 1, y1 - y0); else g.fillRect(0, y0 + q, W, 1); }
-      g.fillStyle = gap; if (vertical) g.fillRect(p, y0, 1.6, y1 - y0); else g.fillRect(0, y0 + p, W, 1.6); } };
+      g.fillStyle = 'rgba(90,60,35,.12)'; for (let k = 0; k < 4; k++) { const q = p + pw * .15 + rnd() * pw * .7; if (vertical) g.fillRect(q, y0, Math.min(1, pw / 12), y1 - y0); else g.fillRect(0, y0 + q, W, Math.min(1, pw / 12)); }
+      const f = Math.min(1.6, pw / 9); g.fillStyle = gap; if (vertical) g.fillRect(p, y0, f, y1 - y0); else g.fillRect(0, y0 + p, W, f); } };
+  // Trapezblech: senkrechte Sicken alle 21 cm, Tafelstoss alle 3,4 m, Schraubenreihen (Hallen, src/nutzbau.js)
+  const blech = () => { g.fillStyle = '#f0f1f0'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 8) { for (const [d, b, c] of [[0, 1.4, 'rgba(20,24,28,.34)'], [1.4, 1.2, 'rgba(20,24,28,.14)'], [3.6, .9, 'rgba(255,255,255,.75)'], [5.6, 1.4, 'rgba(20,24,28,.10)']]) { g.fillStyle = c; g.fillRect(x + d, 0, b, H); } } for (let y = 0; y < H; y += 128) { g.fillStyle = 'rgba(20,24,28,.30)'; g.fillRect(0, y, W, .8); g.fillStyle = 'rgba(20,24,28,.30)'; for (let x = 4; x < W; x += 8) g.fillRect(x, y + 4, .8, .8); } for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(60,62,60,${.02 + rnd() * .04})`; g.fillRect(rnd() * W, 0, 2 + rnd() * 9, H); } };
   const shingles = (y0, y1) => { g.fillStyle = '#e9e4da'; g.fillRect(0, y0, W, y1 - y0); for (let y = y0, r = 0; y < y1; y += 7, r++) for (let x = r % 2 ? -4 : 0; x < W; x += 8) { const l = 215 + rnd() * 35 | 0; g.fillStyle = `rgb(${l},${l - 3},${l - 8})`;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y); g.lineTo(x + 8, y + 6); g.arc(x + 4, y + 6, 4, 0, Math.PI); g.closePath(); g.fill(); g.strokeStyle = 'rgba(60,50,40,.35)'; g.lineWidth = .8; g.stroke(); } };
   // Backstein/Klinker: Steine nehmen die Wandfarbe an, Fugen bleiben hell
@@ -100,6 +102,8 @@ function drawFacade(v0, shut, ground) {
     const tief = () => { m.fillStyle = m.strokeStyle = '#00f'; m.lineWidth = fw; m.beginPath(); glass(m); m.fill(); m.stroke(); };                       // Öffnung samt Rahmen (Maske blau)
     P(glass, '#2f3d47'); if (o.schau) schauBild(g, x, y, w, h, rnd); if (o.blei) bleiglas(x, y, w, h); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(170,205,230,.42)'); gr.addColorStop(.6, 'rgba(170,205,230,0)'); g.fillStyle = gr; glass(g); g.fill();
     P(glass, fr, true, fw);
+    if (o.vorhang) for (const [a, b] of [[x, w * .20], [x + w * .83, w * .17]]) { R(a, y, b, h, 'rgba(226,226,220,.62)'); for (let q = a + 1; q < a + b; q += 2.6) linie(q, y, .9, h, 'rgba(40,44,48,.22)'); }   // Vorhänge an den Seiten (genähert)
+    P(glass, fr, true, fw);
     if (o.mull !== 'none') P(c => { c.moveTo(x + w / 2, y + (o.arch ? w / 2 : 0)); c.lineTo(x + w / 2, y + h); if (o.mull !== 'v') { const yy = y + h * (o.trans || .42); c.moveTo(x, yy); c.lineTo(x + w, yy); } }, fr, true, Math.max(1.5, fw - 1));
     { const s = (x0, y0, x1, y1, xx, yy, ww, hh) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, 'rgba(8,10,14,.42)'); q.addColorStop(1, 'rgba(8,10,14,0)'); g.save(); glass(g); g.clip(); g.fillStyle = q; g.fillRect(xx, yy, ww, hh); g.restore(); };
       s(0, y, 0, y + 9, x, y, w, 9); s(x, 0, x + 5, 0, x, y, 5, h); s(x + w, 0, x + w - 5, 0, x + w - 5, y, 5, h); }                                                   // Schatten des Sturzes und der Leibung
@@ -129,22 +133,24 @@ function drawFacade(v0, shut, ground) {
         haustuer(40, 30, 38, fl - 30, door, v !== 'chalet'); tuere(40, 30, 38, fl - 30); win(154, 34, 40, 54, { shut: VARIANT[v] && VARIANT[v].sh ? SH : null, shutW: 16, louver: v === 'mediterran', sill: '#cfc9bb', lit: '#ffd9a0', mull: v === 'putz_glatt' ? 'v' : 'cross' });
         if (v === 'riegel') { R(0, 0, W, 8, BEAM); R(0, fl - 8, W, 8, BEAM); R(0, 0, 8, fl, BEAM); R(124, 0, 8, fl, BEAM); R(248, 0, 8, fl, BEAM); }
         if (v === 'romand') { R(0, fl - 20, W, 20, '#cfc6b4'); } } }
-    else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 16); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
+    else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 8); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
       else { haustuer(40, 30, 36, fl - 30, '#6a472b'); tuere(40, 30, 36, fl - 30); win(154, 38, 40, 46, { frame: '#f3f0e8', shut: SH, shutW: 15, lit: '#ffd9a0' }); } }
+    else if (v === 'blech') blech();
     else if (v === 'burg') { rubble(0, H); P(c => { c.moveTo(20, fl); c.lineTo(20, 58); c.arc(50, 58, 30, Math.PI, 0); c.lineTo(80, fl); c.closePath(); }, '#b3ab9c'); for (let q = 0; q < 9; q++) { const w = Math.PI * (1 + q / 8); g.strokeStyle = 'rgba(38,33,26,.5)'; g.lineWidth = .7; g.beginPath(); g.moveTo(50 + Math.cos(w) * 22, 58 + Math.sin(w) * 22); g.lineTo(50 + Math.cos(w) * 30, 58 + Math.sin(w) * 30); g.stroke(); } for (let q = 66; q < fl; q += 9) { linie(20, q, 8, .7, 'rgba(38,33,26,.5)'); linie(72, q, 8, .7, 'rgba(38,33,26,.5)'); }
       bogentuer(28, 44, 58, fl, c => { c.moveTo(28, fl); c.lineTo(28, 58); c.arc(50, 58, 22, Math.PI, 0); c.lineTo(72, fl); c.closePath(); }, '#5c4330'); win(189, 40, 6, 34, { frame: '#3a352c', fw: 1, mull: 'none', surround: '#bcb4a5', sw: 5 }); }
     else if (v === 'holz_dunkel' || v === 'stein') { rubble(0, H); haustuer(36, 34, 40, fl - 34, '#583a26'); tuere(36, 34, 40, fl - 34); win(160, 46, 30, 34, { frame: '#d8d2c4', fw: 3, mull: 'none', surround: '#b9b2a4', sw: 5, shut: v === 'stein' ? SH : null, shutW: 14, lit: '#ffd9a0' }); }
     else if (v === 'backstein') { bricks(0, H); soldier(12, 12, 104); win(16, 22, 96, 84, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0', schau: true }); soldier(152, 24, 60); haustuer(158, 34, 48, fl - 34, '#54412f', true); tuere(158, 34, 48, fl - 34); }
     else if (v === 'fabrik') { plaster(0, H, 236); R(0, fl - 14, W, 14, 'rgb(200,195,186)', false); P(c => c.rect(22, 16, 124, fl - 16), '#4d524c'); for (let q = 22; q < 146; q += 15) R(q, 16, 2, fl - 16, '#3a3e3a'); R(22, 16, 124, 5, '#2f332f');
       win(178, 28, 56, 64, { frame: '#59626a', fw: 3, mull: 'cross', trans: .5, lit: '#ffe2b0' }); }
-    else if (v === 'modern') { plaster(0, H, 244); win(16, 20, 112, 92, { frame: '#3d4146', fw: 5, mull: 'v', lit: '#ffe9c4' }); P(c => c.rect(162, 30, 44, fl - 30), '#3d4146'); R(168, 36, 32, 40, 'rgba(255,255,255,.18)'); }
+    else if (v === 'modern') { plaster(0, H, 244); win(26, 28, 82, 81, { frame: '#4a4f54', fw: 3.4, mull: 'v', lit: '#ffe9c4', vorhang: true }); R(22, 109, 90, 3, '#8d9196'); haustuer(160, 30, 44, fl - 30, '#565b60', true); tuere(160, 30, 44, fl - 30); }   // raumhohes Fenster 2,2 m breit mit Vorhang, Haustür (vorher an jeder Achse eine 3 m breite blaue Scheibe)
     else { plaster(0, H, 236); win(20, 30, 90, 70, { frame: '#9aa0a6', mull: 'v', lit: '#ffe9c4' }); haustuer(160, 34, 44, fl - 34, '#4f555b', true); tuere(160, 34, 44, fl - 34); }
     R(0, fl, W, 3, 'rgba(0,0,0,.18)', false);
   } else {
     // ---------------------------------------------- Obergeschosse: zwei Achsen (x 0..128, 128..256), zwei Geschosse (y 0..128, 128..256)
     const per = (fn) => { for (const fy of floors) for (const ax of axes) fn(ax, fy, (ax / 128) + (fy / 128) * 2); };
     const litK = k => ['#ffd9a0', '#ffe2b4', '#fff0d8', '#ffe9c4'][k];   // jedes Fenster kann leuchten; welche an sind, wählt fensterMaske (Farben genähert)
-    if (v === 'putz' || v === 'romand' || v === 'mediterran' || v === 'riegel' || v === 'putz_glatt') {
+    if (v === 'blech') blech();
+    else if (v === 'putz' || v === 'romand' || v === 'mediterran' || v === 'riegel' || v === 'putz_glatt') {
       plaster(0, H, v === 'mediterran' ? 238 : 242);
       if (v === 'riegel') { const B = BEAM; per((ax, fy) => { R(ax, fy, 8, 128, B); R(ax, fy + 120, 128, 8, B); R(ax, fy, 128, 6, B); P(c => { c.moveTo(ax + 8, fy + 120); c.lineTo(ax + 30, fy + 6); }, B, true, 6); }); R(248, 0, 8, H, B); }
       per((ax, fy, k) => { const w = v === 'putz_glatt' ? 50 : v === 'romand' ? 40 : v === 'mediterran' ? 38 : 40, h = v === 'romand' || v === 'mediterran' ? 70 : v === 'putz_glatt' ? 62 : 58;
@@ -167,7 +173,7 @@ function drawFacade(v0, shut, ground) {
       boards(0, H, false, 12); for (const fy of floors) { R(0, fy + 112, W, 10, '#e9dcc0'); for (let x = 2; x < W; x += 10) P(c => { c.arc(x + 4, fy + 117, 3.2, 0, TAU); }, '#8a5a34'); }
       per((ax, fy, k) => { for (const dx of [22, 72]) { win(ax + dx, fy + 34, 34, 50, { frame: '#f4f0e6', fw: 3, mull: 'cross', shut: SH, shutW: 8, lit: k === 0 && dx === 22 ? '#ffd9a0' : null }); R(ax + dx - 4, fy + 86, 42, 8, '#7a4b2a'); for (let q = 0; q < 6; q++) P(c => c.arc(ax + dx + 4 + q * 7, fy + 84, 3, 0, TAU), q % 2 ? '#c8322a' : '#e04a3a'); } }); }
     else if (v === 'holz_hell' || v === 'scheune' || v === 'holz_dunkel') {
-      boards(0, H, v !== 'holz_dunkel', v === 'holz_dunkel' ? 14 : 16);
+      boards(0, H, v !== 'holz_dunkel', v === 'holz_dunkel' ? 14 : v === 'scheune' ? 8 : 16);
       if (v === 'holz_dunkel') per((ax, fy, k) => { win(ax + 48, fy + 40, 32, 38, { frame: '#e6e0d2', fw: 3, mull: 'cross', lit: k === 0 ? '#ffd9a0' : null }); });
       else if (v === 'holz_hell') per((ax, fy, k) => { win(ax + 44, fy + 34, 40, 50, { frame: '#f3f0e8', fw: 3, mull: 'cross', shut: SH, shutW: 14, lit: litK(k) }); });
       else per((ax, fy, k) => { if (k === 1) win(ax + 50, fy + 52, 26, 22, { frame: '#4a3524', mull: 'none' }); }); }
@@ -253,7 +259,7 @@ function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = fal
 const GLATT_U = -512, GLATT_OG = { putz: [-22, 2, 44, 120, 1, 1], riegel: [101, 0, 31, 128, 1, 0], altstadt: [-24, 8, 48, 106, 1, 1], bemalt: [123, 2, 10, 94, 1, 1], sandstein: [-36, 21, 72, 84, 1, 1], kalkstein: [-25, 18, 50, 90, 1, 1],
   chalet: [-10, .8, 20, 108, 1, 1], holz_hell: [0, 88, 256, 70, 0, 1], scheune: [0, 0, 160, 256, 0, 1], holz_dunkel: [-44, .8, 88, 252, 1, 1], schindel: [0, 91, 256, 70, 0, 0], engadin: [97, 0, 62, 256, 1, 1], stein: [-26, 0, 52, 256, 1, 1],
   backstein: [-21.333, 0, 42.667, 108.8, 0, 0], fabrik: [113, 0, 14, 256, 1, 1], kirche: [8, 0, 25, 256, 1, 1], burg: [-44, 0, 88, 256, 1, 1] };
-const GLATT_EG = { putz: [80, 54, 1], schindel: [80, 48, 0], riegel: [80, 48, 1], laube: [116, 24, 1], sandstein: [117, 41, 1], altstadt: [120, 28, 1], kirche: [84, 62, 1], engadin: [115, 46, 1], hotel: [108, 18, 1], holz_hell: [80, 48, 0], scheune: [160, 112, 0],
+GLATT_OG.blech = [0, 0, 256, 256, 0, 0]; const GLATT_EG = { putz: [80, 54, 1], schindel: [80, 48, 0], riegel: [80, 48, 1], laube: [116, 24, 1], sandstein: [117, 41, 1], altstadt: [120, 28, 1], kirche: [84, 62, 1], engadin: [115, 46, 1], hotel: [108, 18, 1], holz_hell: [80, 48, 0], scheune: [160, 112, 0],
   stein: [80, 60, 1], burg: [90, 80, 1], backstein: [117.333, 32, 0], fabrik: [149, 26, 1], modern: [132, 28, 1], industrie: [113, 45, 1] };
 const GLATT_WIE = { laube: ['sandstein', 'laube'], kalkstein: ['kalkstein', 'sandstein'], gruenderzeit: ['altstadt', 'sandstein'], hotel: ['altstadt', 'hotel'], altstadt_laeden: ['altstadt', 'altstadt'], bemalt: ['bemalt', 'altstadt'], riegel_dunkel: ['riegel', 'riegel'],
   schindel_holz: ['schindel', 'schindel'], holz_dunkel: ['holz_dunkel', 'stein'], chalet: ['chalet', 'putz'], stein_ohne: ['stein', 'stein'], modern: ['putz', 'modern'], industrie: ['putz', 'industrie'] };

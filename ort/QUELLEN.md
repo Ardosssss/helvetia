@@ -1256,6 +1256,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnbrücken: Viadukte auf gemessener Höhe, Tunnelportale an Brücken (31.12.2026)
+
+- **Befund:** Bahnbrücken lagen auf dem 25-m-Gelände und hatten alle dieselbe graue Platte. Fahrleitungsmasten standen im Fluss oder im Talboden. Tunnelportale direkt an einer Brücke sassen auf der Höhe des Hangs darunter: Das Portal des Glion-Tunnels der A9 lag 12 m zu tief und stand als schwarzes Band über Montreux, jenes am Landwasserviadukt 10 m zu tief.
+- **Höhe gemessen** (`pipeline/bruecken_hoehen.py` mit BAHN=1): dieselben Quellen wie bei den Strassenbrücken (swissSURFACE3D Raster und swissALTI3D, swisstopo, OGD). 5 660 von 5 905 Gleisstücken auf Brücken haben eine direkt gemessene Fahrbahn. Zulässige Steigung 7,5 %, Strassenbahn 12 %, Zahnrad- und Standseilbahnen frei. Jenseits der Grenze fehlen die Daten, dort gilt das Gelände.
+- **Bauart** (`pipeline/bruecken.py`): OpenStreetMap (bridge:structure, material, bridge:name) und Kulturgüterschutz-Inventar (BABS). Für 33 bekannte Viadukte sind Bauart und meist auch die Hauptöffnung von Hand eingetragen (BAHN_BEKANNT), nach allgemein bekannten Angaben und gerundet: Langwies 100 m, Bietschtal 95 m, Wiesen 55 m, Eglisau 90 m, Sitterviadukt 120 m, Ossingen, Grandfey, Solis und weitere.
+- **Bild** (`src/bruecke.js`, `brBahn`): Steinviadukt mit Brüstung und Geländer, Beton- und Stahlbogen, Fachwerk unter der Fahrbahn auf Stein- oder eisernen Gerüstpfeilern, Betonbalken und Stahlträger. Eine grosse Öffnung liegt über der tiefsten Stelle, die kleineren daneben. Masten stehen aussen an der Brückenkante. Pfeiler weichen Gleisen und Strassen darunter aus. Fusswege neben dem Gleis hängen an der Bahnbrücke.
+- **Tunnelportale** (`pipeline/portale.py`): 301 Portale mit einer Brücke in den ersten 30 m übernehmen deren gemessene Fahrbahn, 100 davon ändern sich um mehr als 1 m. 55 Portale in einer Felswand über einer Brücke haben eine schmale Stirnwand.
+- **Genähert:** Bauart ohne Angabe (Schmalspur über tiefem Tal = Stein, sonst Beton), Zahl der Nebenöffnungen, Pfeilerform, Profile der Träger.
+- **Bekannt:** Bei sechs überdeckten Portalen (darunter Sonnenberg und Chienberg) misst das Oberflächenmodell das Dach statt der Fahrbahn, dort gilt weiter das Gelände. Brücken von Feldwegen fehlen noch.
+- **Geprüft:** rund 25 Ansichten (Landwasser, Langwies, Wiesen, Bietschtal, Eglisau, Ossingen, Grandfey, Gümmenen, Rheinfall, Herisau, Centovalli, sechs zufällig gewählte Brücken und sechs Strassenportale), 0 Seitenfehler. An allen 621 geprüften Gleisenden bei Filisur, Zürich, Bern, Montreux und Luzern schliesst das Gleis ohne Stufe an.
+- **Regression** (TAG bahnbruecken, zusammen mit den Garagen und Hallen): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,3 Bilder/s (Median 167 ms). Direkter Vergleich am Handy, vorher und nachher: Bern 414 und 419 ms, Herisau 184 und 179 ms, Zürich 232 und 218 ms.
+
+## Garagen, Schöpfe und Hallen mit echten Toren, Häuser am Hang mit richtigen Geschossen (31.12.2026)
+
+- **Befund:** Jede Garage und jeder Schopf trug dasselbe Industriebild mit blauen Glastoren. Betroffen ist rund ein Sechstel aller Gebäude, 85 % davon unter 60 m². An Häusern in Hanglage wurde das Erdgeschossbild bis zum tiefsten Punkt des Geländes gestreckt, Türen und Fenster waren dort bis über 5 m hoch.
+- **Nutzbauten** (`src/nutzbau.js`): fensterlose Wände aus Putz, Brettern, Backstein oder Trapezblech, darauf Tore, Türen und Fenster in echten Massen: Garagentor 2,45 × 2,15 m, Doppeltor 4,9 m, Scheunen- und Werkstattor um 3 × 3,2 m, Hallentor 3,6 × 4,2 m. Die Tore liegen auf der Seite zur nächsten Strasse.
+- **Hanglage** (`src/c_zone.js`): Das Erdgeschoss sitzt an jeder Wand auf dem Geschoss, das dort am Boden steht, die Geschosse sind 3,1 m hoch. Darunter liegt eine glatte Sockelwand. Liegt der Boden tiefer, zeigt die Wand Fenster statt Türen.
+- **Moderne Häuser** (`src/stil.js`): Fenster 2,2 m breit mit Vorhang statt einer 3 m breiten blauen Scheibe an jeder Achse. Bretter an Scheunen 21 statt 42 cm breit.
+- **Gemessen:** Grundriss, Höhe und Dach. **Genähert** (fester Zufall nach Lage): Nutzung als Garage oder Schopf nach Fläche und Bebauungsdichte, Material, Farbe, Zahl und Lage der Öffnungen.
+- **Geprüft:** 18 Ansichten von Zürich bis Montreux, eine davon mit Handy-Einstellungen, 0 Seitenfehler. Bildzeit am Handy (Median, Software-Grafik), vorher und nachher: bei Thun 238 und 246 ms, Bern 148 und 150 ms, Zürich 184 und 192 ms.
+- **Regression:** zusammen mit den Bahnbrücken (TAG bahnbruecken, oben).
+
 ## Livegang 274 (31.12.2026)
 
 Stand `24421ea` auf https://ardosssss.github.io/helvetia/ geprüft: Seebrücke in Luzern und Kirchenfeldbrücke in Bern, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -78,6 +78,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z) || fzgIn(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
     if (waterLevel(x, z) > -1e8 || fpBelag(x, z)) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (nr && eckeBei(x, z, (ort || dichte > 12) && nr.rd.cls <= 4 ? 2 : .4)) continue;                       // ausgerundete Kreuzungsecke (src/ecken.js)
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue; const gx = (H(x + .6, z) - y) / .6, gz = (H(x, z + .6) - y) / .6, steil = Math.hypot(gx, gz);
     if (steil > 1.1 && r() < (steil - 1.1) / .6) continue;                                      // ab 48° immer spärlicher, ab 60° Fels

@@ -26,10 +26,10 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
         if (code > 99.0) {                                                                                                   // Trottoir neben der Fahrbahn: Randstein
           float d = hw - 1.8 - abs(q); fa = clamp((d + .16) / max(px, .003) + .5, 0.0, 1.0) * frei; fest = vec3(.36, .355, .34) * (.86 + .28 * asH(vec2(floor(s), ed))) * (1.0 - .55 * asL(.5 - abs(fract(s) - .5), .006, px)); }
         else if (code < 11.5) { float kl = floor(code * .5), ort = code - 2.0 * kl;
-          float nl = max(1.0, floor(2.0 * hw / 2.9 + .25)), lw = 2.0 * hw / nl, u = (fract((q + hw) / lw) - .5) * lw, a = (abs(u) - .78) / .30, sp = exp(-a * a), mi = exp(-u * u * 7.0), wo = .5 + asN(vec2(s * .06, ed * 31.0));
+          float nl = max(1.0, floor(2.0 * hw / 2.9 + .25)), lw = 2.0 * hw / nl, u = (fract((q + hw) / lw) - .5) * lw, a = (abs(u) - .78) / .30, sp = exp(-a * a), mi = exp(-u * u * 7.0), wo = (.5 + asN(vec2(s * .06, ed * 31.0))) * step(-900.0, s);
           ton *= 1.0 + (.085 * sp - .075 * mi) * wo;                                                                           // Radspuren blank gefahren, dazwischen Öl und Gummi
           #ifndef AS_HANDY
-          if (px < .12) {
+          if (px < .12 && s > -900.0) {                                                                                       // s unter -900: Kreuzungsecke (src/ecken.js)
             float z = floor(s / 13.0), h = asH(vec2(z, ed * 97.0));
             if (h < .24) { float h1 = asH(vec2(z, ed * 97.0 + 3.1)), h2_ = asH(vec2(z + .5, ed * 97.0 + 5.7)), L = .7 + 2.4 * h1, B = .4 + .7 * h2_, d = max(abs(s - (z + .5) * 13.0) - L, abs(q - (h1 - .5) * max(0.0, 2.0 * hw - 2.0 * B - .3)) - B);   // Flickstelle
               ton *= mix(1.0, .74 + .2 * h2_, clamp(-d / max(px, .004) + .5, 0.0, 1.0)); ton *= 1.0 - .45 * asL(abs(d), .016, px); }
@@ -49,7 +49,7 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
             float zd = floor(s / 26.0), hd = asH(vec2(zd, ed * 41.0 + sign(q))); vec2 p = vec2(s - (zd + .2 + .6 * hd) * 26.0, rand - .34);                                                                                     // Einlaufrost
             float e = clamp((.2 - max(abs(p.x), abs(p.y))) / max(px, .003) + .5, 0.0, 1.0) * frei * step(4.5, 2.0 * hw); if (e > .001 && px < .15) { fest = mix(fest, vec3(.12) * mix(step(.45, fract(p.x * 17.0)), .5, smoothstep(.01, .03, px)) + .012, e); fa = max(fa, e); }
             #endif
-          } else { float st = 1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5)); fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
+          } else { float st = (1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5))) * frei; fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
         } }
       diffuseColor.rgb = mix(vColor * korn * ton, fest, fa);`); };
   mat.customProgramCacheKey = () => 'asphalt1' + coarse; mat.needsUpdate = true; }

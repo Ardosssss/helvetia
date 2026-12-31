@@ -1256,6 +1256,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Trottoirs durchgehend, Kreuzungsecken rund (31.12.2026)
+
+- **Befund:** Trottoirs bestanden aus geraden Stücken mit Knicken und Lücken und endeten an Kreuzungen mit einer hohen Stirnfläche. Am Hang und neben Häusern stand aussen eine dunkle Wand. Fahrbahnen trafen sich in spitzen Ecken. In den Städten schaute das Trottoirband mitten auf Kreuzungen durch den Belag.
+- **Ecken** (`src/ecken.js`, neu): Wo sich an einem Knoten mit mindestens drei Armen zwei Fahrbahnen treffen, ist der Rand als Kreisbogen ausgerundet, auch an Kreiseln und ausserorts. Der Halbmesser beträgt je nach Strasse und Winkel rund 1 bis 11 m. Randstein und Wassersteine beginnen genau am Bogen und laufen nicht mehr quer über die Einmündung.
+- **Trottoirs** (`src/moebel.js`): Die Stücke der Karte sind je Strasse und Seite verbunden, folgen der Kurve wie die Fahrbahn und laufen um die Ecke. An Enden und Querungen ist der Randstein abgesenkt. Aussen läuft der Boden auf 1,1 m weich ins Gelände aus.
+- **Städte** (`src/c_zone.js`): Das Trottoirband liegt je Seite als eigener Streifen neben der Fahrbahn statt unter ihr.
+- **Auf den Ecken:** Signale, Ampeln, Strassennamen und Möbel rücken hinter den Randstein, Gras wächst dort nicht.
+- **Genähert:** Halbmesser, Breite (1,8 m) und Höhe (12 cm) der Trottoirs. Die Karte kennt nur Strassenachsen und Seiten. In Beromünster gelten weiter die eigenen Dorfstrassen.
+- **Bekannt:** Wo eine Strasse am Knoten die Breite wechselt, springt der Randstein um einige Dezimeter. Tramgleise auf eigenem Trassee kreuzen stellenweise die Ecke eines Trottoirs (Rämistrasse in Zürich).
+- **Geprüft:** Kreuzungen in Zürich, Bern, Basel, Luzern, bei Einsiedeln und bei Willisau, drei Kreisel und sechs Dorfstrassen, vier davon auch mit Handy-Einstellungen, 0 Seitenfehler. Bildzeit am Handy (Median, Software-Grafik), vorher und nachher: Zürich 322 und 320 ms, Bern 174 und 169 ms, Kreisel bei Zürich 120 und 122 ms.
+- **Regression** (TAG rundecke): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 883 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 6,3 Bilder/s (Median 150 ms).
+
 ## Livegang 269 (31.12.2026)
 
 Stand `0fa7517` auf https://ardosssss.github.io/helvetia/ geprüft: Hänge bei Engelberg und bei Interlaken, 0 Seitenfehler, 0 HTTP-Fehler. Bei Engelberg waren die fernen Luftbilder im Moment der Aufnahme noch nicht fertig geladen.

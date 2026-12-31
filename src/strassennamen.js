@@ -34,7 +34,7 @@ function snZelle(cx, cz, L) { const x0 = cx * SN.F, z0 = cz * SN.F, R = snRegion
     for (let i = 0; i < A.length; i++) { let g = A[(i + 1) % A.length].a - A[i].a; if (g <= 0) g += TAU; if (g < .9) continue; const s = Math.abs(g - Math.PI / 2) + ((hs * 7 + i * .37) % 1) * .25; if (s < bs) { bs = s; bi = i; } }
     if (bi < 0) continue; const P = A[bi], N = A[(bi + 1) % A.length]; let g = N.a - P.a; if (g <= 0) g += TAU;
     const b = P.a + g / 2, d = Math.min(16, (Math.max(P.w, N.w) / 2 + 1.1) / Math.sin(Math.min(g, Math.PI) / 2)); let x = 0, z = 0, ok = false;
-    for (const f of [1, 1.35, .8]) { x = o.x + Math.sin(b) * d * f; z = o.z + Math.cos(b) * d * f; const r = nearRoad(x, z, 6, 12, true); if (r && r.d < r.rd.w / 2 + .5) continue;
+    for (const f of [1, 1.35, .8]) { x = o.x + Math.sin(b) * d * f; z = o.z + Math.cos(b) * d * f; const q = eckeRaus(x, z, .45); if (q) [x, z] = q; const r = nearRoad(x, z, 6, 12, true); if (r && r.d < r.rd.w / 2 + .5) continue;
       const RR = snRegion(x, z); if (RR && objImHaus(RR, x, z, .3)) continue; ok = true; break; }
     if (!ok) continue;
     const nm = []; for (const q of [P, N, ...A.slice().sort((p, q) => p.c - q.c)]) if (q.n && !nm.some(e => e[0] === q.n)) nm.push([q.n, q.a]);

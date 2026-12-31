@@ -111,11 +111,12 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
   for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
   for (const e of d.t || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, tempo: true, typ: e[3], wert: e[4] }); neu.add(k); }
+  for (const k of [...neu]) if (MOEB.TW.has(k)) { const [a, b] = k.split(',').map(Number); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) neu.add(MOEB_FK(a + i, b + j)); }   // Trottoirs laufen über die Feldgrenze
   for (const k of neu) { const c = MOEB.F.get(k); if (c) moebFrei(c); } }
 // Punkt auf einer Fahrbahn (Strassen bis Klasse maxCls) an deren Rand rücken: gibt [x, z, Strasse] zurück
-function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true); if (!r || r.d >= r.rd.w / 2 + .3) return [x, z, r];
+function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true); if (!r || r.d >= r.rd.w / 2 + .3) { const q = r && eckeRaus(x, z, .3); return q ? [q[0], q[1], r] : [x, z, r]; }
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
-  return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
+  x = r.x + vx / l * (r.rd.w / 2 + ab); z = r.z + vz / l * (r.rd.w / 2 + ab); const q = eckeRaus(x, z, Math.min(ab, 1)); return q ? [q[0], q[1], r] : [x, z, r]; }   // in einer ausgerundeten Kreuzungsecke: hinter den Bogen (src/ecken.js)
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
 function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], HB = [], ZQ = [], SV = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
@@ -149,9 +150,9 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
     if (t === 15) { const g = v & 31, ang = v >> 5, n = ['', 'schaukel', 'rutsche_frei', 'sandkasten', 'spielturm', 'federtier', 'wippe', 'klettergeruest', 'karussell', 'kletterlandschaft'][g]; if (!n) continue;   // Spielgerät, Richtung aus der längsten Kante
       [x, z] = moebRand(x, z, 7, 1.6); const a = ang ? Math.atan2(Math.sin((ang - 1) * Math.PI / 180), -Math.cos((ang - 1) * Math.PI / 180)) : h2(Math.round(x * 3), Math.round(z * 3)) * TAU;
       I.push(['sp_' + n + (1 + (Math.round(x) + Math.round(z) & 1)), x, H(x, z), z, a, 1]); (SPIEL.get(c.k) || SPIEL.set(c.k, []).get(c.k)).push({ x, y: H(x, z), z, n }); continue; }   // Spielgeräte für die Kinder (src/sitzende.js)
-    if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
+    if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && (s.d < s.rd.w / 2 + .2 || eckeBei(x, z, .1))) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
-      if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz);
+      if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz); { const q = eckeRaus(x, z, .5); if (q) [x, z] = q; }
         if (s.d < 3 && s.rd.w >= 4 && !s.rd.dorf) HL.push([t, s.x, s.z, dx, dz, s.rd.w, !!(s.rd.fl & 2)]);   // Halte- bzw. Wartelinie quer über den eigenen Fahrstreifen
         if (s.d < 6) SV.push({ rd: s.rd, sv: s.s, vor, stop: t === 7 }); }                                                                     // für den Strassenverkehr (d_ent.js)
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); if (t === 6 && krNahe(x, z, 14)) I.push(['kreistafel', x, H(x, z), z, a, 1]); continue; }   // am Kreisel: Signal 2.41.1 darunter
@@ -177,7 +178,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
         if (g.b) { const e = ['schranke', px, py, pz, a, 1]; I.push(e); q.arme.push([e, g.b === 1 ? hw * 2 : hw, seite]); }       // Schrankenbaum zeichnet zuege.js (offen senkrecht, zu waagrecht)
         if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5, e = ['blinklicht', qx, H(qx, qz), qz, a, 1]; I.push(e); q.lampen.push(e); } } } }
-  const MS0 = [], TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
+  const MS0 = []; moebTrottoir(c, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
   const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
@@ -254,34 +255,51 @@ function moebPfeile(c, PFs, ms) { const P = [];
   const m = new THREE.Mesh(g, moebWeissMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Trottoirs begehbar (bodenHook wie Bahnsteige und Stege): Vierecke im 20-m-Raster, Oberfläche 0,29 m über dem Gelände
 const MOEB_TG = (gx, gz) => gx + ',' + gz;
-function moebTgEintragen(c, Q) { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < 8; i += 2) { xa = Math.min(xa, Q[i]); xb = Math.max(xb, Q[i]); za = Math.min(za, Q[i + 1]); zb = Math.max(zb, Q[i + 1]); }
-  const e = { k: c.k, Q }; if (!c.tg) c.tg = new Set();
+function moebTgEintragen(c, Q, h) { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < 8; i += 2) { xa = Math.min(xa, Q[i]); xb = Math.max(xb, Q[i]); za = Math.min(za, Q[i + 1]); zb = Math.max(zb, Q[i + 1]); }
+  const e = { k: c.k, Q, h }; if (!c.tg) c.tg = new Set();
   for (let gx = Math.floor(xa / 20); gx <= Math.floor(xb / 20); gx++) for (let gz = Math.floor(za / 20); gz <= Math.floor(zb / 20); gz++) { const k = MOEB_TG(gx, gz); let a = MOEB.TG.get(k); if (!a) MOEB.TG.set(k, a = []); a.push(e); c.tg.add(k); } }
 function moebTgFrei(c) { if (!c.tg) return; for (const k of c.tg) { const a = MOEB.TG.get(k); if (!a) continue; const b = a.filter(e => e.k !== c.k); if (b.length) MOEB.TG.set(k, b); else MOEB.TG.delete(k); } c.tg = null; }
 function moebImViereck(Q, x, z) { let sg = 0; for (let i = 0; i < 8; i += 2) { const ax = Q[i], az = Q[i + 1], bx = Q[(i + 2) % 8], bz = Q[(i + 3) % 8], cr = (bx - ax) * (z - az) - (bz - az) * (x - ax); if (cr === 0) continue; const s = cr > 0 ? 1 : -1; if (sg && s !== sg) return false; sg = s; } return true; }
 function moebTwBoden(x, z, y) { const a = MOEB.TG.get(MOEB_TG(Math.floor(x / 20), Math.floor(z / 20))); if (!a) return -1e9;
-  for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + .29; return y >= t - 2.6 ? t - .1 : -1e9; }
+  for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + (e.h || .29); return y >= t - 2.6 ? t - .1 : -1e9; }
   return -1e9; }
 { const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = moebTwBoden(x, z, y); return b > a ? b : a; }; }
-function moebTrottoir(c, TS, ms) { const P = [], C = [], UV = [], BR = 1.8, HB = .12;
-  const quad = (A, B, Cc, D, col, nx, ny, nz) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
-    const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0;
-    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(col.r, col.g, col.b); UV.push(p[0] / 4, (p[2] + p[1]) / 4); } };
-  for (const [ax, az, bx, bz, b] of TS) { const L = Math.hypot(bx - ax, bz - az); if (L < .5) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, n = Math.max(1, Math.round(L / (coarse ? 4 : 3))), S = [];   // alle 3 m (Handy 4 m)
-    const r0 = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r0 || r0.rd.dorf) continue;                          // Fahrbahn des Stücks (Mitte): andere Fahrbahnen an den Enden zählen nicht
-    for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n, r = nearRoad(x, z, 6, 6, true);
-      if (!r || r.d > 4 || r.rd !== r0.rd) { S.push(null); continue; } const sg = r.tx * dx + r.tz * dz >= 0 ? 1 : -1; S.push({ r, tx: r.tx * sg, tz: r.tz * sg }); }
-    for (const [bit, sd] of [[1, 1], [2, -1]]) { if (!(b & bit)) continue; const E = S.map(q => { if (!q) return null; const { r } = q, nx = -q.tz * sd, nz = q.tx * sd, w2 = r.rd.w / 2;
-        const mx = r.x + nx * (w2 + BR / 2), mz = r.z + nz * (w2 + BR / 2), o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== r.rd && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
-        const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR), kx = ix + nx * MOEB_TW_KANTE, kz = iz + nz * MOEB_TW_KANTE; const hb = bahnBesetzt(mx, mz, 2.6) ? .015 : HB; return { ix, iz, ox, oz, kx, kz, nx, nz, hb, hi: H(ix, iz), ho: H(ox, oz), hk: H(kx, kz) }; });   // über ein Gleis abgesenkt auf die Höhe der Fahrbahn
-      for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + a.hb, ye = e.hi + .17 + e.hb, yo = a.ho + .17 + a.hb, yp = e.ho + .17 + e.hb, yk = a.hk + .17 + a.hb, yl = e.hk + .17 + e.hb;
-        quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.kx, yl, e.kz], [a.kx, yk, a.kz], MOEB_TW_RAND, 0, 1, 0);                                                      // Randstein oben (15 cm)
-        quad([a.kx, yk, a.kz], [e.kx, yl, e.kz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche (Asphalt)
-        moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz]);
-        quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
-        quad([a.ox, yo, a.oz], [e.ox, yp, e.oz], [e.ox, e.ho - .1, e.oz], [a.ox, a.ho - .1, a.oz], MOEB_TW_RAND, a.nx, 0, a.nz); } } }                       // Aussenkante
+/* Trottoirs: Die Stücke der Karte (auch der Nachbarfelder) werden je Strasse und Seite zu durchgehenden Abschnitten verbunden und wie die Fahrbahn in Kurven dichter unterteilt.
+   Aussen läuft der Boden auf 0,9 m sanft auf die Höhe des Trottoirs hinauf (Farbe des Bodens aus dem Luftbild), an Kreuzungen und Enden ist der Randstein abgesenkt. Genähert. */
+function moebTwLage(t) { if (t.lage !== undefined && t.lv === roadSets.size) return t.lage; t.lv = roadSets.size; const [ax, az, bx, bz] = t, r = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r || r.d > 4 || r.rd.dorf) return t.lage = null;   // Fahrbahn des Stücks (Mitte)
+  const L = Math.hypot(bx - ax, bz - az), sg = r.tx * (bx - ax) + r.tz * (bz - az) >= 0 ? 1 : -1; const s = (x, z) => { let b = null, bd = 9; const P = r.rd.pts; for (let i = 0; i < r.rd.n - 1; i++) { const dx = P[i * 2 + 2] - P[i * 2], dz = P[i * 2 + 3] - P[i * 2 + 1], l2 = dx * dx + dz * dz || 1, u = clamp(((x - P[i * 2]) * dx + (z - P[i * 2 + 1]) * dz) / l2, 0, 1), d = Math.hypot(x - P[i * 2] - dx * u, z - P[i * 2 + 1] - dz * u); if (d < bd) { bd = d; b = r.rd.cum[i] + u * Math.sqrt(l2); } } return b ?? clamp(r.s + (x - r.x) * r.tx + (z - r.z) * r.tz, 0, r.rd.len); };
+  const s0 = s(ax, az), s1 = s(bx, bz); if (L < .5 || Math.abs(s1 - s0) < .3) return t.lage = null; return t.lage = { rd: r.rd, a: Math.min(s0, s1), b: Math.max(s0, s1), bits: sg > 0 ? t[4] : (t[4] & 1) << 1 | (t[4] & 2) >> 1 }; }
+const moebTwRandMat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+function moebTrottoir(c, ms) { const P = [], C = [], UV = [], BP = [], BC = [], BR = 1.8, HB = .12, BO = 1.1, RD = new Map();
+  const quad = (A, B, Cc, D, col, nx, ny, nz, cb) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
+    const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0, F = new Map([[A, col], [B, cb || col], [Cc, cb || col], [D, col]]);
+    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { const q = F.get(p); P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(q.r, q.g, q.b); UV.push(p[0] / 4, (p[2] + p[1]) / 4); } };
+  const cx = Math.floor((c.x0 + 1) / MOEB_F), cz = Math.floor((c.z0 + 1) / MOEB_F); for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (const t of MOEB.TW.get(MOEB_FK(a, b)) || []) { const l = moebTwLage(t); if (!l) continue; let q = RD.get(l.rd); if (!q) RD.set(l.rd, q = [[], []]); for (const k of [0, 1]) if (l.bits & (1 << k)) q[k].push([l.a, l.b]); }
+  const boden = (x, z) => { const f = wiFarbe(x, z, null); if (!f) return MOEB_TW_OBEN; const q = wiBoden(f[0], f[1], f[2], wiDichte(x, z), f[4]), k = .8; return { r: q[0] * k, g: q[1] * k, b: q[2] * k }; }, t = {};
+  const ort = (ix, iz, nx, nz, br, bo, rd, rd2) => { const mx = ix + nx * br / 2, mz = iz + nz * br / 2, o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== rd && o.rd !== rd2 && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
+    const ox = ix + nx * br, oz = iz + nz * br, kx = ix + nx * MOEB_TW_KANTE, kz = iz + nz * MOEB_TW_KANTE, bx = ox + nx * bo, bz = oz + nz * bo; return { ix, iz, ox, oz, kx, kz, bx, bz, nx, nz, mx, mz, hb: bahnBesetzt(mx, mz, 2.6) ? .015 : HB, hi: H(ix, iz), ho: H(ox, oz), hk: H(kx, kz), hd: H(bx, bz) }; }, EK = new Map();
+  const stueck = (a, e, links) => { const ux = (a.mx + e.mx) / 2, uz = (a.mz + e.mz) / 2; if (Math.floor(ux / MOEB_F) !== cx || Math.floor(uz / MOEB_F) !== cz) return; const ya = a.hi + .17 + a.hb, ye = e.hi + .17 + e.hb, yo = a.ho + .17 + a.hb, yp = e.ho + .17 + e.hb, yk = a.hk + .17 + a.hb, yl = e.hk + .17 + e.hb;
+    quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.kx, yl, e.kz], [a.kx, yk, a.kz], MOEB_TW_RAND, 0, 1, 0);                                                      // Randstein oben (15 cm)
+    quad([a.kx, yk, a.kz], [e.kx, yl, e.kz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche (Asphalt)
+    moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz], .17 + (a.hb + e.hb) / 2);
+    quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
+    a.f = a.f || boden(a.bx, a.bz); e.f = e.f || boden(e.bx, e.bz); for (const [p, y, f, al] of links ? [[a, 0, a.f, 1], [e, 0, e.f, 1], [e, 1, e.f, 0], [a, 0, a.f, 1], [e, 1, e.f, 0], [a, 1, a.f, 0]] : [[a, 0, a.f, 1], [e, 1, e.f, 0], [e, 0, e.f, 1], [a, 0, a.f, 1], [a, 1, a.f, 0], [e, 1, e.f, 0]]) { BP.push((y ? p.bx : p.ox) - c.x0, y ? p.hd + .03 : p.ho + .16 + p.hb, (y ? p.bz : p.oz) - c.z0); BC.push(f.r, f.g, f.b, al); } };   // Boden aussen: läuft durchsichtig in das Gelände aus
+  for (const [rd, SE] of RD) { const w2 = rd.w / 2, weiter = [rd.k0, rd.k1].map(k => { const l = rd.set.nodes.get(k), F = l ? l.filter(o => o.rd.cls <= 5) : []; return F.length === 2; }), alle = bogenStellen(rd, rd.sp ? rd.spN : Math.max(1, Math.ceil(rd.len / (coarse ? 4 : 3))));
+    for (const k of [0, 1]) { if (!SE[k].length) continue; const sd = k ? -1 : 1, V = SE[k].sort((a, b) => a[0] - b[0]), M = []; for (const v of V) { const m = M[M.length - 1]; if (m && v[0] - m[1] < 3) m[1] = Math.max(m[1], v[1]); else M.push([v[0], v[1]]); }
+      for (const m of M) { let k0 = rd.ek && rd.ek[0][k], k1 = rd.ek && rd.ek[1][k]; if (k0 && m[1] < k0.s + .3 || k1 && m[0] > rd.len - k1.s - .3) continue;      // liegt ganz in der Ecke
+        if (k0 && m[0] < k0.s + 2.5) m[0] = k0.s; else { k0 = null; if (m[0] < 2.5) m[0] = 0; } if (k1 && m[1] > rd.len - k1.s - 2.5) m[1] = rd.len - k1.s; else { k1 = null; if (m[1] > rd.len - 2.5) m[1] = rd.len; }
+        for (const q of [k0, k1]) if (q && q.e) EK.set(q.e, (EK.get(q.e) || 0) | (q.e.A.rd === rd && q.e.A.end === (q === k1 ? 1 : 0) ? 1 : 2)); if (m[1] - m[0] < .3) continue; const Q = [m[0]]; for (const s of alle) { while (s - Q[Q.length - 1] > 4.2) Q.push(Math.min(s, Q[Q.length - 1] + 3)); if (s > Q[Q.length - 1] + .4 && s < m[1] - .4) Q.push(s); if (s >= m[1]) break; } while (m[1] - Q[Q.length - 1] > 4.2) Q.push(Q[Q.length - 1] + 3); Q.push(m[1]);
+        const E = Q.map(s => { if (rd.bogig && s > .8 && s < rd.len - .8) bogenPos(rd, s, t); else roadPos(rd, clamp(s, .01, rd.len - .01), t); const nx = -t.tz * sd, nz = t.tx * sd, mx = t.x + nx * (w2 + BR / 2), mz = t.z + nz * (w2 + BR / 2); if (Math.abs(mx - c.x0 - MOEB_F / 2) > MOEB_F / 2 + 12 || Math.abs(mz - c.z0 - MOEB_F / 2) > MOEB_F / 2 + 12) return 0;   // weit ausserhalb des Felds: zeichnet das Nachbarfeld
+          return ort(t.x + nx * w2, t.z + nz * w2, nx, nz, BR, BO, rd); });
+        for (let q = 0; q < E.length; q++) { const e = E[q]; if (!e) continue; if (E[q - 1] === null || E[q + 1] === null || q === 0 && !k0 && !(m[0] === 0 && weiter[0]) || q === E.length - 1 && !k1 && !(m[1] === rd.len && weiter[1])) e.hb = .015; }   // Ende oder Querung: abgesenkt
+        for (let q = 0; q + 1 < E.length; q++) if (E[q] && E[q + 1]) stueck(E[q], E[q + 1], k === 1); } } }
+  for (const [e, q] of EK) { const N = clamp(Math.ceil(Math.abs(e.da) * e.r / (coarse ? 2 : 1.1)), 2, 8), br = Math.min(BR, e.r - .2), bo = Math.min(BO, e.r - br - .05), L = [];      // Trottoir um die Ecke (src/ecken.js)
+    for (let i = 0; i <= N; i++) { const [x, z, nx, nz] = ekBogen(e, i / N, e.r), p = ort(x, z, nx, nz, br, bo, e.A.rd, e.B.rd); if (p && (i === 0 && !(q & 1) || i === N && !(q & 2))) p.hb = .015; L.push(p); }
+    for (let i = 0; i <= N; i++) if (L[i] && (L[i - 1] === null || L[i + 1] === null)) L[i].hb = .015; for (let i = 0; i < N; i++) if (L[i] && L[i + 1]) stueck(L[i], L[i + 1], e.da > 0); }
   if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m);
+  if (!BP.length) return; const b = new THREE.BufferGeometry(), N = new Float32Array(BP.length); for (let i = 1; i < N.length; i += 3) N[i] = 1; b.setAttribute('position', new THREE.Float32BufferAttribute(BP, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(BC, 4)); b.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  const q = new THREE.Mesh(b, moebTwRandMat); q.position.set(c.x0, 0, c.z0); q.receiveShadow = true; scene.add(q); ms.push(q); }
 // Markierungen zu den Signalen «Stop» (durchgezogene Haltelinie 0,5 m, davor «STOP» auf der Fahrbahn) und «Kein Vortritt» (Wartelinie aus 0,5-m-Strichen, 0,3 m breit)
 // am Signalknoten quer über den eigenen Fahrstreifen (Einbahn: ganze Breite). Masse genähert
 const moebWeissMat = new THREE.MeshLambertMaterial({ color: 0xf0f0ec, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });

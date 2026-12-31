@@ -1600,6 +1600,7 @@ function* strassenBau(list, names, ox, oz, urbanAt, dorf, eigen) {        // eig
   // Baender: dem Gelaende folgend, Bruecken als gerade Fahrbahn zwischen den Widerlagern
   const chunks = new Map(), layer = k => { let c = chunks.get(k); if (!c) chunks.set(k, c = [0, 1, 2].map(() => ({ pos: [], nor: [], col: [], uv: [], idx: [], rand: [] }))); return c; }, props = [], t = {};
   const PQ = (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, col) => { props.push(ax - ox, ay, az - oz, bx - ox, by, bz - oz, cx - ox, cy, cz - oz, ax - ox, ay, az - oz, cx - ox, cy, cz - oz, dx - ox, dy, dz - oz, col); };
+  yield* eckenSuchen(S);                                                   // ausgerundete Kreuzungsecken (src/ecken.js)
   let tB = performance.now(); for (const rd of S.roads) { if (performance.now() - tB > (busy || !started ? 150 : 20)) { yield; tB = performance.now(); } const br = rd.fl & 1; if (br && eigen && feinN) feinBruecke(rd); const Lc = layer(Math.floor(rd.pts[0] / 1000) + ',' + Math.floor(rd.pts[1] / 1000)), ns = Math.max(1, Math.ceil(rd.len / (rd.dorf ? 2.5 : 8))), ext = rd.cls <= 5 && !br ? rd.w * .45 : 0, amP = eigen && feinN ? [feinEnde(rd.pts[0], rd.pts[1]), feinEnde(rd.pts[rd.n * 2 - 2], rd.pts[rd.n * 2 - 1])] : null, hS = amP && (amP[0] || amP[1]) ? strH : H;   // amP: endet an einem Tunnelportal, hS: Strassenhöhe
     const kreuz = br ? [0, 0] : [rd.k0, rd.k1].map(q => { const l = S.nodes.get(q); return !(l && l.length === 2 && l[0].rd.cls === l[1].rd.cls && l[0].rd !== l[1].rd); }), ortA = !!(rd.dorf || (urbanAt && urbanAt(rd.pts[0], rd.pts[1]))), saat = ((rd.pts[0] * 7.13 + rd.pts[1] * 3.77) % 1 + 1) % 1;   // für src/asphalt.js: Enden an Kreuzungen, im Ort, Zufallszahl je Stück
     const verdeckt = (x, z) => { if (br || rd.cls > 5) return false;                                                                    // Fahrbahnrand unter einer anderen Strasse (Kreuzung, parallele Spur): dort weder Wassersteine noch Randstein
@@ -1610,21 +1611,31 @@ function* strassenBau(list, names, ox, oz, urbanAt, dorf, eigen) {        // eig
     const feiner = (A, B, w, lift) => { const D = (x, z) => { const fx = x / LATT, fz = z / LATT, i = Math.floor(fx), j = Math.floor(fz); if (feinN && feinDa(x, z)) return Math.floor(fx * 10) * 40960 + Math.floor(fz * 10) + .25; return i * 4096 + j + (fx - i + fz - j > 1 ? .5 : 0); }, d0 = D(A[0], A[1]); if (d0 === D(A[2], A[3]) && d0 === D(B[0], B[1]) && d0 === D(B[2], B[3])) return false;   // ganz in einem Dreieck: eben
       const M = feinM(A, B), U = w > 3.5 ? [0, .25, .5, .75, 1] : [0, .5, 1];
       for (const v of [0, .25, .5, .75, 1]) { for (const u of U) { const e = hS(M(0, u, v), M(1, u, v)) + lift - M(4, u, v); if (e > (coarse ? .13 : .09) || e < (coarse ? -.11 : -.06)) return true; } } return false; };   // auch in Mulden: sonst liegen Pfeile und Linien (Gelände + 0,21 m) unter dem Belag
-    const feinBau = (o, A, B, w, lift, c, g0, g1) => { const M = feinM(A, B);                                                  // g0, g1: Nachbarstück ist grob – dort gerade Kante wie bei ihm, sonst klafft eine Ritze
+    const feinBau = (o, A, B, w, lift, c, g0, g1, qm = 0, hq = w / 2) => { const M = feinM(A, B);                                                  // g0, g1: Nachbarstück ist grob – dort gerade Kante wie bei ihm, sonst klafft eine Ritze
       const nx = Math.max(1, Math.round(w / (coarse ? 3.6 : 2.6))), ny = Math.max(2, Math.round(Math.hypot(B[0] - A[0], B[1] - A[1]) / (coarse ? 4 : 2.7))), b0 = o.pos.length / 3;
       for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / ny, x = M(0, u, v), z = M(1, u, v); if (eigen && (x < ox || x > ox + REG || z < oz || z > oz + REG)) o.rand.push(o.pos.length / 3, x, z, lift);
-        o.pos.push(x - ox, (!j && g0 || j === ny && g1 ? M(4, u, v) : hS(x, z) + lift) - M(10, u, v), z - oz); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); o.fb.push(w * (.5 - u), A[6] + (B[6] - A[6]) * v, w / 2); o.fe.push(M(7, u, v), A[9], saat);
+        o.pos.push(x - ox, (!j && g0 || j === ny && g1 ? M(4, u, v) : hS(x, z) + lift) - M(10, u, v), z - oz); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); o.fb.push(qm + w * (.5 - u), A[6] + (B[6] - A[6]) * v, hq); o.fe.push(M(7, u, v), A[9], saat);
         if (i && j) { const p = b0 + (j - 1) * (nx + 1) + i - 1, q = p + nx + 1; o.idx.push(p, q, p + 1, p + 1, q, q + 1); } } };
-    const strip = (o, w, lift, c, ex0, trott) => { const hw = w / 2, base = o.pos.length / 3, SP = bogenStellen(rd, ns), ns_ = SP.length - 1; let k = 0; const fb = o.fb || (o.fb = []), fe = o.fe || (o.fe = []); while (fb.length < base * 3) { fb.push(0); fe.push(0); } const J = [];
+    const strip = (o, w, lift, c, ex0) => { const hw = w / 2, base = o.pos.length / 3, SP = br ? bogenStellen(rd, ns) : ekStellen(rd, bogenStellen(rd, ns)), ns_ = SP.length - 1; let k = 0; const fb = o.fb || (o.fb = []), fe = o.fe || (o.fe = []); while (fb.length < base * 3) { fb.push(0); fe.push(0); } const J = [];
       for (let q = -1; q <= ns_ + 1; q++) { const am = amP && (q === -1 ? amP[0] : q === ns_ + 1 ? amP[1] : null), ex = am ? .35 - am.s0 : ex0; if ((q === -1 || q === ns_ + 1) && !(ex > 0)) continue; let s = SP[clamp(q, 0, ns_)]; if (rd.bogig && s > .8 && s < rd.len - .8) bogenPos(rd, s, t); else roadPos(rd, clamp(s, .01, rd.len - .01), t); let x = t.x, z = t.z; if (q === -1) { x -= t.tx * ex; z -= t.tz * ex; } if (q === ns_ + 1) { x += t.tx * ex; z += t.tz * ex; }
         let jetzt; const lx = x - t.tz * hw, lz = z + t.tx * hw, rx = x + t.tz * hw, rz = z - t.tx * hw; let yl, yr; if (br) yl = yr = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + lift + .05; else { yl = hS(lx, lz) + lift; yr = hS(rx, rz) + lift; }
         if (eigen && !br) { const vi = o.pos.length / 3; if (lx < ox || lx > ox + REG || lz < oz || lz > oz + REG) o.rand.push(vi, lx, lz, lift); if (rx < ox || rx > ox + REG || rz < oz || rz > oz + REG) o.rand.push(vi + 1, rx, rz, lift); }
         o.pos.push(lx - ox, yl, lz - oz, rx - ox, yr, rz - oz); o.nor.push(0, 1, 0, 0, 1, 0); o.col.push(c[0], c[1], c[2], c[0], c[1], c[2]); o.uv.push(lx / 4, lz / 4, rx / 4, rz / 4);
-        { const sa = q === -1 ? -ex : q === ns_ + 1 ? rd.len + ex : s, rest = Math.min(kreuz[0] ? sa : 99, kreuz[1] ? rd.len - sa : 99), code = trott ? 100 : rd.cls * 2 + (ortA ? 1 : 0); fb.push(hw, sa, hw, -hw, sa, hw); const e = trott ? hw - 1.8 : hw, vl = rest <= 0 || (ortA || rest < 14) && verdeckt(x - t.tz * e, z + t.tx * e), vr = rest <= 0 || (ortA || rest < 14) && verdeckt(x + t.tz * e, z - t.tx * e), P = o.pos, n = P.length; if (vl && !br) P[n - 5] -= .05; if (vr && !br) P[n - 2] -= .05;      // unter der anderen Strasse 5 cm tiefer: am Kreuzungsrand schaut kein Stück der Seitenstrasse hervor
-          fe.push(vl ? 0 : rest, code, saat, vr ? 0 : rest, code, saat); jetzt = [lx, lz, rx, rz, yl, yr, sa, vl ? 0 : rest, vr ? 0 : rest, code, vl ? .05 : 0, vr ? .05 : 0]; }
+        { const sa = q === -1 ? -ex : q === ns_ + 1 ? rd.len + ex : s, code = rd.cls * 2 + (ortA ? 1 : 0), aus = k => [0, 1].some(e => { const d = e ? rd.len - sa : sa, q = rd.ek && rd.ek[e][k]; return kreuz[e] && (d < 0 || d === 0 && !(q && !q.e)); }), rl = ekRest(rd, 0, sa, kreuz), rr = ekRest(rd, 1, sa, kreuz); fb.push(hw, sa, hw, -hw, sa, hw);
+          const tl = aus(0) || (ortA || rl < 14) && verdeckt(x - t.tz * hw, z + t.tx * hw), tr = aus(1) || (ortA || rr < 14) && verdeckt(x + t.tz * hw, z - t.tx * hw), vl = tl || rl <= 0, vr = tr || rr <= 0, P = o.pos, n = P.length; if (tl && !br) P[n - 5] -= .05; if (tr && !br) P[n - 2] -= .05;      // unter der anderen Strasse 5 cm tiefer: am Kreuzungsrand schaut kein Stück der Seitenstrasse hervor
+          fe.push(vl ? 0 : rl, code, saat, vr ? 0 : rr, code, saat); jetzt = [lx, lz, rx, rz, yl, yr, sa, vl ? 0 : rl, vr ? 0 : rr, code, tl ? .05 : 0, tr ? .05 : 0]; }
         jetzt.i = o.pos.length / 3 - 2; J.push(jetzt); k++; }
       const fj = J.map((a, i) => !br && i + 1 < J.length && feiner(a, J[i + 1], w, lift)); for (let i = 0; i + 1 < J.length; i++) { const v = J[i].i, b = J[i + 1].i; if (fj[i]) feinBau(o, J[i], J[i + 1], w, lift, c, i > 0 && !fj[i - 1], i + 2 < J.length && !fj[i + 1]); else o.idx.push(v, b, v + 1, v + 1, b, b + 1); } };
-    if (!rd.dorf && urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) strip(Lc[0], rd.w + 3.6, .09, SWC, rd.w * .3, true);
+    // Trottoirband der Städte: je Seite ein 1,8 m breiter Streifen (30 cm unter die Fahrbahn), an ausgerundeten Ecken bis zum Bogenanfang (Bogen: src/ecken.js)
+    const trottBand = (o, k) => { const sd = k ? -1 : 1, hq = rd.w / 2 + 1.8, qi = rd.w / 2 - .3, w = hq - qi, qm = sd * (hq + qi) / 2, E = [0, 1].map(q => rd.ek && rd.ek[q][k]), a = E[0] ? E[0].s : kreuz[0] ? -rd.w * .3 : 0, b = rd.len - (E[1] ? E[1].s : kreuz[1] ? -rd.w * .3 : 0); if (b - a < .3) return;
+      const fb = o.fb || (o.fb = []), fe = o.fe || (o.fe = []), J = [], SP = [a, ...bogenStellen(rd, ns).filter(s => s > a + .3 && s < b - .3), b]; while (fb.length < o.pos.length) { fb.push(0); fe.push(0); }
+      for (const s of SP) { if (rd.bogig && s > .8 && s < rd.len - .8) bogenPos(rd, s, t); else roadPos(rd, clamp(s, .01, rd.len - .01), t); const ue = s < 0 ? s : s > rd.len ? s - rd.len : 0, x = t.x + t.tx * ue, z = t.z + t.tz * ue, ql = k ? -qi : hq, qr = k ? -hq : qi, lx = x - t.tz * ql, lz = z + t.tx * ql, rx = x - t.tz * qr, rz = z + t.tx * qr, yl = hS(lx, lz) + .09, yr = hS(rx, rz) + .09, vi = o.pos.length / 3;
+        const v = verdeckt(x - t.tz * sd * (hq - .9), z + t.tx * sd * (hq - .9)), r0 = ekRest(rd, k, s, kreuz), re = v ? 0 : r0 > 0 && rd.ek && (E[0] && s <= a || E[1] && s >= b) ? 99 : r0, ab = v ? .12 : 0;                          // auf einer anderen Fahrbahn: darunter
+        if (eigen) { if (lx < ox || lx > ox + REG || lz < oz || lz > oz + REG) o.rand.push(vi, lx, lz, .09); if (rx < ox || rx > ox + REG || rz < oz || rz > oz + REG) o.rand.push(vi + 1, rx, rz, .09); }
+        o.pos.push(lx - ox, yl - ab, lz - oz, rx - ox, yr - ab, rz - oz); o.nor.push(0, 1, 0, 0, 1, 0); o.col.push(...SWC, ...SWC); o.uv.push(lx / 4, lz / 4, rx / 4, rz / 4); fb.push(ql, s, hq, qr, s, hq); fe.push(re, 100, saat, re, 100, saat);
+        const q = [lx, lz, rx, rz, yl, yr, s, re, re, 100, ab, ab]; q.i = vi; J.push(q); }
+      const fj = J.map((q, i) => i + 1 < J.length && feiner(q, J[i + 1], w, .09)); for (let i = 0; i + 1 < J.length; i++) { const v = J[i].i, q = J[i + 1].i; if (fj[i]) feinBau(o, J[i], J[i + 1], w, .09, SWC, i > 0 && !fj[i - 1], i + 2 < J.length && !fj[i + 1], qm, hq); else o.idx.push(v, q, v + 1, v + 1, q, q + 1); } };
+    if (!rd.dorf && urbanAt && rd.cls >= 1 && rd.cls <= 4 && !br && urbanAt(rd.pts[0], rd.pts[1])) for (const k of [0, 1]) trottBand(Lc[0], k);
     strip(Lc[1], rd.w, .17 - rd.cls * .004, RC[rd.cls], ext);
     if (rd.dorf) dorfZeichnen(rd, Lc, ox, oz);                        // Dorfstrassen: belegte Trottoirs und Markierungen statt der allgemeinen
     else if (rd.cls >= 1 && rd.cls <= 3 && !(rd.fl & 2) && rd.len > 24) { const o = Lc[2]; for (let s = 6; s < rd.len - 6; s += 10) { roadPos(rd, s, t); const k = o.pos.length / 3, hx = t.tx * 1.6, hz = t.tz * 1.6, nx = -t.tz * .09, nz = t.tx * .09, yb = rd.y0 + (rd.y1 - rd.y0) * s / rd.len + .05, y = (br ? yb : hS(t.x - hx, t.z - hz)) + .22, y2 = (br ? yb : hS(t.x + hx, t.z + hz)) + .22; o.pos.push(t.x - hx + nx - ox, y, t.z - hz + nz - oz, t.x - hx - nx - ox, y, t.z - hz - nz - oz, t.x + hx + nx - ox, y2, t.z + hz + nz - oz, t.x + hx - nx - ox, y2, t.z + hz - nz - oz);   // beide Enden dem Gelände nach
@@ -1642,6 +1653,7 @@ function* strassenBau(list, names, ox, oz, urbanAt, dorf, eigen) {        // eig
         PQ(x1 + nx, ya - .7, z1 + nz, x2 + nx, yb - .7, z2 + nz, x2 - nx, yb - .7, z2 - nz, x1 - nx, ya - .7, z1 - nz, 0x7f8280); }
       for (let s = 14; s < rd.len - 8; s += 28) { roadPos(rd, s, t); const yd = rd.y0 + (rd.y1 - rd.y0) * s / rd.len, gr = hS(t.x, t.z); if (yd - gr < 4.5) continue; const px = t.tx * .8, pz = t.tz * .8, qx = -t.tz * Math.min(hw * .6, 2.2), qz = t.tx * Math.min(hw * .6, 2.2); for (const [ax, az, bx, bz] of [[px + qx, pz + qz, px - qx, pz - qz], [px - qx, pz - qz, -px - qx, -pz - qz], [-px - qx, -pz - qz, -px + qx, -pz + qz], [-px + qx, -pz + qz, px + qx, pz + qz]]) PQ(t.x + ax, gr - 1, t.z + az, t.x + bx, gr - 1, t.z + bz, t.x + bx, yd - .5, t.z + bz, t.x + ax, yd - .5, t.z + az, 0x8f9290); } }
   }
+  yield* eckenBau(S, layer, ox, oz, eigen, urbanAt);                       // Belag und Trottoir in den Kreuzungsecken
   for (const [key, Ls] of chunks) { if (performance.now() - tB > (busy || !started ? 150 : 20)) { yield; tB = performance.now(); } const [cx, cz] = key.split(',').map(Number); Ls.forEach((o, i) => { if (!o.idx.length) return; const m = new THREE.Mesh(strGeo(o), zRoadMat[i]); m.receiveShadow = true; m.frustumCulled = false; m.userData.c = { x: cx * 1000 + 500, z: cz * 1000 + 500 }; S.g.add(m); S.far.push(m); if (o.rand && o.rand.length) m.userData.rand = o.rand; }); }
   if (props.length) { const n = props.length / 19, pos = new Float32Array(n * 18), col = new Float32Array(n * 18); for (let i = 0; i < n; i++) { pos.set(props.slice(i * 19, i * 19 + 18), i * 18); const c = C3(props[i * 19 + 18]); for (let q = 0; q < 6; q++) col.set(c, i * 18 + q * 3); } const g = geo({ position: pos, color: col }); g.computeVertexNormals(); const m = new THREE.Mesh(g, zPropMat); m.castShadow = true; m.frustumCulled = false; S.g.add(m); }
   scene.add(S.g); roadSets.add(S); return S;
@@ -2154,10 +2166,10 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
         if (code > 99.0) {                                                                                                   // Trottoir neben der Fahrbahn: Randstein
           float d = hw - 1.8 - abs(q); fa = clamp((d + .16) / max(px, .003) + .5, 0.0, 1.0) * frei; fest = vec3(.36, .355, .34) * (.86 + .28 * asH(vec2(floor(s), ed))) * (1.0 - .55 * asL(.5 - abs(fract(s) - .5), .006, px)); }
         else if (code < 11.5) { float kl = floor(code * .5), ort = code - 2.0 * kl;
-          float nl = max(1.0, floor(2.0 * hw / 2.9 + .25)), lw = 2.0 * hw / nl, u = (fract((q + hw) / lw) - .5) * lw, a = (abs(u) - .78) / .30, sp = exp(-a * a), mi = exp(-u * u * 7.0), wo = .5 + asN(vec2(s * .06, ed * 31.0));
+          float nl = max(1.0, floor(2.0 * hw / 2.9 + .25)), lw = 2.0 * hw / nl, u = (fract((q + hw) / lw) - .5) * lw, a = (abs(u) - .78) / .30, sp = exp(-a * a), mi = exp(-u * u * 7.0), wo = (.5 + asN(vec2(s * .06, ed * 31.0))) * step(-900.0, s);
           ton *= 1.0 + (.085 * sp - .075 * mi) * wo;                                                                           // Radspuren blank gefahren, dazwischen Öl und Gummi
           #ifndef AS_HANDY
-          if (px < .12) {
+          if (px < .12 && s > -900.0) {                                                                                       // s unter -900: Kreuzungsecke (src/ecken.js)
             float z = floor(s / 13.0), h = asH(vec2(z, ed * 97.0));
             if (h < .24) { float h1 = asH(vec2(z, ed * 97.0 + 3.1)), h2_ = asH(vec2(z + .5, ed * 97.0 + 5.7)), L = .7 + 2.4 * h1, B = .4 + .7 * h2_, d = max(abs(s - (z + .5) * 13.0) - L, abs(q - (h1 - .5) * max(0.0, 2.0 * hw - 2.0 * B - .3)) - B);   // Flickstelle
               ton *= mix(1.0, .74 + .2 * h2_, clamp(-d / max(px, .004) + .5, 0.0, 1.0)); ton *= 1.0 - .45 * asL(abs(d), .016, px); }
@@ -2177,7 +2189,7 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
             float zd = floor(s / 26.0), hd = asH(vec2(zd, ed * 41.0 + sign(q))); vec2 p = vec2(s - (zd + .2 + .6 * hd) * 26.0, rand - .34);                                                                                     // Einlaufrost
             float e = clamp((.2 - max(abs(p.x), abs(p.y))) / max(px, .003) + .5, 0.0, 1.0) * frei * step(4.5, 2.0 * hw); if (e > .001 && px < .15) { fest = mix(fest, vec3(.12) * mix(step(.45, fract(p.x * 17.0)), .5, smoothstep(.01, .03, px)) + .012, e); fa = max(fa, e); }
             #endif
-          } else { float st = 1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5)); fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
+          } else { float st = (1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5))) * frei; fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
         } }
       diffuseColor.rgb = mix(vColor * korn * ton, fest, fa);`); };
   mat.customProgramCacheKey = () => 'asphalt1' + coarse; mat.needsUpdate = true; }
@@ -4254,11 +4266,12 @@ function moebRegion(ix, iz, d) { MOEB.R.set(ix + '_' + iz, true); if (!d || !d.m
   for (const e of d.hn || []) MOEB.HN.set(Math.round(x0 * 10 + e[0]) + ',' + Math.round(z0 * 10 + e[1]), e[2]);
   for (const e of d.t || []) { const x = x0 + e[0] / 10, z = z0 + e[1] / 10, k = MOEB_FK(Math.floor(x / MOEB_F), Math.floor(z / MOEB_F)); if (!MOEB.Z.has(k)) MOEB.Z.set(k, []);
     let a = MOEB.O.get(k); if (!a) MOEB.O.set(k, a = []); a.push({ x, z, h: e[2] / 1000, tempo: true, typ: e[3], wert: e[4] }); neu.add(k); }
+  for (const k of [...neu]) if (MOEB.TW.has(k)) { const [a, b] = k.split(',').map(Number); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) neu.add(MOEB_FK(a + i, b + j)); }   // Trottoirs laufen über die Feldgrenze
   for (const k of neu) { const c = MOEB.F.get(k); if (c) moebFrei(c); } }
 // Punkt auf einer Fahrbahn (Strassen bis Klasse maxCls) an deren Rand rücken: gibt [x, z, Strasse] zurück
-function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true); if (!r || r.d >= r.rd.w / 2 + .3) return [x, z, r];
+function moebRand(x, z, maxCls, ab) { const r = nearRoad(x, z, maxCls, 14, true); if (!r || r.d >= r.rd.w / 2 + .3) { const q = r && eckeRaus(x, z, .3); return q ? [q[0], q[1], r] : [x, z, r]; }
   let vx = x - r.x, vz = z - r.z, l = Math.hypot(vx, vz); if (l < .01) { vx = -r.tz; vz = r.tx; l = 1; }                                     // auf der Mittellinie: rechte Seite
-  return [r.x + vx / l * (r.rd.w / 2 + ab), r.z + vz / l * (r.rd.w / 2 + ab), r]; }
+  x = r.x + vx / l * (r.rd.w / 2 + ab); z = r.z + vz / l * (r.rd.w / 2 + ab); const q = eckeRaus(x, z, Math.min(ab, 1)); return q ? [q[0], q[1], r] : [x, z, r]; }   // in einer ausgerundeten Kreuzungsecke: hinter den Bogen (src/ecken.js)
 const moebZebraMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });   // Fussgängerstreifen: Schweizer Gelb
 function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [], HB = [], ZQ = [], SV = [], BUE = [], KG = [], HS = [], BU = [], GT = [], HL = [];   // KG: Lichtkegel der Lampen [x, y, z, r] (nur nachts sichtbar)                                        // Einträge: [Vorlage, x, y, z, Winkel, Höhenfaktor]; ZB: Balken der Fussgängerstreifen
   const zur = (x, z, r) => r ? Math.atan2(r.x - x, r.z - z) : h2(Math.round(x * 7), Math.round(z * 7)) * TAU;   // Vorderseite zur Strasse
@@ -4292,9 +4305,9 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
     if (t === 15) { const g = v & 31, ang = v >> 5, n = ['', 'schaukel', 'rutsche_frei', 'sandkasten', 'spielturm', 'federtier', 'wippe', 'klettergeruest', 'karussell', 'kletterlandschaft'][g]; if (!n) continue;   // Spielgerät, Richtung aus der längsten Kante
       [x, z] = moebRand(x, z, 7, 1.6); const a = ang ? Math.atan2(Math.sin((ang - 1) * Math.PI / 180), -Math.cos((ang - 1) * Math.PI / 180)) : h2(Math.round(x * 3), Math.round(z * 3)) * TAU;
       I.push(['sp_' + n + (1 + (Math.round(x) + Math.round(z) & 1)), x, H(x, z), z, a, 1]); (SPIEL.get(c.k) || SPIEL.set(c.k, []).get(c.k)).push({ x, y: H(x, z), z, n }); continue; }   // Spielgeräte für die Kinder (src/sitzende.js)
-    if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && s.d < s.rd.w / 2 + .2) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
+    if (t === 10) { const s = nearRoad(x, z, 5, 10, true); if (s && (s.d < s.rd.w / 2 + .2 || eckeBei(x, z, .1))) continue; I.push(['poller', x, H(x, z), z, 0, 1]); continue; }   // Poller nicht auf befahrbarer Spielfahrbahn
     if (t === 6 || t === 7) { const s = nearRoad(x, z, 5, 12, true); let a = h2(Math.round(x * 5), Math.round(z * 5)) * TAU;                        // Signal rechts der Fahrtrichtung zur näheren Kreuzung
-      if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz);
+      if (s) { const lang = s.rd.cum[s.rd.n - 1], vor = s.s > lang / 2 ? 1 : -1, dx = s.tx * vor, dz = s.tz * vor, o = s.rd.w / 2 + .6; x = s.x - dz * o; z = s.z + dx * o; a = Math.atan2(-dx, -dz); { const q = eckeRaus(x, z, .5); if (q) [x, z] = q; }
         if (s.d < 3 && s.rd.w >= 4 && !s.rd.dorf) HL.push([t, s.x, s.z, dx, dz, s.rd.w, !!(s.rd.fl & 2)]);   // Halte- bzw. Wartelinie quer über den eigenen Fahrstreifen
         if (s.d < 6) SV.push({ rd: s.rd, sv: s.s, vor, stop: t === 7 }); }                                                                     // für den Strassenverkehr (d_ent.js)
       I.push([t === 6 ? 'vortritt' : 'stop', x, H(x, z), z, a, 1]); if (t === 6 && krNahe(x, z, 14)) I.push(['kreistafel', x, H(x, z), z, a, 1]); continue; }   // am Kreisel: Signal 2.41.1 darunter
@@ -4320,7 +4333,7 @@ function moebZelle(c) { const I = [], L = [], ZB = [], AMP = new Set(), AK = [],
       for (const seite of g.b === 3 ? [1, -1] : [1]) { const o = (hw + .6) * seite, px = tp.x - dz * o, pz = tp.z + dx * o, py = H(px, pz);
         if (g.b) { const e = ['schranke', px, py, pz, a, 1]; I.push(e); q.arme.push([e, g.b === 1 ? hw * 2 : hw, seite]); }       // Schrankenbaum zeichnet zuege.js (offen senkrecht, zu waagrecht)
         if (g.li && seite === 1) { const qx = px - dz * .5, qz = pz + dx * .5, e = ['blinklicht', qx, H(qx, qz), qz, a, 1]; I.push(e); q.lampen.push(e); } } } }
-  const MS0 = [], TS = MOEB.TW.get(c.k); if (TS) moebTrottoir(c, TS, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
+  const MS0 = []; moebTrottoir(c, MS0);                                                       // zuerst die Trottoirs (begehbar), dann die Möbel darauf
   const LS = MOEB.L.get(c.k), LM = LS ? moebLaeden(c, LS, I) : null;
   if (MOEB.TG.size) { const hb = (x, z) => { const b = moebTwBoden(x, z, 1e9); return b > -1e8 ? b + .1 - H(x, z) : 0; };           // auf einem Trottoir: um dessen Höhe anheben
     for (const e of I) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; } for (const e of L) { const d = hb(e[1], e[3]); if (d > 0) e[2] += d; }
@@ -4397,34 +4410,51 @@ function moebPfeile(c, PFs, ms) { const P = [];
   const m = new THREE.Mesh(g, moebWeissMat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
 // Trottoirs begehbar (bodenHook wie Bahnsteige und Stege): Vierecke im 20-m-Raster, Oberfläche 0,29 m über dem Gelände
 const MOEB_TG = (gx, gz) => gx + ',' + gz;
-function moebTgEintragen(c, Q) { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < 8; i += 2) { xa = Math.min(xa, Q[i]); xb = Math.max(xb, Q[i]); za = Math.min(za, Q[i + 1]); zb = Math.max(zb, Q[i + 1]); }
-  const e = { k: c.k, Q }; if (!c.tg) c.tg = new Set();
+function moebTgEintragen(c, Q, h) { let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (let i = 0; i < 8; i += 2) { xa = Math.min(xa, Q[i]); xb = Math.max(xb, Q[i]); za = Math.min(za, Q[i + 1]); zb = Math.max(zb, Q[i + 1]); }
+  const e = { k: c.k, Q, h }; if (!c.tg) c.tg = new Set();
   for (let gx = Math.floor(xa / 20); gx <= Math.floor(xb / 20); gx++) for (let gz = Math.floor(za / 20); gz <= Math.floor(zb / 20); gz++) { const k = MOEB_TG(gx, gz); let a = MOEB.TG.get(k); if (!a) MOEB.TG.set(k, a = []); a.push(e); c.tg.add(k); } }
 function moebTgFrei(c) { if (!c.tg) return; for (const k of c.tg) { const a = MOEB.TG.get(k); if (!a) continue; const b = a.filter(e => e.k !== c.k); if (b.length) MOEB.TG.set(k, b); else MOEB.TG.delete(k); } c.tg = null; }
 function moebImViereck(Q, x, z) { let sg = 0; for (let i = 0; i < 8; i += 2) { const ax = Q[i], az = Q[i + 1], bx = Q[(i + 2) % 8], bz = Q[(i + 3) % 8], cr = (bx - ax) * (z - az) - (bz - az) * (x - ax); if (cr === 0) continue; const s = cr > 0 ? 1 : -1; if (sg && s !== sg) return false; sg = s; } return true; }
 function moebTwBoden(x, z, y) { const a = MOEB.TG.get(MOEB_TG(Math.floor(x / 20), Math.floor(z / 20))); if (!a) return -1e9;
-  for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + .29; return y >= t - 2.6 ? t - .1 : -1e9; }
+  for (const e of a) if (moebImViereck(e.Q, x, z)) { const t = H(x, z) + (e.h || .29); return y >= t - 2.6 ? t - .1 : -1e9; }
   return -1e9; }
 { const alt = bodenHook; bodenHook = (x, z, y) => { const a = alt ? alt(x, z, y) : -1e9, b = moebTwBoden(x, z, y); return b > a ? b : a; }; }
-function moebTrottoir(c, TS, ms) { const P = [], C = [], UV = [], BR = 1.8, HB = .12;
-  const quad = (A, B, Cc, D, col, nx, ny, nz) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
-    const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0;
-    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(col.r, col.g, col.b); UV.push(p[0] / 4, (p[2] + p[1]) / 4); } };
-  for (const [ax, az, bx, bz, b] of TS) { const L = Math.hypot(bx - ax, bz - az); if (L < .5) continue; const dx = (bx - ax) / L, dz = (bz - az) / L, n = Math.max(1, Math.round(L / (coarse ? 4 : 3))), S = [];   // alle 3 m (Handy 4 m)
-    const r0 = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r0 || r0.rd.dorf) continue;                          // Fahrbahn des Stücks (Mitte): andere Fahrbahnen an den Enden zählen nicht
-    for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n, r = nearRoad(x, z, 6, 6, true);
-      if (!r || r.d > 4 || r.rd !== r0.rd) { S.push(null); continue; } const sg = r.tx * dx + r.tz * dz >= 0 ? 1 : -1; S.push({ r, tx: r.tx * sg, tz: r.tz * sg }); }
-    for (const [bit, sd] of [[1, 1], [2, -1]]) { if (!(b & bit)) continue; const E = S.map(q => { if (!q) return null; const { r } = q, nx = -q.tz * sd, nz = q.tx * sd, w2 = r.rd.w / 2;
-        const mx = r.x + nx * (w2 + BR / 2), mz = r.z + nz * (w2 + BR / 2), o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== r.rd && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
-        const ix = r.x + nx * w2, iz = r.z + nz * w2, ox = r.x + nx * (w2 + BR), oz = r.z + nz * (w2 + BR), kx = ix + nx * MOEB_TW_KANTE, kz = iz + nz * MOEB_TW_KANTE; const hb = bahnBesetzt(mx, mz, 2.6) ? .015 : HB; return { ix, iz, ox, oz, kx, kz, nx, nz, hb, hi: H(ix, iz), ho: H(ox, oz), hk: H(kx, kz) }; });   // über ein Gleis abgesenkt auf die Höhe der Fahrbahn
-      for (let k = 0; k < n; k++) { const a = E[k], e = E[k + 1]; if (!a || !e || Math.hypot(e.ix - a.ix, e.iz - a.iz) > 6) continue; const ya = a.hi + .17 + a.hb, ye = e.hi + .17 + e.hb, yo = a.ho + .17 + a.hb, yp = e.ho + .17 + e.hb, yk = a.hk + .17 + a.hb, yl = e.hk + .17 + e.hb;
-        quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.kx, yl, e.kz], [a.kx, yk, a.kz], MOEB_TW_RAND, 0, 1, 0);                                                      // Randstein oben (15 cm)
-        quad([a.kx, yk, a.kz], [e.kx, yl, e.kz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche (Asphalt)
-        moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz]);
-        quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
-        quad([a.ox, yo, a.oz], [e.ox, yp, e.oz], [e.ox, e.ho - .1, e.oz], [a.ox, a.ho - .1, a.oz], MOEB_TW_RAND, a.nx, 0, a.nz); } } }                       // Aussenkante
+/* Trottoirs: Die Stücke der Karte (auch der Nachbarfelder) werden je Strasse und Seite zu durchgehenden Abschnitten verbunden und wie die Fahrbahn in Kurven dichter unterteilt.
+   Aussen läuft der Boden auf 0,9 m sanft auf die Höhe des Trottoirs hinauf (Farbe des Bodens aus dem Luftbild), an Kreuzungen und Enden ist der Randstein abgesenkt. Genähert. */
+function moebTwLage(t) { if (t.lage !== undefined && t.lv === roadSets.size) return t.lage; t.lv = roadSets.size; const [ax, az, bx, bz] = t, r = nearRoad((ax + bx) / 2, (az + bz) / 2, 6, 6, true); if (!r || r.d > 4 || r.rd.dorf) return t.lage = null;   // Fahrbahn des Stücks (Mitte)
+  const L = Math.hypot(bx - ax, bz - az), sg = r.tx * (bx - ax) + r.tz * (bz - az) >= 0 ? 1 : -1; const s = (x, z) => { let b = null, bd = 9; const P = r.rd.pts; for (let i = 0; i < r.rd.n - 1; i++) { const dx = P[i * 2 + 2] - P[i * 2], dz = P[i * 2 + 3] - P[i * 2 + 1], l2 = dx * dx + dz * dz || 1, u = clamp(((x - P[i * 2]) * dx + (z - P[i * 2 + 1]) * dz) / l2, 0, 1), d = Math.hypot(x - P[i * 2] - dx * u, z - P[i * 2 + 1] - dz * u); if (d < bd) { bd = d; b = r.rd.cum[i] + u * Math.sqrt(l2); } } return b ?? clamp(r.s + (x - r.x) * r.tx + (z - r.z) * r.tz, 0, r.rd.len); };
+  const s0 = s(ax, az), s1 = s(bx, bz); if (L < .5 || Math.abs(s1 - s0) < .3) return t.lage = null; return t.lage = { rd: r.rd, a: Math.min(s0, s1), b: Math.max(s0, s1), bits: sg > 0 ? t[4] : (t[4] & 1) << 1 | (t[4] & 2) >> 1 }; }
+const moebTwRandMat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+function moebTrottoir(c, ms) { const P = [], C = [], UV = [], BP = [], BC = [], BR = 1.8, HB = .12, BO = 1.1, RD = new Map();
+  const quad = (A, B, Cc, D, col, nx, ny, nz, cb) => { const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = Cc[0] - A[0], vy = Cc[1] - A[1], vz = Cc[2] - A[2];
+    const ok = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz > 0, F = new Map([[A, col], [B, cb || col], [Cc, cb || col], [D, col]]);
+    for (const p of ok ? [A, B, Cc, A, Cc, D] : [A, Cc, B, A, D, Cc]) { const q = F.get(p); P.push(p[0] - c.x0, p[1], p[2] - c.z0); C.push(q.r, q.g, q.b); UV.push(p[0] / 4, (p[2] + p[1]) / 4); } };
+  const cx = Math.floor((c.x0 + 1) / MOEB_F), cz = Math.floor((c.z0 + 1) / MOEB_F); for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (const t of MOEB.TW.get(MOEB_FK(a, b)) || []) { const l = moebTwLage(t); if (!l) continue; let q = RD.get(l.rd); if (!q) RD.set(l.rd, q = [[], []]); for (const k of [0, 1]) if (l.bits & (1 << k)) q[k].push([l.a, l.b]); }
+  const boden = (x, z) => { const f = wiFarbe(x, z, null); if (!f) return MOEB_TW_OBEN; const q = wiBoden(f[0], f[1], f[2], wiDichte(x, z), f[4]), k = .8; return { r: q[0] * k, g: q[1] * k, b: q[2] * k }; }, t = {};
+  const ort = (ix, iz, nx, nz, br, bo, rd, rd2) => { const mx = ix + nx * br / 2, mz = iz + nz * br / 2, o = nearRoad(mx, mz, 6, 8, true); if (o && o.rd !== rd && o.rd !== rd2 && o.d < o.rd.w / 2 + .2) return null;   // auf einer anderen Fahrbahn: Lücke
+    const ox = ix + nx * br, oz = iz + nz * br, kx = ix + nx * MOEB_TW_KANTE, kz = iz + nz * MOEB_TW_KANTE, bx = ox + nx * bo, bz = oz + nz * bo; return { ix, iz, ox, oz, kx, kz, bx, bz, nx, nz, mx, mz, hb: bahnBesetzt(mx, mz, 2.6) ? .015 : HB, hi: H(ix, iz), ho: H(ox, oz), hk: H(kx, kz), hd: H(bx, bz) }; }, EK = new Map();
+  const stueck = (a, e, links) => { const ux = (a.mx + e.mx) / 2, uz = (a.mz + e.mz) / 2; if (Math.floor(ux / MOEB_F) !== cx || Math.floor(uz / MOEB_F) !== cz) return; const ya = a.hi + .17 + a.hb, ye = e.hi + .17 + e.hb, yo = a.ho + .17 + a.hb, yp = e.ho + .17 + e.hb, yk = a.hk + .17 + a.hb, yl = e.hk + .17 + e.hb;
+    quad([a.ix, ya, a.iz], [e.ix, ye, e.iz], [e.kx, yl, e.kz], [a.kx, yk, a.kz], MOEB_TW_RAND, 0, 1, 0);                                                      // Randstein oben (15 cm)
+    quad([a.kx, yk, a.kz], [e.kx, yl, e.kz], [e.ox, yp, e.oz], [a.ox, yo, a.oz], MOEB_TW_OBEN, 0, 1, 0);                                                      // Oberfläche (Asphalt)
+    moebTgEintragen(c, [a.ix, a.iz, e.ix, e.iz, e.ox, e.oz, a.ox, a.oz], .17 + (a.hb + e.hb) / 2);
+    quad([a.ix, a.hi + .16, a.iz], [e.ix, e.hi + .16, e.iz], [e.ix, ye, e.iz], [a.ix, ya, a.iz], MOEB_TW_RAND, -a.nx, 0, -a.nz);                            // Randstein zur Fahrbahn
+    a.f = a.f || boden(a.bx, a.bz); e.f = e.f || boden(e.bx, e.bz); for (const [p, y, f, al] of links ? [[a, 0, a.f, 1], [e, 0, e.f, 1], [e, 1, e.f, 0], [a, 0, a.f, 1], [e, 1, e.f, 0], [a, 1, a.f, 0]] : [[a, 0, a.f, 1], [e, 1, e.f, 0], [e, 0, e.f, 1], [a, 0, a.f, 1], [a, 1, a.f, 0], [e, 1, e.f, 0]]) { BP.push((y ? p.bx : p.ox) - c.x0, y ? p.hd + .03 : p.ho + .16 + p.hb, (y ? p.bz : p.oz) - c.z0); BC.push(f.r, f.g, f.b, al); } };   // Boden aussen: läuft durchsichtig in das Gelände aus
+  for (const [rd, SE] of RD) { const w2 = rd.w / 2, weiter = [rd.k0, rd.k1].map(k => { const l = rd.set.nodes.get(k), F = l ? l.filter(o => o.rd.cls <= 5) : []; return F.length === 2; }), alle = bogenStellen(rd, rd.sp ? rd.spN : Math.max(1, Math.ceil(rd.len / (coarse ? 4 : 3))));
+    for (const k of [0, 1]) { if (!SE[k].length) continue; const sd = k ? -1 : 1, V = SE[k].sort((a, b) => a[0] - b[0]), M = []; for (const v of V) { const m = M[M.length - 1]; if (m && v[0] - m[1] < 3) m[1] = Math.max(m[1], v[1]); else M.push([v[0], v[1]]); }
+      for (const m of M) { let k0 = rd.ek && rd.ek[0][k], k1 = rd.ek && rd.ek[1][k]; if (k0 && m[1] < k0.s + .3 || k1 && m[0] > rd.len - k1.s - .3) continue;      // liegt ganz in der Ecke
+        if (k0 && m[0] < k0.s + 2.5) m[0] = k0.s; else { k0 = null; if (m[0] < 2.5) m[0] = 0; } if (k1 && m[1] > rd.len - k1.s - 2.5) m[1] = rd.len - k1.s; else { k1 = null; if (m[1] > rd.len - 2.5) m[1] = rd.len; }
+        for (const q of [k0, k1]) if (q && q.e) EK.set(q.e, (EK.get(q.e) || 0) | (q.e.A.rd === rd && q.e.A.end === (q === k1 ? 1 : 0) ? 1 : 2)); if (m[1] - m[0] < .3) continue; const Q = [m[0]]; for (const s of alle) { while (s - Q[Q.length - 1] > 4.2) Q.push(Math.min(s, Q[Q.length - 1] + 3)); if (s > Q[Q.length - 1] + .4 && s < m[1] - .4) Q.push(s); if (s >= m[1]) break; } while (m[1] - Q[Q.length - 1] > 4.2) Q.push(Q[Q.length - 1] + 3); Q.push(m[1]);
+        const E = Q.map(s => { if (rd.bogig && s > .8 && s < rd.len - .8) bogenPos(rd, s, t); else roadPos(rd, clamp(s, .01, rd.len - .01), t); const nx = -t.tz * sd, nz = t.tx * sd, mx = t.x + nx * (w2 + BR / 2), mz = t.z + nz * (w2 + BR / 2); if (Math.abs(mx - c.x0 - MOEB_F / 2) > MOEB_F / 2 + 12 || Math.abs(mz - c.z0 - MOEB_F / 2) > MOEB_F / 2 + 12) return 0;   // weit ausserhalb des Felds: zeichnet das Nachbarfeld
+          return ort(t.x + nx * w2, t.z + nz * w2, nx, nz, BR, BO, rd); });
+        for (let q = 0; q < E.length; q++) { const e = E[q]; if (!e) continue; if (E[q - 1] === null || E[q + 1] === null || q === 0 && !k0 && !(m[0] === 0 && weiter[0]) || q === E.length - 1 && !k1 && !(m[1] === rd.len && weiter[1])) e.hb = .015; }   // Ende oder Querung: abgesenkt
+        for (let q = 0; q + 1 < E.length; q++) if (E[q] && E[q + 1]) stueck(E[q], E[q + 1], k === 1); } } }
+  for (const [e, q] of EK) { const N = clamp(Math.ceil(Math.abs(e.da) * e.r / (coarse ? 2 : 1.1)), 2, 8), br = Math.min(BR, e.r - .2), bo = Math.min(BO, e.r - br - .05), L = [];      // Trottoir um die Ecke (src/ecken.js)
+    for (let i = 0; i <= N; i++) { const [x, z, nx, nz] = ekBogen(e, i / N, e.r), p = ort(x, z, nx, nz, br, bo, e.A.rd, e.B.rd); if (p && (i === 0 && !(q & 1) || i === N && !(q & 2))) p.hb = .015; L.push(p); }
+    for (let i = 0; i <= N; i++) if (L[i] && (L[i - 1] === null || L[i + 1] === null)) L[i].hb = .015; for (let i = 0; i < N; i++) if (L[i] && L[i + 1]) stueck(L[i], L[i + 1], e.da > 0); }
   if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m); }
+  const m = new THREE.Mesh(g, zRoadMat[0]); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; scene.add(m); ms.push(m);
+  if (!BP.length) return; const b = new THREE.BufferGeometry(), N = new Float32Array(BP.length); for (let i = 1; i < N.length; i += 3) N[i] = 1; b.setAttribute('position', new THREE.Float32BufferAttribute(BP, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(BC, 4)); b.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  const q = new THREE.Mesh(b, moebTwRandMat); q.position.set(c.x0, 0, c.z0); q.receiveShadow = true; scene.add(q); ms.push(q); }
 // Markierungen zu den Signalen «Stop» (durchgezogene Haltelinie 0,5 m, davor «STOP» auf der Fahrbahn) und «Kein Vortritt» (Wartelinie aus 0,5-m-Strichen, 0,3 m breit)
 // am Signalknoten quer über den eigenen Fahrstreifen (Einbahn: ganze Breite). Masse genähert
 const moebWeissMat = new THREE.MeshLambertMaterial({ color: 0xf0f0ec, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
@@ -6752,6 +6782,7 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z) || fzgIn(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
     if (waterLevel(x, z) > -1e8 || fpBelag(x, z)) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (nr && eckeBei(x, z, (ort || dichte > 12) && nr.rd.cls <= 4 ? 2 : .4)) continue;                       // ausgerundete Kreuzungsecke (src/ecken.js)
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue; const gx = (H(x + .6, z) - y) / .6, gz = (H(x, z + .6) - y) / .6, steil = Math.hypot(gx, gz);
     if (steil > 1.1 && r() < (steil - 1.1) / .6) continue;                                      // ab 48° immer spärlicher, ab 60° Fels
@@ -7402,6 +7433,54 @@ function updKreisel(px, pz) { const now = performance.now(); if (now - KR.t < 35
   let neu = 0; for (const R of regions.values()) { if (R.state !== 'ready' || !R.kr) continue; for (const K of R.kr) { if (KR.B.has(K) || Math.hypot(K.x - px, K.z - pz) > KR.S) continue; const im = imgAt(K.x, K.z); if (!im && Math.hypot(K.x - px, K.z - pz) > 60) continue; K.R = R; KR.B.set(K, krBau(K)); if (++neu > 2) return; } } }
 // Kreisel in der Nähe? (Signal «Kreisverkehrsplatz» unter «Kein Vortritt», src/moebel.js)
 function krNahe(x, z, d) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); if (!R || !R.kr) return null; for (const K of R.kr) if (Math.abs(Math.hypot(K.x - x, K.z - z) - K.r) < d) return K; return null; }
+/* ============================================================ Runde Ecken an Einmündungen
+   Wo sich zwei Fahrbahnen (Klassen 1 bis 5, keine Brücken) an einem Knoten mit mindestens drei Armen treffen, ist die Fahrbahnecke mit einem Kreisbogen ausgerundet:
+   zwischen beiden Rändern liegt ein Belagszwickel bis zum Bogen, das Trottoir (src/moebel.js) und das Trottoirband der Städte laufen aussen mit. Der Halbmesser richtet sich nach
+   der kleineren Strasse und dem Winkel (genähert, die Karte kennt nur Achsen). Dorfstrassen von Beromünster haben eigene Ecken (src/strassen.js).
+   Ecke: K Schnittpunkt der Ränder, C Bogenmitte, r Halbmesser, A/B Arme { rd, end, s: Abstand des Bogenanfangs vom Knoten }, a0 Anfangswinkel, da Winkelweg von A nach B. */
+const EK_R = [0, 8, 7, 6, 4.5, 2.5], EK_RAND = .3, _ekT = {};
+// Punkt am Arm: s Meter vom Knoten weg, q Meter quer (+: Seite (−dz, dx)), Richtung vom Knoten weg
+function ekPos(a, s, q, o) { const rd = a.rd; if (!rd.sp) bogenStellen(rd, Math.max(1, Math.ceil(rd.len / (rd.dorf ? 2.5 : 8)))); const u = a.end ? rd.len - s : s, g = a.end ? -1 : 1; if (rd.bogig && u > .8 && u < rd.len - .8) bogenPos(rd, u, _ekT); else roadPos(rd, clamp(u, .01, rd.len - .01), _ekT);
+  o.dx = _ekT.tx * g; o.dz = _ekT.tz * g; o.x = _ekT.x - o.dz * q; o.z = _ekT.z + o.dx * q; return o; }
+function ekRechnen(S, A, B) { const wa = A.rd.w / 2, wb = B.rd.w / 2, pa = {}, pb = {}, mx = a => { const l = S.nodes.get(a.end ? a.rd.k0 : a.rd.k1); return l && l.length > 2 ? a.rd.len * .5 - .1 : a.rd.len - .3; }, ma = mx(A), mb = mx(B);
+  let sa = Math.min(6, ma), sb = Math.min(6, mb), e = null; const r0 = A.rd.kr || B.rd.kr ? Math.max(6, EK_R[Math.max(A.rd.cls, B.rd.cls)]) : EK_R[Math.max(A.rd.cls, B.rd.cls)];
+  for (let i = 0; i < 4; i++) { ekPos(A, sa, wa, pa); ekPos(B, sb, -wb, pb); const X = pa.dx * pb.dz - pa.dz * pb.dx; let f = Math.atan2(X, pa.dx * pb.dx + pa.dz * pb.dz); if (f < 0) f += TAU; if (f < .45 || f > 2.75) return null;
+    const ex = pb.x - pa.x, ez = pb.z - pa.z, u = (ex * pb.dz - ez * pb.dx) / X, v = (ex * pa.dz - ez * pa.dx) / X, ka = sa + u, kb = sb + v; if (ka < -2 || kb < -2 || ka > ma - .8 || kb > mb - .8) return null;
+    const th = Math.tan(f / 2), T = Math.min(r0 * clamp(f / 1.5708, .35, 1.4) / th, ma - ka, mb - kb), r = T * th; if (r < 1) return null; sa = ka + T; sb = kb + T; e = { ka, kb, r, f, K: [pa.x + pa.dx * u, pa.z + pa.dz * u] }; }
+  ekPos(A, sa, wa, pa); ekPos(B, sb, -wb, pb); const r = e.r, x = pa.x - pa.dz * r, z = pa.z + pa.dx * r; e.v = [pb.x + pb.dz * r - x, pb.z - pb.dx * r - z]; if (Math.hypot(...e.v) > 1) return null;   // Arme zu krumm für einen gemeinsamen Bogen
+  e.M = [x, z]; e.C = [x + e.v[0] / 2, z + e.v[1] / 2]; e.A = { rd: A.rd, end: A.end, s: sa }; e.B = { rd: B.rd, end: B.end, s: sb }; e.Ta = [pa.x, pa.z]; e.Tb = [pb.x, pb.z]; e.a0 = Math.atan2(-pa.dx, pa.dz); e.da = angDiff(e.a0, Math.atan2(pb.dx, -pb.dz));
+  if (Math.abs(Math.abs(e.da) - (Math.PI - e.f)) > .35) return null; return e; }
+// Punkt auf dem Bogen (u 0..1 von A nach B) mit dem Halbmesser h, [x, z, nx, nz]: n zeigt zur Bogenmitte (vom Belag weg). Bei krummen Armen wandert die Mitte, damit beide Enden genau anschliessen
+function ekBogen(e, u, h) { const w = e.a0 + e.da * u, c = Math.cos(w), s = Math.sin(w); return [e.M[0] + e.v[0] * u + c * h, e.M[1] + e.v[1] * u + s * h, -c, -s]; }
+// Ecken eines Strassennetzes, vor den Bändern: S.el Liste, S.eg Raster (40 m), rd.ek[Ende][Seite] = { e, s } (Seite 0: +(−tz, tx), s: Bogenanfang ab diesem Ende);
+// e = null: Rand läuft am Knoten gerade durch (keine Strasse auf dieser Seite)
+function* eckenSuchen(S) { let tB = performance.now(); const d = {}; S.eg = new Map(); S.el = [];
+  for (const l of S.nodes.values()) { if (l.length < 3) continue; const L = l.filter(a => a.rd.cls >= 1 && a.rd.cls <= 5 && !(a.rd.fl & 1) && a.rd.len > 1.5); if (L.length < 2 || L.length + l.filter(a => a.rd.cls === 0).length < 3) continue;
+    if (performance.now() - tB > (busy || !started ? 150 : 20)) { yield; tB = performance.now(); }
+    const W = L.map(a => { ekPos(a, Math.min(6, a.rd.len * .6), 0, d); return { rd: a.rd, end: a.end, w: Math.atan2(d.dz, d.dx) }; }).sort((a, b) => a.w - b.w);
+    for (let i = 0; i < W.length; i++) { const A = W[i], B = W[(i + 1) % W.length]; if (A.rd === B.rd || A.rd.dorf || B.rd.dorf) continue; let f = B.w - A.w; if (f <= 0) f += TAU; const g = f > 2.75 && f < 3.7, e = g ? null : ekRechnen(S, A, B); if (!e && !g) continue;
+      for (const [a, sd] of [[A, 1], [B, -1]]) { const E = a.rd.ek || (a.rd.ek = [[null, null], [null, null]]); E[a.end][(sd > 0) === !a.end ? 0 : 1] = { e, s: e ? (sd > 0 ? e.A : e.B).s : 0 }; } if (!e) continue; S.el.push(e);
+      const X = [e.K[0], e.Ta[0], e.Tb[0], e.C[0]], Z = [e.K[1], e.Ta[1], e.Tb[1], e.C[1]]; for (let gx = Math.floor(Math.min(...X) / 40); gx <= Math.floor(Math.max(...X) / 40); gx++) for (let gz = Math.floor(Math.min(...Z) / 40); gz <= Math.floor(Math.max(...Z) / 40); gz++) { const q = GK(gx, gz); let m = S.eg.get(q); if (!m) S.eg.set(q, m = []); m.push(e); } } } }
+function* eckenBau(S, layer, ox, oz, eigen, urbanAt) { let tB = performance.now(); for (const e of S.el) { if (performance.now() - tB > (busy || !started ? 150 : 20)) { yield; tB = performance.now(); } ekZeichnen(e, layer(Math.floor(e.K[0] / 1000) + ',' + Math.floor(e.K[1] / 1000)), ox, oz, eigen, urbanAt); } S.ecken = S.el.length; S.el = null; }
+// Querschnitte einer Fahrbahn, dazu einer je Bogenanfang: Wassersteine und Randstein beginnen genau dort
+function ekStellen(rd, SP) { if (!rd.ek) return SP; const Z = []; for (const end of [0, 1]) for (const q of rd.ek[end]) if (q && q.e) { const s = end ? rd.len - q.s : q.s; if (s > .5 && s < rd.len - .5) Z.push(s); } if (!Z.length) return SP;
+  return SP.filter((s, i) => i === 0 || i === SP.length - 1 || !Z.some(z => Math.abs(z - s) < .4)).concat(Z).sort((a, b) => a - b); }
+// Abstand zur Kreuzung am Rand k (0/1) bei s: im Bogenbereich 0, am Bogenanfang der Wert, ab dem src/asphalt.js den Rand zeichnet, danach frei; ohne Ecke der Abstand zum Knoten wie bisher
+function ekRest(rd, k, s, kreuz) { let r = 99; for (const end of [0, 1]) { const q = rd.ek && rd.ek[end][k], d = end ? rd.len - s : s; r = Math.min(r, q ? !q.e || d > q.s + .02 ? 99 : d < q.s - .02 ? 0 : rd.w * .525 + 1.7 : kreuz[end] ? d : 99); } return r; }
+function ekZeichnen(e, Lc, ox, oz, eigen, urbanAt) { const { A, B, C, K, r } = e, a = A.rd, b = B.rd, cls = Math.min(a.cls, b.cls), ort = urbanAt && urbanAt(K[0], K[1]) ? 1 : 0, saat = ((K[0] * 7.13 + K[1] * 3.77) % 1 + 1) % 1, N = 2 * clamp(Math.ceil(Math.abs(e.da) * r / (coarse ? 5 : 2.2)), 1, coarse ? 3 : 5), t = {};
+  const band = (o, Q, lift, code, col) => { const b0 = o.pos.length / 3, fb = o.fb || (o.fb = []), fe = o.fe || (o.fe = []); while (fb.length < b0 * 3) { fb.push(0); fe.push(0); }
+    for (const [x, z, q, s, c] of Q) { if (eigen && (x < ox || x > ox + REG || z < oz || z > oz + REG)) o.rand.push(o.pos.length / 3, x, z, lift); o.pos.push(x - ox, H(x, z) + lift, z - oz); o.nor.push(0, 1, 0); o.col.push(c[0], c[1], c[2]); o.uv.push(x / 4, z / 4); fb.push(q, -1000 - s, 6); fe.push(12, code, saat); }
+    for (let i = 0; i + 3 < Q.length; i += 2) for (const [p, q, w] of [[i, i + 1, i + 2], [i + 2, i + 1, i + 3]]) { const u = (Q[q][1] - Q[p][1]) * (Q[w][0] - Q[p][0]) - (Q[q][0] - Q[p][0]) * (Q[w][1] - Q[p][1]); if (u > 0) o.idx.push(b0 + p, b0 + q, b0 + w); else o.idx.push(b0 + p, b0 + w, b0 + q); } };
+  const Q = [], R = [], bl = Math.hypot(C[0] - K[0], C[1] - K[1]) || 1, bi = EK_RAND / Math.sin(e.f / 2) / bl, Ki = [K[0] - (C[0] - K[0]) * bi, K[1] - (C[1] - K[1]) * bi], ri = Math.max(.2, r - 1.8), tr = q => q.cls >= 1 && q.cls <= 4 && !q.dorf && urbanAt && urbanAt(q.pts[0], q.pts[1]);
+  for (let i = 0; i <= N; i++) { const [x, z] = ekBogen(e, i / N, r), [jx, jz] = ekBogen(e, i / N, ri), s = Math.abs(e.da) * r * i / N, h = N / 2; let ix, iz;
+    if (i === h) [ix, iz] = Ki; else if (i < h) { ekPos(A, A.s + (e.ka - A.s) * i / h, a.w / 2 - EK_RAND, t); ix = t.x; iz = t.z; } else { ekPos(B, B.s + (e.kb - B.s) * (N - i) / h, EK_RAND - b.w / 2, t); ix = t.x; iz = t.z; }
+    const c = RC[i <= h ? a.cls : b.cls]; Q.push([x, z, 6, s, c], [ix, iz, Math.max(0, 6 - Math.hypot(x - ix, z - iz)), s, c]); R.push([x, z, 4.2, s, SWC], [jx, jz, 2.4 + r - ri + 1.8, s, SWC]); }
+  band(Lc[1], Q, .178 - cls * .004, cls * 2 + ort, RC); if (tr(a) || tr(b)) band(Lc[0], R, .094, 100, SWC); }
+// Ecke, in deren Belagszwickel (um m Meter Richtung Haus verbreitert) der Punkt liegt, sonst null
+function eckeBei(x, z, m) { const g = GK(Math.floor(x / 40), Math.floor(z / 40)); for (const S of roadSets) { const l = S.eg && S.eg.get(g); if (!l) continue;
+    for (const e of l) { if (Math.hypot(x - e.C[0], z - e.C[1]) > e.r - m && moebImViereck([e.K[0], e.K[1], e.Ta[0], e.Ta[1], e.C[0], e.C[1], e.Tb[0], e.Tb[1]], x, z)) return e; } } return null; }
+// Pfosten in einem Zwickel: auf das Trottoir hinter den Bogen gerückt (m Meter vom Randstein)
+function eckeRaus(x, z, m) { const e = eckeBei(x, z, m); if (!e) return null; const dx = x - e.C[0], dz = z - e.C[1], l = Math.hypot(dx, dz) || 1, f = Math.max(.2, e.r - m) / l; return [e.C[0] + dx * f, e.C[1] + dz * f]; }
 /* ============================================================ Nahe Bäume als Körper: Im Umkreis von 70 m (Handy 32 m) steht statt der drei gekreuzten Baumbilder (treeCrown in c_zone.js) eine
    Krone aus vielen kleinen Zweigflächen. Laubbaum: Laubballen rund um die Äste, aussen hell, innen dunkel. Nadelbaum: Astquirle, jeder Ast ein dachförmiger, hängender Zweig.
    Lage, Höhe, Kronenbreite und Farbe sind dieselben wie beim fernen Baum (trLage: gemessen aus swissSURFACE3D, Farbe aus dem Luftbild). Form der Krone, Zweige und Blätter sind genähert.
@@ -7868,7 +7947,7 @@ function snZelle(cx, cz, L) { const x0 = cx * SN.F, z0 = cz * SN.F, R = snRegion
     for (let i = 0; i < A.length; i++) { let g = A[(i + 1) % A.length].a - A[i].a; if (g <= 0) g += TAU; if (g < .9) continue; const s = Math.abs(g - Math.PI / 2) + ((hs * 7 + i * .37) % 1) * .25; if (s < bs) { bs = s; bi = i; } }
     if (bi < 0) continue; const P = A[bi], N = A[(bi + 1) % A.length]; let g = N.a - P.a; if (g <= 0) g += TAU;
     const b = P.a + g / 2, d = Math.min(16, (Math.max(P.w, N.w) / 2 + 1.1) / Math.sin(Math.min(g, Math.PI) / 2)); let x = 0, z = 0, ok = false;
-    for (const f of [1, 1.35, .8]) { x = o.x + Math.sin(b) * d * f; z = o.z + Math.cos(b) * d * f; const r = nearRoad(x, z, 6, 12, true); if (r && r.d < r.rd.w / 2 + .5) continue;
+    for (const f of [1, 1.35, .8]) { x = o.x + Math.sin(b) * d * f; z = o.z + Math.cos(b) * d * f; const q = eckeRaus(x, z, .45); if (q) [x, z] = q; const r = nearRoad(x, z, 6, 12, true); if (r && r.d < r.rd.w / 2 + .5) continue;
       const RR = snRegion(x, z); if (RR && objImHaus(RR, x, z, .3)) continue; ok = true; break; }
     if (!ok) continue;
     const nm = []; for (const q of [P, N, ...A.slice().sort((p, q) => p.c - q.c)]) if (q.n && !nm.some(e => e[0] === q.n)) nm.push([q.n, q.a]);

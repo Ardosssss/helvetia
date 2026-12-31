@@ -1469,19 +1469,23 @@ const zRoadMat = [-1, -2, -3].map(f => new THREE.MeshLambertMaterial({ vertexCol
 nightMats.push(...zRoadMat);   // nachts warmer Schimmer der Strassenbeleuchtung
 const zWaterMat = Object.assign(lakeMaterial(), { polygonOffset: true, polygonOffsetFactor: -.5, polygonOffsetUnits: -2 });
 const zPropMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-const treeTint = [1, .9, .8, 1.1].map(v => new THREE.Color(v, v, v));
+const treeTint = [[1, 1, 1], [.95, .92, .8], [.76, .82, .78], [1.14, 1.1, .92]].map(v => new THREE.Color(...v));   // Helligkeit und Farbton je Baum (genähert)
 const obstTint = [new THREE.Color(1.12, 1.18, .95), new THREE.Color(1.05, 1.12, .9)];   // Obstbäume: helleres, gelblicheres Laub
 // Nadelbäume: das Bild ist fast neutral grau (49/49/47); eingefärbt nach dem Nadelwald im Luftbild (dunkle grüne Bildpunkte: Grindelwald f_-3_3 sRGB 40/45/34,
 // g_-2_-102 31/33/25: Blau deutlich unter Rot). Mit der alten Tönung (Blau/Grün 0,76) war die Krone im Spiel blaugrau (52/60/59, Blau/Grün 0,98, das Himmelslicht hebt Blau):
 // Blau/Grün jetzt 0,435, Rot/Grün 0,757 (linear gerechnet auf Blau/Grün 0,76 und Rot/Grün 0,89 in sRGB wie im Luftbild); Grün und Helligkeitsstufen wie bisher
 const firTint = [[.95, 1.25, .54], [.89, 1.17, .51], [.98, 1.3, .57], [.85, 1.12, .49]].map(v => new THREE.Color(...v)), _firC = new THREE.Color();
-// Baumatlas: oben (2/3) das Baumbild (media/baeume.webp, Laub- und Nadelbaum von der Seite), unten links (1/4 × 1/3) die Krone des Laubbaums von oben,
-// erzeugt aus dem Laubwerk des Seitenbilds (oberer Kronenteil, Lücken bleiben Lücken), lückiger Rand, zur Mitte heller (gewölbte Krone, genähert)
-const treeAtlas = canvasTex(128, 96, g => {
-  for (const x of [32, 96]) { g.fillStyle = '#594b36'; g.fillRect(x - 2, 23, 4, 40); }
-  g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(16, 80, 15, 15, 0, 0, TAU); g.fill();
-  g.fillStyle = '#365942'; g.beginPath(); g.moveTo(96, 1); g.lineTo(119, 52); g.lineTo(73, 52); g.fill();
-});
+// Baumatlas, 4 Spalten × 3 Zeilen: oben zwei Zeilen Seitenbilder, links Laubbäume, rechts Nadelbäume, je zwei Formen (Spalten) in breiter (untere) und schlanker Ausführung (obere Zeile);
+// ganz unten links die Laubkrone von oben, zweimal. Der Shader (BVAR) wählt je Baum Form, Ausführung und Spiegelung. Bis src/baeume.js die Bilder aus den nahen Bäumen zeichnet: einfache Umrisse
+const treeAtlas = canvasTex(128, 96, g => { const zelle = (x, y, f) => { g.save(); g.translate(x, y); g.scale(.5, .5); f(); g.restore(); };
+  for (const x of [0, 32]) { for (const y of [0, 32]) { zelle(x, y, () => { g.fillStyle = '#594b36'; g.fillRect(30, 23, 4, 40); g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(32, 25, 27, 24, 0, 0, TAU); g.fill(); });
+      zelle(64 + x, y, () => { g.fillStyle = '#594b36'; g.fillRect(30, 23, 4, 40); g.fillStyle = '#365942'; g.beginPath(); g.moveTo(32, 1); g.lineTo(55, 52); g.lineTo(9, 52); g.fill(); }); }
+    g.fillStyle = '#466a43'; g.beginPath(); g.ellipse(x + 16, 80, 15, 15, 0, 0, TAU); g.fill(); } });
+const BVAR = `
+  #ifdef USE_INSTANCING
+  { float bh = fract(dot(floor(instanceMatrix[3].xz * 4.0 + .5), vec2(.6180340, .7548777))), bs = length(instanceMatrix[1].xyz) / max(length(instanceMatrix[0].xyz), .001), bu = uv.x < .4999 ? 0.0 : .5, bx = bh < .5 ? 0.0 : .25;
+    if (uv.y > .3332) vMapUv = vec2((fract(bh * 37.0) < .5 ? uv.x : 2.0 * bu + .25 - uv.x) + bx, uv.y + (bs > (bu > .1 ? 2.15 : 1.42) ? .333333 : 0.0)); else vMapUv = vec2(uv.x + bx, uv.y); }
+  #endif`;
 const treeMat = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .35 });
 // Nahe Laubbäume (Stufe 2, mit Stamm und Ästen als Körper): im Seitenbild gemalten Stamm und Äste weglassen. Braun (Rot über Grün und über 1,23 × Blau, linear)
 // sind dort 14 270 Bildpunkte, fast nur in der unteren Hälfte; Laub ist grün (77 902, Grün ≥ Rot). Den Schatten wirft weiter die ganze Bildfläche
@@ -1489,39 +1493,40 @@ const treeMatNah = new THREE.MeshLambertMaterial({ map: treeAtlas, alphaTest: .3
 // Laubfarbe: das Laub im Baumbild (Median sRGB 65/86/31, Sättigung 0,64) ist viel gelbgrüner als Laubwald im Luftbild (g_-2_-102: 66/79/60, Sättigung 0,24).
 // Linear 57 % zur Helligkeit hin entsättigt und mal 0,90 trifft das Luftbild in allen drei Kanälen (Rot 0,85 statt 0,77, Grün 1,08 statt 1,10, Blau 0,64 der Helligkeit):
 // nahe Bäume passen so zum Wald, der in der Ferne aus dem Luftbild gezeichnet wird. Das Luftbild ist aus grosser Höhe durch Dunst aufgenommen: bis 30 m nur 30 %, ab 200 m
-// die vollen 57 %. Nur Laub (grüne Bildpunkte des Laubbaums, Kronendeckel); gemalte Stämme und Nadelbäume wie bisher
+// 40 % (früher 57 %: mit den plastischeren Baumbildern wirkte der Laubwald grau). Nur Laub (grüne Bildpunkte des Laubbaums, Kronendeckel); gemalte Stämme und Nadelbäume wie bisher
 // eigener Programmschlüssel je Material: gleicher Quelltext von onBeforeCompile, sonst teilen beide ein Programm (und der nahe Baum verlöre das Weglassen des Stamms)
 // Nahbereich mit Bäumen als Körper (baeume.js): x, z der Kamera, Radius; vNahK Meter innerhalb des Radius (0 bis 2: Krone erscheint, 2 bis 4: Bild verschwindet, gestreut mit bnStreu, fest je Bildpunkt)
 const BNAH = { value: new THREE.Vector3(0, 0, 0) }, BNAH_V = 'uniform vec3 bnP; varying float vNahK;\n', BNAH_K = 'vNahK = 0.0;\n#ifdef USE_INSTANCING\nif (bnP.z > 0.0) vNahK = clamp(bnP.z - distance((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz, bnP.xy), 0.0, 9.0);\n#endif\n',
   BNAH_F = 'varying float vNahK;\nfloat bnStreu() { return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * .998 + .001; }\n';
 const treeTiefe = coarse ? null : new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: treeAtlas, alphaTest: .35 });   // Schatten der fernen Bäume; innen wirft ihn die Krone aus baeume.js
-if (treeTiefe) treeTiefe.onBeforeCompile = sh => { sh.uniforms.bnP = BNAH; sh.vertexShader = BNAH_V + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n' + BNAH_K + 'if (vNahK > 1.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);'); };
+if (treeTiefe) treeTiefe.onBeforeCompile = sh => { sh.uniforms.bnP = BNAH; sh.vertexShader = BNAH_V + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>' + BVAR).replace('#include <project_vertex>', '#include <project_vertex>\n' + BNAH_K + 'if (vNahK > 1.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);'); };
 // Bäume ausserhalb von R.tr (Ersatzwald nach Luftbild in b_world.js, alte Kartendaten unten): melden, damit baeume.js auch ihnen in der Nähe eine Krone gibt
 const BNAH_EX = []; function bnExtra(m, nadel) { if (treeTiefe) m.customDepthMaterial = treeTiefe; BNAH_EX.push({ m, t: nadel ? 1 : 0, r: null }); BKR.neu = true; return m; }
-for (const [m, ohneStamm] of [[treeMat, false], [treeMatNah, true]]) { m.customProgramCacheKey = () => ohneStamm ? 'baumNah2' : 'baum2'; m.onBeforeCompile = sh => { sh.uniforms.bnP = BNAH; sh.vertexShader = BNAH_V + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n' + BNAH_K + 'if (vNahK > 4.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);'); sh.fragmentShader = BNAH_F + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (bnStreu() * 2.0 < vNahK - 2.0) discard;\n#ifdef USE_MAP\n' +
+for (const [m, ohneStamm] of [[treeMat, false], [treeMatNah, true]]) { m.customProgramCacheKey = () => ohneStamm ? 'baumNah3' : 'baum3'; m.onBeforeCompile = sh => { sh.uniforms.bnP = BNAH; sh.vertexShader = BNAH_V + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>' + BVAR).replace('#include <project_vertex>', '#include <project_vertex>\n' + BNAH_K + 'if (vNahK > 4.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);'); sh.fragmentShader = BNAH_F + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (bnStreu() * 2.0 < vNahK - 2.0) discard;\n#ifdef USE_MAP\n' +
   (ohneStamm ? ' if (vMapUv.x < .5 && vMapUv.y > .3334 && sampledDiffuseColor.r > sampledDiffuseColor.g && sampledDiffuseColor.r > sampledDiffuseColor.b * 1.23) discard;\n' : '') +
-  ' if (vMapUv.x < .5 && sampledDiffuseColor.g >= sampledDiffuseColor.r) diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722))), diffuseColor.rgb, 1.0 - mix(.3, .57, smoothstep(30.0, 200.0, length(vViewPosition)))) * .9;\n#endif'); }; }
+  ' if (vMapUv.x < .5 && sampledDiffuseColor.g >= sampledDiffuseColor.r) diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722))), diffuseColor.rgb, 1.0 - mix(.26, .40, smoothstep(30.0, 200.0, length(vViewPosition)))) * .86;\n#endif'); }; }
 function baumAtlas(image) { const W = image.width, Hh = image.height, D = W / 4, c = document.createElement('canvas'); c.width = W; c.height = Hh * 1.5; const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(image, 0, 0); const src = g.getImageData(0, 0, W / 2, Hh).data, out = g.createImageData(D, D), o = out.data, sw = W / 2;
   for (let j = 0; j < D; j++) for (let i = 0; i < D; i++) { const dx = (i + .5) / D * 2 - 1, dy = (j + .5) / D * 2 - 1, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
     const R = .9 + .06 * Math.sin(a * 5 + 1.3) + .04 * Math.sin(a * 11 + .4); if (r > R) continue;
     const sx = clamp(Math.round(sw * (.5 + dx * .4)), 0, sw - 1), sy = clamp(Math.round(Hh * (.22 + dy * .17)), 0, Hh - 1), q = (sy * sw + sx) * 4, f = 1.08 - .38 * r * r, k = (j * D + i) * 4;
     o[k] = Math.min(255, src[q] * f); o[k + 1] = Math.min(255, src[q + 1] * f); o[k + 2] = Math.min(255, src[q + 2] * f); o[k + 3] = src[q + 3]; }
-  g.putImageData(out, 0, Hh); return c; }
+  g.putImageData(out, 0, Hh); const d = document.createElement('canvas'); d.width = W; d.height = Hh * 1.5; const e = d.getContext('2d');                       // auf die Aufteilung von treeAtlas verteilt: überall dasselbe Bild
+  for (const x of [0, 1]) { for (const y of [0, 1]) for (const t of [0, 1]) e.drawImage(c, t * W / 2, 0, W / 2, Hh, t * W / 2 + x * W / 4, y * Hh / 2, W / 4, Hh / 2); e.drawImage(c, 0, Hh, D, Hh / 2, x * D, Hh, D, Hh / 2); } return d; }
 loadImage('media/baeume.webp').then(image => {
   if (BKR.bild) return; treeMat.map = treeMatNah.map = imgTexture(baumAtlas(image)); if (treeTiefe) treeTiefe.map = treeMat.map;
   treeAtlas.dispose();
 }).catch(() => {});
 
-function treeCrown(pine, planes = 3) {   // planes: gekreuzte Flächen je Baum (nah 3, mittel/fern 2: weniger Überzeichnung im dichten Wald)
+function treeCrown(pine, planes = 3, tief = 0) {   // planes: gekreuzte Flächen je Baum (nah 3, mittel/fern 2: weniger Überzeichnung im dichten Wald); tief: Anteil des Bilds unten weggelassen (ferne Bäume: Krone bis zum Boden, den dünnen Stamm sieht man dort nicht)
   const pos = [], normal = [], uv = [], idx = [], height = pine ? 9.2 : 8.2;
-  const u = pine ? .5 : 0, v0 = 1 / 3;    // Atlas: Seitenbild in v 1/3 bis 1, Kronen von oben darunter
+  const u = pine ? .5 : 0, v0 = 1 / 3, vt = v0 + tief / 3;    // Atlas: Grundzelle (Form 0, breit), die übrigen wählt BVAR; Kronen von oben darunter
   for (let i = 0; i < planes; i++) {
     const angle = i * Math.PI / planes, dx = Math.cos(angle), dz = Math.sin(angle);
     const radius = height / 2, base = pos.length / 3;
     pos.push(-radius*dx,0,-radius*dz, radius*dx,0,radius*dz,
              radius*dx,height,radius*dz, -radius*dx,height,-radius*dz);
-    uv.push(u,v0, u+.5,v0, u+.5,1, u,1);
+    uv.push(u,vt, u+.25,vt, u+.25,v0*2, u,v0*2);
     // Nach oben und aussen gerichtete Normalen beleuchten die Krone als Volumen.
     normal.push(-.6*dx,.8,-.6*dz, .6*dx,.8,.6*dz, .6*dx,.8,.6*dz, -.6*dx,.8,-.6*dz);
     for (const j of [0,1,2, 0,2,3, 2,1,0, 3,2,0]) idx.push(base + j);
@@ -1530,7 +1535,7 @@ function treeCrown(pine, planes = 3) {   // planes: gekreuzte Flächen je Baum (
   if (!pine) { const r = height * .4, y = height * .72, b = pos.length / 3; pos.push(-r,y,-r, r,y,-r, r,y,r, -r,y,r); uv.push(0,0, .25,0, .25,v0, 0,v0); normal.push(0,1,0, 0,1,0, 0,1,0, 0,1,0); idx.push(b, b+2, b+1, b, b+3, b+2); }
   return geo({position: pos, normal, uv}, idx);
 }
-const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true), zLeafGeo2 = treeCrown(false, 2), zFirGeo2 = treeCrown(true, 2);
+const zLeafGeo = treeCrown(false), zFirGeo = treeCrown(true), zLeafGeo2 = treeCrown(false, 2, .2), zFirGeo2 = treeCrown(true, 2, .07);
 // Stämme naher Bäume als Körper mit Rinde: Im Baumbild (media/baeume.webp) ist der Stamm flach gemalt, aus der Nähe ein brauner Streifen. Laubbaum: im Bild
 // 0,27 m breit; ihn lässt treeMatNah weg (und das Bild aus baeume.js zeichnet genau diesen Stamm). Dicke genähert (Durchmesser am Fuss 0,46 m bei 6,9 m Kronenbreite).
 // Nadelbaum: nur der unterste halbe Meter sichtbar, Zylinder bis 1,2 m. Sechsseitig (12 Dreiecke), Wald hat tausende. Masse in Baumeinheiten (Bild 8,2 bzw. 9,2 m hoch), mit der Krone skaliert.
@@ -7605,29 +7610,29 @@ function bnTextur() {                                  // links Laubzweig, recht
       for (let j = 1; j < 4; j++) { const q = j / 4 + (r() - .5) * .1, x1 = X + Math.cos(a) * L * q, y1 = y + Math.sin(a) * L * q; for (const e of [-1, 1]) if (r() < .75) nadeln(x1, y1, a + e * (.6 + r() * .3), L * .34 * (1 - q * .55), .9 + r() * .25); } } }
     nadeln(X, h * .12, -Math.PI / 2, h * .1, 1.15); }, coarse ? 512 : 1024, coarse ? 256 : 512); }
 const bnGeo = (P, N, U, C, I) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g; };
-function bnLaub(seed, ballen, karten, gr) {           // Masse in Baumeinheiten wie treeCrown (8,2 hoch, Krone 6,9 breit)
-  const r = rng32(seed), P = [], N = [], U = [], C = [], I = [], M = new THREE.Vector3(0, 5.2, 0), v = new THREE.Vector3(), d = new THREE.Vector3(), n = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), z = new THREE.Vector3(), o = new THREE.Vector3(), rand = () => new THREE.Vector3(r() - .5, r() - .5, r() - .5);
-  for (let k = 0; k < ballen; k++) { const y = 1 - (k + .5) / ballen * 1.55, w = k * 2.39996 + r() * .7, q = Math.sqrt(Math.max(0, 1 - y * y)), br = 1.12 + r() * .45 - (y > .7 ? .15 : 0);      // Ballen gleichmässig um die Kronenmitte, unten offen
-    d.set(Math.cos(w) * q, y, Math.sin(w) * q); z.set(M.x + d.x * (3.35 - br), M.y + d.y * (2.8 - br) * (y < 0 ? .9 : 1), M.z + d.z * (3.35 - br));
+function bnLaub(seed, ballen, karten, gr, str = 1, wild = 0) {           // Masse in Baumeinheiten wie treeCrown (8,2 hoch, Krone 6,9 breit); str: Der Baum wird später so viel höher gezogen – Ballen und Zweige sind danach rund statt gestreckt; wild: unregelmässige Krone
+  const r = rng32(seed), P = [], N = [], U = [], C = [], I = [], M = new THREE.Vector3(0, 4.95 * str, 0), RV = 3.05 * str, v = new THREE.Vector3(), d = new THREE.Vector3(), n = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), z = new THREE.Vector3(), o = new THREE.Vector3(), rand = () => new THREE.Vector3(r() - .5, r() - .5, r() - .5);
+  for (let k = 0; k < ballen; k++) { const y = 1 - (k + .5) / ballen * 1.7, w = k * 2.39996 + r() * .7, q = Math.sqrt(Math.max(0, 1 - y * y)), br = 1.12 + r() * .45 - (y > .7 ? .15 : 0) + (r() - .5) * .8 * wild, ei = 1 - .22 * wild * r();      // Ballen gleichmässig um die Kronenmitte, unten offen
+    d.set(Math.cos(w) * q, y, Math.sin(w) * q); z.set(M.x + d.x * (3.35 - br) * ei, M.y + d.y * (RV - br) * (y < 0 ? .9 : 1) * ei, M.z + d.z * (3.35 - br) * ei);
     for (let i = 0; i < karten; i++) { const cy = 1 - (i + .5) / karten * 2, cw = i * 2.39996 + r() * .6, cq = Math.sqrt(1 - cy * cy); n.set(Math.cos(cw) * cq, cy, Math.sin(cw) * cq); if (n.dot(d) < -.45) continue;                                           // nach innen sieht man nichts
       v.copy(n).multiplyScalar(br * (.62 + .3 * r())).add(z); const flach = i % 5 < 3; o.copy(n).addScaledVector(rand(), flach ? .9 : 0).normalize(); if (!flach) o.cross(rand()).normalize();                                                          // drei von fünf Flächen schauen nach aussen, zwei stehen quer dazu (Zweige am Umriss)
       a.copy(rand()).cross(o).normalize(); b.copy(o).cross(a).normalize(); const s = gr * (.8 + r() * .45) / 2, m = P.length / 3, sp = r() < .5 ? 0 : .5;
-      for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const p = v.clone().addScaledVector(a, e * s).addScaledVector(b, f * s), nn = p.clone().sub(z).normalize().multiplyScalar(.75).add(p.clone().sub(M).divideScalar(3.2).multiplyScalar(.7)); nn.y += .42; nn.normalize();
-        const tief = Math.hypot((p.x - M.x) / 3.4, (p.y - M.y) / 3, (p.z - M.z) / 3.4), h = (.4 + .6 * sstep(.3, .95, tief)) * (.8 + .2 * sstep(-.8, .6, nn.y)) * 1.9;
-        P.push(p.x, p.y, p.z); N.push(nn.x, nn.y, nn.z); U.push(((sp ? -e : e) * .5 + .5) * .5, f * .5 + .5); C.push(h, h, h); }
+      for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const p = v.clone().addScaledVector(a, e * s).addScaledVector(b, f * s), nn = p.clone().sub(z).normalize().multiplyScalar(.75).add(o.set((p.x - M.x) / 3.2, (p.y - M.y) / (3.2 * str), (p.z - M.z) / 3.2).multiplyScalar(.7)); nn.y += .42; nn.normalize();
+        const tief = Math.hypot((p.x - M.x) / 3.4, (p.y - M.y) / (3 * str), (p.z - M.z) / 3.4), h = (.4 + .6 * sstep(.3, .95, tief)) * (.8 + .2 * sstep(-.8, .6, nn.y)) * 1.9;
+        P.push(p.x, p.y / str, p.z); N.push(nn.x, nn.y * str, nn.z); U.push(((sp ? -e : e) * .5 + .5) * .5, f * .5 + .5); C.push(h, h, h); }
       I.push(m, m + 1, m + 2, m, m + 2, m + 3); } }
   // Kern: Die Ballen lassen die Mitte leer, der Schatten am Boden hatte dort ein rundes helles Loch. Sieben dunkle Zweigflächen im Innern schliessen es (nur mit Schattenwurf nötig)
-  if (!coarse) for (let i = 0; i < 7; i++) { a.set(Math.cos(i * .9 + r()), (r() - .5) * 1.2, Math.sin(i * .9 + r())).normalize(); b.copy(rand()).cross(a).normalize(); const s = 1.15 + r() * .35, m = P.length / 3, x = M.x + (r() - .5) * 1.5, y = M.y - .9 + i * .33, w = M.z + (r() - .5) * 1.5;
-    for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + a.x * e * s + b.x * f * s, y + a.y * e * s + b.y * f * s, w + a.z * e * s + b.z * f * s); N.push(0, 1, 0); U.push((e * .5 + .5) * .5, f * .5 + .5); C.push(.68, .68, .68); } I.push(m, m + 1, m + 2, m, m + 2, m + 3); }
+  if (!coarse) for (let i = 0; i < 7; i++) { a.set(Math.cos(i * .9 + r()), (r() - .5) * 1.2, Math.sin(i * .9 + r())).normalize(); b.copy(rand()).cross(a).normalize(); const s = 1.15 + r() * .35, m = P.length / 3, x = M.x + (r() - .5) * 1.5, y = M.y - (.9 - i * .33) * str, w = M.z + (r() - .5) * 1.5;
+    for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + a.x * e * s + b.x * f * s, (y + a.y * e * s + b.y * f * s) / str, w + a.z * e * s + b.z * f * s); N.push(0, 1, 0); U.push((e * .5 + .5) * .5, f * .5 + .5); C.push(.68, .68, .68); } I.push(m, m + 1, m + 2, m, m + 2, m + 3); }
   return bnGeo(P, N, U, C, I); }
-function bnFichte(seed, stufen, aeste) {               // 9,2 hoch, unten 6,6 breit; je Ast zwei Flächen, vom Aststrang nach beiden Seiten abfallend (hängende Zweige)
+function bnFichte(seed, stufen, aeste, str = 1, wild = 0) {               // 9,2 hoch, unten 6,6 breit; je Ast zwei Flächen, vom Aststrang nach beiden Seiten abfallend (hängende Zweige)
   const r = rng32(seed), P = [], N = [], U = [], C = [], I = [];
   const ast = (y, w, L, bw, neig, haeng) => { const dx = Math.cos(w), dz = Math.sin(w), sx = -dz, sz = dx, y1 = y - L * neig, m = P.length / 3, um = [.5, .75, 1];
-    for (const [t, q] of [[0, 0], [1, 0], [0, -1], [1, -1], [0, 1], [1, 1]]) { const b = q * bw * (t ? .8 : 1), px = dx * L * t + sx * b, pz = dz * L * t + sz * b, py = y + (y1 - y) * t - Math.abs(q) * haeng * bw; P.push(px, py, pz);
-      const l = Math.hypot(dx * .55 + sx * q * .45, .75, dz * .55 + sz * q * .45); N.push((dx * .55 + sx * q * .45) / l, .75 / l, (dz * .55 + sz * q * .45) / l); U.push(um[q + 1], t); const h = (t ? 1.5 : .5) * (q ? .82 : 1.1) * (.82 + .18 * y / 9.2); C.push(h, h, h); }
+    for (const [t, q] of [[0, 0], [1, 0], [0, -1], [1, -1], [0, 1], [1, 1]]) { const b = q * bw * (t ? .8 : 1), px = dx * L * t + sx * b, pz = dz * L * t + sz * b, py = y + ((y1 - y) * t - Math.abs(q) * haeng * bw) / str; P.push(px, py, pz);
+      const l = Math.hypot(dx * .55 + sx * q * .45, .75, dz * .55 + sz * q * .45); N.push((dx * .55 + sx * q * .45) / l, .75 * str / l, (dz * .55 + sz * q * .45) / l); U.push(um[q + 1], t); const h = (t ? 1.5 : .5) * (q ? .82 : 1.1) * (.82 + .18 * y / 9.2); C.push(h, h, h); }
     I.push(m, m + 1, m + 3, m, m + 3, m + 2, m, m + 4, m + 5, m, m + 5, m + 1); };
   const n = stufen * aeste; for (let k = 0; k < n; k++) { const t = (k + r() * .8) / n, y = .9 + 8.15 * (1 - Math.sqrt(Math.max(0, 1 - t * .996))), R = 3.3 * Math.pow(1 - (y - .5) / 9.0, .95) + .12;                    // unten mehr Äste (Umfang), oben weniger
-    ast(y, k * 2.39996 + (r() - .5) * .5, R * (.66 + r() * .44), Math.max(.17, R * (.13 + r() * .1)), .34 - .62 * y / 9.2 + (r() - .5) * .16, .95 + r() * .55); }                                                                 // unten hängend, oben aufgerichtet
+    ast(y, k * 2.39996 + (r() - .5) * .5, R * (.66 - .16 * wild + r() * (.44 + .3 * wild)), Math.max(.17, R * (.13 + r() * .1)), .34 - .62 * y / 9.2 + (r() - .5) * .16, .95 + r() * .55); }                                                                 // unten hängend, oben aufgerichtet
   for (let i = 0; i < 3; i++) { const w = i / 3 * Math.PI, m = P.length / 3; for (const [e, y] of [[-1, 8.2], [1, 8.2], [1, 9.25], [-1, 9.25]]) { P.push(Math.cos(w) * e * .2, y, Math.sin(w) * e * .2); N.push(Math.cos(w) * e * .5, .85, Math.sin(w) * e * .5); U.push(.75 + e * .1, y > 9 ? 1 : .72); C.push(1, 1, 1); } I.push(m, m + 1, m + 2, m, m + 2, m + 3); }   // Wipfel
   return bnGeo(P, N, U, C, I); }
 function bnInit() { const map = bnTextur(), wind = `
@@ -7640,32 +7645,37 @@ function bnInit() { const map = bnTextur(), wind = `
     sh.fragmentShader = BNAH_F + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
       if (bnStreu() * 2.0 >= vNahK) discard;
       { vec2 ts = vec2(textureSize(map, 0)), dx = dFdx(vMapUv) * ts, dy = dFdy(vMapUv) * ts; diffuseColor.a *= 1.0 + (vMapUv.x < .5 ? .2 : .1) * max(0.0, .5 * log2(max(dot(dx, dx), dot(dy, dy)))); }   // Laub bleibt in der Ferne dicht
-      if (vMapUv.x < .5) diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722))), diffuseColor.rgb, 1.0 - mix(.3, .57, smoothstep(30.0, 200.0, length(vViewPosition)))) * .9;   // Laubfarbe wie treeMat`)
+      if (vMapUv.x < .5) diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722))), diffuseColor.rgb, 1.0 - mix(.26, .40, smoothstep(30.0, 200.0, length(vViewPosition)))) * .86;   // Laubfarbe wie treeMat`)
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);')
       .replace('#include <lights_fragment_begin>', `#include <lights_fragment_begin>
       #if NUM_DIR_LIGHTS > 0
       if (vMapUv.x < .5) reflectedLight.directDiffuse += max(0.0, dot(-normal, directionalLights[0].direction)) * .30 * directionalLights[0].color * BRDF_Lambert(diffuseColor.rgb * vec3(1.15, 1.2, .7));   // Sonne scheint durchs Laub (genähert)
       #endif`); };
-  const G = [bnLaub(11, coarse ? 8 : 10, coarse ? 8 : 11, coarse ? 1.9 : 1.6), bnLaub(29, coarse ? 9 : 11, coarse ? 8 : 11, coarse ? 1.85 : 1.55), bnLaub(47, coarse ? 10 : 15, coarse ? 9 : 12, coarse ? 1.7 : 1.3), bnLaub(83, coarse ? 10 : 16, coarse ? 9 : 12, coarse ? 1.7 : 1.25), bnFichte(5, coarse ? 10 : 24, coarse ? 9 : 10), bnFichte(17, coarse ? 10 : 25, coarse ? 9 : 10)];
+  const q = coarse, G = [bnLaub(11, q ? 9 : 12, q ? 8 : 11, q ? 1.85 : 1.5, 1.15), bnLaub(29, q ? 9 : 13, q ? 8 : 11, q ? 1.85 : 1.45, 1.15, 1), bnLaub(47, q ? 11 : 16, q ? 9 : 12, q ? 1.7 : 1.3, 1.65), bnLaub(83, q ? 11 : 17, q ? 9 : 12, q ? 1.7 : 1.25, 1.65, .9),      // Reihenfolge wie bnForm: Laub breit (2), schlank (2), Nadel breit (2), schlank (2)
+    bnFichte(5, q ? 11 : 26, q ? 9 : 10, 1.85), bnFichte(17, q ? 11 : 24, q ? 9 : 10, 1.85, .8), bnFichte(5, q ? 13 : 32, q ? 9 : 10, 2.7), bnFichte(17, q ? 13 : 30, q ? 9 : 10, 2.7, .8)];
   if (!coarse) { BKR.tiefe = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: .42, side: THREE.DoubleSide }); }
   const b = bnBild(map); if (b) { BKR.bild = b; for (const m of [treeMat, treeMatNah]) m.map = b; if (treeTiefe) treeTiefe.map = b; }
   BKR.ms = G.map(g => { const m = new THREE.InstancedMesh(g, BKR.mat, BKR.MAX); m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.castShadow = !coarse; if (BKR.tiefe) m.customDepthMaterial = BKR.tiefe; scene.add(m); return m; });
   BKR.st = [0, 1].map(t => { const m = new THREE.InstancedMesh(zTrunkGeo[t], zBarkMat[t], BKR.MAX); m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; }); }   // Stämme der Ersatzbäume (im Bild gemalt)
-/* Bild der fernen Bäume (Baumatlas von treeMat, Aufteilung wie baumAtlas in c_zone.js) aus denselben Kronen: links Laubbaum, rechts Fichte von der Seite, unten links die Laubkrone von oben.
-   Einmal beim Start gezeichnet (Farbe mal Verdeckung, oben heller vom Himmel), durchsichtige Punkte in der mittleren Farbe. Ersetzt media/baeume.webp, das bis dahin und bei Fehlern gilt. */
-function bnBild(map) { const L = bnLaub(61, 14, 18, 1.4), F = bnFichte(5, 30, 12);
-  const W = 1024, Hh = 768, rt = new THREE.WebGLRenderTarget(W, Hh, { samples: 4 }), sz = new THREE.Scene(), alt = renderer.getRenderTarget(), farbe = new THREE.Color(), a0 = renderer.getClearAlpha(), auto = renderer.autoClear, sh = renderer.shadowMap.enabled; renderer.getClearColor(farbe);
-  const kr = new THREE.ShaderMaterial({ uniforms: { map: { value: map }, hell: { value: new THREE.Vector3(1, 1, 1) } }, vertexColors: true, side: THREE.DoubleSide, vertexShader: 'varying vec2 vU; varying vec3 vF; void main() { vU = uv; vF = color * (.66 + .5 * max(0.0, normal.y)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+/* Bilder der fernen Bäume (Aufteilung wie treeAtlas in c_zone.js) aus denselben Kronen: je zwei Laub- und Nadelbäume, breit und schlank, von der Seite, dazu die Laubkronen von oben.
+   Einmal beim Start gezeichnet: Farbe mal Verdeckung, oben hell vom Himmel, unten und innen dunkel. Mittlere Farbe wie bisher (auf den Wald im Luftbild abgestimmt), durchsichtige Punkte in dieser Farbe.
+   Ersetzt media/baeume.webp, das bis dahin und bei Fehlern gilt. */
+function bnBild(map) { const W = coarse ? 1536 : 2048, Hh = W * 3 / 4, Z = W / 4, rt = new THREE.WebGLRenderTarget(W, Hh, { samples: 4 }), sz = new THREE.Scene(), alt = renderer.getRenderTarget(), farbe = new THREE.Color(), a0 = renderer.getClearAlpha(), auto = renderer.autoClear, sh = renderer.shadowMap.enabled; renderer.getClearColor(farbe);
+  const kr = new THREE.ShaderMaterial({ uniforms: { map: { value: map }, hell: { value: new THREE.Vector3(1, 1, 1) }, str: { value: 1 } }, vertexColors: true, side: THREE.DoubleSide,
+      vertexShader: 'uniform float str; varying vec2 vU; varying vec3 vF; void main() { vU = uv; vec3 n = normalize(vec3(normal.x, normal.y / str, normal.z)); vF = color * (.34 + .95 * smoothstep(-.35, 1.0, n.y)); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: 'uniform sampler2D map; uniform vec3 hell; varying vec2 vU; varying vec3 vF; void main() { vec4 c = texture2D(map, vU); if (c.a < .42) discard; gl_FragColor = vec4(pow(min(c.rgb * vF * hell, vec3(1.0)), vec3(.45454)), 1.0); }' }),
     st = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'varying vec3 vN; void main() { vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec3 vN; void main() { gl_FragColor = vec4(vec3(98.0, 82.0, 66.0) / 255.0 * (.78 + .22 * abs(normalize(vN).z)), 1.0); }' });
   renderer.shadowMap.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.autoClear = false; rt.scissorTest = false; renderer.clear();
-  const bild = (geo, stamm, x, y, w, h, cam) => { const A = new THREE.Mesh(geo, kr), B = stamm && new THREE.Mesh(stamm, st); sz.add(A); if (B) sz.add(B); rt.viewport.set(x, y, w, h); renderer.setRenderTarget(rt); renderer.render(sz, cam); sz.remove(A); if (B) sz.remove(B); };
+  const bild = (geo, stamm, x, y, cam) => { const A = new THREE.Mesh(geo, kr), B = stamm && new THREE.Mesh(stamm, st); sz.add(A); if (B) sz.add(B); rt.viewport.set(x * Z, y * Z, Z, Z); renderer.setRenderTarget(rt); renderer.render(sz, cam); sz.remove(A); if (B) sz.remove(B); };
   const seite = h => { const c = new THREE.OrthographicCamera(-h / 2, h / 2, h, 0, .1, 60); c.position.set(0, 0, 30); return c; }, oben = new THREE.OrthographicCamera(-3.9, 3.9, 3.9, -3.9, .1, 60); oben.position.set(0, 30, 0); oben.up.set(0, 0, -1); oben.lookAt(0, 0, 0);
-  kr.uniforms.hell.value.set(.70, .77, .56); bild(L, zTrunkGeo[0], 0, 256, 512, 512, seite(8.2)); bild(L, null, 0, 0, 256, 256, oben); kr.uniforms.hell.value.set(.64, .61, .74); bild(F, zTrunkGeo[1], 512, 256, 512, 512, seite(9.2)); L.dispose(); F.dispose();   // hell: mittlere Farbe der Kronen wie im bisherigen Baumbild (auf den Wald im Luftbild abgestimmt)
+  [[61, 0], [73, 1]].forEach(([seed, w], x) => { kr.uniforms.hell.value.set(.70, .77, .56); for (const [y, str] of [[1, 1.15], [2, 1.65]]) { const g = bnLaub(seed + y * 7, 14 + y * 2, 18, 1.45 - y * .08, str, w); kr.uniforms.str.value = str; bild(g, zTrunkGeo[0], x, y, seite(8.2)); if (y === 1) bild(g, null, x, 0, oben); g.dispose(); }
+    kr.uniforms.hell.value.set(.64, .61, .74); for (const [y, str] of [[1, 1.85], [2, 2.7]]) { const g = bnFichte(seed + y, 26 + y * 6, 12, str, w * .9); kr.uniforms.str.value = str; bild(g, zTrunkGeo[1], x + 2, y, seite(9.2)); g.dispose(); } });
   const D = new Uint8Array(W * Hh * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, Hh, D); renderer.setRenderTarget(alt); renderer.setClearColor(farbe, a0); renderer.autoClear = auto; renderer.shadowMap.enabled = sh; rt.dispose(); kr.dispose(); st.dispose();
-  for (const [x0, x1] of [[0, W / 2], [W / 2, W]]) { const m = [0, 0, 0]; let s = 0; for (let y = 0; y < Hh; y++) for (let x = x0; x < x1; x++) { const i = (y * W + x) * 4, a = D[i + 3]; if (a > 200) { s++; for (let k = 0; k < 3; k++) m[k] += D[i + k]; } } if (s < 5000) return null;   // leer: Zeichnen hat nicht geklappt
-    for (let y = 0; y < Hh; y++) for (let x = x0; x < x1; x++) { const i = (y * W + x) * 4, a = D[i + 3] / 255; for (let k = 0; k < 3; k++) D[i + k] = Math.min(255, D[i + k] + m[k] / s * (1 - a)); } }   // Farbe am Rand ist mit Schwarz gemischt: ergänzen
+  for (const [x0, x1, ziel] of [[0, W / 2, [66, 84.5, 35]], [W / 2, W, [51.4, 51.4, 50]]]) { let s = 0, m0 = 0, m1 = 0, m2 = 0; for (let y = 0; y < Hh; y++) for (let i = (y * W + x0) * 4, e = (y * W + x1) * 4; i < e; i += 4) if (D[i + 3] > 200) { s++; m0 += D[i]; m1 += D[i + 1]; m2 += D[i + 2]; } if (s < 5000) return null;   // leer: Zeichnen hat nicht geklappt
+    const f0 = ziel[0] * s / m0, f1 = ziel[1] * s / m1, f2 = ziel[2] * s / m2; for (let y = 0; y < Hh; y++) for (let i = (y * W + x0) * 4, e = (y * W + x1) * 4; i < e; i += 4) { const a = 1 - D[i + 3] / 255; D[i] = Math.min(255, D[i] * f0 + ziel[0] * a); D[i + 1] = Math.min(255, D[i + 1] * f1 + ziel[1] * a); D[i + 2] = Math.min(255, D[i + 2] * f2 + ziel[2] * a); } }   // auf die Zielfarbe; der Rand ist mit Schwarz gemischt: ergänzen
   const t = new THREE.DataTexture(D, W, Hh); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; }
+// Form eines Baums aus seiner Matrix, gleich wie BVAR im Shader der fernen Bäume (c_zone.js): Ausführung nach der Streckung, Form gestreut nach der Lage
+function bnForm(e, t) { const h = Math.floor(e[12] * 4 + .5) * .618034 + Math.floor(e[14] * 4 + .5) * .7548777; return (t ? 4 : 0) + (Math.hypot(e[4], e[5], e[6]) / Math.hypot(e[0], e[1], e[2]) > (t ? 2.15 : 1.42) ? 2 : 0) + (h - Math.floor(h) < .5 ? 0 : 1); }
 const _bnM = new THREE.Matrix4(), _bnC = new THREE.Color();
 function updBaumNah() { if (BKR.aus) return; const x = camera.position.x, z = camera.position.z, y = camera.position.y - H(x, z), RN = coarse ? 32 : 70, now = performance.now();
   if (y > 160) { BNAH.value.z = 0; if (BKR.ms) for (const m of [...BKR.ms, ...BKR.st]) m.count = 0; BKR.cx = 1e9; return; } BNAH.value.x = x; BNAH.value.y = z;
@@ -7681,7 +7691,7 @@ function updBaumNah() { if (BKR.aus) return; const x = camera.position.x, z = ca
       const qx = (x - cx) * 4, qz = (z - cz) * 4, qr = (S * 4) ** 2; for (let i = 0; i < C.n; i++) { const p = C.off + i * 3, dx = U[p] - qx, dz = U[p + 1] - qz, d = dx * dx + dz * dz; if (d < qr) L.push([d, R, C, p]); } } }
   L.sort((a, b) => a[0] - b[0]); let r = RN; if (L.length > BKR.MAX) { r = Math.max(10, Math.min(r, Math.sqrt(L[BKR.MAX][0]) / 4 - 5)); L.length = BKR.MAX; } BNAH.value.z = r;
   const ox = Math.round(x / 64) * 64, oz = Math.round(z / 64) * 64, n = BKR.ms.map(() => 0), ns = [0, 0];
-  for (const [, R, C, p] of L) { if (!R) { const m0 = C.m, k = C.t ? 4 + (p & 1) : p & 1, m = BKR.ms[k]; m0.getMatrixAt(p, _bnM); _bnM.elements[12] += C.o[0] - ox; _bnM.elements[13] += C.o[1]; _bnM.elements[14] += C.o[2] - oz; m.setMatrixAt(n[k], _bnM); m0.getColorAt(p, _bnC); m.setColorAt(n[k]++, _bnC); BKR.st[C.t].setMatrixAt(ns[C.t]++, _bnM); continue; } const e = trLage(R, C, p, 1), q = R.tr.U[p] * 7 + R.tr.U[p + 1] * 3 & 1, k = e.t ? 4 + q : (e.h > 13 ? 2 : 0) + q, m = BKR.ms[k]; _bnM.copy(e.tm); _bnM.elements[12] += R.x0 - ox; _bnM.elements[14] += R.z0 - oz; m.setMatrixAt(n[k], _bnM); m.setColorAt(n[k]++, e.c); }
+  for (const [, R, C, p] of L) { if (!R) { const m0 = C.m; m0.getMatrixAt(p, _bnM); const k = bnForm(_bnM.elements, C.t), m = BKR.ms[k]; _bnM.elements[12] += C.o[0] - ox; _bnM.elements[13] += C.o[1]; _bnM.elements[14] += C.o[2] - oz; m.setMatrixAt(n[k], _bnM); m0.getColorAt(p, _bnC); m.setColorAt(n[k]++, _bnC); BKR.st[C.t].setMatrixAt(ns[C.t]++, _bnM); continue; } const e = trLage(R, C, p, 1), k = bnForm(e.tm.elements, e.t), m = BKR.ms[k]; _bnM.copy(e.tm); _bnM.elements[12] += R.x0 - ox; _bnM.elements[14] += R.z0 - oz; m.setMatrixAt(n[k], _bnM); m.setColorAt(n[k]++, e.c); }
   BKR.ms.forEach((m, k) => { m.count = n[k]; m.position.set(ox, 0, oz); m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.visible = n[k] > 0; });
   BKR.st.forEach((m, k) => { m.count = ns[k]; m.position.set(ox, 0, oz); m.instanceMatrix.needsUpdate = true; m.visible = ns[k] > 0; }); }
 /* ============================================================ Kühe auf den Weiden (genähert, nicht nach Daten)

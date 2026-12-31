@@ -1256,6 +1256,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bäume in der Ferne: acht Formen statt zwei, Wald mit Tiefe (31.12.2026)
+
+- **Befund:** Eine Stichprobe von acht zufälligen Strassen zeigte: Ab rund 70 m sahen alle Laubbäume und alle Fichten gleich aus. Das eine Bild je Art wurde auf die gemessene Höhe gezogen, im Mittel 1,5-fach (Laub) und 2,2-fach (Nadel). Daher kamen senkrechte Streifen und Kronen wie graue Schirme, die weit weg zu schweben schienen.
+- **Baumbilder** (`src/baeume.js`, `src/c_zone.js`): je zwei Formen Laub- und Nadelbaum, jede breit und schlank gezeichnet, dazu Spiegelung. Der Shader wählt nach der gemessenen Streckung und der Lage. Zweige und Laubballen sind dadurch rund statt gezogen, auch bei den nahen Bäumen.
+- **Tiefe:** Kronen sind oben hell und unten und innen dunkel. Der Wald wirkt geschlossen, ab rund 350 m reichen die Kronen bis zum Boden.
+- **Farbe:** Mittlere Helligkeit wie bisher auf den Wald im Luftbild abgestimmt, ferner Laubwald weniger grau (40 statt 57 % entsättigt), vier Farbtöne je Art.
+- **Genähert:** Form von Krone und Zweigen, Baumart nur Laub oder Nadel. Gemessen: Lage, Höhe, Kronenbreite (swissSURFACE3D).
+- **Geprüft:** acht Ansichten, zwei davon mit Handy-Einstellungen, 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Handy im Wald 226 und 230 ms, bei Wil 124 und 120 ms; Desktop im Wald 750 und 783 ms.
+- **Regression** (TAG baumform): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 900 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,9 Bilder/s (Median 150 ms).
+
 ## Livegang 272 (31.12.2026)
 
 Stand `d77e1bd` auf https://ardosssss.github.io/helvetia/ geprüft: Käfigturm in Bern und Murtentor in Freiburg, 0 Seitenfehler, 0 HTTP-Fehler.

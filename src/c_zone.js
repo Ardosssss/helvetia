@@ -647,7 +647,7 @@ function updTrees(px, pz, lim, sync) { const rn = coarse ? 220 : 350, rm = coars
       if (!want) { if (C.ms && !sync && d > rb + 320) trFree(R, C); continue; }
       if (C.lod === want || (C.lod === 2 && d < rn + 170)) continue; _trq.push([d - (C.lod ? 0 : 600), R, C, want]); } }
   if (_trq.length) { _trq.sort((a, b) => a[0] - b[0]); const t0 = performance.now();
-  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); }
+  for (const q of _trq) { trBuild(q[1], q[2], q[3]); if (!sync && performance.now() - t0 > 4) break; } } waldUpd(px, pz); siedlUpd(px, pz); dachbodenUpd(px, pz); wegUpd(); }
 /* Waldboden: Unter dichtem Wald zeigt das Luftbild das Kronendach, auf Augenhöhe ein fast schwarzer Boden. Karte der Kronendeckung aus den echten Bäumen
    der nahen Kacheln (Stufe 2, jeder Baum): 2-m-Raster, 512 m um die Kamera, zweimal 5 × 5 geglättet (10 m), Gewicht ab 60 % Deckung voll ab 90 %. Der Boden
    (withDetail) nimmt dort in der Nähe Laubstreu und Moos statt des Luftbilds; in der Ferne bleibt das Kronendach (Wald von weitem grün). Wiesenbüschel nicht im Wald.

@@ -1256,9 +1256,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Feld-, Wald- und Wanderwege aus der Nähe (31.12.2026)
+
+- **Befund:** Wege ausserhalb des Strassennetzes waren aus der Nähe ein verwaschener heller Streifen im Luftbild.
+- **Daten** (`pipeline/wege.py`, `wege/`, 771 Regionen, 24 MB): 183 000 km Wege aus OpenStreetMap (ODbL, mit Randzone jenseits der Grenze): track, path, bridleway, cycleway und footway mit Belagsangabe. Vereinfacht auf 1 bis 1,5 m. Weggelassen sind Trottoirs, Tunnel, Brücken und schlecht sichtbare Alpinrouten.
+- **Bild** (`src/wege.js`, `withDetail` in `src/a_core.js`): Rund um die Kamera entsteht eine Karte mit dem Querabstand zum nächsten Weg (Desktop 256 m, Handy 160 m). Der Bodenshader zeichnet daraus Kies, zwei Fahrspuren mit Grasstreifen, Erdspuren in der Wiese, schmale Pfade oder Asphalt. Oberhalb von rund 2000 m wird der Kies grau. Ab rund 65 bis 110 m (Handy 40 bis 65 m) gilt wieder das Luftbild.
+- **Umgebung:** Auf den Fahrspuren wachsen kein Gras und kein Getreide, im Mittelstreifen schon. Liegt der Weg im Luftbild daneben, wird der helle Streifen dort an die Wiese angeglichen.
+- **Genähert:** Breite ohne Angabe (Feldweg 2,6 bis 3 m, Pfad 0,8 bis 1,1 m), Grasanteil nach tracktype, Farben und Körnung.
+- **Bekannt:** OSM und Luftbild liegen bis etwa 2 m auseinander. Fusswege ohne Belagsangabe bleiben Luftbild. Treppen sind nicht enthalten.
+- **Dazu behoben:** Am Zürcher Hauptbahnhof brach der Aufbau der Bahnsteige mit einem Seitenfehler ab (zu viele Werte auf einmal). Bei Liestal hob die Böschung einer Feldwegbrücke den Rand der Autobahn an.
+- **Geprüft:** 12 Ansichten (Freiburg, Thun, Biel, Chur, Willisau, Solothurn, Kleine Scheidegg, Gornergrat, Emmental, Beromünster, Zürich, Biel am Handy), am Ende 0 Seitenfehler. Bildzeit am Handy direkt auf einem Weg, vorher und nachher: Biel 352 und 364 ms, Beromünster 183 und 195 ms, Emmental 184 und 205 ms (Software-Grafik).
+- **Regression** (TAG feldwege): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,4 Bilder/s (Median 167 ms).
+
 ## Livegang 276 (31.12.2026)
 
-Stand `5fcf779` auf https://ardosssss.github.io/helvetia/ geprüft: Feldwegbrücken über die Autobahn bei Locarno und Liestal, 0 Seitenfehler, 0 HTTP-Fehler. Bekannt: Bei Liestal hebt die Böschung am Brückenende den Rand der Autobahn an.
+Stand `5fcf779` auf https://ardosssss.github.io/helvetia/ geprüft: Feldwegbrücken über die Autobahn bei Locarno und Liestal, 0 Seitenfehler, 0 HTTP-Fehler. Bekannt: Bei Liestal hebt die Böschung am Brückenende den Rand der Autobahn an. (Behoben mit Livegang 277.)
 
 ## Brücken von Feld- und Waldwegen (31.12.2026)
 

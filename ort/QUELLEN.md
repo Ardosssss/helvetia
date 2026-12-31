@@ -1256,6 +1256,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnübergänge mit Platten und durchlaufenden Schienen (31.12.2026)
+
+- **Befund:** Schienen fielen am Strassenrand um 23 cm ab, lagen in der Fahrbahn nur 3 cm über dem Belag und verschwanden stellenweise darunter. Zwischen den Schienen war blosser Asphalt.
+- **Höhe** (`src/bahn.js`): Das Gleis sinkt auf 22 m vor dem Übergang sanft auf die Höhe der Fahrbahn, auch über Gleisstösse und auf anschliessende Brücken hinweg. Züge fahren auf derselben Höhe. Geprüft um Göschenen und im Raum Schattdorf: 2017 Gleisstösse, drei mit einem Höhensprung von 6 bis 17 cm, sonst keiner über 2 cm.
+- **Belag:** Dunkle Platten von 0,9 m Länge zwischen und neben den Schienen, im Ort samt Trottoir, das dort auf Schienenhöhe absinkt (`src/moebel.js`). Schienen und Platten bleiben auch sichtbar, wo der Belag einige Zentimeter höher liegt; das gilt auch für Tramgleise.
+- **Gleise neben Wegen:** Ein Gleis dicht neben einem Weg oder einer Strasse behält sein Schotterbett.
+- **Tunnelportale** (`src/portale.js`): Im steilen Fels klafften seit Livegang 263 helle Schlitze zwischen Portalfläche und Gelände. Eine Wand schliesst sie jetzt auf die nötige Höhe. Kurze Gleisstücke zwischen Portal und Brücke liegen auf der Höhe des Portals.
+- **Genähert:** Bauart, Farbe und Breite der Platten.
+- **Geprüft:** elf Übergänge (Bodio, Grindelwald, Ermensee, bei Bern, St. Margrethen, Zürichsee), vier Ansichten an Portalen, ein Zug fährt in Göschenen in den Tunnel. 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Desktop Seeweg 600 und 600 ms; Handy Seeweg 141 und 138 ms, Ermensee im Mittel 117 ms (sechs Läufe, 108 bis 132) und 124 ms (drei Läufe, 113 bis 139).
+- **Regression** (TAG uebergang): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,7 Bilder/s (Median 167 ms).
+
 ## Livegang 267 (30.12.2026)
 
 Stand `818fb38` auf https://ardosssss.github.io/helvetia/ geprüft: Bahn an der Grindelwaldstrasse und Zahnradbahn bei Wengen, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -141,7 +141,7 @@ python3 objekte.py                   # Kleinobjekte (Brunnen, Kreuze, Kirchen �
 python3 b3d_jahre.py kandidaten && python3 b3d_jahre.py laden && python3 b3d_jahre.py mischen && python3 b3d_jahre.py plan && python3 ganze_schweiz.py lauf   # ältere Gebäudejahrgänge ergänzen
 python3 grenze_genau.py --schreiben  # Landesgrenze im Spiel aus swissBOUNDARIES3D (BORDER in src/a_core.js)
 python3 baeume_ch.py liste && python3 baeume_ch.py lauf && python3 baeume_ch.py schreiben   # echte Bäume übrige Schweiz (swissSURFACE3D 1 m, Waldmischungsgrad LFI)
-python3 bruecken_hoehen.py liste && python3 bruecken_hoehen.py messen && BAHN=1 python3 bruecken_hoehen.py liste && BAHN=1 python3 bruecken_hoehen.py messen && python3 bruecken.py   # danach portale.py messen und rechnen.
+python3 bruecken_hoehen.py liste && python3 bruecken_hoehen.py messen && BAHN=1 python3 bruecken_hoehen.py liste && BAHN=1 python3 bruecken_hoehen.py messen && python3 bruecken_feld.py && FELD=1 python3 bruecken_hoehen.py messen && python3 bruecken.py   # danach portale.py messen und rechnen.
 # Brücken: Fahrbahnhöhe (swissSURFACE3D, swissALTI3D), Bauart (OSM, Kulturgüterschutz-Inventar)
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/

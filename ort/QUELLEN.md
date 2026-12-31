@@ -1256,6 +1256,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Brücken von Feld- und Waldwegen (31.12.2026)
+
+- **Befund:** Feld- und Waldwege sind im Spiel nur im Luftbild zu sehen, ihre Brücken fehlten. Über den Autobahnen gab es keine Überführungen für Landwirtschaft und Forst, über Bächen brach der Weg ab.
+- **Daten** (`pipeline/bruecken_feld.py`): 11 790 Brücken mit highway=track aus OpenStreetMap (ODbL), ab 4 m Länge, davon 2 063 über 15 m. Höhe wie bei den übrigen Brücken aus swissSURFACE3D Raster und swissALTI3D (swisstopo, OGD): 8 674 Stücke direkt gemessen, sonst gilt das Gelände an den Enden.
+- **Ablage:** in den Dateien unter `bruecken/`, Lage und Breite als letztes Element (zusammen 3,1 MB, 763 Regionen).
+- **Bild** (`src/bruecke.js`, `brFeld`): Betonbrücke mit Randkappe und Rohrgeländer, Pfeiler nicht auf der Fahrbahn darunter, Holz-, Stein- und Stahlbrücken nach OSM.
+- **Enden** (`src/hang.js`): Das Gelände wird an jedem Ende ohne Strasse auf die Höhe der Brücke gebracht, auch wenn es darunter abgesenkt ist. Davon profitieren auch die Fusswegbrücken. Stufe an den Enden im Emmental, im Entlebuch und in Zürich vorher bis 1,16 m, jetzt höchstens 0,22 m.
+- **Genähert:** Breite 3,4 m und Belag (Beton über 15 m, sonst Kies) ohne Angabe in OSM, Bauteilmasse und Pfeilerabstand.
+- **Bekannt:** Der Weg selbst bleibt Luftbild. Autos und Fussgänger des Spiels benutzen diese Brücken nicht, ausser einzelnen Wanderern.
+- **Geprüft:** 12 Ansichten, davon 6 über Autobahnen (Delémont, Locarno, Liestal, Lausanne, Rheinfelden, Zürich), zwei Brücken vom Feld her begangen, 0 Seitenfehler.
+- **Regression** (TAG feld): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,7 Bilder/s (Median 150 ms).
+
 ## Livegang 275 (31.12.2026)
 
 Stand `f252791` auf https://ardosssss.github.io/helvetia/ geprüft: Landwasserviadukt und Bietschtalbrücke, 0 Seitenfehler, 0 HTTP-Fehler.
@@ -1268,7 +1280,7 @@ Stand `f252791` auf https://ardosssss.github.io/helvetia/ geprüft: Landwasservi
 - **Bild** (`src/bruecke.js`, `brBahn`): Steinviadukt mit Brüstung und Geländer, Beton- und Stahlbogen, Fachwerk unter der Fahrbahn auf Stein- oder eisernen Gerüstpfeilern, Betonbalken und Stahlträger. Eine grosse Öffnung liegt über der tiefsten Stelle, die kleineren daneben. Masten stehen aussen an der Brückenkante. Pfeiler weichen Gleisen und Strassen darunter aus. Fusswege neben dem Gleis hängen an der Bahnbrücke.
 - **Tunnelportale** (`pipeline/portale.py`): 301 Portale mit einer Brücke in den ersten 30 m übernehmen deren gemessene Fahrbahn, 100 davon ändern sich um mehr als 1 m. 55 Portale in einer Felswand über einer Brücke haben eine schmale Stirnwand.
 - **Genähert:** Bauart ohne Angabe (Schmalspur über tiefem Tal = Stein, sonst Beton), Zahl der Nebenöffnungen, Pfeilerform, Profile der Träger.
-- **Bekannt:** Bei sechs überdeckten Portalen (darunter Sonnenberg und Chienberg) misst das Oberflächenmodell das Dach statt der Fahrbahn, dort gilt weiter das Gelände. Brücken von Feldwegen fehlen noch.
+- **Bekannt:** Bei sechs überdeckten Portalen (darunter Sonnenberg und Chienberg) misst das Oberflächenmodell das Dach statt der Fahrbahn, dort gilt weiter das Gelände.
 - **Geprüft:** rund 25 Ansichten (Landwasser, Langwies, Wiesen, Bietschtal, Eglisau, Ossingen, Grandfey, Gümmenen, Rheinfall, Herisau, Centovalli, sechs zufällig gewählte Brücken und sechs Strassenportale), 0 Seitenfehler. An allen 621 geprüften Gleisenden bei Filisur, Zürich, Bern, Montreux und Luzern schliesst das Gleis ohne Stufe an.
 - **Regression** (TAG bahnbruecken, zusammen mit den Garagen und Hallen): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,3 Bilder/s (Median 167 ms). Direkter Vergleich am Handy, vorher und nachher: Bern 414 und 419 ms, Herisau 184 und 179 ms, Zürich 232 und 218 ms.
 

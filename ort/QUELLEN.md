@@ -1256,6 +1256,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 273 (31.12.2026)
+
+Stand `8ee36a6` auf https://ardosssss.github.io/helvetia/ geprüft: Talstation bei Martigny und Hittnauerstrasse bei Pfäffikon, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Bäume in der Ferne: acht Formen statt zwei, Wald mit Tiefe (31.12.2026)
 
 - **Befund:** Eine Stichprobe von acht zufälligen Strassen zeigte: Ab rund 70 m sahen alle Laubbäume und alle Fichten gleich aus. Das eine Bild je Art wurde auf die gemessene Höhe gezogen, im Mittel 1,5-fach (Laub) und 2,2-fach (Nadel). Daher kamen senkrechte Streifen und Kronen wie graue Schirme, die weit weg zu schweben schienen.

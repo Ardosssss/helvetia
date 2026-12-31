@@ -49,7 +49,7 @@ function mzRegion(ix, iz, d) { MZ.R.set(ix + '_' + iz, true); if (!d || !d.m) re
       const k = MZ_FK(Math.floor((ax + bx) / 2 / MZ_F), Math.floor((az + bz) / 2 / MZ_F)); let L = MZ.Z.get(k); if (!L) MZ.Z.set(k, L = []);
       L.push([a, h, ax, az, bx, bz, i === 0, i + 2 === n, v]); neu.add(k); } }
   for (const k of neu) { const c = MZ.F.get(k); if (c) mzFrei(c); } }
-function mzAufStrasse(x, z) { const r = nearRoad(x, z, 9, 14, true); return r && r.d < r.rd.w / 2 + .3; }
+function mzAufStrasse(x, z) { const r = nearRoad(x, z, 9, 14, true); return r && r.d < r.rd.w / 2 + .3 || feinN && ptVorOeffnung(x, z); }
 function mzZelle(c) { const G = [0, 1, 2, 3].map(() => ({ P: [], N: [], U: [], C: [] })), K = [];
   const quad = (g, a, b, cc, d, n, ua, ub, uc, ud, col) => { for (const [p, u] of [[a, ua], [b, ub], [cc, uc], [a, ua], [cc, uc], [d, ud]]) { g.P.push(p[0] - c.x0, p[1], p[2] - c.z0); g.N.push(n[0], n[1], n[2]); g.U.push(u[0], u[1]); g.C.push(col.r, col.g, col.b); } };
   const weiss = new THREE.Color(1, 1, 1), tmp = new THREE.Color();

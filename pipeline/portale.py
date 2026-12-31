@@ -371,7 +371,7 @@ from scipy.ndimage import distance_transform_edt
 glatt = lambda v: (lambda a: a * a * (3 - 2 * a))(np.clip(v, 0, 1))
 class Feld:
     """Geländehöhe mit genügend Deckung über den Tunneln (deck) und Galerien auf Strassenhöhe"""
-    def __init__(s, T): s.T = T; s.B = [(min(p[0] for p in t['P']) - 30, max(p[0] for p in t['P']) + 30, min(p[1] for p in t['P']) - 30, max(p[1] for p in t['P']) + 30) for t in T]
+    def __init__(s, T): T = [t for t in T if not t.get('haus')]; s.T = T; s.B = [(min(p[0] for p in t['P']) - 30, max(p[0] for p in t['P']) + 30, min(p[1] for p in t['P']) - 30, max(p[1] for p in t['P']) + 30) for t in T]
     def __call__(s, x, z, h=None):
         eng = h is not None; h = h.copy() if eng else alti(x, z)                                   # eng: nur über der Röhre selbst, ohne Böschung daneben
         x = np.atleast_1d(np.asarray(x, float)); z = np.atleast_1d(np.asarray(z, float)); x0, x1, z0, z1 = x.min(), x.max(), z.min(), z.max()
@@ -395,8 +395,27 @@ def talseite(t):
     A = auf(P, S); y = enden(t)[0]['y'] + (enden(t)[1]['y'] - enden(t)[0]['y']) * S / L; wi = t['e'][0]['wi']; r = {}
     for sg in (1, -1): r[sg] = np.nanmean([(alti(A[:, 0] - A[:, 3] * sg * q, A[:, 1] + A[:, 2] * sg * q) - y < 1.2) for q in (wi + 3.5, wi + 5.5)])
     b = max(r, key=r.get); return b if r[b] > .6 else 0
+def haeuser():
+    """Tunnelstücke unter Häusern statt unter einem Berg (Stadttore, Durchfahrten, Depots): mindestens zur Hälfte unter einem OSM-Gebäude und an keinem Ende 3 m Gelände darüber; [Nummer, 1 Haus oder 2 offenes Dach] nach haus.json"""
+    import osmium
+    from shapely.geometry import LineString, Polygon
+    T = json.load(open(D + 'messung.json')); G = collections.defaultdict(list); LS = {}; U = collections.Counter(); DA = collections.Counter()
+    for k, t in enumerate(T):
+        if len(t['e']) != 2 or any(e['hs'] >= 3 for e in t['e']): continue
+        LS[k] = LineString(t['P']); x0, z0, x1, z1 = LS[k].bounds
+        for a in range(int((x0 - 60) // 200), int((x1 + 60) // 200) + 1):
+            for b in range(int((z0 - 60) // 200), int((z1 + 60) // 200) + 1): G[a, b].append(k)
+    for o in osmium.FileProcessor(os.environ.get('PBF', HIER + '/../data/ch.osm.pbf')).with_locations().with_filter(osmium.filter.KeyFilter('building', 'building:part')):
+        if not o.is_way() or o.tags.get('building') == 'no': continue
+        nd = [(wx(n.lon), wz(n.lat)) for n in o.nodes if n.location.valid()]
+        for k in {k for x, z in nd for k in G.get((int(x // 200), int(z // 200)), ())} if len(nd) > 3 else ():
+            try: v = Polygon(nd).buffer(0).intersection(LS[k]).length / max(LS[k].length, .1)
+            except Exception: continue
+            U[k] += v; DA[k] += v * (o.tags.get('building') in ('roof', 'carport'))
+    H = [[k, 2 if DA[k] > v / 2 else 1] for k, v in sorted(U.items()) if v >= .5]; json.dump(H, open(D + 'haus.json', 'w')); print('unter Häusern', len(H), 'von', len(LS))
 def felder_von(t, k):
     """Fahrkorridor und Tunnelumgebung: Menge der 25-m-Felder und Übergangslänge je Portal"""
+    if t.get('haus'): x, z, _, _ = auf(t['P'], np.array([t['L'] / 2]))[0]; return {(int(x // LATT), int(z // LATT))}      # Durchfahrt unter einem Haus: nur das Feld in der Mitte, damit der Tunnel in der Datei steht
     C = set(); add = lambda x, z: C.update(zip(np.floor(x / LATT).astype(int).tolist(), np.floor(z / LATT).astype(int).tolist()))
     for e in t['e']:
         ln = float(np.hypot(*np.diff(np.array(e['pts']), axis=0).T).sum()); ende = min(AUS - 20, ln, (e['br'] if e['br'] is not None else 1e9)); S = np.arange(2, max(3, ende), 2.); X = auf(e['pts'], S); d = np.nan_to_num(alti(X[:, 0], X[:, 1]) - grob(X[:, 0], X[:, 1])); se = 12.
@@ -475,11 +494,16 @@ def hoehe(F, SP, baum, x, z, nur_feld=False):
 def rechnen():
     T = json.load(open(D + 'messung.json')); import multiprocessing as mp, zlib
     for t in T: t['tal'] = talseite(t)
+    H = json.load(open(D + 'haus.json')) if os.path.exists(D + 'haus.json') else []; nur = None                  # Durchfahrten unter Häusern (haeuser)
+    if os.environ.get('NUR') == 'haus':                                                      # nur Regionen neu rechnen, die solche Stücke berühren; dazu eine unberührte als Probe
+        nur = {(c[0] // 320, c[1] // 320) for k, _ in H for a, b in felder_von(T[k], k) for c in ((a + i, b + j) for i in (-1, 0, 1) for j in (-1, 0, 1))}
+    for k, art in H: T[k]['haus'] = art; T[k]['tal'] = 0
     print('Galerien mit offener Talseite', sum(1 for t in T if t['tal']), flush=True); Z = {}
     for k, t in enumerate(T):
         for c in felder_von(t, k): Z.setdefault(c, set()).add(k)
     regs = collections.defaultdict(list)
     for c in Z: regs[c[0] // 320, c[1] // 320].append(c)
+    if nur is not None: probe = next(k for k in sorted(regs, key=lambda k: len(regs[k])) if len(regs[k]) > 40 and k not in nur); regs = {k: v for k, v in regs.items() if k in nur or k == probe}; print('Probe', probe)
     print('Felder', len(Z), 'Regionen', len(regs), flush=True); json.dump(T, open(D + 'messung2.json', 'w'))
     global _T, _Z; _T, _Z = T, Z
     with mp.Pool(int(os.environ.get('N', 4))) as pool:
@@ -488,7 +512,8 @@ def rechnen():
     for r in res:
         if r is None: continue
         (ix, iz), b, n = r; open(f'{HIER}/../portale/{ix}_{iz}.prt', 'wb').write(b); idx.append([ix, iz]); ges += len(b)
-    json.dump(dict(v=1, stand='2026-12', regionen=idx), open(HIER + '/../portale/index.json', 'w'), separators=(',', ':')); print('Dateien', len(idx), 'MB', round(ges / 1e6, 2))
+    if nur is None: json.dump(dict(v=1, stand='2026-12', regionen=idx), open(HIER + '/../portale/index.json', 'w'), separators=(',', ':'))
+    print('Dateien', len(idx), 'MB', round(ges / 1e6, 2))
 def eine(a):
     (ix, iz), cs = a; T, Z = _T, _Z; import zlib
     ks = sorted({k for c in cs for k in Z[c]}); N1 = NF + 1; cset = set(Z)
@@ -498,7 +523,7 @@ def eine(a):
     X, Zz = [], []
     for i, j in cs: u, v = np.meshgrid(np.arange(N1) * FS, np.arange(N1) * FS); X.append((i * LATT + u).ravel()); Zz.append((j * LATT + v).ravel())
     X = np.concatenate(X); Zz = np.concatenate(Zz); XX, ZZ = X.copy(), Zz.copy(); imrect = np.zeros(len(X), bool)
-    fr = [(k, e, T[k]['e'][e]) for k in nah for e in range(len(T[k]['e']))]
+    fr = [(k, e, T[k]['e'][e]) for k in nah if not T[k].get('haus') for e in range(len(T[k]['e']))]
     for k, n, e in fr:                                                                        # Knoten knapp hinter der Stirnwand zeigen das Gelände davor (die Kante baut das Spiel genau auf der Wand)
         if T[k]['tal']: continue
         ox, oz = math.sin(e['a']), math.cos(e['a']); s = (X - e['x']) * ox + (Zz - e['z']) * oz - e['s0']; q = -(X - e['x']) * oz + (Zz - e['z']) * ox; m = (q > -e['qL']) & (q < e['qR']) & (s > -3.9) & (s < 1.5); d = 1.5 - s[m]; XX[m] = X[m] + ox * d; ZZ[m] = Zz[m] + oz * d; imrect |= m
@@ -514,6 +539,7 @@ def eine(a):
     W *= wr.ravel()
     lo, hi = np.ones(len(X)), np.zeros(len(X))                                                   # hi: Einfahrt eines anderen Portals auf derselben Strasse
     for k in nah:
+        if T[k].get('haus'): continue
         for e in T[k]['e']:
             bx = np.array(e['pts']); m = np.where((X > bx[:, 0].min() - 40) & (X < bx[:, 0].max() + 40) & (Zz > bx[:, 1].min() - 40) & (Zz < bx[:, 1].max() + 40))[0]
             if not len(m): continue
@@ -528,12 +554,13 @@ def eine(a):
         t = T[k]; bei = any(rk(e['x'], e['z']) == (ix, iz) for e in t['e']) or any(c in Z and k in Z[c] for c in cs)
         if not bei: continue
         L = t['L']; o = dict(k=k, b=t.get('bahn', 0), n=t['name'], L=round(L), g=t['tal'], mh=t['mh'], P=None, e=[])
-        PP = t['P'] if L <= FAHR or t['tal'] else None
+        if t.get('haus'): o['haus'] = t['haus']
+        PP = t['P'] if L <= FAHR or t['tal'] or t.get('haus') else None
         if PP: q = np.array(PP); o['P'] = [round(float(v), 1) for v in q.ravel()]
         for e in t['e']:
             ox, oz = math.sin(e['a']), math.cos(e['a']); r = {a: e[a] for a in ('x', 'z', 'a', 'c', 'fl', 'w', 'wi', 'y', 'g', 's0', 'cr', 'bogen', 'qL', 'qR')}; r['hs'] = e['hs']; r['nb'] = e.get('nb', [0, 0])
             if e.get('bahn'): r['bahn'] = e['bahn']
-            if not t['tal']:
+            if not t['tal'] and not t.get('haus'):
                 tief = 9.
                 S = np.array([0, -2., -4., -6.5, -tief]); nq = max(5, int(round((e['qL'] + e['qR']) / 2)) + 1); Q = np.linspace(-e['qL'], e['qR'], nq); SS, QQ = np.meshgrid(S, Q, indexing='ij'); s = np.minimum(SS.ravel(), -1.6) + e['s0']; q = QQ.ravel(); pz = hoehe(F, SP, baum, e['x'] + ox * s - oz * q, e['z'] + oz * s + ox * q, nur_feld=True)
                 if L <= 9: pass

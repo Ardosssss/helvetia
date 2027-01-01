@@ -1257,6 +1257,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Belag auf Parkplätzen, Fensterläden ohne schwarze Balken (1.1.2027)
+
+- **Befund Parkplätze:** Unter den parkierten Autos lag das unscharfe Luftbild mit den Flecken der fotografierten Autos. Wo Bäume darüber stehen, war der Boden grün, und es wuchs Gras.
+- **Daten** (`pipeline/parken.py`, Feld `f` in `parken/`, zusammen 23 MB): Umrisse von 109 514 Parkflächen aus OpenStreetMap (ODbL), 3695 davon Kies (`surface`), die übrigen Hartbelag oder ohne Angabe. Rasen und Rasengitter sind weggelassen.
+- **Bild:** Die Flächen kommen in die Bodenkarte der Wege (`pkKarte` in `src/parken.js`, `src/wege.js`). Der Bodenshader zeichnet dort gleichmässigen Belag mit Körnung oder Kies. Helligkeit und Farbton kommen aus der weiten Umgebung im Luftbild. In den scharfen Bildern von Beromünster bleibt das Luftbild. Auf den Flächen wächst kein Gras.
+- **Genähert:** Flächen ohne Angabe zum Belag gelten als Hartbelag.
+- **Befund Fensterläden:** In Beromünster lagen über und unter den Läden schwarze Balken. Leere Stellen im Fensterbild wurden deckend schwarz gezeichnet, weil der Fassadenshader die Durchsichtigkeit überschrieb. Sie werden jetzt weggelassen (`ortGlas` in `src/ort.js`).
+- **Geprüft:** Sursee, Langenthal, Kiesplätze bei Campodolcino und Montreux, ein Dorfplatz im Oberwallis, Fassade in Beromünster, 0 Seitenfehler. Bildzeit am Handy auf dem Parkplatz Sursee (Median, Software-Grafik, je zwei Läufe): vorher 243 und 242 ms, nachher 259 und 270 ms.
+- **Regression** (TAG belag): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,5 Bilder/s (Median 167 ms).
+
 ## Livegang 281 (1.1.2027)
 
 Stand `d2dcaa8` auf https://ardosssss.github.io/helvetia/ geprüft: Parkplätze in Sursee und Langenthal mit den neuen Bauarten, 0 Seitenfehler, 0 HTTP-Fehler.

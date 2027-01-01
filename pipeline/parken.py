@@ -17,13 +17,15 @@ Datei: {"r": [x, z, winkel, n, schritt, laenge, art, ...]} je Reihe 7 ganze Zahl
   art      Stellung (0 quer, 1 laengs, 2 schraeg 60 Grad, 3 schraeg 120 Grad) + 4 * Seite (1: Front zur linken Seite der Reihe)
            + 8 * Zutritt (0 oeffentlich, 1 privat, 2 Kunden, 3 Strassenrand, 4 Hauszufahrt) + 64 Linien zeichnen + 128 blaue Zone
            + 256 einzeln erfasst (Linien zeichnet freizeit.js) + 512 Behindertenparkplatz
+       {"f": [stoff, ringe, n, x, z, dx, dz, ..., n, ...]} Umrisse der Parkflaechen fuer den Bodenbelag, in dm, je Ring n Ecken, die erste
+  absolut, die folgenden als Differenz; stoff 1 Hartbelag oder unbekannt, 2 Kies (surface). Ohne Rasen und Rasengitter.
 Aufruf: PBF=auszug.osm.pbf INDEX=index.json python3 parken.py lesen|legen [x z radius]"""
 import os, sys, json, math, pickle, collections, hashlib
 import numpy as np, shapely
 from shapely.geometry import Polygon, LineString, MultiLineString, Point
 from shapely.ops import unary_union, linemerge
 from shapely.strtree import STRtree
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.environ.get('ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'parken'); ROH = os.path.join(ROOT, 'data', 'parken', 'roh.pkl')
 wx = lambda lon: (lon - 8.225) * 76300
 wz = lambda lat: -(lat - 46.81) * 111200
@@ -32,6 +34,8 @@ HW = {'motorway': 0, 'motorway_link': 0, 'trunk': 0, 'trunk_link': 0, 'primary':
 DEFW = [9, 9, 8, 7, 5.6, 3.6, 5]
 NICHT = ('underground', 'multi-storey', 'rooftop', 'garage_boxes', 'carports', 'sheds', 'boat')
 RAND = ('street_side', 'lane', 'half_on_kerb', 'on_kerb', 'layby', 'shoulder')
+KIES = ('gravel', 'fine_gravel', 'compacted', 'pebblestone', 'unpaved', 'ground', 'dirt', 'sand', 'earth', 'rock', 'gravel;ground')
+GRUEN = ('grass', 'grass_paver', 'grass_pavers', 'wood', 'woodchips', 'mud')
 FEST = ('paved', 'asphalt', 'concrete', 'paving_stones', 'sett', 'concrete:plates', 'concrete:lanes', 'cobblestone')
 KEYS = ('parking', 'access', 'capacity', 'orientation', 'surface', 'markings', 'covered', 'location', 'level', 'layer', 'building', 'indoor', 'parking_space')
 
@@ -218,7 +222,7 @@ def reihen(A, bits):
 
 def teil(auf):
     """Ein Feld von 4 x 4 km bearbeiten."""
-    PK, SP, DW, BD, WG = auf; Z = []; st = collections.Counter()
+    PK, SP, DW, BD, WG = auf; Z = []; FL = []; st = collections.Counter()
     bp = [poly(b) for b in BD if len(b) > 3]; bt = STRtree(bp) if bp else None
     wl = [LineString(w[4]) for w in WG]; wt = STRtree(wl) if wl else None
     spg = []
@@ -240,6 +244,9 @@ def teil(auf):
             p = poly(P, I)
             if p.geom_type == 'MultiPolygon': p = max(p.geoms, key=lambda g: g.area)
             if p.is_empty or p.geom_type != 'Polygon' or not 9 <= p.area <= 120000: st['Flaeche unbrauchbar'] += 1; continue
+            if p.area >= 18 and d.get('surface') not in GRUEN:                                        # Umriss fuer den Bodenbelag
+                q = p.simplify(.25)
+                if q.geom_type == 'Polygon' and not q.is_empty: FL.append((2 if d.get('surface') in KIES else 1, [list(x.coords)[:-1] for x in [q.exterior] + [i for i in q.interiors if Polygon(i).area > 6]])); st['Belag %d' % FL[-1][0]] += 1
             if spt is not None:
                 k = spt.query(p, predicate='intersects'); f = sum(spg[i].area for i in k)
                 if f > .12 * p.area: st['Felder schon erfasst'] += 1; continue
@@ -277,7 +284,7 @@ def teil(auf):
             if PT is not None and len(PT.query(Point(m[0]), predicate='dwithin', distance=6)): continue
             if any(WG[i][1] != 'driveway' and wl[i].distance(B) < WG[i][2] / 2 + .2 for i in wt.query(B.buffer(9))): st['Zufahrt an Strasse'] += 1; continue
             Z.append((m[0][0], m[0][1], math.atan2(u[0][1], u[0][0]), 1, 5.0, 5.0, 1 + (4 if h01(*e, 2) < .7 else 0) + 32)); st['Hauszufahrt'] += 1
-    return Z, st
+    return Z, FL, st
 
 def haupt():
     PK, SP, BD, WG = pickle.load(open(ROH, 'rb')); idx = json.load(open(os.environ['INDEX'])); REG = {(q[0], q[1]) for q in idx['regions']}; T = 4000.; nur = None
@@ -301,10 +308,17 @@ def haupt():
             if q in akt: F[q][4].append(w)
     BD = WG = None; import gc; gc.collect(); gc.freeze()
     from multiprocessing import Pool
-    st = collections.Counter(); reg = collections.defaultdict(list); n = 0; auf = sorted(F.values(), key=lambda f: -len(f[0]) - len(f[2]) / 9)
+    st = collections.Counter(); reg = collections.defaultdict(list); fl = collections.defaultdict(list); n = 0; auf = sorted(F.values(), key=lambda f: -len(f[0]) - len(f[2]) / 9)
     with Pool(int(os.environ.get('KERNE', 3))) as pool:
-        for Z, s in pool.imap_unordered(teil, auf, chunksize=1):
+        for Z, FL, s in pool.imap_unordered(teil, auf, chunksize=1):
             st.update(s); n += 1
+            for stoff, ringe in FL:
+                ix, iz = math.floor(ringe[0][0][0] / 8000), math.floor(ringe[0][0][1] / 8000)
+                if (ix, iz) not in REG: continue
+                o = fl[(ix, iz)]; o += [stoff, len(ringe)]
+                for R in ringe:
+                    o.append(len(R)); vx = vz = 0
+                    for x, z in R: a, b = round((x - ix * 8000) * 10), round((z - iz * 8000) * 10); o += [a - vx, b - vz]; vx, vz = a, b
             for x, z, w, m, schritt, L, art in Z:
                 ix, iz = math.floor(x / 8000), math.floor(z / 8000)
                 if (ix, iz) in REG: reg[(ix, iz)] += [round((x - ix * 8000) * 10), round((z - iz * 8000) * 10), round(w * 1000), m, round(schritt * 100), round(L * 10), art]
@@ -312,6 +326,6 @@ def haupt():
     os.makedirs(OUT, exist_ok=True)
     if nur is None:
         for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
-    for q in (REG if nur is None else reg): json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'r': reg.get(q, [])}, open(os.path.join(OUT, '%d_%d.json' % q), 'w'), separators=(',', ':'))
+    for q in (REG if nur is None else reg): json.dump({'quelle': 'OpenStreetMap-Mitwirkende, ODbL', 'r': reg.get(q, []), 'f': fl.get(q, [])}, open(os.path.join(OUT, '%d_%d.json' % q), 'w'), separators=(',', ':'))
     print(json.dumps(dict(sorted(st.items())), ensure_ascii=False), sum(len(v) // 7 for v in reg.values()), 'Reihen', sum(sum(v[3::7]) for v in reg.values()), 'Plaetze')
 if __name__ == '__main__': lesen() if sys.argv[1] == 'lesen' else haupt()

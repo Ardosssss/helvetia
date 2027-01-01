@@ -60,14 +60,15 @@ function ortAtlas() { if (_ortMat) return _ortMat;
   _ortMat = stilMaterial(map, em); _ortMat.alphaTest = .02; ortGlas(_ortMat, new THREE.CanvasTexture(cgl)); return _ortMat; }
 // Scheiben spiegeln den Himmel (Farben des aktuellen Himmels): flach betrachtet stark, frontal schwach (Fresnel); unter dem Horizont die Gegenseite, dunkel
 function ortGlas(m, mask) { const vor = m.onBeforeCompile;
-  m.onBeforeCompile = sh => { vor(sh); sh.uniforms.glMask = { value: mask }; sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor;
+  m.onBeforeCompile = sh => { vor(sh); sh.fragmentShader = sh.fragmentShader.replace('diffuseColor.a = opacity;', 'diffuseColor.a = sampledDiffuseColor.a < .25 ? 0.0 : opacity;');   // leere Stellen des Bilds weglassen (alphaTest), sonst schwarze Balken über und unter den Läden
+    sh.uniforms.glMask = { value: mask }; sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor;
     sh.fragmentShader = 'uniform sampler2D glMask; uniform vec3 glTop, glHor;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `#ifdef USE_MAP
     { float gm = texture2D(glMask, vMapUv).r; if (gm > .01) { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float up = dot(rf, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
       vec3 refl = up > 0.0 ? mix(glHor, glTop, clamp(up * 1.6, 0.0, 1.0)) : glHor * .32; float fr = .07 + .78 * pow(1.0 - clamp(dot(normal, vd), 0.0, 1.0), 4.0);
       outgoingLight = mix(outgoingLight, refl * .85, gm * fr); } }
     #endif
     #include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => 'stilmask-glas'; }
+  m.customProgramCacheKey = () => 'stilmask-glas2'; }
 // schlichte Wand: Verputz (0) oder Holzschalung (1), Farbe aus den Ecken
 function ortWandMat(holz) { const i = holz ? 1 : 0; if (_ortWand[i]) return _ortWand[i];
   const t = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0eee8'; g.fillRect(0, 0, w, h); const im = g.getImageData(0, 0, w, h), D = im.data; for (let p = 0, j = 0; p < D.length; p += 4, j++) { const n = (h2(j % w + 3, (j / w | 0) + 77) - .5) * 14 + (h2((j % w >> 4) + 9, (j / w | 0) >> 4) - .5) * 6; D[p] += n; D[p + 1] += n; D[p + 2] += n; } g.putImageData(im, 0, 0);

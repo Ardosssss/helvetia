@@ -1258,6 +1258,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gemähter Rasen um die Häuser, Baumart nach Meereshöhe (1.1.2027)
+
+- **Befund** (zehn zufällige Strassenansichten, mit dem Luftbild verglichen): In den Dörfern standen hohe Blumenwiesen bis an die Hausmauern, auf Höfen und in Gärten viele Fichten. An einem Bergsee lagen grüne Platten, auf einem Parkplatz Felsrisse, und das Höhenschild an Tunneln hatte schwarze Ecken.
+- **Rasen** (`src/wiese.js`, `hausNah` in `src/c_zone.js`): Um die Häuser wachsen kurze Halme von 5 bis 11 cm mit einzelnen Gänseblümchen. Der Abstand zum nächsten Dach kommt aus einer Karte mit 1-m-Feldern: 9 m bei Einzelhöfen, 18 m im Dorf, 26 m in dichten Siedlungen, in der Stadt überall. Entlang der Strassen ist ein Streifen von 1,9 m ab Fahrbahnrand kürzer gemäht. Breiten und Höhen genähert.
+- **Baumart** (`trArt` in `src/c_zone.js`, Prüfung `pipeline/baumart.py`): Ausserhalb des Waldes entschied bisher die Kronenform im Höhenmodell, ob ein Baum eine Fichte ist. Der Vergleich mit 26 868 Bäumen bekannter Art aus OpenStreetMap (ODbL) in 63 Regionen zeigt, dass die Form dafür nichts taugt. Für frei stehende Bäume gilt jetzt der Anteil nach Meereshöhe:
+
+| Meereshöhe | Nadelbäume laut OpenStreetMap | bisher im Spiel | jetzt |
+| --- | --- | --- | --- |
+| unter 650 m | 5 bis 20 % | 34 bis 37 % | 14 % |
+| 800 bis 1000 m | 16 bis 75 % | 43 % | 21 bis 62 % |
+| 1000 bis 1200 m | 84 bis 96 % | 55 % | 62 bis 96 % |
+| über 1200 m | 99 % | 69 bis 79 % | 96 bis 98 % |
+
+  Welcher Baum es ist, bleibt Zufall. Bäume im dichten Bestand behalten den Waldmischungsgrad des BAFU, Bäume aus OpenStreetMap ihre eingetragene Art.
+- **Weitere Korrekturen:** Ufervegetation über 1500 m ist kein mannshohes Schilf mehr (`src/acker.js`). Parkplätze im Gebirge haben keine Felsrisse (`src/a_core.js`). Das Höhenschild an Tunneln hat durchsichtige Ecken (`src/portale.js`).
+- **Geprüft:** Schongau, Moos, Hof bei Schaffhausen, Zürich Sonneggstrasse, Beromünster, Grosser St. Bernhard, Lac de Joux, 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Moos am Desktop 655 und 581 ms, am Handy 202 und 190 ms; Zürich am Handy 237 und 224 ms.
+- **Regression** (TAG rasen): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 900 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,3 Bilder/s (Median 167 ms).
+
 ## Livegang 283 (1.1.2027)
 
 Stand `cf0b917` auf https://ardosssss.github.io/helvetia/ geprüft: Waldstrasse bei Köniz, Bristenstrasse am Tunnelportal und Funkwiesenstrasse in Zürich mit den neuen Breiten, 0 Seitenfehler, 0 HTTP-Fehler.

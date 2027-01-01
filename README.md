@@ -146,6 +146,7 @@ python3 bruecken_hoehen.py liste && python3 bruecken_hoehen.py messen && BAHN=1 
 python3 treppen.py         # Aussentreppen aus OSM -> treppen/
 python3 parken.py lesen && python3 parken.py legen   # Plätze für parkierte Autos aus OSM -> parken/ (PBF, INDEX)
 TLM=<Ordner mit swissTLM3D_TLM_STRASSE.shp> python3 breiten.py   # Breite und Belag der Strassen aus swissTLM3D -> breite/ (REG)
+PBF=<Auszug> TRZ=<Ordner mit r/*.trz> python3 baumart.py   # Prüfung: Anteil Nadelbäume je Höhenstufe (OSM) gegen die Bäume im Spiel
 python3 wege.py            # Feld-, Wald- und Wanderwege aus OSM für den Boden aus der Nähe -> wege/
 python3 trees.py           # echte Bäume im Schwerpunktgebiet (swissSURFACE3D minus swissALTI3D, rund 25 GB Download; braucht die Kacheln von hires.py)
 python3 fotos.py           # echte Fotos mit GPS (Wikimedia Commons, aus data/neu/) für die Fotoansicht im Spiel -> f/

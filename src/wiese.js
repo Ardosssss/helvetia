@@ -15,6 +15,8 @@ function wiInit() {
     for (let i = 0; i < 90; i++) halm(8 + r() * (w - 16), h * (.45 + r() * .5), 1.2 + r() * .9, (r() - .5) * 60, 185 + r() * 65, r() < .15);            // lange Halme
     for (let i = 0; i < 9; i++) { const x = 20 + r() * (w - 40), y = h * (.03 + r() * .16), k = (r() - .5) * 20; g.strokeStyle = 'rgb(196,186,128)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x, h * .5, x + k, y + 8); g.stroke();
       g.fillStyle = 'rgb(206,192,138)'; g.beginPath(); g.ellipse(x + k, y + 12, 2.6, 13, k * .012, 0, TAU); g.fill(); } }, 512, 256);                                           // Rispen
+  const kurz = wiTextur((g, w, h) => { const r = rng32(5150); g.lineCap = 'round'; for (let i = 0; i < 520; i++) { const x = 4 + r() * (w - 8), hh = h * (i < 300 ? .3 + r() * .35 : .5 + r() * .48), k = (r() - .5) * 12, l = 160 + r() * 80, gelb = r() < .07;      // gemähter Rasen: kurze dichte Halme, 512 Pixel auf 1,1 m, 128 Pixel auf 6 bis 9 cm
+      const gr = g.createLinearGradient(0, h, 0, h - hh), c = f => `rgb(${l * (gelb ? 1.02 : .84) * f | 0},${l * f | 0},${l * (gelb ? .68 : .68) * f | 0})`; gr.addColorStop(0, c(.66)); gr.addColorStop(.6, c(.95)); gr.addColorStop(1, c(1.08)); g.strokeStyle = gr; g.lineWidth = 1.5 + r() * .9; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + k * .2, h - hh * .6, x + k, h - hh); g.stroke(); } }, 512, 128);
   const blueten = wiTextur((g, w, h) => { const r = rng32(815); for (let i = 0; i < 6; i++) { const x = 14 + r() * (w - 28), y = h * (.12 + r() * .45), s = 3.8 + r() * 3;
       g.strokeStyle = '#6f8a4e'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, h); g.lineTo(x + (r() - .5) * 6, y); g.stroke();
       g.fillStyle = '#ffffff'; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; g.beginPath(); g.arc(x + Math.cos(a) * s * .7, y + Math.sin(a) * s * .7, s * .42, 0, TAU); g.fill(); }
@@ -22,8 +24,8 @@ function wiInit() {
   const busch = (n, b, hoch) => { const P = [], U = [], N = [], I = []; for (let k = 0; k < n; k++) { const a = k / n * Math.PI, cx = Math.cos(a) * b / 2, sz = Math.sin(a) * b / 2, o = P.length / 3;
       P.push(-cx, 0, -sz, cx, 0, sz, cx, hoch, sz, -cx, hoch, -sz); U.push(0, 0, 1, 0, 1, 1, 0, 1); N.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0); I.push(o, o + 1, o + 2, o, o + 2, o + 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
-  const horst = (n, b) => { const P = [], U = [], N = [], I = [], r = rng32(909); for (let k = 0; k < n; k++) {      // Büschel: kleine Halmflächen, über rund 1 m gestreut, jede anders gedreht und leicht nach aussen geneigt, jede mit einem anderen Ausschnitt der Textur
-      const a = k * 2.4 + r() * .8, d = Math.sqrt((k + .3) / n) * (coarse ? .66 : .54), x = Math.cos(a) * d, z = Math.sin(a) * d, w = r() * Math.PI, cx = Math.cos(w) * b / 2, cz = Math.sin(w) * b / 2, nx = x * .35 + (r() - .5) * .16, nz = z * .35 + (r() - .5) * .16, u = r() * (1 - b / 1.1), v = u + b / 1.1, h = .78 + r() * .3, o = P.length / 3;
+  const horst = (n, b, neig = 1) => { const P = [], U = [], N = [], I = [], r = rng32(909); for (let k = 0; k < n; k++) {      // Büschel: kleine Halmflächen, über rund 1 m gestreut, jede anders gedreht und leicht nach aussen geneigt, jede mit einem anderen Ausschnitt der Textur
+      const a = k * 2.4 + r() * .8, d = Math.sqrt((k + .3) / n) * (coarse ? .66 : .54), x = Math.cos(a) * d, z = Math.sin(a) * d, w = r() * Math.PI, cx = Math.cos(w) * b / 2, cz = Math.sin(w) * b / 2, nx = (x * .35 + (r() - .5) * .16) * neig, nz = (z * .35 + (r() - .5) * .16) * neig, u = r() * (1 - b / 1.1), v = u + b / 1.1, h = .78 + r() * .3, o = P.length / 3;
       P.push(x - cx, 0, z - cz, x + cx, 0, z + cz, x + cx + nx, h, z + cz + nz, x - cx + nx, h, z - cz + nz); U.push(u, 0, v, 0, v, 1, u, 1); N.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0); I.push(o, o + 1, o + 2, o, o + 2, o + 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
   const wind = m => { m.onBeforeCompile = sh => { sh.uniforms.wTime = waterTime; sh.vertexShader = 'uniform float wTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -47,7 +49,7 @@ function wiInit() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifndef FLAT_SHADED\nnormal = normalize( vNormal );\n#endif'); }; return m; };   // Rückseiten wie Vorderseiten beleuchten (sonst schwarze Halme)
   WI.wind = wind; const mat = (map, at) => wind(new THREE.MeshLambertMaterial({ map, alphaTest: at, side: THREE.DoubleSide }));
   const mk = (geo, m, n) => { const ms = new THREE.InstancedMesh(geo, m, n); ms.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ms.setColorAt(0, new THREE.Color(1, 1, 1)); ms.count = 0; ms.frustumCulled = false; ms.castShadow = false; ms.receiveShadow = true; scene.add(ms); return ms; };
-  WI.gras = mk(horst(12, coarse ? .36 : .34), mat(halme, .4), coarse ? 7000 : 18000); WI.blumen = mk(busch(2, .3, 1), mat(blueten, .5), coarse ? 1200 : 3500);
+  WI.gras = mk(horst(12, coarse ? .36 : .34), mat(halme, .4), coarse ? 7000 : 18000); WI.blumen = mk(busch(2, .3, 1), mat(blueten, .5), coarse ? 1200 : 3500); WI.rasen = mk(horst(coarse ? 14 : 22, coarse ? .36 : .26, .16), mat(kurz, .4), coarse ? 3000 : 10000);
 }
 function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) an einer Stelle; scharfe Ortskacheln werden dafür einmal verkleinert ausgelesen
   if (!im || x < im.x0 || x > im.x1 || z < im.z0 || z > im.z1) im = imgAt(x, z); if (!im) return null; let px = im.px, pw = im.pw;
@@ -66,7 +68,7 @@ function wiBoden(R, G, B, dichte, scharf) { let c = [wiLin(R / 255), wiLin(G / 2
 function wiRausch(x, z) { const f = (a, b) => h2(Math.floor(a), Math.floor(b)), xi = x - Math.floor(x), zi = z - Math.floor(z), u = xi * xi * (3 - 2 * xi), v = zi * zi * (3 - 2 * zi);
   return lerp(lerp(f(x, z), f(x + 1, z), u), lerp(f(x, z + 1), f(x + 1, z + 1), u), v); }
 function wiZelle(ci, cj) {                            // Büschel und Blumen einer 8-m-Zelle, fest an die Welt gebunden (kein Flimmern beim Gehen)
-  const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2),
+  const C = WI.C, r = rng32(ci * 73856093 ^ cj * 19349663), G = [], B = [], K = [], st = coarse ? 1.05 : .75, im = imgAt(ci * C + C / 2, cj * C + C / 2),
     dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), acker = akFelder(ci * C, cj * C, ci * C + C, cj * C + C) || [], kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
     flaechen = wiFlaechen(ci * C, cj * C, C), ort = PLACES.some(p => Math.hypot(ci * C - p.x, cj * C - p.z) < p.r + 250);   // im Ort hat jede Strasse cls 1–4 ein Trottoir
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
@@ -82,12 +84,14 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue; const gx = (H(x + .6, z) - y) / .6, gz = (H(x, z + .6) - y) / .6, steil = Math.hypot(gx, gz);
     if (steil > 1.1 && r() < (steil - 1.1) / .6) continue;                                      // ab 48° immer spärlicher, ab 60° Fels
-    if (alp && r() > .75) continue; const hoch = wiRausch(x / 55, z / 55), alt = y, hh = (alp ? .6 : 1) * (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12, sx = (1 + r() * .5) * (steil > .7 ? .75 : 1), k = .9 + r() * .25;
-    const F = wiBoden(R, Gc, Bc, dichte, f[4]); F[2] = Math.min(F[2], F[1] * .72); if (!alp) F[0] = Math.min(F[0], F[1] * .95); const lu = .2126 * F[0] + .7152 * F[1] + .0722 * F[2], sat = (c, h) => Math.max(0, lu + (c - lu) * 1.12) * k * h;   // Halme sind nie bläulich (im Schatten aufgenommener Rasen); etwas satter als das (dunstige) Luftbild
-    G.push(x, y - .02, z, r() * TAU, sx, hh, sat(F[0], WI.hell[0]), sat(F[1], WI.hell[1]), sat(F[2], WI.hell[2]), gx, gz);
-    if (!feld && hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
+    if (alp && r() > .75) continue; const hoch = wiRausch(x / 55, z / 55), alt = y, rasen = !feld && !alp && dichte > 3 && (dichte > 150 || hausNah(x, z) < (dichte > 60 ? 26 : dichte > 12 ? 18 : 9) + (wiRausch(x / 7 + 40, z / 7) - .5) * 5), rand = !rasen && nr && nr.rd.cls <= 4 && nr.d < nr.rd.w / 2 + 1.9,   // gemäht: Rasen um die Häuser und in der Stadt, Streifen entlang der Strassen
+      hh = rasen ? .055 + .03 * wiRausch(x / 4, z / 4 + 9) + r() * .02 : ((alp ? .6 : 1) * (pr >= 3 ? .14 : .2) + .5 * hoch * hoch + r() * .12) * (rand ? .45 : 1), sx = (1 + r() * .5) * (steil > .7 ? .75 : 1), k = .9 + r() * .25;
+    const F = wiBoden(R, Gc, Bc, dichte, f[4]); F[2] = Math.min(F[2], F[1] * .72); if (!alp) F[0] = Math.min(F[0], F[1] * .95); const lu = .2126 * F[0] + .7152 * F[1] + .0722 * F[2], ton = rasen ? .84 : 1, sat = (c, h) => Math.max(0, lu + (c - lu) * 1.12) * k * h * ton;   // Halme sind nie bläulich (im Schatten aufgenommener Rasen); etwas satter als das (dunstige) Luftbild
+    (rasen ? K : G).push(x, y - (rasen ? .008 : .02), z, r() * TAU, sx, hh, sat(F[0], WI.hell[0]), sat(F[1], WI.hell[1]), sat(F[2], WI.hell[2]), gx, gz);
+    if (rasen) { if (hoch > .3 && r() < .10) B.push(x, y - .01, z, r() * TAU, .7 + r() * .5, hh + .035, .9, .9, .85, gx, gz); continue; }   // Gänseblümchen
+    if (!feld && !rand && hoch > .45 && r() < (alt > 1300 ? .28 : .14) * hoch) { const q = r(), c = alt > 1400 && q < .12 ? [.25, .38, .95] : q < .42 ? [1, 1, .97] : q < .74 ? [1, .86, .15] : q < .9 ? [.72, .5, .9] : [.93, .45, .62];
       B.push(x + (r() - .5) * .6, y - .02, z + (r() - .5) * .6, r() * TAU, .8 + r() * .5, hh * (.8 + r() * .5) + .08, wiLin(c[0]), wiLin(c[1]), wiLin(c[2]), gx, gz); } }
-  return { G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2), dv: DACHB.ver || 0 }; }
+  return { K: new Float32Array(K), G: new Float32Array(G), B: new Float32Array(B), pr: im ? im.pr : -1, reg: wiRegion(ci * C + C / 2, cj * C + C / 2), dv: DACHB.ver || 0 }; }
 function wiRegion(x, z) { const R = regions.get(RK(Math.floor(x / REG), Math.floor(z / REG))); return !R ? 'keine' : R.state; }   // 'ready' = Höhen, Strassen, Bäume geladen
 function wiDichte(x, z) { for (const R of regions.values()) { if (R.state !== 'ready' || !R.b3 || x < R.x0 || x >= R.x0 + REG || z < R.z0 || z >= R.z0 + REG) continue;      // Gebäude im 400-m-Feld
     if (!R.wiB) { R.wiB = new Map(); for (const C of R.b3.ch) R.wiB.set(Math.floor((C.x - R.x0) / 400) + ',' + Math.floor((C.z - R.z0) / 400), C.n); }
@@ -110,7 +114,7 @@ function wiFuellen(ms, liste, feld, ox, oz, px, pz, R) { let n = 0; const cap = 
   ms.count = n; ms.position.set(ox, 0, oz); ms.instanceMatrix.needsUpdate = true; if (ms.instanceColor) ms.instanceColor.needsUpdate = true; }
 function updWiese(px, pz, py, fz) {
   if (!WI.gras) { try { wiInit(); } catch (e) { WI.aus = true; console.warn('Wiese', e); } } if (WI.aus) return;
-  const flug = py - H(px, pz) > 30 || (fz && fz.t.heli), R = fz ? Math.min(WI.R, 26) : WI.R; WI.gras.visible = WI.blumen.visible = !flug; if (flug) return;
+  const flug = py - H(px, pz) > 30 || (fz && fz.t.heli), R = fz ? Math.min(WI.R, 26) : WI.R; WI.gras.visible = WI.blumen.visible = WI.rasen.visible = !flug; if (flug) return;
   const C = WI.C, i0 = Math.floor((px - R) / C), i1 = Math.floor((px + R) / C), j0 = Math.floor((pz - R) / C), j1 = Math.floor((pz + R) / C), t0 = performance.now(); let neu = 0, fehlt = 0;
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i + ',' + j; if (WI.zellen.has(k)) continue; if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R) continue;
     if (busy || performance.now() - t0 > (coarse ? 3 : 5)) { fehlt++; continue; } const rz = wiRegion(i * C + C / 2, j * C + C / 2);
@@ -127,7 +131,7 @@ function updWiese(px, pz, py, fz) {
   if ((neu || Math.hypot(px - WI.cx, pz - WI.cz) > (fz ? 7 : 3)) && jetzt - (WI.ft || 0) > 120) { WI.cx = px; WI.cz = pz; WI.ft = jetzt; const L = [];
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { WI.zellen.delete(k); continue; }
       L.push(Z); }
-    const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
+    const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.rasen, L, 'K', ox, oz, px, pz, R * .8); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter
 }
 function wiesenNeu() { ackerNeu(); WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern

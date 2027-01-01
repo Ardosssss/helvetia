@@ -352,7 +352,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
   if (wz && wz.water && wz.water.length) d.water = (d.water || []).concat(wz.water);
   if (gb && gb.bld && gb.bld.length) d.bld = (d.bld || []).concat(gb.bld);   // Gebäude jenseits der Grenze (grenzbauten/, pipeline/grenzbauten.py): der Schweizer OSM-Auszug endet an der Grenze   // Grenzseen und Wasser im Grenzgebiet (wasser/, pipeline/grenzseen.py): im Schweizer OSM-Auszug ohne Fläche
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
-  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr || bo) trInit(R, tr, bo);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
+  R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr || bo) { trInit(R, tr, bo); if (R.tr) trArt(R); }      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
   const M = coarse ? 1024 : 2048, sc = M / REG, mc = document.createElement('canvas'); mc.width = mc.height = M; const mg = mc.getContext('2d', { willReadFrequently: true }); mg.fillStyle = '#f00'; const wpolys = [];
   for (const w of d.water) { const mk = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new THREE.Vector2(a[i] / 10, a[i + 1] / 10)); return o; }, con = mk(w.o), holes = (w.h || []).map(mk).filter(h => h.length > 2); if (con.length < 3) continue; wpolys.push([con, holes]);
@@ -637,6 +637,14 @@ function trInit(R, buf, bo) { let nC = 0, dir = null, U0 = null;
       U[o * 3] = Math.round(x * 4); U[o * 3 + 1] = Math.round(z * 4); U[o * 3 + 2] = Math.min(255, Math.round(h * 4)) | Math.min(63, Math.round(r * 4)) << 8 | nd << 14 | 32768; I[o++] = 4294967295; }
     ch.push(mk(k, o - o0, o0 * 3)); }
   R.tr = { U, ch, I }; }
+/* Nadel- oder Laubbaum ausserhalb des Waldes: Die Form der Krone im Höhenmodell sagt darüber nichts (geprüft an 26 868 Bäumen mit bekannter Art in OpenStreetMap), im Flachland
+   standen so 34 % Fichten in Gärten und auf Höfen statt rund 10 %, im Jura über 1200 m zu wenige (69 statt 99 %). Für frei stehende Bäume (unter 5 auf 30 × 30 m) gilt darum der Anteil
+   nach Meereshöhe; im Bestand bleibt der Waldmischungsgrad (BAFU) aus der Datei. Welcher Baum es ist: fester Zufall, genähert. Krone nach derselben Formel wie pipeline/baeume_ch.py. */
+function trArt(R) { const U = R.tr.U, D = R.dem, G = new Uint16Array(42 * 42), kr = (h, t) => t ? clamp(.7 + .13 * h, 1.2, 4) : clamp(.9 + .22 * h, 1.6, 7.5);
+  for (const C of R.tr.ch) { G.fill(0); const e = C.off + C.n * 3, zelle = p => (Math.min(39, U[p + 1] / 40 | 0) + 1) * 42 + Math.min(39, U[p] / 40 | 0) + 1; for (let p = C.off; p < e; p += 3) G[zelle(p)]++;
+    for (let p = C.off; p < e; p += 3) { const v = U[p + 2]; if (v >> 15) continue; const q = zelle(p); if (G[q] + G[q - 1] + G[q + 1] + G[q - 42] + G[q - 43] + G[q - 41] + G[q + 42] + G[q + 41] + G[q + 43] > 4) continue;
+      const y = D[Math.round((C.z0 + U[p + 1] / 4) / LATT) * NL + Math.round((C.x0 + U[p] / 4) / LATT)], t = h2(U[p] + C.x0 * 4, U[p + 1] + C.z0 * 4) < .14 + .84 * sstep(700, 1250, y) ? 1 : 0, t0 = v >> 14 & 1; if (t === t0) continue;
+      const h = (v & 255) / 4, r = kr(h, t) * clamp((v >> 8 & 63) / 4 / kr(h, t0), 1, 1.6); U[p + 2] = v & 255 | Math.min(63, Math.round(r * 4)) << 8 | t << 14; } } }
 function trFree(R, C) { if (!C.ms) return; if (C.lod === 2) { WALD.dirty = true; BKR.neu = true; } for (const m of C.ms) { R.g.remove(m); m.dispose(); } const dead = new Set(C.ms); R.far = R.far.filter(m => !dead.has(m)); C.ms = null; C.lod = 0; }
 // Lage, Grösse und Farbe eines Baums (p: Stelle in R.tr.U), gemeinsam für den fernen Baum (trBuild) und den nahen (baeume.js)
 function trLage(R, C, p, wide) { const U = R.tr.U, v = U[p + 2], t = v >> 14 & 1, x = C.x0 + U[p] / 4, z = C.z0 + U[p + 1] / 4, h = (v & 255) / 4, r = (v >> 8 & 63) / 4, X = x + R.x0, Z = z + R.z0, y = H(X, Z);
@@ -727,7 +735,7 @@ function lichtglockeUpd(px, pz, now) {
    Neben den Häusern zeigt eine 800-m-Kachel das gekippte Haus: Wand und Dach liegen im Bild um k · Höhe nach Norden oder Süden auf dem Boden (k aus ort/dachversatz.bin).
    Grün: Abstand (0,1 m, 40 = 0) nach innen zur äusseren Kante dieser Zone, Blau: Anteil des freien Bodens dahinter, Alpha: Richtung (255 Süden). Der Bodenshader
    (withDetail) holt die Farbe dort gespiegelt vom freien Boden hinter der Kante; wo keiner ist (enge Gassen), gilt der neutrale Belag. */
-const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: '-', px: new Uint8Array(512 * 512 * 4), h: new Float32Array(512 * 512) };
+const DACHB = { N: 512, x0: -1e9, z0: -1e9, t: 0, nb: '-', px: new Uint8Array(512 * 512 * 4), h: new Float32Array(512 * 512), d: new Uint8Array(512 * 512).fill(255) };   // d: Abstand zum nächsten Dach in Viertelmetern (hausNah)
 DACHB.tex = new THREE.DataTexture(DACHB.px, 512, 512, THREE.RGBAFormat); DACHB.tex.magFilter = DACHB.tex.minFilter = THREE.LinearFilter; DACHB.tex.needsUpdate = true;
 DACHB.uTex = { value: DACHB.tex }; DACHB.uRect = { value: new THREE.Vector3(-1e9, -1e9, 1 / 512) };
 function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(), cx = Math.round(px / 32) * 32 - S / 2, cz = Math.round(pz / 32) * 32 - S / 2;
@@ -744,6 +752,9 @@ function dachbodenUpd(px, pz) { const N = DACHB.N, S = N, now = performance.now(
           if (Math.abs(det) < .05) continue;   // Wanddreiecke (im Grundriss ohne Fläche)
           const k0 = Math.max(0, Math.floor(Math.min(ax, ax + qx, ax + rx))), k1 = Math.min(N - 1, Math.ceil(Math.max(ax, ax + qx, ax + rx))), j0 = Math.max(0, Math.floor(Math.min(az, az + qz, az + rz))), j1 = Math.min(N - 1, Math.ceil(Math.max(az, az + qz, az + rz)));
           for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) { const ex = k + .5 - ax, ez = j + .5 - az, l1 = (ex * rz - rx * ez) / det, l2 = (qx * ez - ex * qz) / det; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) { const y = ya + l1 * yq + l2 * yr, q = j * N + k; if (y > HH[q]) HH[q] = y; } } } } } }
+  { const d = DACHB.d; for (let q = 0; q < N * N; q++) d[q] = HH[q] >= 0 ? 0 : 255;                    // Abstandskarte: einmal vorwärts, einmal rückwärts
+    for (let j = 1; j < N - 1; j++) for (let q = j * N + 1, e = q + N - 2; q < e; q++) { const v = Math.min(d[q - 1] + 4, d[q - N] + 4, d[q - N - 1] + 6, d[q - N + 1] + 6); if (v < d[q]) d[q] = v; }
+    for (let j = N - 2; j > 0; j--) for (let q = j * N + N - 2, e = q - N + 2; q > e; q--) { const v = Math.min(d[q + 1] + 4, d[q + N] + 4, d[q + N + 1] + 6, d[q + N - 1] + 6); if (v < d[q]) d[q] = v; } }
   dachKipp(P, HH, N, cx, cz);
   DACHB.tex.needsUpdate = true; DACHB.uRect.value.set(cx, cz, 1 / S); }
 // je 1-m-Spalte von Nord nach Süd (k > 0) und zurück (k < 0): wie weit reicht das gekippte Bild der Häuser über ihre Wand hinaus?
@@ -760,6 +771,7 @@ function dachKipp(P, HH, N, cx, cz) { const K = new Float32Array(N), hat = DVERS
         for (let m = Math.max(0, j - 2); m < Math.min(N, e + 3); m++) { const q = (at(m) * N + i) * 4; if (m >= j && m < e && !frei) P[q] = 255; if (!frei) continue; P[q + 1] = clamp((ende - m - .5) * 10 + 40, 0, 255) | 0; P[q + 2] = b; P[q + 3] = r > 0 ? 255 : 0; }
         reich = -1e9; j = e - 1; } } } }
 function bodenDz(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); if (k < 0 || j < 0 || k >= D.N || j >= D.N) return 0; const q = (j * D.N + k) * 4, s = (D.px[q + 1] - 40) / 10; return s > 0 ? (D.px[q + 3] > 127 ? 1 : -1) * s * (1 + D.px[q + 2] / 255) : 0; }   // wo (x, z) in der gekippten Zone liegt: Abstand zur gespiegelten Stelle
+function hausNah(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); return k >= 0 && j >= 0 && k < D.N && j < D.N ? D.d[j * D.N + k] / 4 : 64; }   // Meter bis zum nächsten Dach (höchstens 64)
 function dachUnter(x, z) { const D = DACHB, k = Math.floor(x - D.x0), j = Math.floor(z - D.z0); return k >= 0 && j >= 0 && k < D.N && j < D.N && D.px[(j * D.N + k) * 4] > 0; }   // liegt (x, z) unter einem Dach (Karte oben)?
 function freeRegion(R) { R.dead = true; if (R.brB) BR.bahn.delete(R.brB); if (R.dg) dgWeg(R); regions.delete(RK(R.ix, R.iz)); _lr = null; if (R.fi) feinWeg(R); scene.remove(R.g); R.g.traverse(o => { if (o.geometry && o.geometry !== zFirGeo && o.geometry !== zLeafGeo && o.geometry !== zFirGeo2 && o.geometry !== zLeafGeo2 && !zTrunkGeo.includes(o.geometry)) o.geometry.dispose(); }); if (R.set) freeRoadSet(R.set); dirtyRect(R.x0 - 30, R.z0 - 30, R.x0 + REG + 30, R.z0 + REG + 30, 1); if (typeof onRegionGone === 'function') onRegionGone(R); }
 let regIndex = new Set(), regBusy = 0;

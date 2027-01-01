@@ -1257,6 +1257,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 280 (1.1.2027)
+
+Stand `86d6034` auf https://ardosssss.github.io/helvetia/ geprüft: Figur in Bern und Strasse in Zürich-Oerlikon um 17 Uhr, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Scharfe Sonnenschatten in der Nähe (1.1.2027)
 
 - **Befund:** Eine einzige Schattenkarte deckte 340 m, ein Bildpunkt war 17 cm breit. Der Versatz gegen Selbstschatten betrug zusammen rund 90 cm. Der Schatten der Figur begann darum neben den Schuhen, kleine Dinge wie Bankbeine oder Blätter warfen keinen Schatten.

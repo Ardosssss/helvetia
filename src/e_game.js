@@ -233,7 +233,7 @@ function updEnv(target) {
   skyU.top.value.copy(SKY.topN).lerp(SKY.topD, day).lerp(SKY.twilight, dusk * .82); cA.copy(SKY.horN).lerp(SKY.horD, day).lerp(SKY.dusk, dusk * .9); const gl = skyU.glowCol.value.copy(SKY.glocke).multiplyScalar(1 - day), gm = GLOCKE.m || 0; skyU.glowM.value = gm; const tp = skyU.top.value; tp.r += gl.r * gm * .15; tp.g += gl.g * gm * .15; tp.b += gl.b * gm * .15; cA.r += gl.r * gm; cA.g += gl.g * gm; cA.b += gl.b * gm; skyU.hor.value.copy(cA); scene.fog.color.copy(cA); bgScene.fog.color.copy(cA);
   skyU.sunCol.value.setRGB(1, .92 - .42 * dusk, .76 - .56 * dusk).multiplyScalar(sstep(-.10, .04, el)); skyU.duskK.value = dusk * .9;
   if (el > -.05) { _v.set(sd.x, Math.max(sd.y, .14), sd.z).normalize(); sun.color.setRGB(1, lerp(.72, .96, day), lerp(.5, .88, day)); sun.color.g *= 1 - .28 * dusk; sun.color.b *= 1 - .48 * dusk; sun.intensity = .25 + 2.7 * day; } else { const md = HM.mondDir, mh = md ? sstep(-.02, .35, md.y) : 0; if (mh > 0) _v.set(md.x, Math.max(md.y, .14), md.z).normalize(); else _v.set(-.3, .8, .4).normalize(); sun.color.setRGB(.55, .65, 1); sun.intensity = md ? .25 + .5 * HM.mondK * mh : .55; }   // Nachtlicht vom Mond (src/himmel.js): Richtung, nach Phase und Höhe; ohne Mond schwach
-  sun.position.copy(target).addScaledVector(_v, 520); sun.target.position.copy(target); sun2.position.copy(_v); sun2.color.copy(sun.color); sun2.intensity = sun.intensity;
+  sun.position.copy(target).addScaledVector(_v, 520); sun.target.position.copy(target); sun2.position.copy(_v); sun2.color.copy(sun.color); sun2.intensity = sun.intensity; schattenNah(_sm.copy(camera.getWorldDirection(_sm)).setY(0).normalize().multiplyScalar(13).add(target), _v);
   hemi.intensity = hemi2.intensity = .42 + 1.35 * day;
   // Augenanpassung: bei tiefer Sonne fällt die Beleuchtung waagrechter Flächen im Spiel auf ein Fünftel des Mittags (Sonne 65° hoch), das Auge gleicht das zum grossen Teil
   // aus. Sonne und Himmelslicht werden darum mit (Mittag / jetzt)^0,6 verstärkt, höchstens 2,5-fach, voll ab Sonnenaufgang, bis 6° unter dem Horizont auslaufend (die Nacht
@@ -242,8 +242,8 @@ function updEnv(target) {
 }
 
 /* ============================================================ Schleife */
-const camT = new THREE.Vector3(); let slowAcc = 0, slowN = 0, lastW = 0, lastH = 0, last = 0, hudT = 0, saveT = 0, strT = 0, menuAng = 0, pick = 0;
-function setShadows(on) { sun.castShadow = on; renderer.shadowMap.enabled = on; for (const b of blobs) b.visible = !on; }
+const camT = new THREE.Vector3(), _sm = new THREE.Vector3(); let slowAcc = 0, slowN = 0, lastW = 0, lastH = 0, last = 0, hudT = 0, saveT = 0, strT = 0, menuAng = 0, pick = 0;
+function setShadows(on) { sun.castShadow = on; sunN.castShadow = on && !coarse; renderer.shadowMap.enabled = on; for (const b of blobs) b.visible = !on; }
 function stream(px, pz, py) {
   updRegions(px, pz); updNatRoads(px, pz); pumpImages();
   const lim = VIEW + Math.max(0, py - H(px, pz) - 40) * 3;
@@ -268,7 +268,7 @@ function fpsMess(d) { _fpsN++; _fpsT += d; _fpsD.push(d); if (_fpsT < 1) return;
 function frame(now) {
   requestAnimationFrame(frame); now /= 1000; const raw = now - last || .016, dt = Math.min(.05, raw); last = now;
   if (FPS_AN) fpsMess(raw);
-  if (started && !busy && raw < .5) { slowAcc += raw; slowN++; if (slowN >= 120) { if (slowAcc / slowN > .034 && regBusy === 0) { if (sun.castShadow) { shadowsOK = false; setShadows(false); } else if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); resize(); } else SPAR = true; } slowAcc = slowN = 0; } }
+  if (started && !busy && raw < .5) { slowAcc += raw; slowN++; if (slowN >= 120) { if (slowAcc / slowN > .034 && regBusy === 0) { if (sunN.castShadow) sunN.castShadow = false; else if (sun.castShadow) { shadowsOK = false; setShadows(false); } else if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); resize(); } else SPAR = true; } slowAcc = slowN = 0; } }
   if (cv.clientWidth !== lastW || cv.clientHeight !== lastH) { lastW = cv.clientWidth; lastH = cv.clientHeight; resize(); }
   const ch = chars[started ? active : pick], run = started && !busy, inp = run && !uiOpen() ? readInput() : null;
   if (run) {

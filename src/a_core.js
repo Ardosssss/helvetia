@@ -69,6 +69,32 @@ const hemi2 = hemi.clone(), sun2 = new THREE.DirectionalLight(0xfff2dc, 2.8); bg
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.4;
 { const c = sun.shadow.camera; c.left = c.bottom = -170; c.right = c.top = 170; c.near = 10; c.far = 1100; c.updateProjectionMatrix(); }
 let shadowsOK = !coarse;
+/* Zweite Schattenkarte für die Nähe: Die Karte oben deckt 340 m, ein Bildpunkt sind 17 cm, und ihr Versatz gegen Selbstschatten löst kurze Schatten bis 50 cm von den Füssen. sunN wirft denselben
+   Sonnenschatten für 64 m um die Figur mit 3 cm je Bildpunkt und 1 bis 3 cm Versatz. sunN leuchtet nicht (Stärke 0): Der Lichtteil rechnet nur die Sonne und wählt je Bildpunkt die passende Karte, am Rand überblendet. */
+const sunN = new THREE.DirectionalLight(0xffffff, 0), SCHN = { r: 32, n: 2048, weit: 260, f: 0 };
+if (!coarse) scene.add(sunN, sunN.target);
+sunN.castShadow = false; sunN.shadow.mapSize.set(SCHN.n, SCHN.n); sunN.shadow.bias = -0.00004; sunN.shadow.normalBias = .035;
+{ const c = sunN.shadow.camera; c.left = c.bottom = -SCHN.r; c.right = c.top = SCHN.r; c.near = 1; c.far = SCHN.weit + 160; c.updateProjectionMatrix(); }
+{ const C = THREE.ShaderChunk, i = C.lights_fragment_begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), j = C.lights_fragment_begin.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )');
+  C.lights_fragment_begin = C.lights_fragment_begin.slice(0, i) + `#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
+	{ DirectionalLight directionalLight = directionalLights[ 0 ]; getDirectionalLightInfo( directionalLight, directLight );
+	#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+		if ( receiveShadow ) { float schatten = 1.0, rand = 1.0;
+			#if NUM_DIR_LIGHT_SHADOWS > 1
+				{ vec3 q = abs( vDirectionalShadowCoord[ 1 ].xyz - .5 ); rand = smoothstep( .44, .495, max( q.x, max( q.y, q.z ) ) );
+				if ( rand < 1.0 ) schatten = getShadow( directionalShadowMap[ 1 ], directionalLightShadows[ 1 ].shadowMapSize, directionalLightShadows[ 1 ].shadowBias, directionalLightShadows[ 1 ].shadowRadius, vDirectionalShadowCoord[ 1 ] ); }
+			#endif
+			if ( rand > 0.0 ) schatten = mix( schatten, getShadow( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, directionalLightShadows[ 0 ].shadowBias, directionalLightShadows[ 0 ].shadowRadius, vDirectionalShadowCoord[ 0 ] ), rand );
+			directLight.color *= schatten; }
+	#endif
+	RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); }
+#endif
+` + C.lights_fragment_begin.slice(j); }
+// Lage der nahen Karte: Mitte vor der Kamera, auf ganze Bildpunkte gerastet, damit die Schattenränder beim Gehen nicht flimmern
+const _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), _sp = new THREE.Vector3();
+function schattenNah(mitte, L) { if (!sunN.castShadow) { sun.shadow.autoUpdate = true; return; } sun.shadow.autoUpdate = false; if (!sun.shadow.map || ++SCHN.f % 3 === 0) sun.shadow.needsUpdate = true;   // die weite Karte zeigt dann nur noch Schatten ab rund 30 m: jedes dritte Bild genügt
+  const t = 2 * SCHN.r / SCHN.n; _sx.set(0, 1, 0).cross(L).normalize(); _sy.crossVectors(L, _sx); const u = Math.round(mitte.dot(_sx) / t) * t, v = Math.round(mitte.dot(_sy) / t) * t, w = mitte.dot(L);
+  _sp.copy(_sx).multiplyScalar(u).addScaledVector(_sy, v).addScaledVector(L, w); sunN.target.position.copy(_sp); sunN.position.copy(_sp).addScaledVector(L, SCHN.weit); }
 function resize() { const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = bgCam.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 

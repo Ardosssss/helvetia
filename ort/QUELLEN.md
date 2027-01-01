@@ -1257,6 +1257,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Scharfe Sonnenschatten in der Nähe (1.1.2027)
+
+- **Befund:** Eine einzige Schattenkarte deckte 340 m, ein Bildpunkt war 17 cm breit. Der Versatz gegen Selbstschatten betrug zusammen rund 90 cm. Der Schatten der Figur begann darum neben den Schuhen, kleine Dinge wie Bankbeine oder Blätter warfen keinen Schatten.
+- **Neu** (`sunN`, `schattenNah` in `src/a_core.js`): Eine zweite Karte für 64 m um die Figur mit 3 cm je Bildpunkt und 1 bis 4 cm Versatz. Am Rand geht sie weich in die weite Karte über. Die Karte rückt in ganzen Bildpunkten nach, damit die Ränder beim Gehen nicht flimmern.
+- **Bild:** Der Schatten schliesst an die Schuhe an. Unter Bäumen liegen einzelne Lichtflecken, am Abend Laubschatten auf Fassaden und Autos.
+- **Geschwindigkeit:** Die weite Karte wird nur noch in jedem dritten Bild neu gezeichnet. Bildzeit am Desktop (Median, Software-Grafik), vorher und nachher: Bern 684 und 669 ms, Zürich-Oerlikon 748 und 830 ms. Ist das Gerät zu langsam, schaltet das Spiel zuerst die nahe Karte aus, dann alle Sonnenschatten. Handys haben wie bisher nur den weichen Schatten unter Figuren und Fahrzeugen.
+- **Geprüft:** Bern, Zürich-Oerlikon, Langenthal und Sursee zwischen 10 und 18.30 Uhr, Figur, Autos und Fassaden aus der Nähe, 0 Seitenfehler.
+- **Regression** (TAG nahschatten): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,9 Bilder/s (Median 150 ms). Im ersten Desktop-Lauf erreichte das Testauto nur 1 von 2 Zielen, es blieb am Fläcken stehen. Der zweite Lauf mit Protokoll zeigte dort in der Nähe einen entgegenkommenden Lieferwagen auf 3 m. Das Testauto fährt auf der Strassenmitte und trifft so zufällig auf den Gegenverkehr. Das hat nichts mit den Schatten zu tun.
+
 ## Livegang 279 (1.1.2027)
 
 Stand `6f70305` auf https://ardosssss.github.io/helvetia/ geprüft: Parkplätze in Sursee und Langenthal mit Autos und Feldlinien, 0 Seitenfehler, 0 HTTP-Fehler.

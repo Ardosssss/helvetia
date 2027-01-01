@@ -1258,6 +1258,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gras bis an die Strasse, flache Tramhaltestellen, Laubbäume in der Stadt (1.1.2027)
+
+- **Befund** (neun zufällige Strassenansichten, mit dem Luftbild verglichen): Neben den nun schmaleren Strassen lagen blasse, fast weisse Streifen. Der Rasen sah von oben aus wie einzelne grüne Stäbchen. In der Zürcher Bahnhofstrasse standen die Tramhaltestellen fast 1 m hoch mit Sicherheitslinie und dem Schild «Zürich Hauptbahnhof», und in der Allee wuchsen Fichten.
+- **Strassenrand** (`strRand` in `src/wege.js`, `withDetail` in `src/a_core.js`): Im Luftbild ist der Rand der Fahrbahn verwaschen. Auf 4 m neben der Strasse holt der Bodenshader die Farbe darum vom Gras dahinter, sofern dort Gras steht. Liegt die Strasse im Bild etwas daneben, sucht er bis 5,6 m weit. Direkt an der Fahrbahn bleibt ein schmaler abgefahrener Rand (genähert). In den scharfen Bildern von Beromünster bleibt das Luftbild.
+- **Rasen** (`src/wiese.js`): kleinere, dichtere Büschel bis 17 m um die Kamera (Handy 11 m), dahinter zeichnet der Boden den Rasen.
+- **Tramhaltestellen** (`bahnTram` in `src/bahn.js`): Liegt an einem Steig vor allem ein Tramgleis (OpenStreetMap `railway=tram`), ist er eine Haltekante 25 cm über der Strasse und folgt deren Gefälle. Sicherheitslinie und Bahnhofschild entfallen. Höhe genähert.
+- **Bäume in der Stadt** (`trArt` in `src/c_zone.js`): In 400-m-Feldern mit über 60 Häusern sind noch 5 % Nadelbäume, auch in Alleen und Parks. Laut OpenStreetMap sind es in Zürich 2 bis 5 %, in Bern 1 bis 2 %.
+- **Geprüft:** Entlebuch, Geerostrasse im Oberwallis, Hof bei Burgdorf, Moos, Zürich Bahnhofstrasse, Bahnhof Sursee, Beromünster, Naturstrasse im Emmental, zwei Ansichten am Handy, 0 Seitenfehler. Bildzeit (Median, Software-Grafik), vorher und nachher: Entlebuch am Desktop 686 und 693 ms, am Handy 175 und 153 ms; Zürich am Handy 188 und 192 ms.
+- **Regression** (TAG srand): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,7 Bilder/s (Median 167 ms).
+
 ## Livegang 284 (1.1.2027)
 
 Stand `31932ef` auf https://ardosssss.github.io/helvetia/ geprüft: Rasen und Bäume in Moos, Hof bei Schaffhausen mit Laubbäumen, Höhenschild an der Bristenstrasse, 0 Seitenfehler, 0 HTTP-Fehler.

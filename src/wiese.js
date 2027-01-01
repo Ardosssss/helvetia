@@ -49,7 +49,7 @@ function wiInit() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifndef FLAT_SHADED\nnormal = normalize( vNormal );\n#endif'); }; return m; };   // Rückseiten wie Vorderseiten beleuchten (sonst schwarze Halme)
   WI.wind = wind; const mat = (map, at) => wind(new THREE.MeshLambertMaterial({ map, alphaTest: at, side: THREE.DoubleSide }));
   const mk = (geo, m, n) => { const ms = new THREE.InstancedMesh(geo, m, n); ms.instanceMatrix.setUsage(THREE.DynamicDrawUsage); ms.setColorAt(0, new THREE.Color(1, 1, 1)); ms.count = 0; ms.frustumCulled = false; ms.castShadow = false; ms.receiveShadow = true; scene.add(ms); return ms; };
-  WI.gras = mk(horst(12, coarse ? .36 : .34), mat(halme, .4), coarse ? 7000 : 18000); WI.blumen = mk(busch(2, .3, 1), mat(blueten, .5), coarse ? 1200 : 3500); WI.rasen = mk(horst(coarse ? 14 : 22, coarse ? .36 : .26, .16), mat(kurz, .4), coarse ? 3000 : 10000);
+  WI.gras = mk(horst(12, coarse ? .36 : .34), mat(halme, .4), coarse ? 7000 : 18000); WI.blumen = mk(busch(2, .3, 1), mat(blueten, .5), coarse ? 1200 : 3500); WI.rasen = mk(horst(coarse ? 40 : 72, coarse ? .12 : .085, .16), mat(kurz, .4), coarse ? 900 : 2600);
 }
 function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) an einer Stelle; scharfe Ortskacheln werden dafür einmal verkleinert ausgelesen
   if (!im || x < im.x0 || x > im.x1 || z < im.z0 || z > im.z1) im = imgAt(x, z); if (!im) return null; let px = im.px, pw = im.pw;
@@ -72,14 +72,16 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
     dichte = wiDichte(ci * C + C / 2, cj * C + C / 2), acker = akFelder(ci * C, cj * C, ci * C + C, cj * C + C) || [], kronen = dichte > 60 ? wiKronen(ci * C, cj * C, C) : null,   // im Dorf: Baumkronen im Luftbild sind kein Rasen
     flaechen = wiFlaechen(ci * C, cj * C, C), ort = PLACES.some(p => Math.hypot(ci * C - p.x, cj * C - p.z) < p.r + 250);   // im Ort hat jede Strasse cls 1–4 ein Trottoir
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
-    const x = ci * C + a + r() * st, z = cj * C + b + r() * st, f = wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
+    const x = ci * C + a + r() * st, z = cj * C + b + r() * st; let f = null; const nr = nearRoad(x, z, 9, 11), rq = nr && nr.rd.cls <= 5 ? nr.d - nr.rd.w / 2 : 9; if (rq < 0) continue;
+    if (rq < STR_RAND && nr.d > .1) { const ux = (x - nr.x) / nr.d, uz = (z - nr.z) / nr.d, gg = f => f && !f[4] ? 1 - Math.max(f[0], f[2]) / f[1] : -1, k = 1 - rq / STR_RAND, a = wiFarbe(x + ux * 3 * k, z + uz * 3 * k, im), b = wiFarbe(x + ux * 5.3 * k, z + uz * 5.3 * k, im); f = gg(b) > gg(a) + .03 ? b : a; if (gg(f) < .02) f = null; }   // verwaschener Strassenrand im Luftbild: Farbe vom Gras dahinter (strRand in src/wege.js)
+    f = f || wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     const alp = dichte < 12 && Gc < R * .98 && Gc >= R * .86 && Gc >= Bc * 1.14 && L > 60 && L < 185 && H(x, z) > 1300;   // Alpweide: trockenes, gelbbraunes Gras
     if (!alp && !(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     const feld = acker.length ? acker.find(q => akIn(q, x, z)) : null; if (feld && feld.k !== 4 && feld.k < 10 && !(feld.k === 8 && r() < .5)) continue;   // Acker: dort wächst die Kultur (src/acker.js)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese
     if (dachUnter(x, z) || fzgIn(x, z)) continue;                                                            // unter einem Dach (c_zone.js DACHB): Belag; Grün im Luftbild ist ein begrüntes Dach
-    if (waterLevel(x, z) > -1e8 || fpBelag(x, z) || wegKahl(x, z) || pkKahl(x, z) || trpBei(x, z, true)) continue; const nr = nearRoad(x, z, 9, 11); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
+    if (waterLevel(x, z) > -1e8 || fpBelag(x, z) || wegKahl(x, z) || pkKahl(x, z) || trpBei(x, z, true)) continue; if (nr && nr.d < nr.rd.w / 2 + (nr.rd.dorf ? Math.max(nr.rd.sw[0], nr.rd.sw[1]) + .4 : (ort || dichte > 12) && nr.rd.cls >= 1 && nr.rd.cls <= 4 ? 1.9 : .9)) continue;   // Fahrbahn und (im Ort) Trottoir
     if (nr && eckeBei(x, z, (ort || dichte > 12) && nr.rd.cls <= 4 ? 2 : .4)) continue;                       // ausgerundete Kreuzungsecke (src/ecken.js)
     if (flaechen && flaechen.some(f => (x - f[0]) ** 2 + (z - f[1]) ** 2 < f[2] * f[2])) continue;           // nicht in Brunnentrögen und unter Denkmälern
     const y = H(x, z); if (collide(x, z, .35, y + .5)) continue; const gx = (H(x + .6, z) - y) / .6, gz = (H(x, z + .6) - y) / .6, steil = Math.hypot(gx, gz);
@@ -131,7 +133,7 @@ function updWiese(px, pz, py, fz) {
   if ((neu || Math.hypot(px - WI.cx, pz - WI.cz) > (fz ? 7 : 3)) && jetzt - (WI.ft || 0) > 120) { WI.cx = px; WI.cz = pz; WI.ft = jetzt; const L = [];
     for (const [k, Z] of WI.zellen) { const [i, j] = k.split(',').map(Number); if (Math.hypot(clamp(px, i * C, i * C + C) - px, clamp(pz, j * C, j * C + C) - pz) > R + 24) { WI.zellen.delete(k); continue; }
       L.push(Z); }
-    const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.rasen, L, 'K', ox, oz, px, pz, R * .8); wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
+    const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.rasen, L, 'K', ox, oz, px, pz, coarse ? 11 : 17); /* kurze Büschel sieht man nur aus der Nähe; weiter weg zeichnet der Boden den Rasen */ wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter
 }
 function wiesenNeu() { ackerNeu(); WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern

@@ -353,8 +353,8 @@ function zugWartendGleis(x, z) { const cx = Math.floor(x / BAHN_F), cz = Math.fl
   return a; }
 function zugWartendNeu(p, sicht) { for (let v = 0; v < 14; v++) { const x = p.xa + Math.random() * (p.xb - p.xa), z = p.za + Math.random() * (p.zb - p.za); if (!bahnInnen(p, x, z)) continue;
     if (ZUG_W.P.some(q => Math.abs(q.x - x) < 1 && Math.abs(q.z - z) < 1)) continue; const a = zugWartendGleis(x, z); if (a === null) continue;
-    if (sicht) { ZUG_W.kg.center.set(x, bahnTop(p) + .9, z); if (ZUG_W.fr.intersectsSphere(ZUG_W.kg) && Math.hypot(x - camX, z - camZ) < 70) return false; }   // nicht vor den Augen auftauchen
-    ZUG_W.P.push({ x, z, y: bahnTop(p), a: a + (Math.random() - .5) * .9, v: Math.random() * ZUG_WV.length | 0, p, ziel: null }); return true; }
+    if (sicht) { ZUG_W.kg.center.set(x, bahnTopBei(p, x, z) + .9, z); if (ZUG_W.fr.intersectsSphere(ZUG_W.kg) && Math.hypot(x - camX, z - camZ) < 70) return false; }   // nicht vor den Augen auftauchen
+    ZUG_W.P.push({ x, z, y: bahnTopBei(p, x, z), a: a + (Math.random() - .5) * .9, v: Math.random() * ZUG_WV.length | 0, p, ziel: null }); return true; }
   return false; }
 function updWartende(dt, px, pz) { ZUG_W.t += dt;
   if (!ZUG_W.M) ZUG_W.M = ZUG_WV.map((_, v) => { const m = new THREE.InstancedMesh(zugWartendGeo(v), humanMat, ZUG_WMAX); m.castShadow = !coarse; m.frustumCulled = false; m.count = 0; scene.add(m); return m; });

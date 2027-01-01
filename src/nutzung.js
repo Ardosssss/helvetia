@@ -1,0 +1,21 @@
+/* ============================================================ Nutzung von Bauten aus OpenStreetMap (nutzung/<Region>.json, pipeline/nutzung.py): Treibhäuser, offene Dächer, öffentliche Bauten, Scheunen
+   Diese Gebäude fehlen meist im Gebäuderegister und galten darum als Garage, Halle oder Scheune: Treibhäuser standen als Blechhallen oder Holzscheunen da, Tankstellendächer, Perrondächer und Carports waren zugemauert,
+   Bahnhöfe und Schulen hatten Lastwagentore. Kennung: Summe der gegenüberliegenden Kanten in Dezimetern. Zahl: 1 Treibhaus, 2 offenes Dach, 3 öffentlicher Bau oder Büro, 4 Scheune, 5 kleines Bahnhofsgebäude. */
+const regNZ = new Set(), NZ_TYP = [0, 2, 0, 2, 7, 0];
+const nutzDatei = (ix, iz) => regNZ.has(RK(ix, iz)) ? getJSON('nutzung/' + ix + '_' + iz + '.json').catch(() => null) : null;
+function nutzLaden(R, L) { if (!L) return; R.nz = new Map(); for (let i = 0; i + 2 < L.length; i += 3) R.nz.set(L[i] * 200003 + L[i + 1], L[i + 2]); }
+const nutzZahl = (R, xa, xb, za, zb) => R.nz ? R.nz.get(Math.round((xa + xb) * 10) * 200003 + Math.round((za + zb) * 10)) || 0 : 0;
+/* Treibhaus: Wände aus Glas zwischen weissen Sprossen (Scheiben rund 1 m breit, Riegel alle 1,3 m) über einem Betonsockel, innen Pflanzen; Dach: dachDeck-Art 6 in b_world.js. Kachel 4 × 8 m. Farben und Masse genähert. */
+const GLH_DACH = [.36, .42, .40]; let _glhMat = null;
+function glhMat() { if (_glhMat) return _glhMat; const Q = coarse ? .5 : 1, W = 256, H = 512, r = rng32(4711), t = canvasTex(W * Q, H * Q, g => { g.scale(Q, Q); const px = 64, Y = m => H - m * 64, S = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#b4c2c0'); q.addColorStop(.55, '#a3b3ad'); q.addColorStop(.78, '#8a9d8c'); q.addColorStop(1, '#6d8166'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 260; i++) { const x = r() * W, h = Math.pow(r(), 1.7) * 2.3 + .3, y = Y(h), b = 3 + r() * 9, v = 70 + r() * 60 | 0; g.fillStyle = `rgba(${v * .72 | 0},${v},${v * .6 | 0},${.18 + r() * .3})`; for (const d of [0, W, -W]) { g.beginPath(); g.ellipse(x + d, y, b, b * (.6 + r() * .5), r() * 3, 0, TAU); g.fill(); } }
+    for (let k = 0; k < 4; k++) { const v = r(); S(k * 64, 0, 64, H, v < .5 ? `rgba(255,255,255,${.10 * v})` : `rgba(30,44,40,${.14 * (v - .5)})`); for (let j = 0; j < 6; j++) if (r() < .5) S(k * 64 + 2, Y(.4 + (j + 1) * 1.3), 60, 83, `rgba(255,255,255,${r() * .09})`); }
+    for (let j = 0; j < 7; j++) { const y = Y(.4 + j * 1.3); S(0, y - 2, W, 4, '#dfe4e3'); S(0, y + 2, W, 1.4, 'rgba(20,28,26,.45)'); } for (let k = 0; k < 4; k++) { S(k * 64 - 2.2, 0, k ? 4.4 : 2.2, H, '#e6eae9'); if (!k) S(W - 2.2, 0, 2.2, H, '#e6eae9'); S(k * 64 + 2.2, 0, 1.4, H, 'rgba(20,28,26,.38)'); }
+    S(0, Y(.4), W, 26, '#b3b1aa'); S(0, Y(.4), W, 1.4, '#d0cec7'); for (let i = 0; i < 90; i++) S(r() * W, Y(r() * .4), 1 + r() * 3, 1 + r() * 2, `rgba(60,58,50,${r() * .2})`); }, { repeat: true });
+  const m = _glhMat = new THREE.MeshLambertMaterial({ map: t, vertexColors: true }); m.onBeforeCompile = sh => glasHimmel(sh, 'step(.06, vMapUv.y - floor(vMapUv.y))'); m.customProgramCacheKey = () => 'glashaus1'; return m; }
+// Glas spiegelt den Himmel, flach gesehen stärker (wie fensterMaske in a_core.js); maske: GLSL-Ausdruck 0 bis 1
+function glasHimmel(sh, maske) { sh.uniforms.glTop = skyU.top; sh.uniforms.glHor = skyU.hor; sh.fragmentShader = 'uniform vec3 glTop, glHor;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `{ float gm = ${maske}; if (gm > .01) { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float up = dot(rf, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+    vec3 refl = mix(glHor * .32, mix(glHor, glTop, clamp(up * 1.6, 0.0, 1.0)), smoothstep(-.15, .2, up)); outgoingLight = mix(outgoingLight, refl * .85, gm * (.14 + .70 * pow(1.0 - clamp(dot(normal, vd), 0.0, 1.0), 3.0))); } }
+    #include <opaque_fragment>`); }
+function glhWand(o, Q, ax, az, ya, qx, qz, yb, lo, y0, s) { const l = Math.hypot(qx - ax, qz - az); if (l < .05) return; const n = Math.max(1, Math.round(l)), u = Math.round(s * 3) / 4, v = y => (y - y0) / 8; Q(o, ax, az, qx, qz, lo, lo, ya, yb, -(qz - az) / l * 127 | 0, (qx - ax) / l * 127 | 0, u, u + n / 4, v(lo), v(lo), v(ya), v(yb), 246, 248, 246); }

@@ -25,6 +25,8 @@ const DACH_GLSL = `
     if (t > 2.5 && t < 3.5) { float c = q.x / .53, u = fract(c) * .53, a = dkA(.06, f2.x), a2 = dkA(.35, f2.x); id = vec2(floor(c), floor((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2)); w = .10 * (dfH(id) - .5) * a2;
       float s = u < .265 ? u : u - .53; g.x = -sign(s) * 1.1 * (1.0 - smoothstep(.008, .022, abs(s))) * a; k = -.16 * dkL(abs(s - .012), .010, f2.x) * a + .0064 * a; float qn = fract((q.y + 4.0 * dfH(vec2(floor(c), 3.0))) / 5.2) * 5.2; k -= .18 * dkL(qn, .012, f2.y) * dkA(.06, f2.y);
       g.x += .05 * sin(u * 11.86) * a2 * (dfH(id + 9.0) - .3); return vec3(1.0 + k + w); }
+    if (t > 5.5) { float c = q.x / 1.02, u = fract(c) * 1.02, v = fract(q.y / 1.9) * 1.9, a = dkA(.18, f2.x), a2 = dkA(.24, f2.y), a3 = dkA(1.4, f2.x); id = vec2(floor(c), floor(q.y / 1.9)); float s = max(dkL(abs(u - .03), .03, f2.x) * a, .8 * dkL(abs(v - .03), .025, f2.y) * a2);   // Treibhaus: Scheiben 1 × 1,9 m zwischen hellen Sprossen
+      return mix(vec3(1.0) * (1.0 + .22 * (dfH(id) - .5) * a3 + .10 * (1.0 - a)), vec3(2.0, 1.78, 1.84), s); }
     if (t > 4.5) { float c = q.x / .36, u = fract(c) * .36, a = dkA(.12, f2.x); id = vec2(floor(c), 7.0); k = -.38 * dkL(u, .022, f2.x) * a + .025 * a; w = .16 * (dfH(id) - .5) * dkA(.36, f2.x); g.x = -.9 * dkL(abs(u - .035), .012, f2.x) * a; return vec3(1.0 + k + w); }   // First- und Gratziegel, 36 cm lang
     vec2 z = t < .5 ? vec2(.22, .34) : t < 1.5 ? vec2(.18, .155) : t < 2.5 ? vec2(.30, .20) : vec2(.52, .30); float a = dkA(z.x, f2.x) * dkA(z.y, f2.y), av = dkA(z.y, f2.y);
     if (av <= 0.0) return vec3(1.0);

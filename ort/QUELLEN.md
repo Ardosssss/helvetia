@@ -1258,6 +1258,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Treibhäuser, offene Dächer, Scheunen und öffentliche Bauten nach ihrer Nutzung (1.1.2027)
+
+- **Befund:** Gebäude ohne Eintrag im Gebäuderegister galten pauschal als Garage, Halle oder Scheune. Treibhäuser standen als Blechhallen oder Holzscheunen da. Zwei Drittel der offenen Dächer (Tankstellen, Perrondächer, Carports) waren zugemauert. Teile des Bahnhofs Luzern hatten Wellblech und Lastwagentore.
+- **Daten** (`pipeline/nutzung.py`, `nutzung/`, 542 Regionen, 0,3 MB): Abgleich mit der Nutzung in OpenStreetMap (ODbL, `building=*`). Zugeordnet wird, wenn die Mitte des Gebäudes im Umriss liegt und die Grundflächen zusammenpassen. Wahrzeichen behalten ihre Fassade.
+  - 2700 Treibhäuser
+  - 11 709 offene Dächer
+  - 3890 Scheunen und Ställe
+  - 4274 öffentliche Bauten, Büros und Läden
+  - 118 kleine Bahnhofsgebäude
+- **Treibhäuser** (`src/nutzung.js`, `dachDeck` in `src/dach.js`): Wände und Dach aus Glasscheiben zwischen weissen Sprossen, Betonsockel, Pflanzen hinter dem Glas. Das Glas spiegelt den Himmel, flach gesehen stärker. Flach modellierte Häuser zeigen Schiffe von 3,2 m mit je zwei Glasflächen.
+- **Offene Dächer** stehen auf Stützen und sind begehbar. Scheunen tragen Holzwände. Schulen, Bahnhöfe und Läden haben Fenster und Türen statt Hallentoren, kleine Bahnhöfe sehen aus wie ein älteres Wohnhaus.
+- **Gemessen und genähert:** Grundriss, Höhe und Dachform stammen aus swissBUILDINGS3D. Scheibengrösse, Farben, Pflanzen, Zahl der Stützen und die Fassaden der öffentlichen Bauten sind genähert.
+- **Bekannt:** Treibhäuser, die in OpenStreetMap fehlen, bleiben Hallen. Die Glashalle des Bahnhofs Luzern erscheint als Bürobau.
+- **Geprüft:** Treibhäuser bei Altwis (nah, Luft, Handy), Bahnhof Luzern, ein Bahnhof am Hallwilersee, Scheune im Aargau, Pergola und Vordach im Kanton Luzern, 0 Seitenfehler. Bildzeit am Handy bei Altwis (Median, Software-Grafik): vorher 295 ms, nachher 296 ms.
+- **Regression** (TAG glashaus): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 983 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,3 Bilder/s (Median 167 ms).
+
 ## Livegang 288 (1.1.2027)
 
 Stand `f6f68cf` auf https://ardosssss.github.io/helvetia/ geprüft: Zürich HB mit Portalbogen, Basel SBB mit Hallenfenster, 0 Seitenfehler, 0 HTTP-Fehler.

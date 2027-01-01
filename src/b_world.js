@@ -69,7 +69,7 @@ function roofMatOf(im) { if (!im.roofMat) { im.roofMat = dachZiegel(new THREE.Me
 // eingebrannte Schatten bleiben nur schwach. Darauf die Deckung im Massstab (dachDeck in dach.js, vColor.a: Art). Flachdächer behalten das Luftbild (Aufbauten, Begrünung), nah über 2,5 m gemittelt.
 function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new THREE.Vector3(0, 1, 0) }, dsA: { value: new THREE.Vector3() } }; mat.vertexColors = true; mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
   sh.vertexShader = 'attribute vec2 dq; varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nzW = (modelMatrix * vec4(transformed, 1.0)).xyz; zN = normalize(mat3(modelMatrix) * objectNormal); dL = transformed; dQ = dq / ' + DQ_S + '.0;');
-  sh.fragmentShader = 'varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA; vec3 dkN = vec3(0.0);\n' + DACH_GLSL + `
+  sh.fragmentShader = 'varying vec2 dQ; varying vec3 zW; varying vec3 zN; varying vec3 dL; uniform vec3 dsS, dsA; vec3 dkN = vec3(0.0); float glD = 0.0;\n' + DACH_GLSL + `
   vec3 dachOhneSonne(vec3 p, vec3 n) { if (dsA.x <= 0.0) return p;   // Beleuchtung der Aufnahme herausrechnen (ort/dachsonne.json): geteilt durch E(n), mal E einer ebenen Fläche
     vec3 f = min((dsA + dsS.y) / (dsA * .5 * (1.0 + n.y) + max(dot(n, dsS), 0.0)), vec3(3.2)), c = p * f; float h0 = dot(p, vec3(.3, .6, .1)), h1 = dot(c, vec3(.3, .6, .1)), hg = max(h0, .3); return h1 > hg ? c * ((hg + (h1 - hg) * .25) / h1) : c; }   // schon helle Stellen auf Schattenseiten (Bild am First leicht verschoben) nicht weiter aufhellen
   ` + sh.fragmentShader.replace('#include <color_fragment>', '').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + mat3(viewMatrix) * dkN * faceDirection);').replace('#include <map_fragment>', `#include <map_fragment>
@@ -86,11 +86,13 @@ function dachZiegel(mat) { const U = mat.userData.sonne = { dsS: { value: new TH
     #else
     diffuseColor.rgb = hc;
     #endif
-    if (ny >= .985) { if (nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
+    if (art > 5.5) { vec2 g; diffuseColor.rgb *= dachDeck(dQ, art, g); glD = 1.0; if (ny > .97) { vec3 Px = dFdx(zW), Py = dFdy(zW); vec2 qa = dFdx(dQ), qb = dFdy(dQ); float de = qa.x * qb.y - qa.y * qb.x; if (abs(de) > 1e-9) { vec3 T = normalize((Px * qb.y - Py * qa.y) / de);   // flach modelliertes Treibhaus: Schiffe von 3,2 m mit je zwei Glasflächen (Venlo-Bauart, genähert)
+        float s = fract(dQ.x / 3.2), w = length(vec2(dFdx(dQ.x), dFdy(dQ.x))), k = 1.0 - smoothstep(.5, 1.6, w); dkN = T * (s < .5 ? -.40 : .40) * k; diffuseColor.rgb *= 1.0 + k * (.5 * (1.0 - smoothstep(.02, .05, abs(s - .5))) - .45 * (1.0 - smoothstep(.015, .045, min(s, 1.0 - s)))); } } }
+    else if (ny >= .985) { if (nah > 0.0) diffuseColor.rgb = dachBelag(diffuseColor.rgb, dL.xz, .5 * nah); }   // Flachdach: feine Körnung über dem unscharfen Luftbild
     else if (ny > .2 && ent < 420.0) { vec2 g; diffuseColor.rgb *= dachDeck(dQ, art, g) * mix(1.0, dachAlt(dQ, art), 1.0 - smoothstep(200.0, 420.0, ent));
       vec2 hd = normalize(n.xz + 1e-5); dkN = -g.x * vec3(-hd.y, 0.0, hd.x) - g.y * vec3(-hd.x * ny, sqrt(max(1.0 - ny * ny, 0.0)), -hd.y * ny); dkN *= .55; }
-    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) { diffuseColor.rgb = dachUnten(n, dL, nah); dkN = vec3(0.0); } }`); };
-  mat.customProgramCacheKey = () => 'dachZiegel6'; return mat; }
+    if (ny > .2 && dot(n, cameraPosition - zW) < 0.0) { diffuseColor.rgb = art > 5.5 ? diffuseColor.rgb * vec3(3.2, 2.5, 5.0) : dachUnten(n, dL, nah); dkN = vec3(0.0); glD = 0.0; } }`); glasHimmel(sh, 'glD'); };
+  mat.customProgramCacheKey = () => 'dachZiegel7'; return mat; }
 
 /* ============================================================ Gelaende als Viererbaum: 25 m nah, bis 6.4 km in der Ferne */
 const TS = [800, 3200, 12800, 51200, 204800], TN = 32, SPLIT = [0, coarse ? .5 : .8, .75, .6, 1.25], SKIRT = [10, 45, 160, 500, 1200];

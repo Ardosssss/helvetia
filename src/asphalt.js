@@ -25,6 +25,8 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
       if (hw > .1) { float code = floor(vFe.y + .5), ed = vFe.z, rand = hw - abs(q), frei = smoothstep(1.05 * hw + 1.0, 1.05 * hw + 1.6, vFe.x);
         if (code > 99.0) {                                                                                                   // Trottoir neben der Fahrbahn: Randstein
           float d = hw - 1.8 - abs(q); fa = clamp((d + .16) / max(px, .003) + .5, 0.0, 1.0) * frei; fest = vec3(.36, .355, .34) * (.86 + .28 * asH(vec2(floor(s), ed))) * (1.0 - .55 * asL(.5 - abs(fract(s) - .5), .006, px)); }
+        else if (code > 15.5 && code < 17.5) { float a = (abs(q) - min(.74, hw * .5)) / .26, sp = exp(-a * a), n = asN(w * 1.3) * .6 + asN(w * 4.7) * .4, mi = (1.0 - smoothstep(.16, .44, abs(q) + .30 * (n - .5))) * (1.0 - smoothstep(1.75, 2.1, hw)) * step(code, 16.5), ra = 1.0 - smoothstep(.05, .42, rand + .5 * (n - .5));   // Naturstrasse: verdichtete Fahrspuren, Gras in der Mitte schmaler Strassen und am Rand
+          ton *= 1.0 + .10 * sp - .10 * (1.0 - sp) * n; fest = vec3(.175, .215, .085) * (.55 + .9 * korn.g) * (.8 + .4 * n); fa = clamp(max(mi * .85, ra * .75) * smoothstep(.22, .5, n + .15), 0.0, 1.0); }
         else if (code < 11.5) { float kl = floor(code * .5), ort = code - 2.0 * kl;
           float nl = max(1.0, floor(2.0 * hw / 2.9 + .25)), lw = 2.0 * hw / nl, u = (fract((q + hw) / lw) - .5) * lw, a = (abs(u) - .78) / .30, sp = exp(-a * a), mi = exp(-u * u * 7.0), wo = (.5 + asN(vec2(s * .06, ed * 31.0))) * step(-900.0, s);
           ton *= 1.0 + (.085 * sp - .075 * mi) * wo;                                                                           // Radspuren blank gefahren, dazwischen Öl und Gummi
@@ -52,7 +54,7 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
           } else { float st = (1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5))) * frei; fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
         } }
       diffuseColor.rgb = mix(vColor * korn * ton, fest, fa);`); };
-  mat.customProgramCacheKey = () => 'asphalt1' + coarse; mat.needsUpdate = true; }
+  mat.customProgramCacheKey = () => 'asphalt2' + coarse; mat.needsUpdate = true; }
 asBelag(zRoadMat[0]); asBelag(zRoadMat[1]);
 // Markierungen (zRoadMat 2): Farbe leicht abgefahren, die Körnung des Belags schaut durch
 { const mat = zRoadMat[2]; mat.map = asKorn; mat.onBeforeCompile = sh => {

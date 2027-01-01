@@ -32,14 +32,15 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
           ton *= 1.0 + (.085 * sp - .075 * mi) * wo;                                                                           // Radspuren blank gefahren, dazwischen Öl und Gummi
           #ifndef AS_HANDY
           if (px < .12 && s > -900.0) {                                                                                       // s unter -900: Kreuzungsecke (src/ecken.js)
+            float alt = asH(vec2(ed * 29.0, 3.3)), ue = asN(w * 9.0) - .5, br = .35 + .65 * smoothstep(.30, .62, asN(w * 1.7 + 11.0));      // alt: Zustand der Strasse (die meisten sind neu belegt); ue: unebene Kanten; br: Fugen stellenweise verwaschen
             float z = floor(s / 13.0), h = asH(vec2(z, ed * 97.0));
-            if (h < .24) { float h1 = asH(vec2(z, ed * 97.0 + 3.1)), h2_ = asH(vec2(z + .5, ed * 97.0 + 5.7)), L = .7 + 2.4 * h1, B = .4 + .7 * h2_, d = max(abs(s - (z + .5) * 13.0) - L, abs(q - (h1 - .5) * max(0.0, 2.0 * hw - 2.0 * B - .3)) - B);   // Flickstelle
-              ton *= mix(1.0, .74 + .2 * h2_, clamp(-d / max(px, .004) + .5, 0.0, 1.0)); ton *= 1.0 - .45 * asL(abs(d), .016, px); }
-            if (asH(vec2(ed * 53.0, 1.7)) < .3) { float s0 = asH(vec2(ed * 53.0, 2.9)) * 30.0, qg = (asH(vec2(ed * 53.0, 4.3)) - .5) * hw, d = max(abs(s - s0 - 24.0) - 22.0, abs(q - qg) - .42);                                                 // Leitungsgraben
-              ton *= mix(1.0, .84, clamp(-d / max(px, .004) + .5, 0.0, 1.0)); ton *= 1.0 - .4 * asL(abs(d), .014, px); }
+            if (h < (alt < .62 ? .05 : .26)) { float h1 = asH(vec2(z, ed * 97.0 + 3.1)), h2_ = asH(vec2(z + .5, ed * 97.0 + 5.7)), L = .7 + 2.4 * h1, B = .4 + .7 * h2_, d = max(abs(s - (z + .5) * 13.0) - L, abs(q - (h1 - .5) * max(0.0, 2.0 * hw - 2.0 * B - .3)) - B) + .035 * ue, tf = asH(vec2(z, ed * 97.0 + 8.8));   // Flickstelle: frisch dunkler, alt fast gleich oder heller; Fuge nur leicht dunkler
+              ton *= mix(1.0, (tf < .3 ? .84 : .93 + .14 * tf) + .05 * (asN(w * 2.3 + 5.0) - .5), smoothstep(-.02 - px, .02 + px, -d)); ton *= 1.0 - .20 * br * asL(abs(d), .012, px); }
+            if (asH(vec2(ed * 53.0, 1.7)) < (alt < .62 ? .10 : .32)) { float s0 = asH(vec2(ed * 53.0, 2.9)) * 30.0, qg = (asH(vec2(ed * 53.0, 4.3)) - .5) * hw, d = max(abs(s - s0 - 24.0) - 22.0, abs(q - qg) - .42) + .03 * ue;                                                 // Leitungsgraben
+              ton *= mix(1.0, .90 + .13 * asH(vec2(ed * 53.0, 7.9)), smoothstep(-.02 - px, .02 + px, -d)); ton *= 1.0 - .18 * br * asL(abs(d), .011, px); }
             float zr = floor(s / 17.0), hr = asH(vec2(zr, ed * 61.0));
-            if (kl > .5 && hr < .38) { float sr = (zr + .3 + .4 * asH(vec2(zr, ed * 61.0 + 9.0))) * 17.0 + 1.1 * (asN(vec2(q * .55, zr + ed * 9.0)) - .5) + .22 * (asN(vec2(q * 3.1, zr)) - .5); ton *= 1.0 - .55 * asL(abs(s - sr), .02, px); }     // vergossener Riss quer
-            if (asH(vec2(ed * 71.0, 6.1)) < .6 && 2.0 * hw > 4.5) ton *= 1.0 - .38 * asL(abs(q + .05 - .10 * asN(vec2(s * .35, ed * 5.0))), .009, px);                                                                  // Naht der Einbaubahnen
+            if (kl > .5 && hr < (alt < .62 ? .12 : .42)) { float sr = (zr + .3 + .4 * asH(vec2(zr, ed * 61.0 + 9.0))) * 17.0 + 1.1 * (asN(vec2(q * .55, zr + ed * 9.0)) - .5) + .22 * (asN(vec2(q * 3.1, zr)) - .5); ton *= 1.0 - .42 * br * asL(abs(s - sr), .016, px); }     // vergossener Riss quer
+            if (asH(vec2(ed * 71.0, 6.1)) < .6 && 2.0 * hw > 4.5) ton *= 1.0 - .24 * br * asL(abs(q + .05 - .10 * asN(vec2(s * .35, ed * 5.0))), .008, px);                                                                  // Naht der Einbaubahnen
             float zs = floor(s / 29.0), hs = asH(vec2(zs, ed * 83.0));
             if (ort > .5 && hs < .55) { vec2 p = vec2(s - (zs + .25 + .5 * asH(vec2(zs, ed * 83.0 + 2.0))) * 29.0, q - (hs / .55 - .5) * hw); float r = length(p), in_ = clamp((.33 - r) / max(px, .003) + .5, 0.0, 1.0);                          // Schachtdeckel: Guss mit Noppen, dunkler Spalt
               vec2 n = abs(fract(p * 13.0) - .5); fa = in_; fest = vec3(.115, .11, .105) * (.8 + .55 * smoothstep(.20, .26, min(n.x, n.y) + .5 * smoothstep(.012, .03, px))); fest *= 1.0 - .75 * asL(abs(r - .285), .008, px); fest *= mix(1.0, 1.5, smoothstep(.292, .30, r)); }
@@ -54,7 +55,7 @@ function asBelag(mat, i) { mat.map = asKorn; mat.onBeforeCompile = sh => {
           } else { float st = (1.0 - smoothstep(.05, .30, rand + .22 * (asN(w * 1.9) - .5))) * frei; fest = vec3(.27, .245, .20) * korn.g; fa = max(fa, .55 * st * step(.5, kl)); }                                                                    // ausserorts: Staub und Erde am Rand
         } }
       diffuseColor.rgb = mix(vColor * korn * ton, fest, fa);`); };
-  mat.customProgramCacheKey = () => 'asphalt2' + coarse; mat.needsUpdate = true; }
+  mat.customProgramCacheKey = () => 'asphalt3' + coarse; mat.needsUpdate = true; }
 asBelag(zRoadMat[0]); asBelag(zRoadMat[1]);
 // Markierungen (zRoadMat 2): Farbe leicht abgefahren, die Körnung des Belags schaut durch
 { const mat = zRoadMat[2]; mat.map = asKorn; mat.onBeforeCompile = sh => {

@@ -1258,6 +1258,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Kleine Nebenbauten in richtiger Grösse, Trafostationen, Feldränder und Asphalt (1.1.2027)
+
+- **Befund:** Bauten, die nur in OpenStreetMap stehen und in swissBUILDINGS3D fehlen, hatten ohne Höhenangabe eine geschätzte Haushöhe von 6,5 bis 8,4 m. Das sind meist Gartenhäuschen, Garagen und Velounterstände. Rund 107 000 davon unter 30 m² standen landesweit als dreistöckige Türmchen mit Fenstern da.
+- **Nebenbauten** (`nutzKlein` in `src/nutzung.js`, **genähert**): unter 45 m² jetzt 2,3 bis 2,9 m hoch, als Schopf, Gartenhaus mit Satteldach oder Garage. Bis 75 m² nur dort, wo swissBUILDINGS3D ringsum Häuser kennt; jenseits der Grenze nur unter 30 m². Höhen aus OpenStreetMap bleiben unverändert.
+- **Trafostationen** (`pipeline/nutzung.py`, `nutzung/`, ODbL): Türme und Kabinen mit Stahltür, Warnschild und Lüftungslamellen statt Wohnhausfenstern (`trfWand`, Aussehen genähert). 2274 im Spiel fehlende Stationen sind mit dem Umriss aus OpenStreetMap ergänzt, davon 221 Türme. Höhe genähert: Kabine 2,6 m, Turm 9 m.
+- **Getreidefelder** (`src/acker.js`): Der Feldrand war aus der Nähe eine glatte dunkle Bretterwand. Jetzt steht dort eine eigene Halmreihe, und die Wand dahinter hat Halmstruktur und einen ausgefransten oberen Rand.
+- **Asphalt** (`src/asphalt.js`, genähert): Flickstellen und Leitungsgräben hatten harte dunkle Umrisse und wirkten wie Falltüren. Jetzt sind sie seltener, leicht uneben und mit schwachen Fugen; die meisten Strassen sind neu belegt.
+- **Kleineres:** Briefkästen nur noch bei Häusern nahe der Strasse. Lange Strassennamen stehen kleiner statt getrennt auf der Tafel.
+- **Geprüft:** Schrebergärten und Trafokabinen bei Winterthur, Trafotürme bei Rheinfelden und Sargans, Getreidefeld bei Schaffhausen, Eriswil. Bildzeit Handy vorher/nachher: Winterthur 259/165 ms, Hochdorf 141/143 ms (Messung ohne Grafikkarte, schwankend).
+- Regression Beromünster: Desktop und Handy je 2/2 Ziele, 9/9 Wände, 0 Fehler (967 ms und 167 ms je Bild, ohne Grafikkarte; wie vorher).
+
 ## Livegang 290 (1.1.2027)
 
 Stand `a257cff` auf https://ardosssss.github.io/helvetia/ geprüft: Rosengartenstrasse Hochdorf und Via Mezzana im Tessin mit Hecken, Briefkästen und Sträuchern, 0 Seitenfehler, 0 HTTP-Fehler.

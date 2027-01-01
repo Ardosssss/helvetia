@@ -351,6 +351,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
   if (d.roads) { bogenStrassen(d.roads); R.kr = kreiselFinden(d.roads, R.x0, R.z0); }   // Kurven rund (src/bogen.js), Kreisel (src/kreisel.js)
   if (wz && wz.water && wz.water.length) d.water = (d.water || []).concat(wz.water);
   if (gb && gb.bld && gb.bld.length) d.bld = (d.bld || []).concat(gb.bld);   // Gebäude jenseits der Grenze (grenzbauten/, pipeline/grenzbauten.py): der Schweizer OSM-Auszug endet an der Grenze   // Grenzseen und Wasser im Grenzgebiet (wasser/, pipeline/grenzseen.py): im Schweizer OSM-Auszug ohne Fläche
+  if (R.nzb) d.bld = (d.bld || []).concat(R.nzb);   // fehlende Trafostationen (nutzung/, pipeline/nutzung.py)
   const x0 = R.x0, z0 = R.z0, r = rng32(R.ix * 7919 + R.iz * 104729 | 0); R.g.position.set(x0, 0, z0); R.far = []; R.segs = new Map(); R.segArr = []; R.parked = [];
   R.dem = decodeDem(d.dem); await dorfBereit; R.dorfGel = dorfGelaende(R); if (tr || bo) trInit(R, tr, bo);      // Dorfstrassen: Gelände an den Strassen (src/strassen.js)
   /* Wasser: Maske fuer Schwimmen/Sperren, Gelaende darunter absenken */
@@ -380,7 +381,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
   const B = d.bld, ERS = await kbErsetzt; let last = performance.now();
   for (let bi = 0; bi < B.length; bi++) {
     if ((bi & 255) === 0 && performance.now() - last > 14) { await tick(); last = performance.now(); if (R.dead) return; }
-    const b = B[bi], h = b[0] / 10, ty = b[1] & 7, church = b[1] & 8, rf = b[2] / 10, base = b[3] / 10, bc = b[4], n = (b.length - 5) / 2; if (n < 3 || h <= base) continue;
+    const b = B[bi], church = b[1] & 8, rf = b[2] / 10, base = b[3] / 10, bc = b[4], n = (b.length - 5) / 2; if (n < 3 || b[0] <= b[3]) continue;
     const xs = new Array(n), zs = new Array(n); let S = 0, cx = 0, cz = 0, gmin = 1e9, x0b = 1e9, x1b = -1e9, z0b = 1e9, z1b = -1e9;
     for (let i = 0; i < n; i++) { const x = xs[i] = b[5 + i * 2] / 10, z = zs[i] = b[6 + i * 2] / 10; cx += x; cz += z; if (x < x0b) x0b = x; if (x > x1b) x1b = x; if (z < z0b) z0b = z; if (z > z1b) z1b = z; }
     if (brUeberdacht(R, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, Math.hypot(x1b - x0b, z1b - z0b))) continue;
@@ -388,13 +389,18 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
     if (S > 0) { xs.reverse(); zs.reverse(); }
     const area = Math.abs(S) / 2; cx /= n; cz /= n; if (coarse && area < 22) continue;
     if (ERS.length && ERS.some(([ex, ez]) => Math.abs(cx + x0 - ex) < 2.5 && Math.abs(cz + z0 - ez) < 2.5)) continue;   // runder Tank: das gemessene Silo (ort/kleinbauten.json) steht an seiner Stelle
+    const [h, ty, TRF, KL] = nutzKlein(R, b, area, n, x0b, x1b, z0b, z1b);   // geschätzte Höhen kleiner Nebenbauten, Trafostationen (src/nutzung.js)
     for (let i = 0; i < n; i += n > 8 ? 2 : 1) { const g = H(xs[i] + x0, zs[i] + z0); if (g < gmin) gmin = g; }
-    const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = nutzStil(houseStyle(church ? 4 : ty, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0], x1b - x0b, z1b - z0b), church || base > 1.5 ? 0 : ty, area, area / Math.max(1, laengste(xs, zs)), laengste(xs, zs), h, cx + x0, cz + z0, hs, h2(b[6] + 3, b[5])),
+    const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = nutzStil(houseStyle(church ? 4 : ty, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0], x1b - x0b, z1b - z0b), church || base > 1.5 ? 0 : ty, KL && area < 21 ? Math.min(area, 13.9) : area, area / Math.max(1, laengste(xs, zs)), laengste(xs, zs), h, cx + x0, cz + z0, hs, h2(b[6] + 3, b[5])),
+      kl_ = KL && st.nb && !st.nb.holz && !st.nb.blech && (st.up = st.gf = 'putz_glatt'),   // kein Fachwerk am Gartenhaus
       Wl = obucket(c.w, st.up), G = obucket(c.gf, st.gf), wc = st.cu, sh = .9 + h2(b[6], b[5]) * .16, cr = wc[0] * sh, cg = wc[1] * sh, cb = wc[2] * sh, gcr = st.cg[0] * sh, gcg = st.cg[1] * sh, gcb = st.cg[2] * sh, sroof = st.roof;
     let nbo = null; const gfTop = base > 0 || coarse && top - gav >= 4.3 ? bot : top - gav < 4.3 ? top : gav + 3.1, nf = Math.max(1, Math.round((top - gfTop) / 3.1)), v0 = .01, v1 = .99;
     const DG = R.dg && base < 2.5 && !church ? dgHaus(R, x0b, z0b, x1b, z1b, xs.map((x, i) => { const j = (i + 1) % n; return [x, zs[i], xs[j], zs[j], top]; })) : null, bog = d => d.eben && d.p.art !== 2 && d.hw < 4 && (ty === 4 || DG_ALT.has(st.gf.split('|')[0]));   // Durchgänge (src/durchgang.js)
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, dx = xs[j] - xs[i], dz = zs[j] - zs[i], len = Math.hypot(dx, dz); if (len < .05) continue; const nx = -dz / len, nz = dx / len, nb = len < (st.blk < 0 ? 2.45 : 2) ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, cut = DG && DG.S.get(i);
       if (cut) { const gO = dgWand(R, { x: xs[i], z: zs[i], dx, dz, len, nx, nz, bot, gf: base === 0 ? gfTop : bot, top, blk: st.blk, C: [cr, cg, cb], CG: [gcr, gcg, gcb], s: b[5] + i, bog }, cut, Wl, G, c.r, c.dg); if (top > gO + .3) { const k = Wl.pos.length / 3, vv = nb && top - gO >= 2.4 ? Math.max(1, Math.round((top - gO) / 3.1)) / 2 : .02, uv = blkUV(st.blk, u1, vv, vv, nz); Wl.pos.push(xs[i], gO, zs[i], xs[j], gO, zs[j], xs[j], top, zs[j], xs[i], top, zs[i]); Wl.uv.push(uv[0], uv[2], uv[1], uv[2], uv[1], uv[3], uv[0], uv[4]); for (let q = 0; q < 4; q++) { Wl.nor.push(nx, 0, nz); Wl.col.push(cr, cg, cb); } Wl.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); } continue; }
+      if (TRF) { if (i === 0) { let w = 0; nbo = 0; for (let q = 0; q < n; q++) { const l = Math.hypot(xs[(q + 1) % n] - xs[q], zs[(q + 1) % n] - zs[q]); if (l > w) { w = l; nbo = q; } } }   // Trafostation: Tür an der längsten Wand
+        trfWand(obucket(c.w, 'trafo'), (o, ax, az, qx, qz, a0, a1, b0, b1, mx, mz, u0, u1, va, vb, vc, vd, r_, g_, b_) => { const k = o.pos.length / 3; o.pos.push(ax, a0, az, qx, a1, qz, qx, b1, qz, ax, b0, az); o.uv.push(u0, va, u1, vb, u1, vd, u0, vc); for (let q = 0; q < 4; q++) { o.nor.push(nx, 0, nz); o.col.push(r_ / 255, g_ / 255, b_ / 255); } o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); }, xs[i], zs[i], top, xs[j], zs[j], top, bot, gav, i === nbo, true, hs);
+        regSeg(R, xs[i] + x0, zs[i] + z0, xs[j] + x0, zs[j] + z0, top); continue; }
       if (st.nb) { const k = Wl.pos.length / 3, s = GLATT_U + h2(b[5] + i, b[6]), e = s + len / 6.8, va = (bot - gav) / 6.2, vb = (top - gav) / 6.2; Wl.pos.push(xs[i], bot, zs[i], xs[j], bot, zs[j], xs[j], top, zs[j], xs[i], top, zs[i]); Wl.uv.push(s, va, e, va, e, vb, s, vb); for (let q = 0; q < 4; q++) { Wl.nor.push(nx, 0, nz); const f = q < 2 ? .82 : 1; Wl.col.push(cr * f, cg * f, cb * f); } Wl.idx.push(k, k + 1, k + 2, k, k + 2, k + 3);
         if (!nbo) nbo = nutzPlan(st.nb, xs.map((x, q) => { const p = (q + 1) % n, ex = xs[p] - x, ez = zs[p] - zs[q], l = Math.hypot(ex, ez) || 1e-6; return { i: q, ax: x + x0, az: zs[q] + z0, qx: xs[p] + x0, qz: zs[p] + z0, len: l, nx: -ez / l, nz: ex / l, ya: top, yb: top }; }), cx + x0, cz + z0);
         nutzFlaechen(nbo, { i, ax: xs[i] + x0, az: zs[i] + z0, qx: xs[j] + x0, qz: zs[j] + z0, len, nx, nz }, (xa, za, xb, zb, ya, yb, u0, v0, u1, v1, f) => { const o = c.nu || (c.nu = { pos: [], nor: [], uv: [], col: [], idx: [] }), k = o.pos.length / 3; o.pos.push(xa - x0, ya, za - z0, xb - x0, ya, zb - z0, xb - x0, yb, zb - z0, xa - x0, yb, za - z0); o.uv.push(u0, v0, u1, v0, u1, v1, u0, v1); for (let q = 0; q < 4; q++) { o.nor.push(nx, 0, nz); o.col.push(f[0], f[1], f[2]); } o.idx.push(k, k + 1, k + 2, k, k + 2, k + 3); });
@@ -411,9 +417,10 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
     let mode = 'flat', rise = 0, O = null;
     if (rf > 0.05) { mode = 'tent'; rise = rf; }
     else if (rf !== 0.01 && (rf < 0 || ((ty === 0 || ty === 5 || (ty === 1 && area < 430) || (ty === 4 && area < 800)) && h - base <= 15 && area > 16 && area < 1150 && base === 0))) { O = obb(xs, zs, n); if (O && area / O.A > .68 && O.b > 1.2) { mode = 'gable'; rise = rf < 0 ? -rf : Math.min(6.2, O.b * (ty === 5 ? .74 : .62)); } }
-    const wcol = [cr, cg, cb];
+    if (mode === 'flat' && (TRF && h > 5 || KL && st.nb && st.nb.holz && area > 6 && hs < .8)) { O = obb(xs, zs, n); if (O && area / O.A > .75 && O.b > .8) { mode = 'gable'; rise = O.b * (TRF ? .8 : .5); } }   // Gartenhaus aus Holz und Trafoturm: Satteldach
+    const wcol = TRF ? TRF_TURM[hs * TRF_TURM.length | 0] : [cr, cg, cb];
     if (mode === 'tent') { tux = 1; tuz = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri(xs[i], top, zs[i], xs[j], top, zs[j], cx, top + rise, cz, null, true); } }
-    else if (mode === 'gable') { tux = O.ux; tuz = O.uz; const o = ty === 5 ? 1.0 : .55, ux = O.ux, uz = O.uz, vx = -uz, vz = ux, a = O.a + o, bb = O.b + o, ye = top - o * rise / O.b, yr = top + rise, P = (su, sv) => [O.cx + ux * a * su + vx * bb * sv, O.cz + uz * a * su + vz * bb * sv], Rg = su => [O.cx + ux * a * su, O.cz + uz * a * su];
+    else if (mode === 'gable') { tux = O.ux; tuz = O.uz; const o = ty === 5 ? 1.0 : KL || TRF ? .28 : .55, ux = O.ux, uz = O.uz, vx = -uz, vz = ux, a = O.a + o, bb = O.b + o, ye = top - o * rise / O.b, yr = top + rise, P = (su, sv) => [O.cx + ux * a * su + vx * bb * sv, O.cz + uz * a * su + vz * bb * sv], Rg = su => [O.cx + ux * a * su, O.cz + uz * a * su];
       for (const sv of [1, -1]) { const p1 = P(-1, sv), p2 = P(1, sv), r1 = Rg(-1), r2 = Rg(1); tri(p1[0], ye, p1[1], p2[0], ye, p2[1], r2[0], yr, r2[1], null, true); tri(p1[0], ye, p1[1], r2[0], yr, r2[1], r1[0], yr, r1[1], null, true); }
       for (const su of [1, -1]) { const q1 = [O.cx + ux * O.a * su + vx * O.b, O.cz + uz * O.a * su + vz * O.b], q2 = [O.cx + ux * O.a * su - vx * O.b, O.cz + uz * O.a * su - vz * O.b], rr = [O.cx + ux * O.a * su, O.cz + uz * O.a * su]; tri(q1[0], top, q1[1], q2[0], top, q2[1], rr[0], yr, rr[1], wcol); } }
     else { const con = []; for (let i = 0; i < n; i++) con.push(new THREE.Vector2(xs[i], zs[i])); let tris; try { tris = THREE.ShapeUtils.triangulateShape(con, []); } catch (e) { tris = []; } for (const t of tris) tri(xs[t[0]], top, zs[t[0]], xs[t[1]], top, zs[t[1]], xs[t[2]], top, zs[t[2]]); }
@@ -465,7 +472,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2;
     let ymin = 1e9, xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
     for (let i = 0; i < nV; i++) { const x = B3X[i] = bx + U[v0 + i * 3] / 10, y = B3Y[i] = by + U[v0 + i * 3 + 1] / 10, z = B3Z[i] = bz + U[v0 + i * 3 + 2] / 10; if (y < ymin) ymin = y; if (x < xa) xa = x; if (x > xb) xb = x; if (z < za) za = z; if (z > zb) zb = z; }
-    const nz = nutzZahl(R, xa, xb, za, zb), GLH = nz === 1; if (nz === 2) fl |= 1; else if (nz) { fl &= ~1; ty = NZ_TYP[nz]; }   // Nutzung aus OpenStreetMap (src/nutzung.js)
+    const nz = nutzZahl(R, xa, xb, za, zb), GLH = nz === 1, TRF = nz > 5; if (nz === 2) fl |= 1; else if (nz) { fl &= ~1; ty = NZ_TYP[nz]; }   // Nutzung aus OpenStreetMap (src/nutzung.js)
     if (coarse && (xb - xa) * (zb - za) < 22) continue; if (brUeberdacht(R, (xa + xb) / 2 + x0, (za + zb) / 2 + z0, Math.hypot(xb - xa, zb - za))) continue;   // gedeckte Holzbrücke: aus src/bruecke.js
     const PH = PILOT ? pilotHaus(xa + x0, xb + x0, za + z0, zb + z0, U, e0, nE, x0, z0) : null;   // Pilot Fläcke (src/pilot.js): eigene Strassenfassade
     const OHa = ORT ? ortHaus(R, p0, U) : null, OH = full ? OHa : null, UST = !!OHa && ORT.typname[OHa[4]] === 'unterstand';   // Beromünster (src/ort.js): Fassadenplan aus Daten; Unterstand (GWR): offen auf Stützen
@@ -548,11 +555,13 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
     const PW = PAL || BGK ? [[e0, nE], [i0, nI]].map(([o, n]) => Array.from({ length: n }, (_, i) => { const a = U[o + i * 2], b = U[o + i * 2 + 1]; return [B3X[a], B3Z[a], B3Y[a], B3X[b], B3Z[b], B3Y[b]]; })) : null, PP = PW ? palPlan(PW[0], PW[1], (x, z) => H(x + x0, z + z0)) : null;   // Prunkbau (src/palast.js)
     if (PAL && full && st.lm && PAL_HALLEN.has(st.lm.name)) palHalle(PP, k => bucket(WM, k), PW[0].concat(PW[1]), (x, z, lim) => { let y = -1e9; for (let i = 0; i < nT; i++) { const a = U[t0 + i * 3], b = U[t0 + i * 3 + 1], c = U[t0 + i * 3 + 2], ux = B3X[b] - B3X[a], uz = B3Z[b] - B3Z[a], vx = B3X[c] - B3X[a], vz = B3Z[c] - B3Z[a], d = ux * vz - uz * vx; if (Math.abs(d) < 1e-4) continue;
         const px = x - B3X[a], pz = z - B3Z[a], s = (px * vz - pz * vx) / d, t = (ux * pz - uz * px) / d; if (s < 0 || t < 0 || s + t > 1) continue; const q = B3Y[a] + s * (B3Y[b] - B3Y[a]) + t * (B3Y[c] - B3Y[a]); if (q < lim && q > y) y = q; } return y; }, [cr, cg, cb], (v => v && [v[0] - x0, v[1] - z0])(PAL_HALLEN.get(st.lm.name)));   // Bogenfenster der Bahnhofshallen
+    let TRT = -1; if (TRF) { let w = 0; for (let i = 0; i < nE; i++) { const a = U[e0 + i * 2], b = U[e0 + i * 2 + 1], l = Math.hypot(B3X[b] - B3X[a], B3Z[b] - B3Z[a]); if (l > w) { w = l; TRT = i; } } }   // Trafostation: Tür an der längsten Wand
     const wand = (i, ax, az, ya, qx, qz, yb, C) => { const cr = C[0], cg = C[1], cb = C[2], gr_ = C[3], gg_ = C[4], gb_ = C[5], dx = qx - ax, dz = qz - az, len = Math.hypot(dx, dz); if (len < .05) return;
       const nx = -dz / len * 127 | 0, nz = dx / len * 127 | 0, nb = len < (blk < 0 ? 2.45 : 2) ? 0 : Math.max(1, Math.round(len / 3.4)), u1 = nb ? nb / 2 : .02, hi = Math.max(ya, yb), lev = Math.abs(ya - yb) < .25;
       if (hi <= bot + .2) return;
       if (OH && !(PH && i === PH.ei)) { ortWand(OH, OH.wm.get(i), OW[OHZ], OT, ax, az, qx, qz, ya, yb, bot, OB, OC, U[p0 + 6] + i * 31); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }
       if (GLH) { glhWand(bucket(WM, 'glashaus'), quad, ax, az, ya, qx, qz, yb, bot, gmG, h2(U[p0 + 6] + i, 9)); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }   // Treibhaus
+      if (TRF) { trfWand(bucket(WM, 'trafo'), quad, ax, az, ya, qx, qz, yb, bot, gmG, i === TRT, true, hs); if (segOk) regSeg(R, ax + x0, az + z0, qx + x0, qz + z0, hi); return; }   // Trafostation
       if (PAL) { const cut = DG && DG.S.get(i); palWand(PP, k => bucket(WM, k), quad, PW[0][i], bot, [cr, cg, cb], false, full, full && cut ? cut.map(q => [q[0], q[1], q[3] + q[2].h]) : null);
         if (cut && full) for (const q of cut) if (q[2].eben && q[6]) dgRahmen(DGI, t => [ax + dx * t, az + dz * t], [-dz / len, dx / len], q, false, [cr * .72, cg * .72, cb * .72]);
         if (segOk) { let t = 0; const S = (a, b) => { if ((b - a) * len > .05) regSeg(R, ax + dx * a + x0, az + dz * a + z0, ax + dx * b + x0, az + dz * b + z0, hi); }; for (const [a, b] of cut || []) { S(t, a); t = Math.max(t, b); } S(t, 1); } return; }   // Durchgänge bleiben offen
@@ -604,6 +613,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
           nA = top >= 2.2 && len >= T[1] + .9 ? Math.max(1, Math.floor((len - 2 * rand) / T[3]) + 1) : 0;   // Stufenwand eines geplanten Hauses: Fenster nach Fenstertyp (Näherung), ohne Sockel und Türen
         ortWand(OH, nA ? [-1, 16, nA, rand, sch ? 1 : Math.max(1, Math.floor((top - .3) / fh)), sch ? Math.min(top, 4) : fh, []] : null, OW[OHZ], OT, ax, az, qx, qz, ya, yb, ib, ib, OC, U[p0 + 6] + 977 + i * 31); continue; }
       if (GLH) { glhWand(bucket(WM, 'glashaus'), quad, ax, az, ya, qx, qz, yb, ib, gmG, 0); continue; }
+      if (TRF) { trfWand(bucket(WM, 'trafo'), quad, ax, az, ya, qx, qz, yb, ib, ib, false, false, hs); continue; }
       if (PAL) { palWand(PP, k => bucket(WM, k), quad, PW[1][i], ib, [cr, cg, cb], true, full); continue; }
       if (DOM) { domWand(st.up, k => bucket(WM, k), quad, ax, az, ya, qx, qz, yb, ib, -dz / len * 127 | 0, dx / len * 127 | 0, [cr, cg, cb], h2(i, U[p0 + 6]), true); continue; }
       const tall = len >= 3 && Math.min(ya, yb) - ib > 6;

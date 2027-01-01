@@ -214,7 +214,8 @@ function updHud() {
   else { const np = nearestPlace(x, z, true), d = Math.hypot(np.x - x, np.z - z); nm = np.name + ' ' + Math.max(1, Math.round(d / 1000)) + ' km'; }
   const obn = objektNear(x, z, 14), lmn = obn ? null : landmarkNear(x, z, 35);   // benanntes Kleinobjekt (Brunnen, Denkmal ...) ganz nah, sonst Wahrzeichen in der Nähe
   if (obn) sub = obn.n + ' · ' + sub; else if (lmn) sub = lmn.name + ' · ' + sub;
-  $('place').textContent = nm; $('sign').className = cls; $('alt').textContent = sub;
+  { const e = $('place'), w = Math.max(...String(nm).split(/[\s-]/).map(s => s.length)), eng = innerWidth <= 640, lim = eng ? 11.5 : 16.5; e.textContent = nm; e.style.fontSize = w > lim ? ((eng ? 18 : 21) * lim / w).toFixed(1) + 'px' : ''; }   // lange Namen kleiner statt getrennt
+  $('sign').className = cls; $('alt').textContent = sub;
   const hh = Math.floor(state.time), mm = Math.floor((state.time - hh) * 60); $('clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   $('money').textContent = chf(state.money); $('found').textContent = PLACES.filter(p => p.found).length + '/' + PLACES.length;
   const m = state.mission, mi = $('mission'); mi.hidden = !m; if (m) { const d = Math.hypot(m.to.hx - x, m.to.hz - z); mi.textContent = 'Paket nach ' + m.to.name + (d < 600 ? ' · zum gelben Ring' : ' · ' + (d < 9500 ? (d / 1000).toFixed(1).replace('.', ',') : Math.round(d / 1000)) + ' km') + ' · ' + chf(m.pay); }

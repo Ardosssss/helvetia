@@ -1257,6 +1257,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 279 (1.1.2027)
+
+Stand `6f70305` auf https://ardosssss.github.io/helvetia/ geprüft: Parkplätze in Sursee und Langenthal mit Autos und Feldlinien, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Parkierte Autos in der ganzen Schweiz (1.1.2027)
 
 - **Befund:** Ausserhalb von Beromünster standen höchstens 70 parkierte Autos je 8-km-Region am Strassenrand. Parkplätze, Zufahrten und Garagenvorplätze waren leer.

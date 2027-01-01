@@ -1257,6 +1257,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 282 (1.1.2027)
+
+Stand `4687aa9` auf https://ardosssss.github.io/helvetia/ geprüft: Parkplatz in Sursee mit Belag, Fassade in Beromünster ohne schwarze Balken, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Belag auf Parkplätzen, Fensterläden ohne schwarze Balken (1.1.2027)
 
 - **Befund Parkplätze:** Unter den parkierten Autos lag das unscharfe Luftbild mit den Flecken der fotografierten Autos. Wo Bäume darüber stehen, war der Boden grün, und es wuchs Gras.

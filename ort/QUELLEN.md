@@ -1258,6 +1258,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Prunkbauten, Burgen und Klosterkirchen (1.1.2027)
+
+- **Befund** (16 Ansichten berühmter Orte): Bundeshaus, Hauptbahnhof Zürich und Klosterkirche Einsiedeln sahen aus wie Wohnblöcke, mit sieben niedrigen Geschossen und Schaufenstern im Erdgeschoss. Schloss Chillon hatte Reihen von Wohnhausfenstern und helle, verwaschene Dächer.
+- **Prunkbauten** (neue Fassadenart `palast`, `src/palast.js`): Erdgeschoss aus Bossenquadern mit Bogenfenstern, darüber hohe Geschosse von rund 4,7 m, abwechselnd mit Giebelfenstern samt Balustrade und mit Bogenfenstern, dazwischen Pilaster. Das Kranzgesims steht als Körper 70 cm vor und läuft um die Ecken. Portale stehen in der Mitte der Fronten. Gerundete Wände aus vielen kurzen Stücken teilen sich die Fensterachsen. Durchgänge durch solche Bauten bleiben offen.
+- **Zuordnung** (`pipeline/palaeste.py`, `stil/`, `media/stil.json`): 62 Prunkbauten nach Baustil, zum Beispiel Bundeshaus mit Ost- und Westbau, ETH, Opernhaus, Nationalbank, Palais de Rumine, Grand Théâtre Genf, Bahnhöfe Basel, Lausanne, St. Gallen und Biel.
+- **Burgen:** Chillon, Grandson, Yverdon, Morges, Romont, Rue und fünf Türme tragen jetzt die Burgfassade mit wenigen kleinen Öffnungen statt Wohnhausfenstern, Vufflens dieselbe aus Backstein. Chillon und Vufflens haben unter dem Dach einen Kranz aus Gusserkern. Fenstergewände sind aus demselben Stein, die Rahmen dunkel.
+- **Helligkeit der Burgmauern:** Die Kachel aus Bruchstein ist samt Fugen ein Drittel dunkler als die verputzte. Die Wandfarbe ist aber am Foto samt Fugen bestimmt. Der Unterschied wird je Farbkanal ausgeglichen.
+- **Kirchen:** Einsiedeln, Payerne, Romainmôtier und drei romanische Kirchen im Tessin bekommen die Fassade `dom_rund`.
+- **Gebäudeteile:** Viele Schlösser bestehen im Gebäudemodell aus mehreren Körpern, und nur einer war als Wahrzeichen eingetragen (Chillon: 1 von 17). Teile im selben Umriss aus OpenStreetMap (ODbL, `pipeline/umrisse.json`) übernehmen jetzt dessen Fassade: 35 neue Teile.
+- **Dächer:** Steile Flächen über 44° (Kuppeln, Helme, Burgdächer) dieser Bauten zeigen die Dachfarbe aus dem Stilverzeichnis, weil das Luftbild dort nur verschmierte Streifen liefert.
+- **Farben neu bestimmt** (Fotos des Bundesamts für Bevölkerungsschutz, KGS-Inventar, nur zur Farbbestimmung): Kupferdach des Bundeshauses `#9ec1b8` ([kgs_00615_0015](https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00615_0015.jpg)), Mauern von Chillon `#cab48c` ([kgs_06544_0015](https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06544_0015.jpg)).
+- **Gemessen und genähert:** Baukörper, Türme und Kuppeln stammen aus swissBUILDINGS3D. Zahl, Form und Lage von Fenstern, Pilastern, Gesimsen, Portalen und Gusserkern sind genähert und nicht nach Plänen des einzelnen Baus gezeichnet.
+- **Bekannt:** Säulenhallen, Freitreppen, Figuren und die grossen Bogenfenster der Bahnhofshallen in Basel und Zürich fehlen noch.
+- **Geprüft:** Bundeshaus (Tag, Nacht, nah, Handy), Hauptbahnhof und Rathaus Zürich, Opernhaus, ETH, Grand Théâtre Genf, Collège Latin Neuenburg, Bahnhöfe Basel und Biel, Chillon, Vufflens, Einsiedeln, Castelgrande, Palazzo Civico Bellinzona mit offenem Durchgang, 0 Seitenfehler. Bildzeit am Handy auf dem Bundesplatz (Median, Software-Grafik): vorher 293 ms, nachher 286 ms.
+- **Regression** (TAG palast): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,5 Bilder/s (Median 167 ms).
+
 ## Livegang 286 (1.1.2027)
 
 Stand `2f9bb8c` auf https://ardosssss.github.io/helvetia/ geprüft: Berner und Basler Münster mit Portal und Masswerkfenstern, 0 Seitenfehler, 0 HTTP-Fehler.

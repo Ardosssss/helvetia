@@ -19,6 +19,7 @@ const VARIANT = {
   riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' },
   altstadt_laeden: { mat: 'putz', gm: 'putz', sh: true },
   dom: { mat: 'stein', gm: 'stein', col: '#b0a898' }, dom_rund: { mat: 'stein', gm: 'stein', col: '#b0a898' },   // steinerne Kirchen, spitz- oder rundbogig (src/dom.js)
+  palast: { mat: 'stein', gm: 'stein', col: '#c2b9a6' }, burg_ziegel: { mat: 'ziegel', gm: 'ziegel', col: '#a06c55' }, burg_kranz: { mat: 'stein', gm: 'stein', col: '#a29b8f' },   // Prunkbauten (src/palast.js); Burg aus Backstein und Burg aus Bruchstein, beide mit Gusserkerkranz unter dem Dach (burgKranz)
   burg: { mat: 'stein', gm: 'stein', col: '#a29b8f' }, stein_ohne: { mat: 'stein', gm: 'stein', col: '#a29b8f' }   // stein_ohne: Wahrzeichen aus Bruchstein ohne Angabe von Läden (houseStyle)
 };
 const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c', '#43666b'];
@@ -137,7 +138,7 @@ function drawFacade(v0, shut, ground) {
     else if (v === 'holz_hell' || v === 'scheune') { boards(0, H, true, 8); if (v === 'scheune') { P(c => c.rect(30, 14, 120, fl - 14), '#6a4a2e'); P(c => { c.moveTo(90, 14); c.lineTo(90, fl); c.moveTo(30, 14); c.lineTo(90, fl); c.lineTo(150, 14); }, '#3b2818', true, 3); }
       else { haustuer(40, 30, 36, fl - 30, '#6a472b'); tuere(40, 30, 36, fl - 30); win(154, 38, 40, 46, { frame: '#f3f0e8', shut: SH, shutW: 15, lit: '#ffd9a0' }); } }
     else if (v === 'blech') blech();
-    else if (v === 'burg') { rubble(0, H); P(c => { c.moveTo(20, fl); c.lineTo(20, 58); c.arc(50, 58, 30, Math.PI, 0); c.lineTo(80, fl); c.closePath(); }, '#b3ab9c'); for (let q = 0; q < 9; q++) { const w = Math.PI * (1 + q / 8); g.strokeStyle = 'rgba(38,33,26,.5)'; g.lineWidth = .7; g.beginPath(); g.moveTo(50 + Math.cos(w) * 22, 58 + Math.sin(w) * 22); g.lineTo(50 + Math.cos(w) * 30, 58 + Math.sin(w) * 30); g.stroke(); } for (let q = 66; q < fl; q += 9) { linie(20, q, 8, .7, 'rgba(38,33,26,.5)'); linie(72, q, 8, .7, 'rgba(38,33,26,.5)'); }
+    else if (v.startsWith('burg')) { if (v !== 'burg_ziegel') rubble(0, H); else bricks(0, H); P(c => { c.moveTo(20, fl); c.lineTo(20, 58); c.arc(50, 58, 30, Math.PI, 0); c.lineTo(80, fl); c.closePath(); }, '#b3ab9c'); for (let q = 0; q < 9; q++) { const w = Math.PI * (1 + q / 8); g.strokeStyle = 'rgba(38,33,26,.5)'; g.lineWidth = .7; g.beginPath(); g.moveTo(50 + Math.cos(w) * 22, 58 + Math.sin(w) * 22); g.lineTo(50 + Math.cos(w) * 30, 58 + Math.sin(w) * 30); g.stroke(); } for (let q = 66; q < fl; q += 9) { linie(20, q, 8, .7, 'rgba(38,33,26,.5)'); linie(72, q, 8, .7, 'rgba(38,33,26,.5)'); }
       bogentuer(28, 44, 58, fl, c => { c.moveTo(28, fl); c.lineTo(28, 58); c.arc(50, 58, 22, Math.PI, 0); c.lineTo(72, fl); c.closePath(); }, '#5c4330'); win(189, 40, 6, 34, { frame: '#3a352c', fw: 1, mull: 'none', surround: '#bcb4a5', sw: 5 }); }
     else if (v === 'holz_dunkel' || v === 'stein') { rubble(0, H); haustuer(36, 34, 40, fl - 34, '#583a26'); tuere(36, 34, 40, fl - 34); win(160, 46, 30, 34, { frame: '#d8d2c4', fw: 3, mull: 'none', surround: '#b9b2a4', sw: 5, shut: v === 'stein' ? SH : null, shutW: 14, lit: '#ffd9a0' }); }
     else if (v === 'backstein') { bricks(0, H); soldier(12, 12, 104); win(16, 22, 96, 84, { frame: '#3c3a36', fw: 4, mull: 'v', lit: '#ffe2b0', schau: true }); soldier(152, 24, 60); haustuer(158, 34, 48, fl - 34, '#54412f', true); tuere(158, 34, 48, fl - 34); }
@@ -184,8 +185,9 @@ function drawFacade(v0, shut, ground) {
       plaster(0, H, 247); per((ax, fy, k) => { win(ax + 51, fy + 46, 26, 30, { frame: '#e8e3d6', fw: 2, mull: 'cross', surround: '#dcd6c8', sw: 9, lit: litK(k) });
         P(c => { c.rect(ax + 34, fy + 28, 60, 66); }, '#8d8a82', true, 2); for (let q = 0; q < 5; q++) P(c => c.arc(ax + 40 + q * 12, fy + 24, 3, 0, TAU), '#8d8a82'); });
       for (let y = 0; y < H; y += 16) { R(0, y, 12, 8, '#9a978e'); R(244, y + 8, 12, 8, '#9a978e'); } }
-    else if (v === 'burg') {   // Scharten und wenige kleine Fenster, versetzt (genähert)
-      rubble(0, H); per((ax, fy, k) => { if (k === 0) win(ax + 61, fy + 34, 6, 40, { frame: '#3a352c', fw: 1, mull: 'none', surround: '#bcb4a5', sw: 5 }); if (k === 3) win(ax + 53, fy + 40, 22, 32, { frame: '#d9d3c6', fw: 2, mull: 'cross', surround: '#c6bfb0', sw: 5, lit: litK(k) }); }); }
+    else if (v.startsWith('burg')) {   // Scharten und wenige kleine Fenster, versetzt (genähert); Gewände aus demselben Stein, etwas heller, Holzrahmen dunkel (vorher graue Gewände und weisse Rahmen: aus der Ferne weisse Punkte)
+      if (v !== 'burg_ziegel') rubble(0, H); else bricks(0, H); const gew = (x, y, w, h) => { R(x, y, w, h, 'rgba(255,251,240,.30)', false); linie(x, y, w, .6, 'rgba(255,255,255,.35)'); linie(x + w, y, .7, h, 'rgba(38,33,26,.35)'); linie(x, y + h, w, .7, 'rgba(38,33,26,.45)'); };
+      per((ax, fy, k) => { if (k === 0) { gew(ax + 56, fy + 29, 16, 50); win(ax + 61, fy + 34, 6, 40, { frame: '#3a352c', fw: 1, mull: 'none' }); } if (k === 3) { gew(ax + 48, fy + 35, 32, 42); win(ax + 53, fy + 40, 22, 32, { frame: '#5a4a39', fw: 2, mull: 'cross', lit: litK(k) }); } }); }
     else if (v === 'stein') {
       rubble(0, H); per((ax, fy, k) => { win(ax + 46, fy + 36, 34, 44, { frame: '#e2ddd2', fw: 3, mull: 'cross', surround: '#c6bfb0', sw: 5, shut: SH, shutW: 16, lit: litK(k) }); }); }
     else if (v === 'backstein') {
@@ -215,7 +217,7 @@ function drawFacade(v0, shut, ground) {
 // Erdgeschosse: Achse der Tür in der gezeichneten Kachel (0 links, 1 rechts) und jede wievielte Kachel (6,8 m) die Tür behält; sonst steht dort die Fensterachse daneben.
 // Stadthäuser mit Läden haben mehr Türen als Wohnhäuser (genähert). Ohne Eintrag (Laube, Hotel, Scheune, Fabrik): wie gezeichnet.
 const ERD_TUER = { putz: [0, 3], putz_glatt: [0, 3], chalet: [0, 3], engadin: [0, 3], romand: [0, 3], riegel: [0, 3], riegel_dunkel: [0, 3], mediterran: [0, 3], schindel: [0, 3], schindel_holz: [0, 3], holz_hell: [0, 3], holz_dunkel: [0, 3], stein: [0, 3],
-  sandstein: [1, 2], kalkstein: [1, 2], gruenderzeit: [1, 2], altstadt: [1, 2], altstadt_laeden: [1, 2], bemalt: [1, 2], backstein: [1, 2], burg: [0, 6], stein_ohne: [0, 3], kirche: [1, 3], modern: [1, 3], industrie: [1, 4] };
+  sandstein: [1, 2], kalkstein: [1, 2], gruenderzeit: [1, 2], altstadt: [1, 2], altstadt_laeden: [1, 2], bemalt: [1, 2], backstein: [1, 2], burg: [0, 6], burg_ziegel: [0, 6], burg_kranz: [0, 6], stein_ohne: [0, 3], kirche: [1, 3], modern: [1, 3], industrie: [1, 4] };
 /* tief: Öffnungen (Alpha 40) liegen so viele Meter hinter der Wand (0: flach, z. B. Atlas der Fassadenpläne, Handy). Der Blickstrahl wird bis zur Fensterebene verfolgt: Trifft er sie nicht mehr in
    der Öffnung, sieht man Sturz, Leibung oder Bank in der Farbe, die dort am Rand steht (Wand, Gewände oder Rahmen). laube: hinter dem 55 cm dicken Pfeiler ein 2,9 m tiefer Gang mit Boden, Decke, Schaufenster und Tür (genähert, nach Berner Lauben), nachts beleuchtet. */
 function stilMaterial(map, em, raster = null, tuer = null, tief = 0, laube = false, glatt = null, schau = null) {     // raster: Fenster je Kachel (Spalten, Geschosse; dritter Wert 1: Kirche, ein Fenster über zwei Geschosse) für fensterMaske; ohne (Atlas der Fassadenpläne): Nachtfenster wie gezeichnet
@@ -262,13 +264,13 @@ const GLATT_U = -512, GLATT_OG = { putz: [-22, 2, 44, 120, 1, 1], riegel: [101, 
   backstein: [-21.333, 0, 42.667, 108.8, 0, 0], fabrik: [113, 0, 14, 256, 1, 1], kirche: [8, 0, 25, 256, 1, 1], burg: [-44, 0, 88, 256, 1, 1] };
 GLATT_OG.blech = [0, 0, 256, 256, 0, 0]; const GLATT_EG = { putz: [80, 54, 1], schindel: [80, 48, 0], riegel: [80, 48, 1], laube: [116, 24, 1], sandstein: [117, 41, 1], altstadt: [120, 28, 1], kirche: [84, 62, 1], engadin: [115, 46, 1], hotel: [108, 18, 1], holz_hell: [80, 48, 0], scheune: [160, 112, 0],
   stein: [80, 60, 1], burg: [90, 80, 1], backstein: [117.333, 32, 0], fabrik: [149, 26, 1], modern: [132, 28, 1], industrie: [113, 45, 1] };
-const GLATT_WIE = { laube: ['sandstein', 'laube'], kalkstein: ['kalkstein', 'sandstein'], gruenderzeit: ['altstadt', 'sandstein'], hotel: ['altstadt', 'hotel'], altstadt_laeden: ['altstadt', 'altstadt'], bemalt: ['bemalt', 'altstadt'], riegel_dunkel: ['riegel', 'riegel'],
+const GLATT_WIE = { burg_ziegel: ['backstein', 'backstein'], burg_kranz: ['burg', 'burg'], laube: ['sandstein', 'laube'], kalkstein: ['kalkstein', 'sandstein'], gruenderzeit: ['altstadt', 'sandstein'], hotel: ['altstadt', 'hotel'], altstadt_laeden: ['altstadt', 'altstadt'], bemalt: ['bemalt', 'altstadt'], riegel_dunkel: ['riegel', 'riegel'],
   schindel_holz: ['schindel', 'schindel'], holz_dunkel: ['holz_dunkel', 'stein'], chalet: ['chalet', 'putz'], stein_ohne: ['stein', 'stein'], modern: ['putz', 'modern'], industrie: ['putz', 'industrie'] };
 function glattFeld(v, erd) { const w = (GLATT_WIE[v] || [v, v])[erd ? 1 : 0]; if (erd) { const [x, b, m] = GLATT_EG[w] || GLATT_EG.putz; return [x / 256, 0, b / 256, 1, m, 0]; } const [x, y, b, h, mx, my] = GLATT_OG[w] || GLATT_OG.putz; return [x / 256, 1 - (y + h) / 256, b / 256, h / 256, mx, my]; }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
-function facMatOf(key) { if (domArt(key)) return domMat(key); let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
-function gfMatOf(key) { if (domArt(key)) return domMat(key); let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
+function facMatOf(key) { if (domArt(key)) return domMat(key); if (palArt(key)) return palMat(key); let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
+function gfMatOf(key) { if (domArt(key)) return domMat(key); if (palArt(key)) return palMat(key); let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
 let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();
@@ -320,7 +322,9 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
   const shut = lm && lm.laeden ? lm.laeden : pick(st.laeden, seed2);
   const colOf = mat => mat === 'putz' ? (pick(st.putz, seed1) || wallFallback) : mat === 'holz' ? (pick(st.holz, seed1) || C3(V.col || '#b48a5e')) : mat === 'ziegel' ? C3(V.col) : (pick(st.stein, seed1) || C3(V.col || '#aaa395'));
   // Erdgeschoss: eigene Farbe des Wahrzeichens ("sockel"), sonst wie die Obergeschosse bzw. das Material der Fassadenart
-  const cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.gc ? lm.gc : lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
+  let cu = lm && lm.wc ? lm.wc : colOf(V.mat), cg = lm && lm.gc ? lm.gc : lm && lm.wc && V.gm === V.mat ? lm.wc : colOf(V.gm);
+  // Burgen: die Kachel aus Bruchstein mit ihren Fugen ist im Mittel um ein Drittel dunkler und gelber als die verputzte; die Wandfarbe ist aber am Foto samt Fugen bestimmt. Ausgleich je Farbkanal (gemessene Kachelmittel: Bruchstein .589 .559 .501, Putz .870 .854 .821)
+  if (v === 'burg' || v === 'burg_kranz') { const h = c => c.map((q, i) => Math.min(1, q * [1.48, 1.53, 1.64][i])), gl = cg === cu; cu = h(cu); cg = gl ? cu : h(cg); }
   // zweites Wahrzeichen auf demselben (verschmolzenen) Haus: Farben und Adresspunkte für die geteilte Wand (src/c_zone.js b3Build)
   let sp = null;
   if (lm && lm.px !== undefined) { const a = LMGRID.get(Math.floor(cx / 100) + ',' + Math.floor(cz / 100)) || [];

@@ -13,7 +13,7 @@ passende Profil:
 5. sonst die Grundeinstellung des Spiels
 
 Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/stil.py` (prüft alles und schreibt
-`media/stil.json`), `./build.sh`, einchecken. Unbekannte Werte meldet `stil.py` mit Zeilenangabe.
+`media/stil.json`), danach `python3 pipeline/palaeste.py` (ergänzt die weiteren Gebäudeteile von Burgen und Prunkbauten), `./build.sh`, einchecken. Unbekannte Werte meldet `stil.py` mit Zeilenangabe.
 
 ## Aufbau einer Datei
 
@@ -84,6 +84,8 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `kirche` | Kirche: glatter Verputz, hohe Rundbogenfenster |
 | `dom` | steinerne Kirche, gotisch oder neugotisch: Quader, Strebepfeiler, hohe Spitzbogenfenster mit Masswerk, Portal an der Westfront (`src/dom.js`); gesetzt mit `pipeline/steinkirchen.py` |
 | `dom_rund` | steinerne Kirche, romanisch, barock oder neuromanisch: Quader, Lisenen, Rundbogenfenster, Portal (`src/dom.js`) |
+| `palast` | Prunkbau aus Haustein (Neurenaissance, Klassizismus, Barock, Neubarock: Parlament, Hochschule, Museum, Theater, Gericht, Hauptpost, Bahnhof): Erdgeschoss aus Bossenquadern mit Bogenfenstern, hohe Geschosse mit Giebel- und Bogenfenstern, Pilaster, Kranzgesims, Portale (`src/palast.js`); gesetzt mit `pipeline/palaeste.py` |
+| `burg_kranz`, `burg_ziegel` | wie `burg`, mit Gusserkerkranz unter dem Dach (Chillon); `burg_ziegel` aus Backstein (Vufflens) |
 | `wohnblock` | Wohnblock 1960–1990 (Foto-Textur) |
 | `buero` | Büro- und Geschäftshaus (Foto-Textur) |
 | `industrie` | Industrie und Lager (Foto-Textur) |

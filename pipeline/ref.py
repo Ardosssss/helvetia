@@ -95,7 +95,7 @@ def cmd_laden(url, path): os.makedirs(os.path.dirname(os.path.abspath(path)), ex
 
 TYN = ['altes_wohnhaus', 'wohnblock', 'buero', 'industrie', 'altstadt', 'holzhaus', 'modernes_haus', 'scheune']
 VARIANTEN = ['putz', 'putz_glatt', 'altstadt', 'bemalt', 'laube', 'sandstein', 'kalkstein', 'riegel', 'chalet', 'holz_hell', 'holz_dunkel', 'schindel', 'engadin',
-             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'dom', 'dom_rund', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz', 'altstadt_laeden', 'burg']
+             'stein', 'mediterran', 'romand', 'gruenderzeit', 'hotel', 'kirche', 'dom', 'dom_rund', 'palast', 'burg_kranz', 'burg_ziegel', 'wohnblock', 'buero', 'industrie', 'modern', 'scheune', 'backstein', 'fabrik', 'riegel_dunkel', 'schindel_holz', 'altstadt_laeden', 'burg']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def _huelle(P):          # konvexe Huelle (Grundriss von oben inkl. Dachvorsprung)
     P = sorted(set((round(x, 2), round(z, 2)) for x, z in P)); cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); lo, up = [], []

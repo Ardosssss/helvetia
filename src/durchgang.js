@@ -36,7 +36,7 @@ function dgHaus(R, xa, za, xb, zb, K) { let L = null; for (let a = Math.floor(xa
   if (!D.length) return null; for (const l of S.values()) l.sort((a, b) => a[0] - b[0]); return { S, D }; }
 // Eckpunkt in ein Netz: b3Gen speichert Bytes, buildRegion (o.zahl) Kommazahlen
 function dgPunkt(o, v, N, r, g, b) { o.pos.push(v[0], v[1], v[2]); if (o.zahl) { o.nor.push(N[0] / 127, N[1] / 127, N[2] / 127); o.col.push(r / 255, g / 255, b / 255); } else { o.nor.push(N[0] | 0, N[1] | 0, N[2] | 0); o.col.push(r | 0, g | 0, b | 0); } }
-const DG_ALT = new Set(['stein', 'stein_ohne', 'laube', 'altstadt', 'altstadt_laeden', 'burg', 'riegel', 'riegel_dunkel', 'sandstein', 'bemalt', 'gruenderzeit']);   // Fassadenarten mit Rundbogen
+const DG_ALT = new Set(['stein', 'stein_ohne', 'laube', 'altstadt', 'altstadt_laeden', 'burg', 'burg_ziegel', 'burg_kranz', 'riegel', 'riegel_dunkel', 'sandstein', 'bemalt', 'gruenderzeit']);   // Fassadenarten mit Rundbogen
 // Höhe, unter der eine innere Stufenwand den Durchgang versperren würde (sonst -1e9)
 function dgQuer(DG, ax, az, bx, bz) { let y = -1e9; const ex = bx - ax, ez = bz - az; for (const d of DG.D) { const Q = d.p.Q, c = d.p.c; for (let i = d.A.i; i <= d.B.i; i++) for (const o of [-.8, 0, .8]) { const l = c[i + 1] - c[i] || 1, tx = (Q[i + 1][0] - Q[i][0]) / l, tz = (Q[i + 1][1] - Q[i][1]) / l, px = Q[i][0] - tz * o * d.hw, pz = Q[i][1] + tx * o * d.hw, den = tx * ez - tz * ex; if (Math.abs(den) < 1e-6) continue;
       const u = ((ax - px) * ez - (az - pz) * ex) / den, v = ((ax - px) * tz - (az - pz) * tx) / den, s = c[i] + u; if (v >= 0 && v <= 1 && u >= 0 && u <= l && s > d.A.s - .5 && s < d.B.s + .5) y = Math.max(y, Math.max(d.ya, d.yb) + d.h + .06); } } return y; }

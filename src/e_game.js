@@ -296,7 +296,7 @@ function frame(now) {
   { let kb = kamBoden(cx, cz, cy); const dk = PT.decke; if (kb > 1e8) kb = -1e9; cy = dk ? clamp(cy, kb + .5, dk - .35) : Math.max(cy, Math.max(kb, wasserSicht(cx, cz) + .08) + .5); } camera.position.set(cx, cy, cz); camera.lookAt(camT);
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
   updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
-  if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } try { updAcker(px, pz, py, v); } catch (e) { AK.aus = true; console.warn('Acker', e); } }
+  if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } try { updGarten(px, pz, py); } catch (e) { GA.aus = true; console.warn('Garten', e); } try { updAcker(px, pz, py, v); } catch (e) { AK.aus = true; console.warn('Acker', e); } }
   updHimmel(px, pz); updMenschStufen();
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }
   if (ac && started) { try { updKlang(dt, px, pz, py, v); } catch (e) { console.warn('Klang', e); } }

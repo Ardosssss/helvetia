@@ -1258,6 +1258,17 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gärten in Wohnquartieren und Hecken richtig herum (1.1.2027)
+
+- **Befund:** Wohnhäuser standen auf kahlem Rasen bis an die Fahrbahn. Dazu waren die Seitenflächen aller Hecken (auch jener aus OpenStreetMap) seit der Einführung verkehrt herum gewickelt: Man sah durch die vordere Seite in die Innenseite der hinteren. Daher kamen gezackte Kronen, hohle Enden und falsches Licht.
+- **Hecken** (`src/mauern.js`): Flächen zeigen nach aussen, die Enden sind auch unten geschlossen, das Laubbild folgt der Bogenlänge des Querschnitts (keine Streifen auf der Krone), die Wellen richten sich nach der Lage in der Landschaft (kein Sprung an Stössen), das Grün ist etwas gedämpft.
+- **Gärten** (`src/garten.js`, **genähert**: fester Zufall nach Lage des Hauses, nicht gemessen): entlang der Strasse Hecken (68 %), Latten- und Querlattenzäune, Drahtgeflecht und niedrige Mauern, mit einer Lücke für den Zugang. An der Hausmauer Sträucher in Gruppen, dazu Briefkästen nach Schweizer Norm beim Zugang.
+  - Gepflanzt wird nur, wo das Luftbild Grün zeigt und kein Weg, Parkfeld, Dach, Auto, Acker, Wald oder Gewässer liegt. Vor Garagen und Schöpfen bleibt die Zufahrt offen. Stücke unter 4 m entfallen.
+  - Nicht in Beromünster (dort sind Sträucher und Hecken gemessen), nicht an Wahrzeichen und öffentlichen Bauten, nicht in dichten Altstädten.
+  - Hecken und Zäune haben Kollision. Sie wird ausgeschaltet, sobald ein Feld mit besserem Luftbild neu berechnet wird; sonst verstellt die alte Hecke der neuen den Platz.
+- **Geprüft:** Hochdorf, Burgdorf, Raum Zofingen, Raum Wil, Schwarzenburg, Muri bei Bern, Genf, Tessin und Beromünster. Bildzeit Handy vorher/nachher: Hochdorf 241/224 ms, Buchmattweg 133/136 ms (Messung ohne Grafikkarte).
+- Regression Beromünster: Desktop und Handy je 2/2 Ziele, 9/9 Wände, 0 Fehler (983 ms und 167 ms je Bild, ohne Grafikkarte; wie vorher).
+
 ## Livegang 289 (1.1.2027)
 
 Stand `658f572` auf https://ardosssss.github.io/helvetia/ geprüft: Treibhäuser bei Altwis, Bahnhof Luzern mit Fenstern statt Hallentoren, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -39,9 +39,10 @@ const mzSteinTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#8f8a80'; g
 const mzBetonMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, map: mzBetonTex });
 const mzSteinMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, map: mzSteinTex });
 const mzHeckeMat = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, map: umgBlattTex });
-const MZ_HGRUEN = ['#6a9148', '#76a04d', '#5f8746', '#58803f', '#80a752'].map(c => new THREE.Color(c));
+const MZ_HGRUEN = ['#698a4c', '#728f4f', '#5f7f49', '#587945', '#7b9856'].map(c => new THREE.Color(c));
 const MZ_FK = (cx, cz) => cx + ',' + cz;
 const MZ_HPROFIL = [[-1, 0, -1, 0], [-1.05, .5, -.98, .2], [-.92, .86, -.75, .66], [-.5, .99, -.25, .97], [0, 1.01, 0, 1], [.5, .99, .25, .97], [.92, .86, .75, .66], [1.05, .5, .98, .2], [1, 0, 1, 0]];   // Querschnitt der Hecke: [quer, Höhe, Normale quer, Normale oben], Mitte (Index 4) für die Stirnseiten
+const MZ_HBOGEN = (w, h) => { let s = 0; return MZ_HPROFIL.map((q, i) => i ? s += Math.hypot((q[0] - MZ_HPROFIL[i - 1][0]) * w / 2, (q[1] - MZ_HPROFIL[i - 1][1]) * h) : 0); };   // Weg um den Querschnitt: Bildlage ohne Streifen auf der Krone
 function mzRegion(ix, iz, d) { MZ.R.set(ix + '_' + iz, true); if (!d || !d.m) return;
   const x0 = ix * REG, z0 = iz * REG, neu = new Set();
   for (const e of d.m) { const a = e[0], h = e[1] / 10; if (!MZ_ART[a] || e.length < 6) continue; const n = (e.length - 2) / 2, v = (e[2] * 7 + e[3] * 13 & 1023) / 1023;
@@ -54,15 +55,17 @@ function mzZelle(c) { const G = [0, 1, 2, 3].map(() => ({ P: [], N: [], U: [], C
   const quad = (g, a, b, cc, d, n, ua, ub, uc, ud, col) => { for (const [p, u] of [[a, ua], [b, ub], [cc, uc], [a, ua], [cc, uc], [d, ud]]) { g.P.push(p[0] - c.x0, p[1], p[2] - c.z0); g.N.push(n[0], n[1], n[2]); g.U.push(u[0], u[1]); g.C.push(col.r, col.g, col.b); } };
   const weiss = new THREE.Color(1, 1, 1), tmp = new THREE.Color();
   const heckeStueck = (px, pz, qx, qz, hp, hq, base, top, w, nx, nz, s0, s1, v, col, kA, kB) => {    // Hecke: gerundeter Querschnitt, Krone und Breite leicht wellig (fest nach Lage), weiche Normalen
-    const g = G[3], S = 1.5, m = 2, Q = MZ_HPROFIL, welle = s => 1 + .05 * Math.sin(s * 1.7 + v * 10) + .03 * Math.sin(s * 4.3 + v * 3), breit = s => 1 + .05 * Math.sin(s * 2.3 + v * 7);
-    const pt = (f, k) => { const s = s0 + (s1 - s0) * f, x = px + (qx - px) * f, z = pz + (qz - pz) * f, y0 = hp + (hq - hp) * f, hw = w / 2 * breit(s), ht = (top - base) * welle(s), [a, b, na, nb] = Q[k];
-      return [[x + nx * a * hw, y0 + base + b * ht, z + nz * a * hw], [nx * na, nb, nz * na], [s / S, (b * ht + Math.abs(a) * hw) / S], [(a * hw + 1) / S, b * ht / S]]; };   // zuletzt: Bildlage auf der Stirnseite
+    const g = G[3], S = 1.5, m = 2, Q = MZ_HPROFIL, bog = MZ_HBOGEN(w, top - base),
+      welle = (x, z) => 1 + .03 * Math.sin(x * 1.3 + z * 1.1) + .022 * Math.sin(x * 3.1 - z * 2.7), breit = (x, z) => 1 + .05 * Math.sin(x * 1.9 - z * 1.3);   // nach Lage in der Landschaft: an Stössen ohne Sprung
+    const pt = (f, k) => { const s = s0 + (s1 - s0) * f, x = px + (qx - px) * f, z = pz + (qz - pz) * f, y0 = hp + (hq - hp) * f, hw = w / 2 * breit(x, z), ht = (top - base) * welle(x, z), [a, b, na, nb] = Q[k];
+      return [[x + nx * a * hw, y0 + base + b * ht, z + nz * a * hw], [nx * na, nb, nz * na], [s / S, bog[k] / S], [(a * hw + 1) / S, b * ht / S]]; };   // zuletzt: Bildlage auf der Stirnseite
     const tri = (A, B, C) => { for (const [P, N, U] of [A, B, C]) { g.P.push(P[0] - c.x0, P[1], P[2] - c.z0); g.N.push(N[0], N[1], N[2]); g.U.push(U[0], U[1]); g.C.push(col.r, col.g, col.b); } };
-    for (let j = 0; j < m; j++) for (let k = 0; k + 1 < Q.length; k++) { const A = pt(j / m, k), B = pt((j + 1) / m, k), C = pt((j + 1) / m, k + 1), D = pt(j / m, k + 1); tri(A, B, C); tri(A, C, D); }
+    for (let j = 0; j < m; j++) for (let k = 0; k + 1 < Q.length; k++) { const A = pt(j / m, k), B = pt((j + 1) / m, k), C = pt((j + 1) / m, k + 1), D = pt(j / m, k + 1); tri(A, C, B); tri(A, D, C); }
     for (const [f, an, sg] of [[0, kA, -1], [1, kB, 1]]) { if (!an) continue; const M = pt(f, 4), dn = [(qx - px) * sg, 0, (qz - pz) * sg], l = Math.hypot(dn[0], dn[2]) || 1, N = [dn[0] / l, 0, dn[2] / l];   // Stirnseite als Fächer
       const mid = [[M[0][0], (pt(f, 0)[0][1] + M[0][1]) / 2, M[0][2]], N, [M[3][0], M[3][1] / 2]];
-      for (let k = 0; k + 1 < Q.length; k++) { const A = pt(f, k), B = pt(f, k + 1); if (sg > 0) tri(mid, [A[0], N, A[3]], [B[0], N, B[3]]); else tri(mid, [B[0], N, B[3]], [A[0], N, A[3]]); } } };
-  for (const [a, h, ax, az, bx, bz, ca, cb, v] of c.segs) { const [gr, st, fz] = MZ_ART[a], L = Math.hypot(bx - ax, bz - az); if (L < .05) continue;
+      for (let k = 0; k + 1 < Q.length; k++) { const A = pt(f, k), B = pt(f, k + 1); if (sg > 0) tri(mid, [A[0], N, A[3]], [B[0], N, B[3]]); else tri(mid, [B[0], N, B[3]], [A[0], N, A[3]]); }
+      const A = pt(f, Q.length - 1), B = pt(f, 0); if (sg > 0) tri(mid, [A[0], N, A[3]], [B[0], N, B[3]]); else tri(mid, [B[0], N, B[3]], [A[0], N, A[3]]); } };   // auch unten geschlossen
+  for (const [a, h, ax, az, bx, bz, ca, cb, v, lauf = 0] of c.segs) { const [gr, st, fz] = MZ_ART[a], L = Math.hypot(bx - ax, bz - az); if (L < .05) continue;
     const dx = (bx - ax) / L, dz = (bz - az) / L, nx = -dz, nz = dx;
     const hecke = gr === 3, w = hecke ? clamp(h * .45, .6, 1.2) : st, stuetz = a === 4;
     const top = stuetz ? Math.max(.5, h / 2) : h, base = stuetz ? -Math.max(.3, h / 2) : hecke ? -.1 : gr === 2 ? -.05 : -.3;
@@ -71,10 +74,10 @@ function mzZelle(c) { const G = [0, 1, 2, 3].map(() => ({ P: [], N: [], U: [], C
     for (let i = 0; i < n; i++) { const s0 = t0 + i * dt, s1 = s0 + dt, px = ax + dx * s0, pz = az + dz * s0, qx = ax + dx * s1, qz = az + dz * s1, mx = (px + qx) / 2, mz = (pz + qz) / 2;
       if (mzAufStrasse(mx, mz) || mzAufStrasse(px, pz) || mzAufStrasse(qx, qz)) continue;                                 // nicht auf der Spielfahrbahn
       const hp = H(px, pz), hq = H(qx, qz);
-      if (gr === 2) { const zl = MZ_ZAUN_L[fz], r = fz, v0 = 1 - (r + 1) / MZ_ZR + 4 / (MZ_ZR * MZ_ZH), v1 = 1 - r / MZ_ZR - 4 / (MZ_ZR * MZ_ZH), u0 = s0 / zl, u1 = s1 / zl;
+      if (gr === 2) { const zl = MZ_ZAUN_L[fz], r = fz, v0 = 1 - (r + 1) / MZ_ZR + 4 / (MZ_ZR * MZ_ZH), v1 = 1 - r / MZ_ZR - 4 / (MZ_ZR * MZ_ZH), u0 = (lauf + s0) / zl, u1 = (lauf + s1) / zl;
         quad(G[2], [px, hp + base, pz], [qx, hq + base, qz], [qx, hq + top, qz], [px, hp + top, pz], [nx, 0, nz], [u0, v0], [u1, v0], [u1, v1], [u0, v1], col);
         K.push(px, pz, qx, qz, Math.max(hp, hq) + top, 0); continue; }
-      if (hecke) { heckeStueck(px, pz, qx, qz, hp, hq, base, top, w, nx, nz, s0, s1, v, col, i === 0 && ca, i === n - 1 && cb); K.push(px, pz, qx, qz, Math.max(hp, hq) + top, w >= .5 ? w : 0); continue; }
+      if (hecke) { heckeStueck(px, pz, qx, qz, hp, hq, base, top, w, nx, nz, lauf + s0, lauf + s1, v, col, i === 0 && ca, i === n - 1 && cb); K.push(px, pz, qx, qz, Math.max(hp, hq) + top, w >= .5 ? w : 0); continue; }
       const g = G[hecke ? 3 : gr], ox = nx * w / 2, oz = nz * w / 2, S = hecke ? 1.5 : 2, ya = hp + base, yb = hq + base, ta = hp + top, tb = hq + top, u0 = s0 / S, u1 = s1 / S, vh = (top - base) / S;
       quad(g, [px - ox, ya, pz - oz], [qx - ox, yb, qz - oz], [qx - ox, tb, qz - oz], [px - ox, ta, pz - oz], [-nx, 0, -nz], [u0, 0], [u1, 0], [u1, vh], [u0, vh], col);   // linke Seite
       quad(g, [qx + ox, yb, qz + oz], [px + ox, ya, pz + oz], [px + ox, ta, pz + oz], [qx + ox, tb, qz + oz], [nx, 0, nz], [u1, 0], [u0, 0], [u0, vh], [u1, vh], col);     // rechte Seite
@@ -89,10 +92,13 @@ function mzZelle(c) { const G = [0, 1, 2, 3].map(() => ({ P: [], N: [], U: [], C
     const m = new THREE.Mesh(geo, mat); m.position.set(c.x0, 0, c.z0); m.receiveShadow = true; m.castShadow = !coarse && i !== 2; scene.add(m); ms.push(m); });
   c.ms = ms; c.kol = K; mzKante(c); }
 // Kollision: je Stück eine Kante bis zur Oberkante; dicke Mauern und Hecken (ab 0,5 m) mit beiden Seitenflächen. Je Region einmal je Feld.
-function mzKante(c) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || !R.segs || !c.kol) return; const S = R.mzK || (R.mzK = new Set()); if (S.has(c.k)) return; S.add(c.k);
+function mzKante(c) { const R = regions.get(RK(Math.floor(c.x / REG), Math.floor(c.z / REG))); if (!R || !R.segs || !c.kol) return; if (c.garten) { if (c.ks && c.ks[0] === R.segArr) return; } const a0 = R.segArr.length, S = c.garten ? new Set() : R.mzK || (R.mzK = new Set()); if (S.has(c.k)) return; S.add(c.k);
   const K = c.kol; for (let i = 0; i < K.length; i += 6) { const ax = K[i], az = K[i + 1], bx = K[i + 2], bz = K[i + 3], top = K[i + 4], w = K[i + 5];
     if (!w) { regSeg(R, ax, az, bx, bz, top); continue; } const l = Math.hypot(bx - ax, bz - az) || 1, ox = -(bz - az) / l * w / 2, oz = (bx - ax) / l * w / 2;
-    regSeg(R, ax + ox, az + oz, bx + ox, bz + oz, top); regSeg(R, ax - ox, az - oz, bx - ox, bz - oz, top); } }
+    regSeg(R, ax + ox, az + oz, bx + ox, bz + oz, top); regSeg(R, ax - ox, az - oz, bx - ox, bz - oz, top); }
+  if (c.garten) c.ks = [R.segArr, a0, R.segArr.length]; }
+// Kanten eines Gartenfeldes wieder ausschalten (Oberkante weit unten): sonst verstellt die alte Hecke der neuen den Platz
+function mzKanteWeg(c) { const k = c.ks; if (k) for (let i = k[1] + 4; i < k[2]; i += 5) k[0][i] = -1e9; c.ks = null; }
 function mzFrei(c) { if (c.ms) for (const m of c.ms) { scene.remove(m); m.geometry.dispose(); } c.ms = null; MZ.F.delete(c.k); }
 let _mzT = 0;
 function updMauern(px, pz) { const now = performance.now(); if (now - _mzT < 350) return; _mzT = now;

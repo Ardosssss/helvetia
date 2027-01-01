@@ -136,4 +136,4 @@ function updWiese(px, pz, py, fz) {
     const ox = Math.round(px / 64) * 64, oz = Math.round(pz / 64) * 64; wiFuellen(WI.gras, L, 'G', ox, oz, px, pz, R); wiFuellen(WI.rasen, L, 'K', ox, oz, px, pz, coarse ? 11 : 17); /* kurze Büschel sieht man nur aus der Nähe; weiter weg zeichnet der Boden den Rasen */ wiFuellen(WI.blumen, L, 'B', ox, oz, px, pz, R); }
   if (fehlt) WI.cx = 1e9;                              // noch nicht alle Zellen gebaut: nächstes Bild weiter
 }
-function wiesenNeu() { ackerNeu(); WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern
+function wiesenNeu() { ackerNeu(); gartenNeu(); WI.zellen.clear(); WI.smp.clear(); WI.cx = 1e9; }       // nach Teleport oder neu geladenen Luftbildern

@@ -1258,6 +1258,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnhofshallen in Basel und Zürich (1.1.2027)
+
+- **Befund:** Den Bahnhöfen Basel SBB und Zürich HB fehlten ihre Erkennungszeichen, die grossen Bogenfenster der Hallen und in Zürich das Hauptportal.
+- **Hallenfenster** (`palHalle` in `src/palast.js`): Die Hallengiebel stehen im Gebäudemodell: in Basel 35 m breit zum Platz und 50 m zu den Gleisen, in Zürich je sieben Quergiebel von 18 m auf beiden Seiten. In Basel füllt das Bogenfenster den Giebel bis 1 m unter die Dachschräge. In Zürich liegt unter jedem Quergiebel ein Halbkreisfenster in der Längswand der Halle. Steinbogen und Sohlbank stehen als Körper vor.
+- **Hauptportal Zürich:** verglaster Bogen vom Boden bis unter das Gesims in der 6,6 m breiten Nische zwischen zwei vorstehenden Pfeilern am Bahnhofplatz. Die Nische ist gemessen.
+- **Genähert:** Sprossen (Pfosten alle 67 cm), Breite der Steinbögen, Farbe des Stahls, Höhe der Fenster innerhalb der Giebel. Nachts leuchten die Hallen.
+- **Bekannt:** Uhren, Figurengruppe über dem Zürcher Portal und die Turmuhren in Basel fehlen noch.
+- **Geprüft:** Basel Centralbahnplatz (Tag und Nacht), Zürich Bahnhofplatz (Tag, Nacht, Handy) und aus der Luft von beiden Seiten, 0 Seitenfehler.
+- **Regression** (TAG bhalle): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,7 Bilder/s (Median 167 ms).
+
 ## Livegang 287 (1.1.2027)
 
 Stand `ac8c5c7` auf https://ardosssss.github.io/helvetia/ geprüft: Bundeshaus mit Kupferkuppel und Giebelfenstern, Schloss Chillon mit Ziegeldächern und Gusserkern, 0 Seitenfehler, 0 HTTP-Fehler.
@@ -1274,7 +1284,7 @@ Stand `ac8c5c7` auf https://ardosssss.github.io/helvetia/ geprüft: Bundeshaus m
 - **Dächer:** Steile Flächen über 44° (Kuppeln, Helme, Burgdächer) dieser Bauten zeigen die Dachfarbe aus dem Stilverzeichnis, weil das Luftbild dort nur verschmierte Streifen liefert.
 - **Farben neu bestimmt** (Fotos des Bundesamts für Bevölkerungsschutz, KGS-Inventar, nur zur Farbbestimmung): Kupferdach des Bundeshauses `#9ec1b8` ([kgs_00615_0015](https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_00615_0015.jpg)), Mauern von Chillon `#cab48c` ([kgs_06544_0015](https://data.geo.admin.ch/ch.babs.kulturgueter/image/kgs_06544_0015.jpg)).
 - **Gemessen und genähert:** Baukörper, Türme und Kuppeln stammen aus swissBUILDINGS3D. Zahl, Form und Lage von Fenstern, Pilastern, Gesimsen, Portalen und Gusserkern sind genähert und nicht nach Plänen des einzelnen Baus gezeichnet.
-- **Bekannt:** Säulenhallen, Freitreppen, Figuren und die grossen Bogenfenster der Bahnhofshallen in Basel und Zürich fehlen noch.
+- **Bekannt:** Säulenhallen, Freitreppen und Figuren fehlen noch. Die grossen Bogenfenster der Bahnhofshallen in Basel und Zürich folgten im nächsten Schritt (siehe oben).
 - **Geprüft:** Bundeshaus (Tag, Nacht, nah, Handy), Hauptbahnhof und Rathaus Zürich, Opernhaus, ETH, Grand Théâtre Genf, Collège Latin Neuenburg, Bahnhöfe Basel und Biel, Chillon, Vufflens, Einsiedeln, Castelgrande, Palazzo Civico Bellinzona mit offenem Durchgang, 0 Seitenfehler. Bildzeit am Handy auf dem Bundesplatz (Median, Software-Grafik): vorher 293 ms, nachher 286 ms.
 - **Regression** (TAG palast): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 967 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,5 Bilder/s (Median 167 ms).
 

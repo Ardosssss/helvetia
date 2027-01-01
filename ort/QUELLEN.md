@@ -1258,6 +1258,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 290 (1.1.2027)
+
+Stand `a257cff` auf https://ardosssss.github.io/helvetia/ geprüft: Rosengartenstrasse Hochdorf und Via Mezzana im Tessin mit Hecken, Briefkästen und Sträuchern, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Gärten in Wohnquartieren und Hecken richtig herum (1.1.2027)
 
 - **Befund:** Wohnhäuser standen auf kahlem Rasen bis an die Fahrbahn. Dazu waren die Seitenflächen aller Hecken (auch jener aus OpenStreetMap) seit der Einführung verkehrt herum gewickelt: Man sah durch die vordere Seite in die Innenseite der hinteren. Daher kamen gezackte Kronen, hohle Enden und falsches Licht.

@@ -53,7 +53,7 @@ Das Spiel zeichnet diese Teile als dünne Schicht vor die vorhandene Wand. Die K
 | Hund (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/hund.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/hund.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Höckerschwan, Stockente (Form, Bereiche) | Eigene Arbeit: `pipeline/blender/wasservoegel.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/wasservoegel.glb` | 25.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Murmeltier (Form, zwei Haltungen, Bereiche) | Eigene Arbeit: `pipeline/blender/murmeltier.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/murmeltier.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
-| Autos: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
+| Autos: Limousine, Kompaktwagen, Kombi, Kleinwagen, Crossover, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen, Traktor (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/auto.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/auto.glb`, `modelle/auto_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. |
 | Velo, Motorrad, Velohelm, Motorradhelm (Form, Bereiche) | Eigene Arbeit, keine bestimmte Marke: `pipeline/blender/zweirad.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zweirad.glb`, `modelle/zweirad_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Fahrer aus der eigenen Menschenfigur. |
 | Züge: Regionalzug, Doppelstockzug, Schmalspurzug, Lok, Tram, Güterwagen (Form, Bereiche) | Eigene Arbeit, keine bestimmte Bauart: `pipeline/blender/zug.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/zug.glb`, `modelle/zug_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie die bisherigen Wagen. |
 | Kursschiff, Autofähre, Segelboot, Motorboot (Form, Bereiche) | Eigene Arbeit, kein bestimmtes Schiff: `pipeline/blender/schiff.py` mit `pipeline/blender/bau.py`, gebaut mit Blender 5.3.1 (Python-Modul `bpy`) → `modelle/schiff.glb`, `modelle/schiff_grob.glb` | 26.12.2026 | Keine fremden Daten oder Vorlagen. Masse wie bisher. |
@@ -1256,6 +1256,16 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Obergässli / Ruelle du Haut 2 (Biel) | Wohnhaus (1840/50) ([Q124756489](https://www.wikidata.org/wiki/Q124756489)) | altstadt, Wand #e2b88a, Läden #3c6e3e, Sockel #6c6c6a | [Foto](https://commons.wikimedia.org/wiki/File:Obergaessli-2.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
+
+## Mehr Bauarten bei den Autos (1.1.2027)
+
+- **Befund:** Im Verkehr und auf den Parkplätzen gab es nur Limousine, SUV, Sportwagen und Lieferwagen. Die häufigsten Autos in der Schweiz fehlten: Kompaktwagen mit Heckklappe, Kombi, Kleinwagen und hohe Kompaktwagen.
+- **Modelle** (`pipeline/blender/auto.py`, `modelle/auto.glb` 1,25 MB, `modelle/auto_grob.glb` 0,46 MB): vier neue Karosserien aus Blender, eigene Arbeit, keine bestimmte Marke.
+  - Kompaktwagen 4,26 m lang und 1,46 m hoch, Kombi 4,69 m und 1,47 m, Kleinwagen 3,58 m und 1,50 m, Crossover 4,48 m und 1,66 m. Masse nach üblichen Wagen dieser Klassen, genähert.
+  - Steile Heckscheibe, hintere Fenstersäule, Rücklichter über dem Stossfänger, Türfugen und Griffe wie bei den anderen Autos.
+- **Spiel:** Die neuen Bauarten fahren im Verkehr, stehen auf allen Parkplätzen und in Beromünster, und lassen sich nehmen. Weit weg haben Autos mit Heckklappe einen eigenen einfachen Körper. Anteile der Bauarten genähert.
+- **Geprüft:** Sursee, Langenthal, Zürich-Oerlikon und Beromünster am Desktop, Langenthal am Handy, Einsteigen in einen Kompaktwagen, alle vier Bauarten am Tag und in der Dämmerung, 0 Seitenfehler.
+- **Regression** (TAG bauarten): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,1 Bilder/s (Median 933 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,6 Bilder/s (Median 167 ms).
 
 ## Livegang 280 (1.1.2027)
 

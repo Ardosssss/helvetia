@@ -1,6 +1,10 @@
 /* ============================================================ Fahrzeuge */
 const VT = {
   sedan:   { name: 'Limousine',    max: 46, acc: 13, brake: 30, turn: 2.4, grip: 7, off: .55, L: 4.5, rad: 1.5, camD: 9.5, camH: 2.6, reach: 4.2 },
+  kompakt: { name: 'Kompaktwagen', max: 45, acc: 13, brake: 30, turn: 2.5, grip: 7, off: .55, L: 4.26, rad: 1.45, camD: 9.3, camH: 2.6, reach: 4.1 },
+  kombi:   { name: 'Kombi',        max: 46, acc: 13, brake: 30, turn: 2.35, grip: 7, off: .6, L: 4.7, rad: 1.5, camD: 9.7, camH: 2.6, reach: 4.3 },
+  klein:   { name: 'Kleinwagen',   max: 40, acc: 11, brake: 28, turn: 2.7, grip: 7, off: .5,  L: 3.6, rad: 1.3, camD: 8.8, camH: 2.6, reach: 3.9 },
+  cross:   { name: 'Crossover',    max: 43, acc: 12, brake: 29, turn: 2.3, grip: 7, off: .75, L: 4.5, rad: 1.5, camD: 9.9, camH: 2.8, reach: 4.2 },
   sport:   { name: 'Sportwagen',   max: 68, acc: 22, brake: 38, turn: 2.6, grip: 8, off: .4,  L: 4.5, rad: 1.5, camD: 9.5, camH: 2.3, reach: 4.2 },
   suv:     { name: 'Geländewagen', max: 40, acc: 12, brake: 28, turn: 2.2, grip: 7, off: .9,  L: 4.7, rad: 1.6, camD: 10.5, camH: 3.0, reach: 4.4 },
   bus:     { name: 'Alpenbus',     max: 28, acc: 6,  brake: 20, turn: 1.5, grip: 8, off: .5,  L: 11,  rad: 2.5, camD: 19, camH: 5.2, reach: 7.5 },
@@ -18,6 +22,7 @@ const SPECIAL = [
   [{ id: 's2a', name: 'Spezial 2 · Sport', base: 'sport', paint: 0xb3261e, stripe: 0xf2f2f0, boost: 1.18 }, { id: 's2b', name: 'Spezial 2 · Limousine', base: 'sedan', paint: 0xf2f2f0, stripe: 0x15171a, boost: 1.2 }]
 ];
 const geoCache = new Map();
+const VL_NEU = { kompakt: ['sedan', 1, 1.04, .94, .71, 2.16, .62, 2.14], kombi: ['sedan', 1.01, 1.04, 1.03, .72, 2.37, .64, 2.36], klein: ['sedan', .91, 1.06, .79, .73, 1.82, .55, 1.8], cross: ['suv', .96, .96, .955, .87, 2.28, .64, 2.24] };   // [Grundform, Streckung x, y, z, Lampen wie VL]
 const VL = {};                                                                // Lage der Lampen je Fahrzeugart [Höhe, halbe Länge, seitlich] (aus vehGeo)
 function vehGeo(kind, paint, stripe, fern) {             // fern: Velo und Motorrad ab 30 m in der groben Stufe
   const key = kind + paint + (stripe || '') + (fern ? '|f' : ''); if (geoCache.has(key)) return geoCache.get(key);
@@ -52,6 +57,7 @@ function vehGeo(kind, paint, stripe, fern) {             // fern: Velo und Motor
   else if (kind === 'heli') { P.push([new THREE.SphereGeometry(1, 14, 10), paint, TM(0, 1.75, .4, 1.15, 1.15, 2.1)], [new THREE.SphereGeometry(1, 12, 8), gl, TM(0, 1.9, 1.35, 1.0, .92, 1.25)]); B(.34, .34, 4.4, 0, 2.05, -3.4, paint); B(.1, 1.3, .7, 0, 2.6, -5.4, 0xf2f2f0); B(1.5, .08, .5, 0, 2.2, -5.2, 0xf2f2f0); B(.5, .5, .5, 0, 2.95, .2, dk); B(.1, .1, 3.4, -1.0, .06, .4, dk); B(.1, .1, 3.4, 1.0, .06, .4, dk); for (const sx of [-1, 1]) for (const z of [-.5, 1.3]) B(.07, .9, .07, sx * .95, .5, z, dk); B(2.34, .22, .5, 0, 1.75, .3, 0xf2f2f0); }
   if (LP) { const [y, z, x] = LP, g0 = merge(P); g0.computeBoundingBox(); const zf = Math.max(z, g0.boundingBox.max.z - .02), zr = Math.max(z, -g0.boundingBox.min.z - .02); g0.dispose();   // sonst stecken sie in der Kantenrundung
     VL[kind] = [y, zf + .04, x, zr + .04]; for (const sx of [-x, x]) { B(.42, .15, .08, sx, y, zf, 0xfff3c4); B(.42, .13, .08, sx, y + .03, -zr, 0xc81e1e); } }
+  if (VL_NEU[kind]) { const AB = autoBlender(kind, paint, stripe, fern), [b, x, y, z, ...L] = VL_NEU[kind], g = AB || vehGeo(b, paint).clone().scale(x, y, z); VL[kind] = L; if (AB) geoCache.set(key, g); return g; }   // Bauarten nur aus Blender; bis das Modell da ist, die gestreckte Grundform
   const AB = autoBlender(kind, paint, stripe, fern); if (AB) { geoCache.set(key, AB); return AB; }   // Karosserie aus Blender (Lampenlagen VL wie oben aus den alten Massen)
   const g = merge(P); geoCache.set(key, g); return g;
 }
@@ -342,7 +348,7 @@ function exitVehicle(ch) { const v = ch.veh; if (v.t.heli && !v.grounded) { toas
   if (!ok) { ch.x = v.x - fx * (v.t.L * .5 + 1.2); ch.z = v.z - fz * (v.t.L * .5 + 1.2); }
   ch.y = ground(ch.x, ch.z, v.y + 1); ch.a = v.a; ch.veh = null; v.driver = null; ch.P.g.visible = true; }
 /* ---------- Autos als Rechteck für die Figur (halbe Länge, halbe Breite, Höhe; aus den Modellen in vehGeo): nicht hindurch, flache Autos (bis 1,4 m) überklettern */
-const ABM = { sedan: [2.27, .92, 1.42], sport: [2.3, .97, 1.23], suv: [2.37, .99, 1.79], bus: [5.52, 1.27, 3.2], tractor: [1.95, .95, 2.6], heli: [4.6, 1.2, 2.4], van: [2.75, 1.05, 2.0] }, _as = { x: 0, z: 0 };
+const ABM = { sedan: [2.27, .92, 1.42], sport: [2.3, .97, 1.23], suv: [2.37, .99, 1.79], kompakt: [2.14, .91, 1.47], kombi: [2.35, .93, 1.49], klein: [1.8, .84, 1.52], cross: [2.26, .94, 1.68], bus: [5.52, 1.27, 3.2], tractor: [1.95, .95, 2.6], heli: [4.6, 1.2, 2.4], van: [2.75, 1.05, 2.0] }, _as = { x: 0, z: 0 };
 function autoStoss(ch, nx, nz, cx, cz, a, y, kind, now) { const M = ABM[kind] || ABM.sedan, hl = M[0], hw = M[1], r = .42;
   if (isNaN(a) || ch.y > y + M[2] - .3) return false; const dx = nx - cx, dz = nz - cz; if (Math.abs(dx) > hl + r + .1 || Math.abs(dz) > hl + r + .1) return false;
   const fx = Math.sin(a), fz = Math.cos(a), u = dx * fx + dz * fz, w = dx * fz - dz * fx, cu = clamp(u, -hl, hl), cw = clamp(w, -hw, hw); let eu = u - cu, ew = w - cw, U, V; const d2 = eu * eu + ew * ew;
@@ -383,7 +389,7 @@ let lastBump = 0; function bump() { const n = performance.now(); if (n - lastBum
 
 /* ============================================================ Verkehr auf dem echten Strassennetz */
 const traffic = [], _ep = { x: 0, z: 0, tx: 0, tz: 1 }, peds = [];
-function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .55 ? 'sedan' : q < .78 ? 'suv' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; m.add(wagenSchatten(kind)); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ id: traffic.length, m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
+function buildTraffic() { const r = rng32(9); for (let i = 0; i < (coarse ? 16 : 32); i++) { const q = r(), kind = q < .2 ? 'kompakt' : q < .36 ? 'kombi' : q < .48 ? 'klein' : q < .7 ? 'cross' : q < .78 ? 'suv' : q < .86 ? 'sedan' : q < .9 ? 'sport' : 'bus', paint = PAINT[r() * PAINT.length | 0], m = new THREE.Mesh(vehGeo(kind, paint), vehMat); m.castShadow = true; m.add(wagenSchatten(kind)); m.rotation.order = 'YXZ'; m.visible = false; scene.add(m); traffic.push({ id: traffic.length, m, kind, paint, t: VT[kind], rd: null, s: 0, dir: 1, sp: 0, want: 18 + r() * 10, wait: 0, x: 0, z: 0, y: 0, a: 0, live: false }); } }
 function resetNPC() { for (const t of traffic) { t.live = false; t.m.visible = false; } for (const p of peds) { p.live = false; p.P.g.visible = false; } }
 // Busfarbe nach Ort: Stadtbusse in den grösseren Städten weiss mit Stadtfarbe, sonst Postauto (Farben genähert)
 const BUS_STADT = [[24035, -63163, 7000, 0x1f5aa5], [-48450, -82290, 6000, 0x2f8a3e], [-59900, -15570, 6000, 0xc8202a], [-159000, 67800, 6000, 0xd4462c], [-121470, 32250, 5000, 0xc8202a], [6569, -26573, 4000, 0x1f5aa5]];
@@ -406,7 +412,7 @@ const TRAKTOR_LACK = [0x2d6a4f, 0x9b1c1c, 0x1f4e8c, 0xd2691e];
 function verkehrArt(rd, x, z) { const q = Math.random(), ort = PLACES.some(p => Math.hypot(x - p.x, z - p.z) < p.r + 150);
   const berg = H(x, z) > 900; if (rd.cls <= 4 && Math.random() < (berg ? .15 : ort ? .05 : .08)) return 'moto';   // Motorräder (genähert): in Orten 5 %, ausserhalb 8 %, über 900 m 15 %
   if (!ort && rd.cls >= 3 && q < .12) return 'tractor'; if (rd.cls >= 3 && q > .12 && q < (ort ? .22 : .17)) return 'velo'; if (rd.cls <= 2 && q > .88) return 'truck'; if (q > .76) return 'van';   // Velos auf Neben- und Quartierstrassen
-  const r = Math.random(); return r < .6 ? 'sedan' : r < .86 ? 'suv' : 'sport'; }
+  const r = Math.random(); return r < .27 ? 'kompakt' : r < .44 ? 'kombi' : r < .57 ? 'klein' : r < .79 ? 'cross' : r < .87 ? 'suv' : r < .96 ? 'sedan' : 'sport'; }   // Anteile der Bauarten genähert
 function placeTraffic(t, px, pz, first) { if (t.eigen) { t.m.geometry.dispose(); t.m.geometry = vehGeo(t.kind, t.kind === 'bus' ? t.lv : t.paint); t.eigen = false; } t.schaden = 0; t.kaputt = false;   /* Wrack weg, neues Auto */ const a = Math.random() * TAU, d = (first ? 40 : 130) + Math.random() * 330, h = nearRoad(px + Math.sin(a) * d, pz + Math.cos(a) * d, 4, 60, false);
   if (h && Math.hypot(h.x - px, h.z - pz) > (first ? 25 : 100) && !traffic.some(u => u !== t && u.live && u.rd === h.rd && Math.abs(u.s - h.s) < 14)) { t.rd = h.rd; t.s = h.s; t.dir = (h.rd.fl & 2) || Math.random() < .5 ? 1 : -1; t.sp = 6; t.live = true; t.m.visible = true; t.a = NaN; t.y = 1e9; t.halt = null; t.blink = 0; t.blinkT = 0; t.planRd = null; t.plan = null;
     if (t.kind !== 'bus') { const k = verkehrArt(h.rd, h.x, h.z); if (k !== t.kind) { t.kind = k; t.t = VT[k]; t.paint = k === 'tractor' ? TRAKTOR_LACK[Math.random() * 4 | 0] : PAINT[Math.random() * PAINT.length | 0]; t.m.geometry = vehGeo(k, t.paint);   // Art wechseln (Geometrie aus dem Vorrat)

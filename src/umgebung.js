@@ -330,8 +330,9 @@ function umgAutoBasis(kind) { if (UMG_AB.has(kind)) return UMG_AB.get(kind); con
 function umgAutoHoehe(c) { let neu = false; for (const q of c.auto) { const s = Math.sin(q.a), co = Math.cos(q.a), l = q.k === 'van' ? 1.8 : 1.42;
     const E = [[-.8, -l], [.8, -l], [-.8, l], [.8, l]].map(([a, b]) => { const x = q.x + co * a + s * b, z = q.z - s * a + co * b, g = H(x, z), t = ground(x, z, g + 1) - g; if (t > .115) return g + Math.min(t, .5); const r = fahrbahnHub(x, z, g + .1); return g + (r ? .1 + r : 0); });
     const y = (E[0] + E[1] + E[2] + E[3]) / 4, na = (E[1] + E[3] - E[0] - E[2]) / 3.2, nb = (E[2] + E[3] - E[0] - E[1]) / (4 * l); if (Math.abs(y - q.y) > .03 || Math.abs(na - (q.na || 0)) > .02 || Math.abs(nb - (q.nb || 0)) > .015) neu = true; q.y = y; q.na = na; q.nb = nb; } return neu; }
+function umgAutoArt(q) { if (q.k === 'van') return 'van'; const k = PK_ART[pkAuto(q.x, q.z, 0, 0).k][0]; return k === 'van' || !(KUH.A && (KUH.A[k] || KUH.A[k + '_grob'])) ? 'sedan' : k; }   // Bauart wie in der übrigen Schweiz (src/parken.js), genähert
 function umgAutoNah(c) { umgAutoHoehe(c);
-  const B = c.auto.map(q => umgAutoBasis(q.k === 'van' ? 'van' : 'sedan')); let geo;
+  const B = c.auto.map(q => umgAutoBasis(umgAutoArt(q))); let geo;
   if (B.every(Boolean)) { let n = 0; for (const b of B) n += b.n; const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0;
     c.auto.forEach((q, j) => { const b = B[j], s = Math.sin(q.a), co = Math.cos(q.a), X = q.x - c.x, Z = q.z - c.z;
       const F = [parseInt(umgFarbe(q.f, '#8e9aa3').slice(1), 16), 0x1a2733, 0x1c1e21, 0x121315, 0x9aa0a6, 0xfff3c4, 0xc81e1e, 0xf2f2ee].map(h => { _col.set(h); return [_col.r, _col.g, _col.b]; });

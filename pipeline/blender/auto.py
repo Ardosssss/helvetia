@@ -1,11 +1,11 @@
-"""Fahrzeuge für Helvetia: Limousine, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen und Traktor -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
+"""Fahrzeuge für Helvetia: Limousine, Kompaktwagen, Kombi, Kleinwagen, Crossover, SUV, Sportwagen, Lieferwagen, Bus, Lastwagen und Traktor -> ../../modelle/auto.glb (eigene Arbeit, per Skript in Blender gebaut, Formen genähert, keine bestimmte Marke).
 
 Die Karosserie ist ein Loft aus Querschnitten entlang der Wagenlänge, ohne Voxel-Remesh, damit Flächen und Kanten sauber bleiben:
   Unterbau mit gerundeten Kanten und Ecken, Schulterlinie, eingezogenes Fensterband (Tumblehome), Windschutz- und Heckscheibe, Dach.
   Räder als Reifen (Ring) mit Felge (fein: Horn, fünf Doppelspeichen, Nabe), Aussenspiegel, in der feinen Stufe Türfugen und Griffe. Masse wie die bisherigen Autos in src/d_ent.js (vehGeo), damit Lampen, Schatten und Räder passen.
 Bereiche je Fläche (Bits wie bei mensch.py), das Spiel färbt sie: 0 Lack, 1 Glas, 2 dunkle Teile (Grill, Schweller, Stossfänger unten, Radkästen, B-Säule),
   3 Reifen, 4 Felge, 5 Scheinwerfer, 6 Rücklicht, 7 Kennzeichen, 8 Zierstreifen bzw. Band am Bus (Lack, wenn das Auto keinen hat).
-Dazu Lieferwagen (van), Bus (bus: 9 Sockel, 10 Dach), Lastwagen (truck: 10 Kofferaufbau weiss, 8 Zierstreifen) und Traktor (tractor), die beiden letzten aus mehreren Lofts. Netze: sedan, suv, sport, van, bus, truck, tractor in auto.glb (Desktop) und dieselben mit _grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
+Dazu Lieferwagen (van), Bus (bus: 9 Sockel, 10 Dach), Lastwagen (truck: 10 Kofferaufbau weiss, 8 Zierstreifen) und Traktor (tractor), die beiden letzten aus mehreren Lofts. Netze: sedan, kompakt, kombi, klein, cross, suv, sport, van, bus, truck, tractor in auto.glb (Desktop) und dieselben mit _grob in auto_grob.glb (Handy, weniger Querschnitte und Radsegmente).
 Aufruf: python3 auto.py (Python mit dem Modul bpy) oder blender -b -P auto.py
 """
 import bpy, bmesh, math, os, sys
@@ -28,6 +28,19 @@ ART = {
     'sport': dict(z=(-2.27, 2.3), yb=.28, w=.95, tg=.84, rad=(.33, .3, .88, 1.4, -1.38), lv=.54, lh=.66, bs=None, sp=.75, streifen=True,
                   yg=[(-2.27, .52), (-2.18, .8), (-1.6, .85), (.95, .8), (1.8, .68), (2.22, .56), (2.3, .44)],
                   yr=[(-2.27, .52), (-2.18, .8), (-1.6, .85), (-.88, 1.21), (.12, 1.21), (.92, .8), (1.8, .68), (2.22, .56), (2.3, .44)]),
+    # Kompaktwagen mit steiler Heckklappe, Kombi, Kleinwagen und hoher Kompaktwagen (Crossover): Masse nach üblichen Wagen dieser Klassen (genähert)
+    'kompakt': dict(z=(-2.12, 2.14), yb=.33, w=.895, tg=.86, rad=(.33, .25, .86, 1.29, -1.33), lv=.71, lh=.9, bs=(-.12, -1.2), sp=.86, streifen=False,
+                    yg=[(-2.12, .62), (-2.07, .92), (-1.9, 1.0), (-1.4, .99), (1.05, .95), (1.75, .88), (2.06, .78), (2.14, .56)],
+                    yr=[(-2.12, .62), (-2.07, .92), (-1.99, 1.04), (-1.66, 1.36), (-1.1, 1.44), (.22, 1.46), (1.02, .95), (1.75, .88), (2.06, .78), (2.14, .56)]),
+    'kombi': dict(z=(-2.34, 2.35), yb=.34, w=.915, tg=.86, rad=(.34, .26, .88, 1.44, -1.4), lv=.72, lh=.92, bs=(-.2, -1.16), sp=.98, streifen=False,
+                  yg=[(-2.34, .62), (-2.29, .92), (-2.12, 1.0), (-1.4, .99), (1.2, .95), (1.95, .88), (2.27, .78), (2.35, .56)],
+                  yr=[(-2.34, .62), (-2.29, .92), (-2.21, 1.04), (-1.92, 1.38), (-1.2, 1.46), (.38, 1.47), (1.17, .95), (1.95, .88), (2.27, .78), (2.35, .56)]),
+    'klein': dict(z=(-1.78, 1.8), yb=.32, w=.82, tg=.88, rad=(.29, .2, .78, 1.18, -1.22), lv=.73, lh=.95, bs=(-.22,), sp=.76, streifen=False,
+                  yg=[(-1.78, .62), (-1.74, .94), (-1.62, 1.0), (.9, .96), (1.45, .9), (1.73, .78), (1.8, .55)],
+                  yr=[(-1.78, .62), (-1.74, .94), (-1.67, 1.05), (-1.48, 1.42), (-.95, 1.5), (.2, 1.5), (.91, .96), (1.45, .9), (1.73, .78), (1.8, .55)]),
+    'cross': dict(z=(-2.22, 2.26), yb=.41, w=.92, tg=.88, rad=(.37, .27, .87, 1.38, -1.33), lv=.87, lh=1.04, bs=(-.15, -1.2), sp=.9, streifen=False,
+                  yg=[(-2.22, .74), (-2.17, 1.02), (-2.0, 1.12), (1.1, 1.08), (1.8, 1.02), (2.16, .93), (2.26, .68)],
+                  yr=[(-2.22, .74), (-2.17, 1.02), (-2.09, 1.16), (-1.76, 1.54), (-1.1, 1.64), (.28, 1.66), (1.08, 1.08), (1.8, 1.02), (2.16, .93), (2.26, .68)]),
     'van': dict(z=(-2.65, 2.66), yb=.42, w=1.0, tg=.97, rad=(.38, .28, .9, 1.75, -1.85), lv=.98, lh=1.05, bs=None, sp=1.3, streifen=False, glas_ab=.5,   # Lieferwagen: Fenster nur in der Kabine
                 yg=[(-2.65, 1.45), (1.5, 1.45), (2.2, 1.35), (2.66, 1.1)], yr=[(-2.65, 2.3), (-2.6, 2.35), (1.35, 2.35), (1.6, 1.47), (2.2, 1.36), (2.66, 1.1)]),
     'bus': dict(z=(-5.5, 5.5), yb=.45, w=1.25, tg=.985, rad=(.5, .34, 1.1, 3.7, -3.4), lv=.95, lh=1.0, bs=None, sp=5.15, streifen=False, bus=True,   # Postauto und Stadtbus
@@ -100,7 +113,7 @@ def bereich_karosserie(A, p, streifen):
     if yr - yg > .095 and y > yg + .03:                                                                                                  # gleiche Schwelle wie oben: kein schmaler Zwischenstreifen, den Kanten überspringen
         if y > yr - .06: return STREIFEN if streifen and ax < .23 and steil <= .3 else LACK                                              # Dach, Rand der Scheiben
         if A.get('glas_ab') is not None and z < A['glas_ab']: return LACK                                                              # Kastenaufbau ohne Fenster
-        if A['bs'] is not None and abs(z - A['bs']) < .05 and ax > .3: return DUNKEL                                                     # B-Säule
+        if A['bs'] is not None and min(abs(z - b) for b in (A['bs'] if isinstance(A['bs'], tuple) else (A['bs'],))) < .05 and ax > .3: return DUNKEL                                                     # B-Säule
         if y > yr - .085 and steil > .3: return LACK                                                                                    # A- und C-Säule neben den Scheiben
         return GLAS
     if streifen and ax < .23 and y > yg - .02: return STREIFEN                                                                           # Streifen über Haube und Heck
@@ -166,7 +179,8 @@ def felge(bm, xo, sx, r, zr, R0, seg, speichen=5):
 
 
 # Türfugen (z) und Griffe (z) der feinen Stufe
-TUEREN = {'sedan': ((.93, -.18, -1.0), (.0, -.86)), 'suv': ((1.02, -.5 + .4, -1.12), (.08, -.95)), 'sport': ((.82, -.6), (-.42,)), 'van': ((1.62, .62, -.75), (.78, .46))}
+TUEREN = {'sedan': ((.93, -.18, -1.0), (.0, -.86)), 'suv': ((1.02, -.5 + .4, -1.12), (.08, -.95)), 'sport': ((.82, -.6), (-.42,)), 'van': ((1.62, .62, -.75), (.78, .46)),
+          'kompakt': ((.86, -.12, -1.0), (.06, -.84)), 'kombi': ((.98, -.2, -1.12), (0., -.94)), 'klein': ((.76, -.22, -.98), (-.06, -.84)), 'cross': ((.92, -.15, -1.05), (.03, -.88))}
 
 
 def fugen(bm, art, A):

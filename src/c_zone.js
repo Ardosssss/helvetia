@@ -429,7 +429,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
   /* parkierte Fahrzeuge */
   const cand = R.set.roads.filter(rd => rd.cls === 4 && !(rd.fl & 1) && rd.len > 34 && !(rd.dorf && rd.w < 5)), want = clamp(cand.length / 28 | 0, 4, coarse ? 30 : 70), t = {};      // schmale Dorfstrassen (unter 5 m): niemand parkiert darauf
   for (let k = 0; k < want * 4 && R.parked.length < want && cand.length; k++) { const rd = cand[r() * cand.length | 0], s = 8 + r() * (rd.len - 16); roadPos(rd, s, t); const side = r() < .5 ? 1 : -1, off = Math.max(rd.w / 2 - 1.15, (rd.fl & 2 ? 0 : Math.min(rd.w / 4, 1.7)) + 2.05), x = t.x - t.tz * off * side, z = t.z + t.tx * off * side;
-    if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .5 ? 'sedan' : q < .74 ? 'suv' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
+    if (R.parked.some(q => Math.hypot(q.x - x, q.z - z) < 7) || collide(x, z, 1.4, H(x, z) + 1)) continue; const q = r(); R.parked.push({ x, z, a: Math.atan2(t.tx * side, t.tz * side), kind: q < .24 ? 'kompakt' : q < .42 ? 'kombi' : q < .54 ? 'klein' : q < .74 ? 'cross' : q < .8 ? 'suv' : q < .87 ? 'sedan' : q < .9 ? 'sport' : q < .97 ? 'bus' : 'tractor', paint: r() * 8 | 0 }); }
   /* Kleinobjekte: Brunnen, Skulpturen, Kreuze, Steine ... (src/objekte.js) */
   if (ob && ob.o && ob.o.length) { await pilotBereit; pilotObjekte(ob.o); try { await buildObjekte(R, ob.o); } catch (e) { console.warn('Objekte', e); } if (R.dead) return; }
   scene.add(R.g); R.state = 'ready'; dirtyRect(x0 - 30, z0 - 30, x0 + REG + 30, z0 + REG + 30, 1);

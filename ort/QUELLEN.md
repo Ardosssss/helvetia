@@ -1258,6 +1258,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Hofsilos, Liftschächte und Vordächer ohne Stelzen (1.1.2027)
+
+- **Befund:** Runde Silos standen als eckig schattierte Holzschöpfe oder Putzzylinder da, teils mit Tor oder als offenes Dach auf Stützen. Nach einer Stichprobe (jede 30. Region: 2062 runde Türme) sind es landesweit Zehntausende. Liftschächte und Treppenhäuser über Flachdächern hatten Schopftüren. Kleine Dächer über Balkonen und Dachterrassen standen auf bis zu 12 m langen Stützen.
+- **Silos** (`src/silo.js`): Gemessen sind Grundriss, Höhe (swissBUILDINGS3D) und die Farbe von oben (Luftbild). Genähert (fester Zufall je Hof) sind Bauart, Spannringe, Leiter, Luken, Füllrohr und Fundament. Bauarten: Kunststoff mit Kuppel, Holz mit Blechkegel, Beton, emaillierter Stahl. Silos eines Hofs sind meist gleich gebaut. Erkannt wird ein Silo, wenn alle Ecken gleich weit von der Mitte liegen (Radius bis 4,7 m) und es deutlich höher als breit ist. Wahrzeichen und Beromünster bleiben unverändert.
+- **Aufbauten** (`src/nutzbau.js`): Nebenbauten unter 45 m² mit Wänden über 5,6 m gelten als Liftschacht, Treppenhaus oder Lüftung: Beton oder Blech, ohne Tore und Fenster.
+- **Vordächer** (`b3Anbau` in `src/c_zone.js`): Offene Dächer unter 70 m², die über 5 m hoch an einem Haus liegen, hängen am Haus und haben eine Stirn von 18 cm.
+- **Geprüft:** Höfe bei Willisau, Burgdorf, Baden, Biel, Bern und Romont, Luzernerstrasse in Birmensdorf. Bildzeit Handy vorher/nachher bei Willisau: 126/145 ms (90. Perzentil 230/191 ms; Messung ohne Grafikkarte, schwankend).
+- Regression Beromünster: Desktop und Handy je 2/2 Ziele, 9/9 Wände, 0 Fehler (983 ms und 167 ms je Bild, ohne Grafikkarte; wie vorher).
+
 ## Livegang 291 (1.1.2027)
 
 Stand `2a4b212` auf https://ardosssss.github.io/helvetia/ geprüft: Schrebergärten bei Winterthur mit Gartenhäuschen, Trafoturm an der Proderstrasse bei Sargans, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -1258,6 +1258,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 292 (1.1.2027)
+
+Stand `8637fba` auf https://ardosssss.github.io/helvetia/ geprüft: Höfe bei Willisau und Burgdorf mit Silos, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Hofsilos, Liftschächte und Vordächer ohne Stelzen (1.1.2027)
 
 - **Befund:** Runde Silos standen als eckig schattierte Holzschöpfe oder Putzzylinder da, teils mit Tor oder als offenes Dach auf Stützen. Nach einer Stichprobe (jede 30. Region: 2062 runde Türme) sind es landesweit Zehntausende. Liftschächte und Treppenhäuser über Flachdächern hatten Schopftüren. Kleine Dächer über Balkonen und Dachterrassen standen auf bis zu 12 m langen Stützen.

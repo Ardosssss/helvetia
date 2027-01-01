@@ -1258,6 +1258,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Münster und Kathedralen mit eigener Fassade (1.1.2027)
+
+- **Befund:** Strassenansichten in neun Städten zeigten das Basler Münster mit Dutzenden Wohnhausfenstern. Steinerne Kirchen trugen die Fassade «Sandstein», die für Berner Stadthäuser gezeichnet ist, oder den Verputz der Dorfkirchen.
+- **Neu** (`src/dom.js`): Quader mit Fugen und Verwitterung, Gesimse mit Bogenfries und je Joch von rund 6,2 m ein hohes Fenster mit Bleiglas. Zwei Arten:
+  - `dom` für gotische und neugotische Kirchen: Strebepfeiler, Spitzbogenfenster mit drei Bahnen und Masswerk.
+  - `dom_rund` für romanische, barocke und neuromanische Kirchen: flache Lisenen, Rundbogenfenster.
+  - Hohe Wände haben mehrere Reihen von rund 14 m, Türme und Obergaden eigene Fenster. An der Westfront steht ein Portal mit gestaffelten Bögen. Nachts leuchten einzelne Fenster farbig.
+- **Zuordnung** (`pipeline/steinkirchen.py`, `stil/kantone/`, `stil/orte/luzern.json`, `media/stil.json`): 47 Kirchen, zum Beispiel die Münster von Basel und Bern, das Grossmünster, die Kathedralen von Lausanne, Genf, Freiburg und Sitten, die Türme der Kathedrale St. Gallen und die Hofkirche Luzern. Steinfarbe wie bisher im Stilverzeichnis.
+- **Gemessen und genähert:** Baukörper, Türme und Dächer stammen aus swissBUILDINGS3D. Zahl, Form und Lage von Fenstern, Pfeilern und Portal sind genähert und nicht nach Plänen oder Fotos der einzelnen Kirche gezeichnet.
+- **Geprüft:** Basler Münster, Berner Münster (Tag und Nacht), Grossmünster, Kathedrale Lausanne am Desktop, Berner Münster am Handy, 0 Seitenfehler. Bildzeit am Handy auf dem Münsterplatz Bern (Median, Software-Grafik): vorher 227 ms, nachher 230 ms.
+- **Regression** (TAG kirchen): Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1,0 Bilder/s (Median 950 ms); Handy 2/2 Ziele, 9/9 Wände, 0 Fehler, 5,6 Bilder/s (Median 167 ms).
+
 ## Livegang 285 (1.1.2027)
 
 Stand `71cacbf` auf https://ardosssss.github.io/helvetia/ geprüft: Landstrasse bei Schüpfheim und Geerostrasse im Oberwallis mit Gras bis an die Fahrbahn, Tramhaltestelle in der Zürcher Bahnhofstrasse, 0 Seitenfehler, 0 HTTP-Fehler.

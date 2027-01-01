@@ -82,6 +82,8 @@ Ergänzen: Datei kopieren (`vorlage.json`), ausfüllen, dann `python3 pipeline/s
 | `gruenderzeit` | Stadthaus um 1900, 4–6 Geschosse, Stuck, Gesimse, Balkone (Zürich, Basel, Genf, Bern) |
 | `hotel` | Grandhotel der Belle Époque: hell, viele Fenster, Balkone, Mittelrisalit (Interlaken, Luzern, Montreux) |
 | `kirche` | Kirche: glatter Verputz, hohe Rundbogenfenster |
+| `dom` | steinerne Kirche, gotisch oder neugotisch: Quader, Strebepfeiler, hohe Spitzbogenfenster mit Masswerk, Portal an der Westfront (`src/dom.js`); gesetzt mit `pipeline/steinkirchen.py` |
+| `dom_rund` | steinerne Kirche, romanisch, barock oder neuromanisch: Quader, Lisenen, Rundbogenfenster, Portal (`src/dom.js`) |
 | `wohnblock` | Wohnblock 1960–1990 (Foto-Textur) |
 | `buero` | Büro- und Geschäftshaus (Foto-Textur) |
 | `industrie` | Industrie und Lager (Foto-Textur) |

@@ -18,6 +18,7 @@ const VARIANT = {
   backstein: { mat: 'ziegel', gm: 'ziegel', col: '#9a5a44' }, fabrik: { mat: 'putz', gm: 'putz' },
   riegel_dunkel: { mat: 'putz', gm: 'putz', sh: true }, schindel_holz: { mat: 'holz', gm: 'holz', col: '#8a6a4c' },
   altstadt_laeden: { mat: 'putz', gm: 'putz', sh: true },
+  dom: { mat: 'stein', gm: 'stein', col: '#b0a898' }, dom_rund: { mat: 'stein', gm: 'stein', col: '#b0a898' },   // steinerne Kirchen, spitz- oder rundbogig (src/dom.js)
   burg: { mat: 'stein', gm: 'stein', col: '#a29b8f' }, stein_ohne: { mat: 'stein', gm: 'stein', col: '#a29b8f' }   // stein_ohne: Wahrzeichen aus Bruchstein ohne Angabe von Läden (houseStyle)
 };
 const SHUT = ['#3f5a3a', '#5d7a4e', '#7f9478', '#6f8796', '#4d6a86', '#8a8f92', '#55595c', '#8b2e24', '#6b4a32', '#e9e7e0', '#b08a3e', '#2f4a5c', '#43666b'];
@@ -266,8 +267,8 @@ const GLATT_WIE = { laube: ['sandstein', 'laube'], kalkstein: ['kalkstein', 'san
 function glattFeld(v, erd) { const w = (GLATT_WIE[v] || [v, v])[erd ? 1 : 0]; if (erd) { const [x, b, m] = GLATT_EG[w] || GLATT_EG.putz; return [x / 256, 0, b / 256, 1, m, 0]; } const [x, y, b, h, mx, my] = GLATT_OG[w] || GLATT_OG.putz; return [x / 256, 1 - (y + h) / 256, b / 256, h / 256, mx, my]; }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
-function facMatOf(key) { let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
-function gfMatOf(key) { let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
+function facMatOf(key) { if (domArt(key)) return domMat(key); let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
+function gfMatOf(key) { if (domArt(key)) return domMat(key); let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
 let STIL = null, KTRAS = null, KTW = 0, KTH = 0, KTX0 = 0, KTZ0 = 0, KTS = 500, LMGRID = new Map(), BEGRID = new Map();
@@ -327,5 +328,5 @@ function houseStyle(ty, cx, cz, seed1, seed2, wallFallback, bw, bd) {
       sp = { ax: lm.px, az: lm.pz, bx: l.px, bz: l.pz, ta: lm.ta || 0, tg: lm.tg || null, cu: l.wc || cu, cg: l.gc || (l.wc && V.gm === V.mat ? l.wc : cg) }; break; } }
   // Wohnblöcke und Büros: Bauart als Ebene des Texturstapels (src/bloecke.js)
   const blk = V.photo === 1 || V.photo === 2; _stOut.blk = !blk ? -1 : lm ? (V.photo === 1 ? 0 : 4) : blkEbene(V.photo === 2, cx, cz, seed1, seed2, bw ? Math.min(bw, bd) : 20);
-  _stOut.up = blk ? 'block' : facKey(v, shut); _stOut.gf = facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
+  _stOut.up = blk ? 'block' : domArt(v) ? v + '|' + (lm && lm.wand || V.col) : facKey(v, shut); _stOut.gf = domArt(v) ? _stOut.up : facKey(v, shut); _stOut.cu = cu; _stOut.cg = cg; _stOut.roof = lm && lm.dc ? lm.dc : pick(st.dach, seed2); _stOut.lm = lm; _stOut.sp = sp; return _stOut;
 }

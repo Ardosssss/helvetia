@@ -473,7 +473,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
   let p = C.off;
   for (let bi = 0; bi < C.n; bi++) { if (bi) yield;
     const p0 = p; let ty = U[p] & 7, fl = U[p] >> 8; const nfl = U[p] >> 3 & 31, bc = U[p + 1], nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10;
-    const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2;
+    const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2; if (!C.kr) yield* b3Richten(U, p0);       // verkehrt laufende Wandkanten (src/richten.js)
     let ymin = 1e9, xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
     for (let i = 0; i < nV; i++) { const x = B3X[i] = bx + U[v0 + i * 3] / 10, y = B3Y[i] = by + U[v0 + i * 3 + 1] / 10, z = B3Z[i] = bz + U[v0 + i * 3 + 2] / 10; if (y < ymin) ymin = y; if (x < xa) xa = x; if (x > xb) xb = x; if (z < za) za = z; if (z > zb) zb = z; }
     const nz = nutzZahl(R, xa, xb, za, zb), GLH = nz === 1, TRF = nz > 5; if (nz === 2) fl |= 1; else if (nz) { fl &= ~1; ty = NZ_TYP[nz]; }   // Nutzung aus OpenStreetMap (src/nutzung.js)
@@ -629,7 +629,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (GLW && !tall) { quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, GLATT_U, GLATT_U + len / 6.8, (ib - gfTop) / 6.2, (ib - gfTop) / 6.2, (ya - gfTop) / 6.2, (yb - gfTop) / 6.2, cr, cg, cb); continue; }
       const u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02, uv = blkUV(blk, u1, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, dx / len); quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, uv[0], uv[1], uv[2], uv[2], uv[3], uv[4], cr, cg, cb); }
   }
-  yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
+  C.kr = true; yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), o.dq ? 4 : 3, true)); if (o.dq) g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };

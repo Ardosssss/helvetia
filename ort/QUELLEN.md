@@ -1258,6 +1258,28 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Fehlende Hauswände: verkehrt laufende Kanten gerichtet (2.1.2027)
+
+**Fehler, der schon lange im Spiel war:** Bei einem Teil der Häuser fehlte von aussen eine Wand. Man sah durch das Haus auf die Rückwände, und das Dach schien zu schweben. Gefunden an der Kirche Hilzingen, als dort eine neue Sonnenuhr in der Luft hing.
+
+- **Ursache:** Die Wände werden einseitig gezeichnet. In den Gebäudedaten (swissBUILDINGS3D, `.b3z`) läuft ein kleiner Teil der Wandkanten verkehrt herum; diese Wände waren nur von innen zu sehen.
+- **Häufigkeit** (acht Regionen, 78'267 Häuser, darunter Zürich, Bern und Basel): bei 4'550 Häusern (5,8 %) mindestens eine solche Kante, zusammen 6'031 Kanten. Je nach Gegend 1 bis 13 %. Nicht jede fiel auf: viele sind kurz oder durch ein Nachbarhaus verdeckt.
+- **Lösung** (`src/richten.js`): Massgebend ist das Dach. Aussen ist die Seite, auf der es zuerst aufhört. Wände an Dachstufen schauen zur tieferen Dachfläche. Steht schon eine richtige Wand in derselben Ebene, bleibt die verkehrte unverändert.
+- **Rechenzeit:** 0,014 ms je Haus, höchstens 3 ms am Stück, einmal je Feld beim Aufbau.
+- **Verworfen:** Ein erster Zählversuch über geschlossene Umrisse meldete 13 % der Häuser. Die Umrisse sind in den Daten oft offen, die Zahl war falsch.
+
+**Vorher und nachher im Bild** (7 Orte):
+- Geschlossen: Kirche Hilzingen (Längswand), Mühlebachstrasse Zürich (34,8 m), Stampfenbachstrasse Zürich (21,3 m), ein Wohnhaus bei Zürich.
+- Unverändert oder leicht besser: drei zufällig gezogene Häuser in Zürich und Umgebung. Keine Stelle wurde schlechter.
+- Klein geblieben: An der Mühlebachstrasse liegt die Wand eines Dachaufbaus 10 cm neben der Strassenwand; einzelne Fenster sind dort angeschnitten.
+
+**Geprüft:** `ort/test/pruefung.js` auf Desktop und simuliertem Handy, je Fahrt, Gehprobe und 9 Wände (Beromünster).
+
+| Gerät | Ziele | Wände | Fehler | Bildzeit |
+|---|---|---|---|---|
+| Desktop | 2/2 | 9/9 | keine | 950 ms |
+| Handy | 2/2 | 9/9 | keine | 167 ms |
+
 ## Livegang 299 (2.1.2027)
 
 Stand `753e20b` auf https://ardosssss.github.io/helvetia/ geprüft: Sonnenuhren bei Brig (mit Inschrift) und Konstanz ohne Seitenfehler. Drei Leitungsdateien im Ausland fehlen (404: leitung/0_7, 6_-14, 7_-14); diese Regionen haben keine Datei.

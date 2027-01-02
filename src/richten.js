@@ -1,0 +1,20 @@
+/* ============================================================ Verkehrt laufende Wandkanten richten (swissBUILDINGS3D)
+   Die Wände eines Hauses werden einseitig gezeichnet, aussen ist links der Kante (Normale −dz, dx). In den Daten läuft ein kleiner Teil der Kanten verkehrt: Diese Wand war nur von innen zu sehen, von
+   aussen fehlte sie, und man blickte durch das Haus (Kirche Hilzingen, Mühlebachstrasse Zürich). Massgebend ist das Dach: Aussen ist die Seite, auf der es zuerst aufhört (Proben 0,9, 1,6 und 2,6 m
+   neben der Kantenmitte). Wände an Dachstufen schauen zur tieferen Dachfläche. Steht eine richtig laufende Kante in derselben Ebene und deckt die Wand zu 80 %, bleibt die verkehrte, wie sie ist
+   (sonst lägen zwei Wände aufeinander). Die Endpunkte werden im Datenblock getauscht, einmal je Feld. */
+const RI = { n: 0 };                                          // Arbeit seit der letzten Pause
+function* b3Richten(U, p) { const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; if (!nT || U[p] >> 8 & 1) return 0; let zahl = 0; const Q = new Int32Array(nT * 4);                       // Hüllrechtecke der Dachflächen, je Haus eigene (mehrere Felder entstehen gleichzeitig)
+  for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3; Q[i * 4] = Math.min(U[a], U[b], U[c]); Q[i * 4 + 1] = Math.max(U[a], U[b], U[c]); Q[i * 4 + 2] = Math.min(U[a + 2], U[b + 2], U[c + 2]); Q[i * 4 + 3] = Math.max(U[a + 2], U[b + 2], U[c + 2]); }
+  // höchste Dachfläche über (x, z) in Dezimetern ab dem Hausursprung, −1 ohne Dach
+  const dach = (x, z) => { let y = -1; RI.n += nT; for (let i = t0, q = 0; i < e0; i += 3, q += 4) { if (x < Q[q] || x > Q[q + 1] || z < Q[q + 2] || z > Q[q + 3]) continue; const a = v0 + U[i] * 3, b = v0 + U[i + 1] * 3, c = v0 + U[i + 2] * 3, ax = U[a], az = U[a + 2], ux = U[b] - ax, uz = U[b + 2] - az, wx = U[c] - ax, wz = U[c + 2] - az, det = ux * wz - wx * uz; if (!det) continue;
+      const s = ((x - ax) * wz - wx * (z - az)) / det; if (s < 0 || s > 1) continue; const t = (ux * (z - az) - (x - ax) * uz) / det; if (t < 0 || s + t > 1) continue; const h = U[a + 1] + (U[b + 1] - U[a + 1]) * s + (U[c + 1] - U[a + 1]) * t; if (h > y) y = h; } return y; };
+  for (const [k0, n, innen] of [[e0, nE, false], [e0 + nE * 2, nI, true]]) { const L = [];
+    for (let i = 0; i < n; i++) { const a = v0 + U[k0 + i * 2] * 3, b = v0 + U[k0 + i * 2 + 1] * 3, dx = U[b] - U[a], dz = U[b + 2] - U[a + 2], l = Math.hypot(dx, dz); if (l < 8) continue; if (RI.n > 40000) { RI.n = 0; yield; } const mx = (U[a] + U[b]) / 2, mz = (U[a + 2] + U[b + 2]) / 2, nx = -dz / l, nz = dx / l;
+      if (innen) { const g = dach(mx + nx * 6, mz + nz * 6), h = dach(mx - nx * 6, mz - nz * 6); if (g >= 0 && h >= 0 && g > h + 6) L.push(i); continue; }
+      for (const o of [9, 16, 26]) { const g = dach(mx + nx * o, mz + nz * o) >= 0, h = dach(mx - nx * o, mz - nz * o) >= 0; if (g !== h) { if (g) L.push(i); break; } } }
+    for (const i of L) { const a = v0 + U[k0 + i * 2] * 3, b = v0 + U[k0 + i * 2 + 1] * 3, ax = U[a], az = U[a + 2], dx = U[b] - ax, dz = U[b + 2] - az, l = Math.hypot(dx, dz), y = Math.min(U[a + 1], U[b + 1]); let deck = 0; RI.n += n * 2; if (RI.n > 40000) { RI.n = 0; yield; }
+      for (let j = 0; j < n; j++) { const c = v0 + U[k0 + j * 2] * 3, d = v0 + U[k0 + j * 2 + 1] * 3, ex = U[d] - U[c], ez = U[d + 2] - U[c + 2], m = Math.hypot(ex, ez); if (j === i || m < 5 || (dx * ex + dz * ez) / (l * m) > -.97 || Math.min(U[c + 1], U[d + 1]) < y - 10) continue;
+        const q = k => [((U[k] - ax) * dx + (U[k + 2] - az) * dz) / (l * l), Math.abs((U[k] - ax) * dz - (U[k + 2] - az) * dx) / l], s = q(c), t = q(d); if (s[1] > 3.5 || t[1] > 3.5) continue; deck += Math.max(0, Math.min(1, Math.max(s[0], t[0])) - Math.max(0, Math.min(s[0], t[0]))); }
+      if (deck >= .8) continue; const k = k0 + i * 2, t = U[k]; U[k] = U[k + 1]; U[k + 1] = t; zahl++; } }
+  return zahl; }

@@ -1643,6 +1643,26 @@ const DVERS = new Map();
 function dachK(x, z) { const i = Math.floor(x / 800), j = Math.floor(z / 800), K = DVERS.get(i + '_' + j); return K ? K[(x - i * 800 >= 400 ? 16 : 0) + clamp((z - j * 800) / 50 | 0, 0, 15)] / 100 : 0; }
 if (typeof fetch === 'function') fetch('ort/dachversatz.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (!b) return; const V = new DataView(b); for (let o = 0; o + 36 <= b.byteLength; o += 36) DVERS.set(V.getInt16(o, true) + '_' + V.getInt16(o + 2, true), new Int8Array(b, o + 4, 32));
   DACHB.nb = '-'; if (typeof b3Dirty === 'function') for (const im of IMGS) if (im.hoch && im.state === 'ready') b3Dirty(im); }).catch(() => {});
+/* ============================================================ Verkehrt laufende Wandkanten richten (swissBUILDINGS3D)
+   Die Wände eines Hauses werden einseitig gezeichnet, aussen ist links der Kante (Normale −dz, dx). In den Daten läuft ein kleiner Teil der Kanten verkehrt: Diese Wand war nur von innen zu sehen, von
+   aussen fehlte sie, und man blickte durch das Haus (Kirche Hilzingen, Mühlebachstrasse Zürich). Massgebend ist das Dach: Aussen ist die Seite, auf der es zuerst aufhört (Proben 0,9, 1,6 und 2,6 m
+   neben der Kantenmitte). Wände an Dachstufen schauen zur tieferen Dachfläche. Steht eine richtig laufende Kante in derselben Ebene und deckt die Wand zu 80 %, bleibt die verkehrte, wie sie ist
+   (sonst lägen zwei Wände aufeinander). Die Endpunkte werden im Datenblock getauscht, einmal je Feld. */
+const RI = { n: 0 };                                          // Arbeit seit der letzten Pause
+function* b3Richten(U, p) { const nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3; if (!nT || U[p] >> 8 & 1) return 0; let zahl = 0; const Q = new Int32Array(nT * 4);                       // Hüllrechtecke der Dachflächen, je Haus eigene (mehrere Felder entstehen gleichzeitig)
+  for (let i = 0; i < nT; i++) { const a = v0 + U[t0 + i * 3] * 3, b = v0 + U[t0 + i * 3 + 1] * 3, c = v0 + U[t0 + i * 3 + 2] * 3; Q[i * 4] = Math.min(U[a], U[b], U[c]); Q[i * 4 + 1] = Math.max(U[a], U[b], U[c]); Q[i * 4 + 2] = Math.min(U[a + 2], U[b + 2], U[c + 2]); Q[i * 4 + 3] = Math.max(U[a + 2], U[b + 2], U[c + 2]); }
+  // höchste Dachfläche über (x, z) in Dezimetern ab dem Hausursprung, −1 ohne Dach
+  const dach = (x, z) => { let y = -1; RI.n += nT; for (let i = t0, q = 0; i < e0; i += 3, q += 4) { if (x < Q[q] || x > Q[q + 1] || z < Q[q + 2] || z > Q[q + 3]) continue; const a = v0 + U[i] * 3, b = v0 + U[i + 1] * 3, c = v0 + U[i + 2] * 3, ax = U[a], az = U[a + 2], ux = U[b] - ax, uz = U[b + 2] - az, wx = U[c] - ax, wz = U[c + 2] - az, det = ux * wz - wx * uz; if (!det) continue;
+      const s = ((x - ax) * wz - wx * (z - az)) / det; if (s < 0 || s > 1) continue; const t = (ux * (z - az) - (x - ax) * uz) / det; if (t < 0 || s + t > 1) continue; const h = U[a + 1] + (U[b + 1] - U[a + 1]) * s + (U[c + 1] - U[a + 1]) * t; if (h > y) y = h; } return y; };
+  for (const [k0, n, innen] of [[e0, nE, false], [e0 + nE * 2, nI, true]]) { const L = [];
+    for (let i = 0; i < n; i++) { const a = v0 + U[k0 + i * 2] * 3, b = v0 + U[k0 + i * 2 + 1] * 3, dx = U[b] - U[a], dz = U[b + 2] - U[a + 2], l = Math.hypot(dx, dz); if (l < 8) continue; if (RI.n > 40000) { RI.n = 0; yield; } const mx = (U[a] + U[b]) / 2, mz = (U[a + 2] + U[b + 2]) / 2, nx = -dz / l, nz = dx / l;
+      if (innen) { const g = dach(mx + nx * 6, mz + nz * 6), h = dach(mx - nx * 6, mz - nz * 6); if (g >= 0 && h >= 0 && g > h + 6) L.push(i); continue; }
+      for (const o of [9, 16, 26]) { const g = dach(mx + nx * o, mz + nz * o) >= 0, h = dach(mx - nx * o, mz - nz * o) >= 0; if (g !== h) { if (g) L.push(i); break; } } }
+    for (const i of L) { const a = v0 + U[k0 + i * 2] * 3, b = v0 + U[k0 + i * 2 + 1] * 3, ax = U[a], az = U[a + 2], dx = U[b] - ax, dz = U[b + 2] - az, l = Math.hypot(dx, dz), y = Math.min(U[a + 1], U[b + 1]); let deck = 0; RI.n += n * 2; if (RI.n > 40000) { RI.n = 0; yield; }
+      for (let j = 0; j < n; j++) { const c = v0 + U[k0 + j * 2] * 3, d = v0 + U[k0 + j * 2 + 1] * 3, ex = U[d] - U[c], ez = U[d + 2] - U[c + 2], m = Math.hypot(ex, ez); if (j === i || m < 5 || (dx * ex + dz * ez) / (l * m) > -.97 || Math.min(U[c + 1], U[d + 1]) < y - 10) continue;
+        const q = k => [((U[k] - ax) * dx + (U[k + 2] - az) * dz) / (l * l), Math.abs((U[k] - ax) * dz - (U[k + 2] - az) * dx) / l], s = q(c), t = q(d); if (s[1] > 3.5 || t[1] > 3.5) continue; deck += Math.max(0, Math.min(1, Math.max(s[0], t[0])) - Math.max(0, Math.min(s[0], t[0]))); }
+      if (deck >= .8) continue; const k = k0 + i * 2, t = U[k]; U[k] = U[k + 1]; U[k + 1] = t; zahl++; } }
+  return zahl; }
 /* ============================================================ Fassaden, Daecher, Materialien */
 function zFacade(ty) {                                 // Kachel: 2 Fensterachsen x 2 Geschosse
   const W = 256, cm = document.createElement('canvas'), ce = document.createElement('canvas'); cm.width = cm.height = ce.width = ce.height = W; const g = cm.getContext('2d'), e = ce.getContext('2d'); e.fillStyle = '#000'; e.fillRect(0, 0, W, W);
@@ -2118,7 +2138,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
   let p = C.off;
   for (let bi = 0; bi < C.n; bi++) { if (bi) yield;
     const p0 = p; let ty = U[p] & 7, fl = U[p] >> 8; const nfl = U[p] >> 3 & 31, bc = U[p + 1], nV = U[p + 2], nT = U[p + 3], nE = U[p + 4], nI = U[p + 5], bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10, by = U[p + 10] / 10, gr = U[p + 11] / 10;
-    const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2;
+    const v0 = p + 12, t0 = v0 + nV * 3, e0 = t0 + nT * 3, i0 = e0 + nE * 2; p = i0 + nI * 2; if (!C.kr) yield* b3Richten(U, p0);       // verkehrt laufende Wandkanten (src/richten.js)
     let ymin = 1e9, xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;
     for (let i = 0; i < nV; i++) { const x = B3X[i] = bx + U[v0 + i * 3] / 10, y = B3Y[i] = by + U[v0 + i * 3 + 1] / 10, z = B3Z[i] = bz + U[v0 + i * 3 + 2] / 10; if (y < ymin) ymin = y; if (x < xa) xa = x; if (x > xb) xb = x; if (z < za) za = z; if (z > zb) zb = z; }
     const nz = nutzZahl(R, xa, xb, za, zb), GLH = nz === 1, TRF = nz > 5; if (nz === 2) fl |= 1; else if (nz) { fl &= ~1; ty = NZ_TYP[nz]; }   // Nutzung aus OpenStreetMap (src/nutzung.js)
@@ -2274,7 +2294,7 @@ function* b3Gen(R, C, lod) {   // Aufbau eines Gebäude-Chunks in Schritten (ein
       if (GLW && !tall) { quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, GLATT_U, GLATT_U + len / 6.8, (ib - gfTop) / 6.2, (ib - gfTop) / 6.2, (ya - gfTop) / 6.2, (yb - gfTop) / 6.2, cr, cg, cb); continue; }
       const u1 = tall ? Math.max(1, Math.round(len / 3.4)) / 2 : .02, uv = blkUV(blk, u1, tall ? (ya - ib) / 6.2 : .02, tall ? (yb - ib) / 6.2 : .02, dx / len); quad(Wl, ax, az, qx, qz, ib, ib, ya, yb, -dz / len * 127 | 0, dx / len * 127 | 0, uv[0], uv[1], uv[2], uv[2], uv[3], uv[4], cr, cg, cb); }
   }
-  yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
+  C.kr = true; yield; const NEW = [];   // Meshes zuerst bauen (in Schritten), dann auf einmal tauschen
   const add = (o, mat) => { if (!o.pos.length) return; const g = new THREE.BufferGeometry(), drop = function () { this.array = null; };
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o.pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(o.nor), 3, true)); if (o.col) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(o.col), o.dq ? 4 : 3, true)); if (o.dq) g.setAttribute('dq', new THREE.BufferAttribute(new Int16Array(o.dq), 2)); if (o.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(o.uv), 2)); if (o.idx) g.setIndex(o.idx);
     g.computeBoundingSphere(); for (const k in g.attributes) g.attributes[k].onUpload(drop); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.c = C; NEW.push(m); return m; };

@@ -1258,6 +1258,21 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Stützmauern an Strassenrampen vor Unterführungen (2.1.2027)
+
+**Ausgangspunkt:** An der Alfred-Escher-Strasse in Zürich lag der Belag der Rampe in Fetzen, die Mauerkronen liefen im Zickzack, und Trottoirs zogen sich schräg die Böschung hinauf. Ursache: Das gemessene Gelände an den Portalen (swissALTI3D) hat im Spiel ein Gitter von 2,5 m. Eine senkrechte Mauer wird darin zu einer steilen, gezackten Böschung.
+
+- **Lösung** (`src/trog.js`): Beim Laden einer Region wird jede Strasse vom Portal weg abgetastet (bis 120 m, alle 2,5 m). Wo das Gelände daneben so steil ansteigt, wie es nur eine Mauer tut, entsteht eine gerade Mauer: davor ebener Boden auf Strassenhöhe, dahinter die gemessene Höhe der oberen Kante. Fahrbahnränder und Trottoirs enden an der Mauer.
+- **Keine erfundenen Mauern:** Verglichen an neun Portalen. Echte Mauern steigen im Gitter über 1,35 m je Meter (gut 53 Grad), grüne Böschungen bleiben unter 1,2. Darunter bleibt die Böschung. Eine erste Fassung mit tieferer Schwelle hatte drei grüne Böschungen zu Mauern gemacht; sie wurde verworfen. In den Bergen bleibt der Fels.
+- **Gemessen und genähert:** Lage und Höhe der Mauern sind gemessen und geglättet. Material (Sichtbeton) und Mauerkrone sind genähert.
+- **Umfang:** In der Region Zürich-Mitte erhalten 14 von 40 Strassenportalen mindestens eine Mauer, in den Regionen von Bern, Basel, Lausanne und St. Gallen zusammen 22 von 40.
+- **Ältere Mauern** an den übrigen Portalen laufen jetzt ebenfalls gerade statt im Treppenmuster (`src/portale.js`).
+- **Rechenzeit:** zusammen rund 0,14 s beim ersten Laden der Regionen um Zürich.
+
+**Im Bild geprüft** (21 Portale): Alfred-Escher-Strasse (beide Enden, vier Röhren), Weissensteinstrasse Bern, Avenue d'Ouchy Lausanne, N25 St. Gallen, Güterstrasse Herisau, Schäniserstrasse, Gäustrasse, Dufourstrasse, drei Autobahntunnel und weitere.
+
+**Prüfung:** Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 983 ms; Handy 2/2, 9/9, 0 Fehler, 167 ms (Software-Rendering, unverändert).
+
 ## Livegang 302 (2.1.2027)
 
 Stand `a7d135d` auf https://ardosssss.github.io/helvetia/ geprüft: Eckturmhaus an der Scheuchzerstrasse und Haus mit Erker am Schiedhaldensteig ohne Seiten- und Ladefehler; Fronten durchgehend mit Fenstern, keine Spalte mehr.

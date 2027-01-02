@@ -1258,6 +1258,24 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Bahnhofsuhren an echten Standorten (2.1.2027)
+
+Die Schweizer Bahnhofsuhr (Hans Hilfiker, 1944) fehlte bisher. OpenStreetMap kennt 316 Uhren (`amenity=clock`, Anzeige nicht digital) bis 80 m von einem Bahnhof oder Haltepunkt
+(ODbL, Auszug vom 28.12.2026); zwei Paare lagen praktisch aufeinander und wurden zu einem Standort zusammengelegt, es bleiben 310.
+
+`src/bahnuhr.js` zeichnet je Standort in Sichtweite (260 m) einen Mast, ein weisses Zifferblatt ohne Zahlen mit kräftigen Stunden- und feineren Minutenstrichen, schwarze Stunden- und
+Minutenzeiger und einen roten Sekundenzeiger — das bekannte Hilfiker-Design. Die Zeiger laufen mit der Spielzeit. Die Uhr dreht sich stets zur Kamera (Vereinfachung: im Original meist
+fest und beidseitig an der Perronkante). Zifferblatt leuchtet nachts von selbst (in Wirklichkeit ebenfalls hinterleuchtet), Mast und Rahmen werden von der Umgebung beleuchtet wie üblich.
+
+Geprüft an Zürich Hauptbahnhof bei Tag und Nacht: Uhr gut lesbar, Zeiger laufen mit.
+
+**Geprüft:** `ort/test/pruefung.js` auf Desktop und simuliertem Handy, je Fahrt, Gehprobe und 9 Wände (Beromünster).
+
+| Gerät | Ziele | Wände | Fehler | Bildzeit |
+|---|---|---|---|---|
+| Desktop | 2/2 | 9/9 | keine | 983 ms |
+| Handy | 2/2 | 9/9 | keine | 150 ms |
+
 ## Livegang 296 (2.1.2027)
 
 Stand `ec4d8e829679cd47c47967da7bf3f272c45faf20` auf https://ardosssss.github.io/helvetia/ geprüft: Winterthur und Zürich ohne Fehler geladen.

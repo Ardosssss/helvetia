@@ -378,7 +378,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
     const o = Rf;
     if (ny < 0) { o.pos.push(ax, ay, az, cx, cy, cz, bx, by, bz); nx = -nx; ny = -ny; nz = -nz; } else o.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
     o.nor.push(nx, ny, nz, nx, ny, nz, nx, ny, nz); const q = c || rc; o.col.push(q[0], q[1], q[2], q[0], q[1], q[2], q[0], q[1], q[2]); };
-  const B = d.bld, ERS = await kbErsetzt; let last = performance.now();
+  const B = d.bld, ERS = await kbErsetzt, OB_ = []; let last = performance.now();
   for (let bi = 0; bi < B.length; bi++) {
     if ((bi & 255) === 0 && performance.now() - last > 14) { await tick(); last = performance.now(); if (R.dead) return; }
     const b = B[bi], church = b[1] & 8, rf = b[2] / 10, base = b[3] / 10, bc = b[4], n = (b.length - 5) / 2; if (n < 3 || b[0] <= b[3]) continue;
@@ -389,7 +389,7 @@ async function buildRegion(R, d, b3, tr, ob, bo, wz, gb, gs, bg) {
     if (S > 0) { xs.reverse(); zs.reverse(); }
     const area = Math.abs(S) / 2; cx /= n; cz /= n; if (coarse && area < 22) continue;
     if (ERS.length && ERS.some(([ex, ez]) => Math.abs(cx + x0 - ex) < 2.5 && Math.abs(cz + z0 - ez) < 2.5)) continue;   // runder Tank: das gemessene Silo (ort/kleinbauten.json) steht an seiner Stelle
-    const [h, ty, TRF, KL] = nutzKlein(R, b, area, n, x0b, x1b, z0b, z1b);   // geschätzte Höhen kleiner Nebenbauten, Trafostationen (src/nutzung.js)
+    OB_.push(x0b, x1b, z0b, z1b); R.osmB = OB_; const [h, ty, TRF, KL] = nutzKlein(R, b, area, n, x0b, x1b, z0b, z1b);   // geschätzte Höhen kleiner Nebenbauten, Trafostationen (src/nutzung.js)
     for (let i = 0; i < n; i += n > 8 ? 2 : 1) { const g = H(xs[i] + x0, zs[i] + z0); if (g < gmin) gmin = g; }
     const gav = Math.max(gmin, H(cx + x0, cz + z0)), bot = gmin - .5 + base, top = gav + h, c = chunk(cx, cz), hs = h2(b[5], b[6]), st = nutzStil(houseStyle(church ? 4 : ty, (x0b + x1b) / 2 + x0, (z0b + z1b) / 2 + z0, hs, h2(b[6] + 3, b[5]), WALLC[ty][hs * WALLC[ty].length | 0], x1b - x0b, z1b - z0b), church || base > 1.5 ? 0 : ty, KL && area < 21 ? Math.min(area, 13.9) : area, area / Math.max(1, laengste(xs, zs)), laengste(xs, zs), h, cx + x0, cz + z0, hs, h2(b[6] + 3, b[5])),
       kl_ = KL && st.nb && !st.nb.holz && !st.nb.blech && (st.up = st.gf = 'putz_glatt'),   // kein Fachwerk am Gartenhaus
@@ -741,7 +741,9 @@ SIEDL.uTex = { value: SIEDL.tex }; SIEDL.uRect = { value: new THREE.Vector3(-1e9
 function siedlUpd(px, pz) { const N = SIEDL.N, Z = SIEDL.Z, S = N * Z, now = performance.now(), cx = Math.round(px / 64) * 64 - S / 2, cz = Math.round(pz / 64) * 64 - S / 2;
   if (!(Math.abs(cx - SIEDL.x0) > 96 || Math.abs(cz - SIEDL.z0) > 96 || now - SIEDL.t > 5000)) return; SIEDL.t = now; SIEDL.x0 = cx; SIEDL.z0 = cz;
   const A = SIEDL.a, B = SIEDL.b; A.fill(0);
-  for (const R of regions.values()) { if (!R.b3 || R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue; const U = R.b3.U;
+  for (const R of regions.values()) { if (R.x0 > cx + S || R.x0 + REG < cx || R.z0 > cz + S || R.z0 + REG < cz) continue;
+    if (R.osmB) for (let i = 0, L = R.osmB, dx = R.x0 - cx, dz = R.z0 - cz; i < L.length; i += 4) { const xa = L[i] + dx, xb = L[i + 1] + dx, za = L[i + 2] + dz, zb = L[i + 3] + dz; if (xb < 0 || zb < 0 || xa > S || za > S) continue; for (let j = Math.max(0, Math.floor(za / Z)), j1 = Math.min(N - 1, Math.floor(zb / Z)); j <= j1; j++) for (let k = Math.max(0, Math.floor(xa / Z)), k1 = Math.min(N - 1, Math.floor(xb / Z)); k <= k1; k++) A[j * N + k] = 1; }   // Bauten nur aus OSM: Gartenhäuser, Nebenbauten, Orte jenseits der Grenze
+    if (!R.b3) continue; const U = R.b3.U;
     for (const C of R.b3.ch) { let p = C.off;
       for (let bi = 0; bi < C.n; bi++) { const nV = U[p + 2], v0 = p + 12, bx = (U[p + 6] + U[p + 7] * 65536 - 100000) / 10 + R.x0 - cx, bz = (U[p + 8] + U[p + 9] * 65536 - 100000) / 10 + R.z0 - cz; p = v0 + nV * 3 + U[p + 3] * 3 + U[p + 4] * 2 + U[p + 5] * 2;
         if (bx < -80 || bz < -80 || bx > S + 80 || bz > S + 80) continue; let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9;

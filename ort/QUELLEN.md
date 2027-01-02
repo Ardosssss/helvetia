@@ -1258,6 +1258,15 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Boden in Ortschaften ohne scharfes Luftbild: Rasen und Belag klar getrennt (2.1.2027)
+
+- **Befund:** Scharfe 800-m-Kacheln (0,39 m je Bildpunkt) gibt es für 3423 Felder, rund 5 % der Fläche. In den übrigen Ortschaften liegt das Landschaftsbild mit 1,56 m am Boden. Rasen, Beete und Plätze verliefen dort zu braungrauen Flecken, je nach Aufnahme mit Blaustich.
+- **Neu** (Bodenshader in `src/a_core.js`, **genähert**): Im Ort wird das Landschaftsbild geschärft und jede Stelle nach ihrer Farbe klar als Rasen oder Belag eingeordnet, mit leicht unregelmässiger Grenze. Rasen und braune Gartenflächen erhalten einen Sommerton, Belag ein neutrales Grau. Helligkeiten stammen weiter aus dem Luftbild. Gilt bis 480 m um die Kamera (Handy 240 m), nicht auf scharfen Bildern, nicht ausserhalb der Orte.
+- **Ortsmaske** (`siedlUpd` in `src/c_zone.js`): kennt jetzt auch Bauten, die nur in OpenStreetMap stehen (Schrebergärten, Nebenbauten, Orte jenseits der Grenze).
+- **Nicht übernommen:** scharfe Luftbilder direkt vom Kacheldienst von swisstopo nachladen. Ein Versuch lief technisch, der Gewinn auf Augenhöhe war mässig, und die zulässige Zahl der Abrufe konnte nicht nachgelesen werden.
+- **Geprüft:** Birmensdorf, Muri bei Bern, Winterthur, Raum Wil, Tessin, Graubünden. Bildzeit Handy in Muri, je drei Messungen im Wechsel, vorher 132/165/127 ms, nachher 148/187/141 ms (ohne Grafikkarte, rund 12 % mehr).
+- Regression Beromünster: Desktop und Handy je 2/2 Ziele, 9/9 Wände, 0 Fehler (967 ms und 183 ms je Bild, ohne Grafikkarte; Handy bisher 167 ms, ein Messschritt).
+
 ## Livegang 293 (2.1.2027)
 
 Stand `6e30b61` auf https://ardosssss.github.io/helvetia/ geprüft: Schrebergärten bei Winterthur und Belpstrasse in Muri bei Bern mit ihren gemessenen Bäumen, 0 Seitenfehler, 0 HTTP-Fehler.

@@ -5304,10 +5304,6 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
   else if (t === 'meilenstein') { const c = objFarbe(o, '#b2ad9f'); B(.46, .85, .3, 0, .425, 0, c); Cy(.23, .23, .3, 10, 0, .85, 0, c, Math.PI / 2); hoehe = 1.1; fuss = .25; }
   else if (t === 'fahnenmast') { const hh = h || 9; Cy(.055, .08, hh, 8, 0, hh / 2, 0, '#e9e9e5'); Sp(.09, 0, hh + .07, 0, '#c9a35a');
     const fy = hh - .85; B(1.5, 1.5, .02, .8, fy, 0, '#d52b1e'); B(.94, .28, .035, .8, fy, 0, '#ffffff'); B(.28, .94, .035, .8, fy, 0, '#ffffff'); hoehe = hh; }
-  else if (t === 'uhr') { const hh = h || 3.3;
-    if (li < hh + .8 && li >= 2.4) { const r = clamp((li - 2.2) / 2, .2, .38), yc = li - .25 - r;          // unter dem Perrondach: hängt am Dach (unter niedrigen Dächern kleiner, Unterkante um 2 m)
-      Cy(.025, .025, .3, 6, 0, li - .15, 0, '#2f3b35'); Cy(r, r, .1, 18, 0, yc, 0, '#2a2c2c', Math.PI / 2); Cy(r - .04, r - .04, .13, 18, 0, yc, 0, '#f2f0e8', Math.PI / 2); hoehe = li - .15; }
-    else { Cy(.07, .09, hh, 8, 0, hh / 2, 0, '#2f3b35'); Cy(.38, .38, .1, 18, 0, hh + .3, 0, '#2a2c2c', Math.PI / 2); Cy(.34, .34, .13, 18, 0, hh + .3, 0, '#f2f0e8', Math.PI / 2); hoehe = hh + .7; } }
   else if (t === 'obelisk') { const hh = h || 4, c = objFarbe(o, '#b4ae9f'); B(1.3, .45, 1.3, 0, .225, 0, c); T.push([taperBox(.7, hh, .7, .55, .55), c, M(0, .45 + hh / 2, 0)]); T.push([new THREE.ConeGeometry(.28, .4, 4), c, M(0, .45 + hh + .2, 0, 0, Math.PI / 4)]); hoehe = hh + .9; fuss = .65; }
   else if (t === 'saeule') { const hh = h || 3.5, c = objFarbe(o, '#c9c3b5'); B(.9, .35, .9, 0, .175, 0, c); Cy(.27, .31, hh, 12, 0, .35 + hh / 2, 0, c); B(.7, .2, .7, 0, .45 + hh, 0, c); hoehe = hh + .6; fuss = .45;
     if (o.fig) { const g = objHex(o.c2) || (/vergold|gold/i.test(o.fig) ? '#b8953f' : '#5e5136'), y0 = .55 + hh, s = .55;      // Figur auf der Säule
@@ -5526,6 +5522,7 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
         ab = hit.rd.w / 2 + Math.max(hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0);       // im Ort hinter Trottoir und Fussgängerspur (Dorfstrassen: belegtes Trottoir)
       X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || objImHaus(R, X, Z, .6) || (R.wm && regWater(R, X, Z))) continue; }
+    if (o.t === 'uhr') { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }                            // mit Zeigern: src/bahnuhr.js
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
         const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + Math.max(1.8, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0), nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;
@@ -9465,42 +9462,56 @@ function updTurmuhren(px, pz) { if (!started) return; if (!TU.M) tuInit(); const
     for (const [w, l, wink, o] of [[.07, .3, st / 12, .03], [.045, .45, mi / 60, .05]]) { _tuE.set(0, a, -wink * TAU); _tuQ.setFromEuler(_tuE); _tuS.set(w * u.D, l * u.D, 1); _tuM.compose(_tuP.set(x + fx * o, u.y, z + fz * o), _tuQ, _tuS);   // Stunden- und Minutenzeiger
       Z.setMatrixAt(nz, _tuM); Z.setColorAt(nz++, _tuC[u.art]); } ix++; }
   TU.n = ix; for (const m of TU.M.blatt) m.instanceMatrix.needsUpdate = true; TU.M.blatt.forEach((m, i) => { m.count = n[i]; }); Z.count = nz; Z.instanceMatrix.needsUpdate = true; if (Z.instanceColor) Z.instanceColor.needsUpdate = true; }
-/* ============================================================ Bahnhofsuhren
-   Die Schweizer Bahnhofsuhr (Hans Hilfiker, 1944): weisses Zifferblatt ohne Zahlen, nur kräftige schwarze Stunden- und feinere Minutenstriche,
-   dicke Stunden- und Minutenzeiger, roter Sekundenzeiger mit rotem Endkreis. Standorte aus OpenStreetMap (amenity=clock, display!=digital,
-   bis 80 m von einem Bahnhof/Haltepunkt: pipeline/../find_clocks2.py → media/bahnuhr.json, 310 landesweit). Mast 3,2 m hoch, immer zur Kamera
-   gedreht (Ausrichtung im Original meist beidseitig an der Perronkante, hier genähert als freistehende, allseitig lesbare Uhr). Sichtweite 260 m. */
-const BU = { P: null, grid: new Map(), M: null, t: 0 };
-const BU_SICHT = 260, BU_MAX = 24, BU_H = 3.2, BU_R = .42;
-function buBlatt() { return canvasTex(256, 256, (g) => { const c = 128; g.fillStyle = '#f5f5f2'; g.beginPath(); g.arc(c, c, 124, 0, TAU); g.fill();
-  g.strokeStyle = '#1c1e20'; g.lineWidth = 5; g.beginPath(); g.arc(c, c, 120, 0, TAU); g.stroke();
-  for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, gross = i % 5 === 0; g.save(); g.translate(c, c); g.rotate(a); g.fillStyle = '#161719'; g.fillRect(gross ? -5 : -1.6, -116, gross ? 10 : 3.2, gross ? 26 : 13); g.restore(); } }); }
-function buInit() { const kreis = new THREE.CircleGeometry(BU_R, 32), ring = new THREE.TorusGeometry(BU_R, .03, 8, 32);   // schmaler Kunststoffring ums Zifferblatt, kaschiert die Kante
-  const mast = new THREE.CylinderGeometry(.045, .06, BU_H, 8); mast.translate(0, BU_H / 2, 0);
-  const zeiger = new THREE.BoxGeometry(1, 1, .02); zeiger.translate(0, .5, 0);
-  const sek = new THREE.BoxGeometry(.016, BU_R * .95, .012); sek.translate(0, BU_R * .475, .01);
-  BU.M = { blatt: new THREE.InstancedMesh(kreis, new THREE.MeshBasicMaterial({ map: buBlatt(), side: THREE.DoubleSide }), BU_MAX),
-    ring: new THREE.InstancedMesh(ring, new THREE.MeshLambertMaterial({ color: 0x2b2d2f }), BU_MAX),
-    mast: new THREE.InstancedMesh(mast, new THREE.MeshLambertMaterial({ color: 0x3a3d3f }), BU_MAX),
-    zeiger: new THREE.InstancedMesh(zeiger, new THREE.MeshLambertMaterial({ color: 0x141414 }), BU_MAX * 2),
-    sek: new THREE.InstancedMesh(sek, new THREE.MeshLambertMaterial({ color: 0xc81e1e }), BU_MAX) };
-  for (const k of Object.values(BU.M)) { k.count = 0; k.frustumCulled = false; scene.add(k); }
-}
-async function buLaden() { try { BU.P = await getJSON('media/bahnuhr.json'); } catch (e) { BU.P = []; return; }
-  for (const [x, z] of BU.P) { const k = Math.floor(x / 500) + ',' + Math.floor(z / 500); let a = BU.grid.get(k); if (!a) BU.grid.set(k, a = []); a.push([x, z]); } }
-buLaden();
-const _buM = new THREE.Matrix4(), _buQ = new THREE.Quaternion(), _buP = new THREE.Vector3(), _buS = new THREE.Vector3(1, 1, 1), _buE = new THREE.Euler(0, 0, 0, 'YXZ');
-function updBahnuhr(px, pz) { if (!started || !BU.P) return; if (!BU.M) buInit(); const now = performance.now(); if (now - BU.t < 200) return; BU.t = now;
-  const L = []; for (let i = Math.floor((px - BU_SICHT) / 500); i <= Math.floor((px + BU_SICHT) / 500); i++) for (let j = Math.floor((pz - BU_SICHT) / 500); j <= Math.floor((pz + BU_SICHT) / 500); j++) { const a = BU.grid.get(i + ',' + j); if (a) for (const [x, z] of a) { const d = Math.hypot(x - px, z - pz); if (d < BU_SICHT && L.length < BU_MAX) L.push([x, z, d]); } }
-  L.sort((a, b) => a[2] - b[2]); const t = state.time, st = t % 12, mi = (t * 60) % 60, se = (t * 3600) % 60;
-  for (const k of Object.keys(BU.M)) BU.M[k].count = 0; let n = 0;
-  for (const [x, z] of L) { const y = H(x, z), a = Math.atan2(px - x, pz - z); _buQ.setFromAxisAngle(_buP.set(0, 1, 0), a);
-    _buM.compose(_buP.set(x, y, z), _buQ, _buS); BU.M.mast.setMatrixAt(n, _buM);
-    _buP.set(x, y + BU_H + BU_R, z); _buM.compose(_buP, _buQ, _buS); BU.M.blatt.setMatrixAt(n, _buM); BU.M.ring.setMatrixAt(n, _buM);
-    const fx = Math.sin(a), fz = Math.cos(a), setHand = (mesh, idx, wink, w, l, o) => { _buE.set(0, a, -wink * TAU); _buQ.setFromEuler(_buE); _buM.compose(_buP.set(x + fx * o, y + BU_H + BU_R, z + fz * o), _buQ, _buS.set(w, l, 1)); mesh.setMatrixAt(idx, _buM); _buS.set(1, 1, 1); };
-    setHand(BU.M.zeiger, n * 2, st / 12, .05, BU_R * .5, .012); setHand(BU.M.zeiger, n * 2 + 1, mi / 60, .035, BU_R * .85, .016);
-    setHand(BU.M.sek, n, se / 60, 1, 1, .02); n++; }
-  for (const k of ['mast', 'blatt', 'ring', 'sek']) { BU.M[k].count = n; BU.M[k].instanceMatrix.needsUpdate = true; } BU.M.zeiger.count = n * 2; BU.M.zeiger.instanceMatrix.needsUpdate = true; }
+/* ============================================================ Öffentliche Uhren (media/bahnuhr.json, erzeugt von pipeline/bahnuhr.py aus OpenStreetMap, ODbL)
+   Ersetzt die leeren Scheiben, die src/objekte.js bisher dafür zeichnete. Aussehen: bei Bahnhöfen und Haltestellen die Schweizer Bahnhofsuhr (Hans Hilfiker, 1944) ohne Ziffern, mit
+   Balkenzeigern und rotem Sekundenzeiger mit Scheibe; die übrigen Uhren gleich, ohne Sekundenzeiger. Die Form der einzelnen Uhr ist nicht bekannt, alle sind genähert, ebenso die Masse.
+   Befestigung nach OpenStreetMap: Mast, Wand (nächste Hauskante bis 6 m, ein Zifferblatt) oder unter einem Dach (zwei Stangen bis zur lichten Höhe des offenen Dachs). Ohne Angabe: unter einem
+   offenen Dach hängend, bei Bahnhöfen nahe einer Hauswand an dieser, sonst am Mast. Richtung: Angabe in OpenStreetMap, sonst quer zum Gleis (beide Seiten vom Perron aus lesbar), sonst quer zur
+   Strasse. Die Uhr steht fest. Stunden- und Minutenzeiger zeigen die Spielzeit und springen jede Minute. Der Sekundenzeiger läuft in Echtzeit: 58,5 s für die Runde, dann Halt auf der Zwölf bis
+   zur vollen Minute (wie bei der echten Uhr; mit der Spielzeit, 72-mal schneller, würde er nur flackern). Keine Kollision, wie bei den übrigen Strassenmöbeln. */
+const BU = { G: new Map(), L: [], M: null, t: 0, min: -1 }, BU_SICHT = 260, BU_MAX = 24, BU_D = .75, BU_T = .12;
+const buMat = (c, k, basic) => new THREE[basic ? 'MeshBasicMaterial' : 'MeshLambertMaterial']({ color: c, polygonOffset: k > 0, polygonOffsetFactor: -k, polygonOffsetUnits: -k * 2 });
+function buInit() { const D = BU_D, P = c => new THREE.Shape(c.map(([x, y]) => new THREE.Vector2(x * D, y * D))), balken = (a, b, u, o) => P([[-u / 2, a], [u / 2, a], [o / 2, b], [-o / 2, b]]), scheibe = new THREE.Shape(); scheibe.absarc(0, .312 * D, .0525 * D, 0, TAU);
+  const blatt = canvasTex(256, 256, g => { g.fillStyle = '#26292c'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#f4f4f1'; g.beginPath(); g.arc(128, 128, 120, 0, TAU); g.fill(); g.fillStyle = '#141517'; for (let i = 0; i < 60; i++) { const h = i % 5 === 0; g.save(); g.translate(128, 128); g.rotate(i / 60 * TAU); g.fillRect(h ? -4.2 : -1.7, -116.5, h ? 8.4 : 3.4, h ? 29 : 8.4); g.restore(); } });
+  const kasten = new THREE.CylinderGeometry(D / 2 + .025, D / 2 + .025, BU_T, 36, 1, true); kasten.rotateX(Math.PI / 2); const stange = new THREE.CylinderGeometry(1, 1, 1, 10); stange.translate(0, .5, 0);
+  const IM = (g, m, n) => { const q = new THREE.InstancedMesh(g, m, n); q.count = 0; q.frustumCulled = false; scene.add(q); return q; }, bm = buMat(0xffffff, 1, true); bm.map = blatt;
+  BU.M = { kasten: IM(kasten, buMat(0x2c2f32, 0), BU_MAX), stange: IM(stange, buMat(0x4a4e52, 0), BU_MAX * 2), blatt: IM(new THREE.CircleGeometry(D / 2 + .025, 40), bm, BU_MAX * 2),
+    std: IM(new THREE.ShapeGeometry(balken(-.12, .32, .064, .052)), buMat(0x141517, 2), BU_MAX * 2), mi: IM(new THREE.ShapeGeometry(balken(-.12, .46, .052, .036)), buMat(0x141517, 3), BU_MAX * 2), sek: IM(new THREE.ShapeGeometry([balken(-.165, .312, .016, .014), scheibe], 20), buMat(0xd4121a, 4, true), BU_MAX * 2) };
+  BU.M.kasten.castShadow = BU.M.stange.castShadow = true; }
+getJSON('media/bahnuhr.json').then(L => { for (const [x, z, art, bahn, r] of L) { const k = Math.floor(x / 500) + ',' + Math.floor(z / 500); let a = BU.G.get(k); if (!a) BU.G.set(k, a = []); a.push({ x, z, art, bahn, r, o: null, t: 0 }); } }).catch(() => { });
+// nächste Hauskante bis maxd: [Abstand, x, z, Aussennormale x, z], sonst null. Aussen ist, wo das Dach fehlt oder tiefer liegt, sonst die Seite der Uhr
+function buWand(u, maxd) { const R = regions.get(RK(Math.floor(u.x / REG), Math.floor(u.z / REG))); if (!R || R.state !== 'ready') return undefined; if (!R.b3) return null; if (!R.b3.ix || !R.b3.ix.fertig) return undefined; const U = R.b3.U; let b = null;      // ohne b3: jenseits der Grenze, dort gibt es keine Hauskanten
+  objUm(R, u.x - R.x0, u.z - R.z0, maxd, p => { const K = objKanten(R, p), bx = R.x0 + (U[p + 6] + U[p + 7] * 65536 - 100000) / 10, bz = R.z0 + (U[p + 8] + U[p + 9] * 65536 - 100000) / 10;
+    for (let i = 0; i < K.length; i += 4) { const ax = bx + K[i] / 10, az = bz + K[i + 1] / 10, dx = bx + K[i + 2] / 10 - ax, dz = bz + K[i + 3] / 10 - az, l = Math.hypot(dx, dz); if (l < 1) continue;
+      const e = Math.min(.5, .55 / l), t = clamp(((u.x - ax) * dx + (u.z - az) * dz) / (l * l), e, 1 - e), px = ax + dx * t, pz = az + dz * t, d = Math.hypot(u.x - px, u.z - pz); if (d >= maxd || b && d >= b[0]) continue;      // Zifferblatt ganz auf der Wand
+      let nx = dz / l, nz = -dx / l; const a = dachHoeheAt(px + nx * .7, pz + nz * .7), c = dachHoeheAt(px - nx * .7, pz - nz * .7), s = Math.abs(a - c) > 1 || a === -Infinity !== (c === -Infinity) ? a < c : (u.x - px) * nx + (u.z - pz) * nz >= 0; if (!s) { nx = -nx; nz = -nz; }
+      if (u.r !== undefined && nx * Math.sin(u.r * TAU / 360) - nz * Math.cos(u.r * TAU / 360) < .5) continue; b = [d, px, pz, nx, nz]; } });
+  return b; }
+// Lage einer Uhr: { x, y, z, a (Drehung), n (Zifferblätter), st: Stangen [x, y, z, Länge, Radius] }; null = noch nicht bestimmbar, false = nicht darstellbar
+function buLage(u) { const w = buWand(u, 6); if (w === undefined) return null; const R = regions.get(RK(Math.floor(u.x / REG), Math.floor(u.z / REG))); let art = u.art, x = u.x, z = u.z;
+  const hs = R.b3 ? objHaus(R, x, z, 0) : null, vor = hs && (w ? w[0] > 1 && (u.bahn || (x - w[1]) * w[3] + (z - w[2]) * w[4] > 1) : u.bahn), yg = ground(x, z, H(x, z) + 2.4), li = vor ? dachHoeheAt(x, z) - .25 - yg : R.b3 ? objLichte(R, x, z) + H(x, z) - yg : Infinity, unter = li > 2.9 && li < 14; if (hs && hs.d > 3) return false;       // tief im Haus: Innenraum; vor: unter dem Vordach oder in der offenen Halle eines Hauses, mehr als 1 m von der Wand; li: lichte Höhe über dem Perron
+  if (art === 3) { if (hs && !u.bahn) return false; art = unter ? 2 : u.bahn && w && (hs || w[0] < 1) ? 1 : 0; } if (art === 2 && !unter) { if (!w || w[0] > 1.5) return false; art = 1; } if (art === 0 && hs && !vor) return false;
+  if (art === 1) { if (!w || (R.objK || []).some(k => Math.hypot(k.x - x, k.z - z) < 25)) return false;                                         // an Kirchen: src/turmuhren.js
+    const yb = ground(w[1] + w[3], w[2] + w[4], H(w[1], w[2]) + 2.4), hw = dachHoeheAt(w[1] - w[3] * .5, w[2] - w[4] * .5) - yb, tr = dachHoeheAt(w[1] + w[3] * .25, w[2] + w[4] * .25) - yb, ho = Math.min(3.4, hw > -1e8 ? hw - .9 : 9, tr > -1e8 ? tr - .3 - BU_D / 2 : 9); if (ho < 2.1) return false;      // tr: Traufe über der Uhr
+    return { x: w[1] + w[3] * (BU_T / 2 + .03), y: yb + ho, z: w[2] + w[4] * (BU_T / 2 + .03), a: Math.atan2(w[3], w[4]), n: 1, st: [] }; }
+  const gl = zugWartendGleis(x, z), y0 = ground(x, z, H(x, z) + 2.4), r = nearRoad(x, z, 7, 30); let a = 0; if (u.r !== undefined) a = Math.PI - u.r * TAU / 360; else if (gl !== null) a = gl + Math.PI / 2; else if (r) a = Math.atan2(r.tx, r.tz);
+  if (art === 2) { const y = y0 + Math.min(3.1, li - .75), o = BU_D * .28, c = Math.cos(a) * o, s = -Math.sin(a) * o, yo = y + BU_D * .42; return { x, y, z, a, n: 2, st: [[x + c, yo, z + s, y0 + li - yo, .014], [x - c, yo, z - s, y0 + li - yo, .014]] }; }
+  if (r && r.d < r.rd.w / 2 + .3) { const nx = -r.tz, nz = r.tx, sd = (x - r.x) * nx + (z - r.z) * nz >= 0 ? 1 : -1, ab = r.rd.w / 2 + .6; x = r.x + nx * sd * ab; z = r.z + nz * sd * ab; if (R.b3 && objHaus(R, x, z, .3)) return false; }   // ungenauer Punkt auf der Fahrbahn: an den Strassenrand
+  const y = ground(x, z, H(x, z) + 2.4), h = Math.min(3.3, li - .5); return h < 2.5 ? false : { x, y: y + h, z, a, n: 2, st: [[x, y - .15, z, h + .15 - BU_D / 2, .05]] }; }
+const _buM = new THREE.Matrix4(), _buQ = new THREE.Quaternion(), _buP = new THREE.Vector3(), _buS = new THREE.Vector3(), _buE = new THREE.Euler(0, 0, 0, 'YXZ');
+// ein Zeiger oder Zifferblatt auf jede Seite jeder Uhr; w: Winkel im Uhrzeigersinn, L: Uhren
+function buSetze(m, L, w, tief) { let n = 0; for (const { o } of L) for (let s = 0; s < o.n; s++) { const a = o.a + s * Math.PI, t = BU_T / 2 + tief; _buQ.setFromEuler(_buE.set(0, a, -w * TAU)); _buM.compose(_buP.set(o.x + Math.sin(a) * t, o.y, o.z + Math.cos(a) * t), _buQ, _buS.set(1, 1, 1)); m.setMatrixAt(n++, _buM); } m.count = n; m.instanceMatrix.needsUpdate = true; }
+function updBahnuhr(px, pz) { if (!started || !BU.G.size) return; if (!BU.M) buInit(); const M = BU.M, now = performance.now(), min = Math.floor(state.time * 60 + 1e-6);
+  if (now - BU.t > 300) { BU.t = now; const L = []; let alt = null, neu = 0;
+    for (let i = Math.floor((px - BU_SICHT) / 500); i <= Math.floor((px + BU_SICHT) / 500); i++) for (let j = Math.floor((pz - BU_SICHT) / 500); j <= Math.floor((pz + BU_SICHT) / 500); j++) for (const u of BU.G.get(i + ',' + j) || []) { u.d = Math.hypot(u.x - px, u.z - pz); if (u.d > BU_SICHT) continue;
+      if (!u.t && neu < 2) { u.o = buLage(u); u.t = u.o === null ? 0 : now; neu++; } else if (u.t && (!alt || u.t < alt.t)) alt = u; if (u.o) L.push(u); }
+    if (!neu && alt && now - alt.t > 3000) { alt.o = buLage(alt) || alt.o; alt.t = now; }                                                // Perron, Gleis und Häuser kommen nach und nach: je Durchgang eine Uhr neu bestimmen
+    L.sort((a, b) => a.d - b.d); L.length = Math.min(L.length, BU_MAX); BU.L = L; BU.min = -1; let k = 0, s = 0;
+    for (const { o } of L) { _buQ.setFromEuler(_buE.set(0, o.a, 0)); _buM.compose(_buP.set(o.x, o.y, o.z), _buQ, _buS.set(1, 1, 1)); M.kasten.setMatrixAt(k++, _buM); for (const [x, y, z, l, r] of o.st) { _buQ.identity(); _buM.compose(_buP.set(x, y, z), _buQ, _buS.set(r, l, r)); M.stange.setMatrixAt(s++, _buM); } }
+    M.kasten.count = k; M.stange.count = s; M.kasten.instanceMatrix.needsUpdate = M.stange.instanceMatrix.needsUpdate = true; buSetze(M.blatt, L, 0, 0); }
+  if (!BU.L.length) { M.std.count = M.mi.count = M.sek.count = 0; return; }
+  if (min !== BU.min) { BU.min = min; buSetze(M.std, BU.L, min / 720 % 1, .008); buSetze(M.mi, BU.L, min / 60 % 1, .014); }
+  buSetze(M.sek, BU.L.filter(u => u.bahn && u.d < 90), Math.min(1, now / 1000 % 60 / 58.5), .02); }
 /* ============================================================ Gartenwirtschaften und Terrassen
    Gaststätten mit Plätzen im Freien aus OpenStreetMap (terrassen/terrassen.json, pipeline/terrassen.py: Restaurants, Cafés, Bars, Biergärten mit outdoor_seating=yes).
    Bis 120 m von der Figur (Handy 80 m) stehen bei den nächsten 6 Gaststätten (Handy 4, Sparbetrieb 3) Tische mit je zwei Stühlen: vom OSM-Punkt aus Richtung nächste Strasse
@@ -10131,7 +10142,7 @@ function stream(px, pz, py) {
   updBahn(px, pz);
   updLeitung(px, pz);
   leitDreh();
-  updReben(px, pz); updMauern(px, pz); updAutobahn(px, pz); updKreisel(px, pz); updMoebel(px, pz); updFreizeit(px, pz); updParken(px, pz); updStrassennamen(px, pz); updTurmuhren(px, pz); updBahnuhr(px, pz);
+  updReben(px, pz); updMauern(px, pz); updAutobahn(px, pz); updKreisel(px, pz); updMoebel(px, pz); updFreizeit(px, pz); updParken(px, pz); updStrassennamen(px, pz); updTurmuhren(px, pz);
   for (const R of regions.values()) if (R.state === 'ready') for (const m of R.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < (m.userData.nah || lim + 420); }
   objVisible(px, pz);
   for (const T of natTiles.values()) for (const S of T.sets.values()) for (const m of S.far) { const c = m.userData.c; m.visible = Math.hypot(c.x - px, c.z - pz) < lim + 900; }
@@ -10175,7 +10186,7 @@ function frame(now) {
   if (window.__freeCam) { const f = window.__freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); }   // nur für Prüfbilder (Testskripte)
   updEnv(camT); lichtglockeUpd(camera.position.x, camera.position.z, now); spiegelUpd(camera.position.x, camera.position.y, camera.position.z, now); seeFarbUpd(camera.position.x, camera.position.z, now);
   if (started) { try { updWiese(px, pz, py, v); } catch (e) { console.warn('Wiese', e); } try { updGarten(px, pz, py); } catch (e) { GA.aus = true; console.warn('Garten', e); } try { updAcker(px, pz, py, v); } catch (e) { AK.aus = true; console.warn('Acker', e); } }
-  updHimmel(px, pz); updMenschStufen();
+  updHimmel(px, pz); updBahnuhr(px, pz); updMenschStufen();
   if (ac && engGain) { const sp = v ? Math.hypot(v.vx, v.vz) : 0; engGain.gain.setTargetAtTime(v && sound && run ? (v.t.heli ? .05 * v.rs : .028 + Math.abs(inp ? inp.iy : 0) * .02) : 0, ac.currentTime, .1); eng.frequency.setTargetAtTime(v ? (v.t.heli ? 38 + v.rs * 30 : 48 + sp * 2.6 + (inp ? Math.abs(inp.iy) * 14 : 0)) : 50, ac.currentTime, .08); }
   if (ac && started) { try { updKlang(dt, px, pz, py, v); } catch (e) { console.warn('Klang', e); } }
   if (started && now - hudT > .12) { hudT = now; updHud(); if (!fotoOpen && FOTOS.length) { const c = chars[active], v = c.veh; updFotoNear(v ? v.x : c.x, v ? v.z : c.z); } }

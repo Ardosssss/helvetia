@@ -128,10 +128,6 @@ function objTeile(o, rnd, li = Infinity) {          // li: lichte Höhe unter ei
   else if (t === 'meilenstein') { const c = objFarbe(o, '#b2ad9f'); B(.46, .85, .3, 0, .425, 0, c); Cy(.23, .23, .3, 10, 0, .85, 0, c, Math.PI / 2); hoehe = 1.1; fuss = .25; }
   else if (t === 'fahnenmast') { const hh = h || 9; Cy(.055, .08, hh, 8, 0, hh / 2, 0, '#e9e9e5'); Sp(.09, 0, hh + .07, 0, '#c9a35a');
     const fy = hh - .85; B(1.5, 1.5, .02, .8, fy, 0, '#d52b1e'); B(.94, .28, .035, .8, fy, 0, '#ffffff'); B(.28, .94, .035, .8, fy, 0, '#ffffff'); hoehe = hh; }
-  else if (t === 'uhr') { const hh = h || 3.3;
-    if (li < hh + .8 && li >= 2.4) { const r = clamp((li - 2.2) / 2, .2, .38), yc = li - .25 - r;          // unter dem Perrondach: hängt am Dach (unter niedrigen Dächern kleiner, Unterkante um 2 m)
-      Cy(.025, .025, .3, 6, 0, li - .15, 0, '#2f3b35'); Cy(r, r, .1, 18, 0, yc, 0, '#2a2c2c', Math.PI / 2); Cy(r - .04, r - .04, .13, 18, 0, yc, 0, '#f2f0e8', Math.PI / 2); hoehe = li - .15; }
-    else { Cy(.07, .09, hh, 8, 0, hh / 2, 0, '#2f3b35'); Cy(.38, .38, .1, 18, 0, hh + .3, 0, '#2a2c2c', Math.PI / 2); Cy(.34, .34, .13, 18, 0, hh + .3, 0, '#f2f0e8', Math.PI / 2); hoehe = hh + .7; } }
   else if (t === 'obelisk') { const hh = h || 4, c = objFarbe(o, '#b4ae9f'); B(1.3, .45, 1.3, 0, .225, 0, c); T.push([taperBox(.7, hh, .7, .55, .55), c, M(0, .45 + hh / 2, 0)]); T.push([new THREE.ConeGeometry(.28, .4, 4), c, M(0, .45 + hh + .2, 0, 0, Math.PI / 4)]); hoehe = hh + .9; fuss = .65; }
   else if (t === 'saeule') { const hh = h || 3.5, c = objFarbe(o, '#c9c3b5'); B(.9, .35, .9, 0, .175, 0, c); Cy(.27, .31, hh, 12, 0, .35 + hh / 2, 0, c); B(.7, .2, .7, 0, .45 + hh, 0, c); hoehe = hh + .6; fuss = .45;
     if (o.fig) { const g = objHex(o.c2) || (/vergold|gold/i.test(o.fig) ? '#b8953f' : '#5e5136'), y0 = .55 + hh, s = .55;      // Figur auf der Säule
@@ -350,6 +346,7 @@ async function buildObjekte(R, list) {                // in Häppchen (≤ 8 ms 
       const hit = nearRoad(X, Z, 9, 30); if (!hit) continue; const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1,
         ab = hit.rd.w / 2 + Math.max(hit.rd.cls <= 5 && dicht(X, Z) > 12 ? 2.4 : 1.4, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0);       // im Ort hinter Trottoir und Fussgängerspur (Dorfstrassen: belegtes Trottoir)
       X = hit.x + nx * sd * ab; Z = hit.z + nz * sd * ab; if (collide(X, Z, .6, H(X, Z) + 1) || objImHaus(R, X, Z, .6) || (R.wm && regWater(R, X, Z))) continue; }
+    if (o.t === 'uhr') { if (o.n) R.objN.push({ x: X, z: Z, n: o.n, t: o.t }); continue; }                            // mit Zeigern: src/bahnuhr.js
     if (o.t === 'kirche') { R.objK.push({ x: X, z: Z, n: o.n, g: o.g, bau: o.bau, nGl: o.gl, ton: o.ton }); continue; }      // nur Glockenstandort (Geräusche), kein Körper
     if (!o.ivs && o.q !== 1) { const hit = nearRoad(X, Z, 3, 12); if (hit && hit.d < hit.rd.w / 2 + .6) {           // ungenauer Punkt auf einer Hauptstrasse: an den Strassenrand
         const nx = -hit.tz, nz = hit.tx, sd = (X - hit.x) * nx + (Z - hit.z) * nz >= 0 ? 1 : -1, ab = hit.rd.w / 2 + Math.max(1.8, hit.rd.sw ? hit.rd.sw[sd > 0 ? 1 : 0] + .6 : 0), nX = hit.x + nx * sd * ab, nZ = hit.z + nz * sd * ab;

@@ -1258,6 +1258,36 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Öffentliche Uhren mit Zeigern, landesweit (2.1.2027)
+
+**Berichtigung zu Livegang 297 (Bahnhofsuhren).** Jene Fassung war in mehreren Punkten falsch:
+- Das Spiel zeichnete Uhren an Masten schon vorher (`src/objekte.js`, leere weisse Scheibe ohne Zeiger). Die neuen Uhren standen zusätzlich am gleichen Ort.
+- Unter den 310 Standorten waren 7 Sonnenuhren, eine Binäruhr, 10 Uhren in Innenräumen, 4 in Untergeschossen und 24 Turmuhren. Alle standen als Bahnhofsuhr am Mast.
+- Uhren an Wänden und unter Perrondächern standen ebenfalls am Mast. Alle Uhren drehten sich mit der Figur mit.
+- Der Sekundenzeiger lief mit der Spielzeit (72-mal schneller als in Wirklichkeit), machte 1,2 Umdrehungen je Sekunde und sprang sichtbar. Die rote Scheibe am Zeiger fehlte.
+- Im Text stehen 316 nicht digitale Uhren. Richtig sind 312 (316 mit den digitalen).
+
+**Neu** (`pipeline/bahnuhr.py`, `src/bahnuhr.js`, `media/bahnuhr.json`)
+- Quelle: OpenStreetMap `amenity=clock` (ODbL, Auszug vom 28.12.2026), 1633 Uhren im Auszug samt Randzone. 748 werden verwendet, 237 davon bis 80 m von einem Bahnhof oder Haltepunkt.
+- Weggelassen: 448 Turmuhren (weitherum sichtbar; Kirchtürme haben eigene Uhren), 230 Sonnenuhren, 59 digitale und binäre, 57 in Innenräumen oder Untergeschossen, 55 in Häusern, die nur OpenStreetMap kennt, 33 Wanduhren ohne Angabe der Sichtweite, 3 doppelte.
+- Befestigung nach OpenStreetMap: Mast, Hauswand oder zwei Stangen unter dem offenen Dach. Ohne Angabe entscheidet der Ort.
+- Die Uhren stehen fest: nach der Angabe in OpenStreetMap (17 Uhren), sonst quer zum Gleis, sonst quer zur Strasse.
+- Bei Bahnhöfen läuft der rote Sekundenzeiger in Echtzeit: 58,5 s je Runde, dann Halt auf der Zwölf. Stunden und Minuten zeigen die Spielzeit.
+- Findet sich am Ort keine passende Wand oder kein Dach, erscheint keine Uhr.
+- **Genähert:** Form, Masse und Höhe. Ob eine bestimmte Uhr wirklich eine Hilfiker-Uhr ist, steht nicht in den Daten.
+
+**Stichproben im Bild** (20 Orte während der Entwicklung, 6 davon mit dem endgültigen Stand):
+- Perrondach: Wichtrach, Schaffhausen, Davos, Basel, Köniz. Mast: Thayngen (nur noch eine Uhr), Montreux, Neuenburg. Wand: Beringen, Einsiedeln.
+- Dabei gefunden und behoben: Uhr durch die Dachkante (Köniz), frei schwebende Uhr in einer Sesselbahnstation, Flackern zwischen Gehäuse und Zifferblatt (Neuenburg).
+- Sekundenzeiger gemessen: bei Sekunde 16,7 steht er auf 97,8°, bei 32,6 auf 195,9° (Soll 102,8° und 200,6°, das Modul lief da noch viermal je Sekunde). Im endgültigen Stand: bei Sekunde 3,9 auf 20,3°, bei 53,5 auf 324,6° (Soll 24,0° und 329,2°). Die Software-Grafik zeichnet nur etwa ein Bild je Sekunde, darum hinkt der Wert nach.
+
+**Geprüft:** `ort/test/pruefung.js` auf Desktop und simuliertem Handy, je Fahrt, Gehprobe und 9 Wände (Beromünster).
+
+| Gerät | Ziele | Wände | Fehler | Bildzeit |
+|---|---|---|---|---|
+| Desktop | 2/2 | 9/9 | keine | 917 ms |
+| Handy | 2/2 | 9/9 | keine | 167 ms |
+
 ## Livegang 297 (2.1.2027)
 
 Stand `4540f50a72118fe13e119e081d6832df1053ee02` auf https://ardosssss.github.io/helvetia/ geprüft: Zürich HB und Bahnhof Köniz geladen, Uhren stehen richtig auf dem Perron.

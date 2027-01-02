@@ -1258,6 +1258,18 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Gemessene Bäume in Siedlungen und an Strassen für 118 Regionen mit Lücken (1.1.2027)
+
+- **Befund:** In 118 Regionen (u. a. Muri bei Bern, Birmensdorf, Umland von Winterthur, Oberaargau, Luzerner Hinterland) gab es gemessene Bäume nur um einzelne Orte. Sonst standen dort wenige grobe Ersatzbäume, Gärten und Strassen waren kahl.
+- **Daten** (`pipeline/baeume_ort.py`, `baumort/`, 118 Dateien, 12,4 MB): 4,2 von 18,5 Millionen neu gemessenen Bäumen aus `pipeline/baeume_luecken.py` (swissSURFACE3D und swissALTI3D, © swisstopo). Auswahl:
+  - ausserhalb der Waldflächen (OSM `landuse=forest`, `natural=wood`) bis 300 m um Häuser und 120 m um Strassen
+  - im Wald bis 60 m um Häuser und 45 m um Strassen; im übrigen Wald bleiben die Ersatzbäume
+  - nur 400-m-Felder, die in `r/*.trz` leer sind. Lage auf 0,5 m, Höhe und Kronenradius auf 0,5 m gerundet.
+- **Im Spiel** (`src/baumort.js`, `trInit` in `src/c_zone.js`): Die Bäume kommen zu den OSM-Bäumen. Laub- oder Nadelbaum bestimmt bei frei stehenden Bäumen die Meereshöhe (wie bei den übrigen gemessenen). Ersatzbäume näher als 9 m an einem ergänzten Baum entfallen.
+- **Datenspeicher R2:** unverändert. Die vollständigen Dateien (103 MB, auch mit allen Waldbäumen) warten weiter auf die Freigabe zum Hochladen; danach ist `baumort/` überflüssig.
+- **Geprüft:** Muri bei Bern, Birmensdorf, Winterthur, Eriswil, Ufhusen. Bildzeit Handy vorher/nachher: Muri 158/188 ms, Winterthur 154/161 ms (Messung ohne Grafikkarte). Das entspricht den Kosten der Bäume in den übrigen Regionen.
+- Regression Beromünster: Desktop und Handy je 2/2 Ziele, 9/9 Wände, 0 Fehler (950 ms und 167 ms je Bild, ohne Grafikkarte; wie vorher).
+
 ## Livegang 292 (1.1.2027)
 
 Stand `8637fba` auf https://ardosssss.github.io/helvetia/ geprüft: Höfe bei Willisau und Burgdorf mit Silos, 0 Seitenfehler, 0 HTTP-Fehler.

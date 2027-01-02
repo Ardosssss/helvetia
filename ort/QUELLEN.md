@@ -1258,6 +1258,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 297 (2.1.2027)
+
+Stand `4540f50a72118fe13e119e081d6832df1053ee02` auf https://ardosssss.github.io/helvetia/ geprüft: Zürich HB und Bahnhof Köniz geladen, Uhren stehen richtig auf dem Perron.
+
 ## Bahnhofsuhren an echten Standorten (2.1.2027)
 
 Die Schweizer Bahnhofsuhr (Hans Hilfiker, 1944) fehlte bisher. OpenStreetMap kennt 316 Uhren (`amenity=clock`, Anzeige nicht digital) bis 80 m von einem Bahnhof oder Haltepunkt

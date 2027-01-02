@@ -12,7 +12,7 @@
    "#e6d3c1",
    "#c2bfa8",
    "#d6c49c"
-  ],
+  ], "putz": ["#efefeb", "#ebebe7", "#e8e4db", "#ece9e1", "#ddd8c8", "#c1b499", "#e4d3ab", "#e8dfcc", "#cecabd", "#ddd8c8", "#ece9e1", "#e8e4db", "#ebebe7", "#c1b499", "#b37d64", "#e4d3ab"],
   "laeden": [
    "#5d7350",
    "#8c9190",
@@ -90,7 +90,7 @@
     "#dcc0ab",
     "#c4b38c",
     "#cfcbbb"
-   ],
+   ], "putz": ["#eeeeea", "#d5ccba", "#e5dcc4", "#ebeae5", "#beb396", "#dbd8d0", "#e5e2d8", "#ebeae5", "#beb396", "#ece8de", "#e5dcc4", "#e9e6dc", "#d5ccba", "#e5e2d8", "#dbd8d0", "#ebeae5"],
    "stein": [
     "#b3ae97",
     "#c2bfb1",
@@ -162,7 +162,7 @@
     "#d8d3c6",
     "#e2cfc0",
     "#c2bfa8"
-   ],
+   ], "putz": ["#e2d8c5", "#e5d6b0", "#e9e7df", "#d0cdc2", "#c6bca1", "#ebebe7", "#edeeea", "#e7e2d3", "#b3a086", "#e2ca85", "#ebebe7", "#e9e7df", "#c6bca1", "#b3a086", "#d0cdc2", "#e7e2d3"],
    "laeden": [
     "#8c9190",
     "#5d7350",

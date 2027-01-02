@@ -1258,6 +1258,32 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Putzfarben nach Messungen, Gras auf dem erkannten Rasen (2.1.2027)
+
+**Putzfarben gewöhnlicher Häuser**
+- Bisher kamen die Farben aus handgeschätzten Listen mit 4 bis 9 Tönen je Kanton oder Ort, meist Creme. In ganzen Quartieren standen dadurch gleich beige Häuser.
+- Neu sind die Listen aus 3607 gemessenen Wandfarben zusammengestellt. Die Messungen stehen schon in `stil/` (ein Foto je Gebäude, Quelle je Eintrag). Neue Bilder wurden nicht geladen.
+- `pipeline/putzfarben.py` fasst die Messungen zu höchstens 10 Farbgruppen zusammen und schreibt sie als Liste `putz` neben die geschätzte Liste `wand`. Die Häufigkeit im Spiel entspricht der gemessenen.
+- Kantone: eigene Messungen und das Landesmittel (Gewicht 40). Tessin: eigene Messungen und die geschätzte Liste.
+- Orte und Regionen: 73 Kreise mit mindestens 8 Messungen (1956 Messungen), dazu die geschätzte Liste mit Gewicht 12. Jede Messung zählt nur im kleinsten Kreis.
+- Die übrigen Orte und einzelne Siedlungen mit bekannter Farbe (Kreise unter 300 m) bleiben, wie sie waren.
+- Farben, die nur ein einziges Haus zeigt, geben keine Ortsfarbe.
+- Nachgemessen in Bern (Länggasse): gerendertes Orange 150/97/61, Liste 197/129/86. Das Verhältnis der Farbkanäle stimmt, nur das Licht ist dunkler.
+- **Genähert:** Welches Haus welche Farbe bekommt, ist Zufall. Gemessen sind vor allem ältere und geschützte Häuser; kräftige Farben können bei gewöhnlichen Häusern seltener sein. Wahrzeichen behalten ihre eigene Farbe.
+
+**Gras, Sträucher und Hecken auf dem erkannten Rasen**
+- Seit Livegang 294 trennt der Boden in Ortschaften ohne scharfes Luftbild Rasen und Belag. Das Gras richtete sich noch nach der alten Farbschwelle und fehlte auf einem Teil dieses Rasens.
+- `wiOrt` (`src/wiese.js`) rechnet dieselbe Einteilung wie der Boden; Gras und Gartenpflanzen (`src/garten.js`) benutzen sie.
+- Auf scharfen Bodenbildern wird die Stufe im Shader übersprungen (`src/a_core.js`), das spart dort Rechenzeit.
+
+**Geprüft:** `ort/test/pruefung.js` auf Desktop und simuliertem Handy, je Fahrt, Gehprobe und 9 Wände (Beromünster).
+
+| Gerät | Ziele | Wände | Fehler | Bildzeit |
+|---|---|---|---|---|
+| Desktop | 2/2 | 9/9 | keine | 983 ms |
+| Handy | 2/2 | 9/9 | keine | 167 ms |
+
+
 ## Livegang 294 (2.1.2027)
 
 Stand `d7d066f` auf https://ardosssss.github.io/helvetia/ geprüft: Birmensdorf und Muri bei Bern aus der Luft, 0 Seitenfehler, 0 HTTP-Fehler.

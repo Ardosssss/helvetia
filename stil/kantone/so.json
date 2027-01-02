@@ -3,7 +3,7 @@
  "name": "Solothurn",
  "kanton": "SO",
  "profil": {
-  "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9", "#d9ccb0", "#d6d2c6", "#e3dcc0"],
+  "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9", "#d9ccb0", "#d6d2c6", "#e3dcc0"], "putz": ["#ebeae5", "#e8e5dd", "#e3ded1", "#efefeb", "#e0c59c", "#eeede8", "#d7d2bf", "#e3ded1", "#b3b4a8", "#efefeb", "#e0c59c", "#eeede8", "#e8e5dd", "#d7d2bf", "#f0f0ef", "#c18466"],
   "laeden": ["#4f6b4a", "#5f6b5e", "#8a8f92", "#8b2e24", "#7a4b35"],
   "dach": ["#8a4a35", "#9c5c44", "#7a5444", "#6e4c40", "#7d8286"],
   "holz": ["#8a6a4a", "#7a5a3e", "#6b5040"],
@@ -33,7 +33,7 @@
    "name": "Altstadt Solothurn mit Vorstadt",
    "mitte": [47.2075, 7.5378],
    "radius": 400,
-   "wand": ["#efe7d6", "#e6cfc6", "#dde0e2", "#f0eee8", "#ecdcb4", "#d8d6ce", "#dcc49a", "#d3d9cb", "#c9a596"],
+   "wand": ["#efe7d6", "#e6cfc6", "#dde0e2", "#f0eee8", "#ecdcb4", "#d8d6ce", "#dcc49a", "#d3d9cb", "#c9a596"], "putz": ["#dcd6cd", "#d9b79e", "#eeece7", "#e0e0dd", "#ede5d4", "#d9b79e", "#eeece7", "#e0e0dd", "#dcd6cd", "#ede5d4", "#d9b79e", "#eeece7", "#dcd6cd", "#e0e0dd", "#ede5d4", "#d9b79e"],
    "laeden": ["#7d8794", "#a33a2e", "#5a6658", "#8a8f92"],
    "dach": ["#9a7462", "#8a6a58", "#a9826b", "#76665a"],
    "stein": ["#dcd8cc", "#d0cbbd", "#c6c0b0"],
@@ -60,7 +60,7 @@
    "name": "Solothurn Stadtquartiere und Agglomeration",
    "mitte": [47.2075, 7.533],
    "radius": 2000,
-   "wand": ["#efebe2", "#e8e0cc", "#e2dccf", "#ece0bc", "#e6d4c6", "#d9d6cd"],
+   "wand": ["#efebe2", "#e8e0cc", "#e2dccf", "#ece0bc", "#e6d4c6", "#d9d6cd"], "putz": ["#efebe3", "#ddd9ce", "#e7e0cd", "#e5d3a1", "#efefea", "#ddd9ce", "#eae8e2", "#efefea", "#e5d3a1", "#e7e0cd", "#efebe3", "#ddd9ce", "#eae8e2", "#efefea", "#e7e0cd", "#e5d3a1"],
    "laeden": ["#4f6b4a", "#7d8794", "#8a8f92", "#7a4b35"],
    "dach": ["#8a5a48", "#7a5a4c", "#7d8286", "#6e4c40"],
    "fassaden": {
@@ -134,7 +134,7 @@
    "name": "Bucheggberg",
    "mitte": [47.14, 7.46],
    "radius": 6500,
-   "wand": ["#efebe2", "#e9e1cc", "#e3dac4", "#dfdbd1"],
+   "wand": ["#efebe2", "#e9e1cc", "#e3dac4", "#dfdbd1"], "putz": ["#eeeae1", "#eeeae1", "#efefef", "#e9e1cc", "#e3dac4", "#dfdbd1", "#eeeae1", "#efefef", "#e9e1cc", "#e3dac4", "#dfdbd1", "#efefef", "#e9e1cc", "#eeeae1", "#e3dac4", "#dfdbd1"],
    "laeden": ["#4f6b4a", "#7a4b35", "#8b2e24"],
    "dach": ["#a8634a", "#8a4a35", "#7a5444", "#7d8286"],
    "holz": ["#7a5a3e", "#8f6e4c", "#5e4a36"],
@@ -220,7 +220,7 @@
    "name": "Gäu (Oensingen, Egerkingen, Neuendorf, Kestenholz, Härkingen)",
    "mitte": [47.298, 7.78],
    "radius": 5500,
-   "wand": ["#f1eee6", "#ece6d6", "#e6dcc4", "#dfdbd1", "#e9e0c8"],
+   "wand": ["#f1eee6", "#ece6d6", "#e6dcc4", "#dfdbd1", "#e9e0c8"], "putz": ["#f1eee6", "#e7dec6", "#ece7d7", "#e7dec6", "#ece7d7", "#f1f0ea", "#ecebe6", "#dfdbd1", "#f1eee6", "#ecebe6", "#ece7d7", "#f1f0ea", "#e7dec6", "#dfdbd1", "#f1eee6", "#ecebe6"],
    "laeden": ["#4f6b4a", "#5f6b5e", "#8a8f92", "#8b2e24"],
    "dach": ["#9c5c44", "#8a4a35", "#7a5444", "#7d8286"],
    "fassaden": {
@@ -240,7 +240,7 @@
    "name": "Niederamt (Schönenwerd, Gösgen, Lostorf, Erlinsbach, Däniken)",
    "mitte": [47.38, 7.97],
    "radius": 4000,
-   "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9"],
+   "wand": ["#f1eee6", "#ebe4d2", "#e9dcb8", "#dfdbd1", "#e8d8c9"], "putz": ["#f1eee7", "#eadbc9", "#ebe4d2", "#f1eee7", "#e9dcb8", "#e4e0d8", "#eceae6", "#dfdbd1", "#f1eee7", "#ebe4d2", "#eadbc9", "#eceae6", "#e4e0d8", "#e9dcb8", "#dfdbd1", "#eceae6"],
    "laeden": ["#4f6b4a", "#8b2e24", "#8a8f92"],
    "dach": ["#8a4a35", "#7a5444", "#9c5c44", "#7d8286"],
    "fassaden": {
@@ -285,7 +285,7 @@
    "name": "Dorneck und Leimental (Dornach, Gempen, Hofstetten-Flüh, Mariastein, Rodersdorf)",
    "mitte": [47.468, 7.56],
    "radius": 8500,
-   "wand": ["#f0ece4", "#e8e0cc", "#d8cca8", "#e4dccb", "#dcd6ca"],
+   "wand": ["#f0ece4", "#e8e0cc", "#d8cca8", "#e4dccb", "#dcd6ca"], "putz": ["#f0ece4", "#e6e0cf", "#d5d5c8", "#d8cba8", "#e6e0cf", "#f0ece4", "#d5d5c8", "#e4dccb", "#d8cba8", "#e6e0cf", "#d5d5c8", "#f0ece4", "#d8cba8", "#e4dccb", "#e6e0cf", "#d5d5c8"],
    "laeden": ["#4f6b4a", "#6e3a2e", "#8a8f92"],
    "dach": ["#7a5444", "#8a4a35", "#6e4c40", "#9c5c44"],
    "fassaden": {

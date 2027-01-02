@@ -12,7 +12,7 @@
    "#ddd6c8",
    "#f0ebe1",
    "#e6dccb"
-  ],
+  ], "putz": ["#edece8", "#edece8", "#edece8", "#f1f1ee", "#e6e3dd", "#d7c9b4", "#ede6d8", "#e7dfc9", "#e6e3dd", "#dabc87", "#f1f1ee", "#edece8", "#d7d7d0", "#d7c9b4", "#ede6d8", "#e7dfc9"],
   "holz": [
    "#4a382c",
    "#5c4433",
@@ -371,7 +371,7 @@
     "#e4e1da",
     "#ecdcc2",
     "#d9d5cc"
-   ],
+   ], "putz": ["#ece6da", "#f2f0ea", "#e3e0d7", "#d9d8d0", "#ece6da", "#ecedec", "#edebe4", "#f2f0ea", "#e3e0d7", "#ece6da", "#d9d8d0", "#f2f0ea", "#edebe4", "#ecedec", "#ece6da", "#e3e0d7"],
    "dach": [
     "#8a5a46",
     "#7a4f3e",
@@ -498,7 +498,7 @@
     "#e8e3d8",
     "#ecdcc4",
     "#dcd6cb"
-   ],
+   ], "putz": ["#f2f1ec", "#e5e2db", "#eee6d1", "#eeede9", "#f2f1ec", "#eadcc2", "#e5e2db", "#eeede9", "#eee6d1", "#f2f1ec", "#eadcc2", "#e5e2db", "#eee6d1", "#eeede9", "#f2f1ec", "#eadcc2"],
    "laeden": [
     "#4f7d6b",
     "#8a8f92",

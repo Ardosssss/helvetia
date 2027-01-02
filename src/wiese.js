@@ -57,6 +57,11 @@ function wiFarbe(x, z, im) {                          // Luftbildfarbe (0..255) 
       try { g.drawImage(im.el, 0, 0, n, n); s = { px: g.getImageData(0, 0, n, n).data, pw: n }; } catch (e) { s = { px: null, pw: 0 }; } WI.smp.set(im, s); if (WI.smp.size > 6) WI.smp.delete(WI.smp.keys().next().value); }
     px = s.px; pw = s.pw; if (!px) return null; }
   const i = (clamp((z - im.z0) / (im.z1 - im.z0) * pw | 0, 0, pw - 1) * pw + clamp((x - im.x0) / (im.x1 - im.x0) * pw | 0, 0, pw - 1)) * 4; return [px[i], px[i + 1], px[i + 2], im.pr, im.fokus && im.ovl]; }
+/* Im Ort ohne scharfes Luftbild ordnet der Bodenshader (withDetail in a_core.js) jede Stelle klar Rasen oder Belag zu und färbt Rasen im Sommerton. Dieselbe Zuordnung hier, damit Halme, Sträucher und Hecken dort wachsen
+   und dieselbe Farbe haben. Ergebnis: Farbe 0..255 wie wiFarbe; ausserhalb der Orte und auf scharfen Bildern unverändert. */
+function wiOrt(f, x, z, im) { if (!f || f[3] > 2 || !im || (im.x1 - im.x0) / 8192 < .7) return f; const N = SIEDL.N, i = (x - SIEDL.x0) / SIEDL.Z | 0, j = (z - SIEDL.z0) / SIEDL.Z | 0; if (i < 0 || j < 0 || i >= N || j >= N) return f; const ow = sstep(.02, .42, SIEDL.px[(j * N + i) * 2] / 255) * .82; if (ow < .2) return f;
+  const c = [wiLin(f[0] / 255), wiLin(f[1] / 255), wiLin(f[2] / 255)], m = Math.max(c[0], c[1], c[2], 1e-3), g = (c[1] - Math.max(c[0], c[2])) / m, e = (m - c[2]) / m, l = .2126 * c[0] + .7152 * c[1] + .0722 * c[2], ra = sstep(-.006, .016, g), er = (1 - ra) * sstep(.20, .28, e) * (1 - sstep(.20, .32, l)); if (ra + er < .5) return f;
+  const k = clamp(l, .05, .17), q = [.84, 1.14, .44].map((w, n) => Math.round(255 * Math.pow(c[n] + (k * w - c[n]) * ow, 1 / 2.2))); return [q[0], q[1], q[2], f[3], f[4], true]; }
 const wiLin = c => c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
 /* Farbe des Bodens an einer Stelle, wie sie der Bodenshader zeichnet (withDetail in a_core.js, Kurve für offenes Gelände; im Ort dunkles Grün auf rund 0,10): Luftbild 0..255 -> linear. Sonst stand dunkles Gras auf hellem Boden.
    WI.hell gleicht die mittlere Helligkeit und zur Hälfte den Farbton der gezeichneten Halme aus. */
@@ -74,9 +79,9 @@ function wiZelle(ci, cj) {                            // Büschel und Blumen ein
   for (let a = 0; a < C; a += st) for (let b = 0; b < C; b += st) {
     const x = ci * C + a + r() * st, z = cj * C + b + r() * st; let f = null; const nr = nearRoad(x, z, 9, 11), rq = nr && nr.rd.cls <= 5 ? nr.d - nr.rd.w / 2 : 9; if (rq < 0) continue;
     if (rq < STR_RAND && nr.d > .1) { const ux = (x - nr.x) / nr.d, uz = (z - nr.z) / nr.d, gg = f => f && !f[4] ? 1 - Math.max(f[0], f[2]) / f[1] : -1, k = 1 - rq / STR_RAND, a = wiFarbe(x + ux * 3 * k, z + uz * 3 * k, im), b = wiFarbe(x + ux * 5.3 * k, z + uz * 5.3 * k, im); f = gg(b) > gg(a) + .03 ? b : a; if (gg(f) < .02) f = null; }   // verwaschener Strassenrand im Luftbild: Farbe vom Gras dahinter (strRand in src/wege.js)
-    f = f || wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
+    f = f || wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) continue; f = wiOrt(f, x, z, im); const [R, Gc, Bc, pr] = f, L = (R + Gc + Bc) / 3;
     const alp = dichte < 12 && Gc < R * .98 && Gc >= R * .86 && Gc >= Bc * 1.14 && L > 60 && L < 185 && H(x, z) > 1300;   // Alpweide: trockenes, gelbbraunes Gras
-    if (!alp && !(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
+    if (!alp && !f[5] && !(Gc >= R * (dichte > 150 ? 1.08 : .98) && Gc >= Bc * 1.06 && L > (dichte > 150 ? 74 : 52) && L < 200)) continue;   // grün und weder Wald (sehr dunkel) noch Acker/Strasse; in der Stadt nur heller Rasen (dunkles Grün = Baumkrone)
     const feld = acker.length ? acker.find(q => akIn(q, x, z)) : null; if (feld && feld.k !== 4 && feld.k < 10 && !(feld.k === 8 && r() < .5)) continue;   // Acker: dort wächst die Kultur (src/acker.js)
     if (kronen && kronen.some(k => (x - k[0]) ** 2 + (z - k[1]) ** 2 < k[2])) continue;       // unter einem Baum im Ort (Platz, Hof): Grün im Luftbild ist die Krone
     if (waldDichte(x, z) > .6) continue;                                                      // im dichten Wald Laubstreu (c_zone.js WALD), keine Wiese

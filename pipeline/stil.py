@@ -44,7 +44,7 @@ def profil(p, where):
     for c in wand:
         k = klasse(c); sort[k].append(c)
         if k == 'stein': sort['putz'].append(c)                    # gedeckte Toene taugen als Stein UND als grauer/gruenlicher Verputz
-    for k in ('holz', 'stein'):
+    for k in ('putz', 'holz', 'stein'):                             # "putz" = aus Messungen zusammengestellte Liste (pipeline/putzfarben.py), hat Vorrang vor der geschaetzten
         if p.get(k): sort[k] = [c for c in p[k] if hexok(c)]
     if not sort['putz'] and wand: sort['putz'] = wand[:]          # nur Stein/Holz angegeben: als Verputzfarben trotzdem brauchbar
     for k, v in sort.items():

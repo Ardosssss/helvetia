@@ -14,7 +14,7 @@ function gaHaeuser(R, C) { const k = R.ix + ',' + R.iz + ',' + C.off; let L = GA
   GA.H.set(k, L); if (GA.H.size > 60) GA.H.delete(GA.H.keys().next().value); return L; }
 function gaFrei(x, z, im, rand, gruen = true) {        // darf hier etwas stehen? rand: Abstand zur Fahrbahn
   const nr = nearRoad(x, z, 9, 14); if (nr && nr.d < nr.rd.w / 2 + (nr.rd.cls > 5 ? .5 : rand)) return false;
-  if (gruen) { const f = wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im); if (!f) return false; const L = (f[0] + f[1] + f[2]) / 3; if (!(f[1] >= f[0] * .97 && f[1] >= f[2] * 1.03 && L > 36 && L < 200)) return false; }
+  if (gruen) { const f = wiOrt(wiFarbe(x, z + (im && im.hoch ? bodenDz(x, z) : 0), im), x, z, im); if (!f) return false; const L = (f[0] + f[1] + f[2]) / 3; if (!f[5] && !(f[1] >= f[0] * .97 && f[1] >= f[2] * 1.03 && L > 36 && L < 200)) return false; }
   if (dachUnter(x, z) || fzgIn(x, z) || waterLevel(x, z) > -1e8 || fpBelag(x, z) || wegKahl(x, z) || pkKahl(x, z) || trpBei(x, z, true) || (akFelder(x, z, x + .01, z + .01) || []).some(f => f.k !== 4 && akIn(f, x, z)) || waldDichte(x, z) > .5) return false;
   const y = H(x, z); return !collide(x, z, .32, y + .5) && Math.hypot(H(x + .8, z) - y, H(x, z + .8) - y) < .7; }
 function gaZelle(ci, cj) { const C = GA.C, X = ci * C, Z = cj * C, mx = X + C / 2, mz = Z + C / 2, R = regions.get(RK(Math.floor(mx / REG), Math.floor(mz / REG))); if (!R || R.state !== 'ready') return null;

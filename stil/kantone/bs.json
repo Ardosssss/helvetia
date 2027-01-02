@@ -14,7 +14,7 @@
       "#d3d8cd",
       "#efe4cc",
       "#b98f78"
-    ],
+    ], "putz": ["#ecebe7", "#efefed", "#d9d5cb", "#e5e3dc", "#e8e7e4", "#c2a784", "#e6decb", "#dbcbaa", "#c0c0b8", "#d9d5cb", "#e5e3dc", "#efefed", "#e8e7e4", "#897069", "#e6decb", "#dbcbaa"],
     "laeden": [
       "#4f6b4a",
       "#8a8f92",
@@ -98,7 +98,7 @@
         "#dcb8a0",
         "#d9d5cc",
         "#b5604f"
-      ],
+      ], "putz": ["#eceae6", "#d4d4cf", "#ecedeb", "#cdc0a6", "#e6e5e3", "#eceae6", "#e2d2b9", "#f0f0ef", "#e9e1d4", "#d4d4cf", "#ecedeb", "#cdc0a6", "#e6e5e3", "#a0604e", "#e2d2b9", "#eceae6"],
       "laeden": [
         "#4a6b45",
         "#3f5a3a",
@@ -161,7 +161,7 @@
         "#d4dbd0",
         "#e2c2a8",
         "#e7e3da"
-      ],
+      ], "putz": ["#eeece5", "#e2e0d9", "#e8d5c0", "#eeece5", "#d6c2ae", "#e2e0d9", "#b79f7a", "#d9d4cc", "#9ab5b8", "#d6c7a6", "#eeece5", "#e8d5c0", "#d6c7a6", "#9ab5b8", "#d9d4cc", "#b79f7a"],
       "laeden": [
         "#3f5a3a",
         "#8a8f92",
@@ -216,7 +216,7 @@
         "#e9d7c8",
         "#d7dccf",
         "#e6d4a6"
-      ],
+      ], "putz": ["#dad9d0", "#e5e2da", "#ececeb", "#efede6", "#dcc1a1", "#e5e2da", "#ecdecc", "#e7e7e9", "#aa8a7d", "#dad9d0", "#ececeb", "#e5e2da", "#dcc1a1", "#ecdecc", "#efede6", "#dad9d0"],
       "laeden": [
         "#3f5a3a",
         "#4f6b4a",
@@ -267,7 +267,7 @@
         "#d8dcd3",
         "#e6d6a8",
         "#d0d6da"
-      ],
+      ], "putz": ["#e8e1d5", "#d6dbd7", "#e2d9c5", "#efece4", "#e7e6e0", "#e2e2df", "#e2d9c5", "#e6d6a6", "#aaa969", "#d6dbd7", "#efece4", "#e2e2df", "#e7e6e0", "#e2d9c5", "#e6d6a6", "#d6dbd7"],
       "laeden": [
         "#8a8f92",
         "#3f5a3a",
@@ -523,7 +523,7 @@
         "#dcc6a4",
         "#e3cdbf",
         "#cfd3cb"
-      ],
+      ], "putz": ["#d8d1c5", "#e6e5e1", "#f0f0ed", "#ddcba9", "#ebe7dd", "#e3ddce", "#f0f0ed", "#ceccbb", "#e6e5e1", "#ebe7dd", "#ddcba9", "#e3ddce", "#f0f0ed", "#ceccbb", "#d8d1c5", "#ebe7dd"],
       "laeden": [
         "#3f5a3a",
         "#8b3a2e",
@@ -632,7 +632,7 @@
         "#e8d8b6",
         "#e5d0c3",
         "#d6dbd0"
-      ],
+      ], "putz": ["#ebe8de", "#e8e8e4", "#f1eee5", "#d9dad0", "#eceae6", "#e6dfcf", "#ebe8de", "#e8e8e4", "#d9dad0", "#f1eee5", "#eceae6", "#e6dfcf", "#ebe8de", "#d9dad0", "#e8e8e4", "#f1eee5"],
       "laeden": [
         "#4f6b4a",
         "#3f5a3a",

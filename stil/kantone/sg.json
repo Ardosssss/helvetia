@@ -13,7 +13,7 @@
    "#a8786a",
    "#d4cfc2",
    "#c9c2b2"
-  ],
+  ], "putz": ["#eeeeea", "#eae9e3", "#dfded8", "#ccc8be", "#eae2cf", "#dbd4c6", "#e1c9a4", "#c6ab8e", "#eeeeea", "#eae9e3", "#f5f5f1", "#c66c57", "#dfded8", "#eae2cf", "#e1c9a4", "#dbd4c6"],
   "laeden": [
    "#4f6b4a",
    "#3f5a3a",
@@ -93,7 +93,7 @@
     "#efe2c8",
     "#c9d3d6",
     "#e6bfa5"
-   ],
+   ], "putz": ["#ddded4", "#d3cdc4", "#e7ccac", "#eee9dd", "#d3cdc4", "#eeede8", "#e7ccac", "#b1b0a7", "#f0efec", "#ebe1ca", "#eee9dd", "#ddded4", "#d3cdc4", "#eeede8", "#e7ccac", "#ebe1ca"],
    "laeden": [
     "#3f5a3a",
     "#4d6f80",
@@ -153,7 +153,7 @@
     "#d7d4cb",
     "#e2cdb9",
     "#cfc7b4"
-   ],
+   ], "putz": ["#ded0b9", "#ebe6da", "#d2bea6", "#d7d4cb", "#ded0b9", "#e1e0dc", "#e3dac6", "#d2bea6", "#ebe6da", "#d7d4cb", "#ded0b9", "#e1e0dc", "#e3dac6", "#d2bea6", "#ebe6da", "#d7d4cb"],
    "laeden": [
     "#3f5a3a",
     "#7a8a96",
@@ -555,7 +555,7 @@
     "#ecdcbc",
     "#d6d2c6",
     "#a8574a"
-   ],
+   ], "putz": ["#e6d1b9", "#f0eee7", "#e9e4d2", "#e3dbd2", "#c8d5c8", "#c86d5a", "#e9e9e4", "#f0efeb", "#f0eee7", "#e6d1b9", "#e9e4d2", "#f0eee7", "#f0efeb", "#e3dbd2", "#e9e9e4", "#c86d5a"],
    "laeden": [
     "#4f6b4a",
     "#8b2e24",
@@ -687,7 +687,7 @@
     "#ede0bd",
     "#e7d3c6",
     "#d4cfc2"
-   ],
+   ], "putz": ["#f1eee7", "#e1d5c4", "#e1d5c4", "#f1eee7", "#d4c3a2", "#e4e4de", "#ebe4d3", "#e1d5c4", "#e4e4de", "#ebe4d3", "#d4c3a2", "#f1eee7", "#e1d5c4", "#e4e4de", "#ebe4d3", "#d4c3a2"],
    "laeden": [
     "#4f6b4a",
     "#3f5a3a",

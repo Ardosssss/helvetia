@@ -1258,6 +1258,20 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Dorfkirchen: eigene Fassade, 7'903 Kirchen erkannt (2.1.2027)
+
+**Ausgangspunkt:** Nach der Kirche Hilzingen, die als Riegelhaus dastand, wurden alle Kirchen gesucht. Bisher kannte das Spiel nur rund 900; die übrigen sahen aus wie Wohnhäuser mit Fensterläden. Auch die erkannten Kirchen hatten am Turm bis unter den Helm mehrere Reihen hoher Fenster, und der Chor blieb oft fensterlos.
+
+- **Erkennung** (`pipeline/kirchen.py`, `media/kirchen.json`): 7'903 Gebäude (Kirchen, Kapellen, Glockentürme) in der Schweiz und im Grenzgebiet, 6'985 davon bisher ohne Eintrag. Quelle: OpenStreetMap (ODbL), Auszug wie bei den übrigen Kartendaten. Pfarrhäuser, Kirchgemeindehäuser, Versammlungssäle, Aufbahrungshallen und Krematorien, die dort ebenfalls als «Kirche» erfasst sind, werden am Namen erkannt und ausgelassen (15 davon waren bereits im Spiel und sind entfernt).
+- **Fassade** (`src/kirche.js`): glatter Putz; im Schiff Bogenfenster mit Bleiglas, im Chor ein schmales Fenster je Seite, im Giebel ein Rundfenster, auf der Westseite ein Portal. Am Turm kleine Luken und Schallöffnungen mit Holzläden unter der Turmuhr, am Dachreiter kleine Schallöffnungen. Rund ein Drittel der Kirchen hat Spitzbogen mit Masswerk. Kirchen mit flachem Dach haben hohe Lichtschlitze und ein rechteckiges Portal.
+- **Gemessen und genähert:** Baukörper, Türme und Dächer sind gemessen (swissBUILDINGS3D). Zahl, Form und Lage der Fenster und Türen sowie die helle Putzfarbe ohne Beleg sind genähert, nicht nach Fotos.
+- **Nur in OpenStreetMap erfasste Kirchen** (meist jenseits der Grenze) haben oft keine Dachform. Sie bekommen ein Satteldach, bei gegliedertem Grundriss ein Walmdach statt eines Flachdachs (genähert).
+- **Sonnenuhren an Kirchen** (27 von 142) weichen den neuen Fenstern aus.
+
+**Im Bild geprüft** (12 Kirchen, unter anderem): Kirchmatte, Niederhasli, Kirche Beatenberg, St. Gallus bei Schwyz, Kapelle Bruder Klaus am Seeblickweg, Église Sainte-Marguerite, Chiesa di San Martino, Chiesa di Sant'Agata; dazu 9 Sonnenuhren an Kirchen.
+
+**Prüfung:** Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 983 ms; Handy 2/2, 9/9, 0 Fehler, 167 ms (Software-Rendering, gleich wie vorher).
+
 ## Livegang 300 (2.1.2027)
 
 Stand `c42ac92` auf https://ardosssss.github.io/helvetia/ geprüft: Stampfenbachstrasse Zürich und Kirche Hilzingen ohne Seiten- und Ladefehler, beide Wände geschlossen; die Sonnenuhr in Hilzingen sitzt auf der Wand.

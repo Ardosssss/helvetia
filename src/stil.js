@@ -269,7 +269,7 @@ const GLATT_WIE = { burg_ziegel: ['backstein', 'backstein'], burg_kranz: ['burg'
 function glattFeld(v, erd) { const w = (GLATT_WIE[v] || [v, v])[erd ? 1 : 0]; if (erd) { const [x, b, m] = GLATT_EG[w] || GLATT_EG.putz; return [x / 256, 0, b / 256, 1, m, 0]; } const [x, y, b, h, mx, my] = GLATT_OG[w] || GLATT_OG.putz; return [x / 256, 1 - (y + h) / 256, b / 256, h / 256, mx, my]; }
 const _facCache = new Map(), _gfCache = new Map();
 function facKey(v, shut) { return VARIANT[v] && VARIANT[v].sh ? v + '|' + shutQ(shut) : v; }
-function facMatOf(key) { if (key === 'glashaus') return glhMat(); if (key === 'trafo') return trfMat(); if (key.startsWith('silo|')) return siloMat(+key[5]); if (domArt(key)) return domMat(key); if (palArt(key)) return palMat(key); let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
+function facMatOf(key) { if (key === 'glashaus') return glhMat(); if (key === 'trafo') return trfMat(); if (key.startsWith('silo|')) return siloMat(+key[5]); if (domArt(key)) return domMat(key); if (palArt(key)) return palMat(key); if (key === 'kirche.teile') return kirMat(); let m = _facCache.get(key); if (!m) { const [v, s] = key.split('|'), V = VARIANT[v] || VARIANT.putz; if (v === 'block') m = blkMat(); else if (V.photo && typeof zFac !== 'undefined' && zFac[V.photo]) m = zFac[V.photo]; else { const t = drawFacade(v in VARIANT ? v : 'putz', s, false); m = stilMaterial(t.map, t.em, v === 'kirche' ? [2, 1, 1] : [2, 2], null, v === 'kirche' ? .3 : .16, false, glattFeld(v, false)); } _facCache.set(key, m); } return m; }
 function gfMatOf(key) { if (domArt(key)) return domMat(key); if (palArt(key)) return palMat(key); let m = _gfCache.get(key); if (!m) { const [v, s] = key.split('|'), ph = VARIANT[v] && VARIANT[v].photo; if (ph === 1 || ph === 2) m = blkErdMat(ph === 2); else { const t = drawFacade(v in VARIANT ? v : 'putz', s, true); m = stilMaterial(t.map, t.em, [2, 1], ERD_TUER[v] || null, v === 'laube' ? .55 : .16, v === 'laube', glattFeld(v, true), SCHAU[v] || null); } _gfCache.set(key, m); } return m; }
 
 /* ---------- Profile: Kanton (Raster 500 m), Bereiche (Kreise), Wahrzeichen (Gebäude-Rechteck) */
@@ -284,7 +284,7 @@ function compileProfile(p, parent) {
 }
 async function loadStil() {
   try {
-    const [s, im] = await Promise.all([getJSON('media/stil.json'), loadImage('media/kantone.png')]);
+    const [s, im, ki] = await Promise.all([getJSON('media/stil.json'), loadImage('media/kantone.png'), getJSON('media/kirchen.json').catch(() => [])]);
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
     const d = g.getImageData(0, 0, im.width, im.height).data; KTRAS = new Uint8Array(im.width * im.height); for (let i = 0; i < KTRAS.length; i++) KTRAS[i] = d[i * 4];
     KTW = im.width; KTH = im.height; KTX0 = s.raster.x0; KTZ0 = s.raster.z0; KTS = s.raster.step;
@@ -293,9 +293,16 @@ async function loadStil() {
     for (const b of be) for (let i = Math.floor((b.x - b.r) / 2000); i <= Math.floor((b.x + b.r) / 2000); i++) for (let j = Math.floor((b.z - b.r) / 2000); j <= Math.floor((b.z + b.r) / 2000); j++) { const k = i + ',' + j; let a = BEGRID.get(k); if (!a) BEGRID.set(k, a = []); a.push(b); }
     for (const a of BEGRID.values()) a.sort((p, q) => p.r - q.r);
     for (const l of s.wahrzeichen) { l.wc = l.wand ? C3(l.wand) : null; l.dc = l.dach ? C3(l.dach) : null; l.gc = l.sockel ? C3(l.sockel) : null; for (let i = Math.floor(l.x0 / 100); i <= Math.floor(l.x1 / 100); i++) for (let j = Math.floor(l.z0 / 100); j <= Math.floor(l.z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } }
+    kirchenLaden(ki);
     STIL = { kt, codes: s.codes, n: s.wahrzeichen.length };
   } catch (e) { STIL = null; }
 }
+// Kirchen und Kapellen (media/kirchen.json, pipeline/kirchen.py, OpenStreetMap): Fassade "kirche". Ein ausdrückliches Wahrzeichen auf demselben Gebäude hat Vorrang (fehlt ihm nur die
+// Fassadenart, bekommt es sie). Steht höchstens 12 m daneben eine eingetragene Kirche (Turm und Schiff einzeln erfasst), gilt deren Wandfarbe, sonst heller Kalkputz (genähert).
+function kirchenLaden(K) { const art = l => l.fassade === 'kirche' || domArt(l.fassade || ''); for (const [x0, z0, x1, z1, name] of K) { const l0 = landmarkAt((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0); if (l0 && l0.fassade) continue; let w = l0 && l0.wc;
+    if (!w) { for (let i = Math.floor((x0 - 12) / 100); i <= Math.floor((x1 + 12) / 100) && !w; i++) for (let j = Math.floor((z0 - 12) / 100); j <= Math.floor((z1 + 12) / 100) && !w; j++) for (const l of LMGRID.get(i + ',' + j) || []) if (!l.auto && l.wc && art(l) && l.x0 - 12 < x1 && x0 - 12 < l.x1 && l.z0 - 12 < z1 && z0 - 12 < l.z1) { w = l.wc; break; } }
+    w = w || C3('#eeeae1'); if (l0) { l0.fassade = 'kirche'; l0.wc = w; continue; } const l = { name: name || '', x0, z0, x1, z1, fassade: 'kirche', wc: w, dc: null, gc: null, auto: 1 };
+    for (let i = Math.floor(x0 / 100); i <= Math.floor(x1 / 100); i++) for (let j = Math.floor(z0 / 100); j <= Math.floor(z1 / 100); j++) { const k = i + ',' + j; let a = LMGRID.get(k); if (!a) LMGRID.set(k, a = []); a.push(l); } } }
 function kantonAt(x, z) { if (!STIL) return null; const i = Math.floor((x - KTX0) / KTS), j = Math.floor((z - KTZ0) / KTS), id = i >= 0 && j >= 0 && i < KTW && j < KTH ? KTRAS[j * KTW + i] : 0; return id ? STIL.codes[id] : null; }
 function styleAt(x, z) {
   if (!STIL) return STILDEF;

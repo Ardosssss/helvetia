@@ -15,12 +15,28 @@ def haeuser(k):
             if os.path.exists(p): d = json.load(open(p)); L += d if isinstance(d, list) else d.get('bld', [])
         _h[k] = [(b[0] / 10 - b[3] / 10, [(k[0] * REG + p / 10, k[1] * REG + q / 10) for p, q in zip(b[5::2], b[6::2])]) for b in L]
     return _h[k]
+def fronten(P):                                                              # gerade Fronten aus mehreren Kanten wie wandFronten in src/front.js: je Kante (Anfang, Ende) der Front
+    n = len(P); E = [(P[i], P[(i + 1) % n]) for i in range(n)]; l = [math.dist(a, b) for a, b in E]; F = list(E)
+    def gerade(i, j): (a, b), (c, d) = E[i], E[j]; return l[i] > .05 and l[j] > .05 and ((b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1])) / l[i] / l[j] > .99
+    for i in range(n):
+        if gerade(i - 1, i) or not gerade(i, (i + 1) % n): continue
+        Q = [i]
+        while len(Q) < n and gerade(Q[-1], (Q[-1] + 1) % n): Q.append((Q[-1] + 1) % n)
+        while len(Q) > 1:
+            e = 1; a = E[Q[0]][0]
+            for m in range(2, len(Q) + 1):
+                b = E[Q[m - 1]][1]; L = math.dist(a, b)
+                if L <= .5 or any(abs((E[c][1][0] - a[0]) * (b[1] - a[1]) - (E[c][1][1] - a[1]) * (b[0] - a[0])) / L >= .2 for c in Q[:m - 1]): break
+                e = m
+            for c in Q[:e]: F[c] = (a, E[Q[e - 1]][1])
+            Q = Q[e:]
+    return F
 def wand(x, z, maxd):
     best = None
     for h, P in haeuser((math.floor(x / REG), math.floor(z / REG))):
         if h < 2.6 or min(p[0] for p in P) > x + maxd or max(p[0] for p in P) < x - maxd or min(p[1] for p in P) > z + maxd or max(p[1] for p in P) < z - maxd: continue
         F = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1]))
-        for a, b in zip(P, P[1:] + P[:1]):
+        for a, b in sorted(set(fronten(P))):
             dx, dz = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dz)
             if l < 1.6: continue
             nx, nz = (dz / l, -dx / l) if F > 0 else (-dz / l, dx / l); e = min(.5, .8 / l); t = min(1 - e, max(e, ((x - a[0]) * dx + (z - a[1]) * dz) / l / l)); d = math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); n = math.floor(l / 3.4 + .5)

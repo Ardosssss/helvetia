@@ -1258,6 +1258,22 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Durchgehende Fensterachsen und geschlossene Wandspalte (2.1.2027)
+
+**Zwei alte Fehler an gewöhnlichen Häusern,** gefunden bei der Suche nach fehlenden Wänden:
+
+- **Fensterlose Streifen:** In den Gebäudedaten (swissBUILDINGS3D) ist eine gerade Hauswand oft in mehrere Stücke geteilt. Jedes Stück bekam eigene Fensterachsen, Stücke unter 2,45 m gar keine. In sechs Stichprobenregionen hatten 16 bis 28 % der Häuser so mindestens 2,5 m blinde Wand. Jetzt teilen sich alle Stücke einer geraden Front dieselben Achsen (`src/front.js`). Stufen ab 20 cm, geknickte und runde Wände bleiben getrennt.
+- **Erker und Türme:** Flache Rundungen bekommen durchgehende Fenster, an vieleckigen Ecktürmen und vorspringenden Erkern hat jede Seite ab 1,1 m ein eigenes, schmaleres Fenster. Vorher waren sie blind. Zahl und Form der Fenster sind wie bisher genähert.
+- **Spalte:** Zwischen zwei Wandstücken klaffte oft ein schmaler Spalt, durch den man durchs Haus sah. Ursachen: Die Daten sind auf 10 cm gerundet, und kurze Wandkanten (unter 80 cm) liefen zum Teil verkehrt; Livegang 300 hatte sie ausgelassen. Kurze Kanten richten sich jetzt nach ihren Nachbarn, offene Enden werden bis 2 m geschlossen (`src/richten.js`). Betroffen waren je nach Region 16 bis 39 % der Häuser, meist mit Spalten unter 35 cm.
+- **Rechenzeit:** 0,03 bis 0,07 ms je Haus, höchstens 7 ms am Stück, einmal je Feld beim Aufbau.
+- **Uhren und Sonnenuhren** rechnen mit der ganzen Front (`src/bahnuhr.js`, `pipeline/sonnenuhr.py`).
+
+**Korrektur:** Eine erste Zählung meldete bei rund 0,6 % der Häuser eine ganz fehlende Wand. Die Bilder der vier grössten Fälle zeigten, dass die Wände da sind: Sie stehen weiter unter dem Dach oder sind in Kleinststücke geteilt. Diese Zahl war falsch.
+
+**Vorher und nachher im Bild** (8 Orte): Scheuchzerstrasse (zwei Häuser), Schiedhaldensteig, Seestrasse Zürich, Kramgasse Bern, Gerbergässlein Basel, Multergasse St. Gallen, Rue du Marché Genf, Inwilstrasse; dazu zwei Sonnenuhren (Murten, Müstair).
+
+**Prüfung:** Desktop 2/2 Ziele, 9/9 Wände, 0 Fehler, 1017 ms (frühere Läufe 917 bis 983 ms, Takt 17 ms); Handy 2/2, 9/9, 0 Fehler, 167 ms (Software-Rendering, unverändert).
+
 ## Livegang 301 (2.1.2027)
 
 Stand `6c1d429` auf https://ardosssss.github.io/helvetia/ geprüft: Ref. Kirche an der Kirchmatte und Kirche Beatenberg ohne Seiten- und Ladefehler; Bogenfenster, Schallöffnungen und Turmuhr sitzen richtig.

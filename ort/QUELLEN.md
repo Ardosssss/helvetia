@@ -1258,6 +1258,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 300 (2.1.2027)
+
+Stand `c42ac92` auf https://ardosssss.github.io/helvetia/ geprüft: Stampfenbachstrasse Zürich und Kirche Hilzingen ohne Seiten- und Ladefehler, beide Wände geschlossen; die Sonnenuhr in Hilzingen sitzt auf der Wand.
+
 ## Fehlende Hauswände: verkehrt laufende Kanten gerichtet (2.1.2027)
 
 **Fehler, der schon lange im Spiel war:** Bei einem Teil der Häuser fehlte von aussen eine Wand. Man sah durch das Haus auf die Rückwände, und das Dach schien zu schweben. Gefunden an der Kirche Hilzingen, als dort eine neue Sonnenuhr in der Luft hing.

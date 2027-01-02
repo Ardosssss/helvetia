@@ -1258,6 +1258,10 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Livegang 293 (2.1.2027)
+
+Stand `6e30b61` auf https://ardosssss.github.io/helvetia/ geprüft: Schrebergärten bei Winterthur und Belpstrasse in Muri bei Bern mit ihren gemessenen Bäumen, 0 Seitenfehler, 0 HTTP-Fehler.
+
 ## Gemessene Bäume in Siedlungen und an Strassen für 118 Regionen mit Lücken (1.1.2027)
 
 - **Befund:** In 118 Regionen (u. a. Muri bei Bern, Birmensdorf, Umland von Winterthur, Oberaargau, Luzerner Hinterland) gab es gemessene Bäume nur um einzelne Orte. Sonst standen dort wenige grobe Ersatzbäume, Gärten und Strassen waren kahl.

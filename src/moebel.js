@@ -346,6 +346,7 @@ const moebVeloMat = new THREE.MeshLambertMaterial({ color: 0xf2c200, polygonOffs
 let _moebPiktoMat = null, _moebBusMat = null;
 function moebVelo(c, VS, ms) { const P = [], Q = [], QU = [];
   const lage = (x, z, dx, dz, sd, ab, bus) => { const r = nearRoad(x, z, 6, 6, true); if (!r || r.d > 4) return null;   // Busspur 3,1 m (höchstens halbe Fahrbahn - 0,3 m)
+    if (r.rd.zebra && r.rd.zebra.some(z => Math.abs(z.s - r.s) < 2.3)) return null;                                    // unterbrochen an Fussgängerstreifen, wie die Dorfstrassen-Markierung (src/strassen.js)
     let tx = r.tx, tz = r.tz; if (tx * dx + tz * dz < 0) { tx = -tx; tz = -tz; } const lane = bus ? Math.min(3.1, r.rd.w / 2 - .3) : Math.min(1.5, r.rd.w * .2), o = (r.rd.w / 2 - lane * ab) * sd;
     if (bus && ab === 1 && r.rd.w / 2 - lane < .4) return null;                                                     // zu schmal für eine Trennlinie: nur der Schriftzug
     return [r.x - tz * o, r.z + tx * o, tx, tz]; };

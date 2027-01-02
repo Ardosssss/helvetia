@@ -1,0 +1,245 @@
+{
+ "ger": "desktop",
+ "html": "idx_sonn.html",
+ "auto": {
+  "x": -2307.8,
+  "z": -44029.2
+ },
+ "fahrt": {
+  "ziele": 2,
+  "erreicht": 2,
+  "dauer_s": 666.699,
+  "weg_m": 292,
+  "vmax": 9.9,
+  "abAchseMax": 1.15,
+  "kollisionsproben": 0,
+  "proben": 178,
+  "spur": [
+   [
+    -2307.8,
+    -44029.2,
+    0.02,
+    0
+   ],
+   [
+    -2321.6,
+    -44034.5,
+    8.79,
+    0
+   ],
+   [
+    -2338.2,
+    -44040.9,
+    8.89,
+    0
+   ],
+   [
+    -2354.2,
+    -44047.1,
+    8.38,
+    0
+   ],
+   [
+    -2370.4,
+    -44053.3,
+    8.08,
+    0
+   ],
+   [
+    -2386.5,
+    -44059.5,
+    7.68,
+    0.02
+   ],
+   [
+    -2403.1,
+    -44065.9,
+    9.59,
+    0.07
+   ],
+   [
+    -2418.6,
+    -44072.1,
+    6.81,
+    0.25
+   ],
+   [
+    -2431.9,
+    -44079.4,
+    8.76,
+    0.19
+   ],
+   [
+    -2445.1,
+    -44088.3,
+    8.07,
+    0.69
+   ],
+   [
+    -2459.4,
+    -44096.6,
+    8.33,
+    0.51
+   ],
+   [
+    -2475.5,
+    -44098,
+    8.44,
+    0.54
+   ],
+   [
+    -2491.7,
+    -44095.2,
+    8.45,
+    0.2
+   ],
+   [
+    -2507.2,
+    -44091,
+    8.26,
+    0.5
+   ],
+   [
+    -2522,
+    -44085.8,
+    8.47,
+    0.26
+   ],
+   [
+    -2537.1,
+    -44080.4,
+    8.83,
+    0
+   ],
+   [
+    -2552.1,
+    -44075.1,
+    7.39,
+    0.25
+   ],
+   [
+    -2567.3,
+    -44070,
+    7.11,
+    0.4
+   ]
+  ],
+  "strassen": [
+   "Luzernerstrasse",
+   "Fläcke"
+  ],
+  "fps": 1.1,
+  "frameMs": {
+   "median": 933.2,
+   "p95": 1066.6
+  }
+ },
+ "waende": [
+  {
+   "id": "Fläcke 18",
+   "egid": 219731,
+   "laenge": 18.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 635,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Fläcke 12",
+   "egid": 219734,
+   "laenge": 5.2,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 215,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Gärbigass 5",
+   "egid": 219723,
+   "laenge": 15.5,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 589,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Badgass 22",
+   "egid": 219743,
+   "laenge": 3.9,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hirschenplatz 1",
+   "egid": 219694,
+   "laenge": 19.8,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 880,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Stift 22",
+   "egid": 219678,
+   "laenge": 14.7,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 562,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Bahnhofstrasse 10",
+   "egid": 220044,
+   "laenge": 3.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 119,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Hauptstrasse 19",
+   "egid": 2066127,
+   "laenge": 28.6,
+   "abstandFigur": 0.42,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 684,
+   "rasterDoppelt": 0
+  },
+  {
+   "id": "Dorf 10",
+   "egid": 226835,
+   "laenge": 14.3,
+   "abstandFigur": 2.65,
+   "wandBlockiert": true,
+   "vorFrei": true,
+   "wandDreiecke": 2,
+   "rasterEinfach": 522,
+   "rasterDoppelt": 0
+  }
+ ],
+ "render": {
+  "calls": 533,
+  "dreiecke": 1268880,
+  "texturen": 274,
+  "geometrien": 1974
+ },
+ "fehler": []
+}

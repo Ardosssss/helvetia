@@ -1258,6 +1258,32 @@ Der zweite Download-Durchgang hat 24 der 76 fehlenden Biel-Fotos geliefert. Ein 
 | Brunngasse / Rue des Fontaines 4 (Biel) | Wohnhaus (16. Jh.) ([Q123358693](https://www.wikidata.org/wiki/Q123358693)) | altstadt, Wand #f0c69a, Läden #b07880 | [Foto](https://commons.wikimedia.org/wiki/File:Obergasse-5.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2020 |
 | Rue Centrale / Zentralstrasse 30 (Biel) | Mehrfamilienhaus mit Laden (1860) ([Q123358684](https://www.wikidata.org/wiki/Q123358684)) | putz, Wand #e4c68a | [Foto](https://commons.wikimedia.org/wiki/File:Zentralstrasse-30.jpg) · Andreas59Mathys · CC BY-SA 4.0 · 2021 |
 
+## Sonnenuhren an Hauswänden und auf Sockeln (2.1.2027)
+
+- Quelle: OpenStreetMap `display=sundial` (ODbL, Auszug vom 28.12.2026). 142 liegen im Spielgebiet: 60 an Wänden, 15 am Boden oder auf Sockeln, 67 ohne Angabe. Bisher fehlten sie oder standen als leere Scheibe am Mast.
+- **Wand** (`src/sonnenuhr.js`): aufgemaltes Zifferblatt 1,2 × 0,97 m auf der nächsten nach Süden schauenden Hauswand (bis 6 m, ohne Angabe bis 2 m), auf dem Mauerpfeiler zwischen zwei Fensterachsen, mit Stab parallel zur Erdachse. Bei Häusern, die nur OpenStreetMap kennt, steht die Wand vorab in der Datei (`pipeline/sonnenuhr.py`, 52 Uhren).
+- **Boden:** Steinsockel mit waagrechter Scheibe. Ohne Angabe nur, wenn keine Hauswand in der Nähe ist.
+- Die Stundenlinien sind für 46,8° Breite und die Richtung der Wand gerechnet. Nachgerechnet gegen die Lehrbuchformeln (waagrecht tan a = sin φ · tan w, Südwand tan a = cos φ · tan w): gleich auf 0,01°.
+- Der Schatten des Stabs folgt dem Sonnenstand des Spiels. Um 14 Uhr Sommerzeit zeigt die Uhr 12.29 Uhr wahre Sonnenzeit; im Bild liegt der Schatten in der Mitte zwischen XII und I.
+- Steht ein Haus zwischen Wand und Sonne, gibt es keinen Schattenstrich. Bäume und Berge werden dabei nicht geprüft.
+- 9 Uhren tragen ihre Inschrift aus OpenStreetMap, zum Beispiel «Horas non numero nisi serenas».
+- **Weggelassen:** Uhren, für die sich keine nach Süden schauende Wand findet (reine Ost-, West- und Nordwände haben eine andere Bauart), und Uhren tief in Häusern.
+- **Genähert:** Grösse, Höhe an der Wand, Farben und Malerei. Wie die einzelne Uhr wirklich aussieht, steht nicht in den Daten.
+
+- Höhe: auf der Stockwerkslinie zwischen den Fensterreihen (Geschosse zu 3,1 m ab der Geländehöhe in der Hausmitte), sonst unter der Traufe. An Münstern mit eigener Fensterteilung und an Wänden mit offener Durchfahrt fehlt die Uhr.
+
+**Stichproben im Bild** (rund 25 Uhren): Die erste Fassung überdeckte bei 6 von 11 Wanduhren ein Fenster, einen Laden oder einen Bogen. In der letzten Runde sassen die Blätter frei, auch am Hang und über Lauben.
+- Dabei behoben: Uhr in der Mauer einer Kirche, angeschnittenes Blatt unter einem Nachbardach, Blatt mitten im Fenster des Basler Münsters, Sockel an einer Hauswand.
+- Offen: Am Pfarrhofweg (Deutschland, nahe Schaffhausen) scheint das Blatt zu schweben, weil das Spiel die Hauswand dahinter nicht zeichnet.
+- Die Suche nach der Hauswand ist für alle öffentlichen Uhren dieselbe (`buWand` in `src/bahnuhr.js`). Sie erkennt jetzt breite Vordächer und knapp davor stehende Wände. Nachgeprüft: Neuenburg, Einsiedeln und Köniz unverändert richtig.
+
+**Geprüft:** `ort/test/pruefung.js` auf Desktop und simuliertem Handy, je Fahrt, Gehprobe und 9 Wände (Beromünster).
+
+| Gerät | Ziele | Wände | Fehler | Bildzeit |
+|---|---|---|---|---|
+| Desktop | 2/2 | 9/9 | keine | 933 ms |
+| Handy | 2/2 | 9/9 | keine | 150 ms |
+
 ## Livegang 298 (2.1.2027)
 
 Stand `33f2f1d` auf https://ardosssss.github.io/helvetia/ geprüft: Bahnhöfe Thayngen (eine Uhr am Mast) und Schaffhausen (Uhr unter dem Perrondach) ohne Seiten- und Ladefehler.
@@ -1272,7 +1298,7 @@ Stand `33f2f1d` auf https://ardosssss.github.io/helvetia/ geprüft: Bahnhöfe Th
 - Im Text stehen 316 nicht digitale Uhren. Richtig sind 312 (316 mit den digitalen).
 
 **Neu** (`pipeline/bahnuhr.py`, `src/bahnuhr.js`, `media/bahnuhr.json`)
-- Quelle: OpenStreetMap `amenity=clock` (ODbL, Auszug vom 28.12.2026), 1633 Uhren im Auszug samt Randzone. 748 werden verwendet, 237 davon bis 80 m von einem Bahnhof oder Haltepunkt.
+- Quelle: OpenStreetMap `amenity=clock` (ODbL, Auszug vom 28.12.2026), 1633 Uhren im Auszug samt Randzone. 748 stehen in der Datei, 237 davon bis 80 m von einem Bahnhof oder Haltepunkt. 674 liegen im Spielgebiet (am 2.1.2027 nachgezählt), die übrigen jenseits davon.
 - Weggelassen: 448 Turmuhren (weitherum sichtbar; Kirchtürme haben eigene Uhren), 230 Sonnenuhren, 59 digitale und binäre, 57 in Innenräumen oder Untergeschossen, 55 in Häusern, die nur OpenStreetMap kennt, 33 Wanduhren ohne Angabe der Sichtweite, 3 doppelte.
 - Befestigung nach OpenStreetMap: Mast, Hauswand oder zwei Stangen unter dem offenen Dach. Ohne Angabe entscheidet der Ort.
 - Die Uhren stehen fest: nach der Angabe in OpenStreetMap (17 Uhren), sonst quer zum Gleis, sonst quer zur Strasse.
